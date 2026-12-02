@@ -1,0 +1,390 @@
+{
+  "slug": "qual-personagem-de-genshin-impact-e-voce-teste-divertido-e-rapido",
+  "title": "Qual personagem de Genshin Impact combina com a sua personalidade?",
+  "description": "Jean, Kaeya, Klee, Zhongli, Venti ou Ningguang? Dez perguntas sobre folgas, segredos e liderança mostram qual personagem de Genshin Impact é a sua cara.",
+  "intro_content": {
+    "context": "Genshin Impact se passa em Teyvat, um mundo dividido em nações com elementos, culturas e personagens bem diferentes. Os moradores de Mondstadt e de Liyue estão entre os mais queridos pelos jogadores, cada um com um estilo próprio. Este é um quiz de fã, sem afiliação com a HoYoverse, que compara você com seis deles.",
+    "what_youll_learn": "Você descobre se combina mais com Jean, Kaeya, Klee, Zhongli, Venti ou Ningguang. O resultado traz quem é esse personagem no jogo, as qualidades que vocês compartilham, o desafio que costuma acompanhar esse jeito de ser e uma sugestão prática.",
+    "how_scoring_works": "São dez perguntas sobre folgas, segredos, amizade e liderança. Cada resposta soma pontos para um ou dois personagens, e vence quem tiver mais pontos no final. As descrições evitam revelações das missões principais do jogo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual destes lugares de Teyvat você visitaria primeiro?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A taverna de uma cidade cheia de música e liberdade.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um mercado movimentado, onde se fecham grandes negócios.",
+          "outcomeWeights": {
+            "ningguang": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma biblioteca de história antiga.",
+          "outcomeWeights": {
+            "zhongli": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O quartel dos cavaleiros, para ver se precisam de ajuda.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como é o seu dia ideal de folga?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Que folga? Sempre tem algo para resolver.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tocar música, tomar algo e não fazer planos.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Andar por lugares novos e fazer barulho, de preferência com algo que estoure, de brincadeira.",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um chá demorado e uma boa conversa sobre tradições.",
+          "outcomeWeights": {
+            "zhongli": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Num grupo, como você costuma ser visto?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Responsável e confiável.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Charmoso, mas difícil de decifrar.",
+          "outcomeWeights": {
+            "kaeya": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pura energia e alegria.",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ambicioso e estratégico.",
+          "outcomeWeights": {
+            "ningguang": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como você lida com segredos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Guardo os meus com um sorriso e descubro os dos outros.",
+          "outcomeWeights": {
+            "kaeya": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não tenho muitos: sou transparente.",
+          "outcomeWeights": {
+            "klee": 1,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Informação é poder, e eu a uso com cuidado.",
+          "outcomeWeights": {
+            "ningguang": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Alguns segredos são antigos demais para serem contados.",
+          "outcomeWeights": {
+            "zhongli": 1,
+            "venti": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual é o seu ponto fraco?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Trabalho demais e esqueço de descansar.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Esqueço o dinheiro, apesar de saber o preço de tudo.",
+          "outcomeWeights": {
+            "zhongli": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não consigo ficar parado nem um minuto.",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fujo das responsabilidades quando elas ficam pesadas.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que mais te irrita?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gente que não leva o dever a sério.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Regras que limitam a liberdade das pessoas.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Negociações mal feitas e oportunidades desperdiçadas.",
+          "outcomeWeights": {
+            "ningguang": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Perguntas demais sobre o meu passado.",
+          "outcomeWeights": {
+            "kaeya": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como você faz amigos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com uma conversa espirituosa e um pouco de provocação.",
+          "outcomeWeights": {
+            "kaeya": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Chamando todo mundo para brincar.",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com uma música e uma rodada para a mesa toda.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com paciência, deixando a confiança crescer devagar.",
+          "outcomeWeights": {
+            "zhongli": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de líder você seria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O que dá o exemplo, trabalhando mais que todos.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O que pensa dez passos à frente.",
+          "outcomeWeights": {
+            "ningguang": 1,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O que guia pela sabedoria e pela tradição.",
+          "outcomeWeights": {
+            "zhongli": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O que deixa cada um livre para seguir o próprio caminho.",
+          "outcomeWeights": {
+            "venti": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destas frases tem a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Alguém precisa cuidar de tudo isso.",
+          "outcomeWeights": {
+            "jean": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Vamos fazer algo divertido agora mesmo!",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O valor de algo depende de quem sabe usá-lo.",
+          "outcomeWeights": {
+            "ningguang": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma boa história resolve quase tudo.",
+          "outcomeWeights": {
+            "kaeya": 1,
+            "venti": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual elemento combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vento: liberdade e mudança.",
+          "outcomeWeights": {
+            "venti": 1,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Gelo: calma por fora, mistério por dentro.",
+          "outcomeWeights": {
+            "kaeya": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Fogo: energia e entusiasmo.",
+          "outcomeWeights": {
+            "klee": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Rocha: estabilidade e palavra cumprida.",
+          "outcomeWeights": {
+            "zhongli": 1,
+            "ningguang": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "jean",
+      "title": "Jean",
+      "description": "Jean é a Grã-Mestra Interina dos Cavaleiros de Favonius, em Mondstadt, e carrega nas costas a segurança de uma cidade inteira. Leva a responsabilidade tão a sério que raramente se permite descansar. É justa, gentil com todos e sempre pronta para resolver o problema de alguém, por menor que seja.\n\nComo ela, você é confiável e dedicado. As pessoas sabem que, se depender de você, as coisas serão feitas, e bem feitas. Você tem um senso forte de dever, gosta de ajudar e se sente bem quando todo mundo ao seu redor está seguro e em paz.\n\nO desafio de Jean é a exaustão. Ela trabalha até tarde, assume tarefas que poderia dividir e esquece que também precisa de cuidado. Pratique delegar, pedir ajuda e tirar folgas de verdade, sem culpa. A cidade não desaba se você descansar uma tarde, e você volta ainda mais preparado para proteger quem ama."
+    },
+    {
+      "key": "kaeya",
+      "title": "Kaeya",
+      "description": "Kaeya é o Capitão da Cavalaria dos Cavaleiros de Favonius. Sempre com uma resposta afiada, parece levar tudo na brincadeira, mas é um dos estrategistas mais perspicazes de Mondstadt. Observa muito, revela pouco e guarda um passado cheio de mistérios.\n\nComo ele, você tem carisma e inteligência social. Sabe conduzir uma conversa, percebe o que as pessoas não dizem e usa o humor para se aproximar ou para se proteger. Costuma estar um passo à frente, mesmo quando parece despreocupado.\n\nO que pesa para Kaeya é a distância que ele mantém de todos. Quem esconde muito pode acabar solitário, e quem faz piada o tempo todo pode não ser levado a sério nos momentos importantes. Se isso soa familiar, escolha algumas pessoas de confiança e deixe que elas vejam quem você é de verdade. O mistério é charmoso, mas a sinceridade cria laços que duram. Vale notar quando a brincadeira esconde algo que você gostaria de dizer."
+    },
+    {
+      "key": "klee",
+      "title": "Klee",
+      "description": "Klee, a Cavaleira Faísca de Mondstadt, é pequena, curiosa e explosiva, no sentido literal. Ela transforma qualquer dia num festival de aventuras e bombas saltitantes, vive se metendo em encrenca e passa tempo de castigo. Mesmo assim, a alegria é tão sincera que ninguém consegue ficar brava com ela por muito tempo.\n\nVocê tem essa energia contagiante. É espontâneo, entusiasmado e enxerga diversão onde os outros veem rotina. Perto de você, nada fica parado, e tudo vira história para contar depois. Sua sinceridade é desarmante: diz o que sente, sem filtro e sem maldade.\n\nA impulsividade é o lado complicado. Correr atrás de cada ideia empolgante às vezes causa estragos, e nem todo mundo acompanha o seu ritmo. Experimente pensar um minuto antes de acender o pavio e escolher a hora certa para a bagunça. Seu entusiasmo é um presente raro; com um pouco de cuidado, ele ilumina sem queimar."
+    },
+    {
+      "key": "zhongli",
+      "title": "Zhongli",
+      "description": "Zhongli é o consultor da Funerária Wangsheng, em Liyue. Calmo, com um conhecimento profundo de história, tradições e cultura, fala com a tranquilidade de quem já viu muita coisa. Aprecia os detalhes, valoriza contratos e promessas e, curiosamente, vive esquecendo de levar dinheiro.\n\nComo ele, você é uma pessoa sábia e paciente. Gosta de entender as coisas a fundo, respeita o passado e tem um jeito sereno que acalma quem está por perto. Quando dá a sua palavra, cumpre e espera o mesmo dos outros. Conversas longas e significativas estão entre as melhores partes da vida para você.\n\nZhongli tropeça em duas coisas: mudanças rápidas e os detalhes práticos do dia a dia. Quem vive no ritmo das tradições pode resistir ao novo ou deixar o básico para depois. Experimente abraçar algumas mudanças com curiosidade e confiar mais nas pessoas para cuidar do que você esquece. Sua sabedoria fica ainda mais útil quando acompanha o fluxo do presente."
+    },
+    {
+      "key": "venti",
+      "title": "Venti",
+      "description": "Venti é o bardo mais despreocupado de Mondstadt. Com uma lira nas mãos e uma música para cada ocasião, vive pela liberdade: canta nas praças, aparece e desaparece quando quer e acredita que ninguém deveria ter a vida controlada pelos outros.\n\nVocê tem um espírito livre e criativo. Detesta regras sem sentido, valoriza a independência, a sua e a dos outros, e tem um talento especial para transformar momentos simples em algo memorável. Perto de você, as pessoas se sentem leves, porque lembram que a vida também é feita de música, risadas e improviso.\n\nO ponto fraco de Venti é fugir quando as coisas ficam sérias. Quem ama a liberdade pode evitar compromissos e adiar responsabilidades até elas crescerem demais. Se você se reconhece nisso, lembre que algumas coisas valem o peso de ficar. Liberdade de verdade inclui escolher onde e com quem se comprometer, e isso deixa a sua música ainda mais bonita."
+    },
+    {
+      "key": "ningguang",
+      "title": "Ningguang",
+      "description": "Ningguang é a Tianquan dos Sete Qixing de Liyue e dona do Palácio de Jade. Empresária brilhante e estrategista, construiu a própria fortuna com inteligência e visão de negócios. Pensa vários passos à frente, valoriza a informação e sabe exatamente o valor de cada oportunidade.\n\nComo ela, você é ambicioso e prático, e tem o olhar de quem negocia sem pressa. Tem visão de longo prazo e não perde tempo com o que não leva a lugar nenhum. As pessoas respeitam a sua competência e a sua capacidade de transformar ideias em resultados concretos. Você gosta de estar no controle, e costuma fazer isso muito bem.\n\nPara Ningguang, o difícil é equilibrar ambição e confiança. Quem calcula tudo pode ter dificuldade de baixar a guarda e acabar tratando relações como negócios. Se isso soa familiar, reserve espaço para vínculos sem estratégia, nos quais você não precisa ganhar nada. Sua visão constrói impérios; os laços verdadeiros é que dão sentido a eles."
+    }
+  ]
+}

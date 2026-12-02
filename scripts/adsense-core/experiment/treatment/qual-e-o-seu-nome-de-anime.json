@@ -1,0 +1,464 @@
+{
+  "slug": "qual-e-o-seu-nome-de-anime",
+  "title": "Que tipo de personagem de anime você seria?",
+  "description": "Protagonista, rival, mentor, estrategista, alívio cômico, anti-herói, guardião leal ou personagem misterioso: veja qual papel de anime tem mais a ver com você.",
+  "intro_content": {
+    "context": "Animes de ação e aventura repetem papéis que o público reconhece de longe: quem sonha, quem compete, quem ensina, quem planeja e quem faz rir. Este quiz apresenta oito desses arquétipos, com personagens de séries conhecidas. Ele é independente e não tem ligação com editoras nem com estúdios.",
+    "what_youll_learn": "O resultado mostra qual dos oito papéis combina com você, alguns personagens que representam esse arquétipo em séries famosas, um pouco da história de cada papel e uma sugestão prática inspirada nele, sem spoilers de finais.",
+    "how_scoring_works": "São dez perguntas sobre como você age num grupo, diante de um desafio e quando alguém erra. Cada resposta soma pontos para um ou dois papéis, e vence o mais pontuado. Não é preciso ter assistido aos animes citados para jogar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como você entra numa história?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com um sonho enorme e nenhum plano.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Querendo provar que sou melhor que alguém.",
+          "outcomeWeights": {
+            "rival": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já sabendo o que os outros ainda vão aprender.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Observando de longe antes de dizer qualquer coisa.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O grupo precisa escapar de uma armadilha. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Calculo a única saída possível.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço uma piada para acalmar todo mundo, mesmo tremendo.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Saio pelo meu próprio jeito, sem pedir ajuda.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico na frente para proteger o grupo.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "rival": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual é o seu maior defeito?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Agir antes de pensar.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Orgulho.",
+          "outcomeWeights": {
+            "rival": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Preguiça para tudo que não acho importante.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Exagerar nas histórias.",
+          "outcomeWeights": {
+            "alivio_comico": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Desconfiar de todo mundo.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O que te motiva?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ver os mais novos crescerem.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Cumprir uma promessa feita a um amigo.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Algo do meu passado que prefiro não contar.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Conquistar o reconhecimento de todo mundo.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como seria o seu treino?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Até cair, para alcançar meu rival.",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Resolvendo quebra-cabeças e jogando shogi.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Longe de todo mundo, para ninguém ver meu esforço.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ensinando alguém enquanto treino.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Alguém do grupo errou feio. Como você reage?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Rio junto e conto uma vergonha minha.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Assumo a culpa para proteger a pessoa.",
+          "outcomeWeights": {
+            "guardiao": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Digo o que deu errado, sem rodeios.",
+          "outcomeWeights": {
+            "rival": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Mostro o caminho, mas deixo a pessoa descobrir sozinha.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Apareço mais tarde com a solução, sem explicar como.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Que tipo de cena seria a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O discurso que vira o jogo no meio da batalha.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O plano que dá certo no último segundo.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A fuga desesperada que termina em vitória por acaso.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A entrada no momento certo, sem ninguém esperar.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que você mais valoriza num grupo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Lealdade.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Liberdade para seguir meu próprio caminho.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Gente que me desafia a ser melhor.",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Responsabilidade com quem está chegando.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destas palavras você escolheria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sonho.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Lógica.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Risada.",
+          "outcomeWeights": {
+            "alivio_comico": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Honra.",
+          "outcomeWeights": {
+            "guardiao": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Solidão.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Eu nunca volto atrás na minha palavra.”",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Um dia eu vou te superar.”",
+          "outcomeWeights": {
+            "rival": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Que coisa mais trabalhosa.”",
+          "outcomeWeights": {
+            "estrategista": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Ninguém precisa saber de tudo.”",
+          "outcomeWeights": {
+            "misterioso": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Eu faço do meu jeito e pago o preço.”",
+          "outcomeWeights": {
+            "anti_heroi": 2
+          }
+        },
+        {
+          "id": "a6",
+          "label": "“Confio em vocês.”",
+          "outcomeWeights": {
+            "mentor": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "protagonista",
+      "title": "Protagonista",
+      "description": "O protagonista é quem a história acompanha, quase sempre com um sonho grande e pouca paciência para planos longos. Como arquétipo, ele representa coragem para começar, vontade de provar o próprio valor e a crença de que vale a pena tentar mesmo sem garantias.\n\nSe você se parece com ele, entra nas coisas com entusiasmo, fala com convicção e costuma inspirar quem está em volta a seguir em frente. Em grupo, você é quem puxa a turma nos momentos em que todo mundo ficaria parado, e cumpre o que promete, mesmo quando o caminho é difícil.\n\nO desafio é agir antes de pensar. Quem corre na frente pode deixar os outros para trás, e um sonho sem planejamento vira frustração rápida. Antes da próxima decisão importante, escreva em uma frase o que você quer e o que precisa para chegar lá. Ouvir o grupo antes de partir não diminui a sua coragem; ela fica mais forte quando todos vão juntos."
+    },
+    {
+      "key": "rival",
+      "title": "Rival",
+      "description": "O rival é o personagem que existe para provocar, desafiar e fazer o protagonista ser melhor. Como arquétipo, ele fala de orgulho, competição e do desejo de se medir com alguém à altura. Sem o rival, muita história perderia o sentido, porque a disputa é o que move cada passo.\n\nVocê provavelmente se reconhece quando sente vontade de superar alguém que admira ou quando um comentário de outra pessoa vira combustível para o seu treino. É direto ao falar o que pensa, não aceita ficar para trás e tende a ser leal aos que também se dedicam de verdade.\n\nO cuidado é que o orgulho pode transformar a competição em isolamento. Quem só quer vencer costuma perder a chance de aprender com quem está ao lado. Esta semana, peça uma opinião sincera a alguém que você considera melhor em alguma coisa. Um rival respeitado costuma acelerar o seu crescimento mais do que uma vitória fácil."
+    },
+    {
+      "key": "mentor",
+      "title": "Mentor",
+      "description": "O mentor é quem já percorreu parte do caminho e agora ensina. Como arquétipo, ele representa experiência, responsabilidade com quem chega depois e a confiança de que o conhecimento só faz sentido quando é repassado. É a figura que sabe quando intervir e quando deixar o outro errar.\n\nSe você se parece com ele, sente prazer em ver os mais novos crescerem e costuma enxergar o que os outros ainda não percebem. Também tende a ter paciência para explicar e a confiar nas pessoas que orienta, mesmo quando elas tomam caminhos diferentes do seu.\n\nO risco do mentor é a distância. Saber demais pode levar a dar sermões, e confiar demais pode virar omissão quando alguém precisa de ajuda de verdade. Na próxima conversa de orientação, pergunte primeiro o que a pessoa já pensou e só depois compartilhe a sua visão. Ensinar também é ouvir. Vale perguntar, a cada semana, o que a pessoa aprendeu sozinha."
+    },
+    {
+      "key": "estrategista",
+      "title": "Estrategista",
+      "description": "O estrategista é quem enxerga o tabuleiro inteiro antes de todo mundo. Como arquétipo, ele fala de lógica, planejamento e de encontrar a saída certa quando a pressão aumenta. Costuma ser o personagem que age com calma, enquanto os outros ainda estão reagindo.\n\nVocê tende a se reconhecer nessa postura: calcula riscos, gosta de resolver quebra-cabeças e tem raciocínio rápido para montar um plano no meio de uma crise. Em grupo, é quem organiza as peças e mantém a cabeça fria quando todo mundo entra em pânico.\n\nO cuidado é que o planejamento pode virar distância. Quando tudo vira cálculo, as pessoas podem sentir que não há espaço para emoção, e tarefas que parecem sem importância para você são justamente as que mantêm a equipe unida. Antes do próximo projeto, pergunte ao grupo o que realmente importa para eles. Uma boa estratégia também leva em conta quem vai executá-la. Um plano bom deixa espaço para ajustes quando o cenário muda."
+    },
+    {
+      "key": "alivio_comico",
+      "title": "Alívio cômico",
+      "description": "O alívio cômico é o personagem que faz o público rir justamente nas horas mais tensas. Como arquétipo, ele representa leveza, humor e a coragem de rir de si mesmo quando a situação parece pesada. Sem ele, muitas histórias ficariam pesadas demais para se suportar.\n\nSe você se reconhece aqui, sabe usar a piada certa para acalmar um grupo e não tem vergonha de contar uma história embaraçosa para aliviar o clima. Você costuma ser a pessoa que torna um encontro mais leve e que faz os amigos rirem até de problemas reais.\n\nO desafio é usar o humor como escudo. Quando toda conversa séria vira piada, as pessoas podem deixar de procurar você nos momentos difíceis. Na próxima vez em que alguém contar algo importante, pare de rir por um instante e faça uma pergunta de verdade. Sua graça ganha ainda mais força quando também existe espaço para a seriedade."
+    },
+    {
+      "key": "anti_heroi",
+      "title": "Anti-herói",
+      "description": "O anti-herói segue o próprio código, mesmo quando isso o coloca fora das regras que todos aceitam. Como arquétipo, ele representa independência, autoconfiança e a disposição de pagar o preço das próprias escolhas. Não é herói no sentido clássico, mas costuma ter um motivo forte por trás de cada atitude.\n\nSe você se parece com ele, prefere resolver do seu jeito, desconfia de promessas fáceis e não espera aplauso para agir. Tende a ser firme, reservado e honesto de forma dura sobre as próprias falhas, algo que nem todo mundo consegue encarar.\n\nO risco é a solidão que surge quando você se afasta para não depender de ninguém. Independência é valiosa, mas ninguém carrega tudo sozinho para sempre. Escolha uma pessoa de confiança e peça ajuda para uma tarefa específica nesta semana. Pedir ajuda não tira a sua autonomia; apenas mostra que você não precisa estar sempre na linha de frente."
+    },
+    {
+      "key": "guardiao",
+      "title": "Guardião leal",
+      "description": "O guardião leal é quem fica do lado do grupo, mesmo quando isso custa caro. Como arquétipo, ele representa proteção, honra e a palavra cumprida. Costuma ser o personagem que aguenta o peso da linha de frente para que os outros possam seguir em paz.\n\nVocê se identifica com essa postura se a lealdade vem antes de quase tudo e se a sua presença faz as pessoas se sentirem seguras. Quando um amigo precisa, você aparece, assume responsabilidades e não deixa ninguém para trás sem uma explicação.\n\nO cuidado é transformar proteção em controle. Quando o guardião acha que precisa carregar tudo, pode se esgotar e impedir os outros de crescer. Esta semana, deixe um amigo resolver um problema sozinho, mesmo que você tenha vontade de ajudar. Confiar nas pessoas também é uma forma de protegê-las. Se a sua lealdade ficar pesada demais, converse com o grupo sobre dividir as responsabilidades com mais calma."
+    },
+    {
+      "key": "misterioso",
+      "title": "Personagem misterioso",
+      "description": "O personagem misterioso é quem aparece na hora certa e guarda o que sabe. Como arquétipo, ele representa reserva, profundidade e a sensação de que há sempre mais por trás de cada gesto. Sua presença costuma despertar curiosidade, e quem convive com ele aprende a ler nas entrelinhas.\n\nSe você se reconhece aqui, observa muito antes de falar, não gosta de expor o que sente e prefere surpreender a explicar cada passo. Tende a ser sereno e independente, com um jeito que deixa os outros intrigados e, às vezes, um pouco inseguros.\n\nO desafio é que o mistério pode se transformar em isolamento. Quando ninguém sabe o que você pensa, fica difícil receber apoio. Escolha uma coisa que você costuma guardar e compartilhe, em uma conversa curta, com alguém de confiança. Um pouco de transparência não destrói o mistério, e pode aproximar quem você mais estima. Dizer algo simples sobre o seu dia já ajuda muito."
+    }
+  ]
+}

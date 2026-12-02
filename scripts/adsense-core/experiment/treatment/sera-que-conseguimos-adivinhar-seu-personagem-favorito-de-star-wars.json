@@ -1,0 +1,146 @@
+{
+  "slug": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-star-wars",
+  "title": "Qual personagem de Star Wars revela o seu lado da Força?",
+  "description": "Han, Leia, Luke, Darth Vader, Yoda ou R2-D2: dez perguntas sobre riscos, regras e amizades mostram qual personagem de Star Wars encara a galáxia do seu jeito.",
+  "intro_content": {
+    "context": "Star Wars estreou nos cinemas em 1977, criado por George Lucas, e a trilogia original tornou-se uma das histórias mais conhecidas do mundo. Os seis personagens deste quiz vêm dela. O teste é de fãs para fãs, sem nenhum vínculo com a Lucasfilm ou com a Disney.",
+    "what_youll_learn": "Você descobre qual dos seis personagens da trilogia original tem mais a ver com você, quem ele é na galáxia, que qualidades vocês compartilham e onde mora o ponto fraco desse temperamento. Há também uma sugestão prática para equilibrar a sua própria Força.",
+    "how_scoring_works": "São dez perguntas sobre riscos, regras, amizades e formas de resolver problemas. Cada resposta soma pontos para um personagem, e vence quem terminar na frente. Os textos evitam as grandes reviravoltas da trilogia, então dá para jogar mesmo sem ter visto os filmes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você precisa sair de um planeta às pressas. Qual é o plano?",
+      "answers": [
+        { "id": "a1", "label": "Pego a nave mais rápida e confio no improviso.", "outcomeWeights": { "han": 2 } },
+        { "id": "a2", "label": "Organizo a fuga de todo mundo, não só a minha.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a3", "label": "Sigo a intuição, mesmo sem entender direito por quê.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a4", "label": "Já tinha consertado a nave antes de alguém pedir.", "outcomeWeights": { "r2d2": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como você reage a uma ordem que acha errada?",
+      "answers": [
+        { "id": "a1", "label": "Discordo na cara, com argumentos e sem medo.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a2", "label": "Faço do meu jeito e explico depois, se der.", "outcomeWeights": { "han": 2 } },
+        { "id": "a3", "label": "Cumpro. A hierarquia existe por um motivo.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a4", "label": "Pergunto o que está por trás dela antes de decidir.", "outcomeWeights": { "yoda": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual destes lugares da galáxia tem a sua cara?",
+      "answers": [
+        { "id": "a1", "label": "Um deserto com dois sóis, onde sonho com algo maior.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a2", "label": "Um pântano escondido, longe de todo o barulho.", "outcomeWeights": { "yoda": 2 } },
+        { "id": "a3", "label": "Uma estação espacial imponente e organizada.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a4", "label": "A oficina de uma nave, cheia de peças e fios.", "outcomeWeights": { "r2d2": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Num grupo, qual é o seu papel?",
+      "answers": [
+        { "id": "a1", "label": "Quem lidera e não deixa ninguém desistir.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a2", "label": "Quem aconselha, de preferência com poucas palavras.", "outcomeWeights": { "yoda": 2 } },
+        { "id": "a3", "label": "Quem resolve o problema sem chamar atenção.", "outcomeWeights": { "r2d2": 2 } },
+        { "id": "a4", "label": "Quem impõe respeito só de entrar na sala.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a5", "label": "Quem topa o risco que ninguém mais quer.", "outcomeWeights": { "han": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O que você leva para uma missão perigosa?",
+      "answers": [
+        { "id": "a1", "label": "Um blaster e o melhor amigo.", "outcomeWeights": { "han": 2 } },
+        { "id": "a2", "label": "O sabre de luz que era do meu pai.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a3", "label": "Um plano e uma mensagem escondida, caso tudo dê errado.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a4", "label": "Ferramentas. Muitas ferramentas.", "outcomeWeights": { "r2d2": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que mais te motiva?",
+      "answers": [
+        { "id": "a1", "label": "Descobrir quem eu sou de verdade.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a2", "label": "Ordem e controle sobre o que me cerca.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a3", "label": "Liberdade e, de preferência, uma boa recompensa.", "outcomeWeights": { "han": 2 } },
+        { "id": "a4", "label": "Ver os outros crescerem com o que eu ensino.", "outcomeWeights": { "yoda": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Que defeito você reconhece em si mesmo?",
+      "answers": [
+        { "id": "a1", "label": "Impaciência: quero tudo para ontem.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a2", "label": "Orgulho demais para admitir que me importo.", "outcomeWeights": { "han": 2 } },
+        { "id": "a3", "label": "Rigidez, quando acho que estou certo.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a4", "label": "Teimosia, porque sei que dou conta.", "outcomeWeights": { "r2d2": 2 } },
+        { "id": "a5", "label": "Dificuldade de pedir ajuda.", "outcomeWeights": { "leia": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Como você lida com o fracasso?",
+      "answers": [
+        { "id": "a1", "label": "Trato como lição. Faz parte do caminho.", "outcomeWeights": { "yoda": 2 } },
+        { "id": "a2", "label": "Levanto rápido e volto para a luta.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a3", "label": "Fico remoendo, mas tento de novo.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a4", "label": "Não aceito. Fracassar não é opção.", "outcomeWeights": { "vader": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que os amigos mais valorizam em você?",
+      "answers": [
+        { "id": "a1", "label": "O humor e o jeito de sair de qualquer enrascada.", "outcomeWeights": { "han": 2 } },
+        { "id": "a2", "label": "A coragem e a firmeza de princípios.", "outcomeWeights": { "leia": 2 } },
+        { "id": "a3", "label": "A paciência e os bons conselhos.", "outcomeWeights": { "yoda": 2 } },
+        { "id": "a4", "label": "A lealdade, mesmo sem muitas palavras.", "outcomeWeights": { "r2d2": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina mais com você?",
+      "answers": [
+        { "id": "a1", "label": "Meu lugar é lá fora, longe de onde eu cresci.", "outcomeWeights": { "luke": 2 } },
+        { "id": "a2", "label": "Quem manda aqui sou eu.", "outcomeWeights": { "vader": 2 } },
+        { "id": "a3", "label": "Deixa comigo, eu dou um jeito.", "outcomeWeights": { "r2d2": 2 } },
+        { "id": "a4", "label": "Calma: a pressa é inimiga do aprendizado.", "outcomeWeights": { "yoda": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "han",
+      "title": "Han Solo",
+      "description": "Han Solo pilota a Millennium Falcon, a nave que ele garante ser a mais rápida da galáxia. Contrabandista de pouca paciência com regras, só aceita levar Luke e Obi-Wan por causa do pagamento. Ao lado do copiloto Chewbacca, vive de improviso, de dívidas e de manobras arriscadas, e acaba se envolvendo com a Rebelião quase sem querer.\n\nVocê é independente, debochado e bom em sair de enrascadas. Confia mais no instinto do que em planos, não suporta ser preso a regras e tem um charme que desarma até quem chega desconfiado. Por trás da pose de quem só pensa em si existe alguém que se importa bem mais do que admite.\n\nO orgulho é o que mais atrapalha Han, e talvez você também. Ele demora a admitir que se importa e prefere uma piada a uma declaração sincera. Experimente, esta semana, dizer a alguém com todas as letras o quanto valoriza essa pessoa, sem ironia. Você não perde a pose; só ganha um aliado que sabe onde está pisando."
+    },
+    {
+      "key": "leia",
+      "title": "Princesa Leia",
+      "description": "A Princesa Leia Organa é senadora e uma das líderes da Aliança Rebelde. No primeiro filme, esconde os planos da Estrela da Morte dentro de R2-D2 e grava um pedido de socorro que muda o destino de todos. Mesmo capturada, não entrega nada ao Império e, quando os heróis chegam para resgatá-la, é ela quem assume o comando da fuga.\n\nFirmeza e inteligência são as suas armas, e intimidar você é tarefa difícil. Você luta pelo que acredita, organiza as pessoas em torno de um objetivo e não espera permissão para agir quando algo precisa ser feito. Fala o que pensa e inspira os outros justamente porque não recua.\n\nQuem carrega uma causa nas costas pode esquecer de cuidar de si. Leia raramente se permite mostrar cansaço ou medo, porque sente que todos dependem dela. Separe um tempo, mesmo curto, para descansar sem culpa e deixar outra pessoa decidir por um momento. Liderar bem também é confiar que o grupo segura as pontas."
+    },
+    {
+      "key": "luke",
+      "title": "Luke Skywalker",
+      "description": "Luke Skywalker cresceu numa fazenda de umidade no planeta desértico Tatooine, olhando os dois sóis e sonhando com aventuras. Quando dois droides com uma mensagem secreta aparecem na fazenda dos tios, ele encontra Obi-Wan Kenobi, descobre a Força e começa a se tornar um Jedi.\n\nVocê é idealista, corajoso e movido pela esperança. Acredita no melhor das pessoas e tem uma intuição forte que costuma apontar o caminho certo. Sua trajetória é de descoberta: cada desafio mostra um pouco mais de quem você é, e a vontade de ir além vira força real.\n\nA impaciência é a pedra no caminho. Você quer partir antes da hora, larga o treino pela metade e se frustra quando as coisas não acontecem rápido. Se você se reconhece nisso, escolha um aprendizado longo, como um instrumento, um idioma ou um esporte, e se comprometa com ele por um período inteiro sem cobrar resultados. A Força, como quase tudo, cresce devagar."
+    },
+    {
+      "key": "vader",
+      "title": "Darth Vader",
+      "description": "Darth Vader é o Lorde Sith a serviço do Imperador e o rosto mais temido do Império Galáctico. A armadura negra, a respiração mecânica inconfundível e o domínio da Força, que muitas vezes dispensa armas, tornam sua presença impossível de ignorar. O tema que o acompanha desde O Império Contra-Ataca, a Marcha Imperial de John Williams, virou uma das músicas mais reconhecíveis do cinema.\n\nPresença, disciplina e determinação que não aceita meio-termo: é isso que vocês dividem. Você gosta de ordem, de controle e de resultados, e as pessoas percebem a sua força antes mesmo de você abrir a boca. Leva a sério cada compromisso e é leal a quem escolheu seguir.\n\nControle demais, porém, vira prisão. Vader não admite falhas, nem as próprias nem as dos outros, e isso o deixa cada vez mais isolado dentro da armadura. Experimente baixar a guarda numa situação de baixo risco: peça ajuda, admita uma dúvida, aceite um plano que não é seu. Quem lidera com firmeza continua respeitado depois de admitir que não sabe tudo."
+    },
+    {
+      "key": "yoda",
+      "title": "Yoda",
+      "description": "Yoda é um mestre Jedi de vários séculos de vida, escondido no pântano de Dagobah quando Luke o encontra em O Império Contra-Ataca, de 1980. Pequeno e verde, de fala com frases invertidas, parece um ermitão excêntrico, mas é um dos maiores conhecedores da Força que a galáxia já teve.\n\nVocê prefere ensinar a mandar. Paciência, observação e sabedoria marcam o seu jeito, e você faz perguntas que levam os outros a pensar. Sabe que nem toda vitória vem da força bruta. As pessoas procuram você para conselhos e costumam sair com mais perguntas do que respostas, o que muitas vezes é exatamente o que precisavam.\n\nSabedoria também pode virar distância. Yoda se afastou do mundo depois de grandes perdas, e quem é muito reflexivo às vezes observa demais e participa de menos. Escolha uma causa ou um grupo em que você possa estar presente de verdade, não só como conselheiro. Fazer, como ele mesmo diria, vale mais do que apenas tentar."
+    },
+    {
+      "key": "r2d2",
+      "title": "R2-D2",
+      "description": "R2-D2 é um pequeno droide astromecânico que só se comunica por bipes e assobios, mas carrega a mensagem de Leia e os planos da Estrela da Morte pela galáxia inteira. Conserta naves no meio das batalhas, abre portas trancadas e foge de perigos com uma coragem desproporcional ao tamanho. Sem falar uma única palavra humana, conquistou gerações de fãs.\n\nEngenhoso e leal, você é essencial mesmo quando ninguém percebe. Resolve problemas na prática, aparece quando os amigos precisam e prova que atitudes falam mais alto que discursos. Tem uma teimosia simpática: quando decide cumprir uma missão, nada te faz desistir.\n\nO risco de quem trabalha nos bastidores é não ser compreendido. R2-D2 sabe exatamente o que está fazendo, mas quase ninguém entende os seus bipes, e muitas vezes ele leva bronca por isso. Explique mais o seu raciocínio para as pessoas ao redor, mesmo quando parecer óbvio para você. Suas soluções ficam melhores quando os outros conseguem acompanhar."
+    }
+  ]
+}

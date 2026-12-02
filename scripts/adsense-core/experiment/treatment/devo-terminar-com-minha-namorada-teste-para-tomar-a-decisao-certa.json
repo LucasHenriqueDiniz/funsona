@@ -1,0 +1,134 @@
+{
+  "slug": "devo-terminar-com-minha-namorada-teste-para-tomar-a-decisao-certa",
+  "title": "Devo terminar com a minha namorada? Um teste para pensar antes de decidir",
+  "description": "Ciúme, apoio, carinho e planos: dez perguntas mostram em que ponto o namoro está e ajudam você a decidir com mais calma se vale continuar.",
+  "intro_content": {
+    "context": "A dúvida sobre terminar um namoro costuma vir misturada com culpa, saudade e medo de errar. Este teste reúne perguntas sobre apoio, conversa, ciúme e planos para ajudar você a enxergar o momento da relação com mais clareza. Ele serve para pensar e não substitui uma conversa com ela ou com um profissional.",
+    "what_youll_learn": "Você recebe um de quatro resultados, que vão de uma relação com chão firme a sinais de que o ciclo está terminando. Cada um explica o que as respostas sugerem, como conduzir os próximos passos e quando vale buscar apoio de fora, inclusive em serviços gratuitos.",
+    "how_scoring_works": "São dez perguntas com quatro respostas cada. Cada resposta soma pontos para um dos resultados, e aparece o que acumular mais no fim. Algumas perguntas olham para o seu próprio comportamento, como o ciúme. Pense no padrão dos últimos meses, e não numa briga isolada."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quando algo bom acontece com você, para quem conta primeiro?",
+      "answers": [
+        { "id": "a1", "label": "Para ela, sem pensar duas vezes.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Para ela, mas fico na dúvida se vai se interessar.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Depende do dia; às vezes prefiro contar para outra pessoa.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Para qualquer pessoa, menos para ela.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como vocês decidem coisas do casal, como programas, dinheiro e tempo com amigos?",
+      "answers": [
+        { "id": "a1", "label": "Conversamos e cada um cede um pouco.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Uma pessoa costuma decidir, e a outra vai junto sem reclamar.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Cada um cuida da própria vida e quase não fazemos nada juntos.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Quase tudo vira briga, ou uma pessoa decide tudo sozinha.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como o ciúme aparece na relação?",
+      "answers": [
+        { "id": "a1", "label": "Aparece pouco, e a gente conversa sobre ele sem drama.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Eu sinto, mas guardo para mim.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Sinto bastante e já tive vontade de olhar o celular dela.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Um de nós controla com quem o outro fala e aonde vai.", "outcomeWeights": { "despedida": 3 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como as discussões costumam terminar?",
+      "answers": [
+        { "id": "a1", "label": "Com um pedido de desculpas e o assunto resolvido.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Cada um vai para um canto e o assunto morre sem solução.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "A mesma discussão volta poucos dias depois.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Com gritos, ameaças ou dias de silêncio.", "outcomeWeights": { "despedida": 3 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Ela apoia seus planos pessoais, como estudo, trabalho ou hobbies?",
+      "answers": [
+        { "id": "a1", "label": "Apoia e comemora junto.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Apoia, mas sinto falta de mais interesse.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Parece indiferente.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Diminui, critica ou atrapalha.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Quando imagina vocês dois daqui a dois anos, o que vê?",
+      "answers": [
+        { "id": "a1", "label": "Uma vida que eu quero, com ela.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Não sei, porque nunca conversamos sobre isso.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Planos diferentes, que não parecem caber juntos.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Não consigo me imaginar com ela.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como anda o carinho entre vocês?",
+      "answers": [
+        { "id": "a1", "label": "Presente, do jeito que funciona para os dois.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Diminuiu, e nenhum dos dois toca no assunto.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Vai e volta, conforme a fase.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Sumiu, ou virou cobrança.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você consegue falar com ela sobre o que te incomoda?",
+      "answers": [
+        { "id": "a1", "label": "Consigo, e ela escuta.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Consigo, mas adio até não aguentar mais.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Já falei várias vezes, e nada muda.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Não, porque tenho medo da reação.", "outcomeWeights": { "despedida": 3 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Como você fica nos dias em que vocês não se veem?",
+      "answers": [
+        { "id": "a1", "label": "Com saudade, mas em paz com a minha vida.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Com saudade e inseguranças que não comento.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Às vezes com alívio, às vezes com saudade.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Mais leve do que quando estamos juntos.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se uma amiga vivesse exatamente a sua relação, o que você diria a ela?",
+      "answers": [
+        { "id": "a1", "label": "Que tem sorte e deve cuidar disso.", "outcomeWeights": { "firme": 2 } },
+        { "id": "a2", "label": "Que está na hora de uma conversa franca.", "outcomeWeights": { "conversa": 2 } },
+        { "id": "a3", "label": "Que precisa pensar com calma no que quer.", "outcomeWeights": { "encruzilhada": 2 } },
+        { "id": "a4", "label": "Que merece algo melhor.", "outcomeWeights": { "despedida": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "firme",
+      "title": "A relação tem chão firme",
+      "description": "Pelo que você respondeu, vocês têm o que sustenta uma relação ao longo do tempo: conversa possível, apoio mútuo e vontade de estar junto. Os planos de cada um cabem na vida do outro, as discussões terminam em acordo e o carinho tem espaço no dia a dia. Problemas existem, como em qualquer casal, mas não parecem tocar no essencial.\n\nMesmo assim, se a vontade de terminar aparece, vale olhar para dentro antes de olhar para ela. Ciúme sem motivo concreto, medo de se prender ou comparação com casais perfeitos das redes sociais costumam dizer mais sobre quem sente do que sobre a relação. Uma pergunta ajuda: o que exatamente ficaria melhor na sua vida se o namoro acabasse amanhã? Se a resposta não vier clara, a dúvida talvez seja sua, e não do casal.\n\nRelações estáveis também pedem manutenção. Reservem tempo para programas novos, conversem sobre o futuro com curiosidade e mantenham amizades e interesses próprios. Uma ressalva importante: se você percebeu medo, ameaça ou controle em algum momento, isso pesa mais do que todas as outras respostas juntas. Nesse caso, fale com alguém de confiança e, numa emergência, ligue 190."
+    },
+    {
+      "key": "conversa",
+      "title": "Falta uma conversa franca",
+      "description": "Suas respostas desenham uma relação com afeto, mas com muita coisa guardada: incômodos que você adia, inseguranças que não comenta e carinho que diminuiu sem que ninguém tocasse no assunto. Nada disso, sozinho, indica que acabou. Indica que o namoro está funcionando no silêncio, e o silêncio costuma cobrar juros.\n\nAntes de decidir qualquer coisa, experimente dizer o que você sente. Prepare a conversa: pense em poucos pontos concretos, escolha um momento sem pressa e fale do seu lado da história, por exemplo: tenho sentido falta de a gente falar sobre o futuro. Depois, escute com a mesma atenção que gostaria de receber. Se você tem medo da reação dela, ou se já houve ameaça, não comece por uma conversa a sós. Fale antes com alguém de confiança e, numa emergência, ligue 190.\n\nConversar uma vez raramente resolve tudo, mas mostra se existe disposição dos dois lados. Se houver, escolham uma única coisa para mudar primeiro e voltem ao assunto daqui a um mês, em vez de prometer mudanças demais de uma vez. Se você perceber que não consegue se abrir de jeito nenhum, vale entender o motivo, com um psicólogo se possível: a dificuldade pode ser sua, dela ou da dinâmica que vocês criaram juntos."
+    },
+    {
+      "key": "encruzilhada",
+      "title": "Você está numa encruzilhada",
+      "description": "Pelas suas respostas, a relação vive de altos e baixos: as mesmas discussões voltam, os planos de cada um parecem apontar para lados diferentes e há dias em que a distância traz alívio. Isso não é um veredito, mas é um sinal de que algo importante está desalinhado, e de que você já percebeu.\n\nUma encruzilhada pede clareza, não pressa. Durante algumas semanas, anote como você se sente depois de cada encontro e quais assuntos se repetem. Separe o que é negociável, como rotina e programas, do que toca em valores, como fidelidade, filhos, religião ou a cidade onde cada um quer viver. Diferenças de rotina se ajustam; diferenças de valores costumam voltar sempre.\n\nRepare também no seu próprio comportamento. Se você notou ciúme forte, vontade de vigiar ou de controlar, isso merece atenção, continue ou não na relação, e um psicólogo pode ajudar a entender de onde vem. Se em algum momento houve ameaça ou você sente medo, a prioridade deixa de ser decidir e passa a ser se proteger: fale com alguém de confiança e, numa emergência, ligue 190. Escolha um prazo para reavaliar, para não viver indefinidamente no meio do caminho."
+    },
+    {
+      "key": "despedida",
+      "title": "Os sinais apontam para o fim",
+      "description": "O retrato que aparece nas suas respostas é o de uma relação que hoje pesa mais do que acolhe. Sentir mais leveza longe dela, não conseguir se imaginar num futuro a dois, ver seus planos sendo diminuídos ou ter medo de falar o que pensa são sinais sérios. Eles dizem menos sobre quem tem culpa e mais sobre o quanto esse namoro está fazendo bem a você.\n\nSua segurança vem antes de tudo. Se existe medo, ameaça, controle do seu dinheiro, do seu celular ou de quem você encontra, ou qualquer agressão, não termine numa conversa a sós, e você não precisa resolver isso sozinho. Numa emergência, ligue 190. O Centro de Valorização da Vida atende de graça pelo 188, e a Central de Atendimento à Mulher, no 180, também é gratuita. A Lei Maria da Penha protege mulheres inclusive quando a agressão vem de outra mulher. Se, relendo as perguntas, você percebeu que quem controla ou ameaça é você, procure um psicólogo; pelo SUS, a porta de entrada é a Unidade Básica de Saúde.\n\nFora de situações de risco, terminar continua difícil mesmo quando é a escolha certa. Organize antes o que for prático, como moradia, contas e objetos em comum, e avise pessoas próximas. Na conversa, vá direto ao ponto, sem humilhar ninguém. Nos dias seguintes, é normal sentir saudade e dúvida ao mesmo tempo, e isso não significa que a decisão estava errada."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-my-hero-academia",
+  "title": "Qual estudante da Classe 1-A de My Hero Academia combina com você?",
+  "description": "Izuku, Bakugo, Todoroki, Uraraka, Iida, Tsuyu ou Kirishima: qual estudante da Classe 1-A combina com o seu jeito de treinar, seguir regras e fazer amigos?",
+  "intro_content": {
+    "context": "My Hero Academia é um mangá de Kōhei Horikoshi se passa num mundo em que quase todo mundo nasce com um poder, a Individualidade. A história acompanha a Classe 1-A da U.A., escola que forma heróis. Este quiz é de fãs e não tem nenhum vínculo oficial com a obra.",
+    "what_youll_learn": "Você descobre qual dos sete estudantes combina com você, como funciona a Individualidade dele, o que o move dentro da escola e o que vocês têm em comum. Também recebe o ponto fraco desse temperamento e uma sugestão prática para lidar com ele.",
+    "how_scoring_works": "São dez perguntas sobre treino, regras, derrotas e amizade. Cada resposta soma pontos para um ou dois estudantes, e vence quem tiver mais pontos. Os textos se limitam às duas primeiras temporadas do anime, sem spoilers dos arcos seguintes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Primeiro dia na U.A.: o que você faz?",
+      "answers": [
+        { "id": "a1", "label": "Anoto tudo sobre os colegas num caderno, para entender cada poder.", "outcomeWeights": { "izuku": 2, "iida": 1 } },
+        { "id": "a2", "label": "Deixo claro logo de cara que vou ser o número um.", "outcomeWeights": { "bakugo": 2, "kirishima": 1 } },
+        { "id": "a3", "label": "Fico na minha. Vim treinar, não fazer amigos.", "outcomeWeights": { "todoroki": 2, "tsuyu": 1 } },
+        { "id": "a4", "label": "Puxo conversa com quem parece perdido.", "outcomeWeights": { "uraraka": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como você encara as regras da escola?",
+      "answers": [
+        { "id": "a1", "label": "Sigo à risca e lembro os outros de seguir também.", "outcomeWeights": { "iida": 2 } },
+        { "id": "a2", "label": "Sigo, mas digo com franqueza quando uma regra não faz sentido.", "outcomeWeights": { "tsuyu": 2, "todoroki": 1 } },
+        { "id": "a3", "label": "Respeito, mas se um amigo precisar de mim, ele vem antes.", "outcomeWeights": { "kirishima": 2, "bakugo": 1 } },
+        { "id": "a4", "label": "Sigo, até o dia em que salvar alguém exigir o contrário.", "outcomeWeights": { "izuku": 2, "uraraka": 1 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Num treino em dupla, que parceiro você seria?",
+      "answers": [
+        { "id": "a1", "label": "O que quer resolver tudo sozinho e mais rápido.", "outcomeWeights": { "bakugo": 2, "kirishima": 1 } },
+        { "id": "a2", "label": "O que fala pouco e resolve com uma jogada certeira.", "outcomeWeights": { "todoroki": 2, "tsuyu": 1 } },
+        { "id": "a3", "label": "O que anima a dupla e se recusa a desistir.", "outcomeWeights": { "uraraka": 2, "izuku": 1 } },
+        { "id": "a4", "label": "O que organiza o plano e marca o tempo.", "outcomeWeights": { "iida": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual destes poderes você escolheria?",
+      "answers": [
+        { "id": "a1", "label": "Os de um sapo: pulos enormes, nado e língua comprida.", "outcomeWeights": { "tsuyu": 2, "todoroki": 1 } },
+        { "id": "a2", "label": "Endurecer o corpo como pedra para proteger os outros.", "outcomeWeights": { "kirishima": 2, "uraraka": 1 } },
+        { "id": "a3", "label": "Uma força enorme que ainda não sei controlar.", "outcomeWeights": { "izuku": 2, "iida": 1 } },
+        { "id": "a4", "label": "Explosões nas mãos, barulhentas e devastadoras.", "outcomeWeights": { "bakugo": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O que motiva você a ser herói?",
+      "answers": [
+        { "id": "a1", "label": "Provar que o meu caminho é meu, e não o que esperam de mim.", "outcomeWeights": { "todoroki": 2, "bakugo": 1 } },
+        { "id": "a2", "label": "Dar uma vida mais tranquila para a minha família.", "outcomeWeights": { "uraraka": 2, "kirishima": 1 } },
+        { "id": "a3", "label": "Honrar o exemplo de alguém que admiro muito.", "outcomeWeights": { "iida": 2, "izuku": 1 } },
+        { "id": "a4", "label": "Ajudar as pessoas de forma prática, sem drama.", "outcomeWeights": { "tsuyu": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Você perdeu uma luta importante. E agora?",
+      "answers": [
+        { "id": "a1", "label": "Admito a derrota, levanto e treino mais.", "outcomeWeights": { "kirishima": 2, "uraraka": 1 } },
+        { "id": "a2", "label": "Analiso cada erro no meu caderno.", "outcomeWeights": { "izuku": 2, "iida": 1 } },
+        { "id": "a3", "label": "Fico com raiva, mas uso isso para voltar mais forte.", "outcomeWeights": { "bakugo": 2 } },
+        { "id": "a4", "label": "Fico em silêncio, pensando no que eu estava evitando.", "outcomeWeights": { "todoroki": 2, "tsuyu": 1 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "O que os colegas mais notam em você?",
+      "answers": [
+        { "id": "a1", "label": "Alegria, franqueza e uma força maior do que parece.", "outcomeWeights": { "uraraka": 2, "izuku": 1 } },
+        { "id": "a2", "label": "Responsabilidade e muitos gestos com as mãos.", "outcomeWeights": { "iida": 2 } },
+        { "id": "a3", "label": "Calma e uma palavra que sempre se cumpre.", "outcomeWeights": { "tsuyu": 2, "todoroki": 1 } },
+        { "id": "a4", "label": "Lealdade, energia e amizade para a vida toda.", "outcomeWeights": { "kirishima": 2, "bakugo": 1 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Um vilão invade o treino. Qual é a sua primeira reação?",
+      "answers": [
+        { "id": "a1", "label": "Penso numa estratégia em segundos, mesmo que custe caro para mim.", "outcomeWeights": { "izuku": 2, "iida": 1 } },
+        { "id": "a2", "label": "Parto para cima antes de qualquer um.", "outcomeWeights": { "bakugo": 2, "kirishima": 1 } },
+        { "id": "a3", "label": "Congelo o caminho e isolo o perigo.", "outcomeWeights": { "todoroki": 2, "tsuyu": 1 } },
+        { "id": "a4", "label": "Tiro os colegas feridos de perto, flutuando se for preciso.", "outcomeWeights": { "uraraka": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual hábito é mais a sua cara?",
+      "answers": [
+        { "id": "a1", "label": "Organizar a agenda da semana inteira.", "outcomeWeights": { "iida": 2 } },
+        { "id": "a2", "label": "Cuidar de irmãos ou de quem é mais novo.", "outcomeWeights": { "tsuyu": 2, "todoroki": 1 } },
+        { "id": "a3", "label": "Treinar com os amigos e terminar no lanche.", "outcomeWeights": { "kirishima": 2, "uraraka": 1 } },
+        { "id": "a4", "label": "Colecionar tudo sobre o meu ídolo.", "outcomeWeights": { "izuku": 2 } },
+        { "id": "a5", "label": "Querer ganhar até em jogo de tabuleiro.", "outcomeWeights": { "bakugo": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Que defeito você precisa vigiar?",
+      "answers": [
+        { "id": "a1", "label": "Me fechar e afastar quem tenta ajudar.", "outcomeWeights": { "todoroki": 2 } },
+        { "id": "a2", "label": "Esconder o que sinto para não preocupar ninguém.", "outcomeWeights": { "uraraka": 2, "izuku": 1 } },
+        { "id": "a3", "label": "Rigidez com regras, inclusive comigo.", "outcomeWeights": { "iida": 2 } },
+        { "id": "a4", "label": "Falar a verdade sem medir o momento.", "outcomeWeights": { "tsuyu": 2 } },
+        { "id": "a5", "label": "Ir com tudo sem medir o risco.", "outcomeWeights": { "kirishima": 2, "bakugo": 1 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "izuku",
+      "title": "Izuku Midoriya",
+      "description": "Izuku Midoriya nasceu sem Individualidade num mundo em que quase todo mundo tem um poder, e mesmo assim nunca deixou de querer ser herói. All Might passa a ele o One For All, uma força que, no começo, quebra seus ossos sempre que ele a usa no máximo. Na prova de admissão da U.A., não marca pontos derrubando robôs, mas entra pelos pontos de resgate que ganha ao salvar uma colega.\n\nSeu jeito tem muito dele: você estuda tudo, anota, compara e pensa em voz alta. Ajuda os outros por instinto, antes de calcular o risco, e transforma insegurança em esforço. Até o nome de herói dele, Deku, nasceu de um apelido maldoso que Uraraka virou do avesso, de inútil para alguém que consegue.\n\nO preço desse jeito aparece no corpo. Izuku se machuca para salvar os outros e esquece que ele também conta, e você pode fazer o mesmo com o tempo, o sono e a energia. Na próxima vez em que for se sacrificar por alguém, pergunte se existe um jeito de ajudar sem se quebrar no processo."
+    },
+    {
+      "key": "bakugo",
+      "title": "Katsuki Bakugo",
+      "description": "A Individualidade de Katsuki Bakugo, Explosão, faz suas mãos suarem uma substância parecida com nitroglicerina, que ele detona quando quer. Amigo de infância e rival de Izuku, sempre olhou o colega de cima, convencido de que nasceu para ser o número um. Na U.A., cumpre parte da promessa: fica em primeiro na prova de admissão e vence o Festival Esportivo do primeiro ano.\n\nVocê divide com ele uma ambição sem freio. Gosta de competir, odeia perder e se cobra mais do que qualquer professor cobraria. Por trás do estouro existe alguém que estuda, treina e leva cada desafio a sério, e que só fica satisfeito quando vence do jeito certo, contra um adversário que dá tudo de si.\n\nO orgulho é o pavio curto desse temperamento. Bakugo afasta quem chega perto e confunde pedir ajuda com fraqueza, e isso custa caro a ele mais de uma vez. Experimente reconhecer em voz alta, esta semana, algo que alguém fez melhor do que você. Chegar ao topo fica mais fácil quando você não precisa subir sozinho."
+    },
+    {
+      "key": "todoroki",
+      "title": "Shoto Todoroki",
+      "description": "Filho de Endeavor, o segundo herói mais famoso do Japão, Shoto Todoroki tem uma Individualidade dupla: gelo pelo lado direito do corpo e fogo pelo esquerdo. Entra na U.A. por recomendação e, no começo, recusa-se a usar o fogo, para não dar ao pai a satisfação de ver o plano traçado para o filho se cumprir. Só na luta contra Izuku, no Festival Esportivo, volta a acender a chama.\n\nVocê também guarda muita coisa em silêncio. Tem talento, fala pouco e passa uma impressão de frieza à primeira vista, mas quem vai além da superfície encontra lealdade e sensibilidade. Prefere resolver com uma jogada certeira a fazer barulho, e demora a confiar, porque aprendeu cedo a se proteger.\n\nRecusar metade de si mesmo, porém, é deixar o passado decidir. Todoroki só cresce quando entende que o fogo é dele, e não do pai. Se alguma parte sua ficou guardada por causa da opinião de alguém, experimente usá-la num lugar seguro, com gente de confiança. Quem você é não pertence a quem tentou te moldar."
+    },
+    {
+      "key": "uraraka",
+      "title": "Ochaco Uraraka",
+      "description": "Com a Individualidade Gravidade Zero, Ochaco Uraraka faz qualquer coisa flutuar ao tocá-la com as pontas dos dedos, mas enjoa quando exagera. Seu motivo para ser heroína é bem concreto: ganhar dinheiro para dar uma vida mais tranquila aos pais. No Festival Esportivo, enfrenta Bakugo sem recuar e sai da luta respeitada pela escola inteira. O nome de heroína que escolhe é Uravity.\n\nLeveza por fora, determinação por dentro. Você faz amizade com facilidade, anima o grupo e não tem vergonha de dizer o que quer da vida. Quando decide algo, encara até adversários que parecem imbatíveis e transforma medo em plano.\n\nEsconder a própria preocupação para não pesar nos outros é o hábito a vigiar. Uraraka sorri enquanto carrega o sonho da família nas costas, e você talvez faça parecido. Conte a alguém próximo uma preocupação que vem guardando. Dividir o peso não diminui a sua força, e quem admira você vai querer ajudar."
+    },
+    {
+      "key": "iida",
+      "title": "Tenya Iida",
+      "description": "Tenya Iida tem a Individualidade Motor, que coloca motores nas panturrilhas e o faz correr em velocidade absurda, abastecido com suco de laranja. Representante da turma, é formal, certinho e famoso pelos gestos de mão quando explica qualquer coisa. Sua grande referência é o irmão mais velho, o herói profissional Ingenium.\n\nO senso de dever é o que vocês têm em comum. Você gosta de regras claras, de organização e de fazer as coisas como devem ser feitas, e se sente responsável pelo grupo mesmo quando ninguém pediu. Pode parecer exagerado à primeira vista, mas é justamente essa seriedade que faz as pessoas confiarem em você.\n\nA rigidez guarda um risco que Iida conhece bem: quando algo atinge quem ama, a disciplina dá lugar à vontade de resolver tudo sozinho, e do jeito errado. Se sentir esse impulso, chame alguém de confiança antes de agir. Regras servem para proteger pessoas, inclusive você."
+    },
+    {
+      "key": "tsuyu",
+      "title": "Tsuyu Asui",
+      "description": "A Individualidade Sapo dá a Tsuyu Asui tudo o que um sapo faz: pulos enormes, língua comprida e muita habilidade na água. Calma e direta, ela fala o que pensa sem rodeios, pede que os amigos a chamem de Tsu e ajudou a criar os irmãos mais novos. Quando vilões invadem um treino, é ela quem tira Izuku da água sem perder a cabeça. Seu nome de heroína é Froppy.\n\nHá em você a mesma calma prática. Você não faz drama, resolve o que precisa ser resolvido e é a pessoa a quem os amigos recorrem quando querem uma opinião honesta. Cuida dos outros sem alarde e tem uma maturidade que às vezes surpreende até quem é mais velho.\n\nFranqueza sem cuidado, no entanto, pode machucar. Quem fala a verdade com a calma de Tsuyu acerta quase sempre no conteúdo, mas nem sempre no momento. Antes de dizer algo difícil, pergunte-se se a pessoa está pronta para ouvir agora."
+    },
+    {
+      "key": "kirishima",
+      "title": "Eijiro Kirishima",
+      "description": "A Individualidade de Eijiro Kirishima, Endurecimento, deixa o corpo duro e cheio de arestas, como pedra, o que é ideal para proteger os colegas na linha de frente. Ele escolheu o nome de herói Red Riot em homenagem ao ídolo de infância, Crimson Riot, e ficou em segundo lugar na prova de admissão.\n\nA lealdade vem antes de tudo para você. Tem energia de sobra, generosidade e facilidade para fazer amizade com todo mundo, e defende os amigos com unhas e dentes. Acredita que ser um bom colega vale tanto quanto ter um poder chamativo, e age com coragem e caráter.\n\nCoragem sem freio é o risco desse jeito. Kirishima se joga na frente de qualquer ameaça e nem sempre mede o tamanho do perigo. Antes da próxima decisão arriscada, pergunte a alguém de confiança o que essa pessoa faria no seu lugar. Proteger os outros inclui chegar em segurança ao fim do dia."
+    }
+  ]
+}

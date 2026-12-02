@@ -1,0 +1,406 @@
+{
+  "slug": "avalie-estas-10-declaracoes-e-nos-revelaremos-quem-voce-seria-em-um-mundo-de-fantasia",
+  "title": "Avalie 10 frases e descubra quem você seria num mundo de fantasia",
+  "description": "Diga o quanto concorda com dez frases sobre tempo, trabalho, lealdade e prazer para saber a qual povo de fantasia você pertenceria.",
+  "intro_content": {
+    "context": "Elfos, anões, orcs, halflings e dragões atravessam a literatura e os jogos de RPG há muito tempo. Cada povo vive de um jeito: uns pensam em séculos, outros em ferramentas, outros na próxima refeição. Você responde a dez frases e vê qual deles se parece mais com o seu modo de viver.",
+    "what_youll_learn": "O resultado mostra se você seria elfo, anão, humano, orc, halfling ou dragão, como esse povo costuma aparecer nas histórias, as qualidades que vocês compartilham e o desafio típico dele, com uma sugestão para lidar com isso na vida real.",
+    "how_scoring_works": "Você avalia cada frase entre concordo totalmente e discordo totalmente. Cada resposta soma pontos para um ou dois povos, e vence o que acumular mais. Responda com a primeira reação, porque ela costuma ser a mais honesta."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Avalie: prefiro planejar pensando em décadas, e não em semanas.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Avalie: um trabalho feito com as próprias mãos vale mais que qualquer elogio.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "anao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Avalie: me adapto rápido a qualquer lugar ou situação nova.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "humano": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Avalie: a lealdade ao meu grupo vem antes de qualquer outra coisa.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "orc": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Avalie: pequenos prazeres, como uma boa refeição e um dia tranquilo, são o que mais importa.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "halfling": 1,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Avalie: gosto de ser respeitado e, em certa medida, temido.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "dragao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Avalie: a natureza e a beleza das coisas me emocionam com facilidade.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Avalie: prefiro resolver as coisas de forma direta, mesmo que seja na base da força.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "orc": 1,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Avalie: guardo tudo o que conquisto e tenho dificuldade de abrir mão.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "dragao": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 1,
+            "elfo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Avalie: mudar de ideia quando surge uma informação nova não me incomoda.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "humano": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 1,
+            "anao": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "elfo",
+      "title": "Elfo",
+      "description": "O elfo das histórias vive devagar, com a paciência de quem pensa em séculos. Como arquétipo, ele representa sabedoria de longo prazo, sensibilidade com a natureza e uma beleza que se nota com facilidade. Se você se reconhece nele, costuma planejar com antecedência, se emociona com um pôr do sol e prefere pensar bem antes de agir.\n\nNo cotidiano, isso aparece quando você guarda dinheiro para uma viagem que ainda vai acontecer, quando reserva um fim de semana para caminhar no parque ou quando lembra com carinho de detalhes que os outros já esqueceram. Em grupo, costuma ser quem traz o olhar mais atento.\n\nO desafio clássico do elfo é a distância. Pensar tanto no futuro pode fazer você deixar de viver o presente, e a sensibilidade pode virar isolamento quando ninguém parece entender. Escolha uma decisão pequena para a semana, algo que você possa concluir em poucos dias, e observe como se sente ao terminá-la. Compartilhar o que sente com alguém de confiança também ajuda a manter o encantamento vivo."
+    },
+    {
+      "key": "anao",
+      "title": "Anão",
+      "description": "O anão das histórias trabalha com as mãos e confia no que é feito com cuidado. Como arquétipo, ele fala de ofício, firmeza e lealdade a quem divide o trabalho de construção. Se você se parece com ele, valoriza o trabalho bem feito mais que os elogios e tende a desconfiar de atalhos.\n\nIsso aparece quando você revisa o próprio trabalho antes de entregar, quando conserta algo em vez de jogar fora ou quando passa horas aperfeiçoando um detalhe que ninguém vai notar. Costuma ser o amigo que aparece com a ferramenta certa e o conselho direto.\n\nO risco é a teimosia. Quando o seu jeito é o único jeito possível, até um bom plano vira um muro. Antes da próxima entrega, pergunte a alguém de fora se existe uma forma mais simples de fazer. Você não precisa abrir mão da qualidade; só precisa aceitar que outras mãos também constroem bem."
+    },
+    {
+      "key": "humano",
+      "title": "Humano",
+      "description": "O humano é, nas histórias, o povo que mais se adapta a terras e situações diferentes, porque não carrega uma tradição fixa para proteger. Como arquétipo, ele representa flexibilidade, ambição e a capacidade de aprender com quem chega. Se você se reconhece aqui, sente-se à vontade em lugares novos e consegue conversar com gente muito diferente de você.\n\nNa vida real, essa flexibilidade aparece quando você se adapta a um novo bairro em poucas semanas, quando aceita um projeto fora da sua área ou quando troca de ideia diante de um argumento melhor. Costuma ser o elo entre grupos que não se falam.\n\nO desafio do humano é se dispersar. Querer experimentar tudo pode deixar você sem raízes, e a adaptação pode virar falta de posição própria. Escolha uma coisa que você quer aprofundar neste mês e recuse, com gentileza, os convites que não cabem nela. Estar em todo lugar não é o mesmo que estar presente."
+    },
+    {
+      "key": "orc",
+      "title": "Orc",
+      "description": "O orc das histórias costuma ser retratado como guerreiro leal, mas, como arquétipo de personalidade, ele fala de pertencimento e de força para proteger o grupo. Se você se parece com ele, a lealdade vem antes de quase tudo, e você se mobiliza quando alguém da sua turma está em apuros.\n\nIsso aparece quando você segura a barra de um amigo em crise, quando assume uma tarefa difícil para que a equipe não precise fazê-la ou quando não aceita que alguém do grupo seja tratado com desprezo. Você é direto e não gosta de rodeios.\n\nO cuidado é que a lealdade pode virar fechamento. Quem está fora do círculo pode passar a ser visto como ameaça, e a franqueza pode magoar sem necessidade. Esta semana, escute alguém que pensa diferente de você sem interromper. Você pode manter a lealdade e ainda abrir espaço para gente nova entrar no grupo. Reconhecer a força dos outros também faz parte da liderança."
+    },
+    {
+      "key": "halfling",
+      "title": "Halfling",
+      "description": "O halfling das histórias é pequeno, caseiro e costuma ter mais apetite pela vida do que pela aventura. Como arquétipo, ele representa conforto, gratidão pelas coisas simples e a leveza de quem não precisa de muito para se sentir bem. Se você se reconhece aqui, valoriza uma refeição feita com calma, um dia sem pressa e a companhia de quem gosta.\n\nNa rotina, isso aparece quando você prepara um café com cuidado antes de começar o dia, quando recebe amigos em casa em vez de sair ou quando percebe que um passeio simples é o que mais te alegra. Costuma ser quem sabe onde fica o bom lugar para descansar.\n\nO desafio é o conforto virar acomodação. Deixar o que importa para depois pode fazer os sonhos ficarem parados por anos. Escolha um pequeno passo para fora da zona de conforto, como visitar um lugar novo perto de casa, e observe como esse passo muda o seu humor. Os prazeres simples continuam valendo, mesmo quando você também se permite sair."
+    },
+    {
+      "key": "dragao",
+      "title": "Dragão",
+      "description": "O dragão das histórias guarda tesouros, observa o mundo do alto e não se curva facilmente. Como arquétipo, ele representa poder, memória e o desejo de ser respeitado. Se você se reconhece nele, sabe o valor do que conquistou, tem dificuldade de abrir mão e aprecia quem demonstra admiração de verdade.\n\nIsso aparece quando você guarda objetos que contam a história da sua vida, quando recusa um acordo que parece desvantajoso ou quando precisa estar no comando de um projeto que considera seu. As pessoas costumam perceber a sua presença antes mesmo de você falar.\n\nO risco é o tesouro virar prisão. Acumular e controlar pode afastar quem gostaria de dividir a vida com você. Antes de recusar a próxima proposta, pergunte-se o que ganharia ao aceitá-la. Algumas posses valem mais quando são compartilhadas, e o respeito que você quer costuma crescer quando é oferecido, não exigido. Dividir uma parte do que você tem costuma trazer alegria também para você."
+    }
+  ]
+}

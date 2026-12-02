@@ -1,0 +1,428 @@
+{
+  "slug": "qual-personagem-de-saiki-k-voce-e",
+  "title": "Qual personagem de Saiki K. você é?",
+  "description": "Paranormal que quer sossego, aluna admirada, vidente, herói imaginário ou ex-encrenqueiro em busca de paz: veja quem você seria em Saiki K.",
+  "intro_content": {
+    "context": "Conhecida fora do Japão como The Disastrous Life of Saiki K., a série é uma comédia de Shūichi Asō publicada na revista Weekly Shōnen Jump. O anime adaptou a história e ganhou público à parte. Este quiz é independente e não tem ligação com a editora nem com os estúdios.",
+    "what_youll_learn": "O resultado apresenta um dos seis personagens da Academia PK, o papel dele na história e o que o torna engraçado, além do que ele revela sobre o seu jeito e uma sugestão prática inspirada nele. Não há spoilers de reviravoltas.",
+    "how_scoring_works": "São dez perguntas sobre intervalos, amigos, medos e manias. Cada resposta soma pontos para um ou dois personagens, e vence quem acumular mais. Não é preciso ter assistido ao anime: as perguntas falam de você, e o resultado explica quem é cada personagem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como você passa o intervalo na escola ou no trabalho?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Num canto quieto, torcendo para ninguém me chamar.",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Comendo e rindo alto com quem estiver por perto.",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Cumprimentando todo mundo e cuidando da minha imagem.",
+          "outcomeWeights": {
+            "teruhashi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Lendo a sorte dos colegas.",
+          "outcomeWeights": {
+            "aiura": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual é o seu maior medo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Chamar atenção sem querer.",
+          "outcomeWeights": {
+            "saiki": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Que percebam que não sou tão incrível quanto digo.",
+          "outcomeWeights": {
+            "kaido": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Perder o controle numa discussão.",
+          "outcomeWeights": {
+            "kuboyasu": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Decepcionar quem me admira.",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "aiura": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Um amigo está com problema. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Resolvo em silêncio, sem que ele saiba que fui eu.",
+          "outcomeWeights": {
+            "saiki": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Apareço na casa dele com comida.",
+          "outcomeWeights": {
+            "nendo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Consulto as cartas para ver o que vem por aí.",
+          "outcomeWeights": {
+            "aiura": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Faço um discurso épico sobre nunca desistir.",
+          "outcomeWeights": {
+            "kaido": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fico do lado dele, com calma e firmeza.",
+          "outcomeWeights": {
+            "kuboyasu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual destas palavras te descreve?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Discrição.",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Alegria.",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Dedicação.",
+          "outcomeWeights": {
+            "teruhashi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Intuição.",
+          "outcomeWeights": {
+            "aiura": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como você reage quando alguém te provoca?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Respiro fundo e conto até dez.",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Respondo com uma frase de efeito inventada na hora.",
+          "outcomeWeights": {
+            "kaido": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sorrio e finjo que não me afetou.",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "aiura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Nem percebo que era provocação.",
+          "outcomeWeights": {
+            "nendo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual seria o seu passatempo ideal?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comer um doce em paz, sem ninguém por perto.",
+          "outcomeWeights": {
+            "saiki": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Andar de moto por uma estrada tranquila.",
+          "outcomeWeights": {
+            "kuboyasu": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Inventar histórias em que tenho poderes secretos.",
+          "outcomeWeights": {
+            "kaido": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fazer previsões para os amigos.",
+          "outcomeWeights": {
+            "aiura": 2,
+            "teruhashi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "No trabalho em grupo, qual é o seu papel?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Faço tudo nos bastidores para acabar logo.",
+          "outcomeWeights": {
+            "saiki": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Carrego o peso, literalmente.",
+          "outcomeWeights": {
+            "nendo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Apresento o trabalho e cuido de cada detalhe.",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "aiura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Mantenho a paz quando o grupo começa a brigar.",
+          "outcomeWeights": {
+            "kuboyasu": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Dou um nome de código para cada parte do projeto.",
+          "outcomeWeights": {
+            "kaido": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de filme você escolheria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um mistério com fenômenos sobrenaturais.",
+          "outcomeWeights": {
+            "aiura": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma aventura de herói contra uma organização secreta.",
+          "outcomeWeights": {
+            "kaido": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma comédia boba, para rir sem pensar.",
+          "outcomeWeights": {
+            "nendo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um drama sobre alguém que muda de vida.",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "saiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Reclamar de tudo, mesmo quando estou me divertindo.",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Falar sem pensar.",
+          "outcomeWeights": {
+            "nendo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Querer parecer impecável o tempo todo.",
+          "outcomeWeights": {
+            "teruhashi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Acreditar demais em sinais.",
+          "outcomeWeights": {
+            "aiura": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Exagerar nas próprias histórias.",
+          "outcomeWeights": {
+            "kaido": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Só quero um dia normal.”",
+          "outcomeWeights": {
+            "saiki": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Bora comer um lámen, parceiro!”",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Tudo o que eu faço precisa sair perfeito.”",
+          "outcomeWeights": {
+            "teruhashi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“As energias nunca mentem.”",
+          "outcomeWeights": {
+            "aiura": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Mudar dá trabalho, mas vale a pena.”",
+          "outcomeWeights": {
+            "kuboyasu": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "saiki",
+      "title": "Kusuo Saiki",
+      "description": "Kusuo Saiki é o paranormal que só quer um dia tranquilo, sem chamar atenção. Como personagem, ele vive de um sarcasmo silencioso e do esforço para esconder poderes que transformariam a vida dele numa confusão. A graça está no contraste entre o que ele pensa e o que deixa aparecer.\n\nSe você se parece com ele, gosta de sossego, prefere agir nos bastidores e reclama baixinho de tudo, principalmente quando as coisas saem do controle. É discreto, leal a quem conquista e tem um humor seco que pega as pessoas de surpresa.\n\nO cuidado é que a vontade de passar despercebido pode levar a esconder o que você realmente pensa. Quem fica quieto demais deixa os amigos sem saber como ajudar. Esta semana, diga a um colega algo que você gostou no trabalho ou na escola, mesmo que pareça pouco. Um elogio sincero também é uma forma de sair dos bastidores."
+    },
+    {
+      "key": "nendo",
+      "title": "Riki Nendō",
+      "description": "Riki Nendō é o colega de risada alta, muito ativo e pouco preocupado em parecer elegante. Como personagem, ele traz leveza para a turma e mostra que energia sem filtro pode ser contagiante. A graça dele está em, muitas vezes, não perceber o que acontece ao redor.\n\nSe você se reconhece nele, gosta de comer e rir com quem está por perto, fala o que vem à cabeça e se diverte com coisas simples. Costuma ser a pessoa que anima o grupo e faz os outros esquecerem o cansaço do dia.\n\nO desafio é falar sem pensar. A espontaneidade é bonita, mas um comentário dito na hora errada pode magoar sem querer. Antes de responder algo que pode ferir, espere um segundo e pense em como a outra pessoa vai receber. Espontaneidade e cuidado podem andar juntas, e a sua alegria fica ainda mais querida quando também é gentil. Respirar antes de falar muda bastante a conversa."
+    },
+    {
+      "key": "teruhashi",
+      "title": "Kokomi Teruhashi",
+      "description": "Kokomi Teruhashi é a pessoa que todo mundo admira, sempre sorridente, atenta a cada detalhe e cuidadosa com a própria imagem. Como personagem, ela mostra o esforço que existe por trás de uma aparência impecável e o peso de ser vista como perfeita o tempo todo.\n\nVocê tende a se identificar com ela se gosta de organizar, de se apresentar bem e de cumprimentar todo mundo com atenção. Costuma ser dedicada, leva a sério cada tarefa e cuida de quem depende de você, mesmo sem alarde.\n\nO risco é a exigência com você mesmo. Querer parecer impecável o tempo todo pode gerar cansaço, e o medo de decepcionar aparece quando algo não sai como o planejado. Esta semana, deixe uma tarefa sua com um pequeno defeito de propósito e observe como o mundo continua girando. Ser dedicada não exige ser perfeita. Pedir ajuda para uma tarefa também é um jeito de cuidar do resultado final."
+    },
+    {
+      "key": "aiura",
+      "title": "Mikoto Aiura",
+      "description": "Mikoto Aiura é a pessoa que lê os sinais do dia a dia e confia na intuição mais do que na lógica. Como personagem, ela mistura mistério e humor, e transforma previsões em conversas que deixam os colegas curiosos. Sua presença costuma tornar o ambiente um pouco mais intrigante.\n\nSe você se parece com ela, presta atenção em detalhes que passam despercebidos, sente quando algo está para acontecer e gosta de fazer previsões para os amigos. Tem um jeito leve de lidar com o misterioso e sabe contar uma história com mistério na medida certa.\n\nO cuidado é acreditar demais em sinais. A intuição ajuda, mas nem toda coincidência anuncia algo importante, e decisões sérias não devem depender de um presságio. Antes de agir por causa de um sinal, procure um fato concreto que confirme a sua intuição. Esta semana, observe um padrão real na sua rotina e veja se ele se sustenta. Intuição e fatos juntos dão uma visão mais segura."
+    },
+    {
+      "key": "kaido",
+      "title": "Shun Kaidō",
+      "description": "Shun Kaidō é o herói que vive dentro da própria imaginação: transforma o dia a dia em batalha e adora uma frase de efeito. Como personagem, ele traz exagero, entusiasmo e uma capacidade rara de levar a sério um mundo que existe principalmente na cabeça dele.\n\nVocê se identifica com esse estilo se gosta de inventar histórias, dar nomes de código às coisas e transformar uma tarefa comum numa missão. Costuma ser quem anima a turma com um discurso inesperado, e tem uma coragem que aparece quando a brincadeira pede.\n\nO risco é exagerar tanto que as pessoas deixem de acreditar no que você diz. Quando a história cresce além da realidade, a credibilidade sofre. Esta semana, conte um caso verdadeiro do seu dia do jeito mais simples possível, sem aumentar nada, e observe como ele fica mais interessante assim. A verdade contada com leveza também tem graça. Guardar uma ideia boa para depois também tem valor."
+    },
+    {
+      "key": "kuboyasu",
+      "title": "Aren Kuboyasu",
+      "description": "Aren Kuboyasu é o ex-encrenqueiro que tenta levar uma vida calma e cuidar de quem está por perto. Como personagem, ele mostra que mudar dá trabalho, que a paz precisa ser construída aos poucos e que a calma pode ser uma escolha diária, mesmo quando o temperamento aperta.\n\nSe você se reconhece nele, respira fundo antes de reagir a uma provocação, valoriza a sinceridade de um drama bem contado e fica do lado de quem precisa, com firmeza e sem alarde. Costuma ser o amigo que mantém a paz quando o grupo começa a brigar.\n\nO desafio é que a vontade de se afastar da confusão pode virar isolamento. Quem tenta controlar a própria reação o tempo todo pode deixar de dividir o que sente. Esta semana, escolha uma situação em que você costuma se fechar e converse sobre ela com alguém de confiança. Paz de verdade não precisa de silêncio absoluto."
+    }
+  ]
+}

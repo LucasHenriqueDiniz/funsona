@@ -1,0 +1,139 @@
+{
+  "slug": "ainda-amo-meu-ex-teste-para-descobrir-seus-sentimentos",
+  "title": "Você ainda ama seu ex ou só sente saudade?",
+  "description": "Amor, saudade, carinho ou página virada? Dez perguntas sinceras sobre lembranças, mensagens e redes sociais revelam o que você ainda sente pelo seu ex.",
+  "intro_content": {
+    "context": "Um fim de relacionamento raramente desliga os sentimentos de uma vez. Às vezes ainda é amor, outras vezes é saudade da rotina, ou carinho por alguém que foi importante. Este quiz ajuda a nomear o que você sente hoje. É entretenimento e reflexão, e não substitui uma conversa com um profissional.",
+    "what_youll_learn": "Você descobre em qual de cinco estados o seu sentimento pelo ex se encaixa melhor, do amor que ainda pulsa até a página virada. Cada resultado explica o que o estado costuma significar e traz sugestões práticas para lidar com ele nas próximas semanas.",
+    "how_scoring_works": "São dez perguntas sobre como você reage a lembranças, notícias e mensagens. Cada resposta soma pontos para um ou dois estados, e vence o que acumular mais. Responda pensando em como você se sente hoje, e não em como gostaria de se sentir."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quando o nome do seu ex aparece numa conversa, o que acontece com você?",
+      "answers": [
+        { "id": "a1", "label": "O coração acelera e eu quero saber mais.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Lembro de um bom momento e fico um pouco nostálgico.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Sinto carinho, como por um velho amigo.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "Quase nada: é só mais um nome.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você ainda acompanha as redes sociais do seu ex?",
+      "answers": [
+        { "id": "a1", "label": "Sim, com frequência, e analiso cada detalhe.", "outcomeWeights": { "amor": 1, "confuso": 1 } },
+        { "id": "a2", "label": "De vez em quando, quando a saudade aperta.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Raramente, por curiosidade e sem drama.", "outcomeWeights": { "carinho": 1, "superado": 1 } },
+        { "id": "a4", "label": "Não, e nem tenho vontade.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Se a pessoa mandasse uma mensagem agora, o que você faria?",
+      "answers": [
+        { "id": "a1", "label": "Responderia na hora, com o coração disparado.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Responderia, mas passaria horas pensando no que aquilo significa.", "outcomeWeights": { "confuso": 2 } },
+        { "id": "a3", "label": "Responderia com simpatia, como faria com um amigo.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "Responderia com educação e sem expectativa alguma.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Quando pensa no relacionamento, o que vem primeiro à cabeça?",
+      "answers": [
+        { "id": "a1", "label": "A vontade de tentar de novo.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "As melhores lembranças, quase como um filme.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Uma mistura de sentimentos que muda de um dia para o outro.", "outcomeWeights": { "confuso": 2 } },
+        { "id": "a4", "label": "O que aprendi com tudo aquilo.", "outcomeWeights": { "superado": 1, "carinho": 1 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Se soubesse que seu ex está com outra pessoa, como se sentiria?",
+      "answers": [
+        { "id": "a1", "label": "Mal, muito mal.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Estranho, mas entenderia.", "outcomeWeights": { "confuso": 1, "saudade": 1 } },
+        { "id": "a3", "label": "Feliz pela pessoa, de verdade.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "Indiferente: a vida segue.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Uma música que vocês ouviam juntos começa a tocar. O que você faz?",
+      "answers": [
+        { "id": "a1", "label": "Fico com um nó na garganta e imagino a pessoa ao meu lado.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Sorrio com a lembrança e canto junto.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Troco de música, porque não sei bem o que vou sentir.", "outcomeWeights": { "confuso": 2 } },
+        { "id": "a4", "label": "Escuto normalmente, porque agora a música é minha.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Do que você sente falta, sendo sincero?",
+      "answers": [
+        { "id": "a1", "label": "Da pessoa, do jeito dela, de tudo.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Da rotina, das manias, de ter alguém por perto.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Da amizade e da cumplicidade, não do romance.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "De pouca coisa: hoje estou bem assim.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Quando o assunto aparece, seus amigos diriam que você...",
+      "answers": [
+        { "id": "a1", "label": "Ainda fala demais dessa pessoa.", "outcomeWeights": { "amor": 1, "confuso": 1 } },
+        { "id": "a2", "label": "Romantiza um pouco o passado.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Fala da pessoa com respeito e carinho.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "Nem toca mais no assunto.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Você consegue imaginar um futuro com alguém novo?",
+      "answers": [
+        { "id": "a1", "label": "Ainda não: só consigo imaginar com meu ex.", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Consigo, mas comparo tudo com o que eu tinha.", "outcomeWeights": { "saudade": 1, "confuso": 1 } },
+        { "id": "a3", "label": "Consigo, e espero manter uma boa relação com meu ex.", "outcomeWeights": { "carinho": 2 } },
+        { "id": "a4", "label": "Consigo, e estou aberto para isso.", "outcomeWeights": { "superado": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se pudesse mandar um recado para o seu ex, qual seria?",
+      "answers": [
+        { "id": "a1", "label": "Ainda dá tempo de a gente tentar?", "outcomeWeights": { "amor": 2 } },
+        { "id": "a2", "label": "Às vezes sinto falta de como a gente era.", "outcomeWeights": { "saudade": 2 } },
+        { "id": "a3", "label": "Ainda não sei o que sinto por você.", "outcomeWeights": { "confuso": 2 } },
+        { "id": "a4", "label": "Obrigado pelo que vivemos. Desejo o melhor para você.", "outcomeWeights": { "carinho": 1, "superado": 1 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "amor",
+      "title": "Ainda existe amor aí",
+      "description": "Pelas suas respostas, o que você sente pelo seu ex ainda tem cara de amor, e não só de lembrança. Você pensa na pessoa com frequência, imagina outros finais para a história e sente o coração reagir quando o nome dela aparece. Isso não é fraqueza nem exagero: sentimentos não desligam no dia em que um relacionamento acaba, e às vezes demoram bem mais do que gostaríamos.\n\nO passo importante agora é separar o que você sente do que é possível. Amar alguém não significa que voltar seja o melhor caminho. Vale lembrar com honestidade por que a relação terminou e se esses motivos mudaram de verdade. Se existe abertura dos dois lados e os problemas foram conversados, uma nova tentativa pode fazer sentido. Se não, cuidar desse amor também é deixá-lo ir.\n\nEnquanto isso, trate-se com gentileza. Fale com amigos de confiança, reduza o tempo olhando as redes da pessoa e invista em coisas que são só suas. Se a tristeza estiver pesada demais, procurar um psicólogo ou ligar para o CVV, no 188, é um gesto de cuidado, não de fraqueza."
+    },
+    {
+      "key": "saudade",
+      "title": "Saudade do que vocês viveram",
+      "description": "O que aparece nas suas respostas é mais saudade do que amor. Você lembra dos bons momentos com carinho e sente falta da rotina, das piadas internas e da sensação de ter alguém por perto. Mas, pensando com calma, talvez sinta mais falta da história do que da pessoa em si: do jeito que as coisas eram, e não necessariamente de quem estava ao seu lado.\n\nÉ muito comum a memória fazer uma edição generosa do passado. Com o tempo, os momentos difíceis perdem força e os bons ficam brilhando, como num filme. Isso não é um problema, desde que você não use essa versão editada para comparar cada pessoa nova que aparece.\n\nO caminho aqui é transformar a saudade em gratidão. Reconheça o que aquela fase te deu, o que você aprendeu e o que quer levar para os próximos relacionamentos. Crie novas rotinas, novos lugares favoritos e músicas que sejam só suas. A saudade não precisa sumir; ela só precisa deixar espaço para o que ainda vai chegar."
+    },
+    {
+      "key": "carinho",
+      "title": "Carinho sem romance",
+      "description": "Pelas suas respostas, o que ficou entre você e seu ex é carinho, não paixão. Você lembra da pessoa com respeito, deseja o bem dela de verdade e talvez consiga imaginar uma amizade no futuro. O romance deu lugar a algo mais tranquilo: a sensação de que vocês fizeram parte da vida um do outro e de que isso teve valor.\n\nEsse é um dos jeitos mais maduros de encerrar uma história. Nem todo fim precisa ser traumático, e guardar afeto por alguém que foi importante não significa que você ainda esteja preso. Significa que você consegue olhar para trás sem raiva e sem idealização.\n\nO cuidado é deixar os limites claros, para você e para a outra pessoa. Carinho às vezes é confundido com esperança, principalmente por quem está do outro lado. Se uma amizade fizer sentido, construam com calma e com conversas honestas. Se não fizer, tudo bem também: dá para desejar o melhor a alguém de longe."
+    },
+    {
+      "key": "confuso",
+      "title": "Sentimentos em reorganização",
+      "description": "Suas respostas mostram uma mistura que muda de um dia para o outro. Em alguns momentos você sente falta, em outros sente alívio; às vezes pensa em voltar, às vezes não quer nem ouvir falar do assunto. Se você está confuso, saiba que isso é bem mais comum do que parece. Um término mexe com rotina, autoestima e planos ao mesmo tempo, e os sentimentos levam um tempo para se organizar.\n\nA confusão costuma diminuir quando você para de tentar resolver tudo de uma vez. Em vez de perguntar se ainda ama, experimente perguntas menores: do que exatamente eu sinto falta? O que me fazia mal? Como eu me sinto nos dias em que não penso na pessoa? Escrever as respostas ajuda a enxergar padrões que a cabeça, sozinha, embaralha.\n\nEnquanto as coisas se assentam, evite decisões grandes tomadas num dia ruim ou numa noite de saudade, como mandar mensagens longas ou marcar encontros por impulso. Dê tempo ao tempo, converse com quem te conhece bem e, se a confusão estiver tirando o seu sono, um psicólogo pode ajudar a organizar o que você sente."
+    },
+    {
+      "key": "superado",
+      "title": "Página virada",
+      "description": "Pelas suas respostas, você já virou a página. Pensar no seu ex não te desestabiliza, as lembranças não doem como antes e você consegue imaginar o futuro sem a pessoa no centro dele. Isso não quer dizer que a relação não foi importante. Quer dizer que você atravessou o fim, aprendeu o que tinha para aprender e seguiu em frente.\n\nChegar aqui costuma ser resultado de trabalho, mesmo que não pareça. Você provavelmente passou por dias difíceis, mudou hábitos, se reencontrou com amigos e com coisas de que gosta. Vale reconhecer esse caminho, porque ele mostra a sua capacidade de se recuperar, algo que vai servir para muito mais do que relacionamentos.\n\nO próximo passo é aproveitar essa liberdade com intenção. Pense no que você quer de verdade numa próxima relação, quais limites são inegociáveis e o que não quer repetir. E, se o assunto do ex aparecer de vez em quando, tudo bem: superar não é esquecer, é conseguir lembrar sem se perder."
+    }
+  ]
+}

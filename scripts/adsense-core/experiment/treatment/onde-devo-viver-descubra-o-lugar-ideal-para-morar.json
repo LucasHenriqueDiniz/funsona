@@ -1,0 +1,434 @@
+{
+  "slug": "onde-devo-viver-descubra-o-lugar-ideal-para-morar",
+  "title": "Em qual lugar do mundo você deveria morar?",
+  "description": "De Lisboa a Osaka, de Vancouver a Florianópolis: oito cidades com ritmos bem diferentes, e uma delas combina com a sua rotina ideal.",
+  "intro_content": {
+    "context": "Escolher onde morar mistura clima, trabalho, cultura, comida e distância de quem a gente ama. Este quiz compara oito cidades de vários continentes, incluindo uma brasileira, com base em dados públicos como censos e índices de qualidade de vida. É uma brincadeira de autoconhecimento, não um conselho de mudança.",
+    "what_youll_learn": "O resultado apresenta uma cidade, com clima, tamanho e algumas curiosidades, explica por que ela combina com o seu jeito e aponta o lado menos glamouroso de morar lá. Também traz uma sugestão prática para testar a ideia antes de qualquer decisão.",
+    "how_scoring_works": "São dez perguntas sobre domingos, clima, vizinhos e receios de mudança. Cada resposta pesa mais para uma cidade e um pouco para uma parecida, e vence a que somar mais. Os números de população citados vêm de censos e estimativas oficiais."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual programa de domingo tem a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um almoço longo, com conversa e vista para o rio.",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um concerto clássico e um café com bolo.",
+          "outcomeWeights": {
+            "viena": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um passeio de comida de rua até não aguentar mais.",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma trilha de manhã e um café na cidade à tarde.",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Que ritmo de vida você quer?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Acelerado, com muita coisa acontecendo ao mesmo tempo.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ativo, com esporte e praia no fim do dia.",
+          "outcomeWeights": {
+            "sydney": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Intenso, com natureza de tirar o fôlego por perto.",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tranquilo, sem precisar sair do Brasil.",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "viena": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O que pesa mais na sua escolha?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Falar a mesma língua e ter brasileiros por perto.",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Oportunidades de carreira.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Comida boa em cada esquina.",
+          "outcomeWeights": {
+            "osaka": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Paisagens que mudam a cada dia.",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual clima você aguenta melhor?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Quatro estações bem marcadas, com inverno de verdade.",
+          "outcomeWeights": {
+            "viena": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sol quase o ano inteiro.",
+          "outcomeWeights": {
+            "sydney": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Clima fresco e chuvoso, com verão agradável.",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Calor de praia e inverno ameno.",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual cenário te faria feliz todos os dias?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ruas de pedra, bondes e fachadas com azulejos.",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Surfar antes do trabalho.",
+          "outcomeWeights": {
+            "sydney": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um bairro cheio de luzes e barracas de comida.",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma ponte antiga iluminada sobre o mar.",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "cidade_do_cabo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como você seria na vizinhança?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Respeitaria o silêncio e as regras do prédio.",
+          "outcomeWeights": {
+            "viena": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Conheceria o bairro inteiro, mas viveria com pressa.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Chamaria todo mundo para pedalar no parque.",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Toparia subir a montanha no fim de semana.",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "florianopolis": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual cultura te atrai mais?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fado, azulejos e história.",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ópera, museus e palácios.",
+          "outcomeWeights": {
+            "viena": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma mistura de povos, línguas e paisagens.",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Folclore de ilha e frutos do mar.",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "sydney": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que você faria no primeiro fim de semana na cidade nova?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Provaria pratos que nunca vi na vida.",
+          "outcomeWeights": {
+            "osaka": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Alugaria uma bicicleta e percorreria a orla.",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Assistiria a um musical e caminharia até cansar.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Iria à praia e depois a um show à beira-mar.",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual seria o seu maior receio ao se mudar?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Saudade da família, mesmo perto de outros brasileiros.",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não conseguir me adaptar a tantas regras.",
+          "outcomeWeights": {
+            "viena": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não entender a língua no começo.",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Os dias curtos e chuvosos do inverno.",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que você quer sentir depois de um ano lá?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Que cresci profissionalmente como nunca.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Que vivi mais ao ar livre.",
+          "outcomeWeights": {
+            "sydney": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que vi as paisagens mais bonitas da minha vida.",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que ganhei qualidade de vida sem sair do país.",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "viena": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lisboa",
+      "title": "Lisboa",
+      "description": "Lisboa fica na ponta oeste da Europa continental, com clima mediterrâneo, sol abundante e invernos amenos. A cidade foi reconstruída depois do terremoto de 1755 e mistura ladeiras, bondes e azulejos com uma vida cultural intensa. Hoje também é muito brasileira: no fim de 2025, quase 494 mil brasileiros moravam em Portugal.\n\nO que te atrai são raízes e boas conversas. Você gosta de história, de comer sem pressa, de caminhar descobrindo ruas e de se sentir em casa mesmo longe dela. Tem um lado nostálgico que encontra eco no fado e na saudade, palavra que os dois países dividem.\n\nO risco é idealizar. Morar não é passear, e qualquer mudança envolve burocracia, adaptação e saudade de verdade. Antes de decidir, converse com quem já mora lá e consulte as regras de residência em fontes oficiais. Esta semana, anote algumas dúvidas práticas sobre moradia e trabalho e leve-as para uma conversa com um brasileiro que vive em Lisboa."
+    },
+    {
+      "key": "viena",
+      "title": "Viena",
+      "description": "Viena é a capital da Áustria e tem cerca de 2 milhões de habitantes. A cidade liderou o ranking de cidades mais habitáveis da Economist Intelligence Unit em 2018, 2019, 2022, 2023 e 2024. Tem quatro estações bem marcadas, palácios, museus, uma longa tradição de música clássica e cafés que fazem parte da identidade local.\n\nVocê gosta de tudo funcionando: transporte pontual, ruas limpas e regras claras. Ao mesmo tempo, aprecia concertos, livros e cafés tranquilos, e se sente bem numa cidade que leva a sério a qualidade de vida de quem mora nela.\n\nTanta organização tem um preço. A vida pode parecer formal para quem gosta de improviso, e o inverno é longo e frio. Se Viena te chama, visite em janeiro, não só em maio, e veja se a rotina de lá combina com a sua. Clima e convivência pesam tanto quanto a pontualidade dos bondes, e vale conferir os dois na prática."
+    },
+    {
+      "key": "osaka",
+      "title": "Osaka",
+      "description": "Osaka é uma das maiores cidades do Japão, com cerca de 2,8 milhões de habitantes. No período Edo, ela era chamada de cozinha da nação, e até hoje tem fama de capital da comida. Os moradores usam a palavra kuidaore, algo como comer até falir, para descrever o espírito local. Em 2025, a cidade sediou a Expo mundial.\n\nVocê tem fome de mundo, no sentido literal e no figurado. Gosta de comida de rua, de bairros movimentados, de gente expansiva e de humor sem cerimônia. Prefere uma cidade que vive na rua a uma que vive de vitrine.\n\nA barreira da língua é o desafio mais concreto: fora dos pontos turísticos, muita coisa funciona só em japonês. Brasileiros com passaporte eletrônico podem visitar o Japão sem visto por até 90 dias, mas sem trabalhar. Use uma viagem para testar a rotina antes de qualquer plano maior, e comece a aprender o básico do idioma hoje mesmo."
+    },
+    {
+      "key": "vancouver",
+      "title": "Vancouver",
+      "description": "Vancouver fica entre o mar e as montanhas da costa do Pacífico canadense, com clima oceânico, verões agradáveis e invernos chuvosos. No censo de 2021, a cidade tinha cerca de 660 mil habitantes, e a região metropolitana, 2,6 milhões. O Stanley Park, com mais de 400 hectares de floresta à beira-mar, fica colado no centro.\n\nVocê quer o melhor dos dois mundos: cidade com estrutura e natureza a minutos de distância. Gosta de trilha, de bicicleta, de ar puro e de um ritmo civilizado, sem a correria de uma metrópole gigante.\n\nA chuva é a parte que costuma ficar de fora dos cartões-postais. Os meses de inverno são cinzentos e úmidos, e isso pesa para quem depende de sol. Se quiser testar, passe uma temporada entre novembro e fevereiro antes de decidir. Na bagagem, um bom guarda-chuva vira item essencial, e uma rotina de atividade ao ar livre ajuda a atravessar o cinza."
+    },
+    {
+      "key": "nova_york",
+      "title": "Nova York",
+      "description": "Nova York é a maior cidade dos Estados Unidos e tinha mais de 8,8 milhões de habitantes no censo de 2020, distribuídos em cinco distritos. Estima-se que centenas de línguas sejam faladas por lá, o que faz dela uma das cidades mais diversas do planeta. O clima tem quatro estações, com verão quente e úmido e neve no inverno.\n\nRitmo, oportunidade e gente de todo canto: é isso que você procura. Quer uma cidade que nunca para, com cultura, trabalho e novidade a cada esquina, e não tem medo de recomeçar para crescer. Gosta de anonimato e de multidão ao mesmo tempo.\n\nIntensidade cobra o seu preço. Nova York costuma ser cara e competitiva, e cansa quem não sabe parar. Se esse é o seu destino, crie desde o começo um ritual de descanso fora do trabalho, seja um parque, um grupo ou um hobby. Quem vive bem por lá é quem aprende a desacelerar de propósito."
+    },
+    {
+      "key": "sydney",
+      "title": "Sydney",
+      "description": "Sydney é a maior cidade da Austrália, com cerca de 5,6 milhões de habitantes na região metropolitana em 2025. O clima é subtropical, com sol quase o ano inteiro, e a cidade tem cerca de 70 praias de surfe. A Ópera, inaugurada em 1973, virou Patrimônio Mundial da Unesco em 2007, e boa parte da vida social acontece ao ar livre, em volta de uma enorme baía natural.\n\nVida ao ar livre é o que te move. Você gosta de esporte, de praia antes ou depois do trabalho e de um estilo leve, sem formalidade. Valoriza o tempo com os amigos, não abre mão do sol e prefere bermuda a roupa social sempre que dá.\n\nDistância é o grande desafio. A Austrália fica longe de quase tudo, e voltar ao Brasil exige viagens longas e caras. Antes de decidir, pense em como vai manter contato com quem ama, com ligações, visitas e um calendário de encontros combinados. Morar no paraíso fica mais fácil quando a saudade é bem cuidada."
+    },
+    {
+      "key": "cidade_do_cabo",
+      "title": "Cidade do Cabo",
+      "description": "A Cidade do Cabo é a capital legislativa da África do Sul e tinha cerca de 4,8 milhões de habitantes no censo de 2022. A Montanha da Mesa domina a paisagem e foi eleita uma das sete maravilhas naturais do mundo em 2011. O clima é mediterrâneo, com verões secos, e a região floral do Cabo é Patrimônio Mundial da Unesco desde 2004.\n\nPaisagens que impressionam e uma vida cheia de contrastes: é assim que você quer viver. Gosta de natureza dramática, de mar e montanha no mesmo dia, de culturas misturadas e de aventuras que não cabem num roteiro comum. A curiosidade por outras culturas faz parte de quem você é.\n\nContraste também quer dizer desigualdade, e quem se muda precisa se informar bem sobre segurança e custo de vida antes de escolher o bairro. Converse com moradores e busque fontes oficiais. Viver bem num lugar bonito começa por conhecer a realidade dele, e o primeiro passo é pesquisar os bairros um a um."
+    },
+    {
+      "key": "florianopolis",
+      "title": "Florianópolis",
+      "description": "Florianópolis é a capital de Santa Catarina e fica quase toda na Ilha de Santa Catarina, com dezenas de praias e o apelido de Ilha da Magia, ligado ao folclore registrado pelo artista Franklin Cascaes. Tinha cerca de 537 mil habitantes no censo de 2022, e a Ponte Hercílio Luz, de 1926, é apontada como a maior ponte pênsil do Brasil.\n\nSeu plano é ter qualidade de vida sem abrir mão do país. Gosta de praia, de natureza, de um ritmo mais tranquilo e de estar perto da língua, da comida e das pessoas que ama. Prefere uma rotina leve a uma aventura do outro lado do mundo, e acha que paz também é um tipo de luxo.\n\nIlhas têm limites. Trânsito nas pontes, temporada de verão lotada e custo de vida acima da média fazem parte do pacote. Antes de se mudar, passe um janeiro e um julho por lá. Paraíso de férias e cidade para morar são experiências diferentes, e só o calendário completo mostra qual das duas você está escolhendo."
+    }
+  ]
+}
