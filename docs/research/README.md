@@ -87,6 +87,15 @@ Investigations and benchmarks already done. Do not repeat research listed here u
   came on day 9 of the September 2026 spam update. A verdict on the catalogue is the inference.
 - Full note and sources: `2026-11-17-search-cliff-2026-10-03/research.md`.
 
+## Search: what the site asks Google to judge, eight weeks after the drop (2026-12-02)
+
+- Nothing has recovered: 1.0–1.6 impressions a day in every window since 10-03, through the fix,
+  the rewrite and the November core update. The 88 indexable pages are not thin (a quiz page has a
+  median of 1,168 unique words) but every quiz and guide was written by an LLM between 10-19 and
+  10-22, with no owner edits recorded. No reader outside a brand search has been measured.
+- Full note, the per-page inventory and the bet's read script: `2026-12-02-recovery-inventory/research.md`.
+  The pitch it feeds is `../pitches/recovery-after-10-03.md`.
+
 ## Quiz page: can the outcomes be folded? (2026-10-20)
 
 - For Search, yes, if the text is in the server HTML: Google documents accordions as indexed and as
