@@ -1,4 +1,8 @@
-"""The pre-registered read of the recovery bet: impressions per week on the hand set.
+"""The first pre-registered read of the recovery bet: impressions per week on the hand set.
+
+Superseded on 2026-12-02, when the hand set was retired: the bet is now treatment × control, read by
+`read_experiment.py`, next to this file. Kept because slice 00 prints the default hand
+set for continuity with the inventory.
 
 Run from the repo root:
 
