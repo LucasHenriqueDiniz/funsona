@@ -4,7 +4,7 @@ status: todo
 
 # Slice 7 — Let Google see the smaller site, then ask again
 
-> **2026-12-02: superseded if [[recovery-after-10-03]] is approved.** The review was requested on
+> **2026-12-02: superseded by [[recovery-after-10-03]], approved the same day.** The review was requested on
 > 2026-11-15 and refused on 2026-11-25 ("Conteúdo de baixo valor"). That pitch replaces this
 > slice's trigger, "Google has re-crawled the smaller site", with a six-line criterion that starts
 > with Search recovering. See its slice 07.

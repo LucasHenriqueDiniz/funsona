@@ -4,14 +4,16 @@ tags:
   - area/seo
   - area/content
   - area/monetization
-status: proposed
+status: active
 epic: seo-10-03
 kanban:
 ---
 
 # Pitch — Recover from 10-03 with a few pages a person made, and ask AdSense only after Search moves
 
-> **Proposed 2026-12-02, waiting for Lucas.** Nothing in the site changes until he approves it.
+> **Approved by Lucas on 2026-12-02 (D1).** D2–D4 are still open; the table under "Decisions for
+> Lucas" records each answer as it comes. The plan's own order still holds: nothing in the site
+> changes before slice 00's read on 2026-12-10, and slice 04 ships only after slice 02.
 > Built on [[2026-12-02-recovery-inventory/research|2026-12-02-recovery-inventory]] (what is
 > indexable and how each page fared) and
 > [[2026-11-17-search-cliff-2026-10-03/research|2026-11-17-search-cliff-2026-10-03]] (the cause).
@@ -247,7 +249,7 @@ Neither is built here. If Lucas wants them, they are a homelab change of their o
 
 | # | question | recommendation | what it rules out |
 |---|---|---|---|
-| D1 | Approve the plan? | yes, or park now. Both are honest; the ceiling is cents | — |
+| D1 | Approve the plan? | yes, or park now. Both are honest; the ceiling is cents. **Answered 2026-12-02: yes.** | — |
 | D2 | Which five quizzes form the hand set? | the five you know best among the top ten before the drop (research appendix, rows 1–10) | quizzes you would have to research to edit; those come back as LLM work |
 | D3 | One new hand-written quiz every 14 days during the bet? | yes if you can give ~3 h every two weeks. Without it the bet still runs, but AdSense line 4 never passes | — |
 | D4 | Guides: merge the two scoring guides and keep one, or withhold all six? | merge and keep one. It explains how this site's own engine works, which no other site can write | keeping four LLM guides in Search during the bet |
