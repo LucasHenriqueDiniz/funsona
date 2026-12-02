@@ -12,12 +12,14 @@ shipped before it is read is confounded with it.
 
 A dated `## Outcome — November core update` section in
 `docs/research/2026-12-02-recovery-inventory/research.md`, saying whether the site moved by itself,
-with the number. It decides whether slice 04 runs.
+with the number. It is the last reading before the rewrite ships (slice 04), and it decides whether
+slice 04 runs without asking Lucas first.
 
 | | today (10-20 → 11-30) | recovered by itself |
 |---|---|---|
-| default hand set, impressions per week, two-week average (`bet.py`) | 0.8 | **≥ 47.4**, and ≥ 3 of the 5 URLs with impressions |
-| whole property, impressions per week | 9.3 | printed beside, not decided on |
+| all 66 quizzes, impressions per week against their baseline (`read_experiment.py`, Q1) | 4.7 / 307.1 = 1.5% | **≥ 25%** (≥ 76.8 / week) |
+| treatment and control ratios, printed beside (the last A/A reading) | 1.8% / 1.1% | not decided on |
+| the old default hand set (`bet.py`), printed for continuity | 0.8 / week | not decided on |
 
 ## Needs
 
@@ -28,25 +30,26 @@ with the number. It decides whether slice 04 runs.
 
 No code. The read is the test, and its oracle is Search Console, not this repo.
 
-- `python3 -I docs/research/2026-12-02-recovery-inventory/queries/bet.py --end 2026-12-08`, pasted
-  whole.
+- `python3 -I docs/research/2026-12-02-recovery-inventory/queries/read_experiment.py --end 2026-12-08`, pasted whole.
+  Until PR #24 merges, pass `--split` with the file from its branch.
+- `python3 -I docs/research/2026-12-02-recovery-inventory/queries/bet.py --end 2026-12-08`, pasted.
 - The incident feed's state for the December 2026 core update (begun 2026-11-24 15:02), pasted. The
   read falls inside that rollout, so the outcome says so.
 
 ## Done when
 
 ```
-python3 -I docs/research/2026-12-02-recovery-inventory/queries/bet.py --end 2026-12-08
+python3 -I docs/research/2026-12-02-recovery-inventory/queries/read_experiment.py --end 2026-12-08
 ```
 
-prints the weeks through 2026-12-07, and the research has the outcome section quoting the last two
-weeks with one of:
+prints the window 2026-11-23 → 12-06, and the research has the outcome section quoting it with one
+of:
 
-| outcome | rule | next |
-|---|---|---|
-| **recovered** | ≥ 47.4/week and ≥ 3 URLs | cancel slice 04; slices 01, 02, 03, 05 still run (AdSense needs them) |
-| **moved** | 9.5 – 47.4 | run slice 04 as planned. Write the number down, since it is the bet's new "before" |
-| **no change** | < 9.5 | run slice 04 as planned |
+| Q1 | next |
+|---|---|
+| **recovered** | slice 04 waits for Lucas's call. A rewrite on a recovered site risks what came back |
+| **partial** | run slice 04. Write the ratios down: they are the experiment's last "before" |
+| **still demoted** | run slice 04 |
 
 ## If stuck
 
