@@ -1,0 +1,124 @@
+{
+  "slug": "voce-e-um-lobisomem-ou-um-vampiro-descubra-com-este-questionario",
+  "title": "Lobisomem ou vampiro: qual criatura da noite vive em você?",
+  "description": "Lobisomem ou vampiro? Dez perguntas sobre gostos, reações e amizades mostram qual criatura da noite aparece com mais força no seu jeito de viver.",
+  "intro_content": {
+    "context": "As lendas colocam lobisomens e vampiros em lados opostos: de um lado, instinto, matilha e coração exposto; do outro, controle, mistério e um charme que não se apressa. Este quiz usa esses dois arquétipos para mostrar qual deles aparece com mais força no modo como você sente, decide e se aproxima das pessoas.",
+    "what_youll_learn": "Você recebe um dos dois resultados, com a descrição de como essa criatura aparece na sua personalidade, os pontos fortes que ela traz para as relações e o desafio que costuma acompanhá-la. No fim há uma sugestão prática para lidar com esse desafio na semana seguinte.",
+    "how_scoring_works": "São dez perguntas sobre gostos, reações e relações. Cada resposta soma pontos para um dos lados, com mais peso nas escolhas mais marcantes, e vence a criatura com mais pontos. Nenhum dos lados é melhor: os dois têm qualidades e desafios próprios."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sexta à noite, qual programa você escolhe?",
+      "answers": [
+        { "id": "a1", "label": "Churrasco barulhento com a turma toda.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Trilha noturna ou acampamento.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Bar escuro, boa música e pouca gente.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Jantar elegante que vira conversa de madrugada.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como você decide algo importante?",
+      "answers": [
+        { "id": "a1", "label": "Sigo o instinto: se parece certo, eu vou.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Pergunto para as pessoas em quem confio.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Penso sozinho por um tempo antes de decidir.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Calculo as consequências e espero o momento certo.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O que mais pesa numa amizade para você?",
+      "answers": [
+        { "id": "a1", "label": "Lealdade, aconteça o que acontecer.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Poder ser eu mesmo, sem filtro.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Conversas profundas e interessantes.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Discrição total com os segredos.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Um amigo seu está sendo ameaçado. O que você faz?",
+      "answers": [
+        { "id": "a1", "label": "Entro na frente, sem pensar duas vezes.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Reúno o grupo para resolver juntos.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Resolvo nos bastidores, sem alarde.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Observo com calma e acho o ponto fraco do agressor.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual estação combina mais com você?",
+      "answers": [
+        { "id": "a1", "label": "Verão: sol, energia e gente por perto.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Primavera: ar livre e natureza acordando.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Outono: luz dourada e um ar de mistério.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Inverno: noites longas, frio e silêncio.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como você lida com a raiva?",
+      "answers": [
+        { "id": "a1", "label": "Explodo, mas em minutos já passou.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Descarrego a tensão em exercício físico.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Fico quieto e me afasto um pouco.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Guardo e só deixo perceber quando eu quiser.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como você costuma se vestir?",
+      "answers": [
+        { "id": "a1", "label": "Confortável, pronto para qualquer coisa.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Despojado, com algo meio rústico.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Escuro e minimalista.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Elegante, com peças que chamam atenção na medida certa.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que mais atrai você numa pessoa?",
+      "answers": [
+        { "id": "a1", "label": "Energia e espontaneidade.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Coração generoso e lealdade.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Charme e autoconfiança.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Mistério e inteligência.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Onde você escolheria morar?",
+      "answers": [
+        { "id": "a1", "label": "Numa casa na beira da floresta.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Numa cidade pequena em que todos se conhecem.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Num apartamento antigo no centro de uma metrópole.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Num casarão cheio de livros, quadros e histórias.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se pudesse viver para sempre, você...",
+      "answers": [
+        { "id": "a1", "label": "Recusaria: prefiro viver intensamente o tempo que tenho.", "outcomeWeights": { "lobisomem": 2 } },
+        { "id": "a2", "label": "Aceitaria só levando as pessoas que amo.", "outcomeWeights": { "lobisomem": 1 } },
+        { "id": "a3", "label": "Aceitaria para ver como o mundo vai mudar.", "outcomeWeights": { "vampiro": 1 } },
+        { "id": "a4", "label": "Aceitaria sem pensar: há muito a aprender e colecionar.", "outcomeWeights": { "vampiro": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lobisomem",
+      "title": "Lobisomem",
+      "description": "Nas lendas, o lobisomem é quem não consegue esconder o que sente: quando a lua cheia chega, tudo aparece. Se este foi o seu resultado, a sinceridade é o traço mais visível. Você sente antes de pensar e age com o corpo inteiro, seja para defender alguém ou para comemorar a vitória de um amigo.\n\nA matilha é o seu lugar. Os amigos são a família escolhida, e a lealdade pesa mais do que qualquer regra. Você costuma aparecer quando alguém precisa, leva para a turma as brigas dos seus e transforma qualquer reunião em algo mais animado. Ar livre e movimento te recarregam; ambientes formais e regras sem sentido deixam você inquieto.\n\nA mesma intensidade tem um lado difícil: pode virar impulsividade. Às vezes você reage antes de entender a situação, ou sente tudo tão forte que perde a visão do outro lado. Nas histórias, o lobisomem sofre quando luta contra a própria natureza e encontra paz quando aprende a conviver com ela.\n\nNa próxima discussão quente, tente um gesto simples: respire antes de responder e pergunte o que a outra pessoa quis dizer. Escolha também duas ou três batalhas que realmente importam. A energia que sobra vai para a matilha, que estará lá quando a noite ficar longa."
+    },
+    {
+      "key": "vampiro",
+      "title": "Vampiro",
+      "description": "O vampiro atravessa os séculos observando e escolhendo cada passo com cuidado. É esse magnetismo silencioso que aparece no seu resultado: você não precisa ser o mais barulhento da sala para ser notado. O charme está na calma, na inteligência e no mistério de quem não revela tudo de uma vez.\n\nVocê pensa antes de agir e raramente decide sem considerar as consequências. Prefere poucos amigos a muitos conhecidos, e quem entra no seu círculo encontra alguém fiel e atento, com conversas que atravessam a madrugada. Gosta de arte, de histórias antigas e de lugares com personalidade. Para você, a noite serve para pensar, criar e se encontrar.\n\nO risco que pesa mais aqui é o isolamento. Quem observa tudo de longe pode acabar protegido demais para ser alcançado. Às vezes você guarda sentimentos por tanto tempo que os outros nem percebem que algo está errado, e o controle que te protege também pode afastar experiências espontâneas.\n\nExperimente abrir uma janela esta semana: diga o que sente antes de ter tudo calculado, aceite um convite sem ensaiar a resposta, mostre um pouco do que existe por trás do mistério. As pessoas certas não vão fugir; tendem a se encantar ainda mais. A eternidade, afinal, fica melhor dividida."
+    }
+  ]
+}

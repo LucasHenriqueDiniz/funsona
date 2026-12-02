@@ -1,0 +1,149 @@
+{
+  "slug": "qual-cidade-dos-eua-voce-deveria-morar-descubra-sua-combinacao-metropolitana-ideal",
+  "title": "Em qual cidade dos Estados Unidos você deveria morar?",
+  "description": "Nova York, Los Angeles, Chicago, Seattle, Austin, Miami ou Denver? Dez perguntas sobre clima, comida e ritmo de vida apontam a cidade americana para você.",
+  "intro_content": {
+    "context": "Os Estados Unidos têm cidades com personalidades bem diferentes: algumas não param nunca, outras vivem de praia, de música ou de montanha. Este quiz compara o seu estilo de vida, seus gostos e seu ritmo com sete cidades americanas e mostra qual delas combina mais com você.",
+    "what_youll_learn": "Você descobre se combina mais com Nova York, Los Angeles, Chicago, Seattle, Austin, Miami ou Denver. Cada resultado traz características reais da cidade, os motivos da combinação e os desafios práticos de morar lá, como clima e custo de vida.",
+    "how_scoring_works": "São dez perguntas sobre clima, comida, transporte, trabalho e lazer. Cada resposta soma pontos para uma ou duas cidades, e o resultado é a que tiver mais pontos. As informações são gerais, então, antes de qualquer mudança, vale pesquisar custos e regras de visto atualizados."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como é a sua manhã ideal?",
+      "answers": [
+        { "id": "a1", "label": "Café para viagem e metrô lotado: adoro esse ritmo.", "outcomeWeights": { "nova_york": 2 } },
+        { "id": "a2", "label": "Corrida na praia com sol logo cedo.", "outcomeWeights": { "los_angeles": 1, "miami": 1 } },
+        { "id": "a3", "label": "Um café especial enquanto a garoa cai lá fora.", "outcomeWeights": { "seattle": 2 } },
+        { "id": "a4", "label": "Uma trilha na montanha antes de começar o dia.", "outcomeWeights": { "denver": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Que tipo de clima você aguenta melhor?",
+      "answers": [
+        { "id": "a1", "label": "Calor úmido o ano todo.", "outcomeWeights": { "miami": 2 } },
+        { "id": "a2", "label": "Sol constante e pouca chuva.", "outcomeWeights": { "los_angeles": 2 } },
+        { "id": "a3", "label": "Invernos rigorosos e verões agradáveis.", "outcomeWeights": { "chicago": 1, "nova_york": 1 } },
+        { "id": "a4", "label": "Neve para esquiar e céu azul.", "outcomeWeights": { "denver": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Num fim de semana livre, você vai...",
+      "answers": [
+        { "id": "a1", "label": "A um show de música ao vivo num bar pequeno.", "outcomeWeights": { "austin": 2 } },
+        { "id": "a2", "label": "A um museu e a um passeio de arquitetura.", "outcomeWeights": { "chicago": 2 } },
+        { "id": "a3", "label": "A uma estreia de cinema ou a um evento cheio de famosos.", "outcomeWeights": { "los_angeles": 2 } },
+        { "id": "a4", "label": "A uma festa que só termina de manhã.", "outcomeWeights": { "miami": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual destas palavras te descreve melhor?",
+      "answers": [
+        { "id": "a1", "label": "Ambicioso.", "outcomeWeights": { "nova_york": 2 } },
+        { "id": "a2", "label": "Criativo.", "outcomeWeights": { "los_angeles": 1, "austin": 1 } },
+        { "id": "a3", "label": "Introspectivo.", "outcomeWeights": { "seattle": 2 } },
+        { "id": "a4", "label": "Aventureiro.", "outcomeWeights": { "denver": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como você prefere se locomover?",
+      "answers": [
+        { "id": "a1", "label": "A pé e de metrô, sem precisar de carro.", "outcomeWeights": { "nova_york": 1, "chicago": 1 } },
+        { "id": "a2", "label": "De carro, com o som no volume máximo.", "outcomeWeights": { "los_angeles": 2 } },
+        { "id": "a3", "label": "De bicicleta, mesmo debaixo de garoa.", "outcomeWeights": { "seattle": 2 } },
+        { "id": "a4", "label": "Tanto faz, desde que no fim tenha música.", "outcomeWeights": { "austin": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Que comida não pode faltar?",
+      "answers": [
+        { "id": "a1", "label": "Uma fatia de pizza dobrada comprada na esquina.", "outcomeWeights": { "nova_york": 2 } },
+        { "id": "a2", "label": "Pizza de massa alta e bem recheada.", "outcomeWeights": { "chicago": 2 } },
+        { "id": "a3", "label": "Churrasco texano defumado por horas.", "outcomeWeights": { "austin": 2 } },
+        { "id": "a4", "label": "Sanduíche cubano e café forte.", "outcomeWeights": { "miami": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu ambiente de trabalho ideal?",
+      "answers": [
+        { "id": "a1", "label": "Um escritório no alto de um arranha-céu.", "outcomeWeights": { "nova_york": 1, "chicago": 1 } },
+        { "id": "a2", "label": "Uma empresa de tecnologia com café à vontade.", "outcomeWeights": { "seattle": 1, "austin": 1 } },
+        { "id": "a3", "label": "Um set de filmagem ou um estúdio criativo.", "outcomeWeights": { "los_angeles": 2 } },
+        { "id": "a4", "label": "Qualquer lugar com vista para as montanhas.", "outcomeWeights": { "denver": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que idioma você gostaria de ouvir pelas ruas?",
+      "answers": [
+        { "id": "a1", "label": "Dezenas de línguas ao mesmo tempo.", "outcomeWeights": { "nova_york": 2 } },
+        { "id": "a2", "label": "Muito espanhol misturado com inglês.", "outcomeWeights": { "miami": 2 } },
+        { "id": "a3", "label": "Inglês com o sotaque arrastado do sul.", "outcomeWeights": { "austin": 2 } },
+        { "id": "a4", "label": "Prefiro o silêncio da natureza.", "outcomeWeights": { "denver": 1, "seattle": 1 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que mais te incomoda numa cidade?",
+      "answers": [
+        { "id": "a1", "label": "Monotonia.", "outcomeWeights": { "nova_york": 1, "miami": 1 } },
+        { "id": "a2", "label": "Céu cinza o tempo todo.", "outcomeWeights": { "los_angeles": 1, "miami": 1 } },
+        { "id": "a3", "label": "Gente demais e barulho.", "outcomeWeights": { "seattle": 1, "denver": 1 } },
+        { "id": "a4", "label": "Falta de vida cultural.", "outcomeWeights": { "chicago": 1, "austin": 1 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Como você descreveria o seu estilo?",
+      "answers": [
+        { "id": "a1", "label": "Prático e elegante, sempre pronto para a próxima reunião.", "outcomeWeights": { "nova_york": 1, "chicago": 1 } },
+        { "id": "a2", "label": "Descontraído, de óculos escuros.", "outcomeWeights": { "los_angeles": 1, "miami": 1 } },
+        { "id": "a3", "label": "Em camadas, com botas e um casaco impermeável.", "outcomeWeights": { "seattle": 1, "denver": 1 } },
+        { "id": "a4", "label": "Um pouco esquisito, e com orgulho disso.", "outcomeWeights": { "austin": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "nova_york",
+      "title": "Nova York",
+      "description": "Nova York é a cidade que nunca dorme. Metrô funcionando a noite toda, teatros da Broadway, museus enormes e gente de praticamente todos os países dividindo as mesmas calçadas. Quem gosta de estar onde as coisas acontecem sente que o ritmo da cidade combina com o próprio.\n\nPelas suas respostas, você tem esse ritmo. É ambicioso, aprende rápido e se sente vivo no meio do movimento. Em Nova York, sua energia encontraria oportunidades, culturas diferentes e pessoas que pensam grande todos os dias, o que costuma ser estimulante para quem tem metas claras.\n\nO lado difícil é que a cidade cobra caro, em dinheiro e em cansaço. Os aluguéis estão entre os mais altos dos Estados Unidos, os apartamentos costumam ser pequenos e o ritmo pode virar estresse se você não souber desacelerar. O conselho prático é escolher seus refúgios antes de precisar deles: um parque de costume, um café de bairro e um grupo de amigos que se encontra com frequência."
+    },
+    {
+      "key": "los_angeles",
+      "title": "Los Angeles",
+      "description": "Los Angeles é a capital mundial do entretenimento. Reúne os estúdios de Hollywood, praias famosas como Santa Monica e Venice, um clima ensolarado na maior parte do ano e uma diversidade cultural enorme, espalhada por uma região imensa. Quem sonha com cinema, música ou moda encontra ali uma cena inteira para participar.\n\nVocê combina com essa energia. Tem criatividade, gosta de sol e de estar ao ar livre, e se envolve com projetos que pedem imaginação, seja no cinema, na música ou em qualquer área criativa. Em Los Angeles, você encontraria gente com sonhos parecidos com os seus e cenários que parecem saídos de um filme.\n\nO porém é que a cidade depende do carro: as distâncias são grandes, o trânsito é famoso e o custo de vida é alto. Escolher bem o bairro faz toda a diferença. O conselho é montar a rotina perto de onde você trabalha e se diverte, para que a vida seja mais praia e menos congestionamento."
+    },
+    {
+      "key": "chicago",
+      "title": "Chicago",
+      "description": "Chicago fica às margens do lago Michigan e é famosa pela arquitetura, já que foi lá que surgiram os primeiros arranha-céus. A cidade também tem jazz, blues, museus de primeira linha e a pizza de massa alta com recheio generoso que todo visitante quer experimentar.\n\nVocê tem o equilíbrio que Chicago oferece. Gosta de cultura, aprecia boa arquitetura e prefere uma cidade grande que ainda guarda um jeito acolhedor de bairro. É prático, trabalhador e sem frescura, e valoriza amizades sólidas e programas culturais de qualidade. Essa mistura de seriedade e calor humano costuma se encaixar bem na vida de quem mora por lá.\n\nO lado difícil são os invernos. A cidade ganhou o apelido de Cidade dos Ventos, e de dezembro a março o frio e a neve testam a paciência de qualquer um. O conselho é investir em bons casacos e aproveitar ao máximo os verões, quando as praias do lago e os festivais enchem a cidade de vida ao ar livre. Quem atravessa o inverno descobre uma das cidades mais completas dos Estados Unidos."
+    },
+    {
+      "key": "seattle",
+      "title": "Seattle",
+      "description": "Seattle é cercada por montanhas, florestas e água. É conhecida pela garoa frequente, pelo céu nublado em boa parte do ano, pela cultura do café e pela forte presença do setor de tecnologia, com grandes empresas na cidade e nos arredores.\n\nVocê combina com esse clima mais introspectivo. Gosta de dias tranquilos, de um bom café, de leitura e de natureza por perto. É criativo, curioso e prefere profundidade a agitação. Em Seattle, trilhas e paisagens incríveis ficam a poucos minutos do centro, além de uma cena musical com muita história.\n\nO que mais pesa é a falta de sol nos meses mais escuros, que pode afetar o humor de quem depende de luz, e o custo de vida, que também é alto. O conselho é se planejar para o inverno: atividades ao ar livre mesmo com garoa, lugares aconchegantes e um bom círculo de amigos. Nos verões secos, a cidade compensa com alguns dos dias mais bonitos do país."
+    },
+    {
+      "key": "austin",
+      "title": "Austin",
+      "description": "Austin se apresenta como a capital mundial da música ao vivo, recebe todos os anos o festival South by Southwest e cresceu muito como polo de tecnologia sem abandonar o lema que virou símbolo da cidade: manter Austin esquisita. Shows acontecem em bares pequenos e em palcos grandes, quase todas as noites.\n\nVocê tem a energia criativa e o jeito autêntico que Austin valoriza. Gosta de música, de gente diferente, de comida boa e de uma cidade que não se leva tão a sério. Lá, você encontraria churrasco texano de respeito e uma mistura interessante de empreendedores, artistas e estudantes, todos dividindo a mesma vontade de fazer algo próprio.\n\nNem tudo é festa. O verão é muito quente, e o crescimento rápido encareceu a moradia e aumentou o trânsito. O conselho é procurar os bairros que ainda guardam o espírito local, aproveitar lagos e rios para se refrescar e apoiar os negócios independentes que fazem a cidade ser especial. Austin combina com quem quer viver com trilha sonora."
+    },
+    {
+      "key": "miami",
+      "title": "Miami",
+      "description": "Miami tem praias de areia clara, calor o ano inteiro, vida noturna famosa e uma forte influência latina, sobretudo cubana. O espanhol é ouvido nas ruas tanto quanto o inglês, e a sensação de que a festa nunca acaba explica boa parte do charme da cidade.\n\nVocê tem a energia vibrante que combina com Miami. Gosta de sol, de movimento, de música e de gente animada. É sociável, adora novidades e se sente em casa em lugares de cultura misturada. Em Miami, você teria praia depois do trabalho, comida latina excelente e uma porta de entrada para toda a América Latina.\n\nO desafio é o calor úmido constante, a temporada de furacões, que vai de junho a novembro, e o custo de vida, que subiu bastante nos últimos anos. O conselho é se preparar para a estação de tempestades, escolher um bairro que combine com o seu ritmo e reservar momentos de calma no meio da agitação. Miami é intensa, e recompensa quem entra no clima dela."
+    },
+    {
+      "key": "denver",
+      "title": "Denver",
+      "description": "Denver é conhecida como a Cidade de Uma Milha, por causa da altitude em que fica. As Montanhas Rochosas estão logo ao lado, estações de esqui ficam a poucas horas de carro e a população é apaixonada por trilhas, bicicleta e vida ao ar livre.\n\nVocê tem o espírito aventureiro que a cidade atrai. Gosta de natureza, de esporte, de céu aberto e de um ritmo mais equilibrado do que o das grandes metrópoles. Em Denver, você poderia trabalhar durante a semana e passar o fim de semana escalando, esquiando ou acampando nas montanhas, sem precisar escolher entre cidade e natureza.\n\nLeva um tempo para se acostumar à altitude, que no começo deixa o fôlego mais curto e pede mais água, e aos invernos com neve. O custo de moradia também cresceu bastante. O conselho é ir com calma nas primeiras semanas, procurar bairros com acesso fácil às trilhas e aproveitar o equilíbrio entre cidade e natureza que a cidade oferece."
+    }
+  ]
+}

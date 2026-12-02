@@ -1,0 +1,299 @@
+{
+  "slug": "voce-e-um-anjo-ou-um-demonio-descubra-com-este-questionario",
+  "title": "Você tem alma de anjo, de demônio ou dos dois?",
+  "description": "Paciência, provocação, cuidado ou rebeldia: veja se o seu jeito lembra mais os anjos, os demônios da literatura ou as figuras do folclore.",
+  "intro_content": {
+    "context": "Anjos e demônios aparecem em religiões, na literatura e no folclore há séculos, com significados que mudaram muito ao longo do tempo. Este quiz usa essas figuras como imagens da cultura e da arte para falar de personalidade. Ele não faz afirmações religiosas nem diz o que é certo acreditar.",
+    "what_youll_learn": "O resultado mostra de onde vêm as palavras anjo e demônio, como essas figuras aparecem em obras famosas e no folclore brasileiro, e o que isso revela sobre o seu jeito. Também traz uma sugestão prática para equilibrar o seu lado mais forte.",
+    "how_scoring_works": "São dez perguntas sobre paciência, conflitos, amizades e manias. Cada resposta soma pontos para um dos três resultados, e vence o que tiver mais pontos. Não existe resultado melhor ou pior: os três descrevem qualidades e pontos de atenção."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Um amigo está chateado. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fico ao lado dele e escuto pelo tempo que for preciso.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço uma piada para arrancar uma risada.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Proponho uma aventura para ele esquecer o problema.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você se considera uma pessoa paciente?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Muito: quase nada me tira do sério.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Depende do dia e de quem está na minha frente.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pouco; gosto de tudo para ontem.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Numa discussão em grupo, você:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Provoca só para ver as reações.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tenta acalmar os ânimos.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Defende quem está perdendo, mesmo sem concordar.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual fantasia você escolheria para o Halloween?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Asas brancas e auréola.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Chifres e capa vermelha.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Saci, com gorro vermelho e cachimbo.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gostar de provocar.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dizer sim para tudo.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Mudar de humor rápido.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que você faria com um dia inteiro livre?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Algo que ninguém espera de mim.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um pouco de tudo: descanso, bagunça e visita aos amigos.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ajudaria alguém que está precisando.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "O que mais te irrita?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Injustiça com quem não pode se defender.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Regras sem sentido.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Gente que destrói a natureza.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual papel você tem na sua turma?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O lado travesso que também protege a turma.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Conselho, colo e paciência.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "As ideias mais ousadas e as histórias mais engraçadas.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que tipo de história você prefere?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma com vilão carismático.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma de lendas e folclore.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma sobre alguém que salva os outros.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Quem planta gentileza colhe amigos.",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Regras foram feitas para serem testadas.",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Tenho um lado doce e um lado arteiro, e gosto dos dois.",
+          "outcomeWeights": {
+            "os_dois": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "anjo",
+      "title": "Alma de anjo",
+      "description": "A palavra anjo vem do grego angelos, mensageiro, e traduz o hebraico mal'akh. Essas figuras aparecem na Bíblia hebraica, no cristianismo e no islã, em que o anjo Gabriel, Jibril, leva a revelação ao profeta Maomé. Na arte, costumam aparecer como protetores e portadores de boas notícias, e a tradição católica lembra os arcanjos Miguel, Gabriel e Rafael juntos em 29 de setembro.\n\nVocê cuida de quem está ao redor. Escuta com paciência, acalma os ânimos e se incomoda de verdade com injustiça. Nos dias difíceis, as pessoas procuram você, porque sabem que vão encontrar atenção sem julgamento.\n\nQuem cuida de todo mundo corre o risco de esquecer os próprios planos. Na próxima vez em que alguém pedir um favor que não cabe na sua agenda, diga não com gentileza e ofereça uma alternativa possível. Um não bem colocado preserva energia para quem realmente precisa de você, e a sua disponibilidade continua valendo muito."
+    },
+    {
+      "key": "demonio",
+      "title": "Alma de demônio",
+      "description": "Demônio vem do grego daimon, que originalmente designava um espírito neutro. Sócrates dizia ouvir um daimonion, uma voz interior que o avisava quando ia errar. O sentido negativo veio depois. O Paraíso Perdido, de John Milton, publicado em 1667, deu a Satanás falas tão marcantes que ele virou um dos personagens mais discutidos da poesia inglesa.\n\nVocê tem uma inquietação contagiante e gosta de testar limites. Questiona regras sem sentido, adora uma provocação bem-humorada e traz as ideias mais ousadas do grupo. Perto de você ninguém se entedia, e as melhores histórias da turma costumam ter a sua participação.\n\nProvocar é divertido até alguém se magoar de verdade. Antes da próxima brincadeira, repare se a pessoa está num dia bom para isso. Guardar a ousadia para as situações certas faz o seu lado rebelde virar coragem, e não confusão. Você já sabe ler o clima de uma sala, então use essa habilidade antes de cada brincadeira."
+    },
+    {
+      "key": "os_dois",
+      "title": "Um pouco dos dois",
+      "description": "O Saci-Pererê, popularizado por Monteiro Lobato, é travesso e gosta de esconder objetos, mas não é um demônio. O Curupira, cujo primeiro registro escrito é uma carta do padre José de Anchieta, de 1560, assusta caçadores para proteger a mata. Foi escolhido como mascote da COP30, a conferência do clima realizada em Belém em 2025.\n\nUm lado doce e um lado arteiro convivem bem em você. Protege quem ama, mas não perde a chance de uma boa brincadeira. Muda de humor com facilidade e se adapta a qualquer ambiente, do mais sério ao mais bagunçado. Essa mistura faz de você uma companhia imprevisível, e isso tem seu charme.\n\nMudar de humor rápido pode confundir quem convive com você. Quando perceber que virou a chave, avise as pessoas com uma frase simples, como \"hoje preciso de silêncio\" ou \"hoje estou a mil\". Deixar isso claro evita mal-entendidos e mantém o equilíbrio entre os seus dois lados, sem precisar se explicar o tempo todo."
+    }
+  ]
+}

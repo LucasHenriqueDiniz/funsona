@@ -1,0 +1,409 @@
+{
+  "slug": "qual-time-da-nfl-voce-e-descubra-seu-time-ideal-da-nfl",
+  "title": "Qual time da NFL tem a mesma energia que você?",
+  "description": "Bears, Cowboys, Steelers, Patriots, Packers, Dolphins, Seahawks ou Chiefs? Dez perguntas sobre torcida, valores e estilo mostram qual time tem a sua energia.",
+  "intro_content": {
+    "context": "A NFL é a liga de futebol americano dos Estados Unidos, com 32 times, cada um com história, torcida e personalidade próprias. Alguns vivem de tradição, outros de espetáculo, outros de trabalho duro. Este quiz é de fã, sem vínculo com a liga ou com os times, e mostra qual franquia tem a mesma energia que você.",
+    "what_youll_learn": "Você descobre se combina mais com Bears, Cowboys, Steelers, Patriots, Packers, Dolphins, Seahawks ou Chiefs. Cada resultado traz curiosidades sobre o time, as qualidades que vocês compartilham e o desafio que esse estilo costuma trazer, mesmo para quem nunca assistiu a um jogo.",
+    "how_scoring_works": "São dez perguntas sobre como você torce, o que valoriza num time, clima e estilo. Cada resposta soma pontos para um ou dois times, e o resultado é o que tiver mais pontos. Não precisa entender de futebol americano, porque as perguntas falam de personalidade."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Num domingo de jogo, como você assiste?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "No estádio, com chuva ou com neve.",
+          "outcomeWeights": {
+            "packers": 1,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Numa festa enorme, com telão e muita gente.",
+          "outcomeWeights": {
+            "cowboys": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Na arquibancada, gritando para desconcentrar o adversário.",
+          "outcomeWeights": {
+            "seahawks": 1,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Em casa, analisando cada jogada com atenção.",
+          "outcomeWeights": {
+            "patriots": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O que você mais valoriza num time?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tradição e história.",
+          "outcomeWeights": {
+            "bears": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Disciplina e execução perfeita.",
+          "outcomeWeights": {
+            "patriots": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Garra e trabalho duro.",
+          "outcomeWeights": {
+            "steelers": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma torcida apaixonada.",
+          "outcomeWeights": {
+            "seahawks": 1,
+            "packers": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual destas palavras te define?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Grandioso.",
+          "outcomeWeights": {
+            "cowboys": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Raiz.",
+          "outcomeWeights": {
+            "packers": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Elegante.",
+          "outcomeWeights": {
+            "dolphins": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Explosivo.",
+          "outcomeWeights": {
+            "chiefs": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como você reage a uma derrota?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Volto a treinar no dia seguinte, sem reclamar.",
+          "outcomeWeights": {
+            "steelers": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Analiso o que deu errado e corrijo.",
+          "outcomeWeights": {
+            "patriots": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Fico mal, mas a fé no próximo ano nunca acaba.",
+          "outcomeWeights": {
+            "bears": 1,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já estou pensando na revanche.",
+          "outcomeWeights": {
+            "chiefs": 1,
+            "cowboys": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual clima combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Frio intenso e neve.",
+          "outcomeWeights": {
+            "packers": 1,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sol e calor o ano inteiro.",
+          "outcomeWeights": {
+            "dolphins": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Chuva e céu cinza.",
+          "outcomeWeights": {
+            "seahawks": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tanto faz, desde que tenha churrasco antes do jogo.",
+          "outcomeWeights": {
+            "chiefs": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Você prefere uma equipe...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com um astro carismático no centro das atenções.",
+          "outcomeWeights": {
+            "cowboys": 1,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Em que ninguém é maior que o grupo.",
+          "outcomeWeights": {
+            "patriots": 1,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que pertence à própria comunidade.",
+          "outcomeWeights": {
+            "packers": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que entrou para a história com uma campanha perfeita.",
+          "outcomeWeights": {
+            "dolphins": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual destes estilos de jogo te representa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma defesa que é uma muralha.",
+          "outcomeWeights": {
+            "steelers": 1,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma defesa rápida, barulhenta e imprevisível.",
+          "outcomeWeights": {
+            "seahawks": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um time inteligente, que estuda o adversário.",
+          "outcomeWeights": {
+            "patriots": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um ataque que marca muitos pontos.",
+          "outcomeWeights": {
+            "chiefs": 1,
+            "dolphins": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de torcedor você é?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fiel desde criança, por herança da família.",
+          "outcomeWeights": {
+            "bears": 1,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O que usa a camisa em todo lugar.",
+          "outcomeWeights": {
+            "cowboys": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O que agita uma toalha no estádio.",
+          "outcomeWeights": {
+            "steelers": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O que grita mais alto que todo mundo.",
+          "outcomeWeights": {
+            "seahawks": 1,
+            "chiefs": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que você faria com um grande prêmio?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comemoraria com a cidade inteira.",
+          "outcomeWeights": {
+            "packers": 1,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Compraria algo enorme e chamativo.",
+          "outcomeWeights": {
+            "cowboys": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Guardaria e já pensaria no próximo objetivo.",
+          "outcomeWeights": {
+            "patriots": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Faria uma festa na praia.",
+          "outcomeWeights": {
+            "dolphins": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase tem a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tradição não se compra.",
+          "outcomeWeights": {
+            "bears": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faça o seu trabalho.",
+          "outcomeWeights": {
+            "patriots": 1,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Barulho também ganha jogo.",
+          "outcomeWeights": {
+            "seahawks": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O show precisa continuar.",
+          "outcomeWeights": {
+            "chiefs": 1,
+            "cowboys": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "bears",
+      "title": "Chicago Bears",
+      "description": "O Chicago Bears foi fundado em 1920 e é uma das franquias mais antigas da NFL. Tem títulos de campeão da liga, incluindo o Super Bowl conquistado pela defesa de 1985, lembrada até hoje como uma das melhores da história. Jogar em Chicago, com vento gelado e neve no fim da temporada, faz parte da identidade do time.\n\nComo o Bears, você valoriza tradição, raízes e lealdade. É o tipo de pessoa que mantém amizades de infância, respeita a história da família e não troca de time, nem de princípios, quando a fase é ruim. Aguenta o frio, literal e figurado, com uma firmeza admirável.\n\nO desafio de quem vive de tradição é não ficar preso ao passado. Lembrar das glórias antigas é bom, mas o que constrói o futuro são as escolhas de agora. Abra espaço para ideias novas sem perder a essência. Sua lealdade é rara, e com um pouco de renovação ela volta a ser motivo de orgulho."
+    },
+    {
+      "key": "cowboys",
+      "title": "Dallas Cowboys",
+      "description": "O Dallas Cowboys é conhecido como o Time da América. Tem títulos de Super Bowl, uma torcida espalhada pelo país, a estrela no capacete como símbolo e um estádio gigantesco em Arlington, no Texas. Aparece com frequência entre as franquias esportivas mais valiosas do mundo.\n\nComo o Cowboys, você gosta de palco grande. Tem presença, carisma e ambição, e se sente à vontade quando todos os olhos estão em você. Pensa grande, faz as coisas com estilo e não tem medo de ser o assunto da conversa. As pessoas podem amar ou odiar, mas ninguém ignora.\n\nViver sob os holofotes cobra um preço: a pressão de vencer sempre. Nem toda temporada vai ser de título, e a imagem não pode valer mais do que o trabalho. Foque no que acontece longe das câmeras, no treino e na preparação. O brilho fica mais bonito quando vem acompanhado de resultados. Quando o holofote aparecer, use-o para apoiar a equipe e os colegas."
+    },
+    {
+      "key": "steelers",
+      "title": "Pittsburgh Steelers",
+      "description": "O Pittsburgh Steelers carrega a alma operária de Pittsburgh, a cidade do aço. Tem seis títulos de Super Bowl, empatado entre os maiores vencedores da história. A defesa dos anos 1970, apelidada de Cortina de Aço, virou lenda, e a torcida é famosa por girar a Terrible Towel, a toalha amarela, nas arquibancadas.\n\nComo o Steelers, você valoriza trabalho duro, garra e consistência. Não espera reconhecimento para dar o seu melhor e encara as dificuldades com as mangas arregaçadas, sem procurar desculpas. É confiável, resiliente e leal à sua comunidade.\n\nQuem vive do esforço precisa aprender a descansar e a pedir ajuda. Quem se acostuma a carregar peso pode esquecer que também merece cuidado. Reserve tempo para celebrar as conquistas, mesmo as pequenas, e divida o trabalho com quem está ao seu lado. Sua determinação dura ainda mais quando você se permite recarregar. Dê nome aos pequenos avanços da semana, porque eles também contam."
+    },
+    {
+      "key": "patriots",
+      "title": "New England Patriots",
+      "description": "O New England Patriots construiu uma das maiores dinastias do esporte americano entre o começo dos anos 2000 e o fim dos anos 2010, com seis títulos de Super Bowl. O time ficou conhecido pela disciplina, pela preparação obsessiva e por um lema simples: faça o seu trabalho.\n\nComo o Patriots, você é focado, estratégico e exigente. Gosta de planejar cada detalhe, estuda os desafios antes de enfrentá-los e não se deixa levar pela emoção do momento. Para você, resultado é consequência de preparação, e ninguém é maior que o grupo.\n\nA busca pela execução perfeita tem um custo: a rigidez. Exigir demais de si e dos outros pode tornar o ambiente pesado e transformar qualquer erro num drama. Lembre que pessoas não são peças de um esquema, e que leveza também ajuda a vencer. Sua disciplina inspira mais quando vem com um pouco de flexibilidade. Antes de cobrar alguém, pergunte qual parte do plano ficou difícil de executar."
+    },
+    {
+      "key": "packers",
+      "title": "Green Bay Packers",
+      "description": "O Green Bay Packers é o único time da NFL que pertence à própria comunidade, com torcedores acionistas. Joga numa cidade pequena de Wisconsin e transformou o Lambeau Field num templo do futebol americano. Venceu os dois primeiros Super Bowls da história, e o troféu do campeonato leva o nome do técnico daquela época, Vince Lombardi.\n\nComo o Packers, você valoriza comunidade, raízes e autenticidade. Prefere o simples ao luxuoso, se orgulha de onde veio e sabe que as coisas mais importantes são construídas em conjunto. É leal, acolhedor e não se impressiona com tamanho ou fama.\n\nSer tão ligado às raízes pede um cuidado: se abrir para o mundo lá fora. O conforto do que é conhecido pode limitar oportunidades e experiências novas. Experimente sair do seu território de vez em quando, sem medo de perder a identidade. Sua força está na comunidade que você constrói, e ela fica maior quando recebe gente nova."
+    },
+    {
+      "key": "dolphins",
+      "title": "Miami Dolphins",
+      "description": "O Miami Dolphins tem um feito que nenhum outro time conseguiu: a única temporada perfeita da história da NFL, em 1972, quando venceu todos os jogos, incluindo o Super Bowl. Com o sol de Miami, as cores aqua e laranja e um estilo marcante, o time combina tradição com charme tropical.\n\nComo o Dolphins, você tem estilo e uma conquista da qual se orgulha. Gosta de sol, de leveza e de fazer as coisas com elegância. Sabe aproveitar a vida, valoriza momentos bem vividos e tem uma presença que deixa os ambientes mais agradáveis.\n\nDepois de alcançar algo marcante, o risco é viver só daquela lembrança. O passado brilhante é motivo de orgulho, mas o futuro pede novos objetivos. Defina metas que te empolguem e trabalhe por elas com a mesma dedicação de antes. Uma campanha perfeita não precisa ser a única da sua vida. Escolha agora a próxima meta e anote a data em que pretende alcançá-la."
+    },
+    {
+      "key": "seahawks",
+      "title": "Seattle Seahawks",
+      "description": "O Seattle Seahawks, do noroeste dos Estados Unidos, ficou famoso pela torcida apelidada de 12º Jogador, uma das mais barulhentas da liga, capaz de atrapalhar a comunicação dos adversários. Em 2014, conquistou o Super Bowl com uma defesa rápida e agressiva, conhecida como Legion of Boom.\n\nComo o Seahawks, você tem energia, intensidade e um jeito de fazer barulho, no melhor sentido. É apaixonado pelo que acredita, contagia as pessoas ao redor e transforma qualquer ambiente quando está animado. Também aguenta bem os dias nublados e mantém o espírito alto quando a fase não ajuda.\n\nIntensidade também exige saber baixar o volume quando a situação pede. Nem toda conversa precisa ser vencida no grito, e às vezes a estratégia vale mais que a energia. Aprenda a dosar a sua intensidade. Seu entusiasmo é um combustível poderoso, e com direção ele leva o grupo inteiro mais longe. Um bom ponto de partida é combinar com os amigos quando é hora de falar alto e quando é hora de ouvir."
+    },
+    {
+      "key": "chiefs",
+      "title": "Kansas City Chiefs",
+      "description": "O Kansas City Chiefs foi um dos times dominantes dos anos 2020, com vários títulos de Super Bowl. Tem um ataque criativo e imprevisível e uma torcida famosa pelo barulho no Arrowhead Stadium. Em Kansas City, o churrasco antes do jogo é quase tão importante quanto a partida.\n\nComo o Chiefs, você é explosivo, criativo e gosta de dar show. Encontra soluções inesperadas, se sai bem sob pressão e tem um carisma que faz as pessoas quererem estar perto. Quando está em boa fase, parece que nada é impossível.\n\nEstar no auge traz uma conta: as expectativas e a cobrança constante. Quem vence muito vira alvo de todos, e qualquer tropeço vira notícia. Mantenha os pés no chão, cuide de quem está ao seu lado e lembre por que começou. Seu talento é enorme, e a humildade é o que transforma uma boa fase em legado. Antes da próxima grande fase, reserve um tempo para agradecer quem esteve ao seu lado."
+    }
+  ]
+}

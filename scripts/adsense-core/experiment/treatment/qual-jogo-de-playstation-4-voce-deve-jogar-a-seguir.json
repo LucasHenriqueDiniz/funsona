@@ -1,0 +1,146 @@
+{
+  "slug": "qual-jogo-de-playstation-4-voce-deve-jogar-a-seguir",
+  "title": "Qual clássico de PS4 você deveria jogar agora?",
+  "description": "Uma história pesada, uma saga épica, um desafio gótico, um herói de Nova York ou partidas com a turma: qual clássico de PS4 combina com o seu momento?",
+  "intro_content": {
+    "context": "O PlayStation 4 recebeu alguns dos jogos mais premiados da década passada, de grandes histórias a partidas rápidas com amigos. Este quiz indica um de seis clássicos que ainda valem a pena, sempre com a classificação indicativa brasileira de cada um. É um quiz independente, sem ligação com a Sony nem com os estúdios.",
+    "what_youll_learn": "O resultado apresenta um jogo com estúdio, ano de lançamento, gênero, prêmios e classificação indicativa. Também explica por que ele combina com o seu jeito de jogar e traz uma sugestão para aproveitar a experiência sem exageros.",
+    "how_scoring_works": "São dez perguntas sobre o tipo de história, o tempo que você tem e como reage a derrotas. Cada resposta soma pontos para um jogo, e o mais pontuado aparece no fim. Confira sempre a classificação indicativa antes de jogar ou de dar um jogo de presente."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Que tipo de história você quer viver agora?",
+      "answers": [
+        { "id": "a1", "label": "Uma história pesada, que mexe com a cabeça.", "outcomeWeights": { "tlou2": 2 } },
+        { "id": "a2", "label": "Uma aventura épica sobre família e mitologia.", "outcomeWeights": { "god_of_war": 2 } },
+        { "id": "a3", "label": "Um mistério sombrio que se revela aos poucos.", "outcomeWeights": { "bloodborne": 2 } },
+        { "id": "a4", "label": "Uma aventura de herói, leve e cheia de ação.", "outcomeWeights": { "spider_man": 2, "fortnite": 1, "rocket_league": 1 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como você prefere jogar?",
+      "answers": [
+        { "id": "a1", "label": "Partidas rápidas e competitivas, online.", "outcomeWeights": { "rocket_league": 2, "spider_man": 1 } },
+        { "id": "a2", "label": "Com a turma, num jogo que muda a cada temporada.", "outcomeWeights": { "fortnite": 2 } },
+        { "id": "a3", "label": "De fone, no escuro, sem ninguém interrompendo.", "outcomeWeights": { "tlou2": 2, "bloodborne": 1 } },
+        { "id": "a4", "label": "No sofá, por horas, sem pressa de acabar.", "outcomeWeights": { "god_of_war": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual cenário te atrai mais?",
+      "answers": [
+        { "id": "a1", "label": "Uma cidade gótica cheia de segredos.", "outcomeWeights": { "bloodborne": 2, "tlou2": 1 } },
+        { "id": "a2", "label": "Nova York vista do alto dos prédios.", "outcomeWeights": { "spider_man": 2, "god_of_war": 1 } },
+        { "id": "a3", "label": "Um estádio lotado, com bola e carro.", "outcomeWeights": { "rocket_league": 2 } },
+        { "id": "a4", "label": "Uma ilha colorida que muda a cada temporada.", "outcomeWeights": { "fortnite": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como você encara um desafio difícil?",
+      "answers": [
+        { "id": "a1", "label": "Com estratégia e paciência, economizando recursos.", "outcomeWeights": { "tlou2": 2 } },
+        { "id": "a2", "label": "De frente, com força e determinação.", "outcomeWeights": { "god_of_war": 2, "rocket_league": 1 } },
+        { "id": "a3", "label": "Erro, aprendo e tento de novo até conseguir.", "outcomeWeights": { "bloodborne": 2 } },
+        { "id": "a4", "label": "Com criatividade e um pouco de acrobacia.", "outcomeWeights": { "spider_man": 2, "fortnite": 1 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O que mais te prende num jogo?",
+      "answers": [
+        { "id": "a1", "label": "Melhorar a cada partida.", "outcomeWeights": { "rocket_league": 2, "spider_man": 1 } },
+        { "id": "a2", "label": "Jogar com os amigos e criar coisas juntos.", "outcomeWeights": { "fortnite": 2 } },
+        { "id": "a3", "label": "Personagens que parecem gente de verdade.", "outcomeWeights": { "tlou2": 2, "bloodborne": 1 } },
+        { "id": "a4", "label": "Um mundo enorme para andar sem pressa.", "outcomeWeights": { "god_of_war": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como você reage a uma derrota?",
+      "answers": [
+        { "id": "a1", "label": "Volto com mais vontade.", "outcomeWeights": { "bloodborne": 2, "tlou2": 1 } },
+        { "id": "a2", "label": "Paro, penso e tento uma estratégia diferente.", "outcomeWeights": { "spider_man": 2, "god_of_war": 1 } },
+        { "id": "a3", "label": "Peço revanche na hora.", "outcomeWeights": { "rocket_league": 2 } },
+        { "id": "a4", "label": "Entro na próxima partida com a turma.", "outcomeWeights": { "fortnite": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual dessas palavras você escolheria?",
+      "answers": [
+        { "id": "a1", "label": "Emoção.", "outcomeWeights": { "tlou2": 2 } },
+        { "id": "a2", "label": "Épico.", "outcomeWeights": { "god_of_war": 2 } },
+        { "id": "a3", "label": "Desafio.", "outcomeWeights": { "bloodborne": 2, "rocket_league": 1 } },
+        { "id": "a4", "label": "Diversão.", "outcomeWeights": { "spider_man": 2, "fortnite": 1 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Quanto tempo você tem para jogar hoje?",
+      "answers": [
+        { "id": "a1", "label": "Uns quinze minutos, entre uma coisa e outra.", "outcomeWeights": { "rocket_league": 2, "spider_man": 1 } },
+        { "id": "a2", "label": "O tempo de algumas partidas com os amigos.", "outcomeWeights": { "fortnite": 2 } },
+        { "id": "a3", "label": "Uma noite inteira, sem interrupção.", "outcomeWeights": { "tlou2": 2, "bloodborne": 1 } },
+        { "id": "a4", "label": "O fim de semana todo.", "outcomeWeights": { "god_of_war": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que tipo de final você prefere?",
+      "answers": [
+        { "id": "a1", "label": "Um final enigmático, para debater depois.", "outcomeWeights": { "bloodborne": 2 } },
+        { "id": "a2", "label": "Um final heroico e feliz.", "outcomeWeights": { "spider_man": 2, "god_of_war": 1 } },
+        { "id": "a3", "label": "Final? O bom é que não acaba.", "outcomeWeights": { "rocket_league": 2 } },
+        { "id": "a4", "label": "Uma temporada nova, com novidades.", "outcomeWeights": { "fortnite": 2 } },
+        { "id": "a5", "label": "Um final que me tire o chão.", "outcomeWeights": { "tlou2": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        { "id": "a1", "label": "Desistir não é uma opção.", "outcomeWeights": { "bloodborne": 2, "tlou2": 1 } },
+        { "id": "a2", "label": "Com grandes poderes vêm grandes responsabilidades.", "outcomeWeights": { "spider_man": 2 } },
+        { "id": "a3", "label": "Mais uma partida e eu paro.", "outcomeWeights": { "rocket_league": 2 } },
+        { "id": "a4", "label": "Quanto mais gente, melhor.", "outcomeWeights": { "fortnite": 2 } },
+        { "id": "a5", "label": "Família é tudo.", "outcomeWeights": { "god_of_war": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tlou2",
+      "title": "The Last of Us Part II",
+      "description": "Seu jogo é The Last of Us Part II. Lançado em junho de 2020 pela Naughty Dog, é uma aventura de ação centrada na história, num mundo devastado, com personagens complexos e dilemas morais difíceis. Ganhou o prêmio de Jogo do Ano no The Game Awards 2020, numa noite em que somou várias vitórias. No Brasil, é classificado para maiores de 18 anos.\n\nEmoção é o que você procura num jogo. Prefere jogar com calma, prestando atenção em cada detalhe, e se envolve de verdade com personagens bem escritos. Para você, um bom jogo é aquele que deixa perguntas depois que a tela escurece, e por isso costuma pensar no enredo por dias.\n\nHistórias pesadas também cansam. Se o jogo começar a pesar no humor, faça pausas, intercale com algo mais leve e converse com alguém sobre o que sentiu. Arte forte é melhor digerida em companhia, e uma boa conversa costuma revelar camadas que passaram despercebidas na primeira vez."
+    },
+    {
+      "key": "god_of_war",
+      "title": "God of War",
+      "description": "Seu jogo é God of War, de 2018. Criado pelo Santa Monica Studio, esse jogo de ação e aventura leva o guerreiro Kratos para a mitologia nórdica, numa viagem ao lado do filho, Atreus. Ganhou o prêmio de Jogo do Ano no The Game Awards 2018 e o de melhor jogo no BAFTA. No Brasil, é classificado para maiores de 18 anos.\n\nGrandeza te atrai: mundos enormes, batalhas épicas e histórias sobre crescer, perdoar e cuidar de quem vem depois. Você joga sem pressa, percorre cada canto do mapa e se emociona com uma boa história de família, mesmo que não admita em voz alta.\n\nAventuras épicas consomem horas sem que você perceba. Defina antes um horário para parar, principalmente em dia útil, e use o resto do tempo para outras partes da vida. O mapa continua lá amanhã, e o sono bem dormido deixa a próxima batalha mais divertida."
+    },
+    {
+      "key": "bloodborne",
+      "title": "Bloodborne",
+      "description": "Seu jogo é Bloodborne. Desenvolvido pela FromSoftware e lançado em março de 2015, é um RPG de ação gótico, ambientado num mundo sombrio e misterioso, famoso pela dificuldade exigente e recompensadora. Ganhou o Golden Joystick de jogo do ano para PlayStation e o prêmio de design de jogo do BAFTA. No Brasil, é classificado para 16 anos.\n\nDesafio de verdade é o que te prende. Você não desiste na primeira derrota, aprende com cada erro e sente um prazer enorme quando vence o que parecia impossível. Também curte mistérios que não se explicam de uma vez e histórias contadas nas entrelinhas. Para você, uma vitória tem graça por saber exatamente quanto ela custou, e cada chefe derrotado vira uma pequena história para contar aos amigos.\n\nPersistência é força, mas frustração acumulada pesa. Quando travar no mesmo ponto por muito tempo, levante, beba água, dê uma volta e volte depois. Muitas vitórias acontecem na primeira tentativa do dia seguinte, com a cabeça descansada."
+    },
+    {
+      "key": "spider_man",
+      "title": "Marvel's Spider-Man",
+      "description": "Seu jogo é Marvel's Spider-Man. Lançado em setembro de 2018 pela Insomniac Games, coloca você para balançar entre os prédios de Nova York como Peter Parker, num mundo aberto cheio de missões. No Brasil, é classificado para 12 anos. Ele combina ação, liberdade de movimento e uma história de herói que mistura leveza com responsabilidade.\n\nDiversão com coração é a sua especialidade. Você curte ação, liberdade para circular pela cidade e histórias de herói que equilibram humor e responsabilidade. Tem criatividade, gosta de movimento e sabe que até o dia mais corrido tem espaço para um bom momento, mesmo que seja só alguns minutos.\n\nDar conta de tudo, como Peter Parker tenta fazer, costuma terminar em compromissos atrasados. Escolha uma tarefa para delegar ou adiar nos próximos dias, sem culpa. Com a agenda mais leve, sobra tempo e energia para os encontros com os amigos, que são uma parte importante do que você gosta de viver."
+    },
+    {
+      "key": "rocket_league",
+      "title": "Rocket League",
+      "description": "Seu jogo é Rocket League. Criado pela Psyonix e lançado em julho de 2015, ele é basicamente futebol com carros movidos a foguete, com partidas rápidas e muito competitivas. Ganhou prêmios de melhor jogo independente e de melhor jogo de esporte e corrida no The Game Awards 2015 e virou gratuito em 2020. Na loja brasileira, aparece com classificação livre.\n\nVocê gosta de competir e de melhorar a cada partida. Prefere jogos rápidos, que cabem em qualquer intervalo, e sente prazer em dominar uma técnica difícil depois de muito treino. Tem espírito esportivo e adora uma revanche. Comemora cada gol bonito como se fosse final, e acompanha a evolução no ranking com a atenção de quem treina para valer.\n\nO famoso só mais uma partida pode virar uma noite inteira. Defina antes de começar quantas partidas vai jogar e respeite o limite. A disciplina de cumprir um limite definido por você serve para muita coisa fora da tela."
+    },
+    {
+      "key": "fortnite",
+      "title": "Fortnite",
+      "description": "Seu jogo é Fortnite. O modo battle royale da Epic Games chegou em setembro de 2017, é gratuito e mistura tiro com construção, numa ilha que muda a cada temporada. Ganhou o prêmio de melhor jogo contínuo no The Game Awards 2018. No Brasil, a classificação atual é de 16 anos, e o jogo tem compras dentro dele.\n\nVocê joga para estar com a sua turma. Gosta de novidade, de criar, de partidas com os amigos e de acompanhar cada temporada. Gosta de gente, tem criatividade e transforma o jogo num ponto de encontro, mesmo quando cada um está numa cidade diferente. Para você, a graça está menos na vitória e mais em rir junto no meio da partida.\n\nJogos gratuitos vivem de compras internas, e é fácil gastar mais do que se planejava. Se for gastar, combine um limite por mês e cumpra. Diversão boa não precisa de cartão de crédito, e a melhor parte continua sendo a turma reunida."
+    }
+  ]
+}

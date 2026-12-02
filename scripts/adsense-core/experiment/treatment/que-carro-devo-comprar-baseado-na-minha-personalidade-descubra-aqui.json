@@ -1,0 +1,422 @@
+{
+  "slug": "que-carro-devo-comprar-baseado-na-minha-personalidade-descubra-aqui",
+  "title": "Qual carro icônico combina com a sua personalidade?",
+  "description": "Mustang, Lamborghini, Fusca, Kombi, Jeep ou Volvo: qual carro tem a ver com o seu jeito de viver, e a história que fez de cada um um ícone.",
+  "intro_content": {
+    "context": "Alguns carros viraram símbolos de um jeito de viver: liberdade, potência, aventura e segurança. Este quiz usa seis deles, de clássicos brasileiros como o Fusca e a Kombi a esportivos famosos, para falar de personalidade. Não é uma recomendação de compra: para escolher um carro de verdade, compare preço, consumo, segurança e custo de manutenção.",
+    "what_youll_learn": "O resultado conta a história do carro que combina com você, com datas e curiosidades, explica o que ele diz sobre o seu jeito e traz uma sugestão prática inspirada nele, sem empurrar nenhum modelo à venda.",
+    "how_scoring_works": "São dez perguntas sobre viagens, música, imprevistos e prioridades. Cada resposta soma pontos para um carro, e aparece o que tiver mais pontos. Não é preciso entender de carros, porque as perguntas falam de você."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Para você, um carro deveria...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ter presença e ronco de motor.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ser rápido como um avião.",
+          "outcomeWeights": {
+            "huracan": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ter história e personalidade.",
+          "outcomeWeights": {
+            "fusca": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Levar a turma toda para a praia.",
+          "outcomeWeights": {
+            "kombi": 2,
+            "volvo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual seria a sua viagem dos sonhos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma trilha de terra até uma cachoeira escondida.",
+          "outcomeWeights": {
+            "jeep": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma estrada costeira com paradas planejadas.",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma rota longa pelos Estados Unidos.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma viagem sem destino, dormindo onde der.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como seus amigos te descreveriam?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Intenso e com muito estilo.",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Simpático, fácil de gostar.",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Aventureiro, sem medo de lama.",
+          "outcomeWeights": {
+            "jeep": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Responsável e prevenido.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual música tocaria no seu carro?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Rock clássico, bem alto.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Música eletrônica acelerada.",
+          "outcomeWeights": {
+            "huracan": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "MPB e um sambinha antigo.",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Reggae e folk, com todo mundo cantando.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Um imprevisto no caminho. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pego um atalho por estrada de terra.",
+          "outcomeWeights": {
+            "jeep": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Já tinha um plano B e sigo em frente com calma.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Faço um piquenique enquanto espero.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Chamo um amigo que entende de mecânica.",
+          "outcomeWeights": {
+            "fusca": 2,
+            "mustang": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que mais pesa nas suas escolhas?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Emoção.",
+          "outcomeWeights": {
+            "huracan": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Segurança.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Liberdade.",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tradição.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "fusca": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual destes lugares é a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma garagem cheia de ferramentas e histórias.",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um autódromo.",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um camping na beira da praia.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma serra com estrada de terra.",
+          "outcomeWeights": {
+            "jeep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gostar de chamar atenção.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Gastar mais do que devia com o que eu amo.",
+          "outcomeWeights": {
+            "huracan": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Exagerar na cautela.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Viver adiando os planos sérios.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Me apegar demais às coisas antigas.",
+          "outcomeWeights": {
+            "fusca": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que tipo de lembrança você mais guarda?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "As viagens de família.",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "As aventuras em que quase deu errado.",
+          "outcomeWeights": {
+            "jeep": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "As noites de estrada com música alta.",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Os momentos em que cuidei de alguém.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Clássico nunca sai de moda.",
+          "outcomeWeights": {
+            "fusca": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A estrada é minha.",
+          "outcomeWeights": {
+            "mustang": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Rápido é pouco.",
+          "outcomeWeights": {
+            "huracan": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Onde o asfalto acaba, a diversão começa.",
+          "outcomeWeights": {
+            "jeep": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Melhor prevenir.",
+          "outcomeWeights": {
+            "volvo": 2
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Cabe mais um.",
+          "outcomeWeights": {
+            "kombi": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "mustang",
+      "title": "Ford Mustang",
+      "description": "O Ford Mustang foi apresentado por Henry Ford II em 17 de abril de 1964, na Feira Mundial de Nova York. Criou uma categoria inteira, a dos pony cars, carros esportivos compactos e acessíveis. O nome vem do caça americano P-51 Mustang, da Segunda Guerra Mundial, e até hoje o modelo é sinônimo de presença na estrada.\n\nEstilo e presença são a sua marca. Você gosta de chamar atenção de forma elegante, valoriza a tradição e busca emoção na medida certa. Transforma qualquer estrada num pequeno filme e tem gosto pelo clássico, sem abrir mão da intensidade. Uma estrada aberta já resolve boa parte dos seus problemas.\n\nQuerer ser o centro das atenções o tempo todo cansa você e quem está por perto. Escolha um programa em que o protagonismo seja de outra pessoa, como o aniversário de um amigo, e aproveite como plateia. Cuidar dos outros deixa uma marca que dura mais que qualquer holofote."
+    },
+    {
+      "key": "huracan",
+      "title": "Lamborghini Huracán",
+      "description": "O Lamborghini Huracán foi lançado em 2014 e foi o esportivo de entrada da marca italiana por uma década. Em 2024, a Lamborghini se despediu do modelo com o Huracán STJ, série de poucas unidades que encerrou o motor V10 aspirado. Seu sucessor, o Temerario, é um híbrido plug-in revelado em 2024.\n\nVocê vive em alta rotação. Gosta de velocidade, de design marcante e de experiências que tiram o fôlego. Leva a vida no modo esportivo e contagia os outros com essa energia. Para você, um dia comum é só um dia à espera de uma boa surpresa.\n\nViver no limite costuma pesar no bolso e no corpo. Antes do próximo gasto por impulso com algo que você ama, espere alguns dias e veja se a vontade continua. Emoção boa sobrevive a uma boa reflexão, e o seu orçamento sai inteiro. Quando a vontade bater, pergunte a si mesmo se a emoção vai durar até o fim do mês."
+    },
+    {
+      "key": "fusca",
+      "title": "Volkswagen Fusca",
+      "description": "O Fusca foi fabricado em São Bernardo do Campo a partir de 3 de janeiro de 1959 e saiu de linha em 1986. Voltou entre 1993 e 1996, por pedido do presidente Itamar Franco, no chamado Fusca Itamar. Fora do Brasil, ele é conhecido como Beetle ou Käfer, e muita gente que cresceu com ele guarda até hoje a lembrança de cada detalhe.\n\nVocê conquista as pessoas pelo carisma. É fácil de gostar, valoriza histórias e tem um apego carinhoso às coisas que atravessam gerações. Prefere o simples bem feito ao luxo sem alma, e isso faz de você uma companhia confiável para qualquer ocasião.\n\nApego ao antigo pode fechar portas para o novo. Escolha algo que você sempre faz do mesmo jeito, como um caminho, um prato ou uma série, e experimente uma alternativa nos próximos dias. Dá para manter o charme dos clássicos e ainda abrir espaço para novidades."
+    },
+    {
+      "key": "kombi",
+      "title": "Volkswagen Kombi",
+      "description": "A Kombi foi montada no Brasil desde 1953 e fabricada aqui de 1957 a dezembro de 2013. Saiu de linha porque airbag e freios ABS passaram a ser obrigatórios em 2014. A série de despedida, a Last Edition, foi planejada para uma tiragem menor e acabou com mais unidades do que o previsto. Levou famílias, bandas, surfistas e pequenos negócios por todo o país.\n\nVocê é de turma. Gosta de viagens sem roteiro rígido, de música, de praia e de lugar para mais um. Leva a vida com leveza e transforma qualquer trajeto num passeio. Uma mesa cheia, com histórias de estrada, é o seu programa preferido.\n\nAdiar os planos sérios para depois da próxima viagem é o risco desse jeito. Escolha uma pendência importante, uma conta, um documento ou uma conversa, e resolva antes de marcar o próximo passeio. A estrada fica mais gostosa quando nada está te esperando na volta."
+    },
+    {
+      "key": "jeep",
+      "title": "Jeep",
+      "description": "O Jeep nasceu como veículo militar na Segunda Guerra Mundial. No Brasil, a Willys-Overland do Brasil, fundada em 1952, produziu o Jeep Willys em São Bernardo do Campo a partir dos anos 1950, e a Ford assumiu a operação em 1967. Nos Estados Unidos, a linha CJ deu lugar ao Wrangler em 1986, que segue em produção até hoje.\n\nVocê nasceu para a aventura. Não se assusta com lama, imprevisto ou estrada ruim, e prefere a trilha ao asfalto. Tem espírito livre, gosta de natureza e de desafios que exigem um pouco de coragem. Uma estrada sem placa e cheia de buracos só aumenta a sua vontade de seguir.\n\nEncarar qualquer caminho é ótimo até o caminho ficar perigoso de verdade. Antes da próxima aventura, deixe o trajeto com alguém de confiança, revise pneus e freios e leve água extra. Aventura boa é a que termina com todo mundo de volta em casa."
+    },
+    {
+      "key": "volvo",
+      "title": "Volvo",
+      "description": "Em 1959, o engenheiro sueco Nils Bohlin criou o cinto de segurança de três pontos, que estreou no Volvo PV544. A marca decidiu liberar a patente para qualquer fabricante usar sem cobrar nada, e desde então o nome Volvo virou sinônimo de segurança.\n\nResponsabilidade e cuidado vêm em primeiro lugar. Você pensa no que pode dar errado, protege quem está ao seu lado e prefere um plano bem feito a uma aventura sem rede. Tem uma elegância discreta que não precisa de holofote. Uma checagem rápida antes de sair de casa faz parte do seu ritual.\n\nCautela em excesso pode deixar boas experiências de fora. Escolha algo novo e de baixo risco, como um restaurante desconhecido ou uma aula experimental, e vá sem pesquisar tudo antes. Um pouco de imprevisto, com segurança, deixa a vida mais interessante. Essa postura cuidadosa passa segurança para quem convive com você, e isso também conta. Escolha um dia da semana para uma pequena novidade, sem pesquisar tudo antes."
+    }
+  ]
+}

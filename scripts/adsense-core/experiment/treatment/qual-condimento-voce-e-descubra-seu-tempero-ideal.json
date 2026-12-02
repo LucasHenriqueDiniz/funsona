@@ -1,0 +1,434 @@
+{
+  "slug": "qual-condimento-voce-e-descubra-seu-tempero-ideal",
+  "title": "Qual condimento combina com o seu jeito de ser?",
+  "description": "Ketchup, maionese, mostarda, shoyu, molho de pimenta, mostarda com mel, vinagre ou barbecue: qual condimento tem o seu tempero? Dez perguntas indicam.",
+  "intro_content": {
+    "context": "Os condimentos mais comuns da mesa têm histórias que atravessam continentes, com palavras de línguas asiáticas, lendas europeias, receitas da Roma antiga e tradições indígenas brasileiras. Este quiz usa essas histórias para falar de jeitos de ser. Cada resultado traz a origem do condimento, separando o que é registro do que é lenda.",
+    "what_youll_learn": "Você descobre qual dos oito condimentos combina com você, de onde ele veio, alguns fatos curiosos da sua história e o que ele diz sobre a sua personalidade. O resultado traz também um ponto de atenção e uma sugestão prática para usar no dia a dia.",
+    "how_scoring_works": "São dez perguntas sobre comida, conversas, viagens e estresse. Cada resposta vale mais para um condimento e um pouco para outro parecido, e aparece o mais pontuado. Nenhuma pergunta exige saber cozinhar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual destas comidas você escolheria agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Hambúrguer com batata frita, clássico de sempre.",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um sanduíche caprichado, bem recheado.",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um cachorro-quente de rua.",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um prato oriental cheio de sabor.",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como é o seu fim de semana ideal?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma aventura nova, de preferência radical.",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um passeio tranquilo e um jantar especial.",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Arrumar a casa e resolver pendências.",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Churrasco com a família e os amigos.",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "ketchup": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você costuma falar com as pessoas?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Do jeito que todo mundo entende.",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Com intensidade, às vezes até demais.",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sem rodeios, mas sem perder a educação.",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com franqueza, mesmo que arda.",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "No grupo de amigos, qual é o seu papel?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Juntar todo mundo e fazer a turma combinar.",
+          "outcomeWeights": {
+            "maionese": 2,
+            "ketchup": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Equilibrar as opiniões.",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Dar o conselho mais profundo.",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Organizar a festa.",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "pimenta": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual cor tem a sua personalidade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vermelho clássico.",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dourado.",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Amarelo vivo.",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Marrom defumado.",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "pimenta": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como você lida com o estresse?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Busco conforto em coisas simples.",
+          "outcomeWeights": {
+            "maionese": 2,
+            "ketchup": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Gasto energia com algo intenso.",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Paro, respiro e penso com calma.",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Resolvo o problema na raiz, sem enrolar.",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "mostarda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual destes elogios você mais ouve?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Todo mundo gosta de você.",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Você deixa tudo mais leve.",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A sua sinceridade faz falta.",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com você, a festa é garantida.",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "pimenta": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de viagem você prefere?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma cidade europeia cheia de história.",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "ketchup": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Japão, para conhecer a culinária de perto.",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um lugar exótico, com comida bem apimentada.",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma pousada charmosa no campo.",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "maionese": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual é o seu ponto fraco?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ficar na zona de conforto.",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Querer agradar todo mundo.",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Falar sem filtro, às vezes.",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Guardar demais o que penso.",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Que frase te representa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A vida é curta demais para ser sem graça.",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Equilíbrio é tudo.",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A verdade arde, mas resolve.",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Comida boa é comida dividida.",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "ketchup": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "ketchup",
+      "title": "Ketchup",
+      "description": "A origem do nome é incerta. A explicação mais aceita aponta para o hokkien, língua do sul da China, em que kê-tsiap era uma salmoura de peixe em conserva. A palavra aparece em inglês em 1682, quando o molho era feito de cogumelos, ostras ou nozes. A primeira receita conhecida com tomate é de 1812, e a Heinz passou a vendê-la em 1876.\n\nPopular e confiável, você combina com quase tudo e quase todos. Gosta do que é clássico, não complica o que é simples e tem um jeito acolhedor que deixa as pessoas à vontade logo de cara. Na mesa, é o ingrediente que ninguém precisa pedir duas vezes.\n\nO conforto do clássico pode virar rotina sem graça, e agradar a todos costuma significar experimentar pouco. Prove nos próximos dias uma comida, um caminho ou um programa diferente do de sempre. Vale lembrar que o próprio ketchup já foi feito de cogumelo antes de virar o molho de tomate."
+    },
+    {
+      "key": "maionese",
+      "title": "Maionese",
+      "description": "Há uma lenda famosa de que a maionese teria nascido em 1756, depois que tropas francesas tomaram Port Mahón, em Menorca. Não há prova disso. A palavra só aparece por escrito em 1806, e a grafia demorou a se firmar. A versão industrial ganhou o mundo no século 20, com marcas como a Hellmann's, vendida em larga escala a partir de 1912.\n\nSuavidade e acolhimento descrevem você. Você faz ingredientes diferentes combinarem, une grupos, acalma conflitos e deixa qualquer encontro mais gostoso. Raramente é o centro das atenções, mas, sem você, muita coisa perderia a graça.\n\nCombinar com tudo tem um custo: querer agradar a todos pode apagar o que você pensa de verdade. Na próxima conversa em que discordar de alguém, diga com gentileza o que acha e explique o motivo. Uma opinião sincera, dita com cuidado, raramente estraga uma amizade. Ela também aparece em muitas receitas sem que ninguém perceba, e isso diz bastante sobre o seu jeito de estar presente."
+    },
+    {
+      "key": "mostarda",
+      "title": "Mostarda",
+      "description": "O nome vem do latim mustum, o mosto da uva: os romanos misturavam o suco ainda não fermentado com sementes moídas. Dijon, na França, é referência em mostarda desde o século 13. Em 1856, um fabricante local trocou o vinagre pelo suco de uvas verdes, deixando a receita mais suave. Hoje, a maior parte das sementes usadas por lá vem do Canadá.\n\nFranqueza com educação é o seu jeito. Você diz o que pensa sem rodeios, mas sem perder a classe. Gosta de tradição, de coisas bem feitas e de gente que sabe o que quer. Quem prova uma vez, lembra.\n\nArdor forte assusta quem prova pela primeira vez, e o seu jeito direto pode soar duro para quem não te conhece. Antes de uma crítica, comece por um ponto positivo verdadeiro e termine com uma sugestão prática. Assim, a pessoa sabe exatamente o que fazer com o que ouviu."
+    },
+    {
+      "key": "shoyu",
+      "title": "Shoyu",
+      "description": "O molho de soja é antigo na China, e, segundo a tradição, a técnica chegou ao Japão pelas mãos de um monge budista na Idade Média. No Brasil, o shoyu veio com os imigrantes japoneses e saiu das cozinhas das famílias para virar presença comum nos supermercados, muito além dos restaurantes japoneses.\n\nVocê tem um sabor que se revela aos poucos. Tem paciência, olhar atento e profundidade, dá conselhos que fazem pensar e prefere processos bem feitos a resultados rápidos. Gosta de aprender com quem sabe. Muita gente só percebe o quanto você faz diferença quando você falta.\n\nGuardar o que pensa deixa os outros sem pistas, e uma pessoa reservada pode parecer distante. Compartilhe uma opinião numa conversa em grupo, mesmo sem tudo amadurecido. Os outros vão poder reagir, e a ideia amadurece mais rápido com essa troca. Ele entra em quase todo prato sem chamar atenção, e é exatamente assim que você costuma agir nos grupos."
+    },
+    {
+      "key": "pimenta",
+      "title": "Molho de pimenta",
+      "description": "O Tabasco começou a ser feito em 1868, na ilha de Avery, nos Estados Unidos, e a escala que mede a ardência das pimentas foi criada por Wilbur Scoville em 1912. O Brasil tem tradição própria: a espécie Capsicum chinense é nativa da Amazônia, e a jiquitaia do povo Baniwa, mistura de pimentas secas e piladas com sal, vem de um sistema agrícola reconhecido como patrimônio pelo Iphan.\n\nVocê vive no volume máximo de sabor. Gosta de desafios, de experiências novas e de tudo o que tem um pouco de risco. Tem ousadia e ânimo, e transforma um dia comum em aventura quase sem esforço.\n\nNem todo paladar acompanha o seu, e o mesmo vale para o ritmo das pessoas ao redor. No próximo programa com amigos, deixe outra pessoa escolher o nível de aventura e embarque sem reclamar. Você pode descobrir um lugar que nunca escolheria por conta própria."
+    },
+    {
+      "key": "mostarda_mel",
+      "title": "Mostarda com mel",
+      "description": "A receita é simples, mostarda misturada com mel, mas a ideia de juntar doce e picante é antiga. O livro de receitas romano atribuído a Apicius já trazia mel numa mistura de mostarda com outros ingredientes. Na Baviera, na Alemanha, uma mostarda adocicada acompanha tradicionalmente a salsicha branca. Hoje a combinação aparece em saladas, sanduíches e petiscos, sempre com a mesma proposta: suavizar o ardor sem apagar o sabor.\n\nVocê sabe juntar opostos. Tem doçura sem ingenuidade e firmeza sem dureza, media conflitos com facilidade e encontra o meio-termo que agrada aos dois lados. As pessoas confiam no seu senso de medida e procuram você quando precisam de uma opinião justa.\n\nFicar no meio-termo pode virar um jeito de evitar tomar partido quando é preciso. Na próxima escolha difícil, decida num prazo curto e assuma o lado que faz mais sentido para você. Explique o motivo a quem for afetado, e a sua diplomacia continua intacta."
+    },
+    {
+      "key": "vinagre",
+      "title": "Vinagre",
+      "description": "A palavra vem do latim vinum acre, vinho azedo, e o produto está entre os mais antigos da cozinha: há registros de uso pelos babilônios, na Antiguidade. Ele nasce da fermentação de bebidas como vinho e sidra. O balsâmico tradicional de Módena, na Itália, envelhece por um longo período antes de ser vendido, e a versão extravecchio fica ainda mais tempo na madeira.\n\nVocê é quem diz a verdade, mesmo quando arde. Tem senso prático, organização e pouca paciência para enrolação, e resolve as coisas pela raiz. Gosta de listas, de prazos e de casa arrumada. Os amigos confiam em você justamente porque sabem que você não vai dourar a pílula.\n\nAcidez sem medida estraga a receita, e nem toda verdade precisa ser dita na hora e do mesmo jeito. Antes de uma crítica, pergunte se a pessoa quer ouvir agora e escolha um momento a sós, longe de plateia. Um conselho pedido costuma ser ouvido com outra atenção."
+    },
+    {
+      "key": "barbecue",
+      "title": "Molho barbecue",
+      "description": "O molho é americano até a alma: um fabricante de Atlanta anunciava um dos primeiros molhos comerciais em 1909, e a Heinz foi a primeira grande empresa a engarrafar o seu, em 1940. Cada região dos Estados Unidos tem o seu estilo, do molho à base de vinagre da Carolina do Norte ao espesso e adocicado de Kansas City, modelo de boa parte das versões de mercado.\n\nCalor humano define você. Gosta de festa, de reunir gente em volta da mesa, de comida feita com tempo e de conversas que vão até tarde. Tem generosidade, sabe receber e lembra o ponto da carne de cada amigo. Para você, comida é desculpa para estar junto.\n\nOrganizar todos os encontros cansa, mesmo para quem adora receber. Deixe outra pessoa cuidar do próximo e aproveite como convidado, sem levar nada além de você mesmo. Repare como é bom sentar à mesa sem precisar ficar de olho no fogo."
+    }
+  ]
+}

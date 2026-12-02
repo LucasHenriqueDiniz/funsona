@@ -1,0 +1,411 @@
+{
+  "slug": "que-arma-voce-tem-descubra-sua-arma-interior",
+  "title": "Qual arma combina com a sua personalidade?",
+  "description": "Espada, arco, escudo ou pena: dez situações do dia a dia mostram qual arma simbólica traduz o seu jeito de resolver problemas e trabalhar em grupo.",
+  "intro_content": {
+    "context": "Nas histórias, cada arma diz algo sobre quem a empunha: a espada costuma andar com quem defende o que considera justo, o arco com quem planeja a distância, o escudo com quem guarda os outros. Este quiz usa esse simbolismo como espelho para observar como você enfrenta problemas, divide tarefas e reage quando a pressão sobe.",
+    "what_youll_learn": "No fim, você recebe uma de oito armas simbólicas, com os pontos fortes que costumam acompanhar esse perfil, o ponto cego mais comum e uma prática simples para usar o seu jeito a seu favor nos próximos dias.",
+    "how_scoring_works": "São dez perguntas sobre situações comuns, como uma trilha em que o grupo se perde ou um projeto que empaca. Algumas respostas somam pontos para duas armas ao mesmo tempo, e vence a que acumular mais. Responda pelo que faria de fato, porque não há resposta certa."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O grupo se perdeu numa trilha e o sol está baixando. O que você faz primeiro?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Escolho um caminho e sigo com convicção.",
+          "outcomeWeights": {
+            "espada": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Subo num ponto alto para ver o terreno antes de decidir.",
+          "outcomeWeights": {
+            "arco": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Checo se todo mundo está bem e divido a água.",
+          "outcomeWeights": {
+            "escudo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Puxo uma história para acalmar a turma enquanto penso.",
+          "outcomeWeights": {
+            "pena": 1,
+            "cajado": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Em trabalho de equipe, que papel você acaba assumindo sem perceber?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Decidir quando a discussão trava.",
+          "outcomeWeights": {
+            "espada": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fazer a parte pesada sem reclamar.",
+          "outcomeWeights": {
+            "martelo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Resolver o detalhe que todos deixaram passar.",
+          "outcomeWeights": {
+            "adaga": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Organizar as ideias e escrever o resumo.",
+          "outcomeWeights": {
+            "pena": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual elogio te deixaria mais orgulhoso?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Você é a pessoa mais justa que eu conheço.\"",
+          "outcomeWeights": {
+            "espada": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "\"Você nunca erra o alvo.\"",
+          "outcomeWeights": {
+            "arco": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "\"Perto de você, eu me sinto seguro.\"",
+          "outcomeWeights": {
+            "escudo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "\"Você enxerga o que ninguém mais vê.\"",
+          "outcomeWeights": {
+            "cajado": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Diante de um problema difícil, o seu primeiro impulso é:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ir direto ao ponto, mesmo que doa.",
+          "outcomeWeights": {
+            "lanca": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Esperar o momento certo e agir com precisão.",
+          "outcomeWeights": {
+            "arco": 1,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Montar a solução peça por peça, do zero.",
+          "outcomeWeights": {
+            "martelo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Procurar um ângulo que ninguém tentou.",
+          "outcomeWeights": {
+            "cajado": 1,
+            "pena": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Alguém é injusto com um amigo seu. Como você reage?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Confronto na hora, na frente de todo mundo.",
+          "outcomeWeights": {
+            "espada": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fico ao lado dele e não o deixo sozinho.",
+          "outcomeWeights": {
+            "escudo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Reúno os fatos e resolvo depois, com argumentos.",
+          "outcomeWeights": {
+            "pena": 1,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Faço a pessoa perceber sozinha o erro, sem levantar a voz.",
+          "outcomeWeights": {
+            "cajado": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Para um fim de semana, qual destes lugares você escolhe?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um campo aberto, com horizonte à vista.",
+          "outcomeWeights": {
+            "arco": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma oficina cheia de madeira e ferramentas.",
+          "outcomeWeights": {
+            "martelo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma cidade antiga, cheia de becos para descobrir.",
+          "outcomeWeights": {
+            "adaga": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma biblioteca silenciosa, com janela para a chuva.",
+          "outcomeWeights": {
+            "pena": 1,
+            "cajado": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "O que mais te irrita numa pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Covardia.",
+          "outcomeWeights": {
+            "espada": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Descaso com o trabalho dos outros.",
+          "outcomeWeights": {
+            "martelo": 1,
+            "escudo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Falta de foco.",
+          "outcomeWeights": {
+            "arco": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quem fala muito e pensa pouco.",
+          "outcomeWeights": {
+            "pena": 1,
+            "adaga": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Num jogo de tabuleiro, qual é o seu estilo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Atacar cedo e manter a pressão.",
+          "outcomeWeights": {
+            "lanca": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Proteger as peças e vencer pelo cansaço do adversário.",
+          "outcomeWeights": {
+            "escudo": 1,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Preparar um lance escondido para o final.",
+          "outcomeWeights": {
+            "adaga": 1,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Estudar as regras e buscar a estratégia mais eficiente.",
+          "outcomeWeights": {
+            "arco": 1,
+            "pena": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destas frases mais parece com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Prefiro uma verdade dura a uma mentira confortável.\"",
+          "outcomeWeights": {
+            "espada": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "\"Quem cuida de mim recebe o meu cuidado de volta.\"",
+          "outcomeWeights": {
+            "escudo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "\"Pequenos detalhes decidem grandes coisas.\"",
+          "outcomeWeights": {
+            "adaga": 1,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "\"Quase tudo se conserta com tempo e esforço.\"",
+          "outcomeWeights": {
+            "martelo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se pudesse ganhar um dom extraordinário, qual escolheria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nunca sentir medo.",
+          "outcomeWeights": {
+            "espada": 1,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ver o futuro por alguns segundos.",
+          "outcomeWeights": {
+            "cajado": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Convencer qualquer pessoa só com palavras.",
+          "outcomeWeights": {
+            "pena": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ficar invisível quando quisesse.",
+          "outcomeWeights": {
+            "adaga": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "espada",
+      "title": "Espada",
+      "description": "A espada aparece quando a dúvida já passou: você sabe o que acha certo e fala com clareza, mesmo quando a sala inteira hesita. Isso faz as pessoas confiarem em você, porque sabem onde você está, sem jogo escondido. Em grupo, costuma ser quem destrava uma decisão e assume a responsabilidade pelo resultado, bom ou ruim.\n\nEsse mesmo fio que corta também fere. A sua franqueza, às vezes, chega antes da escuta, e um veredito rápido pode encerrar uma conversa que ainda tinha muito a dizer. Nem toda situação pede sentença; algumas pedem que você entenda o que a outra pessoa quer dizer antes de definir quem tem razão.\n\nVocê rende melhor em ambientes com regras claras e objetivos que valem a briga. Rotina sem propósito cansa mais do que trabalho pesado. Na próxima discussão quente, experimente fazer uma pergunta antes de opinar. Você continua sendo a pessoa mais direta da sala, só que com a informação que faltava para acertar de vez."
+    },
+    {
+      "key": "arco",
+      "title": "Arco e flecha",
+      "description": "Você mira antes de atirar. Enquanto os outros correm para a primeira direção que aparece, você observa, mede e espera o momento certo. Quando age, raramente erra, e a calma que mostra às vezes é confundida com indiferença, quando na verdade é concentração.\n\nPlanejamento é o seu terreno. Você se sente bem quando o plano se desenrola como previu e se motiva com metas claras, enquanto tarefas vagas deixam você inquieto. Em equipe, costuma ser quem enxerga o problema antes de ele chegar e avisa com antecedência, mesmo quando ninguém quer ouvir.\n\nA armadilha do arqueiro é esperar pelo tiro perfeito. Há decisões em que uma escolha boa agora vale mais do que a ótima tarde demais, e nem tudo se calcula. Treine o suficiente: defina um prazo para decidir e cumpra esse prazo, mesmo com dúvidas. A pontaria continua afiada, e você descobre que acertar alvo em movimento também se aprende."
+    },
+    {
+      "key": "lanca",
+      "title": "Lança",
+      "description": "Quando a lança enxerga um alvo, avança sem desvios. Você costuma dizer \"vamos\" primeiro, enquanto o grupo ainda discute o ponto de partida. Essa iniciativa é contagiante e, muitas vezes, é ela que tira uma turma da inércia.\n\nVocê pensa em metas grandes e não se intimida com a distância. O que te move é ver a coisa andando, mesmo que devagar. Esperar uma resposta sem fazer nada é, para você, mais cansativo do que qualquer esforço físico.\n\nO cuidado é que o alcance vire pressa. Quem só olha para a ponta pode não perceber quem ficou para trás, e a meta sozinha não carrega o grupo inteiro. Antes de acelerar num projeto, pergunte se todos entenderam o caminho. Reserve um momento para alinhar e você chega mais longe, e acompanhado. Esse gesto não tira o impulso; só garante que ele tenha companhia. Você percebe rápido quando alguém ficou para trás, e isso já é metade do caminho."
+    },
+    {
+      "key": "escudo",
+      "title": "Escudo",
+      "description": "O escudo protege antes de qualquer coisa. Amigos, família, colegas e, às vezes, gente que você mal conhece sentem que podem contar com você. Você nota quando alguém fica desconfortável numa conversa e dá um jeito de mudar o rumo sem constranger ninguém. É para você que as pessoas ligam quando algo dá errado.\n\nLealdade é o seu centro. Você não precisa estar no palco; prefere garantir que todos cheguem bem ao fim do dia. Em equipe, segura a pressão quando o prazo aperta e lembra de agradecer a quem trabalhou nos bastidores, algo fácil de esquecer.\n\nTodo escudo acumula golpes que não eram seus. Proteger todo mundo cansa, e você costuma perceber o próprio desgaste só quando ele já virou irritação. Uma prática simples: escolha esta semana um pedido de ajuda que você deixaria de fazer por medo de incomodar e faça. Diga não com carinho quando precisar. As pessoas que você protege vão retribuir, desde que saibam que você também precisa."
+    },
+    {
+      "key": "adaga",
+      "title": "Adaga",
+      "description": "Você resolve com pouco movimento. Enquanto outros gastam energia com discursos e gestos grandes, você encontra o ponto exato em que um pequeno ajuste muda tudo. Repara no erro da planilha, na contradição de uma conversa e na saída que ninguém considerou.\n\nIndependência é uma necessidade para você. Ambientes barulhentos e agendas cheias de reunião drenam sua energia; você rende melhor quando consegue se concentrar e entregar algo bem feito sem precisar narrar cada passo. Isso não significa frieza. Com as pessoas certas, você é leal e surpreendentemente atento.\n\nO problema da adaga é que ela pode ficar escondida demais. Um trabalho preciso às vezes passa despercebido porque você não faz questão de mostrar. Na sua próxima entrega, conte com poucas palavras o que você resolveu e por que importou, sem falsa modéstia. Quando as pessoas entendem o valor do que você enxerga, passam a chamar você mais cedo, e os problemas ficam menores antes de crescer."
+    },
+    {
+      "key": "martelo",
+      "title": "Martelo",
+      "description": "Sua força está em construir. Você transforma ideias em coisas concretas, uma batida de cada vez, e não espera inspiração nem condições perfeitas. Precisa de um objetivo claro e de tempo para trabalhar. Quando outros desistem na terceira tentativa, você ainda está pegando ritmo.\n\nGosta de resultado palpável e tem orgulho do trabalho bem feito, mesmo quando ninguém olha. Em grupo, é a pessoa que entrega o combinado, conserta o que quebrou e evita perder tempo com queixas. Sua presença passa a sensação de que, com você, a coisa sai.\n\nO cuidado é não tratar todo problema como se fosse prego. Algumas situações pedem pausa, uma conversa ou uma mudança de plano, e mais força não resolve. Quando algo não funciona depois de algumas tentativas, pare e pergunte se a ferramenta é a certa. Trocar de abordagem não diminui sua força; faz cada golpe valer mais. Vale testar um método diferente já na próxima tarefa, e observar se o resultado melhora."
+    },
+    {
+      "key": "cajado",
+      "title": "Cajado",
+      "description": "Você enxerga padrões que ficam invisíveis para os outros. Intenções, possibilidades e desfechos aparecem para você antes de a situação acontecer, e há quem procure seu conselho quando quer algo além do óbvio. Sua calma tem um quê de sabedoria, mesmo quando por dentro você não se sente sábio.\n\nVocê prefere influenciar a impor. Em vez de vencer uma discussão no grito, faz a pergunta certa e deixa a outra pessoa chegar sozinha à conclusão. Gosta de assuntos profundos, de ideias que precisam de tempo para amadurecer e de conversas que avançam pela madrugada.\n\nOnde o cajado tropeça é na visão que fica só na cabeça. Entender tudo é diferente de fazer acontecer, e você às vezes guarda percepções valiosas por achar que ninguém vai entendê-las. Compartilhe o que enxerga antes de estar pronto, escolha uma ideia por vez e teste numa situação pequena. Sabedoria que sai do papel muda muito mais coisas do que a que fica guardada."
+    },
+    {
+      "key": "pena",
+      "title": "Pena",
+      "description": "A pena prova que nem toda arma tem lâmina. Sua força está nas palavras: você organiza o caos em frases que fazem sentido, convence sem empurrar e explica o complicado de um jeito que qualquer pessoa entende. Quando surge um conflito, costuma ser você quem encontra as palavras que acalmam os dois lados.\n\nVocê observa o mundo com curiosidade e guarda histórias, frases e detalhes para usar depois. Gosta de entender por que as coisas são como são e se incomoda com conversas superficiais. Em equipe, costuma registrar as decisões, traduzir o que um lado quis dizer para o outro e lembrar o propósito quando todos se perdem nas tarefas.\n\nA armadilha da pena é escrever a vida em vez de vivê-la. Pensar demais antes de agir faz você perder oportunidades, e nem toda ideia precisa estar perfeita para ser compartilhada. Esta semana, fale em voz alta uma ideia ainda crua, numa conversa com alguém de confiança, antes de lapidá-la. Suas palavras já têm peso; quando vierem acompanhadas de ação, vão abrir portas que hoje parecem fechadas."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "slug": "qual-e-o-teu-nome-japones",
+  "title": "Qual seria o seu nome japonês?",
+  "description": "Céu, luz, lótus ou neve: no Japão, cada nome nasce do sentido de um kanji. Veja qual dos oito combina com o seu jeito de ser, com escrita e história.",
+  "intro_content": {
+    "context": "No Japão, a maioria dos nomes é escrita com kanji, e os pais escolhem cada caractere pelo sentido. O mesmo som pode querer dizer neve ou felicidade, dependendo da escrita. O sobrenome vem antes do nome, e os kanji permitidos em nomes seguem uma lista oficial. Este quiz parte dessa tradição para sugerir um nome a partir do seu jeito de ser.",
+    "what_youll_learn": "Você recebe um dos oito nomes, com o kanji mais usado, o sentido dele, curiosidades sobre a escrita e o que o nome diz sobre a sua personalidade. Não é uma tradução do seu nome: é uma sugestão do nome que combina com você por afinidade.",
+    "how_scoring_works": "São dez perguntas sobre paisagens, estações, presentes e o seu papel entre amigos. Cada resposta soma pontos para um dos oito nomes, e vence o que acumular mais. Alguns nomes servem para qualquer gênero e outros são mais comuns num deles, como cada resultado explica."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual paisagem prenderia a sua atenção por uma hora?",
+      "answers": [
+        { "id": "a1", "label": "Um céu aberto, sem nenhuma nuvem.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "O sol nascendo sobre o mar.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "Um lago calmo com flores boiando.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Um jardim antigo, cuidado por gerações.", "outcomeWeights": { "aoi": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual estação tem mais a sua cara?",
+      "answers": [
+        { "id": "a1", "label": "Verão, com sol e quintal cheio de gente.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a2", "label": "Primavera, com dias claros e ar limpo.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Outono, com as folhas mudando de cor.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Inverno, com silêncio e cobertor.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quando uma fase difícil chega, o que você faz?",
+      "answers": [
+        { "id": "a1", "label": "Viajo ou saio para arejar a cabeça.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "Procuro as pessoas que amo.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a3", "label": "Aguento firme até a hora de florescer de novo.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Aceito a mudança e procuro o lado bom dela.", "outcomeWeights": { "kaede": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Num trabalho em grupo, o que esperam de você?",
+      "answers": [
+        { "id": "a1", "label": "Que eu levante o ânimo de todo mundo.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a2", "label": "Que eu ache o erro que ninguém viu.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Que eu cumpra o combinado do começo ao fim.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a4", "label": "Que eu mantenha a calma quando tudo pegar fogo.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual superpoder do dia a dia você escolheria?",
+      "answers": [
+        { "id": "a1", "label": "Chegar a qualquer lugar num piscar de olhos.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "Entender qualquer assunto logo de cara.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Não me abalar com nada.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Ouvir o que as pessoas não dizem.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Que tipo de presente você mais gosta de dar?",
+      "answers": [
+        { "id": "a1", "label": "Uma mensagem sincera que arranque um sorriso.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a2", "label": "Um almoço em casa, feito para muita gente.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a3", "label": "Algo que passou de geração em geração na família.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a4", "label": "Uma peça feita à mão, pensada nos detalhes.", "outcomeWeights": { "kaede": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Que lugar do Japão você gostaria de conhecer?",
+      "answers": [
+        { "id": "a1", "label": "Os campos abertos de Hokkaido, no norte.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "As luzes de Tóquio à noite.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "Os templos de Kyoto no outono.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Uma fonte termal cercada de neve nas montanhas.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual destes símbolos você prefere?",
+      "answers": [
+        { "id": "a1", "label": "Uma flor de lótus.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a2", "label": "Um brasão de família.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a3", "label": "O sol da tarde batendo na varanda.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a4", "label": "O sol e a lua no mesmo céu.", "outcomeWeights": { "akira": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que as pessoas mais elogiam em você?",
+      "answers": [
+        { "id": "a1", "label": "A mente aberta.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "O sorriso fácil.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "A serenidade.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "A lealdade.", "outcomeWeights": { "aoi": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que você gostaria que o seu nome lembrasse?",
+      "answers": [
+        { "id": "a1", "label": "Calor e acolhimento.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a2", "label": "Clareza e verdade.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Uma beleza que muda com o tempo.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Calma e boa sorte.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sora",
+      "title": "Sora (空)",
+      "description": "O kanji 空 quer dizer céu, e é com ele que o nome Sora se escreve com mais frequência, para pessoas de qualquer gênero. Há também a grafia com 宙, que aparece na palavra 宇宙, universo. É um detalhe típico dos nomes japoneses: o som fica igual, mas o kanji escolhido muda a imagem que o nome carrega, e a família costuma pensar na beleza do sentido.\n\nA cabeça aberta é a sua marca. Você gosta de liberdade, de lugares novos e de ideias que fogem do padrão, e não suporta a sensação de estar preso a uma rotina ou a um rótulo. Para os amigos, é quem puxa todo mundo para fora da caixa e lembra que o mundo é maior do que o bairro.\n\nO céu aberto tem um lado difícil: nele nada fica parado. Quem tem esse temperamento tende a adiar raízes, compromissos e projetos longos, sempre de olho no próximo horizonte. Escolha uma coisa para firmar o pé neste ano, um bairro, um projeto ou um grupo de amigos. Ter raízes não fecha o céu; só oferece um lugar de onde decolar."
+    },
+    {
+      "key": "hikari",
+      "title": "Hikari (光)",
+      "description": "Com o kanji 光, o nome Hikari quer dizer luz. Ele aparece mais entre meninas, embora também seja usado por meninos. A palavra está no dia a dia japonês, seja para falar da luz do sol, do brilho ou da claridade, e é um nome que carrega uma promessa de otimismo.\n\nPor onde você passa, o ambiente fica mais claro. Você é otimista, encoraja os outros, comemora as conquistas alheias como se fossem suas e tem um sorriso que desarma. Em dias ruins, as pessoas procuram você para ouvir que as coisas vão melhorar, e costumam sair da conversa mais leves.\n\nToda luz cansa quando precisa ficar acesa o tempo inteiro. Quem tem essa energia sente que não pode demonstrar tristeza, porque todos esperam o lado positivo. Você também tem direito a dias nublados. Na próxima vez em que estiver mal, diga isso a alguém de confiança em vez de sorrir por obrigação. Quem gosta de você vai querer saber."
+    },
+    {
+      "key": "ren",
+      "title": "Ren (蓮)",
+      "description": "O kanji 蓮 significa lótus, a flor que nasce na lama de lagos e brejos e se abre limpa sobre a água. Por isso, no budismo, o lótus é símbolo de pureza e de despertar. Ren é usado sobretudo para meninos, e, com outros kanji, o mesmo som também aparece em nomes femininos.\n\nComo a flor, você atravessa fases difíceis sem perder a delicadeza. Sua calma não é ingenuidade: vem de quem já passou por coisa pior e aprendeu a esperar. Você raramente se exalta, sabe ouvir e tem uma força silenciosa que aparece quando tudo ao redor desaba e você continua de pé.\n\nCuidado para não confundir serenidade com silêncio sobre o que dói. O lótus floresce, mas antes passa um bom tempo debaixo d'água, e você também tende a esperar demais antes de dizer que algo não vai bem. Experimente nomear um incômodo no dia em que ele aparece, sem deixar acumular. Ninguém precisa carregar tudo sozinho."
+    },
+    {
+      "key": "aoi",
+      "title": "Aoi (葵)",
+      "description": "Aoi pode ser escrito com 葵, nome de uma planta cujas folhas enfeitam o Aoi Matsuri, um dos festivais mais antigos de Kyoto. Também há as grafias com 蒼 e 碧, kanji ligados ao azul profundo e ao verde-azulado. O nome serve para pessoas de qualquer gênero, e a escolha do kanji muda o tom da imagem que ele carrega.\n\nConstância é a sua marca. Você é fiel às pessoas, aos combinados e às tradições que fazem sentido, e tem uma calma de azul profundo que transmite segurança. Quando promete, cumpre; quando entra numa amizade, é para ficar. Muita gente encontra em você o ponto fixo da turma, aquele que não muda de ideia a cada vento.\n\nEssa firmeza pede um contrapeso: abertura para o novo. Quem é muito fiel ao jeito conhecido de fazer as coisas demora a aceitar mudanças, mesmo as boas. Pense numa tradição sua, da família ou do trabalho, e pergunte se ela ainda serve a quem participa dela. Manter o que importa fica mais fácil quando você escolhe, de propósito, o que vale manter."
+    },
+    {
+      "key": "hinata",
+      "title": "Hinata (日向)",
+      "description": "Escrito com 日向, o nome quer dizer lugar ao sol, aquele canto da casa onde a luz bate de manhã e todo mundo quer sentar. Serve para pessoas de qualquer gênero. Na cultura pop, aparece como o nome da Hinata de Naruto e como sobrenome do protagonista de Haikyu!!. Lidos como Hyuga, os mesmos caracteres foram o nome de uma antiga província no sul do Japão.\n\nVocê é calor humano em forma de gente. Gosta de casa cheia, de cozinhar para os outros, de lembrar aniversários e de fazer cada visita se sentir esperada. Sua presença deixa o ambiente mais confortável, e muitos amigos têm você como primeira pessoa para quem ligam, seja para contar uma notícia boa ou para desabafar.\n\nLugar ensolarado também precisa de sombra de vez em quando. Por cuidar de todo mundo, você pode esquecer de reservar tempo para si e sentir culpa quando diz não. Escolha um horário fixo na semana, só seu, e defenda esse horário como defenderia o de um amigo. Quem acolhe bem precisa estar inteiro para continuar acolhendo."
+    },
+    {
+      "key": "akira",
+      "title": "Akira (明)",
+      "description": "Uma das grafias mais comuns é 明, kanji formado por 日, sol, e 月, lua, com o sentido de claro, brilhante e evidente. O nome serve para pessoas de qualquer gênero, com mais frequência entre homens. Fora do Japão, ficou conhecido pelo cineasta Akira Kurosawa e pelo filme de animação Akira, de 1988.\n\nMente afiada e vontade de entender as coisas até o fim: esse é o seu jeito. Você percebe incoerências rápido, faz as perguntas que ninguém fez e prefere uma verdade incômoda a uma mentira confortável. As pessoas valorizam a sua honestidade e a forma como você deixa claro o que estava confuso.\n\nA clareza também ofusca quando passa da medida. Quem enxerga erros com tanta facilidade às vezes os aponta sem medir o peso das palavras. Antes de corrigir alguém, experimente começar pelo que está certo e só depois mostrar o que pode melhorar. Sua franqueza é rara, e chega mais longe quando vem com gentileza."
+    },
+    {
+      "key": "kaede",
+      "title": "Kaede (楓)",
+      "description": "O kanji 楓 é o do bordo, árvore cujas folhas ficam vermelhas e douradas no outono japonês. Ver essas folhas mudarem de cor é um passeio tradicional, chamado momijigari, que leva multidões a templos, parques e montanhas. O nome serve para meninas e meninos.\n\nO nome combina com quem, como você, tem sensibilidade para o que muda. Você repara em detalhes, gosta de arte, de estações e de coisas feitas à mão, e enxerga beleza onde outros veem só a passagem do tempo. Também sabe se transformar: cada fase deixa uma cor diferente, e você aprende com todas elas.\n\nO outono lembra que deixar ir faz parte do ciclo, e essa talvez seja a sua lição mais difícil. Pessoas sensíveis costumam se apegar a lugares, objetos e versões antigas de si mesmas. Separe uma coisa que já cumpriu o seu papel, uma tarefa, um hábito ou um objeto, e despeça-se dela com carinho. A árvore perde as folhas e volta mais forte na primavera."
+    },
+    {
+      "key": "yuki",
+      "title": "Yuki (雪 / 幸)",
+      "description": "Yuki tem muitas grafias, e duas das mais conhecidas mudam o sentido: 雪 quer dizer neve, e 幸 quer dizer felicidade ou boa sorte. O nome serve para qualquer gênero, com um pouco mais de mulheres, e aparece sozinho ou dentro de nomes maiores, como Yukiko, Yukio e Yukina, cada um com a sua combinação de caracteres.\n\nHá em você a calma da neve caindo. Você é introspectivo, observador e fala pouco, mas o que diz costuma acertar em cheio. Gosta de silêncio, de um bom livro e de dias frios dentro de casa, e a sua tranquilidade acalma quem está por perto. Os amigos sabem que você escuta de verdade, sem pressa de dar opinião.\n\nNeve demais, no entanto, isola a casa. Seu jeito reservado pode passar a impressão de distância, e algumas pessoas deixam de convidar você por achar que prefere ficar sozinho. Tome a iniciativa de vez em quando: mande a mensagem, marque um café, conte algo seu. O lado 幸 do seu nome, o da boa sorte, também se constrói com encontros."
+    }
+  ]
+}

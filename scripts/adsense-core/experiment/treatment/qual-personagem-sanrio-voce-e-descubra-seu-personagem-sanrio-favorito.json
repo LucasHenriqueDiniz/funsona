@@ -1,0 +1,434 @@
+{
+  "slug": "qual-personagem-sanrio-voce-e-descubra-seu-personagem-sanrio-favorito",
+  "title": "Qual personagem da Sanrio combina com a sua personalidade?",
+  "description": "Do laço vermelho da Hello Kitty ao karaokê da Retsuko, oito personagens da Sanrio podem ser o seu espelho. Veja qual deles tem o seu jeito.",
+  "intro_content": {
+    "context": "A Sanrio, empresa japonesa, criou alguns dos personagens fofos mais conhecidos do mundo. Os fãs votam todo ano num ranking oficial de personagens, uma tradição que já dura décadas. Este quiz é independente e não tem ligação com a empresa.",
+    "what_youll_learn": "Cada resultado traz um personagem com trechos do perfil oficial, o que o torna querido pelos fãs, o que vocês têm em comum, um ponto de atenção e uma sugestão prática para levar o jeito dele para a sua semana.",
+    "how_scoring_works": "As dez perguntas falam de domingos, comidas, amizades e defeitos. Cada resposta aponta para um personagem principal e, de leve, para outro parecido, e aparece quem somar mais. As preferências citadas vêm dos perfis oficiais da Sanrio."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual passatempo tem mais a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fazer biscoitos e tocar uma música para os amigos.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ajudar em casa e cuidar de alguém mais novo.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Escrever num diário que ninguém pode ler.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Passar a tarde num café aconchegante.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como é o seu domingo ideal?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sair com os amigos. Ficar em casa sem ninguém, nunca.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não sair da cama. Nem pensar.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Karaokê para extravasar a semana.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Piquenique à beira de um lago.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você reage a uma injustiça no trabalho ou na escola?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Converso com gentileza e tento resolver para todo mundo.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Deixo para lá. Não vale estragar o dia.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Faço cara feia, reclamo alto e depois fico remoendo.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Engulo na hora e solto tudo depois, longe dali.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual comida te conquista?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Bolo de amêndoas.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Qualquer coisa que dê para comer na cama.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um rolinho de canela quentinho.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sanduíche de piquenique, comido na grama.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Que tipo de amigo você é?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O que lembra todos os aniversários.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O que topa tudo, desde que seja sem esforço.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O que tem cara de poucos amigos, mas é o mais sentimental da turma.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O que inventa as aventuras e cai nelas primeiro.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que te deixa à vontade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gente honesta e sem maldade.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um copo de leite e algo fofinho por perto.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um canto tranquilo, longe de muita gente.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fim de expediente, sem chefe por perto.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual destes sonhos parece com o seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ser pianista ou poeta.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Abrir uma loja de doces.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ter um trabalho que reconheça o meu valor.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Viver uma grande aventura.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Implicar com quem eu admiro em segredo.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Timidez na frente de gente nova.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ficar triste quando não tem ninguém em casa.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Preguiça crônica.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que cor tem a sua personalidade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vermelho, como um laço.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Rosa, como um capuz.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Preto, sempre.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Azul-claro, como o céu.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Como você lida com um tombo, de verdade ou figurado?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dou risada do tombo e sigo o passeio.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fico no chão ali mesmo. Quem sabe amanhã.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Finjo que está tudo bem e desabafo no karaokê.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Me chateio um pouco e já levanto para a próxima.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "hello_kitty",
+      "title": "Hello Kitty",
+      "description": "Hello Kitty é o rosto mais reconhecível da Sanrio, e no perfil oficial aparece como uma personagem gentil, que cuida das amizades e gosta de presentear. Para os fãs, ela é a prova de que doçura e presença podem caminhar juntas, sem precisar de grandes gestos.\n\nSe você se parece com ela, lembra das datas importantes, transforma pequenas coisas em momentos especiais e tem um jeito acolhedor que faz qualquer pessoa se sentir bem-vinda. Os amigos sabem que podem contar com você para uma conversa, uma receita ou uma música.\n\nO cuidado é que agradar a todo mundo cansa, e nem sempre é possível. Quem é tão querido costuma evitar conflitos que precisariam acontecer. Na próxima vez em que discordar de alguém, diga com a mesma gentileza de sempre, mas diga. Esta semana, escolha uma opinião sua e compartilhe com uma pessoa de confiança. Ternura e firmeza cabem na mesma pessoa."
+    },
+    {
+      "key": "my_melody",
+      "title": "My Melody",
+      "description": "My Melody é a personagem de capuz cor-de-rosa que representa a doçura sincera. No perfil oficial, ela é honesta, alegre e cuida de quem está por perto, com um jeito que não tem malícia. Os fãs a associam a casa, família e a arte de cozinhar para quem se gosta.\n\nSe você se identifica com ela, não tem malícia, gosta de ajudar em casa e nos grupos de amigos e acredita no melhor das pessoas. Adora cozinhar para quem gosta, valoriza as tradições de família e tem uma honestidade que todo mundo percebe logo de cara.\n\nO desafio é que confiar de cara deixa você sem defesa, e nem toda pessoa merece essa confiança imediata. Antes de emprestar, prometer ou se comprometer, espere um dia e veja se a vontade continua. Doçura não precisa de pressa. Guarde o seu carinho para quem já mostrou que merece, sem deixar de ser quem você é."
+    },
+    {
+      "key": "kuromi",
+      "title": "Kuromi",
+      "description": "Kuromi é a rival de My Melody que assume o lado rebelde com orgulho. Tem visual de encrenqueira e gosta de preto e de atitude, mas, por trás da pose, o perfil oficial a descreve como alguém sensível, que escreve em diário e tem um lado doce escondido.\n\nVocê tem esse contraste. Não segue a manada, prefere atitude a aparências e implica com quem admira, mas defende com firmeza quem é seu. Quem te conhece de perto sabe que você é leal e mais sensível do que admite, mesmo que não diga.\n\nEsconder o lado sensível atrás da pose dá trabalho. Kuromi passa boa parte do tempo provando que é durona, quando o que quer mesmo é ser reconhecida. Esta semana, diga a alguém uma coisa de que você gosta muito e costuma esconder. A pose impressiona; a sinceridade aproxima de verdade. Quando a pose aparecer, lembre que ela pode ser só uma forma de proteger o que é importante para você."
+    },
+    {
+      "key": "cinnamoroll",
+      "title": "Cinnamoroll",
+      "description": "Cinnamoroll é o cachorrinho branco que voa com as orelhas e vive num café aconchegante. Pelo perfil oficial, ele é tímido, mas muito amigável, e tem a delicadeza de quem valoriza lugares tranquilos, doces e conversas sem pressa. Ele é a imagem de uma gentileza que demora a aparecer, mas nunca some.\n\nSe você se parece com ele, demora um pouco para se soltar com gente nova, mas tem carinho e lealdade com quem conquista a sua confiança. Gosta de ambientes aconchegantes e, quando se abre, tem um humor doce que surpreende quem achava que te conhecia.\n\nA timidez pode esconder o quanto você é interessante. Quem espera ser chamado às vezes perde convites que nunca chegam. Esta semana, puxe conversa primeiro com uma pessoa nova, nem que seja sobre o tempo. Até quem voa precisou dar o primeiro passo. Quem te conhece de perto costuma ser a pessoa que mais fica feliz quando você chega, e vale deixar essa alegria entrar."
+    },
+    {
+      "key": "pompompurin",
+      "title": "Pompompurin",
+      "description": "Pompompurin é o cachorro de boina marrom que leva a vida sem pressa. Pelo perfil oficial, ele é tranquilo, faz amizade com qualquer um, adora leite e pudim e não guarda rancor. É uma presença que faz as pessoas relaxarem perto dele.\n\nVocê tem essa calma. Leva a vida sem correria, se dá bem com gente de todo tipo e adora passear sem destino e dividir um lanche com os amigos. Fica meio sem graça quando o programa é ficar em casa sem ninguém por perto, e isso mostra o quanto você valoriza a companhia.\n\nTranquilidade demais pode virar falta de iniciativa. Quando você é fácil de agradar, os outros acabam decidindo tudo por você. Na próxima vez em que o grupo for escolher um programa, faça você a sugestão. A turma tende a gostar de conhecer o seu passeio favorito, e você ganha um dia do seu jeito. Escolher um lugar para ir também deixa o grupo mais animado e mostra que você está presente."
+    },
+    {
+      "key": "gudetama",
+      "title": "Gudetama",
+      "description": "Gudetama é a gema de ovo preguiçosa que transformou a calma numa marca própria. O humor dele é seco, a sinceridade sobre o próprio cansaço é desarmante, e os fãs gostam de como ele transforma o descanso em charme. Num mundo apressado, ele parece dizer que parar também é uma escolha.\n\nSe você se identifica com ele, não gasta energia à toa e tem um humor que faz os amigos rirem. Sua companhia é leve, sem cobrança, e você sabe reconhecer quando precisa de um tempo para si. Essa calma é valiosa, principalmente quando todo mundo está correndo.\n\nDescanso é necessário, mas a preguiça crônica deixa a vida passar de lado. Até o Gudetama, de vez em quando, sai da casca. Escolha uma coisa pequena que você vem adiando e resolva hoje, em poucos minutos. Depois, pode voltar para o travesseiro sem culpa, com a sensação de ter feito a sua parte."
+    },
+    {
+      "key": "aggretsuko",
+      "title": "Retsuko (Aggretsuko)",
+      "description": "Retsuko é a personagem que trabalha num escritório e desabafa a raiva cantando death metal no karaokê. Ela é educada com os chefes, segura muita coisa para manter a paz e encontra no karaokê uma válvula para o que não consegue dizer em voz alta.\n\nVocê é a prova de que gente gentil também sente raiva. Segura muita coisa para manter a calma, é responsável, trabalha duro e tem um lado intenso que pouca gente conhece. Os amigos mais próximos sabem que, por trás da calma, existe alguém com opinião forte.\n\nEngolir tudo e explodir depois cansa o corpo e a cabeça. O karaokê ajuda Retsuko, mas não resolve o que a incomoda de verdade. Escolha um incômodo pequeno desta semana e fale sobre ele na hora, com calma, em vez de guardar para depois. Desabafar faz bem, mas resolver faz melhor. Uma conversa curta, feita com respeito, costuma funcionar melhor do que a raiva acumulada durante a semana."
+    },
+    {
+      "key": "keroppi",
+      "title": "Keroppi",
+      "description": "Keroppi é o sapinho aventureiro que vive num lago cheio de piqueniques e planos inventados na hora. Pelo perfil oficial, ele tem muita energia e é um pouco atrapalhado: fica para baixo quando algo dá errado, mas se recupera rápido e segue em frente.\n\nAventura com tropeços resume o seu jeito. Gosta de piquenique, de sair pelo mundo e de inventar programas novos, e não tem medo de errar pelo caminho. Tem um bom humor contagiante e uma capacidade rara de transformar trapalhada em história boa para contar.\n\nPressa para viver a próxima aventura às vezes leva a tombos evitáveis. Keroppi se mete em confusão por não olhar onde pisa. Antes do próximo plano mirabolante, reserve alguns minutos para pensar no que pode dar errado. Aventura planejada também é aventura, e dura muito mais. Quando o plano der errado, respire, ajuste o caminho e siga, porque o aprendizado vem junto com o tropeço. Manter um caderno de ideias também ajuda a transformar planos soltos em passeios bem organizados."
+    }
+  ]
+}

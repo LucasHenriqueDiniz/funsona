@@ -1,0 +1,139 @@
+{
+  "slug": "reencarnacao-sem-emprego-sou-eu",
+  "title": "Qual personagem de Mushoku Tensei combina com você?",
+  "description": "Rudeus, Eris, Sylphie, Roxy ou Ruijerd? Dez perguntas sobre aprendizado, afeto e desafios revelam qual personagem de Mushoku Tensei se parece com você.",
+  "intro_content": {
+    "context": "Mushoku Tensei acompanha um homem que reencarna num mundo de magia e decide, desta vez, viver de verdade. Os personagens marcam justamente pelas falhas e pelo crescimento ao longo da história. Este é um quiz de fã, sem vínculo com a obra, que compara o seu jeito de ser com o de cinco deles.",
+    "what_youll_learn": "Você fica sabendo se tem mais de Rudeus, Eris, Sylphie, Roxy ou Ruijerd. Cada resultado traz uma descrição de como o personagem pensa, os pontos fortes que vocês compartilham e o desafio que ele enfrenta na história, um desafio que talvez você reconheça na sua própria rotina.",
+    "how_scoring_works": "São dez perguntas sobre como você estuda, se relaciona e reage a conflitos. Cada resposta soma pontos para um ou dois personagens, e vence quem acumular mais. As descrições não revelam nada além do começo da história, então você pode ler sem medo de spoiler."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "No seu tempo livre, o que você faz primeiro?",
+      "answers": [
+        { "id": "a1", "label": "Estudo algo novo, num livro ou num curso.", "outcomeWeights": { "rudeus": 1, "roxy": 1 } },
+        { "id": "a2", "label": "Treino o corpo até ele pedir descanso.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Passo um tempo com quem gosto, sem plano especial.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Ajudo alguém que precisa, mesmo sendo um estranho.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Quando alguém provoca você, o que acontece?",
+      "answers": [
+        { "id": "a1", "label": "Respondo na hora, às vezes com força demais.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a2", "label": "Fico calmo e preparo uma resposta afiada.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a3", "label": "Me afasto e só comento com alguém de confiança.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Encaro firme, mas só reajo se alguém estiver em risco.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Em um grupo de aventureiros, qual papel você assume?",
+      "answers": [
+        { "id": "a1", "label": "Estrategista, que planeja cada passo.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a2", "label": "Linha de frente, com a espada na mão.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Suporte, que cuida dos feridos.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Mentor dos novatos, que mantém o grupo no rumo.", "outcomeWeights": { "roxy": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O que mais te move a melhorar?",
+      "answers": [
+        { "id": "a1", "label": "Não repetir os erros do passado.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a2", "label": "Ficar forte o bastante para nunca mais perder.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Estar à altura de alguém que admiro.", "outcomeWeights": { "sylphie": 1, "roxy": 1 } },
+        { "id": "a4", "label": "Proteger quem não consegue se defender sozinho.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Diante de algo que você não sabe fazer, como reage?",
+      "answers": [
+        { "id": "a1", "label": "Fico curioso e quero entender como funciona.", "outcomeWeights": { "roxy": 1, "rudeus": 1 } },
+        { "id": "a2", "label": "Fico frustrado, mas treino até conseguir.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Começo inseguro, mas sou persistente.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Fico tranquilo: peço ajuda a quem sabe e aprendo junto.", "outcomeWeights": { "roxy": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual dessas frases soa mais parecida com você?",
+      "answers": [
+        { "id": "a1", "label": "Desta vez eu vou fazer direito.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a2", "label": "Quem mexer com os meus vai se arrepender.", "outcomeWeights": { "eris": 1, "ruijerd": 1 } },
+        { "id": "a3", "label": "Quero ser útil para as pessoas que amo.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Ainda estou aprendendo, e tudo bem.", "outcomeWeights": { "roxy": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como você demonstra carinho?",
+      "answers": [
+        { "id": "a1", "label": "Resolvendo problemas e fazendo planos pela pessoa.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a2", "label": "Protegendo, mesmo sem saber dizer o que sinto.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Com gestos pequenos, presença e paciência.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Sendo honesto e confiável em todas as situações.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de professor você seria?",
+      "answers": [
+        { "id": "a1", "label": "Didático, adaptando a aula a cada aluno.", "outcomeWeights": { "roxy": 2 } },
+        { "id": "a2", "label": "Exigente, treinando até o limite.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Criativo, inventando atalhos que ninguém ensinou.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a4", "label": "Rígido com as regras, mas protetor com os alunos.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual cenário te atrai para começar uma nova fase?",
+      "answers": [
+        { "id": "a1", "label": "Uma academia de magia com bibliotecas enormes.", "outcomeWeights": { "rudeus": 1, "roxy": 1 } },
+        { "id": "a2", "label": "Um campo de treino com um mestre da espada.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Uma vila tranquila, perto das pessoas que amo.", "outcomeWeights": { "sylphie": 2 } },
+        { "id": "a4", "label": "Uma floresta perigosa onde alguém precisa de proteção.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual é o seu maior defeito, sendo sincero?",
+      "answers": [
+        { "id": "a1", "label": "Carrego culpas antigas por tempo demais.", "outcomeWeights": { "rudeus": 2 } },
+        { "id": "a2", "label": "Perco a paciência com facilidade.", "outcomeWeights": { "eris": 2 } },
+        { "id": "a3", "label": "Me diminuo e acho que não sou suficiente.", "outcomeWeights": { "sylphie": 1, "roxy": 1 } },
+        { "id": "a4", "label": "Sou duro demais comigo e com os outros.", "outcomeWeights": { "ruijerd": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rudeus",
+      "title": "Rudeus Greyrat",
+      "description": "Rudeus Greyrat começa a história carregando os arrependimentos de uma vida anterior e decide não desperdiçar a segunda chance. Estuda magia desde criança, treina todos os dias e vira um prodígio justamente porque não aceita ficar parado.\n\nPelas suas respostas, você tem esse mesmo motor. Pensa de forma estratégica, aprende depressa quando algo realmente importa e gosta de entender o funcionamento das coisas por dentro. Essa combinação de disciplina e curiosidade costuma render mais do que talento bruto. Em grupo, você costuma ter um plano B pronto antes dos outros e encontra saídas criativas quando a força bruta não resolve.\n\nO ponto sensível é o peso do passado. Rudeus duvida de si, teme repetir os mesmos erros e às vezes se isola quando as coisas dão errado. Não é fraqueza sentir isso; é sinal de que você se importa com quem quer ser. Se isso soa familiar, comece pedindo ajuda numa situação que você vem tentando resolver sozinho. Escreva o que te incomoda, conte para alguém de confiança e aceite que tropeçar faz parte de qualquer recomeço."
+    },
+    {
+      "key": "eris",
+      "title": "Eris Boreas Greyrat",
+      "description": "Eris Boreas Greyrat é conhecida pelo gênio explosivo, mas por trás da impulsividade existe uma lealdade feroz. Quando decide que alguém importa, ela atravessa o mundo por essa pessoa. Sua habilidade com a espada não nasceu pronta: veio de repetição incansável, dia após dia, até o corpo entender o que a cabeça queria.\n\nVocê compartilha essa energia. Fala direto, sente tudo com intensidade e transforma frustração em treino. Quando quer algo, se dedica com uma disciplina que surpreende quem só enxerga o seu lado impulsivo. Quem convive com você sabe exatamente onde está, o que costuma ser um alívio para os outros, mesmo quando o tom esquenta.\n\nO desafio é canalizar o fogo. Eris cresce quando percebe que força também é saber esperar e dizer em palavras o que costuma mostrar só com atitudes. Esta semana, escolha uma situação com alguém que você ama e, antes de reagir, nomeie em voz alta o que sente. Sua intensidade continua sendo um valor; ela só precisa de direção."
+    },
+    {
+      "key": "sylphie",
+      "title": "Sylphiette",
+      "description": "Sylphiette começa a história como uma criança tímida que sofria por ser diferente. Com o tempo, e muito esforço silencioso, ela vira uma maga habilidosa e alguém em quem todos confiam. A força dela nunca foi barulhenta, e talvez por isso demorou a ser notada por quem estava de fora.\n\nA sua força também é discreta. Você prefere estar presente, apoiar e cuidar dos detalhes que ninguém nota. As pessoas se sentem à vontade perto de você porque você escuta de verdade, sem julgar, e costuma aparecer quando alguém precisa, mesmo quando isso exige vencer a própria insegurança. Essa disposição é rara e faz diferença na vida de muita gente.\n\nO ponto de atenção é colocar-se sempre em segundo lugar. Sylphie passa boa parte da história achando que precisa merecer o carinho que recebe. Esta semana, faça um pedido concreto a alguém próximo, algo pequeno que você quer e costuma adiar. Deixar que cuidem de você também faz parte de cuidar bem dos outros, e o seu valor não depende de estar útil o tempo todo."
+    },
+    {
+      "key": "roxy",
+      "title": "Roxy Migurdia",
+      "description": "Roxy Migurdia é a professora que mudou a vida de Rudeus. Calma e inteligente, mas um pouco atrapalhada fora da sala de aula, ela saiu de casa jovem para aprender magia por conta própria e descobriu que ensinar era o seu talento mais forte.\n\nVocê tem a mesma paciência para explicar e a mesma curiosidade para continuar aprendendo. Sabe dizer não sei sem constrangimento, percebe onde cada pessoa trava e encontra o jeito certo de destravá-la. Amigos te procuram quando precisam entender algo, porque com você as coisas parecem menos complicadas. Esse dom de ensinar costuma ser mais valorizado do que você imagina.\n\nO lado sensível de Roxy é a dúvida sobre o próprio valor. Ela se compara, acha que os alunos vão superá-la e esquece o quanto já conquistou. Se isso soa familiar, comece listando algumas pessoas que você ajudou a crescer e releia a lista quando a comparação aparecer. Grandes professores também aprendem junto, e reconhecer o caminho já percorrido é parte do ofício."
+    },
+    {
+      "key": "ruijerd",
+      "title": "Ruijerd Superdia",
+      "description": "Ruijerd Superdia é um guerreiro de aparência temida e coração enorme. Pertence a um povo injustamente odiado e carrega essa fama por onde passa, mas quem convive com ele descobre alguém íntegro, protetor e incapaz de abandonar uma criança em perigo.\n\nVocê tem esse mesmo código. Leva a honestidade a sério, protege quem está mais vulnerável e não suporta injustiça. Pode parecer sério ou distante à primeira vista, mas quem está perto sabe que pode contar com você em qualquer situação. Sua lealdade aparece nas atitudes, no momento em que alguém mais precisa, e não em discursos.\n\nRuijerd tropeça em duas coisas: carregar o passado sozinho e ser rígido demais consigo mesmo. Ele levou muito tempo para perdoar os próprios erros e para aceitar a ajuda que limpou o nome do seu povo. Se você se reconhece nisso, experimente pedir apoio numa questão que te pesa, como um favor a um amigo ou uma conversa sobre algo difícil. Pedir ajuda não enfraquece o seu código; proteger os outros é nobre, e aceitar ser protegido de vez em quando também."
+    }
+  ]
+}

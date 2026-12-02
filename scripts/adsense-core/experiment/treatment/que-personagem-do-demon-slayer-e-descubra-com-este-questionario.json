@@ -1,0 +1,389 @@
+{
+  "slug": "que-personagem-do-demon-slayer-e-descubra-com-este-questionario",
+  "title": "Qual personagem de Demon Slayer combina com você?",
+  "description": "Medo, amizade e dever mostram qual dos seis personagens de Demon Slayer tem mais a ver com você, do protetor leal ao lutador que não recua.",
+  "intro_content": {
+    "context": "Demon Slayer acompanha Tanjiro e os companheiros numa luta contra demônios, mas é a força dos personagens que prende o público. Cada um tem um estilo de combate, um passado e um jeito próprio de lidar com o medo. Este é um quiz de fã, sem afiliação com a obra, que compara você com seis deles.",
+    "what_youll_learn": "O resultado mostra qual dos seis personagens mais se parece com você, como ele encara os desafios, as qualidades que vocês compartilham e o ponto fraco que a história mostra, com uma sugestão prática para usar essa lição no dia a dia.",
+    "how_scoring_works": "São dez perguntas sobre medo, amizade, treino e dever. Cada resposta soma pontos para um ou dois personagens, e quem acumular mais aparece no resultado. As descrições evitam spoilers dos arcos mais recentes da história."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Seu grupo precisa atravessar uma floresta perigosa à noite. Qual é o seu papel?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vou na frente, preocupado em proteger todo mundo.",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Reclamo o caminho inteiro, mas não abandono ninguém.",
+          "outcomeWeights": {
+            "zenitsu": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Disparo na frente, procurando o primeiro inimigo para enfrentar.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Planejo a rota com calma e levo remédios para o caminho.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual é a sua maior força?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Determinação: eu não desisto.",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Proteger quem eu amo, mesmo sem dizer nada.",
+          "outcomeWeights": {
+            "nezuko": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um entusiasmo que contagia todo mundo.",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Inteligência e sangue-frio.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você reage ao medo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sinto, mas sigo em frente pelo que é certo.",
+          "outcomeWeights": {
+            "tanjiro": 1,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Entro em pânico, choro e, de repente, faço algo incrível.",
+          "outcomeWeights": {
+            "zenitsu": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que medo? Eu quero é desafio.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Escondo tudo atrás de um sorriso tranquilo.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como as pessoas costumam te descrever?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gentil demais, até com quem não merece.",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Calado, mas incrivelmente protetor.",
+          "outcomeWeights": {
+            "nezuko": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Barulhento, competitivo e meio selvagem.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Intenso e inspirador.",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Que tipo de treino você escolheria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Repetir o mesmo movimento até ele sair perfeito.",
+          "outcomeWeights": {
+            "tanjiro": 1,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Treinar ao ar livre, testando a força contra a natureza.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Treinar ao lado de um mestre exigente e cheio de energia.",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Estudar o adversário antes de qualquer luta.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Diante de um inimigo que parece arrependido, o que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tento entender a dor dele, mesmo precisando lutar.",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fico do lado de quem precisa de proteção, sem hesitar.",
+          "outcomeWeights": {
+            "nezuko": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Mantenho o dever acima de tudo, com honra.",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sorrio e digo o que ele quer ouvir, mas não abaixo a guarda.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu ponto fraco?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Me cobro demais e carrego tudo sozinho.",
+          "outcomeWeights": {
+            "tanjiro": 1,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Insegurança e drama.",
+          "outcomeWeights": {
+            "zenitsu": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Impaciência e orgulho.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Guardar sentimentos até não caber mais.",
+          "outcomeWeights": {
+            "shinobu": 1,
+            "nezuko": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual refeição te representa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um prato caseiro, feito com carinho.",
+          "outcomeWeights": {
+            "tanjiro": 1,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um doce que você jura que é só para você.",
+          "outcomeWeights": {
+            "zenitsu": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Qualquer coisa que dê para comer rápido, de preferência carne.",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um banquete enorme, comido com entusiasmo.",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Como você demonstra amizade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Estando presente nas horas difíceis.",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Protegendo sem pedir nada em troca.",
+          "outcomeWeights": {
+            "nezuko": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Dizendo em voz alta, com exagero, o quanto gosto da pessoa.",
+          "outcomeWeights": {
+            "zenitsu": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Cuidando discretamente, com pequenos gestos.",
+          "outcomeWeights": {
+            "shinobu": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase poderia ser a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Eu vou ficar mais forte, por todos.”",
+          "outcomeWeights": {
+            "tanjiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Nenhuma: um olhar firme já diz tudo.",
+          "outcomeWeights": {
+            "nezuko": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Ninguém me vence!”",
+          "outcomeWeights": {
+            "inosuke": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Viva com o coração em chamas.”",
+          "outcomeWeights": {
+            "rengoku": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tanjiro",
+      "title": "Tanjiro Kamado",
+      "description": "Tanjiro é o caçador que mantém a gentileza mesmo no meio da batalha, a ponto de sentir compaixão pelos próprios inimigos. Como personagem, ele mostra que determinação e empatia podem andar juntas, e que um objetivo claro, como proteger quem se ama, dá sentido a cada treino.\n\nSe você se parece com ele, costuma ir até o fim quando decide algo, sem perder a capacidade de enxergar a dor dos outros. Os amigos sabem que você aparece nas horas difíceis e trata as pessoas com respeito, mesmo quando elas erram. Essa combinação rara costuma fazer de você o ponto de apoio de um grupo.\n\nO ponto fraco de Tanjiro é carregar o mundo nas costas. Ele se cobra demais, quer proteger todo mundo e às vezes esquece que também pode ser ajudado. Esta semana, escolha uma tarefa que você costuma fazer sozinho e peça ajuda a alguém. Pedir apoio não diminui a sua força; deixa que os outros lutem ao seu lado também."
+    },
+    {
+      "key": "nezuko",
+      "title": "Nezuko Kamado",
+      "description": "Nezuko mostra que proteger alguém não exige palavras. Quase sem falar, ela comunica o que sente com olhares, gestos e atitudes, e a lealdade ao irmão e aos amigos aparece em cada cena em que alguém precisa dela. Sua força é silenciosa e firme.\n\nSe você se identifica com ela, não precisa de discursos para mostrar o que sente. Prefere estar presente e agir quando alguém precisa, tem vontade firme para resistir à pressão e um instinto protetor que aparece diante de qualquer injustiça. Quem te conhece sabe que pode contar com você sem que precise pedir.\n\nO cuidado é que nem todo mundo consegue ler o que você não diz. Sua discrição pode fazer as pessoas acharem que está tudo bem quando não está, ou subestimarem o quanto você é capaz. Experimente dizer em voz alta, pelo menos uma vez por semana, o que você sente e o que quer. Sua força já é enorme; com a sua voz junto, ela fica ainda mais clara para quem está por perto."
+    },
+    {
+      "key": "zenitsu",
+      "title": "Zenitsu Agatsuma",
+      "description": "Zenitsu parece o menos preparado do grupo: medroso, dramático e cheio de reclamações, até o perigo ficar real. Aí surge uma velocidade que ninguém esperava, vinda de uma única técnica que ele treinou como poucos. O personagem vive o contraste entre o que aparenta e o que entrega.\n\nVocê provavelmente se reconhece nesse contraste. Talvez duvide muito de si e anuncie o pior antes de começar, mas, quando chega a hora, entrega mais do que qualquer um esperava. É sensível, emotivo e leal: reclama, mas não abandona os amigos, e se joga de corpo inteiro quando gosta de alguém.\n\nO que Zenitsu precisa aprender é reconhecer o próprio valor sem depender de uma situação extrema. Ele passa a vida se achando fraco, quando os outros já enxergam o que ele faz. Anote, ao fim de cada dia, uma coisa que deu certo por causa do seu esforço. Dominar algo muito bem é um superpoder, e vale celebrar cada etapa."
+    },
+    {
+      "key": "inosuke",
+      "title": "Inosuke Hashibira",
+      "description": "Inosuke foi criado na floresta, usa uma cabeça de javali como máscara e transforma quase qualquer situação numa competição. Ele é barulhento, impulsivo e pouco afeito a etiqueta, mas tem uma força bruta e uma sinceridade que desarma qualquer pessoa. É um personagem que não finge ser outra coisa.\n\nSe você se parece com ele, gosta de desafios, aprende fazendo e não tem medo de se jogar em situações novas. Diz o que pensa sem filtro e encara a vida com uma coragem quase infantil, no melhor sentido. Aos poucos, as pessoas percebem que, por trás da pose, existe alguém que se importa muito com os amigos.\n\nInosuke ainda tem uma lição pela frente: nem tudo é disputa. Ele demora a perceber que os companheiros não são rivais, e que cuidar dos outros também é uma forma de força. Na próxima vez em que sentir vontade de vencer um colega, pergunte-se se a vitória faria diferença para o grupo. Colaborar também é ganhar."
+    },
+    {
+      "key": "rengoku",
+      "title": "Kyojuro Rengoku",
+      "description": "Rengoku é o tipo de pessoa que acende algo em quem está por perto. Caloroso, entusiasmado e firme no dever de proteger os mais fracos, ele vive cada momento com uma intensidade que contagia, seja numa luta difícil, seja num prato de comida. É um exemplo de como a convicção pode inspirar outros.\n\nSe você se reconhece nele, fala com convicção, motiva as pessoas e cumpre o que promete. Seu otimismo vem da decisão consciente de dar o seu melhor, sejam quais forem as circunstâncias. Em grupo, costuma ser quem levanta o ânimo quando todo mundo está cansado.\n\nO risco é o fogo queimar quem o sustenta. Pessoas entusiasmadas costumam cuidar de todos e esquecer de si, e o senso de dever pode dificultar parar. Reserve um horário na sua semana só para descansar, sem justificativa. Seu entusiasmo inspira muita gente, e protegê-lo também é uma forma de continuar inspirando."
+    },
+    {
+      "key": "shinobu",
+      "title": "Shinobu Kocho",
+      "description": "Shinobu parece sempre calma e educada, mas por trás do sorriso há inteligência afiada e uma determinação firme. Ela compensa a força física com estratégia e preparo, e resolve problemas que outros nem consideraram. É um personagem que mostra que precisão também é coragem.\n\nVocê se reconhece nessa combinação de calma e cuidado. Prefere pensar antes de agir, estuda os problemas a fundo e costuma ser quem mantém a serenidade quando o ambiente fica tenso. Ajuda as pessoas de forma discreta e eficiente, e poucos percebem a força que existe por trás do seu jeito tranquilo.\n\nO preço dessa compostura é guardar sentimentos atrás do sorriso. Carregar dores sem mostrá-las pesa com o tempo. Se você costuma dizer que está tudo bem quando não está, escolha uma pessoa de confiança e conte a ela o que sente de verdade, mesmo que seja numa conversa curta. Compostura é admirável, mas não precisa ser uma armadura o tempo todo."
+    }
+  ]
+}
