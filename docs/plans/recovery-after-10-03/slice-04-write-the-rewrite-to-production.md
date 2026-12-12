@@ -34,7 +34,7 @@ category, no robots change.
 | backup that restores | **script ready** (`backup.mjs`), not taken: it needs the sign-in below. It uses Node's own sqlite, so the `sqlite3` CLI is not needed |
 | wrangler signed in on the Windows PC | **no**. Lucas does it, 1 min |
 | undo, dry-run locally | **done** (`undo.mjs`), on a database built from the migrations and the 12-02 export, not on a copy of production |
-| PR #24 merged | open on purpose: it merges when this slice runs |
+| PR #24 merged | open on purpose: it merges when this slice runs, **by squash only**. Its first commit holds an older export with 14 quizzes outside the experiment, which a merge commit or a rebase would bring into `main` |
 
 ### The scripts, in `scripts/adsense-core/experiment/` on PR #24's branch
 
@@ -45,7 +45,7 @@ category, no robots change.
 | `compare.mjs` | `--expect written` prints `33 changed / 0 control changed` and checks text, outcome images and `updated_at`; `--expect original` proves nothing changed or everything came back |
 | `undo.mjs` | writes the six columns of the 33 rows back from the backup, or of one named quiz |
 
-Rehearsed on Windows on 2026-12-12, all checks green: the 33 drafts are refused and nothing changes; copies
+Rehearsed on Windows on 2026-12-12, and again the same day with the final texts, all checks green: the 33 drafts are refused and nothing changes; copies
 marked as reviewed, in the temporary directory only, write 33 and 0; `report.mjs` says 33 of 33; a write that
 stops after 5 and a control quiz touched by hand both turn the check red; the undo leaves all 66 rows equal to
 the backup. **Not covered:** the remote side of `wrangler d1`, and the pages, which need the local copy
