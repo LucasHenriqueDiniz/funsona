@@ -194,8 +194,8 @@ They are the same 24 that had no outside reviewer, so each one now has had a sep
   do Cabo, "Partidas rápidas e competitivas" one to Spider-Man. Weights stay equal to live during the experiment.
 - **Pokémon Unite closes on 2027-03-22** (Brasília time, [notice](https://unite.pokemon.com/pt-br/news/unite-end-of-service/)). The
   intro says so. The outcomes speak of the game in the present, so the quiz needs a new text or a retirement after the read.
-- **The cocktail quiz is for adults.** Lei 15.211/2025 asks for age checks on content forbidden to minors. Whether a quiz that sells
-  nothing falls under it is a legal question nobody has answered. It applies to the live page too.
+- **The cocktail quiz stays as it is.** Lei 15.211/2025 asks for age checks on content forbidden to minors. Lucas decided on
+  2026-12-12 that it does not apply to this quiz.
 - **These facts expire:** the Japan visa waiver (2029-09-29), the populations, the rankings, the titles won.
 
 ## If stuck

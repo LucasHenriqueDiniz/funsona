@@ -145,7 +145,7 @@ No new component.
 |---|---|---|
 | the split | `docs/plans/recovery-after-10-03/experiment-split.json` (PR #24) | no |
 | the drafts and their measures | `scripts/adsense-core/experiment/` (PR #24) | no |
-| the write | `scripts/adsense-core/rewrite/apply.mjs`. It refuses any draft without `reviewed: true`, and these drafts are unreviewed by decision. Slice 04 needs a write path that keeps that true; marking them reviewed would repeat the 10-19 → 10-22 record | pipeline yes, unreviewed path no |
+| the write | `scripts/adsense-core/rewrite/apply.mjs`. It refuses any draft without `reviewed: true`, and these drafts are unreviewed by decision. `--unreviewed-experiment` (PR #24) takes the 33 together, only while they say `reviewed: false`; marking them reviewed would repeat the 10-19 → 10-22 record | pipeline yes, unreviewed path in PR #24 |
 | `lastmod` | `sitemap.xml.ts` already prints `updated_at`, and `apply.mjs` sets it | yes |
 | the read | `docs/research/2026-12-02-recovery-inventory/queries/read_experiment.py`, live from Search Console, reading the split file | no |
 
@@ -267,11 +267,11 @@ own.
 | move 4 | Withhold the 61 machine-written quizzes? | **Retired 2026-12-02**: Lucas chose "A, faz a reescrita por IA". The control group must stay indexed |
 | D5 | Deploy the rewrite after slice 00's read (2026-12-10)? | the plan's default: yes, unless slice 00 reads "recovered". **Read 2026-12-12: "still demoted", so yes**, once slices 02 and 04 meet what they list |
 | D7 | Four of the 33 drafts were written without reading the full live text, and PR #24 asks for a human review. Who does it? | **An AI, 2026-12-12**: "Sim, a IA revisa". Done the same day, recorded in slice 02. The drafts stay marked as unreviewed by a person |
-| D8 | May the write script accept texts no person has reviewed, marked as such? Without it slice 04 cannot run | **Open.** `apply.mjs` refuses them until Lucas says so |
+| D8 | May the write script accept texts no person has reviewed, marked as such? Without it slice 04 cannot run | **Yes, for these 33 only, 2026-12-12**: "pode liberar o script para esses 33". `apply.mjs --unreviewed-experiment`, in PR #24. Any other draft is still refused |
 | D9 | 22 of the 33 drafts are light edits of the live text (slice 02). Run the experiment as it is, or rewrite those further first? | **Rewrite first, 2026-12-12.** The agent's recommendation, taken under Lucas's "vai fazendo automático o que precisa". He was not asked this one directly. Done the same day: 51% → 6% of the live wording on average, 18% at most. Limit and numbers in slice 02 |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
-**Lucas's time:** D8 above, and 1 minute of `wrangler login` before slice 04. Optional: 2 minutes of
+**Lucas's time:** 1 minute of `wrangler login` before slice 04. Optional: 2 minutes of
 Cloudflare dashboard sign-in, 10 minutes of Bing.
 
 ## Research needed
