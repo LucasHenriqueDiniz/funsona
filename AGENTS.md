@@ -59,8 +59,10 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 - **No fake data in production**, and no claim on a page that the database does not back. Invented
   play counts and sample quizzes were removed in October 2026.
 - **Features from a later version in `docs/roadmap/README.md` need the owner's approval.**
-- **Writes to production D1 or R2 need the owner's go in chat**, each time. The `d1-write` skill has
-  the backup and the checks.
+- **Writes to production D1 or R2 do not wait for the owner's go** (decided 2026-12-12). The
+  request that needs the write is the go, and this replaces the go that older plans ask for, slice 04
+  of the recovery plan included. What protects the data is the `d1-write` skill: backup, dry run,
+  write, checks, then a report of what changed and how to undo it. It also says when to stop.
 - **Everything in the repo is in English**, except product copy.
 
 ## Things that have bitten

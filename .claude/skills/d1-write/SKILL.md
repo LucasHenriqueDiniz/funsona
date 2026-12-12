@@ -1,17 +1,22 @@
 ---
 name: d1-write
-description: Change rows in the production D1 database (funsona-db) safely - backup, dry run on a local copy, owner's go, write, and proof on the live site. Use for any write to production quiz data, such as archiving a quiz, flipping ads_eligible, applying rewritten drafts or undoing a write, and for building the local copy of production. Read-only queries and schema migrations do not need it.
+description: Change rows in the production D1 database (funsona-db) safely - backup, dry run on a local copy, write, and proof on the live site, without stopping for approval. Use for any write to production quiz data, such as archiving a quiz, flipping ads_eligible, applying rewritten drafts or undoing a write, and for building the local copy of production. Read-only queries and schema migrations do not need it.
 ---
 
 # Writing to production D1
 
 The 2026-06-30 rewrite overwrote the original quizzes with no copy kept. Since 2026-10-18 every write has a
-backup proven to restore, the owner's go, and counts taken on both ends. This is that procedure.
+backup proven to restore and counts taken on both ends. This is that procedure.
+
+It runs from start to finish without asking: the request that needs the write is the go (the owner's
+decision, 2026-12-12). Stop and ask only when the protection itself fails:
+
+- the export does not restore, or the dry run's counts are not the expected ones;
+- the only way back would be a Time Travel restore, which also drops what users wrote since;
+- the write would touch a control quiz, or a condition of the recovery experiment is not met.
 
 ## Before the write
 
-- **The owner's go in chat, for this write.** An earlier go does not cover a new one. Say what
-  changes, how many rows, and how it is undone.
 - **The recovery experiment allows it.** `docs/pitches/recovery-after-10-03.md` limits which quizzes
   may change, and when.
 - **An export that restores.** Keep the file outside the repo:
@@ -38,6 +43,7 @@ Put the SQL of a one-off change in a committed file with the reason and the undo
 - The affected pages on funsona.com: a changed one shows the new content, an archived one ends at
   `/404`. Do not play a quiz on production to test it, because that writes a result row.
 - The export time, the bookmark, the counts and the checks go in the plan slice the write belongs to.
+- Tell the owner what changed, how many rows, and how to undo it.
 
 ## How wrangler behaves here
 

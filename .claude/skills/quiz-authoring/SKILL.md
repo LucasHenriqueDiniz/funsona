@@ -25,8 +25,9 @@ Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` wit
 
 ## Hard stops
 
-- **No remote write without the owner's go in chat**, for each batch. `apply.mjs --target remote`
-  and anything that uploads to R2 wait for it.
+- **`reviewed: true` means the owner read the text.** Never set it on the owner's behalf: `apply.mjs` refuses a
+  draft without it, and a false mark is how the October record went wrong. This is the only step that
+  waits for the owner. Writes and uploads do not (`d1-write` skill).
 - **At most 10 quizzes per batch.** The owner's review time sets the pace. Mass production is how
   the catalogue got rejected.
 - **No URL in a draft.** The gate refuses it. Images reach the database only through the image
@@ -156,8 +157,8 @@ only a new or renamed outcome needs one.
   commercial use of both. Prices change, so run `get_pricing` before a batch.
 - **Prompts.** The theme, not the character. No people, text or logos. One style per quiz, so the
   outcomes look like a set.
-- **Review.** The owner approves images like text: a local contact sheet per batch, before any
-  upload.
+- **Review.** Look at a local contact sheet per batch before the upload, and redo any image that
+  breaks the rules here. It does not wait for the owner. Save a copy of any R2 object you overwrite.
 - **Hosting.** R2 bucket `funsona-quiz-images`, referenced as
   `https://api.funsona.com/media/quiz-images/<path>`. Never store a fal URL in D1.
 
