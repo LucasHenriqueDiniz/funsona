@@ -1,0 +1,423 @@
+{
+  "slug": "qual-super-heroi-da-dc-e-sua-alma-gemea-descubra-seu-par-ideal",
+  "title": "Qual herói da DC seria sua alma gêmea?",
+  "description": "Dez perguntas sobre conversas, viagens e problemas mostram se a sua alma gêmea na DC é Superman, Mulher-Maravilha, Batman, Aquaman, Canário Negro ou Flash.",
+  "intro_content": {
+    "context": "Os heróis deste quiz nasceram nas revistas da DC entre o fim dos anos 1930 e os anos 1950 e seguem em quadrinhos, desenhos e filmes. Alma gêmea, aqui, é quem combina com o seu jeito: par, parceria de aventura ou amizade para a vida toda. A página é independente, sem ligação com a DC ou a Warner Bros.",
+    "what_youll_learn": "No resultado, você lê em que revista o herói estreou, quem o criou, qual é a identidade civil e uma curiosidade da história. Depois vêm o motivo da combinação, o que a convivência pediria de você e uma sugestão prática.",
+    "how_scoring_works": "As dez perguntas passam por tempo livre, problemas, conversas e viagens. Cada resposta dá pontos a um ou dois heróis, e vence quem somar mais. Nem precisa conhecer os quadrinhos: o texto apresenta cada personagem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como você prefere passar o tempo livre?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ajudando alguém da vizinhança.",
+          "outcomeWeights": {
+            "superman": 2,
+            "canario_negro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Num museu ou numa exposição.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Resolvendo um quebra-cabeça difícil.",
+          "outcomeWeights": {
+            "batman": 2,
+            "flash": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Na praia ou num barco.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual é o seu jeito ideal de se locomover?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Correndo, sempre com pressa.",
+          "outcomeWeights": {
+            "flash": 2,
+            "aquaman": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De moto, com música alta.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Voando, para ver tudo de cima.",
+          "outcomeWeights": {
+            "superman": 2,
+            "mulher_maravilha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Num carro preparado para qualquer situação.",
+          "outcomeWeights": {
+            "batman": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quando surge um problema, qual é a sua primeira reação?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Investigo até entender o que aconteceu.",
+          "outcomeWeights": {
+            "batman": 2,
+            "superman": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ouço cada lado antes de tomar partido.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2,
+            "aquaman": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Resolvo na hora e explico depois.",
+          "outcomeWeights": {
+            "flash": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Encaro de frente, sem medo de levantar a voz.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Que tipo de filme prende a sua atenção?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Aventura no fundo do mar.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ficção científica com viagem no tempo.",
+          "outcomeWeights": {
+            "flash": 2,
+            "superman": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Drama de guerra com uma heroína forte.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2,
+            "batman": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Filme de banda, com muita música.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Numa festa, você costuma ser a pessoa que:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Chega atrasada e mesmo assim anima todo mundo.",
+          "outcomeWeights": {
+            "flash": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Conversa com quem está sozinho no canto.",
+          "outcomeWeights": {
+            "superman": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Observa tudo e sai cedo.",
+          "outcomeWeights": {
+            "batman": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Puxa a turma para cantar.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Conta as melhores histórias de viagem.",
+          "outcomeWeights": {
+            "aquaman": 2,
+            "mulher_maravilha": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Quando precisa falar de algo importante, você prefere:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Falar com total sinceridade, custe o que custar.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Falar com calma, escolhendo bem as palavras.",
+          "outcomeWeights": {
+            "superman": 2,
+            "batman": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ir direto ao ponto.",
+          "outcomeWeights": {
+            "canario_negro": 2,
+            "flash": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Escolher um lugar calmo, de preferência perto da água.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como seriam as suas férias dos sonhos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma ilha paradisíaca, longe de tudo.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma cidade pequena, com cara de interior.",
+          "outcomeWeights": {
+            "superman": 2,
+            "canario_negro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um passeio entre corais num recife.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um laboratório de ciência aberto ao público.",
+          "outcomeWeights": {
+            "flash": 2,
+            "batman": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Que tipo de pessoa combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Alguém que confie em você até nos silêncios.",
+          "outcomeWeights": {
+            "batman": 2,
+            "mulher_maravilha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Alguém que faça você rir dos próprios atrasos.",
+          "outcomeWeights": {
+            "flash": 2,
+            "aquaman": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Alguém que divida o palco com você.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Alguém que acredite que as pessoas podem ser boas.",
+          "outcomeWeights": {
+            "superman": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Numa missão difícil, qual papel é o seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Liderança diplomática, que une o grupo.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2,
+            "superman": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Estrategista, que pensa no plano B.",
+          "outcomeWeights": {
+            "batman": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ponte entre dois mundos diferentes.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Voz que não deixa ninguém desistir.",
+          "outcomeWeights": {
+            "canario_negro": 2,
+            "flash": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A esperança é a maior força que existe.",
+          "outcomeWeights": {
+            "superman": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A verdade sempre aparece.",
+          "outcomeWeights": {
+            "mulher_maravilha": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Todo mistério tem uma explicação.",
+          "outcomeWeights": {
+            "batman": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Cada minuto conta.",
+          "outcomeWeights": {
+            "flash": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "O mar ensina paciência.",
+          "outcomeWeights": {
+            "aquaman": 2
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Ninguém cala a minha voz.",
+          "outcomeWeights": {
+            "canario_negro": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "superman",
+      "title": "Superman",
+      "description": "Nas primeiras histórias, o repórter Clark Kent não trabalhava no Planeta Diário. O jornal se chamava Daily Star, e o nome famoso veio depois, das tiras publicadas na imprensa. O Superman estreou na Action Comics nº 1, de 1938, criado por Jerry Siegel e Joe Shuster, e foi o primeiro grande super-herói dos quadrinhos. Nascido Kal-El em Krypton, cresceu como Clark Kent numa fazenda do Kansas.\n\nVocê ajuda a vizinhança, puxa conversa com quem ficou no canto da festa e troca um resort por uma cidade do interior. Vocês apostam que as pessoas podem ser boas, e em casa sempre haveria café para um vizinho.\n\nO difícil seria a fila de gente que precisa dele. Haveria jantar interrompido, e seria justo cobrar a sua vez. Talvez você também atenda todo mundo e deixe os mais próximos por último. Neste mês, escolha uma única pessoa ou causa para ajudar de verdade. Aos pedidos que podem esperar, responda que só consegue no mês que vem."
+    },
+    {
+      "key": "mulher_maravilha",
+      "title": "Mulher-Maravilha",
+      "description": "Quem é preso pelo Laço da Verdade não consegue mentir. A dona é Diana, princesa das amazonas de Themyscira (antes, Ilha Paraíso) e, na vida civil, Diana Prince. O psicólogo William Moulton Marston criou a Mulher-Maravilha, H. G. Peter desenhou, e ela estreou na All Star Comics nº 8, de 1941. Segundo um relato de 1992, a ideia de uma heroína teria sido de Elizabeth Holloway Marston. No cinema, Diana trabalha no Museu do Louvre (2017) e no Smithsonian (2020).\n\nO primeiro passeio seria uma exposição. Você ouve cada lado antes de tomar partido e prefere negociar a brigar, mas entra na discussão quando alguém precisa de defesa.\n\nCom Diana, “está tudo bem” só serviria quando estivesse mesmo. Você ouviria críticas diretas e poderia pedir cuidado no jeito de falar, porque ela defende a verdade e também a compaixão. Na próxima discussão, antes de dizer quem tem razão, pergunte “o que você sentiu?” e espere a resposta inteira."
+    },
+    {
+      "key": "batman",
+      "title": "Batman",
+      "description": "Bill Finger criou o Batman com Bob Kane para a Detective Comics nº 27, de 1939, mas o crédito oficial só veio em 2015. Na história, Bruce Wayne perde os pais ainda criança e transforma a dor em disciplina. De dia, comanda as Empresas Wayne. À noite, é o Maior Detetive do Mundo, sem superpoderes e com uma regra: nunca matar.\n\nUm quebra-cabeça enorme na mesa, pouca conversa e nenhuma pressa de dormir: seria uma boa noite para vocês. Você investiga antes de dar palpite e já chega com o plano B pronto. Confia em pouca gente, e com ela a sua lealdade é total.\n\nBruce some de madrugada e explica pela metade. Você não teria de aceitar tudo: silêncio, sim; sumiço sem aviso, não. Até o Batman precisa de Alfred, de Robin e da Liga. Se você também só conta as coisas depois de resolvidas, escolha alguém de confiança nesta semana e fale de um plano seu enquanto ele ainda tem furos."
+    },
+    {
+      "key": "aquaman",
+      "title": "Aquaman",
+      "description": "Filho de um faroleiro e de uma rainha, Arthur Curry cresceu entre a terra firme e o oceano. Os pais, Tom Curry e Atlanna, de Atlântida, entraram na história em 1959. O Aquaman é mais antigo: surgiu na More Fun Comics nº 73, de 1941, criado por Mort Weisinger e Paul Norris. Rei de Atlântida, conversa por telepatia com a vida marinha e tenta aproximar dois mundos que desconfiam um do outro.\n\nAs férias já estariam decididas: recife de corais de manhã, história de viagem à noite. Você sai de uma roda de pescadores para uma reunião formal sem mudar de personalidade, e os dois grupos ficam à vontade.\n\nUm rei com duas casas sempre deve visita a uma delas. Vocês precisariam combinar onde morar e quem viaja, para a mala não ser sempre a sua. Quem circula tanto pode não saber a que lugar pertence. Escolha um grupo em que você se sinta em casa e apareça toda semana durante dois meses."
+    },
+    {
+      "key": "canario_negro",
+      "title": "Canário Negro",
+      "description": "Em várias fases dos quadrinhos, Dinah Lance cuida de uma floricultura. Na série de 2015, canta numa banda de rock. Entre uma coisa e outra, vence adversários com artes marciais e com um poder sonoro, o Grito do Canário. A Canário Negro estreou na Flash Comics nº 86, de 1947, criada por Robert Kanigher e Carmine Infantino. Está entre as fundadoras das Aves de Rapina, o grupo de heroínas de Gotham.\n\nMoto na estrada, música alta e duas vozes no refrão: o domingo de vocês está pronto. Você puxa a turma para cantar, vai direto ao ponto e fala quando vê uma injustiça, mesmo que o clima pese.\n\nO problema começa quando todo mundo fala alto e ninguém escuta. Dinah não abriria mão da opinião dela, nem você da sua. O combinado seria uma fala de cada vez, sem grito para assustar. Treine na próxima discordância: baixe o tom, deixe a outra pessoa terminar e conte até três antes de responder."
+    },
+    {
+      "key": "flash",
+      "title": "Flash",
+      "description": "O Flash é o homem mais rápido do mundo e vive chegando atrasado. Os fãs adoram lembrar essa contradição de Barry Allen, cientista forense da polícia de Central City que ganhou supervelocidade num acidente de laboratório. Barry foi criado por Robert Kanigher e Carmine Infantino, e a estreia dele, na Showcase nº 4, de 1956, abriu a chamada Era de Prata dos quadrinhos.\n\nVocês entrariam no cinema com o filme começando e ainda achariam graça. Você resolve primeiro e explica depois, toma café em pé e faz amizade na fila. Um laboratório aberto ao público viraria passeio de dia inteiro.\n\nO atraso perde a graça para quem espera sem notícia. Com Barry, o acordo seria este: quem vai demorar avisa antes da hora marcada. A pressa também deixa detalhes para trás. Pegue uma tarefa que você costuma fazer correndo, como o jantar de quinta ou a resposta a uma mensagem longa, e vá do começo ao fim sem abrir outra coisa."
+    }
+  ],
+  "reviewed": false
+}

@@ -1,0 +1,393 @@
+{
+  "slug": "a-qual-divindade-voce-deve-rezar",
+  "title": "Qual divindade mitológica combina com a sua energia?",
+  "description": "Atena, Apolo, Hermes, Freyja, Thor ou Anúbis? Dez perguntas sobre valores, afeto e viagens mostram qual divindade antiga tem a energia mais próxima da sua.",
+  "intro_content": {
+    "context": "Gregos, nórdicos e egípcios imaginaram deuses cheios de personalidade: havia os sábios e os artistas, os mensageiros, os guerreiros e os guardiões. O quiz passeia por essas três mitologias sem intenção religiosa e aponta a divindade antiga com a energia mais próxima da sua.",
+    "what_youll_learn": "No fim aparece Atena, Apolo, Hermes, Freyja, Thor ou Anúbis. O texto conta um pouco do que os mitos dizem da divindade, o que ela tem em comum com você, o ponto fraco que a própria história mostra e uma sugestão prática.",
+    "how_scoring_works": "As dez perguntas falam de problemas, afeto, viagens, valores e finais. Toda resposta vale pontos para uma ou duas divindades, e ganha a que somar mais. Os mitos aparecem em versão resumida; como cada mitologia tem muitas variantes, você pode conhecer outra."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Diante de um problema complicado, você...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Monta uma estratégia antes de agir.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Procura inspiração e uma solução criativa.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Negocia, conversa e encontra um atalho.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Encara de frente, com força.",
+          "outcomeWeights": {
+            "thor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual destes símbolos te representa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma coruja.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma lira.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sandálias aladas.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma balança com uma pena.",
+          "outcomeWeights": {
+            "anubis": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você demonstra afeto?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com conselhos sinceros.",
+          "outcomeWeights": {
+            "atena": 1,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Com música, poesia ou um presente bonito.",
+          "outcomeWeights": {
+            "apolo": 1,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com intensidade e paixão.",
+          "outcomeWeights": {
+            "freyja": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Protegendo quem amo de qualquer ameaça.",
+          "outcomeWeights": {
+            "thor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Que tipo de viagem você faria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma viagem cultural, cheia de museus e história.",
+          "outcomeWeights": {
+            "atena": 1,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma estrada sem destino definido.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um festival de música e arte.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma aventura nórdica, com fiordes e neve.",
+          "outcomeWeights": {
+            "thor": 1,
+            "freyja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O que você mais valoriza?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Conhecimento.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Beleza e o prazer de viver.",
+          "outcomeWeights": {
+            "freyja": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Justiça e equilíbrio.",
+          "outcomeWeights": {
+            "anubis": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Coragem e lealdade.",
+          "outcomeWeights": {
+            "thor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como seus amigos descrevem você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Talento e brilho.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Esperteza e boa conversa.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Mistério e serenidade.",
+          "outcomeWeights": {
+            "anubis": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Paixão e magnetismo.",
+          "outcomeWeights": {
+            "freyja": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu maior defeito?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Orgulho intelectual.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Vaidade.",
+          "outcomeWeights": {
+            "apolo": 1,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Inquietação: não sei parar.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Pavio curto.",
+          "outcomeWeights": {
+            "thor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual papel você teria num grupo de heróis?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O de estrategista.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O de mensageiro, que conecta todo mundo.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O de guardião, que protege o grupo.",
+          "outcomeWeights": {
+            "thor": 1,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O de quem inspira e encanta os outros.",
+          "outcomeWeights": {
+            "freyja": 1,
+            "apolo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Como você lida com perdas e finais?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Entendo que tudo tem um ciclo.",
+          "outcomeWeights": {
+            "anubis": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Transformo a dor em arte.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sigo em frente rápido, procurando o próximo caminho.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sinto intensamente e luto pelo que ainda pode ser salvo.",
+          "outcomeWeights": {
+            "freyja": 1,
+            "thor": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual ambiente combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma biblioteca silenciosa.",
+          "outcomeWeights": {
+            "atena": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um palco iluminado.",
+          "outcomeWeights": {
+            "apolo": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um mercado movimentado.",
+          "outcomeWeights": {
+            "hermes": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma tempestade vista do alto de uma montanha.",
+          "outcomeWeights": {
+            "thor": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "atena",
+      "title": "Atena",
+      "description": "Adulta e já com as armas na mão: foi assim, segundo o mito, que Atena saiu da cabeça de Zeus. Deusa grega da sabedoria e da estratégia, protegia Atenas, cidade de nome ligado ao dela. Ares ficava com o lado brutal da guerra; com Atena ficava a inteligência aplicada, feita de planejamento, justiça e habilidade. O símbolo dela é a coruja, que vê no escuro.\n\nVocê também planeja antes de agir. Lê o manual inteiro antes de montar um móvel e viaja já sabendo a ordem dos museus. Quem pede um conselho seu recebe uma opinião sincera e, de brinde, um plano em etapas.\n\nNos mitos, Atena reagia mal quando alguém a desafiava. Em você, esse orgulho pode aparecer como pressa: cortar a frase do outro por já saber onde vai dar. Quando alguém discordar, faça duas perguntas sobre a ideia antes de responder. Se aparecer uma falha no seu plano, diga “nisso você tem razão” e mude o plano ali mesmo."
+    },
+    {
+      "key": "apolo",
+      "title": "Apolo",
+      "description": "Quem queria saber do futuro podia ir a Delfos, o oráculo onde os gregos consultavam Apolo. Deus da profecia, ele era também o da luz, da música, da poesia e da cura. Tocava lira, inspirava os artistas e representava, entre os deuses, o talento e a harmonia.\n\nCom você, a arte também resolve: um dia ruim termina em letra de música, foto ou poema. Para mostrar carinho, você monta uma playlist ou capricha no presente. Se o caminho normal falha, inventa outro. E, quando há um palco, nem que seja o karaokê do aniversário, os olhares vão parar em você.\n\nO ponto fraco é a vaidade. Apolo nem sempre aceitava um não, e quem gosta de plateia conhece a sensação: faltou elogio, parece rejeição. Este mês, ajude num trabalho que outra pessoa vai assinar: revise um texto, ensine um acorde, acerte a luz de uma foto. Quando o aplauso for para ela, repare no que você sente e bata palmas também."
+    },
+    {
+      "key": "hermes",
+      "title": "Hermes",
+      "description": "Ainda bebê, Hermes inventou a lira e aprontou com o rebanho de Apolo. Descoberto, acalmou o irmão com música. É assim que o mito apresenta o mensageiro dos deuses gregos, o das sandálias aladas, mais esperto que todos e protetor dos viajantes, dos comerciantes e da comunicação.\n\nNa conversa, você também se vira: volta da feira sabendo o nome do vendedor, a hora em que o preço cai e um atalho para casa. Na festa, apresenta quem não se conhece. Entre dois amigos brigados, leva o recado sem azedar o clima. Se um plano cai, já tem outro antes de alguém terminar de reclamar.\n\nCom asas nos pés, difícil é ficar. O curso para na terceira aula, o livro na página quarenta, a amizade boa no “vamos marcar”. Escolha uma só dessas coisas e dê a ela meia hora por dia, durante uma semana, sem começar nada novo nesse horário. No sétimo dia, decida se continua ou se larga de vez."
+    },
+    {
+      "key": "freyja",
+      "title": "Freyja",
+      "description": "Gatos puxavam a carruagem de Freyja, mas a cena fofa engana: segundo os mitos, metade dos guerreiros mortos em batalha ia para o salão dela. Uma das deusas mais poderosas da mitologia nórdica, era associada ao amor, à beleza e à fertilidade, mas também à guerra e a uma magia chamada seiðr.\n\nMorno não é com você. Quando gosta, diz com todas as letras e aparece com flores. Quando uma relação balança, vai atrás enquanto ainda há o que salvar. Põe uma mesa bonita numa terça comum e fala do que ama com tanta vontade que os outros querem conhecer.\n\nAmor e guerra cabem na mesma deusa, e aí mora o risco. No ciúme ou na mágoa, você pode decidir em cinco minutos algo que leva meses para consertar. Nessa hora, escreva tudo no bloco de notas, longe do botão de enviar. Releia na manhã seguinte e, se a decisão for grande, converse antes com alguém de confiança. Mande só o que ainda fizer sentido."
+    },
+    {
+      "key": "thor",
+      "title": "Thor",
+      "description": "Entre os nórdicos, quem queria proteção podia usar um amuleto em forma de martelo. O modelo era Mjölnir, a arma com que Thor, o deus do trovão, defendia deuses e humanos contra os gigantes. Forte e de coração aberto, ele estava entre os deuses mais queridos do povo.\n\nConta errada no restaurante, vizinho folgado, colega que leva bronca injusta: quem fala é você. Prefere resolver hoje, cara a cara, a passar a semana mandando indireta. Seus amigos sabem que têm companhia no dia da mudança, na fila do pronto-socorro e na conversa difícil com o chefe.\n\nThor perde a paciência fácil. Num dos mitos, basta um osso quebrado de um bode para ele apertar o martelo diante de uma família apavorada. Crie uma regra para quando o rosto esquentar: repita com calma o que você entendeu e pergunte “foi isso que você quis dizer?”. Se foi, responda com a firmeza de sempre. Se não foi, você se livrou de uma briga à toa."
+    },
+    {
+      "key": "anubis",
+      "title": "Anúbis",
+      "description": "Num prato da balança, o coração do morto. No outro, a pena de Maat, símbolo da verdade e da justiça. Segundo as crenças egípcias, quem conduzia as almas até esse julgamento era Anúbis, o deus com cabeça de chacal, que também protegia os túmulos e estava ligado à mumificação e à vida após a morte.\n\nDiante de um luto ou de uma separação, muita gente some por não saber o que dizer. Você fica, escuta e não tenta apressar a dor com frase pronta. Numa briga, quer ouvir os dois lados antes de dizer o que é justo. De si, fala pouco.\n\nGuardar túmulos é ofício solitário, e a sua reserva às vezes passa por frieza. As pessoas ligam na crise e esquecem de chamar para o churrasco. Nos próximos dias, conte a alguém uma alegria pequena, sem esperar que perguntem: a música que não sai da cabeça, a receita que deu certo. Ria junto e, se vier um convite, aceite."
+    }
+  ],
+  "reviewed": false
+}

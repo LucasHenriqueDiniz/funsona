@@ -1,0 +1,377 @@
+{
+  "slug": "quem-sao-voces-entre-os-quatro-cavaleiros-do-apocalipse",
+  "title": "Qual cavaleiro do Apocalipse combina com a sua personalidade?",
+  "description": "Conquista, Guerra, Fome ou Morte? Dez perguntas sobre ambição, conflitos e perdas mostram qual dos quatro cavaleiros do Apocalipse combina com você.",
+  "intro_content": {
+    "context": "No Apocalipse, quatro cavaleiros aparecem, cada um num cavalo de cor diferente. O texto só dá nome ao último, a Morte; Conquista, Guerra e Fome vieram da interpretação dos leitores. A arte e a cultura pop fizeram o resto, e aqui os quatro funcionam como arquétipos de personalidade, sem nada de assustador.",
+    "what_youll_learn": "O resultado mostra qual cavaleiro combina com você, o que ele simboliza, as qualidades que vocês compartilham e o lado sombrio que costuma acompanhá-lo, com uma sugestão prática para equilibrar tudo isso no dia a dia.",
+    "how_scoring_works": "Você responde dez perguntas sobre ambição, conflitos, perdas e desejos. Cada opção soma pontos para um cavaleiro, às vezes para dois, e vence quem acumular mais. Nenhum resultado é pior que o outro: cada arquétipo tem força e desafio na mesma medida."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quando um assunto novo te fisga, qual é a sua primeira reação?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Quero dominar o assunto e virar referência nele.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Quero desafiar quem já sabe e provar do que sou capaz.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Quero experimentar tudo, rápido, e aprender no caminho.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Observo em silêncio até entender o que aquilo muda em mim.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Numa briga entre amigos, o que você costuma fazer?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Assumo o comando e decido como o problema será resolvido.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tomo partido e defendo o meu lado até o fim.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Procuro um meio-termo justo, em que ninguém saia perdendo.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Aceito que algumas amizades mudam e deixo o tempo agir.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual palavra descreve você melhor?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ambição.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Intensidade.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Desejo.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Profundidade.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Se você tivesse um grande poder nas mãos, o que faria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Construiria algo que levasse o meu nome.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Lutaria pelas causas em que acredito.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Viveria todas as experiências que sempre quis.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Encerraria os ciclos que já não fazem bem a ninguém.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como você lida com uma perda?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Transformo a perda em motivação para conquistar algo maior.",
+          "outcomeWeights": {
+            "conquista": 1,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sinto raiva antes de conseguir chorar.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Procuro preencher o vazio com coisas novas.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sinto tudo e aceito que isso faz parte da vida.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Como você lideraria um grupo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com carisma, inspirando as pessoas a seguir uma visão.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Na linha de frente, com firmeza na hora da pressão.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com justiça, pesando cada decisão e dividindo recursos com cuidado.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com serenidade, sabendo a hora de encerrar projetos e recomeçar.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu maior medo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ser comum e passar despercebido.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Perder sem ter lutado.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ficar sem o que preciso, ou ver alguém próximo sem.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não conseguir sair de algo que já acabou.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual cenário te atrai mais?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um palácio no alto de uma montanha.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um campo aberto antes de uma grande disputa.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um mercado movimentado, com aromas e sabores por toda parte.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma estrada vazia ao entardecer, no fim de uma viagem.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que as pessoas mais admiram em você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Minha confiança e a minha presença.",
+          "outcomeWeights": {
+            "conquista": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Minha coragem para enfrentar qualquer coisa.",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Minha intensidade e o meu apetite pela vida.",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Minha calma diante do que é difícil.",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase poderia ser o seu lema?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Quem não avança, recua.”",
+          "outcomeWeights": {
+            "conquista": 1,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Nada de bom vem sem luta.”",
+          "outcomeWeights": {
+            "guerra": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Cada coisa tem o seu preço e o seu valor.”",
+          "outcomeWeights": {
+            "fome": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Tudo que termina abre espaço para algo novo.”",
+          "outcomeWeights": {
+            "morte": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "conquista",
+      "title": "Conquista, o cavaleiro do cavalo branco",
+      "description": "Cavalo branco, arco na mão e uma coroa recebida antes da primeira batalha: assim o primeiro cavaleiro entra em cena, no capítulo 6 do Apocalipse. O texto não dá nome a ele. Conquista é uma das leituras mais comuns, mas já houve quem visse ali o próprio Cristo, e a cultura pop costuma chamá-lo de Peste.\n\nAmbição com direção é o que liga vocês. Você se oferece para conduzir a reunião difícil, faz plano com prazo e aguenta anos de trabalho por uma meta que mais ninguém enxerga ainda. Falar com segurança ajuda, e cumprir o que diz ajuda mais.\n\nCuidado quando tudo vira território. Conversa entre amigos não tem pódio, e o projeto do colega não precisa da sua bandeira. Antes da próxima disputa, escreva numa frase para que serve essa vitória e quem vai comemorar com você. Se a frase só falar de você, reveja o plano. No próximo trabalho em grupo, experimente entregar uma etapa inteira a outra pessoa e ficar na torcida."
+    },
+    {
+      "key": "guerra",
+      "title": "Guerra, o cavaleiro do cavalo vermelho",
+      "description": "Ao segundo cavaleiro é dada uma grande espada, com o poder de tirar a paz da terra. O cavalo dele é vermelho. Na gravura que Albrecht Dürer fez por volta de 1498, os quatro avançam sobre a multidão, e é o da Guerra quem ergue a espada.\n\nInjustiça na sua frente vira assunto seu. Quando alguém é humilhado numa reunião, você fala antes de todo mundo, e ouvir “você não consegue” funciona como combustível. Quem está do seu lado sabe que não vai ficar sem defesa.\n\nO custo é viver em alerta. Corpo tenso, sono ruim e gente medindo as palavras perto de você são sinais de que a espada passou tempo demais fora da bainha. Na próxima provocação, pense em quem ganha algo se você responder. Ninguém? Deixe passar. Nas brigas que valem a pena, decida o que quer mudar antes de falar, porque vencer a discussão e resolver o problema nem sempre são a mesma coisa. E, se a sua raiva assusta quem convive com você, um psicólogo pode ajudar."
+    },
+    {
+      "key": "fome",
+      "title": "Fome, o cavaleiro do cavalo negro",
+      "description": "Uma balança, e não uma arma, é o que o terceiro cavaleiro carrega sobre o cavalo preto. Uma voz anuncia os preços: um dia de salário por uma medida de trigo ou três de cevada, sem mexer no azeite e no vinho. É o retrato de uma crise em que o básico fica caro. Por isso, aqui, a Fome fala de desejo e também de justiça.\n\nAs duas coisas convivem em você. Há o apetite: provar o prato novo, aprender tudo de uma vez, esticar a conversa. E há a conta: você percebe quem pagou a mais, quem ficou sem lugar e o que sobra de um lado e falta do outro.\n\n“Nunca é suficiente” é a armadilha. Depois de uma conquista, espere uma semana antes de escolher a próxima meta e use esse tempo para aproveitar a que chegou. Compare este mês com o mês passado, e não com a foto dos outros. E, quando dividir algo com o grupo, separe também a sua parte."
+    },
+    {
+      "key": "morte",
+      "title": "Morte, o cavaleiro do cavalo pálido",
+      "description": "Dos quatro, só o último tem nome no texto: Morte, num cavalo pálido (“amarelo”, em várias Bíblias brasileiras), com o mundo dos mortos logo atrás. A palavra grega para essa cor, chlorós, indica um verde amarelado, como o de quem está doente. No tarô, a carta da Morte costuma ser lida como o fim de um ciclo, e é desse lado que este quiz fala.\n\nVocê mantém a calma quando algo acaba. Numa crise de família, é você quem faz a ligação difícil, separa os documentos e senta ao lado de quem precisa chorar. Projeto que perdeu o sentido você encerra, e aceita que uma amizade mude sem procurar culpados.\n\nSó não confunda serenidade com desistência. A sua calma às vezes faz os outros acharem que você não se importa. Escolha uma situação que você já deu por encerrada e confira, com uma conversa, se ela acabou mesmo. Depois, comece algo pequeno só porque dá prazer. E, se a tristeza estiver pesada, ligue para o CVV, no 188: é de graça e funciona 24 horas."
+    }
+  ],
+  "reviewed": false
+}

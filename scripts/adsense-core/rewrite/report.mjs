@@ -7,7 +7,7 @@
 // Usage: node scripts/adsense-core/rewrite/report.mjs --target local|remote [--baseline <restored.sqlite>] [slug ...]
 //   With no slugs, reports every curated, published quiz.
 
-import { spawnSync } from "node:child_process";
+import { DatabaseSync } from "node:sqlite"; // Node 22.13+
 import { MAX_OUTCOME_WORDS, MIN_INTRO_WORDS, MIN_OUTCOME_WORDS, query, sqlString, words } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -21,10 +21,10 @@ const where = slugs.length
   : "status = 'PUBLISHED' AND ads_eligible = 1";
 const rows = query(target, `SELECT slug, content, intro_content, cover_url FROM quizzes WHERE ${where} ORDER BY slug`);
 
+const baselineDb = baseline && new DatabaseSync(baseline, { readOnly: true });
+
 function baselineContent(slug) {
-  if (!baseline) return undefined;
-  const p = spawnSync("sqlite3", [baseline, `SELECT content FROM quizzes WHERE slug = ${sqlString(slug)}`], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-  return p.stdout.trim();
+  return baselineDb ? baselineDb.prepare("SELECT content FROM quizzes WHERE slug = ?").get(slug)?.content : undefined;
 }
 
 const thirdParty = (url) => typeof url === "string" && /^https?:\/\//.test(url) && !url.startsWith("https://api.funsona.com/");

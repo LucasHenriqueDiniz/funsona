@@ -1,0 +1,435 @@
+{
+  "slug": "qual-personagem-sanrio-voce-e-descubra-seu-personagem-sanrio-favorito",
+  "title": "Qual personagem da Sanrio combina com a sua personalidade?",
+  "description": "Do laço vermelho da Hello Kitty ao death metal da Retsuko no karaokê: descubra qual de oito personagens da Sanrio tem o seu jeito e o que o perfil oficial conta.",
+  "intro_content": {
+    "context": "A Sanrio nasceu no Japão em 1960 e criou alguns dos personagens fofos mais conhecidos do mundo. Os fãs votam todo ano num ranking oficial, uma tradição que começou em 1986 e, em 2026, passou de 70 milhões de votos. Este quiz é independente e não tem ligação com a empresa.",
+    "what_youll_learn": "Cada resultado conta de onde veio o personagem, traz detalhes do perfil oficial e mostra o que vocês têm em comum. No fim, há um ponto de atenção e uma sugestão para pôr em prática.",
+    "how_scoring_works": "As dez perguntas falam de domingos, comidas, amizades e defeitos. Cada resposta aponta para um personagem principal e, de leve, para outro parecido, e aparece quem somar mais. Boa parte das preferências citadas vem dos perfis oficiais da Sanrio; o resto é invenção nossa."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual passatempo tem mais a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fazer biscoitos e tocar uma música para os amigos.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ficar em casa com a família, ajudando no que der.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Escrever num diário que ninguém pode ler.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Passar a tarde num café aconchegante.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como é o seu domingo ideal?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sair com os amigos. Ficar em casa sem ninguém, nunca.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não sair da cama para nada.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Karaokê para extravasar a semana.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Piquenique à beira de um lago.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você reage a uma injustiça no trabalho ou na escola?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Converso com gentileza e tento resolver para todo mundo.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Deixo para lá. Não vale estragar o dia.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Faço cara feia e reclamo alto, para todo mundo ouvir.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Engulo na hora e solto tudo depois, longe dali.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual comida te conquista?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Bolo de amêndoas.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Qualquer coisa que dê para comer na cama.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um rolinho de canela quentinho.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sanduíche de piquenique, comido na grama.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Que tipo de amizade é a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A que lembra todos os aniversários.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A que topa tudo, desde que seja sem esforço.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A que faz cara de brava, mas é a mais sentimental da turma.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A que inventa as aventuras e cai nelas primeiro.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que te deixa à vontade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gente honesta e sem maldade.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um copo de leite e algo fofinho por perto.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um canto tranquilo ao ar livre, com os amigos de sempre.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fim de expediente, sem chefe por perto.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual destes sonhos parece com o seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ser pianista ou poeta.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Abrir uma loja de doces.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ter um trabalho que reconheça o meu valor.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Viver uma grande aventura.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Soltar uma resposta sincera demais e deixar alguém sem graça.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ficar sem graça de dizer o que penso na frente dos outros.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ficar triste quando não tem ninguém em casa.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Preguiça crônica.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que cor tem a sua personalidade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vermelho, como um laço.",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Rosa, como um capuz.",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Preto, sempre.",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Azul-claro, como o céu.",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Como você lida com um tombo, de verdade ou figurado?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dou risada do tombo e sigo o passeio.",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fico no chão ali mesmo. Quem sabe amanhã.",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Finjo que está tudo bem e desabafo no karaokê.",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Me chateio um pouco e já levanto para a próxima.",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "hello_kitty",
+      "title": "Hello Kitty",
+      "description": "Yuko Shimizu desenhou Hello Kitty em 1974, e a estreia nas lojas foi num porta-moedas, em 1975. O perfil oficial dá até sobrenome: Kitty White, nascida nos arredores de Londres num 1º de novembro. Ela faz biscoitos, sonha ser pianista ou poeta e é a recordista de vitórias no ranking anual da Sanrio.\n\nDatas importantes não passam em branco com você. Quem chega ganha lugar à mesa, quem faz aniversário recebe mensagem cedo, e o seu presente acerta porque você prestou atenção numa conversa de meses atrás.\n\nPara não desagradar, você adia a discussão que precisava acontecer, e o incômodo cresce calado. Separe uma opinião que você vem engolindo e diga a quem precisa ouvir, com um exemplo concreto e sem pedir desculpa no começo. Dá para discordar no mesmo tom em que você oferece um biscoito. Quem gosta de você aguenta um “não” bem explicado, e a amizade fica mais honesta depois dele."
+    },
+    {
+      "key": "my_melody",
+      "title": "My Melody",
+      "description": "My Melody trata como tesouro o capuz que a avó fez para ela, hoje cor-de-rosa. A coelhinha branca estreou em 1975. No perfil da Sanrio, é honesta e alegre, cuida do irmão mais novo, Rhythm, adora bolo de amêndoas e quer abrir uma loja de doces. Em 2025, dividiu com a rival, Kuromi, uma série em stop-motion na Netflix.\n\nBoa-fé é o que vocês têm em comum. Você parte do princípio de que a pessoa disse a verdade, ajuda antes que alguém peça e lembra do que cada pessoa gosta. Perto de você, as pessoas baixam a guarda.\n\nNem todo mundo devolve a confiança que recebe de cara. Quando surgir um pedido de dinheiro ou um favor grande, responda “deixa eu ver e te falo amanhã”. Um dia de espera não ofende quem tem boa intenção. Use esse tempo para ligar e confirmar a história. Se ela fizer sentido, ajude com a mesma doçura."
+    },
+    {
+      "key": "kuromi",
+      "title": "Kuromi",
+      "description": "Kuromi surgiu em 2005, no anime Onegai My Melody, e se declara por conta própria a grande rival da coelhinha. O visual avisa: chapéu preto de bobo da corte, com uma caveira cor-de-rosa. O perfil da Sanrio conta o resto. Ela escreve num diário, adora conserva de chalota e tem um lado muito delicado. O escudeiro, Baku, voa com ela nas costas.\n\nSeu contraste é parecido. Você provoca quem admira, foge do que todo mundo está fazendo e tem resposta pronta, mas quem mexe com a sua turma descobre rápido de que lado você está.\n\nManter a pose cansa, e às vezes o elogio que você queria não vem porque ninguém sabe que aquilo importa para você. Escolha uma pessoa e conte uma coisa de que você gosta e costuma esconder, como uma música ou uma série “boba”. Se ela rir com carinho, pode ver mais uma página do diário. Se zombar, você também descobriu algo útil."
+    },
+    {
+      "key": "cinnamoroll",
+      "title": "Cinnamoroll",
+      "description": "Nascer numa nuvem e voar batendo as orelhas já bastariam, mas Cinnamoroll ainda tem o rabo enrolado como um rolinho de canela, de onde vem o nome. Miyuki Okumura criou o cachorrinho branco em 2001. Ele mora no Café Cinnamon e, no perfil oficial, é tímido e muito amigável. Venceu o ranking da Sanrio sete vezes, cinco delas seguidas, de 2020 a 2024.\n\nGente nova encontra em você primeiro o silêncio, depois o carinho. Você observa o ambiente, escolhe a mesa do canto e só então se solta. Com quem já passou dessa fase, o papo rende a tarde inteira e aparece um humor que surpreende.\n\nEsperar pelo convite deixa você de fora de planos que teria adorado. Muita gente confunde timidez com desinteresse e para de chamar. Facilite: leve uma pergunta pronta para o próximo encontro, como “o que você anda assistindo?”, e faça para uma pessoa só. Se a conversa render, combine um café num lugar em que você se sinta bem."
+    },
+    {
+      "key": "pompompurin",
+      "title": "Pompompurin",
+      "description": "Boina marrom e nenhuma pressa: esse é Pompompurin, golden retriever que a Sanrio lançou em 1996 e que venceu o ranking dos fãs já no primeiro ano em que concorreu. O perfil oficial diz que ele coleciona sapatos, gosta de leite e do pudim da mãe, ama a palavra “passeio” e detesta ficar sozinho em casa. Em 2026, venceu pela segunda vez seguida, a quinta no total.\n\nCom você, o clima desarma. Você esquece a briga de ontem, senta ao lado de quem chegou sem conhecer ninguém e topa sair mesmo sem saber para onde. Casa vazia num sábado é que não combina com você.\n\nDe tanto ouvir “tanto faz”, os outros decidem o filme, o restaurante e a viagem, e depois de um tempo ninguém sabe do que você gosta. Na próxima combinação do grupo, chegue com um lugar e um horário em vez de esperar sugestões. É assim que o seu gosto entra na conta."
+    },
+    {
+      "key": "gudetama",
+      "title": "Gudetama",
+      "description": "O nome Gudetama junta as palavras japonesas para molenga, sem energia, e para ovo, e a gema preguiçosa faz jus a ele. Criada em 2013 pela designer conhecida como Amy, ficou em segundo lugar num concurso de personagens de comida da Sanrio e chegou à Netflix com uma série em 2022. O aniversário oficial? Todos os dias.\n\nDescanso, para você, não precisa de justificativa. Enquanto o resto corre, você admite que está sem energia, faz uma piada seca sobre isso e deixa todo mundo mais à vontade com o próprio cansaço.\n\nO problema é quando o adiado vira pilha. Marcar a consulta, pagar a conta e responder a mensagem levam pouco tempo cada, mas o acúmulo estraga justamente o descanso. Pegue a menor da lista e resolva em quinze minutos, com o alarme ligado. Quando tocar, pare e volte para o cobertor sem culpa. Se o cansaço não passa nem depois de semanas dormindo bem, vale conversar com um profissional de saúde."
+    },
+    {
+      "key": "aggretsuko",
+      "title": "Retsuko (Aggretsuko)",
+      "description": "Retsuko é uma panda-vermelha que trabalha na contabilidade de uma empresa, segundo o perfil da Sanrio. Diante dos chefes, engole a resposta. Depois do expediente, pega o microfone e canta death metal no karaokê. A personagem estreou em 2015, teve curtas na TV japonesa e virou série da Netflix, exibida entre 2018 e 2023.\n\nPor fora, paz; por dentro, uma lista de coisas que você não disse. Você entrega o que promete, cobre a falta dos outros e raramente reclama na hora. Só quem é de casa conhece as suas opiniões de verdade, e elas são fortes.\n\nGritar no karaokê alivia, mas na segunda-feira o problema continua na mesa. Experimente tratar um incômodo pequeno no dia em que ele acontece, com uma frase que descreva o fato: “o relatório chegou às 18h e precisei ficar até tarde”. Depois diga o que você quer que mude. Se o assunto for sério, como assédio ou humilhação, guarde as mensagens e procure apoio: no trabalho, o RH ou o sindicato; na escola, a coordenação ou um adulto de confiança."
+    },
+    {
+      "key": "keroppi",
+      "title": "Keroppi",
+      "description": "No Lago Donut mora Keroppi, sapinho nascido num 10 de julho e lançado pela Sanrio em 1988. Ele é aventureiro, cheio de energia e meio atrapalhado, conta o perfil oficial: fica para baixo quando algo dá errado, mas se recupera logo. Nada bem de crawl, mas se atrapalha justo no nado de sapo. Em 1990, venceu o ranking de personagens da empresa.\n\nA sua agenda também tem mais ideias do que dias. Você marca o piquenique, convida quem acabou de conhecer e, se chover, transforma o desastre na história que todo mundo conta depois.\n\nParte desses tombos dava para evitar. Antes do próximo plano, responda três perguntas: quem leva o quê, o que fazemos se chover e a que horas voltamos. Leva cinco minutos e não tira a graça de nada. Vale também perguntar ao grupo se todo mundo quer mesmo ir, porque a sua empolgação convence gente que preferia ter dito não."
+    }
+  ],
+  "reviewed": false
+}

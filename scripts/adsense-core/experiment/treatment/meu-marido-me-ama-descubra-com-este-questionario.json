@@ -1,0 +1,376 @@
+{
+  "slug": "meu-marido-me-ama-descubra-com-este-questionario",
+  "title": "Meu marido me ama? Um teste para enxergar os sinais do dia a dia",
+  "description": "Presença, jeito próprio, distância ou desgaste? Dez perguntas sobre escuta, carinho e apoio mostram os sinais de como ele demonstra amor hoje.",
+  "intro_content": {
+    "context": "Num casamento, o amor nem sempre vem no formato esperado. Tem quem fale pouco e resolva muito, tem quem prefira palavras, e tem rotina que encobre um carinho que continua lá. Este quiz junta sinais do dia a dia para você olhar a relação com calma. É um ponto de partida, não um diagnóstico.",
+    "what_youll_learn": "Um de quatro resultados, do marido presente aos sinais de desgaste que pedem atenção. Cada um mostra o que as respostas indicam e sugere o que fazer: conversar, se reaproximar ou procurar apoio, quando for o caso.",
+    "how_scoring_works": "As dez perguntas tratam de escuta, carinho, decisões, conflitos e apoio, e cada resposta vale pontos para um ou dois resultados. Vence o maior total. Medo, ameaça e controle valem mais. Pense nos últimos meses, e não só numa briga recente ou num dia muito bom."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quando você conta algo do seu dia, ele:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Escuta com atenção e faz perguntas.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Escuta, mas responde com soluções práticas em vez de palavras.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Escuta distraído, com os olhos no celular.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quase nunca demonstra interesse.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "De que jeito ele demonstra carinho?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com palavras, abraços e gestos frequentes.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fazendo coisas por você: consertando, organizando, resolvendo.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "De vez em quando, quando você pede.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quase nunca.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Nas decisões importantes da casa, ele:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Decide com você, ouvindo a sua opinião.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Opina pouco, mas apoia o que você decidir.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Às vezes decide sozinho e avisa depois.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Decide tudo sozinho, inclusive o que você pode gastar e com quem pode sair.",
+          "outcomeWeights": {
+            "desgaste": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Quando vocês discutem:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Conversam e fazem as pazes logo.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ele fica quieto um tempo e depois volta como se nada tivesse acontecido.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Os mesmos assuntos voltam sem nenhuma solução.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ele ameaça você ou deixa você com medo.",
+          "outcomeWeights": {
+            "desgaste": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Ele lembra de datas e detalhes importantes para você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim, e ainda surpreende.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Às vezes esquece a data, mas lembra do que você gosta.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Só quando alguém lembra a ele.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não, e não parece se importar.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Vocês ainda têm tempo só para os dois?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim, cuidamos disso com frequência.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Pouco, mas quando acontece é bom.",
+          "outcomeWeights": {
+            "jeito": 1,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Quase não; a rotina engoliu tudo.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ele prefere estar em qualquer outro lugar.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como ele trata você na frente de outras pessoas?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com orgulho e carinho.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Com respeito, ainda que seja mais reservado.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sem destaque, com pouca demonstração.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com críticas ou piadas que magoam.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Quando você precisa de apoio, ele:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Está presente e pergunta como pode ajudar.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ajuda de forma prática, mesmo sem dizer muito.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ajuda só se você pedir com todas as letras.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Some ou minimiza o que você está sentindo.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Ele demonstra interesse pelos seus planos e sonhos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim: incentiva e participa.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Apoia, mesmo sem entender tudo.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pouco; parece focado só nos dele.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Desdenha ou atrapalha.",
+          "outcomeWeights": {
+            "desgaste": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "No geral, como você se sente na relação?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sinto que ele me ama e me valoriza.",
+          "outcomeWeights": {
+            "presente": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sinto o amor dele, mas queria ouvir mais palavras.",
+          "outcomeWeights": {
+            "jeito": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com uma solidão ou tristeza que aparece mesmo com ele por perto.",
+          "outcomeWeights": {
+            "cuidado": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Com medo dele, pisando em ovos.",
+          "outcomeWeights": {
+            "desgaste": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "presente",
+      "title": "Marido presente e dedicado",
+      "description": "Ele pergunta como foi o seu dia, lembra do que importa para você e decide as coisas da casa com você. Foi esse tipo de resposta que você mais marcou: um marido que escuta, participa e trata você com carinho também na frente dos outros. Desafios toda relação tem, mas a base da sua parece firme.\n\nIsso raramente acontece por sorte. Costuma haver esforço dos dois, e esforço que ninguém comenta vai ficando invisível. Esta semana, escolha um gesto dele e conte o que mudou no seu dia: “quando você fez o jantar, eu consegui descansar”. O exemplo diz mais do que um agradecimento solto.\n\nFilhos, trabalho e cansaço ocupam o espaço do casal sem pedir licença. Deixem um horário só de vocês, mesmo curto, e falem de planos, não só de contas.\n\nSe, apesar deste resultado, você marcou alguma resposta de medo, ameaça ou controle, ela diz mais do que todas as outras. Conte a uma pessoa próxima e, em perigo, ligue 190. O Ligue 180 atende mulheres em situação de violência, e o CVV atende pelo 188."
+    },
+    {
+      "key": "jeito",
+      "title": "Amor sincero, do jeito dele",
+      "description": "Uma prateleira consertada, uma conta resolvida, o carro abastecido, tudo sem comentário. Nas suas respostas, o amor do seu marido chega em forma de ajuda prática e de apoio às suas decisões, com poucas palavras. Você percebe, e mesmo assim queria ouvir mais.\n\nMuita gente explica isso com a ideia de que cada pessoa dá e recebe amor de um jeito: palavras, tempo junto, ajuda concreta. A pesquisa não confirma que combinar esses jeitos melhore a relação. Como assunto de conversa, porém, a ideia serve, porque um pode achar que demonstra bastante enquanto o outro sente falta.\n\nDiga a ele, sem cobrança, o que faz você sentir o amor dele: um elogio em voz alta, uma mensagem no meio do dia. Faça a mesma pergunta de volta. E, quando ele consertar ou resolver alguma coisa, agradeça na hora, para ele saber que você viu.\n\nNada disso serve onde há medo. Ameaça, vigilância sobre o seu dinheiro ou as suas saídas e receio constante da reação dele não são um jeito de amar. Converse com uma pessoa próxima e, em perigo imediato, ligue 190. O Ligue 180 orienta mulheres em situação de violência, e o CVV escuta pelo 188."
+    },
+    {
+      "key": "cuidado",
+      "title": "Conexão que precisa de mais cuidado",
+      "description": "Dá para sentir solidão com alguém sentado ao lado. As suas respostas falam disso: ele escuta de olho no celular, o carinho vem quando você pede, os mesmos assuntos voltam sem solução e o tempo a dois sumiu na rotina. É bastante comum em casamentos longos e em fases de muito trabalho ou de filhos pequenos.\n\nO amor pode continuar aí, mas a distância cresce se ninguém mexer nela. Escolha um momento calmo e fale de você: “sinto falta de quando a gente conversava antes de dormir”. Depois proponha algo que caiba na semana, como um jantar sem celular, e um passeio a dois por mês. Repare se ele topa e se cumpre. Quando a conversa empaca sempre no mesmo ponto, a terapia de casal pode ajudar.\n\nIsso tudo vale só onde não há medo nem controle. Se você teme a reação dele, já ouviu ameaças ou ele controla o seu dinheiro e as suas saídas, não comece por uma conversa a dois nem pela terapia de casal. Conte primeiro a uma pessoa próxima. Em perigo imediato, ligue 190. O Ligue 180 orienta mulheres em situação de violência, e o CVV, no 188, escuta quem precisa desabafar."
+    },
+    {
+      "key": "desgaste",
+      "title": "Amor com sinais de desgaste",
+      "description": "Se há medo, ameaça, humilhação, agressão ou vigilância sobre o seu dinheiro, o seu celular ou as pessoas com quem você convive, cuide da sua segurança antes de pensar em amor. Em perigo imediato, chame a polícia pelo 190. O Ligue 180, Central de Atendimento à Mulher, atende dia e noite, sem custo, e orienta sobre direitos e proteção. O CVV, também gratuito, escuta pelo 188. Não anuncie uma separação estando a sós com ele: avise antes uma pessoa próxima. Você não precisa passar por isso sem apoio.\n\nAs suas respostas falam de um marido que pouco pergunta, decide sem você ou faz críticas que magoam. Viver assim entristece. Respeito e escuta dentro de casa são o mínimo, não um favor.\n\nQuando não existe medo, ameaça, controle nem agressão, uma fase ruim pode melhorar com conversa, mudança de atitude e terapia de casal. Em outros casos, a relação deixou de fazer bem. Só você pode dizer qual é o seu, e não há prazo para isso. Procure alguém de confiança e, se possível, um psicólogo, e conte com exemplos o que aconteceu no último mês. Falar dos fatos ajuda a pensar."
+    }
+  ],
+  "reviewed": false
+}

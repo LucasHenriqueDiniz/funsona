@@ -2,7 +2,8 @@
 // See docs/plans/adsense-low-value-content/slice-04-rewrite-pipeline-first-batch.md.
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,12 +19,17 @@ const INTRO_KEYS = ["context", "what_youll_learn", "how_scoring_works"];
 
 export const words = (text) => String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
 
-/** Every reason a draft may not be written. An empty list is the only pass. */
-export function gate(draft) {
+/**
+ * Every reason a draft may not be written. An empty list is the only pass.
+ * `unreviewed` is for the recovery experiment only: it takes a draft that says no person read it, and
+ * refuses one that claims a review.
+ */
+export function gate(draft, { unreviewed = false } = {}) {
   const errors = [];
   const fail = (msg) => errors.push(msg);
 
-  if (draft.reviewed !== true) fail("reviewed is not true: the owner has not signed this draft off");
+  if (unreviewed && draft.reviewed !== false) fail("reviewed is not false: the unreviewed mode only takes drafts that say no person read them");
+  if (!unreviewed && draft.reviewed !== true) fail("reviewed is not true: the owner has not signed this draft off");
   if (!draft.slug) fail("no slug");
   if (!String(draft.title ?? "").trim()) fail("no title");
   if (!String(draft.description ?? "").trim()) fail("no description");
@@ -86,30 +92,41 @@ export function toContent(draft) {
 
 export const sqlString = (value) => `'${String(value).replace(/'/g, "''")}'`;
 
+// Wrangler's own script, started with node. `npx` is a .cmd file on Windows, which spawn cannot start
+// without a shell (ENOENT), and a shell would break the quoting of the SQL.
+export function wrangler(args) {
+  const manifest = createRequire(join(API_DIR, "package.json")).resolve("wrangler/package.json");
+  const p = spawnSync(process.execPath, [join(dirname(manifest), "bin/wrangler.js"), ...args], { cwd: API_DIR, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  if (p.error) throw p.error;
+  if (p.status !== 0) throw new Error(`wrangler ${args.slice(0, 3).join(" ")} failed:\n${p.stderr || p.stdout}`);
+  return p.stdout;
+}
+
+// The rehearsal (scripts/adsense-core/experiment/rehearse.mjs) points "local" at a throwaway database.
+const LOCAL_DIR = process.env.FUNSONA_D1_LOCAL_DIR ?? ".wrangler/prod-copy";
+const LOCAL_CONFIG = process.env.FUNSONA_WRANGLER_CONFIG;
+
 function targetArgs(target) {
   if (target === "remote") return ["--remote"];
-  if (target === "local") return ["--local", "--persist-to", ".wrangler/prod-copy"];
+  if (target === "local") return ["--local", "--persist-to", LOCAL_DIR, ...(LOCAL_CONFIG ? ["--config", LOCAL_CONFIG] : [])];
   throw new Error(`target must be local or remote, got ${target}`);
 }
 
 export function query(target, sql) {
-  const p = spawnSync(
-    "npx",
-    ["--no-install", "wrangler", "d1", "execute", "funsona-db", ...targetArgs(target), "--json", "--command", sql],
-    { cwd: API_DIR, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  );
-  if (p.status !== 0) throw new Error(`wrangler query failed:\n${p.stderr || p.stdout}`);
-  return JSON.parse(p.stdout)[0].results;
+  return JSON.parse(wrangler(["d1", "execute", "funsona-db", ...targetArgs(target), "--json", "--command", sql]))[0].results;
 }
 
 export function executeFile(target, sql) {
   const file = join(mkdtempSync(join(tmpdir(), "funsona-rewrite-")), "apply.sql");
   writeFileSync(file, sql);
-  const p = spawnSync(
-    "npx",
-    ["--no-install", "wrangler", "d1", "execute", "funsona-db", ...targetArgs(target), "--file", file, "--yes", "--json"],
-    { cwd: API_DIR, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  );
-  if (p.status !== 0) throw new Error(`wrangler execute failed:\n${p.stderr || p.stdout}`);
-  return p.stdout;
+  const out = wrangler(["d1", "execute", "funsona-db", ...targetArgs(target), "--file", file, "--yes", "--json"]);
+  rmSync(dirname(file), { recursive: true, force: true }); // kept when wrangler fails, to look at
+  return out;
+}
+
+/** Export one table as SQL. `wrangler d1 export --local` has no --persist-to, so local needs the rehearsal's config. */
+export function exportTable(target, table, file) {
+  if (target === "local" && !LOCAL_CONFIG) throw new Error("local export only works inside the rehearsal");
+  const where = target === "local" ? ["--local", "--config", LOCAL_CONFIG] : ["--remote"];
+  wrangler(["d1", "export", "funsona-db", ...where, "--table", table, "--output", file]);
 }

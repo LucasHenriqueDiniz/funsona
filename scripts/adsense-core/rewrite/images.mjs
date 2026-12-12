@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { ROOT, query, executeFile, sqlString } from "./lib.mjs";
+import { ROOT, query, executeFile, sqlString, wrangler } from "./lib.mjs";
 
 const DIR = join(ROOT, "scripts/adsense-core/images");
 const ENDPOINT = "fal-ai/nano-banana-2";
@@ -144,8 +144,8 @@ function uploadOutcomes() {
       if (key == null || outcomeFile(slug, index, key) !== join(DIR, slug, f)) throw new Error(`${slug}/${f}: outcome ${index} is no longer this key`);
       const hash = createHash("sha256").update(readFileSync(join(DIR, slug, f))).digest("hex").slice(0, 10);
       const r2 = `editorial/${slug}/outcome-${index}-${hash}.webp`;
-      execFileSync("npx", ["--no-install", "wrangler", "r2", "object", "put", `funsona-quiz-images/${r2}`, "--file", join(DIR, slug, f),
-        "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: join(ROOT, "apps/api"), stdio: "pipe" });
+      wrangler(["r2", "object", "put", `funsona-quiz-images/${r2}`, "--file", join(DIR, slug, f),
+        "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"]);
       const url = `https://api.funsona.com/media/quiz-images/${r2}`;
       // json_set on one array slot, guarded by the key at that slot, so a reordered quiz is skipped instead of mislabelled
       updates.push(`UPDATE quizzes SET content = json_set(content, '$.outcomes[${index}].image_url', ${sqlString(url)}) ` +
@@ -171,8 +171,8 @@ function uploadCovers() {
     const file = join(DIR, slug, "cover.webp");
     const hash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 10);
     const key = `editorial/${slug}/cover-${hash}.webp`; // hash in the name: the object is cached as immutable
-    execFileSync("npx", ["--no-install", "wrangler", "r2", "object", "put", `funsona-quiz-images/${key}`, "--file", file,
-      "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: join(ROOT, "apps/api"), stdio: "pipe" });
+    wrangler(["r2", "object", "put", `funsona-quiz-images/${key}`, "--file", file,
+      "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"]);
     const url = `https://api.funsona.com/media/quiz-images/${key}`;
     updates.push(`UPDATE quizzes SET cover_url = ${sqlString(url)} WHERE slug = ${sqlString(slug)} AND status = 'PUBLISHED' AND ads_eligible = 1;`);
     record({ slug, kind: "cover-upload", r2_key: key, url });

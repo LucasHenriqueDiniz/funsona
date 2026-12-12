@@ -1,0 +1,465 @@
+{
+  "slug": "qual-e-o-seu-nome-de-anime",
+  "title": "Que tipo de personagem de anime você seria?",
+  "description": "Protagonista, rival, mentor, estrategista, alívio cômico, anti-herói, guardião leal ou personagem misterioso: veja o seu papel, com exemplos de Naruto, One Piece e outras séries.",
+  "intro_content": {
+    "context": "Animes de ação e aventura repetem papéis que o público reconhece de longe: quem sonha, quem compete, quem ensina, quem planeja e quem faz rir. Este quiz apresenta oito desses arquétipos, com personagens de séries conhecidas. Ele é independente e não tem ligação com editoras nem com estúdios.",
+    "what_youll_learn": "O resultado mostra qual dos oito papéis combina com você, um ou dois personagens de séries famosas que cumprem esse papel, o que vocês têm em comum e uma sugestão prática, sem spoilers de finais.",
+    "how_scoring_works": "São dez perguntas sobre como você age num grupo, diante de um desafio e quando alguém erra. Cada resposta soma pontos para um ou dois papéis, e vence o mais pontuado. Não é preciso ter assistido aos animes citados para jogar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como você entra numa história?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com um sonho enorme e nenhum plano.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Querendo provar que sou melhor que alguém.",
+          "outcomeWeights": {
+            "rival": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já sabendo o que os outros ainda vão aprender.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Observando de longe antes de dizer qualquer coisa.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O grupo precisa escapar de uma armadilha. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Calculo a única saída possível.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço uma piada para acalmar todo mundo, mesmo tremendo.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Saio por conta própria, sem pedir ajuda.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico na frente para proteger o grupo.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "rival": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual é o seu maior defeito?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Agir antes de pensar.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Orgulho.",
+          "outcomeWeights": {
+            "rival": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Preguiça para tudo que não acho importante.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Exagerar nas histórias.",
+          "outcomeWeights": {
+            "alivio_comico": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Desconfiar de todo mundo.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O que te motiva?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ver os mais novos crescerem.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Cumprir uma promessa feita a um amigo.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Algo do meu passado que prefiro não contar.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Conquistar o reconhecimento de todo mundo.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como seria o seu treino?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Até cair, para alcançar meu rival.",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Resolvendo quebra-cabeças e jogando shogi.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Longe de todo mundo, para ninguém ver meu esforço.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ensinando alguém enquanto treino.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Alguém do grupo errou feio. Como você reage?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Rio junto e conto uma vergonha minha.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Assumo a culpa para proteger a pessoa.",
+          "outcomeWeights": {
+            "guardiao": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Digo o que deu errado, sem rodeios.",
+          "outcomeWeights": {
+            "rival": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Mostro o caminho, mas deixo a pessoa descobrir sozinha.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Apareço mais tarde com a solução, sem explicar como.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Que tipo de cena seria a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O discurso que vira o jogo no meio da batalha.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O plano que dá certo no último segundo.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A fuga desesperada que termina em vitória por acaso.",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A entrada no momento certo, sem ninguém esperar.",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que você mais valoriza num grupo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Lealdade.",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Liberdade para seguir meu próprio caminho.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Gente que me desafia a ser melhor.",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Responsabilidade com quem está chegando.",
+          "outcomeWeights": {
+            "mentor": 2,
+            "estrategista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destas palavras você escolheria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sonho.",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Lógica.",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Risada.",
+          "outcomeWeights": {
+            "alivio_comico": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Honra.",
+          "outcomeWeights": {
+            "guardiao": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Solidão.",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual frase combina com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Eu nunca volto atrás na minha palavra.”",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Um dia eu vou te superar.”",
+          "outcomeWeights": {
+            "rival": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Que coisa mais trabalhosa.”",
+          "outcomeWeights": {
+            "estrategista": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Ninguém precisa saber de tudo.”",
+          "outcomeWeights": {
+            "misterioso": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Eu faço do meu jeito e pago o preço.”",
+          "outcomeWeights": {
+            "anti_heroi": 2
+          }
+        },
+        {
+          "id": "a6",
+          "label": "“Confio em vocês.”",
+          "outcomeWeights": {
+            "mentor": 2
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "protagonista",
+      "title": "Protagonista",
+      "description": "Naruto Uzumaki começa rejeitado pela própria vila e promete que um dia vai liderá-la como Hokage. Monkey D. Luffy, de One Piece, tem um corpo de borracha, sai para o mar sem tripulação e avisa que será o Rei dos Piratas. Os dois seguem a receita do herói nos mangás shōnen, a categoria voltada a garotos adolescentes: sonho grande, começo difícil e teimosia para compensar. One Piece, de Eiichiro Oda, estreou em 1997 na Weekly Shōnen Jump, e Naruto, de Masashi Kishimoto, em 1999, na mesma revista.\n\nEsse é o papel de quem puxa os outros. Você se anima antes de ter todas as respostas, fala do plano como se já tivesse dado certo e, quando vê, tem gente vindo junto.\n\nEntusiasmo sem mapa cansa a equipe. Antes de chamar alguém para a próxima ideia, escreva uma frase para cada pergunta: o que fica pronto primeiro, quanto custa e quem faz o quê. Leve as três respostas a alguém que costuma duvidar e peça que aponte a mais fraca."
+    },
+    {
+      "key": "rival",
+      "title": "Rival",
+      "description": "Em Dragon Ball, de Akira Toriyama, Vegeta chega à Terra como inimigo, passa a lutar ao lado de Goku e não abandona a vontade de superá-lo. Em Naruto, Sasuke Uchiha é o colega talentoso que o protagonista tenta alcançar desde a academia ninja. O rival faz o herói treinar mais, e a história costuma dar a ele um orgulho do mesmo tamanho do talento.\n\nComparação, para você, é combustível. Ver alguém fazer bem o que você faz dá vontade de voltar ao treino, não de desistir. Você fala sem rodeios, cobra muito de si e respeita quem oferece resistência.\n\nO problema é viver pelo placar dos outros, porque sempre existe alguém na frente. Monte um placar seu: escolha uma habilidade, registre hoje uma marca que dê para medir, como tempo ou número de páginas, e meça de novo em trinta dias. Depois, faça o que Vegeta demoraria a aceitar e pergunte a quem você quer superar como essa pessoa treina."
+    },
+    {
+      "key": "mentor",
+      "title": "Mentor",
+      "description": "All Might, de My Hero Academia, é o maior herói do seu tempo, mas sabe que precisa de um sucessor e passa a treinar quem vem depois. Escolhe Izuku Midoriya, um garoto que nasceu sem poderes, e passa a ele o One For All, uma força transmitida de uma pessoa para outra. No mangá de Kōhei Horikoshi, que estreou em 2014, ensinar dá tanto trabalho quanto lutar.\n\nVocê já deve ter ouvido que explica bem. Percebe em que passo a pessoa travou, comemora o avanço dos outros como se fosse seu e não faz ninguém se sentir mal por perguntar.\n\nCuidado com a resposta pronta, que economiza tempo agora e cria dependência depois. Na próxima dúvida que chegar, devolva duas perguntas antes de explicar: “o que você já tentou?” e “o que acha que falta?”. Às vezes a solução aparece no meio da frase. Comece também algo em que você seja iniciante, porque lembrar como é não entender nada melhora qualquer aula."
+    },
+    {
+      "key": "estrategista",
+      "title": "Estrategista",
+      "description": "Shikamaru Nara, de Naruto, reclama que tudo dá trabalho, gosta de olhar as nuvens e vira outra pessoa quando a situação aperta: joga shogi, o xadrez japonês, e leva para o combate o mesmo hábito de planejar antes de mexer uma peça. Senku Ishigami, de Dr. Stone, acorda milhares de anos depois de a humanidade virar pedra e decide refazer a civilização com ciência, começando quase do zero. Nenhum dos dois ganha no braço.\n\nVocê economiza energia até aparecer um problema que mereça. Aí separa o que é fato do que é palpite, enxerga a consequência da consequência e prefere um bom argumento a uma discussão longa.\n\nAnálise demais também atrasa. Defina um teto pelo tamanho da decisão: a que dá para desfazer, como o restaurante ou o filme, recebe dois minutos, e a difícil de desfazer, como mudar de emprego, recebe uma semana e uma conversa. Conte o plano em voz alta antes de executar, porque quem vai participar costuma enxergar onde ele falha."
+    },
+    {
+      "key": "alivio_comico",
+      "title": "Alívio cômico",
+      "description": "Usopp, o atirador do bando em One Piece, jura que comanda oito mil homens e costuma tremer antes da batalha. Por isso funciona tão bem: quando ele fica para defender os amigos, o público sabe quanto aquilo custou. Kazuma Kuwabara, de Yu Yu Hakusho, segue um caminho parecido, do brigão que perde todas para Yusuke ao companheiro leal, com um senso de honra de que não abre mão.\n\nVocê muda a temperatura de uma sala. Acha graça no próprio tropeço, conta o caso de um jeito melhor do que ele aconteceu e deixa quem chegou agora à vontade em cinco minutos.\n\nHumor também serve de porta fechada. Preste atenção nas perguntas que você sempre responde com piada, porque costumam ser as que importam. Quando alguém quiser saber como você está, dê uma resposta séria de uma frase e só depois brinque. No sentido contrário, se um amigo contar algo difícil, segure a tirada por um minuto e faça uma pergunta sobre o que ouviu antes de tentar animar a pessoa."
+    },
+    {
+      "key": "anti_heroi",
+      "title": "Anti-herói",
+      "description": "Hiei, de Yu Yu Hakusho, aparece primeiro como inimigo. É um espadachim de poucas palavras, com um terceiro olho escondido sob a faixa na testa, e, quando passa a lutar ao lado de Yusuke, faz questão de mostrar que tem os próprios motivos. No Brasil, o anime baseado no mangá de Yoshihiro Togashi estreou na Rede Manchete em 1997. O anti-herói é isso: alguém que acaba no lado certo sem fazer pose de herói.\n\nPromessa bonita não convence você. Prefere ver o que a pessoa faz, decide por conta própria e assume o custo sem procurar culpado. Carinho, no seu caso, vem disfarçado de ação: um problema que some ou uma carona que aparece.\n\nO ponto cego da independência é achar que pedir cria dívida. Faça um teste pequeno: peça a alguém uma coisa que leve menos de dez minutos e não retribua no mesmo dia. O desconforto mostra quanto você cobra de si. Depois, agradeça com todas as letras, já que nem todo mundo sabe ler silêncio."
+    },
+    {
+      "key": "guardiao",
+      "title": "Guardião leal",
+      "description": "Roronoa Zoro foi o primeiro a entrar para o bando de Luffy em One Piece. Luta com três espadas, uma delas presa entre os dentes, persegue o título de maior espadachim do mundo e consegue se perder em qualquer lugar. O senso de direção falha, a palavra não: quando o bando precisa, ele fica na frente e não faz propaganda disso depois. Nos animes, o guardião leal é quem cumpre a promessa e dispensa a plateia.\n\nCom você é parecido. O combinado continua de pé quando fica inconveniente, os amigos sabem a quem ligar numa emergência e você percebe o risco para os outros antes de pensar no seu.\n\nQuem é sempre protegido não tem chance de aprender. Antes de entrar no problema de alguém, pergunte “você quer que eu resolva, que eu ajude ou só que eu saiba?” e respeite a resposta. Guarde ainda um objetivo que seja apenas seu, com data no calendário. Zoro navega pelo sonho de Luffy e continua treinando pelo próprio."
+    },
+    {
+      "key": "misterioso",
+      "title": "Personagem misterioso",
+      "description": "Kakashi Hatake, o professor do time de Naruto, costuma chegar atrasado e cobre metade do rosto com uma máscara. Os alunos gastam um episódio inteiro tentando ver o que há por baixo. O público esperou bem mais: o anime só mostrou o rosto dele em 2016. Personagens assim prendem porque cada informação custa caro, e a primeira impressão nunca é a história toda.\n\nVocê escolhe o que conta e para quem. Escuta mais do que fala, guarda a opinião até ter certeza e já surpreendeu muita gente ao mostrar, sem aviso, algo que sabia fazer havia anos.\n\nQuando ninguém sabe nada, porém, as pessoas preenchem o vazio, e nem sempre a seu favor. Decida de antemão três coisas que podem ser públicas, como um gosto, uma dificuldade do momento e um plano. Solte uma delas quando perguntarem de você. O resto continua guardado, e quem está por perto para de adivinhar. Mistério bom é o que você escolhe manter."
+    }
+  ],
+  "reviewed": false
+}

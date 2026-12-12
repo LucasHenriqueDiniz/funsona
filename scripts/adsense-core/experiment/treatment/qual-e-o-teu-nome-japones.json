@@ -1,0 +1,155 @@
+{
+  "slug": "qual-e-o-teu-nome-japones",
+  "reviewed": false,
+  "title": "Qual seria o seu nome japonês?",
+  "description": "Sora é céu, Hikari é luz, Ren é lótus. Em dez perguntas, veja qual de oito nomes japoneses combina com você, com o kanji, o sentido e a história.",
+  "intro_content": {
+    "context": "No Japão, um mesmo som pode ter sentidos diferentes: yuki, por exemplo, vira neve ou felicidade conforme a escrita. Isso acontece porque a maioria dos nomes usa kanji, e os pais escolhem cada caractere pelo que ele significa, dentro de uma lista oficial dos que são permitidos em nomes. Na hora de se apresentar, o sobrenome vem primeiro. O quiz usa essa tradição para sugerir um nome que combine com o seu jeito.",
+    "what_youll_learn": "O resultado é um entre oito nomes, com um kanji comum para escrevê-lo, o que ele quer dizer, uma curiosidade e a ligação com a sua personalidade. A escolha é por afinidade: o quiz sugere um nome que combine com você e não traduz o que você já tem.",
+    "how_scoring_works": "Paisagens, estações, presentes, o seu papel entre amigos: são dez perguntas, e cada resposta dá pontos a um dos oito nomes. Fica com você o que somar mais. Alguns são usados por qualquer gênero e outros aparecem mais em um deles; o resultado avisa qual é o caso."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual paisagem prenderia a sua atenção por uma hora?",
+      "answers": [
+        { "id": "a1", "label": "Um céu aberto, sem nenhuma nuvem.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "O sol nascendo sobre o mar.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "Um lago calmo com flores boiando.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Um jardim antigo, cuidado por gerações.", "outcomeWeights": { "aoi": 2 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Qual estação tem mais a sua cara?",
+      "answers": [
+        { "id": "a1", "label": "Verão, com sol e quintal cheio de gente.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a2", "label": "Primavera, com dias claros e ar limpo.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Outono, com as folhas mudando de cor.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Inverno, com silêncio e cobertor.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quando uma fase difícil chega, o que você faz?",
+      "answers": [
+        { "id": "a1", "label": "Viajo ou saio para arejar a cabeça.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "Procuro as pessoas que amo.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a3", "label": "Aguento firme até a hora de florescer de novo.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Aceito a mudança e procuro o lado bom dela.", "outcomeWeights": { "kaede": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Num trabalho em grupo, o que esperam de você?",
+      "answers": [
+        { "id": "a1", "label": "Que eu levante o ânimo de todo mundo.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a2", "label": "Que eu ache o erro que ninguém viu.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Que eu cumpra o combinado do começo ao fim.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a4", "label": "Que eu mantenha a calma quando tudo pegar fogo.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual superpoder do dia a dia você escolheria?",
+      "answers": [
+        { "id": "a1", "label": "Chegar a qualquer lugar num piscar de olhos.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "Entender qualquer assunto logo de cara.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Não me abalar com nada.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "Ouvir o que as pessoas não dizem.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Que tipo de presente você mais gosta de dar?",
+      "answers": [
+        { "id": "a1", "label": "Uma mensagem sincera que arranque um sorriso.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a2", "label": "Um almoço em casa, feito para muita gente.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a3", "label": "Algo que passou de geração em geração na família.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a4", "label": "Uma peça feita à mão, pensada nos detalhes.", "outcomeWeights": { "kaede": 2 } }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Que lugar do Japão você gostaria de conhecer?",
+      "answers": [
+        { "id": "a1", "label": "Os campos abertos de Hokkaido, no norte.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "As luzes de Tóquio à noite.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "Os templos de Kyoto no outono.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Uma fonte termal cercada de neve nas montanhas.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual destes símbolos você prefere?",
+      "answers": [
+        { "id": "a1", "label": "Uma flor de lótus.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a2", "label": "Um brasão de família.", "outcomeWeights": { "aoi": 2 } },
+        { "id": "a3", "label": "O sol da tarde batendo na varanda.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a4", "label": "O sol e a lua no mesmo céu.", "outcomeWeights": { "akira": 2 } }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que as pessoas mais elogiam em você?",
+      "answers": [
+        { "id": "a1", "label": "A mente aberta.", "outcomeWeights": { "sora": 2 } },
+        { "id": "a2", "label": "O sorriso fácil.", "outcomeWeights": { "hikari": 2 } },
+        { "id": "a3", "label": "A serenidade.", "outcomeWeights": { "ren": 2 } },
+        { "id": "a4", "label": "A lealdade.", "outcomeWeights": { "aoi": 2 } }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que você gostaria que o seu nome lembrasse?",
+      "answers": [
+        { "id": "a1", "label": "Calor e acolhimento.", "outcomeWeights": { "hinata": 2 } },
+        { "id": "a2", "label": "Clareza e verdade.", "outcomeWeights": { "akira": 2 } },
+        { "id": "a3", "label": "Uma beleza que muda com o tempo.", "outcomeWeights": { "kaede": 2 } },
+        { "id": "a4", "label": "Calma e boa sorte.", "outcomeWeights": { "yuki": 2 } }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sora",
+      "title": "Sora (空)",
+      "description": "A palavra japonesa para universo é 宇宙, e o segundo caractere dela também serve para escrever Sora. A grafia mais direta, porém, é 空, céu. Um som, duas imagens: nos nomes japoneses isso é comum, e a família costuma escolher o kanji pela beleza do sentido. Sora é usado por pessoas de qualquer gênero.\n\nQuando a semana aperta, você pega a chave e sai, nem que seja para dar a volta no quarteirão. Muda o caminho de casa só para ver outra rua e ouve uma opinião contrária sem torcer o nariz. Rótulo e rotina fixa dão coceira. Na turma, o passeio diferente costuma ser ideia sua.\n\nO horizonte anda junto com quem caminha, e assim nunca chega a hora de parar. O curso longo e a amizade que pede presença ficam para depois. Escolha um compromisso que se repete, como uma aula na quinta ou o almoço de domingo com as mesmas pessoas, e fique nele por três meses antes de avaliar. Se a vontade de sumir bater na segunda semana, vá assim mesmo."
+    },
+    {
+      "key": "hikari",
+      "title": "Hikari (光)",
+      "description": "Em 1964, o trem-bala começou a circular entre Tóquio e Osaka, e um dos seus serviços originais foi batizado de Hikari, luz. A palavra é comum nas conversas do Japão, para falar do sol, do brilho ou da claridade. Como nome de pessoa, escrito com 光, aparece mais entre meninas, mas há meninos chamados Hikari.\n\nVocê manda parabéns antes das oito da manhã, percebe o colega calado na reunião e solta a piada que destrava o grupo. A promoção de uma amiga vira festa sua também. Quem está num dia ruim procura você porque desliga o telefone achando que amanhã pode ser melhor.\n\nSó falta um interruptor. Como todos contam com o seu bom humor, a tristeza parece proibida, e o sorriso vira obrigação. No próximo dia ruim, quando uma pessoa de confiança perguntar se está tudo bem, troque o “tudo ótimo” por “hoje não, posso te contar?”. Basta uma pessoa, sem explicar nada ao resto do mundo. Quem já recebeu ânimo de você vai gostar de ter a vez de ajudar."
+    },
+    {
+      "key": "ren",
+      "title": "Ren (蓮)",
+      "description": "O lótus cresce na lama de lagos e brejos, mas a flor se abre limpa, acima da água. Esse contraste fez dele, no budismo, um símbolo de pureza e de despertar. O kanji é 蓮, e a leitura, Ren. Há anos o nome está entre os mais escolhidos para meninos no Japão. Com outros kanji, o mesmo som aparece também em nomes femininos.\n\nA internet cai no meio da reunião, o ônibus não vem, alguém perde a paciência. Você respira, espera e resolve o que dá. Numa discussão, sua voz quase não muda de tom, e isso costuma baixar o volume dos outros. Em fase ruim, cuida do básico todo dia e confia que uma hora passa.\n\nTanta calma também engana. Ninguém oferece ajuda a quem parece bem, e o incômodo vai para o fundo do lago até pesar demais. Experimente um prazo curto: quando algo doer, conte a alguém no mesmo dia, com uma frase simples como “isso me chateou”. Dita cedo, a chateação ainda é pequena e cabe numa conversa de cinco minutos."
+    },
+    {
+      "key": "aoi",
+      "title": "Aoi (葵)",
+      "description": "No Aoi Matsuri, um dos festivais mais antigos de Kyoto, a decoração leva folhas de uma planta chamada aoi, 葵. O nome pode ser escrito com esse kanji ou com 蒼 e 碧, e aí a imagem vira uma cor: azul profundo num caso, verde-azulado no outro. Usado por qualquer gênero, está há bastante tempo entre os preferidos das famílias japonesas.\n\nSe você disse que chega às sete, às sete está na porta. Receita de família, amigo-secreto, encontro da turma da escola: é você quem não deixa acabar. Segredo contado continua segredo. E, quando o grupo muda de ideia pela terceira vez, alguém pergunta a você o que estava combinado.\n\nCostume bom também envelhece, e quem é leal ao jeito de sempre demora a perceber. Escolha uma tradição sua, da família ou do trabalho, e pergunte a quem participa: “o que você manteria e o que mudaria?”. Faça isso antes da próxima edição, seja o Natal ou a reunião de segunda, e mude uma coisa só. O resto continua porque as pessoas querem."
+    },
+    {
+      "key": "hinata",
+      "title": "Hinata (日向)",
+      "description": "Toda casa tem um canto onde o sol bate de manhã e que vira o lugar mais disputado. Hinata, nome para qualquer gênero, quer dizer isso: lugar ao sol. Escreve-se 日向. Quem gosta de anime conhece a Hinata de Naruto e o protagonista de Haikyu!!, que tem Hinata como sobrenome. Com outra leitura, Hyuga, os caracteres davam nome a uma antiga província no sul do Japão.\n\nNo seu almoço sempre cabe mais um prato. Você pergunta se a visita chegou bem em casa, lembra do aniversário sem o aplicativo avisar e separa uma marmita para quem não pôde vir. Nas horas difíceis, procura os seus, e eles fazem igual: com notícia boa ou desabafo, ligam primeiro para você.\n\nAté no verão a gente procura uma sombra. De tanto cuidar, você deixa o próprio descanso para quando sobrar tempo, e dizer não vem com culpa. Reserve duas horas por semana só suas, sempre no mesmo dia. Se alguém pedir esse horário, responda como se já tivesse compromisso: “nesse dia não posso, pode ser na quinta?”."
+    },
+    {
+      "key": "akira",
+      "title": "Akira (明)",
+      "description": "O sol (日) de um lado, a lua (月) do outro: juntos, eles formam 明, uma das grafias mais comuns de Akira. O sentido é claro, brilhante, evidente. O nome é usado por pessoas de qualquer gênero, com mais frequência por homens. Fora do Japão, ficou famoso pelo cinema, com o diretor Akira Kurosawa e a animação Akira, de 1988.\n\nNa conta do restaurante, você acha o item cobrado duas vezes. Na série, nota que a personagem trocou de brinco entre uma cena e outra. Se alguém explica mal, pergunta até fazer sentido, e metade da sala agradece em silêncio porque também não tinha entendido. Prefere ouvir a verdade chata a ficar sem saber.\n\nLuz forte nos olhos faz qualquer um virar o rosto. Uma correção certa, dita a seco e na frente de todos, soa como bronca, e ninguém aproveita. Da próxima vez que encontrar um erro, fale em particular. Comece por algo que funcionou, depois mostre o problema e já ofereça um conserto. Se for um detalhe que não muda nada, deixe passar."
+    },
+    {
+      "key": "kaede",
+      "title": "Kaede (楓)",
+      "description": "No outono do Japão, as folhas do bordo ficam vermelhas e douradas, e multidões vão a templos, parques e montanhas para ver. O passeio é tradicional e tem nome: momijigari. O bordo se escreve 楓, que se lê Kaede, e tanto meninas quanto meninos recebem esse nome.\n\nVocê percebe que a luz da tarde mudou antes de olhar o calendário. Gosta da caneca feita à mão, com a marca do dedo no barro, e fotografa a mesma árvore em meses diferentes. Quando um plano cai, procura o que dá para aproveitar e refaz a rota sem muito drama.\n\nCom objetos e lembranças, a despedida é mais lenta. Caixas, conversas antigas e jeitos de ser que já não servem vão ficando, porque tudo traz uma memória. Neste fim de semana, escolha um objeto, um hábito ou uma tarefa que já cumpriu o seu papel. Tire uma foto ou escreva três linhas sobre o que aquilo significou e, no mesmo dia, doe ou encerre. O bordo também perde as folhas, e na primavera volta a brotar."
+    },
+    {
+      "key": "yuki",
+      "title": "Yuki (雪 / 幸)",
+      "description": "Neve ou boa sorte: depende de como se escreve. Yuki tem muitas grafias, e duas das mais conhecidas são 雪, neve, e 幸, que pode ser felicidade ou boa sorte. O som também entra em nomes maiores, como Yukiko, Yukio e Yukina, cada um com os seus caracteres. Sozinho, é usado por pessoas de qualquer gênero, um pouco mais por mulheres.\n\nNo meio da confusão, é sua a voz baixa que pergunta o que falta fazer. Num jantar, você ouve mais do que fala e volta para casa sabendo quem não estava bem, mesmo que ninguém tenha comentado. Um bom sábado de inverno tem cobertor, livro e celular no silencioso.\n\nPara quem está de fora, tanto silêncio pode parecer um não. Depois de algumas respostas curtas, os convites param de chegar, e ninguém avisa por quê. A cada quinze dias, faça você o convite, do seu tamanho: um café com uma pessoa só, com hora para acabar. Quando ela perguntar da sua semana, conte uma coisa de verdade antes de devolver a pergunta."
+    }
+  ]
+}

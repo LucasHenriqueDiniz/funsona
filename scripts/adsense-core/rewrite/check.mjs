@@ -1,5 +1,6 @@
 // Run the slice 4 gate on drafts without the review requirement, so a draft can be checked while
-// it is still being written or reviewed. apply.mjs still refuses anything not marked reviewed.
+// it is still being written or reviewed. apply.mjs still refuses anything not marked reviewed,
+// except the recovery experiment's 33 (see its header).
 //
 // Usage: node scripts/adsense-core/rewrite/check.mjs <draft.json> [...]
 

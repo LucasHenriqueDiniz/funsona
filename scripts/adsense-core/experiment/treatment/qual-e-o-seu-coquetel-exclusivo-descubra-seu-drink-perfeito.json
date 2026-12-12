@@ -1,0 +1,435 @@
+{
+  "slug": "qual-e-o-seu-coquetel-exclusivo-descubra-seu-drink-perfeito",
+  "title": "Qual coquetel combina com a sua personalidade?",
+  "description": "A caipirinha é bebida típica do Brasil por lei, e o negroni tem uma lenda sem registro. Veja qual de oito coquetéis clássicos combina com você. Só para maiores de 18 anos.",
+  "intro_content": {
+    "context": "Quase todo coquetel clássico vem com história ou lenda, e a caipirinha tem até decreto, que a define como bebida típica do Brasil. Os oito drinks daqui estão na lista oficial da Associação Internacional de Bartenders e servem para falar de personalidade. O quiz é para maiores de 18 anos, idade mínima para comprar bebida alcoólica no país.",
+    "what_youll_learn": "O resultado traz um de oito coquetéis: como é feito, o que se sabe da origem e o que ainda se discute. Depois conta o que esse drink diz sobre você e traz um ponto de atenção.",
+    "how_scoring_works": "As dez perguntas falam de lugares, música, viagens e comemorações, e nenhuma quer saber quanto você bebe. Cada resposta dá mais pontos a um drink e menos a outro, parecido com ele. Segundo o Ministério da Saúde, não existe consumo seguro de álcool, e quem bebe não deve dirigir."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual destes cenários tem a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um boteco cheio de amigos num sábado à tarde.",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um terraço ao pôr do sol, com música ao vivo.",
+          "outcomeWeights": {
+            "mojito": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma festa animada que vai até tarde.",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma rede na praia, sem pressa nenhuma.",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "old_fashioned": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Onde você marcaria um encontro com amigos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Num bistrô italiano charmoso.",
+          "outcomeWeights": {
+            "negroni": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Num bar clássico, de madeira e luz baixa.",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "No bar de um hotel elegante, com piano.",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "No bar novo que todo mundo está fotografando.",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "mojito": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você descreveria o seu estilo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Simples, brasileiro e sem frescura.",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sofisticado, mas acessível.",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Colorido e cheio de energia.",
+          "outcomeWeights": {
+            "margarita": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Minimalista e elegante.",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "moscow_mule": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual música toca na sua cabeça agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Algo latino e leve.",
+          "outcomeWeights": {
+            "mojito": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um jazz antigo.",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Reggae ou música de praia.",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um pop que acabou de sair.",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "negroni": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Num grupo, qual é o seu papel?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Puxar conversa com todo mundo.",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Contar as histórias de antigamente.",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Animar a festa.",
+          "outcomeWeights": {
+            "margarita": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Descobrir o lugar novo da cidade.",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "negroni": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual sabor você prefere?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Refrescante, com hortelã.",
+          "outcomeWeights": {
+            "mojito": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um amargo que equilibra o doce.",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Doce e cremoso.",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Seco e direto.",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "moscow_mule": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual viagem você faria?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um roteiro pelo Brasil, de cidade em cidade.",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Havana e as suas ruas coloridas.",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma cidade europeia elegante, com museus.",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Uma metrópole cheia de novidades.",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "negroni": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Como você gosta de comemorar uma conquista?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com festa e muita gente.",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tirando uns dias de descanso.",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com um jantar especial e uma boa conversa.",
+          "outcomeWeights": {
+            "negroni": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Do jeito de sempre, com quem sempre esteve comigo.",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual destes defeitos é mais seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Topar todos os convites e não descansar.",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fugir de assuntos sérios.",
+          "outcomeWeights": {
+            "mojito": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Exagerar na intensidade.",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Adiar responsabilidades.",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "old_fashioned": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que você mais valoriza?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Equilíbrio.",
+          "outcomeWeights": {
+            "negroni": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tradição.",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Precisão.",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Novidade.",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "mojito": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "caipirinha",
+      "title": "Caipirinha",
+      "description": "Cachaça, limão e açúcar: a receita cabe numa linha e está na lei, que reconhece a caipirinha como bebida típica do Brasil. O nome cachaça também tem regra e só vale para a aguardente de cana feita aqui. E o drink está na lista oficial da Associação Internacional de Bartenders. Falta saber onde nasceu. Contam que foi no interior paulista, por volta de 1918, mas a versão nunca foi documentada.\n\nNo boteco de sábado à tarde, você puxa conversa com a mesa ao lado e, quando vê, as duas viraram uma. Gosta de lugar simples e de gente sem pose. Numa viagem, prefere ir de cidade em cidade pelo Brasil, parando onde alguém indicou.\n\nQuem topa tudo acaba devendo sono. O convite de sexta emenda no de domingo, e você vai mesmo no limite para não decepcionar ninguém. Escolha um fim de semana deste mês e avise o grupo já na quarta: “este eu passo em casa”. Durma, cozinhe sem pressa e deixe as mensagens para segunda."
+    },
+    {
+      "key": "mojito",
+      "title": "Mojito",
+      "description": "Tire o rum do mojito e sobra uma bebida sem álcool bem conhecida, o nojito, de limão, hortelã, açúcar e água com gás. A versão original é cubana e leva rum branco. Havana costuma ser apontada como a terra natal, só que a origem exata ainda rende discussão. O drink está na lista oficial da Associação Internacional de Bartenders.\n\nFim de tarde, música ao vivo, mesa do lado de fora: se depender de você, o encontro acontece aí. Você faz piada com o ônibus atrasado, muda de assunto quando o clima pesa e arranca uma risada até da pessoa mais tímida.\n\nMudar de assunto também é o seu jeito de escapar de conversa séria. Uma cobrança errada ou uma mágoa com um amigo não some por ficar fora da mesa. Pegue uma pendência só e marque quinze minutos para ela amanhã cedo. Mande a mensagem ou faça a ligação. Se travar, comece com “preciso falar de uma coisa chata, mas é rápido”."
+    },
+    {
+      "key": "margarita",
+      "title": "Margarita",
+      "description": "Margarita é margarida em espanhol. Em inglês, a flor é daisy, nome de uma família de drinks que historiadores ligam a este. O inventor da mistura de tequila de agave, licor de laranja e limão continua um mistério, com vários candidatos e nenhuma prova definitiva. A primeira receita conhecida com esse nome foi publicada em 1953, numa revista americana. Em 1971, surgiu em Dallas a máquina de margarita congelada.\n\nVocê puxa a primeira pessoa para dançar, pede para aumentar o som e acha motivo para comemorar numa quinta-feira. Uma conquista pequena vira convite para vinte amigos. Se a energia do grupo cai, é para você que olham.\n\nNinguém aguenta o volume máximo o tempo todo, nem você. Na próxima festa, procure quem está mais quieto, chame para um canto longe da caixa de som e pergunte como anda a vida. Ouça a resposta até o fim, sem emendar uma história sua. Dez minutos bastam, e a pista continua no mesmo lugar."
+    },
+    {
+      "key": "pina_colada",
+      "title": "Piña colada",
+      "description": "Em San Juan, um hotel diz que criou a piña colada em 1954, e um restaurante garante que foi ele, em 1963. Ninguém venceu a disputa. Desde 1978, a mistura batida de rum branco, creme de coco e suco de abacaxi é a bebida oficial de Porto Rico. O nome quer dizer abacaxi coado. Para quem não bebe álcool, existe a versão sem rum, tão tropical quanto a outra.\n\nRede, reggae baixinho e nenhum horário: é assim que você comemora uma conquista. No feriado, enquanto os outros respondem e-mail, você desliga o celular e dorme depois do almoço. Perto de você, todo mundo lembra que também pode parar.\n\nO boleto, infelizmente, não sabe que você está de férias. Escolha um horário fixo na semana, por exemplo segunda-feira às nove, e passe quarenta minutos resolvendo o que atrasou, a começar pelo que tem data de vencimento. Quando o alarme tocar, pare. O resto fica para a outra segunda."
+    },
+    {
+      "key": "negroni",
+      "title": "Negroni",
+      "description": "Florença, por volta de 1919: um certo conde Negroni pede gim no lugar da água com gás do seu coquetel. Assim conta a tradição. Historiadores avisam que não há registro da época, mas o relato ajudou o drink a virar um clássico da lista internacional de bartenders. A receita é fácil de decorar: gim, Campari e vermute tinto, todos na mesma medida.\n\nEntre uma festa com cinquenta conhecidos e um jantar de três horas com quatro pessoas, você fica com o jantar. Sabe escolher o restaurante, faz piada sem mudar a expressão e gosta do que não agrada de primeira, como café sem açúcar ou filme lento.\n\nGosto treinado pode intimidar. Perto de alguém que já viu tudo, quem está começando se sente em prova e para de perguntar. Quando for indicar um filme, um livro ou um lugar, comece pelo mais fácil da lista e diga em uma frase por que gostou. Depois peça em troca uma indicação fora do seu gosto de sempre."
+    },
+    {
+      "key": "old_fashioned",
+      "title": "Old fashioned",
+      "description": "Uísque bourbon ou de centeio, açúcar, gotas de bitter e um pouco de água. Essa receita é praticamente a primeira definição impressa de coquetel, publicada em 1806 nos Estados Unidos. O nome, “à moda antiga”, já saía nos jornais em 1880, quando pedir um old fashioned era pedir o drink do jeito tradicional, sem modismos.\n\nComemorar, para você, é sentar à mesa de sempre, com as pessoas de sempre, e contar pela décima vez a história que todas conhecem. Você lembra quem estava lá, que música tocava e como terminou. Quem some por um ano e liga de novo encontra a mesma amizade.\n\nO costume, porém, também deixa gente e música do lado de fora. Uma vez neste mês, peça a alguém mais novo que escolha o restaurante, o disco ou o filme, e aceite sem negociar. Compare com o seu preferido só no fim. Muitos dos seus clássicos também já foram novidade um dia."
+    },
+    {
+      "key": "dry_martini",
+      "title": "Dry martini",
+      "description": "O nome dry martini pode ter vindo do Martinez, um drink mais antigo, ou de uma marca de vermute. Ninguém bateu o martelo. A primeira receita impressa com esse nome está num manual de bar publicado em Paris, em 1904. O preparo é curto: gim e vermute seco, mexidos com gelo e servidos em taça gelada. Com tão pouco, o drink virou um dos coquetéis mais icônicos da história.\n\nVocê corta o que sobra. A mala leva poucas peças que combinam entre si, e o e-mail tem três linhas. Num museu, prefere ficar dez minutos diante de um quadro a correr por todas as salas. Antes de comprar um presente difícil, os amigos perguntam o que você acha.\n\nA mesma régua atrapalha quando um detalhe torto estraga uma noite que, para os outros, estava ótima. Quando algo sair imperfeito, anote o que deu errado e, logo abaixo, o que funcionou. Releia no dia seguinte e corrija só o que ainda parecer importante."
+    },
+    {
+      "key": "moscow_mule",
+      "title": "Moscow mule",
+      "description": "Um dono de bar não conseguia vender a sua cerveja de gengibre, e um executivo tinha o mesmo problema com a vodca. Juntaram as duas com limão, e daí saiu um clássico americano dos anos 1940. Essa é a história mais contada, mas os relatos divergem sobre lugar, data e inventor. A caneca de cobre virou marca do drink graças a uma campanha com fotos instantâneas.\n\nO bar abriu na terça, e na quinta você já sabe qual é a melhor mesa. Ouve o disco no dia em que sai, manda o endereço novo no grupo com três fotos e escreve “a gente precisa ir”. Sem você, a turma iria sempre ao mesmo lugar.\n\nCansa viver uma novidade já pensando na próxima. No programa seguinte, tire uma foto na chegada, guarde o celular e só pegue de novo na saída. Depois conte a alguém como foi, sem mostrar foto. Tente descrever o cheiro, a música e a conversa da mesa ao lado."
+    }
+  ],
+  "reviewed": false
+}

@@ -1,0 +1,415 @@
+{
+  "slug": "devo-adotar-um-gato-quiz-para-quem-ama-felinos",
+  "title": "Chegou a hora de adotar um gato?",
+  "description": "Tempo, telas nas janelas, caixa de areia, veterinário e planos para os próximos 15 anos: veja se este é um bom momento para adotar um gato e o que preparar antes.",
+  "intro_content": {
+    "context": "Um gato fica mais de dez anos numa casa, e muita devolução começa numa rotina que não estava pronta. As perguntas daqui seguem orientações de entidades veterinárias e servem para pensar antes. Elas não substituem a conversa com um veterinário nem com o abrigo ou a ONG de onde ele vai sair.",
+    "what_youll_learn": "Você descobre se a hora é agora, depois de alguns ajustes, mais para a frente ou se é melhor esperar. O resultado trata dos cuidados que mais pesam em cada caso, como telas, vacinas, castração, testes de doenças e custo de veterinário, com sugestões concretas.",
+    "how_scoring_works": "Dez perguntas falam de tempo, casa, dinheiro, viagens e expectativas. Cada resposta soma pontos para dois dos quatro resultados, e fica o que tiver mais. Pense na sua semana de verdade, não na ideal, porque o quiz só ajuda com respostas honestas."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quanto tempo por dia você pode dedicar a brincar e cuidar de um gato?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Mais de uma hora, com brincadeira e atenção todos os dias.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uns 30 minutos, com mais tempo nos fins de semana.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pouco: passo o dia inteiro fora de casa.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quase nenhum, porque minha rotina é imprevisível.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "As janelas e a varanda da sua casa têm tela de proteção?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim, em todas.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ainda não, mas já pedi orçamento.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não sabia que era preciso.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não, mas o gato não vai chegar perto delas.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Como você encara a caixa de areia?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tenho algum receio, mas vou me acostumar.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Limpar todos os dias faz parte do combinado.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Limpo quando começar a cheirar.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Outra pessoa da casa cuida, sem a gente ter combinado.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Se o gato arranhar o sofá, o que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Brigo com ele toda vez.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Coloco o gato para fora de casa por um tempo.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ofereço arranhadores e recompenso quando ele usar.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Me irrito, mas procuro entender o motivo.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Você tem dinheiro reservado para gastos inesperados com veterinário?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim, tenho uma reserva para emergências.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma reserva pequena, que estou aumentando.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não, mas dou um jeito na hora.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não tenho como pagar consultas agora.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Quem cuidaria do gato quando você viajar?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nunca pensei nisso.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Deixo ração e água para alguns dias, e ele se vira.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ainda vou procurar, mas tenho opções.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já tenho alguém de confiança ou um hotel para gatos em vista.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Todos na sua casa concordam com a adoção?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sim, conversamos e todos querem.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Quase todos; uma pessoa ainda está decidindo.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ainda não perguntei.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Alguém é contra ou tem alergia forte.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Muitos gatos passam dos 15 anos. Isso combina com os seus planos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Acho que sim, mas meus planos podem mudar.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sim, penso nele como parte da família por muito tempo.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Se eu mudar de cidade, vejo o que faço com ele.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não sei onde vou estar daqui a dois anos.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Como você lidaria com um gato arisco nas primeiras semanas?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Daria tempo e espaço, sem forçar contato.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Pegaria no colo para ele se acostumar logo.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Teria paciência, mesmo com alguma ansiedade.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Devolveria se ele não ficasse carinhoso.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Antes de adotar, você pretende…",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comprar ração e caixa de areia e ver o resto depois.",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não preparar nada: o gato se adapta ao que tiver.",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ler mais sobre gatos e conversar com quem já tem.",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Escolher um veterinário e planejar consultas, vacinas e castração.",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pronto",
+      "title": "Tudo indica que é uma boa hora",
+      "description": "Comece pelo veterinário, antes de o gato chegar. Na primeira consulta, peça os testes de FIV e FeLV, duas viroses comuns em gatos, e marque a castração. As vacinas essenciais em qualquer país, na lista da WSAVA, associação mundial de veterinários de pequenos animais, protegem contra panleucopenia, rinotraqueíte e calicivirose. Pergunte também pela de FeLV, que entra na lista onde o vírus é comum, para gatos com menos de um ano e adultos que saem de casa. A antirrábica se repete todo ano, e muitas prefeituras aplicam de graça. Abrigos costumam entregar o gato com parte disso feita.\n\nO mais difícil já aparece nas suas respostas: tempo para brincar, reserva para imprevistos e gente de confiança para as viagens. Gato vive melhor com rotina previsível.\n\nFalta olhar a casa pelos olhos dele. A AAHA e a AAFP, associações veterinárias americanas, recomendam uma caixa de areia por gato e mais uma extra, em lugar tranquilo, com limpeza diária. Ponha um arranhador ao lado do sofá, antes que ele escolha o sofá, e libere um ponto alto de onde dê para vigiar a sala."
+    },
+    {
+      "key": "com_cuidado",
+      "title": "Pode adotar, mas ajuste alguns pontos antes",
+      "description": "Antes do gato, a tela. Janela, varanda e basculante sem proteção costumam ser o item mais urgente da lista. Veterinários até deram nome às quedas de prédio, síndrome do gato paraquedista: elas quebram ossos mesmo em andares baixos, e cair de pé não evita o ferimento. Olhe também os vasos. Lírios verdadeiros podem causar insuficiência renal, até pelo pólen que o bicho lambe do próprio pelo.\n\nO seu interesse é real e boa parte do caminho está feita. O que falta cabe num papel na geladeira: telas, arranhador, caixa de areia, reserva para o veterinário. Risque item por item e só então vá buscar o gato. Se mais gente mora aí, combinem quem limpa a caixa e quem dá comida.\n\nPense ainda no dia a dia dele. Gatos precisam de um esconderijo seguro, de lugares separados para comer, beber e fazer as necessidades, e de brincadeira que imite a caça, como varinha com penas. Com isso pronto, a adaptação tende a ser bem mais tranquila."
+    },
+    {
+      "key": "ainda_nao",
+      "title": "Talvez ainda não seja o melhor momento",
+      "description": "Um gato adotado hoje pode estar com você daqui a quinze anos. Um estudo britânico de 2024, com quase 8 mil gatos, estimou em cerca de 12 anos a expectativa de vida ao nascer, e muitos passam dos 15. Cabem aí mudança de casa, viagem e conta de veterinário.\n\nAs suas respostas mostram vontade de sobra e rotina apertada. Melhor perceber isso agora: num estudo americano com gatos devolvidos ao abrigo, comportamento, falta de tempo, alergia e custo estavam entre os motivos mais citados. Abandonar é maus-tratos, crime previsto na Lei de Crimes Ambientais, e a Lei Sansão, de 2020, aumentou a pena quando a vítima é cão ou gato.\n\nDá para ter gato por perto sem adotar já. ONGs e protetores procuram gente para feira de adoção, padrinhos que ajudem com ração e vacinas e, para quem já tem telas e tempo em casa, lar temporário. Escolha uma dessas formas e fique nela por três meses. Depois refaça o quiz, já sabendo como a sua semana reage a um bicho que pede atenção todo dia."
+    },
+    {
+      "key": "esperar",
+      "title": "Melhor esperar antes de adotar",
+      "description": "Gato não se vira sozinho por dias com um pote de ração e outro de água. Também precisa de veterinário a vida inteira e costuma estranhar a casa nova por semanas. Quem acha que o gato vai evitar a janela aberta, ou que dá para devolver se ele não for carinhoso, acaba muitas vezes com um acidente ou um abandono. E abandonar animal é maus-tratos, crime no Brasil.\n\nPor isso a recomendação, pelas suas respostas, é esperar, sem fechar a porta. O compromisso passa de dez anos e pede casa, dinheiro e pessoas de acordo ao mesmo tempo. Enquanto faltar uma dessas três coisas, a conta sobra para o bicho e para você.\n\nUse o intervalo para conhecer gatos de perto. Pergunte a um veterinário quanto custa o primeiro ano, com consultas, vacinas e castração. Passe uma manhã num abrigo vendo a rotina e, se puder, volte para ajudar. Quando algo mudar, como a casa ou o orçamento, refaça o quiz e compare com as respostas de hoje."
+    }
+  ],
+  "reviewed": false
+}

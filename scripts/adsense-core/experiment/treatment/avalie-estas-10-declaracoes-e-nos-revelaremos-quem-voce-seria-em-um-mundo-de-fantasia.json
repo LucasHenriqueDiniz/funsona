@@ -1,0 +1,407 @@
+{
+  "slug": "avalie-estas-10-declaracoes-e-nos-revelaremos-quem-voce-seria-em-um-mundo-de-fantasia",
+  "title": "Avalie 10 frases e descubra quem você seria num mundo de fantasia",
+  "description": "Elfo, anão, humano, orc, halfling ou dragão? Diga o quanto concorda com dez frases e veja a qual povo de fantasia você pertenceria.",
+  "intro_content": {
+    "context": "Elfos, anões, humanos, orcs, halflings e dragões atravessam a literatura e os jogos de RPG há muito tempo. Cada povo vive de um jeito: uns pensam em séculos, outros em ferramentas, outros na próxima refeição. Você responde a dez frases e vê qual deles se parece mais com o seu modo de viver.",
+    "what_youll_learn": "O resultado mostra se você seria elfo, anão, humano, orc, halfling ou dragão, como esse povo costuma aparecer nas histórias, as qualidades que vocês compartilham e o desafio típico desse povo, com uma sugestão para lidar com isso na vida real.",
+    "how_scoring_works": "Você avalia cada frase entre concordo totalmente e discordo totalmente. Cada resposta soma pontos para um ou dois povos, e vence o que acumular mais. Responda com a primeira reação, porque ela costuma ser a mais honesta."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Avalie: prefiro planejar pensando em décadas, e não em semanas.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Avalie: um trabalho feito com as próprias mãos vale mais que qualquer elogio.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "anao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Avalie: me adapto rápido a qualquer lugar ou situação nova.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "humano": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Avalie: a lealdade ao meu grupo vem antes de qualquer outra coisa.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "orc": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Avalie: pequenos prazeres, como uma boa refeição e um dia tranquilo, são o que mais importa.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "halfling": 1,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Avalie: gosto de ser respeitado e, em certa medida, temido.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "dragao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Avalie: a natureza e a beleza das coisas me emocionam com facilidade.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "elfo": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Avalie: prefiro resolver as coisas de forma direta, mesmo que seja na base da força.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "orc": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "orc": 1,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "elfo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Avalie: guardo tudo o que conquisto e tenho dificuldade de abrir mão.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "dragao": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "dragao": 1,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "halfling": 1,
+            "elfo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Avalie: mudar de ideia quando surge uma informação nova não me incomoda.",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Concordo totalmente",
+          "outcomeWeights": {
+            "humano": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Concordo",
+          "outcomeWeights": {
+            "humano": 1,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discordo",
+          "outcomeWeights": {
+            "anao": 1,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Discordo totalmente",
+          "outcomeWeights": {
+            "dragao": 1,
+            "anao": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "elfo",
+      "title": "Elfo",
+      "description": "Em O Senhor dos Anéis, os elfos não morrem de velhice; em Dungeons & Dragons, podem passar dos 700 anos. Com tanto tempo, esse povo costuma aparecer ligado às florestas, à música e ao conhecimento antigo, e decide devagar, porque uma década é quase nada para ele.\n\nVocê também trabalha com prazo longo. Guarda dinheiro para a viagem do ano que vem, relê um livro para reparar no que perdeu e prefere dormir antes de uma decisão a responder na hora. Uma paisagem ou uma música bem feita mexe com você de verdade.\n\nNas histórias, o defeito dos elfos é a distância. Eles acham pequenos demais os problemas de hoje e soam frios para quem está no meio de um. Quando alguém trouxer uma urgência que parece boba, pergunte do que a pessoa precisa até amanhã, não o que vai importar em dez anos. E escolha uma vontade sua que vive no “um dia” e marque a data, nem que seja para um passeio de duas horas."
+    },
+    {
+      "key": "anao",
+      "title": "Anão",
+      "description": "Moria e a Montanha Solitária, de Tolkien, ajudaram a fixar o molde: anões abrem cidades dentro da rocha, forjam armas e joias e levam a honra da família a sério. Em Dungeons & Dragons, vivem uns 350 anos, tempo de sobra para aperfeiçoar um ofício e para guardar uma ofensa.\n\nCoisa bem feita é a sua linguagem. Você confere o serviço antes de entregar, conserta em vez de jogar fora e desconfia de atalho. A sua palavra vale como contrato, e quem tem a sua amizade há anos pode ligar até de madrugada.\n\nA pedra também ensina o lado ruim: ela não muda. Rancor velho e “sempre fiz assim” custam tempo e gente. Escolha uma tarefa que você faz do mesmo jeito há anos e peça que alguém mais novo na área mostre como faria. Teste por uma semana antes de julgar. Se o seu método ainda for melhor, você terá a prova. Se não for, ganhou horas para gastar no que gosta de construir."
+    },
+    {
+      "key": "humano",
+      "title": "Humano",
+      "description": "Humanos são a régua dos mundos de fantasia: sem magia de nascença, sem séculos pela frente e, por isso mesmo, com pressa. O Livro do Jogador de Dungeons & Dragons já os descreveu como o povo mais adaptável e ambicioso entre os comuns. Enquanto o elfo pensa no assunto, eles fundam um reino, perdem e começam outro.\n\nRecomeço não assusta você. Em poucas semanas num lugar novo, já sabe onde fica o pão bom e o nome do porteiro. Você conversa com grupos que não se falam entre si, aprende no meio do caminho e troca de ideia quando o argumento é melhor.\n\nO problema da pressa é a coleção de coisas pela metade: o curso, o instrumento, o projeto do mês passado. Liste o que está aberto e escolha um item para terminar antes de começar qualquer outro. Os demais, encerre de propósito, sem culpa. No fim do mês, aproveite o item pronto antes de abrir o próximo."
+    },
+    {
+      "key": "orc",
+      "title": "Orc",
+      "description": "Nos livros de Tolkien, os orcs são soldados do inimigo. Jogos como Warcraft mudaram essa imagem e deram a eles clãs, xamãs e dramas próprios, e Dungeons & Dragons hoje os oferece como povo para o jogador escolher. Continuam fortes e diretos, só que agora têm o próprio lado da história.\n\nQuem é seu, você defende. Se alguém do grupo está em apuros, a resposta vem antes do plano. A franqueza também poupa tempo: as pessoas sabem o que você acha sem precisar adivinhar.\n\nMachado, porém, não serve para todo problema. Discussão com quem você ama, reunião tensa e recado por escrito pedem outra ferramenta. Quando o sangue ferver, espere dez minutos e faça uma pergunta antes de dar a sua opinião. Se a conversa continuar quente, combine outro horário e volte a ela. Alguém do grupo provavelmente copia o seu jeito de reagir, e isso já é liderança, mesmo que você nunca tenha pedido o cargo."
+    },
+    {
+      "key": "halfling",
+      "title": "Halfling",
+      "description": "O halfling é parente próximo dos hobbits de Tolkien. Dungeons & Dragons usava a palavra “hobbit” e trocou nos anos 1970, depois de uma reclamação dos donos dos direitos. A fama ficou: gente pequena, casa confortável, boa mesa e uma coragem que só aparece quando a aventura bate à porta, como aconteceu com Bilbo.\n\nO seu luxo é simples. Café sem pressa, panela no fogo, visita que fica até tarde na cozinha. Você percebe quem está sem graça na roda e puxa uma cadeira.\n\nToca boa demais vira desculpa. Convite recusado, viagem adiada, vaga que parecia dar trabalho: às vezes o conforto decide por você sem avisar. Aceite o próximo convite que não seja perigoso, só inconveniente, e leve um pedaço de casa, como um lanche ou uma companhia. Se for ruim, você volta com história para contar. Se for bom, ganha um lugar novo para gostar. Nos dois casos, a sua cadeira preferida continua onde estava."
+    },
+    {
+      "key": "dragao",
+      "title": "Dragão",
+      "description": "Smaug dormia sobre o ouro em O Hobbit e notou a falta de uma única taça. É o retrato clássico: antigo, inteligente, orgulhoso e dono de um tesouro que ninguém toca. Dungeons & Dragons acrescentou outro tipo, os dragões metálicos, como o de ouro, que costumam usar o poder para proteger os outros.\n\nPresença você tem. Sabe quanto custou o que conquistou, não aceita acordo ruim por educação e defende o seu território, seja um projeto, uma ideia ou a disposição dos móveis. Quando você se cala numa conversa, as pessoas percebem.\n\nO cavaleiro dá menos trabalho que o isolamento. Controlar tudo afasta justamente quem gostaria de ajudar a cuidar do tesouro. Escolha uma coisa que só você faz e ensine a alguém, do começo ao fim, sem corrigir no meio. Depois, deixe que essa pessoa cuide daquilo por um mês. Você continua sendo a referência no assunto e ganha alguém para dividir a guarda."
+    }
+  ],
+  "reviewed": false
+}
