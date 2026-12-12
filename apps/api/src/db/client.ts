@@ -455,29 +455,29 @@ export async function decrementQuizLikes(env: Env["Bindings"], quizId: string) {
 // ─── Tags ───────────────────────────────────────────────────────────────────
 
 // Ported from supabase's sync_quiz_tags(): normalizes, replaces the join
-// rows, and recomputes each tag's quiz_count.
+// rows, and recomputes each tag's quiz_count. One batch, so the number of
+// queries does not grow with the tags table and a failure leaves no half-done sync.
 export async function syncQuizTags(env: Env["Bindings"], quizId: string, rawTags: string[]) {
   const db = getDb(env);
   const normalized = [...new Set(rawTags.map((t) => t.trim().toLowerCase()).filter(Boolean))].sort().slice(0, 20);
+  const slugs = JSON.stringify(normalized);
+  const now = nowIso();
 
-  await db.prepare("DELETE FROM quiz_tags WHERE quiz_id = ?").bind(quizId).run();
-
-  for (const slug of normalized) {
-    const existing = await db.prepare("SELECT id FROM tags WHERE slug = ?").bind(slug).first<{ id: string }>();
-    const tagId = existing?.id ?? newId();
-    if (!existing) {
-      await db.prepare("INSERT INTO tags (id, slug, name, created_at) VALUES (?, ?, ?, ?)").bind(tagId, slug, slug, nowIso()).run();
-    }
-    await db.prepare("INSERT OR IGNORE INTO quiz_tags (quiz_id, tag_id) VALUES (?, ?)").bind(quizId, tagId).run();
-  }
-
-  await db.prepare("UPDATE quizzes SET tags = ? WHERE id = ?").bind(JSON.stringify(normalized), quizId).run();
-
-  const affectedTagIds = await db.prepare("SELECT id FROM tags").all<{ id: string }>();
-  for (const { id: tagId } of affectedTagIds.results) {
-    const countRow = await db.prepare("SELECT count(*) as n FROM quiz_tags WHERE tag_id = ?").bind(tagId).first<{ n: number }>();
-    await db.prepare("UPDATE tags SET quiz_count = ? WHERE id = ?").bind(countRow?.n ?? 0, tagId).run();
-  }
+  await db.batch([
+    db.prepare("DELETE FROM quiz_tags WHERE quiz_id = ?").bind(quizId),
+    ...normalized.map((slug) =>
+      db.prepare("INSERT OR IGNORE INTO tags (id, slug, name, created_at) VALUES (?, ?, ?, ?)").bind(newId(), slug, slug, now)
+    ),
+    db
+      .prepare("INSERT INTO quiz_tags (quiz_id, tag_id) SELECT ?, id FROM tags WHERE slug IN (SELECT value FROM json_each(?))")
+      .bind(quizId, slugs),
+    db.prepare("UPDATE quizzes SET tags = ? WHERE id = ?").bind(slugs, quizId),
+    db.prepare(
+      `UPDATE tags SET quiz_count = c.n
+       FROM (SELECT t.id, count(qt.quiz_id) AS n FROM tags t LEFT JOIN quiz_tags qt ON qt.tag_id = t.id GROUP BY t.id) c
+       WHERE c.id = tags.id AND tags.quiz_count IS NOT c.n`
+    ),
+  ]);
 }
 
 // ─── Likes ──────────────────────────────────────────────────────────────────
@@ -679,31 +679,29 @@ export async function getLeaderboardWindow(env: Env["Bindings"], window: string,
 }
 
 // RANK() semantics (matches the ported Postgres RANK() OVER (ORDER BY xp DESC)):
-// tied scores share the same rank, and the next distinct score skips ahead
-// by the number of tied rows above it — not a plain dense array position.
-function rankOf(results: { user_id: string; xp: number }[], userId: string) {
-  const target = results.find((r) => r.user_id === userId);
-  if (!target) return null;
-  return { xp: target.xp, rank: results.filter((r) => r.xp > target.xp).length + 1 };
-}
-
+// one plus the number of users with more XP, so tied scores share a rank and
+// the next distinct score skips ahead.
 export async function getMyLeaderboardRank(env: Env["Bindings"], userId: string, window: string) {
   const db = getDb(env);
-  if (window === "weekly" || window === "monthly") {
-    const since = windowStartIso(window)!;
-    const { results } = await db
-      .prepare(
-        `SELECT user_id, SUM(xp_gained) as xp FROM quiz_results WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id ORDER BY xp DESC`
-      )
-      .bind(since)
-      .all<{ user_id: string; xp: number }>();
-    const ranked = rankOf(results, userId);
-    if (!ranked) return null;
-    const profile = await getProfileById(env, userId);
-    return { rank: ranked.rank, xp: ranked.xp, handle: profile?.handle, display_name: profile?.display_name, avatar_url: profile?.avatar_url, level: profile?.level };
-  }
-  const { results } = await db.prepare("SELECT user_id, xp_all_time as xp FROM leaderboard ORDER BY xp_all_time DESC").all<{ user_id: string; xp: number }>();
-  const ranked = rankOf(results, userId);
+  const since = windowStartIso(window);
+  const statement = since
+    ? db
+        .prepare(
+          `WITH totals AS (
+             SELECT user_id, SUM(xp_gained) AS xp FROM quiz_results
+             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id
+           )
+           SELECT me.xp AS xp, (SELECT count(*) FROM totals t WHERE t.xp > me.xp) + 1 AS rank
+           FROM totals me WHERE me.user_id = ?`
+        )
+        .bind(since, userId)
+    : db
+        .prepare(
+          `SELECT me.xp_all_time AS xp, (SELECT count(*) FROM leaderboard l WHERE l.xp_all_time > me.xp_all_time) + 1 AS rank
+           FROM leaderboard me WHERE me.user_id = ?`
+        )
+        .bind(userId);
+  const ranked = await statement.first<{ xp: number; rank: number }>();
   if (!ranked) return null;
   const profile = await getProfileById(env, userId);
   return { rank: ranked.rank, xp: ranked.xp, handle: profile?.handle, display_name: profile?.display_name, avatar_url: profile?.avatar_url, level: profile?.level };
