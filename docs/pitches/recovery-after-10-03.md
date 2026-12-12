@@ -205,6 +205,9 @@ The verdicts were checked on synthetic data over the real split before this was 
 "recovered" and "no effect", and 2% / 2% reads "inconclusive". The A/A run on the real six weeks
 before the rewrite reads "inconclusive".
 
+**The experiment started on 2026-12-12 at 22:50 UTC**, the time of the write (slice 04). Eight weeks
+later is 2027-02-06.
+
 **When:** 14 days after the end of the first **core** update that **begins after** the rewrite's
 production write, plus the 2-day Search Console lag. Never earlier than the write + 8 weeks. The
 December 2026 core update (begun 2026-11-24) does **not** count. Hard stop **2027-06-30**: with no
@@ -271,7 +274,7 @@ own.
 | D9 | 22 of the 33 drafts are light edits of the live text (slice 02). Run the experiment as it is, or rewrite those further first? | **Rewrite first, 2026-12-12.** The agent's recommendation, taken under Lucas's "vai fazendo automático o que precisa". He was not asked this one directly. Done the same day: 51% → 6% of the live wording on average, 18% at most. Limit and numbers in slice 02 |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
-**Lucas's time:** 1 minute of `wrangler login` before slice 04. Optional: 2 minutes of
+**Lucas's time:** nothing until the read. Optional: 2 minutes of
 Cloudflare dashboard sign-in, 10 minutes of Bing.
 
 ## Research needed
@@ -298,6 +301,6 @@ The live site and the live database, measured at both ends. A green suite says n
 ## Success criteria
 
 - [x] The November update read and recorded before the rewrite ships (2026-12-12)
-- [ ] The rewrite ships in one write, with this read in its PR, and the production checks above pass
+- [x] The rewrite ships in one write, with this read in its record, and the production checks above pass (2026-12-12, slice 04)
 - [ ] The read happens on its date with both verdicts and the numbers
 - [ ] No AdSense request is made while any line of the criterion fails

@@ -74,8 +74,9 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 - **`quizzes.ads_eligible` is one switch for three things:** whether a quiz is indexable, carries ad
   code, and appears in listings and the sitemap.
 - **A recovery experiment is under way** (`docs/pitches/recovery-after-10-03.md`): half of the curated
-  quizzes get a rewrite, half are the control. Read its scope before changing a published quiz or anything
-  that alters public pages. A change to a control quiz ends the experiment for its pair.
+  quizzes were rewritten on 2026-12-12, half are the control, and none of the 66 changes until the read. Read
+  its scope before changing a published quiz or anything that alters public pages. A change to a control quiz
+  ends the experiment for its pair.
 - **Cloudflare puts a BOM (U+FEFF) in front of the variables it injects.** It has broken Clerk and the
   ad slots. Read API secrets through `secret()` in `apps/api/src/lib/env.ts`; `astro.config.mjs` and
   `middleware.ts` clean the web ones.

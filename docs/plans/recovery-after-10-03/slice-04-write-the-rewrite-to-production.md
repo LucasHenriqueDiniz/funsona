@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 ---
 
 # Slice 04 — Write the 33 rewritten quizzes to production, in one write
@@ -24,7 +24,76 @@ slice's PR or record, and do not edit the thresholds after the write.
 Nothing else in the site changes in the same week: no code deploy that touches pages, no guide, no
 category, no robots change.
 
-## Where it stands (2026-12-12)
+## Record — written on 2026-12-12, 22:50:07 → 22:51:43 UTC
+
+| check | result |
+|---|---|
+| slice 00's read, again on the day | still demoted: 1.0 impression a week against 307.1, 0.3% |
+| backup | `D:\Backups\funsona\2026-12-12-antes-da-reescrita\` on the Windows PC. It restores: 777 rows, and the counts by `status` and `ads_eligible` equal production's |
+| Time Travel bookmark, the second resort | `0000b0e1-00000000-0000513f-d85abcd13da40008c435a55cd0e736f2` |
+| production against the 12-02 export, 66 quizzes | no difference. The drafts' ids, weights, keys and titles equal production's, 33 of 33 |
+| dry run on a local copy of production | 33 changed / 0 control changed, `render.mjs` 33 of 33 pages, and the undo brought all 66 rows back |
+| **the write** | **33 changed / 0 control changed**, with the drafts' text and the same outcome images |
+| `report.mjs --target remote` | 33 of 33 meet the bar |
+| pages on funsona.com (`render.mjs`) | 33 × 200, each with its new intro and every outcome |
+| images of the 33 | 236 of 236 answer 200 |
+| sitemap | the same 84 URLs. `lastmod` moved on the 33 treatment quizzes, on no control and on nothing else |
+| PR #24 | squash-merged at 22:53 UTC. It changes no file of either app |
+
+**To undo**, in the desktop app's Terminal panel, signed in to Cloudflare:
+
+```bash
+node scripts/adsense-core/experiment/undo.mjs --target remote --backup D:/Backups/funsona/2026-12-12-antes-da-reescrita/quizzes.sqlite
+```
+
+- **PR #32 was deployed 19 minutes before the write**, and it edits `quiz/[slug].astro`. It does not break the rule
+  above: it only escapes `<` inside the JSON-LD, its author compared the 66 quiz pages before and after and found them
+  identical byte for byte, and it reaches both groups alike.
+- **Not done:** no quiz was played to the end. Locally the play page needs a real Clerk key, and on production a play
+  writes to the database. Ids, weights and keys did not change, so the scoring is the one that was live.
+- `web-local-api` does not start on Windows, which has no `env` command. The local pages were served by `web` with an
+  `.env.local`.
+
+The rule for the read, copied from the pitch on the day of the write:
+
+> **Metric:** Search Console impressions per week per quiz, `www.` and apex merged by path, divided by
+> the same quiz's impressions per week in the baseline (2026-09-03 → 10-02). The read window is the two
+> full Monday-to-Sunday weeks ending on or before the read date.
+>
+> **Q1, the site.** All 66 quizzes together. **Recovered** at ≥ 25% of the baseline week (≥ 76.8 /
+> week), **still demoted** under 5% (< 15.4 / week), **partial** between.
+>
+> **Q2, the rewrite.** The pairs are ranks 1–2, 3–4, … of the split file. The read uses the 19
+> pairs where both quizzes had ≥ 5 baseline impressions. A pair is a win
+> when the rewritten quiz has the higher ratio, a loss when the control does, a tie when equal (both 0,
+> mostly); ties are dropped. Group ratios R_T and R_C are over all 33 quizzes each.
+>
+> | verdict | rule |
+> |---|---|
+> | **helps** | ≥ 8 non-tied pairs, one-sided sign test on wins p < 0.05, **and** R_T ≥ 2 × R_C |
+> | **hurts** | ≥ 8 non-tied pairs, sign test on losses p < 0.05, **and** R_C ≥ 2 × R_T |
+> | **no effect** | ≥ 8 non-tied pairs, wins ≤ losses, **and** R_T < 1.25 × R_C |
+> | **inconclusive** | anything else, including fewer than 8 non-tied pairs |
+>
+> The verdicts were checked on synthetic data over the real split before this was written: 30% /
+> 3% reads "helps" (18 wins, 0 losses), 1% / 20% reads "hurts" (0 / 17), 40% / 40% reads
+> "recovered" and "no effect", and 2% / 2% reads "inconclusive". The A/A run on the real six weeks
+> before the rewrite reads "inconclusive".
+>
+> **When:** 14 days after the end of the first **core** update that **begins after** the rewrite's
+> production write, plus the 2-day Search Console lag. Never earlier than the write + 8 weeks. The
+> December 2026 core update (begun 2026-11-24) does **not** count. Hard stop **2027-06-30**: with no
+> qualifying update by then, the result is "not tested".
+>
+> | Q1 \ Q2 | action |
+> |---|---|
+> | any, Q2 **helps** | rewrite the control group the same way, in one write, and read again at the next core update |
+> | recovered, Q2 no effect or inconclusive | keep both as they are; the AdSense criterion becomes the next gate |
+> | still demoted or partial, Q2 **no effect** or **hurts** | stop. Park the site: online, no AdSense request, no more time. If "hurts", restoring the 33 from the before export is Lucas's call |
+> | still demoted or partial, Q2 inconclusive | keep, read again at the next qualifying core update, inside the hard stop |
+> | not tested | Lucas decides: keep waiting, or park |
+
+## Where it stood before the write (2026-12-12)
 
 | need | state |
 |---|---|
@@ -36,7 +105,7 @@ category, no robots change.
 | undo, dry-run locally | **done** (`undo.mjs`), on a database built from the migrations and the 12-02 export, not on a copy of production |
 | PR #24 merged | open on purpose: it merges when this slice runs, **by squash only**. Its first commit holds an older export with 14 quizzes outside the experiment, which a merge commit or a rebase would bring into `main` |
 
-### The scripts, in `scripts/adsense-core/experiment/` on PR #24's branch
+### The scripts, in `scripts/adsense-core/experiment/`
 
 | script | what it does |
 |---|---|
@@ -52,7 +121,7 @@ control quiz and a repeated one, and nothing changes; the drafts as they are in 
 red; the undo leaves all 66 rows equal to the backup. **Not covered:** the remote side of `wrangler d1`, and the pages, which need the local copy
 of production.
 
-On the day, from the repo root of PR #24's branch:
+On the day, from the repo root:
 
 ```bash
 node apps/api/node_modules/wrangler/bin/wrangler.js login       # Lucas, in the browser

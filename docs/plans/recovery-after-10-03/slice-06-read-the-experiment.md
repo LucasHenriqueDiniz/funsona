@@ -16,9 +16,13 @@ numbers behind them, and the action the pitch's table assigns to that pair of ve
 
 - The read date, computed from the pitch's rule: 14 days after the end of the first **core** update
   that **begins after** slice 04's write, plus the 2-day lag; never before the write + 8 weeks; hard
-  stop **2027-06-30**. The date is written here once the update ends.
+  stop **2027-06-30**. The date is written here once the update ends. Slice 04 wrote on
+  2026-12-12 22:50 UTC, so the read is **never before 2027-02-06**.
 - 0 min of work until then. If the homelab weekly line is built (pitch, "Proposed for the
   homelab"), it shows R_T and R_C each week. It decides nothing.
+
+- **Pokémon Unite closes on 2027-03-22**, and its quiz is in the treatment group. If the read has not happened by then,
+  Lucas decides between changing its text and waiting, and the outcome says which.
 
 ## Tests
 
