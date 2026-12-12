@@ -22,8 +22,8 @@ Three steps in `scripts/release/check-readiness.mjs` currently cannot pass:
 
 ## Needs
 
-- The answer to the pitch's first open question: does `pnpm db:migrate` stay on the Supabase CLI or
-  become `wrangler d1 migrations apply`? The migration step has to call whichever one is real.
+- Nothing to decide: the `db:*` scripts are gone (2026-12-12), and the migration step calls
+  `wrangler d1 migrations`, the one that is real.
 - `docs/plans/supabase-leftovers/slice-01-rewrite-docs.md` first, or at least alongside:
   `:129` prints "verify Supabase security advisor and production smoke matrix in
   docs/architecture/production-readiness.md", and that document is being rewritten in slice 1.
