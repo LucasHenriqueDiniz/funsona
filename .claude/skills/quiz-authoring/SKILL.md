@@ -58,7 +58,7 @@ Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` wit
   the shape. Drafts exist only on the machine that wrote them; elsewhere, start from the quiz's row
   in D1.
 - `apply.mjs`, `report.mjs` and `images.mjs` start `npx` without a shell, which fails on Windows
-  (`ENOENT`). `images.mjs` also needs the macOS Keychain, ImageMagick and a macOS font. `check.mjs` and
+  (`ENOENT`); PR #24 fixes it and merges with slice 04. `images.mjs` also needs the macOS Keychain, ImageMagick and a macOS font. `check.mjs` and
   `render.mjs` run anywhere.
 
 ## Screen first
