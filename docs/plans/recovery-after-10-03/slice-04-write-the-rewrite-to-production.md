@@ -29,11 +29,37 @@ category, no robots change.
 | need | state |
 |---|---|
 | slice 00 read | done: still demoted. Read once more on the day of the write |
-| slice 02's bar | **not met**: the Sanrio and Demon Slayer drafts, and five that are not shorter |
-| a write path for unreviewed drafts | **not built**. On Windows the scripts also fail before reaching D1, because they start `npx` without a shell |
-| backup that restores | **not taken**. Wrangler is not signed in on the Windows PC, and the `sqlite3` CLI is not installed there (Python's `sqlite3` module is) |
-| undo, dry-run locally | **not written**. There is no local copy of production on that PC yet |
+| slice 02's bar | **met**, on PR #24's branch |
+| a write path for unreviewed drafts | **Lucas decides (D8 in the pitch).** `apply.mjs` still refuses all 33, on purpose. Everything after that gate is rehearsed. The Windows failure is fixed on PR #24's branch |
+| backup that restores | **script ready** (`backup.mjs`), not taken: it needs the sign-in below. It uses Node's own sqlite, so the `sqlite3` CLI is not needed |
+| wrangler signed in on the Windows PC | **no**. Lucas does it, 1 min |
+| undo, dry-run locally | **done** (`undo.mjs`), on a database built from the migrations and the 12-02 export, not on a copy of production |
 | PR #24 merged | open on purpose: it merges when this slice runs |
+
+### The scripts, in `scripts/adsense-core/experiment/` on PR #24's branch
+
+| script | what it does |
+|---|---|
+| `rehearse.mjs` | the whole slice on a throwaway local D1, in about 2 minutes: no sign-in, no network, no copy of production |
+| `backup.mjs` | exports `quizzes`, restores it into a sqlite file outside the repo, compares the counts, prints the Time Travel bookmark |
+| `compare.mjs` | `--expect written` prints `33 changed / 0 control changed` and checks text, outcome images and `updated_at`; `--expect original` proves nothing changed or everything came back |
+| `undo.mjs` | writes the six columns of the 33 rows back from the backup, or of one named quiz |
+
+Rehearsed on Windows on 2026-12-12, all checks green: the 33 drafts are refused and nothing changes; copies
+marked as reviewed, in the temporary directory only, write 33 and 0; `report.mjs` says 33 of 33; a write that
+stops after 5 and a control quiz touched by hand both turn the check red; the undo leaves all 66 rows equal to
+the backup. **Not covered:** the remote side of `wrangler d1`, and the pages, which need the local copy
+of production.
+
+On the day, from the repo root of PR #24's branch:
+
+```bash
+pnpm --filter @funsona/api exec wrangler login       # Lucas, in the browser
+node scripts/adsense-core/experiment/backup.mjs --target remote <new directory outside the repo>
+# the write: waits for D8
+node scripts/adsense-core/experiment/compare.mjs --target remote --backup <dir>/quizzes.sqlite --expect written
+node scripts/adsense-core/experiment/undo.mjs --target remote --backup <dir>/quizzes.sqlite    # only to go back
+```
 
 ## Needs
 

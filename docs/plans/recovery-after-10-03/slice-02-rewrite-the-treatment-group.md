@@ -103,15 +103,45 @@ assumed a male reader.
 | "X, Y e Z" lists | 226 | **188** |
 | gate | — | **33 of 33** |
 
-### Still open before slice 04 can run
+### The other 29 drafts, read one by one (2026-12-12)
 
-- **Two more drafts lost their facts the same way, which PR #24 had not noticed:** Sanrio (67 → 7 names and
-  numbers, while its intro promises excerpts of the official profile) and Demon Slayer (25 → 2). They need
-  the same review. The other 27 were counted, not read. Six of them keep fewer than half of the live
-  names and numbers: Mushoku Tensei, the four horsemen, the cat quiz, and three that had eight or fewer
-  to begin with (weapon, fantasy people, werewolf or vampire).
-- Five drafts are not shorter than the live text: where to live (+8 words), US city (+2), Pokémon Unite
-  (+21), NFL team (+5), ancient mythology (equal, and its `nordica` outcome is the live one word for word).
+Every outcome, question and intro was read against the live text. The counts alone had not shown these:
+
+- **Lost facts, in most of them.** The rewrite dropped a date, a name or a number and filled the space with a
+  generic sentence. The fact went back in from the live text, which was checked against sources in October,
+  and the filler went out.
+- **Sanrio and Demon Slayer** are written again, all 14 outcomes, with their intros and some answers. So are
+  the fantasy quiz (6), the four horsemen (4), part of every Mushoku Tensei outcome, and the `nordica` outcome of
+  ancient mythology, which was the live one word for word.
+- **Two fresh subagents** read those as hostile reviewers against sources, and their findings were applied.
+  Among them: the horsemen intro named all four riders while the text of Revelation names only Death; the Eris
+  and Sylphie outcomes went past the early story the intro promises, and Roxy did not learn magic away from
+  home; the Sanrio intro credited invented preferences to the official profiles; a few answers scored an outcome
+  that says the opposite. The other 24 drafts got the line-by-line read and no outside reviewer.
+- **The marriage quiz** has its safety wording back, and text that assumed a male reader was made neutral
+  in a dozen quizzes.
+- **The five that were not shorter now are**, without losing a fact: where to live 1,817 → 1,785, US city
+  1,644 → 1,592, Pokémon Unite 2,181 → 2,158, NFL team 1,752 → 1,731, ancient mythology 1,497 → 1,480.
+
+| measure, 33 drafts, final | before | after | bar |
+|---|---|---|---|
+| words | 51,724 | **50,342** (−2.7%) | lower: met in the sum and **in 33 of 33** |
+| banned clichés | 23 | **0** | met |
+| "X, Y e Z" lists | 226 | **170** | no number was set |
+| gate (`check.mjs`, without the review flag) | — | **33 of 33** | met |
+| outcome keys, titles, slugs and weights equal to the live quiz | — | **33 of 33** | met |
+| `reviewed: false` in the file | — | **33 of 33** | met |
+
+**The bar is met.** No person has read the drafts, and the files say so.
+
+### What the drafts can and cannot show
+
+⚠️ **22 of the 33 drafts are light edits of the live text.** In the outcomes, the share of 5-word sequences that
+already exist in the live quiz is 51% on average. It is over 50% in 22 quizzes (93% in "do I still love my
+ex", 87% in the PS4 quiz) and under 40% in 11. This was so before the review too (also 51%).
+
+So a null read would say little about what a real rewrite does, and the pitch's read has to be taken that way.
+Whether to run the experiment as it is, or to rewrite the 22 further first, is D9 in the pitch.
 
 ## If stuck
 
