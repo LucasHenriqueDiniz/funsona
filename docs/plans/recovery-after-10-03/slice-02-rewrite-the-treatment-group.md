@@ -120,12 +120,12 @@ Every outcome, question and intro was read against the live text. The counts alo
   that says the opposite. The other 24 drafts got the line-by-line read and no outside reviewer.
 - **The marriage quiz** has its safety wording back, and text that assumed a male reader was made neutral
   in a dozen quizzes.
-- **The five that were not shorter now are**, without losing a fact: where to live 1,817 → 1,785, US city
-  1,644 → 1,592, Pokémon Unite 2,181 → 2,158, NFL team 1,752 → 1,731, ancient mythology 1,497 → 1,480.
+- **The five that were not shorter now are**, without losing a fact: where to live 1,817 → 1,795, US city
+  1,644 → 1,592, Pokémon Unite 2,181 → 2,159, NFL team 1,752 → 1,733, ancient mythology 1,497 → 1,480.
 
 | measure, 33 drafts, final | before | after | bar |
 |---|---|---|---|
-| words | 51,724 | **50,342** (−2.7%) | lower: met in the sum and **in 33 of 33** |
+| words | 51,724 | **50,355** (−2.6%) | lower: met in the sum and **in 33 of 33** |
 | banned clichés | 23 | **0** | met |
 | "X, Y e Z" lists | 226 | **170** | no number was set |
 | gate (`check.mjs`, without the review flag) | — | **33 of 33** | met |
