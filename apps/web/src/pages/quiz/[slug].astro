@@ -8,6 +8,7 @@ import QuizRelated from "@/components/quiz/landing/QuizRelated.astro";
 import CommentSection from "@/components/quiz/CommentSection";
 import AdSlot from "@/components/ads/AdSlot";
 import { apiFetch } from "@/lib/api";
+import { jsonForScript } from "@/lib/json-for-script";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import { getProfile } from "@/lib/api-server";
 import { BRAND_DISCLAIMER } from "@/lib/legal";
@@ -63,7 +64,7 @@ const curated = Boolean(quiz.ads_eligible);
 ---
 
 <Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!curated} ads={curated}>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+  <script is:inline type="application/ld+json" set:html={jsonForScript({
     "@context": "https://schema.org",
     "@type": "Quiz",
     name: quiz.title,
