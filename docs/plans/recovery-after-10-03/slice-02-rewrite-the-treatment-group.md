@@ -1,5 +1,5 @@
 ---
-status: doing
+status: done
 ---
 
 # Slice 02 — Rewrite the treatment group for value, with an AI and no hand review
