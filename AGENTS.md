@@ -63,6 +63,11 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
   request that needs the write is the go, and this replaces the go that older plans ask for, slice 04
   of the recovery plan included. What protects the data is the `d1-write` skill: backup, dry run,
   write, checks, then a report of what changed and how to undo it. It also says when to stop.
+- **Push, open the PR and merge it without asking**, once `pnpm lint` and `pnpm typecheck` pass and the PR's
+  checks are green (decided 2026-12-12). Here this replaces the `hexagram` rule that merging and pushing
+  wait for the owner. It covers the PR of the task at hand: another open PR, or one that names a date or
+  a condition, keeps its own terms, and so does the recovery experiment. A merge publishes, so open the
+  affected page afterwards and revert if it broke. Never force-push `main`.
 - **Everything in the repo is in English**, except product copy.
 
 ## Things that have bitten
