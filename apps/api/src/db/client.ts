@@ -218,10 +218,6 @@ export async function upsertProfileFromClerk(
   await updateProfile(env, id, updates);
 }
 
-export async function deleteProfile(env: Env["Bindings"], id: string) {
-  await getDb(env).prepare("DELETE FROM profiles WHERE id = ?").bind(id).run();
-}
-
 // Clerk's user.deleted webhook carries the Clerk id, which for users carried
 // over from Supabase is not the profile's primary key.
 export async function deleteProfileByClerkUserId(env: Env["Bindings"], clerkUserId: string) {
