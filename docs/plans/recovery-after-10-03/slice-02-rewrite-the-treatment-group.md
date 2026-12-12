@@ -123,7 +123,7 @@ Every outcome, question and intro was read against the live text. The counts alo
 - **The five that were not shorter now are**, without losing a fact: where to live 1,817 → 1,795, US city
   1,644 → 1,592, Pokémon Unite 2,181 → 2,159, NFL team 1,752 → 1,733, ancient mythology 1,497 → 1,480.
 
-| measure, 33 drafts, final | before | after | bar |
+| measure, 33 drafts, after this read | before | after | bar |
 |---|---|---|---|
 | words | 51,724 | **50,355** (−2.6%) | lower: met in the sum and **in 33 of 33** |
 | banned clichés | 23 | **0** | met |
@@ -153,10 +153,50 @@ further first.
 - `measure.py` prints both per quiz (`same5`, `same5_max`) and exits 1 when a draft is over.
 - The quizzes that were written again sit between 0% and 9%. The limit leaves room for what should stay the
   same: names, official terms, emergency numbers.
-- **24 drafts are over it today**: the 22 above, plus the weapon quiz (27%) and werewolf or vampire (38%).
+- **24 drafts were over it on the day**: the 22 above, plus the weapon quiz (27%) and werewolf or vampire (38%).
 - **No fact may be traded for a generic sentence to get under it.** Names and numbers are compared outcome by
   outcome with the text being replaced.
 - The limit does not move after the rewrite. A draft that cannot meet it is reported, not excused.
+
+### The second rewrite and its fact check (2026-12-12)
+
+The 24 drafts over the limit are written again: 148 outcomes and their intros, from a blank page and the same facts.
+They are the same 24 that had no outside reviewer, so each one now has had a separate AI check its facts against sources.
+
+| measure, 33 drafts, final | live | before this rewrite | now | bar |
+|---|---|---|---|---|
+| 5-word sequences already live, mean of the quizzes | — | 51% | **6%** | — |
+| the same, most similar quiz | — | 93% | **18%** | 20% |
+| the same, most similar outcome | — | 100% | **22%** | 30% |
+| words | 51,724 | 50,355 | **50,793** (−1.8%), each quiz below its live one | lower |
+| banned clichés | 23 | 0 | **0** | 0 |
+| "X, Y e Z" lists | 226 | 170 | **144** | — |
+| gate, without the review flag | — | 33 of 33 | **33 of 33** | 33 |
+| slugs, titles, question and answer ids, weights, outcome keys and titles equal to live | — | 33 of 33 | **33 of 33** | 33 |
+| `reviewed: false` in the file | — | 33 of 33 | **33 of 33** | 33 |
+
+- **No fact was cut to get under the limit.** Names and numbers were compared outcome by outcome with the live text and with the
+  draft being replaced. What left was wrong, out of date or an opinion.
+- **The reviewers reported 69 findings.** All were applied but one optional. The ones that matter:
+  - *Wrong, and already in the live text:* claims that newer data reverse (Austin and Denver rents, Canadian mustard seed
+    in Dijon), the number of Brazilians in Portugal, Genshin titles that are not the game's own, free rabies campaigns
+    "in every city".
+  - *Broken by the rewrite:* two facts merged into a false one (Uraraka's hero name, the first ketchup), the wrong Flash as the one
+    created in 1956.
+  - *Advice that could hurt:* a waterfall trail in the rain, 180 and 188 offered as alternatives to 190, an ex's return with no
+    exception for violence, a foster cat for a home without window screens.
+- **The largest overlap left is the safety wording** of the two relationship quizzes, which should not vary.
+- **33 question and answer labels are reworded**, most because they assumed a male reader. Their scores did not change.
+
+**Known and left alone:**
+
+- **Some answers give a point to an outcome that does not match them**, as they do live. "Clima fresco e chuvoso" gives one to Cidade
+  do Cabo, "Partidas rápidas e competitivas" one to Spider-Man. Weights stay equal to live during the experiment.
+- **Pokémon Unite closes on 2027-03-22** (Brasília time, [notice](https://unite.pokemon.com/pt-br/news/unite-end-of-service/)). The
+  intro says so. The outcomes speak of the game in the present, so the quiz needs a new text or a retirement after the read.
+- **The cocktail quiz is for adults.** Lei 15.211/2025 asks for age checks on content forbidden to minors. Whether a quiz that sells
+  nothing falls under it is a legal question nobody has answered. It applies to the live page too.
+- **These facts expire:** the Japan visa waiver (2029-09-29), the populations, the rankings, the titles won.
 
 ## If stuck
 
