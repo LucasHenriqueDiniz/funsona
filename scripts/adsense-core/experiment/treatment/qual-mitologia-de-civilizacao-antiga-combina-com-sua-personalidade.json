@@ -13,105 +13,390 @@
       "id": "q1",
       "title": "Como seria a sua noite de sexta ideal?",
       "answers": [
-        { "id": "a1", "label": "Um jantar longo, com debate sobre tudo.", "outcomeWeights": { "grega": 2 } },
-        { "id": "a2", "label": "Uma fogueira com amigos e histórias de aventura.", "outcomeWeights": { "nordica": 2, "celta": 1 } },
-        { "id": "a3", "label": "Um passeio tranquilo num parque cheio de árvores.", "outcomeWeights": { "japonesa": 2 } },
-        { "id": "a4", "label": "Um museu aberto à noite.", "outcomeWeights": { "egipcia": 2, "asteca": 1 } }
+        {
+          "id": "a1",
+          "label": "Um jantar longo, com debate sobre tudo.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma fogueira com amigos e histórias de aventura.",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um passeio tranquilo num parque cheio de árvores.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um museu aberto à noite.",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        }
       ]
     },
     {
       "id": "q2",
       "title": "Como você costuma resolver um problema?",
       "answers": [
-        { "id": "a1", "label": "Encaro de frente, mesmo que dê trabalho.", "outcomeWeights": { "nordica": 2 } },
-        { "id": "a2", "label": "Organizo tudo e sigo um plano com metas claras.", "outcomeWeights": { "asteca": 2, "egipcia": 1 } },
-        { "id": "a3", "label": "Converso com alguém de confiança e escuto a intuição.", "outcomeWeights": { "celta": 2, "japonesa": 1 } },
-        { "id": "a4", "label": "Penso em todos os lados antes de agir.", "outcomeWeights": { "grega": 2 } }
+        {
+          "id": "a1",
+          "label": "Encaro de frente, mesmo que dê trabalho.",
+          "outcomeWeights": {
+            "nordica": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Organizo tudo e sigo um plano com metas claras.",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Converso com alguém de confiança e escuto a intuição.",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Penso em todos os lados antes de agir.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        }
       ]
     },
     {
       "id": "q3",
       "title": "Qual paisagem combina mais com você?",
       "answers": [
-        { "id": "a1", "label": "Um templo silencioso na montanha.", "outcomeWeights": { "japonesa": 2 } },
-        { "id": "a2", "label": "Um deserto às margens de um grande rio.", "outcomeWeights": { "egipcia": 2, "grega": 1 } },
-        { "id": "a3", "label": "Uma cidade construída sobre um lago.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a4", "label": "Colinas verdes cobertas de neblina.", "outcomeWeights": { "celta": 2, "nordica": 1 } }
+        {
+          "id": "a1",
+          "label": "Um templo silencioso na montanha.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Um deserto às margens de um grande rio.",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uma cidade construída sobre um lago.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Colinas verdes cobertas de neblina.",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        }
       ]
     },
     {
       "id": "q4",
       "title": "Qual elemento representa a sua energia?",
       "answers": [
-        { "id": "a1", "label": "O sol.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a2", "label": "A tempestade.", "outcomeWeights": { "nordica": 2, "grega": 1 } },
-        { "id": "a3", "label": "A água corrente.", "outcomeWeights": { "japonesa": 2 } },
-        { "id": "a4", "label": "A terra fértil.", "outcomeWeights": { "egipcia": 2 } },
-        { "id": "a5", "label": "A floresta.", "outcomeWeights": { "celta": 2 } }
+        {
+          "id": "a1",
+          "label": "O sol.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A tempestade.",
+          "outcomeWeights": {
+            "nordica": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A água corrente.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A terra fértil.",
+          "outcomeWeights": {
+            "egipcia": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "A floresta.",
+          "outcomeWeights": {
+            "celta": 2
+          }
+        }
       ]
     },
     {
       "id": "q5",
       "title": "O que você mais valoriza?",
       "answers": [
-        { "id": "a1", "label": "Conhecimento.", "outcomeWeights": { "grega": 2 } },
-        { "id": "a2", "label": "Coragem.", "outcomeWeights": { "nordica": 2, "celta": 1 } },
-        { "id": "a3", "label": "Equilíbrio.", "outcomeWeights": { "japonesa": 2 } },
-        { "id": "a4", "label": "Justiça.", "outcomeWeights": { "egipcia": 2, "asteca": 1 } }
+        {
+          "id": "a1",
+          "label": "Conhecimento.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Coragem.",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Equilíbrio.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Justiça.",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        }
       ]
     },
     {
       "id": "q6",
       "title": "Numa noite de lua cheia, onde você estaria?",
       "answers": [
-        { "id": "a1", "label": "Observando o céu e anotando as estrelas.", "outcomeWeights": { "asteca": 2, "egipcia": 1 } },
-        { "id": "a2", "label": "Caminhando por uma trilha antiga.", "outcomeWeights": { "celta": 2, "nordica": 1 } },
-        { "id": "a3", "label": "Discutindo filosofia com os amigos.", "outcomeWeights": { "grega": 2 } },
-        { "id": "a4", "label": "Contemplando o reflexo da lua num lago.", "outcomeWeights": { "japonesa": 2 } }
+        {
+          "id": "a1",
+          "label": "Observando o céu e anotando as estrelas.",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Caminhando por uma trilha antiga.",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discutindo filosofia com os amigos.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Contemplando o reflexo da lua num lago.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        }
       ]
     },
     {
       "id": "q7",
       "title": "Diante de um adversário difícil, você...",
       "answers": [
-        { "id": "a1", "label": "Não recua e luta até o fim.", "outcomeWeights": { "nordica": 2 } },
-        { "id": "a2", "label": "Usa a cabeça para encontrar uma saída.", "outcomeWeights": { "grega": 2 } },
-        { "id": "a3", "label": "Confia no que foi preparado antes.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a4", "label": "Busca um acordo que respeite os dois lados.", "outcomeWeights": { "egipcia": 2 } },
-        { "id": "a5", "label": "Espera o momento certo, com paciência.", "outcomeWeights": { "japonesa": 2, "celta": 1 } }
+        {
+          "id": "a1",
+          "label": "Não recua e luta até o fim.",
+          "outcomeWeights": {
+            "nordica": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Usa a cabeça para encontrar uma saída.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Confia no que foi preparado antes.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Busca um acordo que respeite os dois lados.",
+          "outcomeWeights": {
+            "egipcia": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Espera o momento certo, com paciência.",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        }
       ]
     },
     {
       "id": "q8",
       "title": "Que tipo de legado você quer deixar?",
       "answers": [
-        { "id": "a1", "label": "Algo que atravesse séculos.", "outcomeWeights": { "egipcia": 2, "grega": 1 } },
-        { "id": "a2", "label": "Uma comunidade unida e forte.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a3", "label": "Histórias contadas de geração em geração.", "outcomeWeights": { "celta": 2, "nordica": 1 } },
-        { "id": "a4", "label": "Um lugar bem cuidado para quem vier depois.", "outcomeWeights": { "japonesa": 2 } }
+        {
+          "id": "a1",
+          "label": "Algo que atravesse séculos.",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma comunidade unida e forte.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Histórias contadas de geração em geração.",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um lugar bem cuidado para quem vier depois.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        }
       ]
     },
     {
       "id": "q9",
       "title": "Qual destes defeitos é mais seu?",
       "answers": [
-        { "id": "a1", "label": "Discutir até ter razão.", "outcomeWeights": { "grega": 2 } },
-        { "id": "a2", "label": "Teimosia.", "outcomeWeights": { "nordica": 2 } },
-        { "id": "a3", "label": "Exigir perfeição de mim e dos outros.", "outcomeWeights": { "egipcia": 2 } },
-        { "id": "a4", "label": "Rigidez com regras e horários.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a5", "label": "Viver no mundo da lua.", "outcomeWeights": { "celta": 2, "japonesa": 1 } }
+        {
+          "id": "a1",
+          "label": "Discutir até ter razão.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Teimosia.",
+          "outcomeWeights": {
+            "nordica": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Exigir perfeição de mim e dos outros.",
+          "outcomeWeights": {
+            "egipcia": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Rigidez com regras e horários.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Viver no mundo da lua.",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        }
       ]
     },
     {
       "id": "q10",
       "title": "Qual frase combina com você?",
       "answers": [
-        { "id": "a1", "label": "Tudo tem seu tempo e seu lugar.", "outcomeWeights": { "japonesa": 2 } },
-        { "id": "a2", "label": "O destino favorece quem não desiste.", "outcomeWeights": { "nordica": 2 } },
-        { "id": "a3", "label": "A verdade pesa mais que o ouro.", "outcomeWeights": { "egipcia": 2 } },
-        { "id": "a4", "label": "Juntos, construímos cidades.", "outcomeWeights": { "asteca": 2 } },
-        { "id": "a5", "label": "Há magia nas coisas antigas.", "outcomeWeights": { "celta": 2 } },
-        { "id": "a6", "label": "Conhece-te a ti mesmo.", "outcomeWeights": { "grega": 2 } }
+        {
+          "id": "a1",
+          "label": "Tudo tem seu tempo e seu lugar.",
+          "outcomeWeights": {
+            "japonesa": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O destino favorece quem não desiste.",
+          "outcomeWeights": {
+            "nordica": 2
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A verdade pesa mais que o ouro.",
+          "outcomeWeights": {
+            "egipcia": 2
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Juntos, construímos cidades.",
+          "outcomeWeights": {
+            "asteca": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Há magia nas coisas antigas.",
+          "outcomeWeights": {
+            "celta": 2
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Conhece-te a ti mesmo.",
+          "outcomeWeights": {
+            "grega": 2
+          }
+        }
       ]
     }
   ],
@@ -124,12 +409,12 @@
     {
       "key": "nordica",
       "title": "Mitologia nórdica",
-      "description": "Sua mitologia é a nórdica. Quase tudo o que se sabe dela vem de textos islandeses do século 13: a Edda em prosa, escrita por Snorri Sturluson por volta de 1220 como manual para poetas, e a Edda poética, preservada num manuscrito que a Dinamarca devolveu à Islândia em 1971. Odin, Thor e Loki são as figuras centrais, mas os mitos diferem dos filmes da Marvel: Loki não é irmão de Thor, e sim irmão de sangue de Odin, por um pacto.\n\nCoragem e resistência definem você. Encara o frio, as tempestades e os dias ruins de frente, valoriza a lealdade da sua turma e acredita que uma boa história ao redor do fogo vale mais que muito discurso. Quando decide algo, vai até o fim.\n\nIr até o fim tem um lado difícil: a teimosia de não pedir ajuda nem mudar de rota. Escolha um projeto em que você está empacado e peça a opinião de alguém que pensa diferente. Mesmo os deuses nórdicos consultavam outros antes das grandes batalhas, e a resposta pode encurtar o caminho."
+      "description": "Sua mitologia é a nórdica. O que sabemos dela vem quase todo da Islândia do século 13: da Edda em prosa, que Snorri Sturluson escreveu por volta de 1220 como manual para poetas, e da Edda poética, num manuscrito que a Dinamarca devolveu aos islandeses em 1971. Odin, Thor e Loki dominam as histórias. Quem só viu os filmes da Marvel estranha um detalhe: Loki não é irmão de Thor, e sim irmão de sangue de Odin, por um pacto.\n\nVocê não some quando o dia é ruim. Encara o problema de frente, fica ao lado da sua turma quando a coisa aperta e prefere uma boa história ao redor do fogo a um discurso.\n\nLevar tudo até o fim, porém, pode virar teimosia. Nem Odin dispensava conselho: nos mitos, ele consulta a cabeça de Mímir e uma vidente. Pegue um projeto em que você empacou e mostre a alguém que pensa diferente, com uma pergunta específica. A resposta pode mudar a rota e poupar semanas."
     },
     {
       "key": "japonesa",
       "title": "Mitologia japonesa",
-      "description": "Sua mitologia é a japonesa, ligada ao xintoísmo. As histórias mais antigas estão no Kojiki, de 712, e no Nihon Shoki, de 720, escritos em parte para dar legitimidade à casa imperial. Nelas, o casal Izanagi e Izanami cria as ilhas do Japão, e do olho esquerdo de Izanagi nasce Amaterasu, a deusa do sol, enquanto Susanoo, ligado às tempestades, surge de outra parte do corpo. O xintoísmo segue vivo, com santuários espalhados por todo o país.\n\nEquilíbrio é o que você procura. Gosta de natureza, de rituais simples e de lugares bem cuidados, e percebe detalhes que passam despercebidos para os outros. Respeita o tempo das coisas e prefere harmonia a confronto, o que faz de você alguém agradável de ter por perto.\n\nEvitar conflito a qualquer custo pode deixar um incômodo crescendo em silêncio. Quando algo te incomodar de verdade, escolha um momento calmo e fale com a pessoa envolvida. Uma conversa tranquila e direta preserva a harmonia que você valoriza por muito mais tempo."
+      "description": "Sua mitologia é a japonesa, ligada ao xintoísmo. As histórias mais antigas estão no Kojiki, de 712, e no Nihon Shoki, de 720, escritos em parte para dar legitimidade à casa imperial. Nelas, o casal Izanagi e Izanami cria as ilhas do Japão, e do olho esquerdo de Izanagi nasce Amaterasu, a deusa do sol, enquanto do nariz nasce Susanoo, ligado às tempestades. O xintoísmo é uma religião viva, com dezenas de milhares de santuários no Japão.\n\nEquilíbrio é o que você procura. Gosta de natureza, de rituais simples e de lugares bem cuidados, e percebe detalhes que passam despercebidos para os outros. Respeita o tempo das coisas e prefere harmonia a confronto.\n\nEvitar conflito a qualquer custo pode deixar um incômodo crescendo em silêncio. Quando algo te incomodar de verdade, escolha um momento calmo e fale com a pessoa envolvida. Uma conversa tranquila e direta preserva a harmonia que você valoriza por muito mais tempo."
     },
     {
       "key": "egipcia",
@@ -144,7 +429,7 @@
     {
       "key": "celta",
       "title": "Mitologia celta",
-      "description": "Sua mitologia é a celta. Os povos celtas quase não deixaram textos sobre os próprios deuses, e o que chegou até nós foi registrado por monges cristãos na Irlanda e no País de Gales a partir do século 7. O Livro das Invasões irlandês é do século 11, e as histórias galesas sobreviveram em manuscritos do século 14, conhecidas como Mabinogion na tradução de Lady Charlotte Guest. Dagda, Lugh e Brigid estão entre as figuras irlandesas mais lembradas.\n\nIntuição e imaginação são o seu forte. Você gosta de histórias antigas, de paisagens com neblina e de conversas sem hora para acabar. Sente as coisas antes de explicá-las e acredita que existe magia nos detalhes do dia a dia.\n\nViver no mundo da lua tem charme, mas pode atrasar compromissos concretos. Escolha uma ideia que você vem adiando e defina uma data para o primeiro passo. A imaginação continua livre, e agora com um caminho para chegar a algum lugar."
+      "description": "Sua mitologia é a celta. Os povos celtas quase não deixaram textos sobre os próprios deuses, e o que chegou até nós foi registrado por monges cristãos na Irlanda e no País de Gales a partir do século 7. O Livro das Invasões irlandês é do século 11, e as histórias galesas sobreviveram em manuscritos do século 14, conhecidas como Mabinogion desde a tradução de Lady Charlotte Guest, publicada entre 1838 e 1849. Dagda, Lugh e Brigid estão entre as figuras irlandesas mais lembradas.\n\nIntuição e imaginação são o seu forte. Você gosta de histórias antigas, de paisagens com neblina e de conversas sem hora para acabar. Sente as coisas antes de explicá-las e acredita que existe magia nos detalhes do dia a dia.\n\nViver no mundo da lua tem charme, mas pode atrasar compromissos concretos. Escolha uma ideia que você vem adiando e defina uma data para o primeiro passo. A imaginação continua livre, e agora com um caminho para chegar a algum lugar."
     }
   ]
 }
