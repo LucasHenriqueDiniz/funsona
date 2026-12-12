@@ -86,9 +86,9 @@ assumed a male reader.
 - All 26 outcomes are written again: who the character is, with facts; what the reader shares with them;
   one specific thing to do. No two outcomes of a quiz open a paragraph the same way.
 - Two fresh subagents then read them as hostile reviewers against sources. Their findings were applied:
-  wrong facts, some of them from the live text (Kuboyasu led a biker gang; Matt only starts at the Grill after Vicki dies; Zoro did put
-  Luffy's dream first), overstatements, a Bonnie answer built on distrust, and answers that did not fit
-  the outcome they score. Fandom blocks automated reads, so some details rest on search excerpts of it.
+  wrong facts, some of them from the live text (Kuboyasu led a biker gang; Matt only starts at the Grill
+  after Vicki dies; Zoro did put Luffy's dream first), overstatements, a Bonnie answer built on distrust,
+  and answers that did not fit the outcome they score. Fandom blocks automated reads, so some details rest on search excerpts of it.
 - Safety text is back: 190 in the "justa" outcome, with the advice not to step in alone, and CVV 188 in
   "escuta".
 - Unchanged and checked against the live quiz: slugs, titles, outcome keys and titles, weights. All 26
@@ -105,7 +105,7 @@ assumed a male reader.
 
 ### Still open before slice 04 can run
 
-- **Two more drafts lost their facts the same way, and PR #24 does not say so:** Sanrio (67 → 7 names and
+- **Two more drafts lost their facts the same way, which PR #24 had not noticed:** Sanrio (67 → 7 names and
   numbers, while its intro promises excerpts of the official profile) and Demon Slayer (25 → 2). They need
   the same review. The other 27 were counted, not read. Six of them keep fewer than half of the live
   names and numbers: Mushoku Tensei, the four horsemen, the cat quiz, and three that had eight or fewer
