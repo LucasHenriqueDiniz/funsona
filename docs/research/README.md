@@ -93,6 +93,8 @@ Investigations and benchmarks already done. Do not repeat research listed here u
   the rewrite and the November core update. The 88 indexable pages are not thin (a quiz page has a
   median of 1,168 unique words) but every quiz and guide was written by an LLM between 10-19 and
   10-22, with no owner edits recorded. No reader outside a brand search has been measured.
+- Read again on 2026-12-12 for the November core update: still demoted, 1.0 impression a week on the
+  66 quizzes against 307.1 before the drop.
 - Full note, the per-page inventory and the bet's read script: `2026-12-02-recovery-inventory/research.md`.
   The pitch it feeds is `../pitches/recovery-after-10-03.md`.
 

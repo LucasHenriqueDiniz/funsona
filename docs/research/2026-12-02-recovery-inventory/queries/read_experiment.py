@@ -3,7 +3,7 @@
 Run from the repo root:
 
     python3 -I docs/research/2026-12-02-recovery-inventory/queries/read_experiment.py \
-        [--split FILE] [--end YYYY-MM-DD] [--window START END]
+        [--split FILE] [--end YYYY-MM-DD] [--window START END] [--db FILE]
 
 The rules are in `docs/pitches/recovery-after-10-03.md`, "Pre-registered read". Do not change a
 threshold here without changing it there, and do not change either after the rewrite ships.
@@ -22,15 +22,18 @@ threshold here without changing it there, and do not change either after the rew
   R_T and R_C over all 33 quizzes each.
 
 Calls the Search Console API live through `sitestats gsc funsona --dim date,page`. Rows for
-`www.funsona.com` and `funsona.com` are merged by path.
+`www.funsona.com` and `funsona.com` are merged by path. Where `sitestats` is not installed, `--db` reads the
+same rows from a copy of the homelab's `sites.db`, which its `sites.diario` job collects daily.
 """
 import datetime as dt
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 from collections import defaultdict
 from math import comb
+from pathlib import Path
 from urllib.parse import urlparse
 
 SITESTATS = os.path.expanduser("~/.claude/skills/site-stats/bin/sitestats")
@@ -48,6 +51,17 @@ def gsc(start, end):
     out = subprocess.run([SITESTATS, "gsc", "funsona", "--dim", "date,page", "--start", start, "--end", end,
                           "--lag", "0", "--limit", "25000", "--json"], capture_output=True, text=True, check=True).stdout
     return json.loads(out)["rows"]
+
+
+def gsc_from_db(db, start, end):
+    con = sqlite3.connect(Path(db).resolve().as_uri() + "?mode=ro", uri=True)
+    span = ("sc-domain:funsona.com", start, end)
+    # gsc_total has one row per collected day, zeros included, so a gap here is missing data, not zero.
+    collected = con.execute("SELECT count(*) FROM gsc_total WHERE site = ? AND data BETWEEN ? AND ?", span).fetchone()[0]
+    if collected != days(start, end):
+        sys.exit(f"{db} holds {collected} of the {days(start, end)} days in {start}..{end}")
+    rows = con.execute("SELECT data, pagina, impressoes FROM gsc_pagina WHERE site = ? AND data BETWEEN ? AND ?", span)
+    return [{"keys": [day, url], "impressions": int(n)} for day, url, n in rows]
 
 
 def days(a, b):
@@ -70,6 +84,7 @@ def main():
     end = args[args.index("--end") + 1] if "--end" in args else (dt.date.today() - dt.timedelta(days=2)).isoformat()
     window = (args[args.index("--window") + 1], args[args.index("--window") + 2]) if "--window" in args else two_weeks_before(end)
     split = args[args.index("--split") + 1] if "--split" in args else SPLIT
+    db = args[args.index("--db") + 1] if "--db" in args else None
     quizzes = json.load(open(split))["quizzes"]
     groups = [{"slug": q["slug"], "group": q["group"], "imp_before": q["imp_before"], "pair": i // 2 + 1}
               for i, q in enumerate(quizzes)]
@@ -80,7 +95,8 @@ def main():
     paths = {f"/quiz/{g['slug']}": g for g in groups}
 
     imp = defaultdict(lambda: defaultdict(int))  # path -> day -> impressions
-    for r in gsc(BASELINE[0], max(window[1], BASELINE[1])):
+    span = BASELINE[0], max(window[1], BASELINE[1])
+    for r in gsc_from_db(db, *span) if db else gsc(*span):
         day, url = r["keys"]
         path = urlparse(url).path.rstrip("/")
         if path in paths:

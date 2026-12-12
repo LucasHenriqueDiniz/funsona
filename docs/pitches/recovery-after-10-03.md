@@ -153,7 +153,7 @@ No new component.
 
 ### In scope
 
-- [ ] The November core update read on 2026-12-10, recorded with the number
+- [x] The November core update read, recorded with the number (2026-12-12: still demoted, 1.0 a week against 307.1)
 - [ ] Web Analytics and GA4 read once, with a referrer table from 2026-08-01
 - [ ] The 33 treatment quizzes rewritten, gated and measured, in one PR (#24, its own session)
 - [ ] One production write of the 33 after 2026-12-10, measured on the live site
@@ -231,7 +231,7 @@ Measured on one day, and pasted into slice 07 with the numbers. Every line must 
 | 2 | Search Console, last 28 days, whole property: **≥ 40 clicks and ≥ 800 impressions**, and brand queries ("funsona") **≤ half** of the clicks that have a query row. Before the drop, 28 days held about 72 clicks and 2,290 impressions | 2 clicks, 25 impressions, all brand |
 | 3 | Readers outside Google: Web Analytics `bot = 0` **≥ 10 visits a day**, 28-day average, or **twice slice 01's 08-01 → 10-02 baseline** if that is higher. At least one referrer host other than a Google search with **≥ 30 visits** in the 28 days | not read |
 | 4 | ~~≥ 12 indexable quizzes made or edited by Lucas by hand~~ **Retired 2026-12-02** with the hand work. This removes the only human-curation signal the plan had; AdSense's "manual review or curation" wording makes a request on lines 1–3, 5–6 weaker than the one first planned (inference) | — |
-| 5 | `adsense-site-auditor` full run with **0 Blockers**, and SERP overlap measured on 10 treatment quizzes, each under 60% | 0 Blockers on 11-05; overlap never measured |
+| 5 | `adsense-site-auditor` full run with **0 Blockers**, and SERP overlap measured on 10 treatment quizzes, each under 60% | 0 Blockers on 11-05 ([audit](../plans/adsense-low-value-content/audit-2026-11-05.md)); overlap never measured |
 | 6 | **≥ 90 days since the last rejection** (2026-11-25), so not before **2027-02-23** | 7 days |
 
 Line 1 cannot pass before a core update begins and ends after the rewrite's write, so the earliest
@@ -265,7 +265,8 @@ own.
 | D3 | One new hand-written quiz every 14 days? | **Retired 2026-12-02**, same reason |
 | D4 | Guides: merge two and keep one, or withhold all six? | **Retired 2026-12-02**: the merge was hand work. Guides stay unchanged and outside the experiment (6 baseline impressions, nothing to read) |
 | move 4 | Withhold the 61 machine-written quizzes? | **Retired 2026-12-02**: Lucas chose "A, faz a reescrita por IA". The control group must stay indexed |
-| D5 | Deploy the rewrite after slice 00's read (2026-12-10)? | the plan's default: yes, unless slice 00 reads "recovered" |
+| D5 | Deploy the rewrite after slice 00's read (2026-12-10)? | the plan's default: yes, unless slice 00 reads "recovered". **Read 2026-12-12: "still demoted", so yes**, once slices 02 and 04 meet what they list |
+| D7 | Four of the 33 drafts were written without reading the full live text, and PR #24 asks for a human review. Who does it? | **open**, asked 2026-12-12. No hand work (D2, D3) points to an AI comparing each with the live text, and the drafts staying marked as unreviewed |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** none required. Optional: 2 minutes of Cloudflare sign-in, 10 minutes of Bing.
@@ -293,7 +294,7 @@ The live site and the live database, measured at both ends. A green suite says n
 
 ## Success criteria
 
-- [ ] The November update read and recorded before the rewrite ships
+- [x] The November update read and recorded before the rewrite ships (2026-12-12)
 - [ ] The rewrite ships in one write, with this read in its PR, and the production checks above pass
 - [ ] The read happens on its date with both verdicts and the numbers
 - [ ] No AdSense request is made while any line of the criterion fails

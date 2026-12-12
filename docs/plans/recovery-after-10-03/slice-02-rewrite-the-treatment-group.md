@@ -54,8 +54,30 @@ The PR shows, per quiz and summed over the group:
 
 **As opened on 2026-12-02**, PR #24 reports words 51,724 → 51,436 (−0.6%) and clichés 23 → 20 over
 the 33, against 0 asked. It also says four drafts were written without reading the full current
-text and "need human review before deploy", which no one is set to do. Both are open against the
-bar above before slice 04 can run.
+text and "need human review before deploy", which no one is set to do.
+
+**Measured again on 2026-12-12: the PR's "after" numbers are wrong, and the drafts are better than it
+says.** Its `measure.py` copies `content` from each draft, but a draft keeps `questions` and `outcomes`
+at the top level. So the "after" columns counted the live questions and outcomes, and only the
+description and intro of the rewrite. With the same counter on the whole draft:
+
+| measure, 33 drafts | before | PR #24 says | measured 2026-12-12 | bar |
+|---|---|---|---|---|
+| words | 51,724 | 51,436 | **50,092** (−3.2%) | lower: met in the sum, **not in 5 quizzes** |
+| banned clichés | 23 | 20 | **0** | met |
+| "X, Y e Z" lists (a rough proxy) | 226 | 227 | **202** | no number was set |
+| gate (`check.mjs`) | — | 33 of 33 | 33 of 33 | met |
+| outcome keys, titles and weights equal to the live quiz | — | — | 33 of 33 | met |
+| `reviewed: false` written in the file | — | — | **0 of 33**: the field is absent | not met |
+
+What is open before slice 04 can run:
+
+- Fix `measure.py` and its CSV in PR #24, so the record stops saying the rewrite changed nothing.
+- Write `reviewed: false` in the 33 drafts.
+- Five drafts are not shorter: where to live (+8 words), US city (+2), Pokémon Unite (+21), NFL team
+  (+5), ancient mythology (equal). The last one also keeps its `nordica` outcome word for word.
+- **The four unread drafts** (Saiki K., the vampire show, anime roles, kindness): someone has to compare
+  them with the live text. Who does it is Lucas's call.
 
 ## If stuck
 
