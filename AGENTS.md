@@ -20,7 +20,6 @@ The project left Supabase for D1, R2 and Clerk in July 2026. What still says Sup
 (`docs/pitches/supabase-leftovers.md`):
 
 - `supabase/migrations/` is history. The live migrations are in `apps/api/src/db/migrations/`.
-- `pnpm db:*` calls the Supabase CLI. Do not use it for this database.
 - `pnpm release:ready` cannot pass: three of its steps still check Supabase.
 - `docs/architecture/ARCHITECTURE.md`, `docs/product/README.md`, `docs/roadmap/README.md`,
   `docs/research/README.md` and `docs/architecture/production-readiness.md` describe Supabase for

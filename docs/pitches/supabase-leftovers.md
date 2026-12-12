@@ -50,8 +50,7 @@ whose subject no longer exists cannot be fixed by editing nouns.
 - `AGENTS.md`
 - `docs/architecture/ARCHITECTURE.md`, `docs/product/README.md`, `docs/roadmap/README.md`,
   `docs/research/README.md`, `docs/architecture/production-readiness.md`
-- `scripts/release/check-readiness.mjs`, and the `db:*` scripts in `package.json` that call the
-  Supabase CLI
+- `scripts/release/check-readiness.mjs`
 
 ## Scope
 
@@ -72,8 +71,9 @@ whose subject no longer exists cannot be fixed by editing nouns.
 
 ## Open questions
 
-- Should `pnpm db:migrate` keep the Supabase CLI, or become `wrangler d1 migrations apply`? The
-  readiness script's migration step depends on the answer.
+- ~~Should `pnpm db:migrate` keep the Supabase CLI, or become `wrangler d1 migrations apply`?~~ The four
+  `db:*` scripts were removed on 2026-12-12. Migrations run with the `wrangler d1 migrations apply`
+  command in `AGENTS.md`, so that is what the readiness script's migration step should call.
 - Is `supabase/migrations/` still needed to reproduce the schema, or is
   `apps/api/src/db/migrations/0001_initial.sql` self-contained?
 
