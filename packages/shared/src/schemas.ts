@@ -109,7 +109,8 @@ export const CreateQuizSchema = QuizSchema.omit({
   slug: z.string().min(1).max(200).optional(),
 });
 
-export const UpdateQuizSchema = CreateQuizSchema.partial();
+// No slug: it is the quiz's public URL, and it is fixed once the quiz exists.
+export const UpdateQuizSchema = CreateQuizSchema.omit({ slug: true }).partial();
 
 // Quiz Result
 export const QuizResultSchema = z.object({

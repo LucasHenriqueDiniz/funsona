@@ -22,6 +22,7 @@ import {
   unlikeQuiz,
   hasLiked,
   insertQuizResult,
+  isAdmin,
   parseJson,
   createReport,
   resolveOpenReports,
@@ -293,10 +294,20 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
+  if (Object.keys(parsed.data).length === 0) {
+    return c.json({ success: false, error: "No fields to update" }, 400);
+  }
 
   const quiz = await getQuizById(c.env, id);
   if (!quiz || quiz.author_id !== userId) {
     return c.json({ success: false, error: "Forbidden" }, 403);
+  }
+
+  const byAdmin = await isAdmin(c.env, userId);
+
+  // ARCHIVED is how an admin hides a quiz (POST "/:id/hide" below), so only an admin lifts it.
+  if (quiz.status === "ARCHIVED" && (parsed.data.status ?? "ARCHIVED") !== "ARCHIVED" && !byAdmin) {
+    return c.json({ success: false, error: "Archived quiz" }, 403);
   }
 
   const normalizedTags = parsed.data.tags !== undefined ? normalizeTags(parsed.data.tags) : undefined;
@@ -304,6 +315,8 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
     ...parsed.data,
     ...(normalizedTags !== undefined ? { tags: normalizedTags } : {}),
     ...(parsed.data.settings !== undefined ? { settings: normalizeSettings(parsed.data.settings) ?? {} } : {}),
+    // The approval is for the text an admin read, so an edit sends the quiz back to review.
+    ...(quiz.ads_eligible && !byAdmin ? { ads_eligible: 0 } : {}),
   };
 
   const updated = await updateQuiz(c.env, id, updates);
