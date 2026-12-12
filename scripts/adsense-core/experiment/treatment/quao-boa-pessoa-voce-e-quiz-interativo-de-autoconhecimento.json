@@ -4,8 +4,8 @@
   "description": "Prática, de escuta, generosa, justa, comunitária ou discreta: veja qual é o seu jeito de fazer o bem, sem nota e sem julgamento.",
   "intro_content": {
     "context": "Gentileza não cabe numa nota de zero a dez: cada pessoa ajuda do seu jeito, e todos os jeitos contam. Este quiz não mede a sua bondade, e sim qual forma a sua gentileza costuma tomar no dia a dia. Você responde a situações comuns, como achar uma carteira ou receber um vizinho novo.",
-    "what_youll_learn": "Você descobre qual dos seis estilos de gentileza combina mais com você, o que esse jeito de ajudar costuma significar na rotina e uma sugestão prática para levar o seu estilo para a semana.",
-    "how_scoring_works": "São dez perguntas sobre situações do cotidiano, da carteira perdida ao vizinho de mudança. Cada resposta soma pontos para um ou dois estilos, e aparece o que tiver mais pontos. Nenhum estilo é melhor que outro."
+    "what_youll_learn": "Você descobre qual dos seis estilos de gentileza combina mais com você, onde ele aparece na rotina, o risco de cada um e uma sugestão prática. Quatro dos resultados trazem também um dado de pesquisa ou uma data ligada ao tema.",
+    "how_scoring_works": "São dez perguntas sobre o cotidiano. Cada resposta soma pontos para um ou dois estilos, e aparece o que tiver mais pontos. Nenhum estilo é melhor que outro."
   },
   "questions": [
     {
@@ -37,7 +37,7 @@
         },
         {
           "id": "a4",
-          "label": "Fico pensando no susto que a pessoa deve estar passando.",
+          "label": "Procuro um contato e ligo para acalmar a pessoa.",
           "outcomeWeights": {
             "escuta": 2
           }
@@ -46,7 +46,7 @@
     },
     {
       "id": "q2",
-      "title": "Um amigo está passando por um momento difícil. Você...",
+      "title": "Um amigo está passando por um momento difícil. O que você faz?",
       "answers": [
         {
           "id": "a1",
@@ -118,7 +118,7 @@
     },
     {
       "id": "q4",
-      "title": "Uma campanha de doação aparece no seu feed. Você...",
+      "title": "Uma campanha de doação aparece no seu feed. O que você faz?",
       "answers": [
         {
           "id": "a1",
@@ -129,7 +129,7 @@
         },
         {
           "id": "a2",
-          "label": "Pesquiso se a organização é séria antes.",
+          "label": "Pesquiso antes se a organização é séria.",
           "outcomeWeights": {
             "justa": 2
           }
@@ -154,7 +154,7 @@
     },
     {
       "id": "q5",
-      "title": "Um vizinho novo está carregando caixas sozinho. Você...",
+      "title": "Um vizinho novo está carregando caixas sozinho. O que você faz?",
       "answers": [
         {
           "id": "a1",
@@ -324,7 +324,7 @@
         },
         {
           "id": "a4",
-          "label": "Defender que a divisão das tarefas da ceia seja justa.",
+          "label": "Garantir uma divisão justa das tarefas da ceia.",
           "outcomeWeights": {
             "justa": 2
           }
@@ -391,32 +391,33 @@
     {
       "key": "pratica",
       "title": "Gentileza prática",
-      "description": "A gentileza prática aparece quando alguém precisa de algo concreto e você resolve. Ela não se contenta em lamentar um problema: leva comida, carrega caixas, pega o documento certo. Para quem tem esse estilo, ajudar é fazer, e a ação diz mais do que qualquer discurso.\n\nSe você se parece com esse jeito, tende a agir na hora. Tem um olhar para o que falta e para a solução mais simples, e costuma ser o amigo que aparece com a ferramenta certa. As pessoas sabem que, quando você se oferece, o que prometeu vai acontecer.\n\nO cuidado é que a pressa de resolver pode passar por cima do que a pessoa sente. Nem sempre quem precisa de ajuda quer uma solução pronta. Antes de agir, pergunte: o que você gostaria que fizessem por você nessa situação? Esta semana, faça uma ajuda prática e, junto com ela, uma pergunta sobre como a pessoa está se sentindo."
+      "description": "Achou a carteira, devolveu no mesmo dia. Com você, ajuda vira tarefa concluída: a caixa carregada, a comida na porta, o documento que faltava. Você olha para um problema e já enxerga o próximo passo.\n\nAjudar também pode fazer bem a quem ajuda. Num estudo publicado em 2005, a psicóloga Sonja Lyubomirsky e colegas pediram a estudantes cinco gentilezas por semana, durante seis semanas. O bem-estar só aumentou em quem juntou as cinco num mesmo dia. Os próprios autores falam em evidência preliminar, mas a ideia é fácil de testar: escolha um dia fixo e junte nele as ajudas que você faria de qualquer jeito.\n\nO risco do seu estilo é entregar a solução errada com muita eficiência. Antes de agir, pergunte “o que ajudaria agora?” e aceite a resposta, mesmo que seja companhia e nenhuma tarefa. Se a agenda já está cheia de favores, escolha um para passar adiante. Dizer que não dá também é um jeito de respeitar quem conta com você."
     },
     {
       "key": "escuta",
       "title": "Gentileza de escuta",
-      "description": "A gentileza de escuta se mostra no tempo que você dá para alguém falar. Não é preciso consertar nada: basta estar presente, ouvir sem interromper e perguntar o que a pessoa precisa de verdade. Para quem tem esse estilo, ouvir também é ajudar, e muitas vezes é o que mais faz diferença.\n\nVocê tende a se reconhecer nisso se percebe rápido quando alguém está triste e se sente mal diante de quem está sozinho. Costuma ser a pessoa que liga, manda mensagem de conforto e lembra de perguntar como a coisa ficou. Suas conversas costumam ser longas e cuidadosas.\n\nO risco é absorver demais a dor dos outros. Quem escuta muito pode se esgotar, e a vontade de estar sempre disponível deixa pouco espaço para as próprias necessidades. Reserve um momento da sua semana para cuidar de si e tenha uma pessoa de confiança para desabafar também. Escutar bem precisa de equilíbrio."
+      "description": "Enquanto os outros procuram a frase certa, você deixa a pessoa terminar. O que você oferece é tempo: a ligação sem pressa, a pergunta feita de novo dias depois, a memória do que foi contado em confiança. Quem já conversou com você sabe a diferença entre ter atenção e esperar a vez de falar.\n\nGestos assim têm até data no calendário. O Dia Mundial da Gentileza, 13 de novembro, foi criado em 1998 pelo Movimento Mundial da Gentileza, rede que surgiu de um encontro em Tóquio. Serve de desculpa para mandar aquela mensagem que você vem adiando.\n\nOuvir muito pesa, e há conversas que uma amizade não resolve. Tenha alguém que escute você com a mesma calma. Se perceber que a pessoa precisa de mais do que companhia, sugira um profissional de saúde mental. Em caso de sofrimento intenso, o CVV atende de graça pelo telefone 188, a qualquer hora do dia ou da noite, e isso vale para ela e para você."
     },
     {
       "key": "generosa",
       "title": "Gentileza generosa",
-      "description": "A gentileza generosa é a que dá sem fazer conta. Ela aparece quando você oferece o melhor pedaço, compra presentes para quem não espera e transforma um gesto simples em algo especial. Para quem tem esse estilo, a alegria de quem recebe é uma parte importante do ato.\n\nSe você se identifica, costuma ser a pessoa que pensa nos outros antes de si, divide o que tem e se sente bem quando alguém fica contente. É calorosa, aberta e tem facilidade para celebrar as conquistas dos amigos com entusiasmo.\n\nO cuidado é que dar demais pode virar obrigação, e a sensação de não ser suficiente aparece sem aviso. Quando você se esquece de entrar na própria lista, o cansaço chega. Esta semana, separe um pouco do que costuma doar para você mesmo, sem culpa. Generosidade de verdade também inclui quem dá. Doar tempo, atenção e carinho também conta, e não precisa caber no orçamento."
+      "description": "Dividir, para você, vem antes de fazer a conta. É o último pedaço oferecido sem hesitar, o presente fora de data, a vaquinha que você abre e também paga. Ver a reação da outra pessoa faz parte da graça.\n\nVocê tem bastante companhia. Segundo o relatório mundial de doações de 2026 da Charities Aid Foundation, 59% dos brasileiros fizeram algum tipo de doação em 2025. E a sensação boa que muita gente relata depois de ajudar tem até apelido em inglês, helper's high, título de um artigo de Allan Luks de 1988.\n\nGenerosidade dura mais com limite. Some o que você gastou com presentes e doações nos últimos três meses, divida por três e veja se esse valor cabe no mês. Se couber, ele vira o seu orçamento para dar sem culpa. Se não couber, troque parte do dinheiro por tempo, porque uma tarde de ajuda também conta. Antes de doar para uma campanha, procure a prestação de contas. Se não achar, escolha outra."
     },
     {
       "key": "justa",
       "title": "Gentileza justa",
-      "description": "A gentileza justa se preocupa em tratar cada pessoa de forma equilibrada. Ela aparece quando você defende quem está sendo excluído, quer dividir as tarefas com clareza e pesquisa antes de confiar. Para quem tem esse estilo, o bem começa pela equidade, e a regra importa tanto quanto o gesto.\n\nVocê tende a se reconhecer aqui se se incomoda com injustiças, gosta de ver as coisas organizadas e se sente bem quando todos têm a mesma chance. Costuma intervir quando alguém é tratado mal e tem um senso de certo e errado que orienta as suas escolhas.\n\nO risco é transformar justiça em rigidez. Quando você só enxerga o que está errado, pode perder a chance de acolher quem errou por desatenção. Antes de apontar uma falha, pergunte qual é o contexto e pense se existe uma saída que respeite a todos. Justiça com flexibilidade costuma convencer mais do que a cobrança."
+      "description": "Dois pesos e duas medidas incomodam você mais do que grosseria. Você repara em quem fica de fora: na tarefa que sempre sobra para a mesma pessoa, na piada à custa de quem não pode responder, na regra que só vale para alguns. Você também confere se a campanha é séria antes de compartilhar, para que a ajuda chegue a quem precisa. Falar na hora exige coragem, e você tem.\n\nDuas cautelas ajudam esse senso de justiça a durar. A primeira é a segurança: se houver violência ou ameaça, não intervenha por conta própria. Afaste-se, ligue para o 190 e ofereça apoio à pessoa depois, quando o risco tiver passado. A segunda é o contexto. Antes de apontar um erro, pergunte “aconteceu alguma coisa?”. Parte das injustiças do dia a dia é descuido, e uma conversa costuma resolver. Guarde a cobrança firme para quem ouviu, entendeu e continuou fazendo igual."
     },
     {
       "key": "comunitaria",
       "title": "Gentileza comunitária",
-      "description": "A gentileza comunitária pensa no grupo como um todo. Ela aparece quando você apresenta vizinhos uns aos outros, organiza turnos de ajuda e propõe atividades que reúnem a turma. Para quem tem esse estilo, o bem cresce quando é dividido e o bairro inteiro se beneficia dele.\n\nSe você se parece com esse jeito, costuma ser quem puxa a mobilização e lembra de chamar as pessoas. Tem facilidade para conectar gente diferente e enxerga, com clareza, o que precisa mudar no lugar onde vive. As pessoas contam com você para organizar algo em grupo.\n\nO desafio é cansar quem está do seu lado. Quando a coordenação fica concentrada em você, a sobrecarga pode aparecer e o grupo pode depender demais de uma pessoa só. Esta semana, divida uma tarefa com alguém que ainda não se envolveu e deixe essa pessoa propor algo. Comunidade forte se sustenta com mais de uma liderança."
+      "description": "Onde os outros veem um problema do bairro, você vê uma lista de pessoas para chamar. Sua gentileza junta gente: o vizinho novo apresentado ao prédio, o rodízio para ajudar uma amiga doente, o mutirão que só saiu porque você mandou a primeira mensagem.\n\nÉ um talento que faz falta. Segundo o IBGE, 7,3 milhões de pessoas fizeram trabalho voluntário no Brasil em 2022, o equivalente a 4,2% da população de 14 anos ou mais. O país tem até um Dia Nacional do Voluntariado, 28 de agosto, criado por lei em 1985.\n\nA armadilha é virar a única pessoa que sabe onde está tudo. Ao montar a próxima ação, escreva as tarefas numa lista aberta, com nome e prazo, e deixe pelo menos uma tarefa sem dono até alguém se oferecer. Combine também quem assume se você faltar. Grupo que depende de uma só pessoa costuma parar nas férias dela. Quando o comando é dividido, o projeto continua, e você volta a aproveitar o mutirão em vez de só administrar."
     },
     {
       "key": "discreta",
       "title": "Gentileza discreta",
-      "description": "A gentileza discreta prefere agir sem plateia. Ela aparece no bilhete escrito à mão, na ajuda na cozinha que ninguém pediu, na doação feita sem alarde. Para quem tem esse estilo, o bem não precisa de aplauso, e o gesto tem valor justamente por não buscar reconhecimento.\n\nVocê tende a se reconhecer aqui se prefere não se destacar, guarda o que faz para si e se sente desconfortável quando alguém elogia demais um gesto seu. Costuma ser a pessoa que nota detalhes e age sem alarde, deixando tudo mais leve para os outros.\n\nO cuidado é que a discrição pode virar invisibilidade. Quem ajuda em silêncio às vezes não recebe o retorno de que precisa, e os amigos podem não saber o quanto você se importa. Esta semana, conte a alguém próximo sobre um gesto seu que foi importante para você. Deixar o outro ver a sua gentileza também é uma forma de estreitar laços."
+      "description": "Ninguém viu, e para você está ótimo. A louça apareceu lavada, a doação entrou sem nome, o bilhete ficou embaixo do teclado. São gestos sem assinatura, como devolver o carrinho do mercado ou lembrar do aniversário de quem costuma ser esquecido.\n\nFazer o bem sem plateia tem uma vantagem prática: você continua nos dias em que ninguém agradece. Elogio em público, aliás, pode até deixar você sem jeito.\n\nO silêncio, no entanto, funciona nos dois sentidos. Quem não sabe o que você faz também não percebe quando você para de dar conta. Escolha uma pessoa próxima e diga duas coisas na mesma conversa: algo que você fez por ela e algo de que precisa agora. Pode ser por mensagem, se falar for difícil. E, quando ouvir o próximo “obrigado”, evite o “não foi nada”. Um “fiz com gosto” mantém a discrição e deixa a outra pessoa agradecer, o que para muita gente é importante."
     }
-  ]
+  ],
+  "reviewed": false
 }

@@ -33,8 +33,8 @@ def measure(q):
 
 
 def main():
-    before = {r["slug"]: r for r in json.load(open(sys.argv[1]))}
-    split = json.load(open(sys.argv[2]))
+    before = {r["slug"]: r for r in json.load(open(sys.argv[1], encoding="utf-8"))}
+    split = json.load(open(sys.argv[2], encoding="utf-8"))
     drafts_dir = sys.argv[3]
     w = csv.writer(sys.stdout)
     w.writerow(["slug", "group", "changed", "words_before", "words_after", "cliche_before", "cliche_after", "trio_before", "trio_after"])
@@ -45,11 +45,9 @@ def main():
         wb, cb, tb = measure(b)
         path = os.path.join(drafts_dir, slug + ".json")
         if group == "treatment" and os.path.exists(path):
-            after = json.load(open(path))
-            merged = dict(b)
-            merged.update({k: after[k] for k in ("description", "intro_content", "content") if k in after})
-            # content of a draft holds only questions and outcomes; title stays the same
-            wa, ca, ta = measure(merged)
+            draft = json.load(open(path, encoding="utf-8"))
+            # A draft keeps questions and outcomes at the top level; a D1 row keeps them in content.
+            wa, ca, ta = measure({**draft, "content": {k: draft[k] for k in ("questions", "outcomes")}})
             changed = "yes"
         else:
             wa, ca, ta = wb, cb, tb
