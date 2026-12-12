@@ -20,8 +20,9 @@ Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` wit
 
 - The 33 **control** quizzes do not change until the experiment is read. A fix to one ends its pair.
 - The 33 **treatment** quizzes change in a single write, under slice 04's conditions.
-- Their drafts are unreviewed by the owner's decision of 2026-12-02. `apply.mjs` refuses them, and
-  slice 04 says what has to exist first. Marking them `reviewed` would make the record false.
+- Their drafts are unreviewed by the owner's decision of 2026-12-02. On 2026-12-12 the owner allowed
+  `apply.mjs --unreviewed-experiment` for these 33 and no other draft. Marking them `reviewed` would make
+  the record false.
 
 ## Hard stops
 

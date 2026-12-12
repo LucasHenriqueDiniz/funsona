@@ -30,7 +30,7 @@ category, no robots change.
 |---|---|
 | slice 00 read | done: still demoted. Read once more on the day of the write |
 | slice 02's bar | **met**, on PR #24's branch |
-| a write path for unreviewed drafts | **Lucas decides (D8 in the pitch).** `apply.mjs` still refuses all 33, on purpose. Everything after that gate is rehearsed. The Windows failure is fixed on PR #24's branch |
+| a write path for unreviewed drafts | **done**, on PR #24's branch: `apply.mjs --unreviewed-experiment`, allowed by Lucas for these 33 (D8 in the pitch). The Windows failure is fixed there too |
 | backup that restores | **script ready** (`backup.mjs`), not taken: it needs the sign-in below. It uses Node's own sqlite, so the `sqlite3` CLI is not needed |
 | wrangler signed in on the Windows PC | **no**. Lucas does it, 1 min |
 | undo, dry-run locally | **done** (`undo.mjs`), on a database built from the migrations and the 12-02 export, not on a copy of production |
@@ -45,21 +45,27 @@ category, no robots change.
 | `compare.mjs` | `--expect written` prints `33 changed / 0 control changed` and checks text, outcome images and `updated_at`; `--expect original` proves nothing changed or everything came back |
 | `undo.mjs` | writes the six columns of the 33 rows back from the backup, or of one named quiz |
 
-Rehearsed on Windows on 2026-12-12, and again the same day with the final texts, all checks green: the 33 drafts are refused and nothing changes; copies
-marked as reviewed, in the temporary directory only, write 33 and 0; `report.mjs` says 33 of 33; a write that
-stops after 5 and a control quiz touched by hand both turn the check red; the undo leaves all 66 rows equal to
-the backup. **Not covered:** the remote side of `wrangler d1`, and the pages, which need the local copy
+Rehearsed on Windows on 2026-12-12, the last time with the final texts and the mode below, all checks green:
+without the mode the 33 drafts are refused; the mode refuses a draft that claims a review, 32 of the 33, a
+control quiz and a repeated one, and nothing changes; the drafts as they are in the repo write 33 and 0;
+`report.mjs` says 33 of 33; a write that stops after 5 and a control quiz touched by hand both turn the check
+red; the undo leaves all 66 rows equal to the backup. **Not covered:** the remote side of `wrangler d1`, and the pages, which need the local copy
 of production.
 
 On the day, from the repo root of PR #24's branch:
 
 ```bash
-pnpm --filter @funsona/api exec wrangler login       # Lucas, in the browser
+node apps/api/node_modules/wrangler/bin/wrangler.js login       # Lucas, in the browser
 node scripts/adsense-core/experiment/backup.mjs --target remote <new directory outside the repo>
-# the write: waits for D8
+node scripts/adsense-core/rewrite/apply.mjs --target remote --unreviewed-experiment scripts/adsense-core/experiment/treatment/*.json
 node scripts/adsense-core/experiment/compare.mjs --target remote --backup <dir>/quizzes.sqlite --expect written
 node scripts/adsense-core/experiment/undo.mjs --target remote --backup <dir>/quizzes.sqlite    # only to go back
 ```
+
+⚠️ **On the Windows PC, run all of it in the desktop app's Terminal panel.** The app gives its own shell a private
+copy of `%APPDATA%`, with an expired sign-in from November, so a login made in the Terminal is invisible there
+(checked 2026-12-12). `pnpm` is not on the Terminal's path, hence `node`. PowerShell does not expand
+`*.json` for `node`, so pass the 33 files by name or from a `.ps1`.
 
 ## Needs
 
@@ -67,15 +73,14 @@ node scripts/adsense-core/experiment/undo.mjs --target remote --backup <dir>/qui
   demoted.** Run the same read once more on the day of the write: a spam update ended on 2026-12-09,
   after slice 00's window. If Q1 reads "recovered" then, Lucas decides.
 - Slice 02 merged, with its bar met.
-- **A write path for unreviewed drafts.** `apply.mjs` refuses any draft without `reviewed: true`,
-  and these are unreviewed by decision. The path has to keep that true: an explicit mode that
-  accepts only drafts marked as an unreviewed AI rewrite, and refuses one that also claims a review.
-  Setting `reviewed: true` on them would repeat the 10-19 → 10-22 record ("agent set reviewed:
+- ~~**A write path for unreviewed drafts.**~~ **Done 2026-12-12**, `--unreviewed-experiment`. `apply.mjs`
+  refuses any draft without `reviewed: true`, and these are unreviewed by decision. The mode keeps that
+  true: it takes the 33 treatment quizzes together, each saying `reviewed: false`, and nothing else. Setting `reviewed: true` on them would repeat the 10-19 → 10-22 record ("agent set reviewed:
   true, no owner edits").
 - ~~Lucas's go in chat on the day.~~ **Replaced 2026-12-12:** writes to production D1 no longer wait
   for it (`AGENTS.md`). The conditions in this list still hold, and the `d1-write` skill says when to
   stop.
-- **A signed-in wrangler** on the machine that writes: `pnpm --filter @funsona/api exec wrangler login`.
+- **A signed-in wrangler** on the machine that writes: the login command above.
   It opens the browser, so Lucas does it. 1 min.
 - **Backup before the write:**
   - `wrangler d1 export funsona-db --remote --output <dated file outside the repo>`, restored into a
