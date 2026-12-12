@@ -19,12 +19,17 @@ const INTRO_KEYS = ["context", "what_youll_learn", "how_scoring_works"];
 
 export const words = (text) => String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
 
-/** Every reason a draft may not be written. An empty list is the only pass. */
-export function gate(draft) {
+/**
+ * Every reason a draft may not be written. An empty list is the only pass.
+ * `unreviewed` is for the recovery experiment only: it takes a draft that says no person read it, and
+ * refuses one that claims a review.
+ */
+export function gate(draft, { unreviewed = false } = {}) {
   const errors = [];
   const fail = (msg) => errors.push(msg);
 
-  if (draft.reviewed !== true) fail("reviewed is not true: the owner has not signed this draft off");
+  if (unreviewed && draft.reviewed !== false) fail("reviewed is not false: the unreviewed mode only takes drafts that say no person read them");
+  if (!unreviewed && draft.reviewed !== true) fail("reviewed is not true: the owner has not signed this draft off");
   if (!draft.slug) fail("no slug");
   if (!String(draft.title ?? "").trim()) fail("no title");
   if (!String(draft.description ?? "").trim()) fail("no description");

@@ -6,16 +6,21 @@
 // Third-party covers are cleared; covers on api.funsona.com are kept (their origin is an open
 // question in docs/research/2026-10-18-catalogue-origin).
 //
-// Usage: node scripts/adsense-core/rewrite/apply.mjs --target local|remote <draft.json> [...]
+// One exception, decided by the owner on 2026-12-12 (D8 in docs/pitches/recovery-after-10-03.md): with
+// --unreviewed-experiment it writes the 33 treatment quizzes of the recovery experiment, which no person
+// has read. It takes all 33 together and nothing else, and each must say `reviewed: false`.
+//
+// Usage: node scripts/adsense-core/rewrite/apply.mjs --target local|remote [--unreviewed-experiment] <draft.json> [...]
 
 import { readFileSync } from "node:fs";
 import { executeFile, gate, query, sqlString, toContent } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const target = args[args.indexOf("--target") + 1];
-const files = args.filter((a, i) => a !== "--target" && args[i - 1] !== "--target");
+const unreviewed = args.includes("--unreviewed-experiment");
+const files = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--target");
 if (!["local", "remote"].includes(target) || files.length === 0) {
-  console.error("usage: apply.mjs --target local|remote <draft.json> [...]");
+  console.error("usage: apply.mjs --target local|remote [--unreviewed-experiment] <draft.json> [...]");
   process.exit(2);
 }
 
@@ -23,7 +28,7 @@ const drafts = files.map((f) => ({ file: f, draft: JSON.parse(readFileSync(f, "u
 
 let refused = 0;
 for (const { file, draft } of drafts) {
-  const errors = gate(draft);
+  const errors = gate(draft, { unreviewed });
   if (errors.length) {
     refused += 1;
     console.error(`REFUSED ${file}`);
@@ -36,6 +41,17 @@ if (refused) {
 }
 
 const slugs = drafts.map(({ draft }) => draft.slug);
+if (unreviewed) {
+  const { TREATMENT } = await import("../experiment/shared.mjs");
+  const extra = slugs.filter((s, i) => !TREATMENT.includes(s) || slugs.indexOf(s) !== i);
+  const missing = TREATMENT.filter((s) => !slugs.includes(s));
+  if (extra.length || missing.length) {
+    console.error(`--unreviewed-experiment takes the ${TREATMENT.length} treatment quizzes, once each. Nothing was written.`);
+    for (const s of extra) console.error(`  - not in the treatment group, or repeated: ${s}`);
+    for (const s of missing) console.error(`  - missing: ${s}`);
+    process.exit(1);
+  }
+}
 const current = query(target, `SELECT slug, content FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND slug IN (${slugs.map(sqlString).join(",")})`);
 const eligible = new Set(current.map((r) => r.slug));
 

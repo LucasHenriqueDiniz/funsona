@@ -5,9 +5,9 @@
 // cover_url and no updated_at, so those two are made up here. apply.mjs, backup.mjs, compare.mjs and
 // undo.mjs run as they would on production, with --target local.
 //
-// apply.mjs refuses the drafts, because no person has reviewed them, and the rehearsal checks that it still
-// does. To go past the gate it uses copies in the temporary directory. Those copies say `reviewed: true`
-// only for this test, and the drafts in the repo stay false.
+// The drafts are written as they are in the repo, saying `reviewed: false`, through the mode that exists for
+// them (apply.mjs --unreviewed-experiment). The rehearsal also checks what that mode must refuse. Copies that
+// say `reviewed: true` exist only in the temporary directory, to test those refusals and a write cut short.
 //
 // Usage: node scripts/adsense-core/experiment/rehearse.mjs      (about 2 minutes)
 
@@ -38,7 +38,8 @@ function run(script, ...args) {
   const p = spawnSync(process.execPath, [join(HERE, script), "--target", "local", ...args], { env, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   return { code: p.status, out: `${p.stdout}${p.stderr}` };
 }
-const compare = (expect) => run("compare.mjs", "--backup", BACKUP, "--expect", expect, "--drafts", COPIES);
+const apply = (...args) => run("../rewrite/apply.mjs", ...args);
+const compare = (expect) => run("compare.mjs", "--backup", BACKUP, "--expect", expect);
 const files = (dir) => readdirSync(dir).map((f) => join(dir, f));
 
 // The throwaway database
@@ -76,22 +77,36 @@ let r = run("backup.mjs", dirname(BACKUP));
 check("the backup restores, with the same counts", r.code === 0, r.out);
 r = run("backup.mjs", join(ROOT, "backups/rehearsal"));
 check("a backup inside the repo is refused", r.code === 2, r.out);
-r = run("../rewrite/apply.mjs", ...files(DRAFTS));
-check("apply.mjs refuses the 33 unreviewed drafts", r.code === 1 && r.out.includes("33 of 33 draft(s) refused"), r.out.slice(-600));
+const MODE = "--unreviewed-experiment";
+const drafts = files(DRAFTS).map((f) => JSON.parse(readFileSync(f, "utf8")));
+for (const d of drafts) check(`${d.slug} says reviewed: false`, d.reviewed === false);
+const control = [...GROUPS].find(([, g]) => g === "control")[0];
+mkdirSync(COPIES);
+const copy = (name, draft) => {
+  writeFileSync(join(COPIES, name), JSON.stringify(draft));
+  return join(COPIES, name);
+};
+const claimed = drafts.slice(0, 5).map((d) => copy(`${d.slug}.json`, { ...d, reviewed: true }));
+const onControl = copy("control.json", { ...drafts[0], slug: control });
+
+r = apply(...files(DRAFTS));
+check("without the mode, the 33 unreviewed drafts are refused", r.code === 1 && r.out.includes("33 of 33 draft(s) refused"), r.out.slice(-600));
+r = apply(MODE, claimed[0], ...files(DRAFTS).slice(1));
+check("the mode refuses a draft that claims a review", r.code === 1 && r.out.includes("1 of 33 draft(s) refused"), r.out.slice(-600));
+r = apply(MODE, ...files(DRAFTS).slice(0, 32));
+check("the mode refuses 32 of the 33", r.code === 1 && r.out.includes("missing: "), r.out.slice(-600));
+r = apply(MODE, ...files(DRAFTS), onControl);
+check("the mode refuses a control quiz", r.code === 1 && r.out.includes(`not in the treatment group, or repeated: ${control}`), r.out.slice(-600));
+r = apply(MODE, ...files(DRAFTS), files(DRAFTS)[0]);
+check("the mode refuses a repeated quiz", r.code === 1 && r.out.includes("or repeated: "), r.out.slice(-600));
 r = compare("original");
 check("and nothing was written: 0 changed / 0 control changed", r.code === 0, r.out);
 
 // The write
-mkdirSync(COPIES);
-for (const f of files(DRAFTS)) {
-  const draft = JSON.parse(readFileSync(f, "utf8"));
-  check(`${draft.slug} says reviewed: false`, draft.reviewed === false);
-  writeFileSync(join(COPIES, `${draft.slug}.json`), JSON.stringify({ ...draft, reviewed: true }));
-}
-r = run("../rewrite/apply.mjs", ...files(COPIES).slice(0, 5));
+r = apply(...claimed);
 check("a write that stops after 5 quizzes is caught", r.code === 0 && compare("written").out.includes("5 of 33 treatment quizzes changed"), r.out);
-r = run("../rewrite/apply.mjs", ...files(COPIES));
-check("the write runs", r.code === 0, r.out.slice(-600));
+r = apply(MODE, ...files(DRAFTS));
+check("the write runs, with the drafts as they are in the repo", r.code === 0, r.out.slice(-600));
 r = compare("written");
 check("33 changed / 0 control changed, with the drafts' text and the same outcome images", r.code === 0 && r.out.includes("33 changed / 0 control changed"), r.out);
 r = run("../rewrite/report.mjs", "--baseline", BACKUP, ...TREATMENT);
@@ -99,7 +114,6 @@ check("report.mjs: 33 of 33 meet the bar", r.code === 0 && r.out.includes("33 of
 check("the third-party cover was cleared", direct((db) => db.prepare("SELECT cover_url FROM quizzes WHERE slug = ?").get(thirdParty).cover_url) === null);
 
 // The checks have to be able to fail
-const control = [...GROUPS].find(([, g]) => g === "control")[0];
 direct((db) => db.prepare("UPDATE quizzes SET description = description || '.' WHERE slug = ?").run(control));
 r = compare("written");
 check("a touched control quiz is caught", r.code === 1 && r.out.includes(`CONTROL changed: ${control}`), r.out);
