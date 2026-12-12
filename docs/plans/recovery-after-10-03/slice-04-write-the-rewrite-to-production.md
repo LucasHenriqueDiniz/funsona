@@ -24,6 +24,17 @@ slice's PR or record, and do not edit the thresholds after the write.
 Nothing else in the site changes in the same week: no code deploy that touches pages, no guide, no
 category, no robots change.
 
+## Where it stands (2026-12-12)
+
+| need | state |
+|---|---|
+| slice 00 read | done: still demoted. Read once more on the day of the write |
+| slice 02's bar | **not met**: the Sanrio and Demon Slayer drafts, and five that are not shorter |
+| a write path for unreviewed drafts | **not built**. On Windows the scripts also fail before reaching D1, because they start `npx` without a shell |
+| backup that restores | **not taken**. Wrangler is not signed in on the Windows PC, and the `sqlite3` CLI is not installed there (Python's `sqlite3` module is) |
+| undo, dry-run locally | **not written**. There is no local copy of production on that PC yet |
+| PR #24 merged | open on purpose: it merges when this slice runs |
+
 ## Needs
 
 - ~~Slice 00 read on or after 2026-12-10, and its Q1 is not "recovered".~~ **Done 2026-12-12: still

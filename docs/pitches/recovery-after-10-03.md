@@ -266,7 +266,7 @@ own.
 | D4 | Guides: merge two and keep one, or withhold all six? | **Retired 2026-12-02**: the merge was hand work. Guides stay unchanged and outside the experiment (6 baseline impressions, nothing to read) |
 | move 4 | Withhold the 61 machine-written quizzes? | **Retired 2026-12-02**: Lucas chose "A, faz a reescrita por IA". The control group must stay indexed |
 | D5 | Deploy the rewrite after slice 00's read (2026-12-10)? | the plan's default: yes, unless slice 00 reads "recovered". **Read 2026-12-12: "still demoted", so yes**, once slices 02 and 04 meet what they list |
-| D7 | Four of the 33 drafts were written without reading the full live text, and PR #24 asks for a human review. Who does it? | **open**, asked 2026-12-12. No hand work (D2, D3) points to an AI comparing each with the live text, and the drafts staying marked as unreviewed |
+| D7 | Four of the 33 drafts were written without reading the full live text, and PR #24 asks for a human review. Who does it? | **An AI, 2026-12-12**: "Sim, a IA revisa". Done the same day, recorded in slice 02. The drafts stay marked as unreviewed by a person |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** none required. Optional: 2 minutes of Cloudflare sign-in, 10 minutes of Bing.

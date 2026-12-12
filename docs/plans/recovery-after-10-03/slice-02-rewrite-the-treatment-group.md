@@ -56,9 +56,9 @@ The PR shows, per quiz and summed over the group:
 the 33, against 0 asked. It also says four drafts were written without reading the full current
 text and "need human review before deploy", which no one is set to do.
 
-**Measured again on 2026-12-12: the PR's "after" numbers are wrong, and the drafts are better than it
-says.** Its `measure.py` copies `content` from each draft, but a draft keeps `questions` and `outcomes`
-at the top level. So the "after" columns counted the live questions and outcomes, and only the
+**Measured again on 2026-12-12, before the review below: the PR's "after" numbers are wrong.**
+Its `measure.py` copies `content` from each draft, but a draft keeps `questions` and `outcomes` at the
+top level. So the "after" columns counted the live questions and outcomes, and only the
 description and intro of the rewrite. With the same counter on the whole draft:
 
 | measure, 33 drafts | before | PR #24 says | measured 2026-12-12 | bar |
@@ -70,14 +70,48 @@ description and intro of the rewrite. With the same counter on the whole draft:
 | outcome keys, titles and weights equal to the live quiz | — | — | 33 of 33 | met |
 | `reviewed: false` written in the file | — | — | **0 of 33**: the field is absent | not met |
 
-What is open before slice 04 can run:
+### The four unread drafts, reviewed by an AI (2026-12-12)
 
-- Fix `measure.py` and its CSV in PR #24, so the record stops saying the rewrite changed nothing.
-- Write `reviewed: false` in the 33 drafts.
-- Five drafts are not shorter: where to live (+8 words), US city (+2), Pokémon Unite (+21), NFL team
-  (+5), ancient mythology (equal). The last one also keeps its `nordica` outcome word for word.
-- **The four unread drafts** (Saiki K., the vampire show, anime roles, kindness): someone has to compare
-  them with the live text. Who does it is Lucas's call.
+Lucas decided it the same day (D7): "Sim, a IA revisa". The drafts were compared with the text served by
+the production API, which equals the PR's "before" export on all four.
+
+**What was wrong.** The rewrite had thrown the facts away. Names and numbers inside the outcomes,
+live text → draft: anime roles 84 → 0, the vampire show 41 → 0, kindness 33 → 0, Saiki K. 32 → 6. The
+three franchise intros still promised each character's story. The outcomes of a quiz
+also shared one mould ("Como arquétipo", "Se você se parece com ele", "Esta semana"), and several
+assumed a male reader.
+
+**What changed, on PR #24's branch:**
+
+- All 26 outcomes are written again: who the character is, with facts; what the reader shares with them;
+  one specific thing to do. No two outcomes of a quiz open a paragraph the same way.
+- Two fresh subagents then read them as hostile reviewers against sources. Their findings were applied:
+  wrong facts, some of them from the live text (Kuboyasu led a biker gang; Matt only starts at the Grill after Vicki dies; Zoro did put
+  Luffy's dream first), overstatements, a Bonnie answer built on distrust, and answers that did not fit
+  the outcome they score. Fandom blocks automated reads, so some details rest on search excerpts of it.
+- Safety text is back: 190 in the "justa" outcome, with the advice not to step in alone, and CVV 188 in
+  "escuta".
+- Unchanged and checked against the live quiz: slugs, titles, outcome keys and titles, weights. All 26
+  outcome images and the 4 covers answer 200, and they are carried over by key.
+- All 33 drafts now say `reviewed: false`. No person has read them.
+- `measure.py` is fixed and its CSV regenerated.
+
+| measure, 33 drafts, after the review | before | after |
+|---|---|---|
+| words | 51,724 | **50,329** (−2.7%) |
+| banned clichés | 23 | **0** |
+| "X, Y e Z" lists | 226 | **188** |
+| gate | — | **33 of 33** |
+
+### Still open before slice 04 can run
+
+- **Two more drafts lost their facts the same way, and PR #24 does not say so:** Sanrio (67 → 7 names and
+  numbers, while its intro promises excerpts of the official profile) and Demon Slayer (25 → 2). They need
+  the same review. The other 27 were counted, not read. Six of them keep fewer than half of the live
+  names and numbers: Mushoku Tensei, the four horsemen, the cat quiz, and three that had eight or fewer
+  to begin with (weapon, fantasy people, werewolf or vampire).
+- Five drafts are not shorter than the live text: where to live (+8 words), US city (+2), Pokémon Unite
+  (+21), NFL team (+5), ancient mythology (equal, and its `nordica` outcome is the live one word for word).
 
 ## If stuck
 
