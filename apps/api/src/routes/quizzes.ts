@@ -4,6 +4,7 @@ import { CreateQuizSchema, UpdateQuizSchema, CreateQuizResultSchema } from "@fun
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
+import { quizXp } from "../domain/quiz-xp.js";
 import {
   getDb,
   newId,
@@ -21,6 +22,7 @@ import {
   unlikeQuiz,
   hasLiked,
   insertQuizResult,
+  parseJson,
   createReport,
   resolveOpenReports,
   serializeQuiz,
@@ -337,25 +339,27 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
 
+  const quiz = await getQuizById(c.env, quizId);
+  if (!quiz || quiz.status !== "PUBLISHED") {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);
     return c.json({ success: true, data: null }, 201);
   }
 
-  const quiz = await getQuizById(c.env, quizId);
-  if (!quiz) {
-    return c.json({ success: false, error: "Quiz not found" }, 404);
-  }
-
   const canonicalResultType = quiz.type === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY";
+  const resultValue = parsed.data.result_value ?? null;
+  const questions = parseJson<{ questions?: unknown[] | null }>(quiz.content, {}).questions ?? [];
 
   const data = await insertQuizResult(c.env, {
     quizId,
     userId,
     quizType: quiz.type,
     resultType: canonicalResultType,
-    resultValue: parsed.data.result_value ?? null,
-    xpGained: parsed.data.xp_gained,
+    resultValue,
+    xpGained: quizXp(quiz.type, questions.length, resultValue),
   });
 
   return c.json({ success: true, data }, 201);

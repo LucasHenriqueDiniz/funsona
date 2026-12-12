@@ -128,6 +128,7 @@ export const CreateQuizResultSchema = QuizResultSchema.omit({
   quiz_id: true,
   quiz_type: true,
   user_id: true,
+  xp_gained: true, // worked out by the API, see apps/api/src/domain/quiz-xp.ts
   created_at: true,
 });
 
