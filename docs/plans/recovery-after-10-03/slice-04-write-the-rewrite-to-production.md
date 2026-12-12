@@ -26,15 +26,20 @@ category, no robots change.
 
 ## Needs
 
-- Slice 00 read on or after 2026-12-10, and its Q1 is not "recovered" (if it is, Lucas decides).
+- ~~Slice 00 read on or after 2026-12-10, and its Q1 is not "recovered".~~ **Done 2026-12-12: still
+  demoted.** Run the same read once more on the day of the write: a spam update ended on 2026-12-09,
+  after slice 00's window. If Q1 reads "recovered" then, Lucas decides.
 - Slice 02 merged, with its bar met.
 - **A write path for unreviewed drafts.** `apply.mjs` refuses any draft without `reviewed: true`,
   and these are unreviewed by decision. The path has to keep that true: an explicit mode that
   accepts only drafts marked as an unreviewed AI rewrite, and refuses one that also claims a review.
   Setting `reviewed: true` on them would repeat the 10-19 → 10-22 record ("agent set reviewed:
   true, no owner edits").
-- **Lucas's go in chat on the day.** His 2026-12-02 decision covers the rewrite; this covers the date
-  of a production write, as for every batch since 10-18. One word.
+- ~~Lucas's go in chat on the day.~~ **Replaced 2026-12-12:** writes to production D1 no longer wait
+  for it (`AGENTS.md`). The conditions in this list still hold, and the `d1-write` skill says when to
+  stop.
+- **A signed-in wrangler** on the machine that writes: `pnpm --filter @funsona/api exec wrangler login`.
+  It opens the browser, so Lucas does it. 1 min.
 - **Backup before the write:**
   - `wrangler d1 export funsona-db --remote --output <dated file outside the repo>`, restored into a
     scratch sqlite with `sqlite3`, and `SELECT count(*) FROM quizzes WHERE ads_eligible = 1` = 66;

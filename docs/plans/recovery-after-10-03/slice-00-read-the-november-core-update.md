@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 ---
 
 # Slice 00 — Read the November 2026 core update before changing anything
@@ -7,6 +7,10 @@ status: todo
 From [[recovery-after-10-03]] (pitch), move 0. The November 2026 core update ran **2026-11-10 18:06 →
 2026-11-24 14:03 UTC**. It is the first core update since the drop and since the rewrite. Anything
 shipped before it is read is confounded with it.
+
+> **Read on 2026-12-12: still demoted.** 1.0 impression a week on the 66 quizzes against 307.1, 0.3%
+> (treatment 0.3%, control 0.4%). By the table below, the next step is slice 04. The record, the source
+> of the number and the updates around the window are in the research's "Outcome — November core update".
 
 ## Delivers
 

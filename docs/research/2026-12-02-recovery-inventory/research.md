@@ -12,6 +12,9 @@ decided:
 > site. What they are is machine-written. Every quiz and guide Google can index was drafted by an
 > LLM in the week of 10-19, and the review flag on every quiz was set by the agent with no owner
 > edits. No measured reader comes from anywhere but a search for the brand.
+>
+> **2026-12-12:** the November core update was read and the site is still demoted, at 0.3% of its
+> baseline. See "Outcome — November core update", before the appendix.
 
 Inventory for the recovery pitch [[recovery-after-10-03]]. Builds on
 [[2026-11-17-search-cliff-2026-10-03/research|2026-11-17-search-cliff-2026-10-03]] (the cause) and
@@ -231,6 +234,53 @@ same remedy.
   datacenter traffic.
 - **Bing.** No Bing Webmaster data.
 - **Why `/register` and `/premium` are indexed** while `/login` and `/profile/admin` are not.
+
+## Outcome — November core update
+
+**Still demoted. The site did not move by itself.** Read on 2026-12-12, window 2026-11-23 → 12-06:
+the 66 quizzes got **2 impressions in 14 days, 1.0 a week against 307.1 before the drop (0.3%)**.
+The bar for "recovered" was 76.8 a week, and "still demoted" starts under 15.4.
+
+```
+$ python3 -I docs/research/2026-12-02-recovery-inventory/queries/read_experiment.py --end 2026-12-08 --split <file from PR #24> --db <copy of sites.db>
+baseline 2026-09-03..2026-10-02   window 2026-11-23..2026-12-06
+group      quizzes  base/wk window/wk   ratio
+treatment       33    175.9       0.5    0.3%
+control         33    131.1       0.5    0.4%
+all             66    307.1       1.0    0.3%
+pairs with both baselines >= 5: 19   wins 1  losses 1  ties 17   sign test p(helps) 0.750  p(hurts) 0.750
+Q1 site: still demoted   (recovered >= 25%, still demoted < 5%)
+Q2 rewrite: inconclusive (only 2 non-tied pairs, need 8)
+```
+
+These ratios are the experiment's last "before". Nothing separates the two groups.
+
+- **The two impressions:** Sanrio on 11-25 at position 9, and the RPG class quiz on 12-05 at position
+  44. No other `/quiz/` URL of the site had any, so the number does not depend on the split file.
+- **The old hand set** (the five quizzes `bet.py` reads by default): 0 impressions in the window.
+- **The whole property:** 19 impressions and 0 clicks in the 14 days.
+
+**Where the number came from.** Not from the Search Console screen, and not from `sitestats`, which is
+not installed on the machine that ran this. The homelab collects the same Search Console API rows
+every morning into `sites.db`, and `read_experiment.py --db` reads a copy of it. Two checks on that
+source: it equals the two page files already in `measurements/` on every page (2,491 impressions for
+09-03 → 10-02, 213 for 10-20 → 11-30, 0 pages differing), and it reprints the A/A read of 12-02 to the
+digit. The copy was collected on 2026-12-12 and Google marked only 12-11 onwards as incomplete, so the
+window is final. The rows are in `measurements/gsc-date-page-2026-11-23-to-12-11.json`.
+
+**Google updates around the window** (`fetches/google-search-status-incidents-2026-12-12.json`):
+
+| update | begin (UTC) | end (UTC) | against the window |
+|---|---|---|---|
+| November 2026 core | 11-10 18:06 | 11-24 14:03 | the one this read was for |
+| December 2026 core | 11-24 15:02 | **still open on 12-12** | the window sits inside its rollout |
+| **December 2026 spam** | **12-08 08:29** | **12-09 12:45** | after the window, so this read says nothing about it |
+
+The spam update is new since the plan was written, and the drop itself came during a spam update. Two
+days after it ended (12-10 and 12-11) there were still 0 quiz impressions. The property did go from 1
+impression on 12-09 to 15 on 12-11, but the rows are the home page and its sitelinks on the query
+"funsona": the brand, not the quizzes. Two days are too few to call. The read is one command, so run it
+once more on the day of the production write.
 
 ## Appendix — every indexable quiz
 
