@@ -1,17 +1,27 @@
 ---
 name: quiz-authoring
-description: Rewrite FunSona core quizzes end to end, one batch of up to 10 at a time - pick, screen for sensitive content, fact-check canon with subagents, draft in pt-BR, measure the template signature, gate, prove locally, stop for owner review, write to production, check live, record. Also covers generating quiz images with fal. Use when the user asks for the next rewrite batch ("faz o lote N", "próximo lote"), to rewrite or fix a specific core quiz, to make quiz images or covers, or for any work in scripts/adsense-core/.
+description: Write, rewrite, check and publish FunSona quiz text, and make quiz images with fal. Covers the quality bar, the sensitive-content screen, fact-checking, the gate and report scripts, and the owner's approval. Use to rewrite or fix a quiz ("faz o lote N", "próximo lote", "arruma o quiz X"), to make covers or outcome images, or for any work in scripts/adsense-core/.
 ---
 
 # Quiz authoring
 
 AdSense rejected funsona.com for "low value content": hundreds of quizzes from one seed account,
-built on a template, with one-line outcomes. The fix is a small curated core (`ads_eligible = 1`)
+built on a template, with one-line outcomes. The answer was a small curated core (`ads_eligible = 1`)
 where every quiz is rewritten whole and **read by the owner before it reaches the database**. That
 human read is what the policy asks for ("manual review or curation"), so this skill never removes it.
 
-Background, if needed: `docs/pitches/adsense-low-value-content.md`, and the slices in
-`docs/plans/adsense-low-value-content/` (4 built the pipeline, 5 records every batch).
+## Where it stands
+
+The core is done: 66 of 66 quizzes rewritten by 2026-10-22, with a cover and outcome images. `core.csv`
+has no next batch.
+
+Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` with its slices in
+`docs/plans/recovery-after-10-03/`. Read the pitch before touching any published quiz:
+
+- The 33 **control** quizzes do not change until the experiment is read. A fix to one ends its pair.
+- The 33 **treatment** quizzes change in a single write, under slice 04's conditions.
+- Their drafts are unreviewed by the owner's decision of 2026-12-02. `apply.mjs` refuses them, and
+  slice 04 says what has to exist first. Marking them `reviewed` would make the record false.
 
 ## Hard stops
 
@@ -34,112 +44,127 @@ Background, if needed: `docs/pitches/adsense-low-value-content.md`, and the slic
 | what | where |
 |---|---|
 | the core, ranked by Search clicks | `scripts/adsense-core/core.csv` (`decision = keep`) |
-| the bar, the gate, D1 access | `scripts/adsense-core/rewrite/lib.mjs`. **The numbers live here only** |
-| gate without the review flag | `node scripts/adsense-core/rewrite/check.mjs <draft.json>…` |
+| the gate and D1 access | `scripts/adsense-core/rewrite/lib.mjs`. The numbers live there only |
+| gate, ignoring the review flag | `node scripts/adsense-core/rewrite/check.mjs <draft.json>…` |
 | write | `node scripts/adsense-core/rewrite/apply.mjs --target local\|remote <draft.json>…` |
-| measure | `node scripts/adsense-core/rewrite/report.mjs --target local\|remote [--baseline <sqlite>] [slug…]` |
+| measure D1 against the bar | `node scripts/adsense-core/rewrite/report.mjs --target local\|remote [--baseline <sqlite>] [slug…]` |
+| check the served pages | `node scripts/adsense-core/rewrite/render.mjs <base-url> <draft.json>…` |
 | drafts (pt-BR, gitignored) | `scripts/adsense-core/drafts/<slug>.json` |
-| batch log | `docs/plans/adsense-low-value-content/slice-05-rewrite-rest-of-core.md` |
+| log of every batch | `docs/plans/adsense-low-value-content/slice-05-rewrite-rest-of-core.md` |
 
-A draft has `slug`, `title`, `description`, `intro_content` (`context`, `what_youll_learn`,
-`how_scoring_works`), `questions`, `outcomes`, `reviewed`. Read two existing drafts before writing
-the first one of a session.
+- A draft has `slug`, `title`, `description`, `intro_content` (`context`, `what_youll_learn`,
+  `how_scoring_works`), `questions`, `outcomes`, `reviewed`. `gate` and `toContent` in `lib.mjs` define
+  the shape. Drafts exist only on the machine that wrote them; elsewhere, start from the quiz's row
+  in D1.
+- `apply.mjs`, `report.mjs` and `images.mjs` start `npx` without a shell, which fails on Windows
+  (`ENOENT`). `images.mjs` also needs the macOS Keychain, ImageMagick and a macOS font. `check.mjs` and
+  `render.mjs` run anywhere.
 
-## The path
+## Screen first
 
-1. **Pick.** The next `keep` rows of `core.csv` after the last batch in the slice-05 log. Confirm
-   each is `PUBLISHED` with `ads_eligible = 1` in remote D1 (read-only `SELECT`).
-2. **Screen**, before drafting a word. Take a quiz out of the batch and propose it to the owner,
-   with the reason, when it has:
-   - minors in a romantic or sexual frame, or a source known for it (the waifu quiz, batch 2);
-   - a character canonically predatory towards children (Hisoka was left out of Hunter x Hunter);
-   - anything near the three quizzes the owner already took out of the core (yaoi, "who wants you
-     dead", attractiveness).
-3. **Fact-check canon, in parallel.** For each quiz built on a franchise, start one subagent
-   (`general-purpose`) with the quiz's characters or items. It reads the fandom wiki with WebFetch
-   and returns, per character: the canon traits the outcome may use, and red flags (age, abuse,
-   spoilers). The main session uses that list. A subagent does not draft.
-4. **Draft** in the main session, so the batch has one voice. Rewrite the whole quiz: new questions,
-   new answer weights, new outcomes, new intro. Keep `"reviewed": false`.
-5. **Measure the template signature** with a scratch script (not committed):
-   - the opener of each outcome's last paragraph, repeated inside one quiz. Batch 2 went from 54 of
-     109 outcomes opening "O desafio de/do…" to 9 of 57. Rewrite repeats by hand;
-   - cross-quiz 5-gram Jaccard against every existing draft. Batch 2: mean 0.02%, max 10.5%.
-6. **Gate and local proof.**
-   - `check.mjs` on the batch, all ok;
-   - `apply.mjs --target local`, then `report.mjs --target local` on the batch, N of N;
-   - at least 4 pages from the local web app on the local D1 copy (`.claude/launch.json`:
-     `api-prod-copy` plus `web-local-api`): the new intro is there, and there is no third-party
-     media in the quiz body.
-7. **Stop. Hand the owner a short pt-BR summary:** the slugs, what was held back and why, the
-   numbers from steps 5–6. Then wait.
-8. **After the owner's go:**
-   - set `"reviewed": true` on what they approved;
-   - back up: `wrangler d1 export --remote --table quizzes`, restored and counted, plus a Time Travel
-     bookmark (slice 4 records both);
-   - `apply.mjs --target remote`, then `report.mjs --target remote` on the whole core;
-   - check every page of the batch on funsona.com in the browser;
-   - the sitemap's quiz URL count equals D1's count of `PUBLISHED` with `ads_eligible = 1`.
-9. **Record** a "Batch N drafted" and a "Batch N in production" section in the slice-05 log, in
-   English, with the measured numbers in tables. Commit (house rules: the `hexagram:git` skill).
+Before drafting, take a quiz out of the batch and propose it to the owner, with the reason, when it
+has:
 
-## Agents
+- minors in a romantic or sexual frame, or a source known for it (the waifu and High School DxD
+  quizzes);
+- a character canonically predatory towards children (Hisoka, Orochimaru);
+- anything near the quizzes the owner already took out (yaoi, "who wants you dead", attractiveness).
 
-| job | who | why |
-|---|---|---|
-| canon facts and red flags, one quiz each | `general-purpose` subagents, in parallel | independent, and it keeps wiki pages out of the main context |
-| drafting | main session | one voice across the batch |
-| adversarial read of the finished batch | one `general-purpose` subagent | finds sensitive content, canon errors and repeated phrasing the author stops seeing |
-| fact-check of the finished drafts, one quiz each | `general-purpose` subagents, in parallel, checking every factual claim in the draft against the wiki | batch 3 passed the gate and the local render, and this still found real errors in 4 reports (Shikamaru's shadow "costing no energy", *sora* given as a reading of "neve") |
-| measuring, gating, writing | scripts | a number, not an opinion |
+The owner's ruling on soulmate quizzes: the premise alone is not a reason to archive. They stay when
+every character is an adult in the version described, and the text says nothing about looks or the
+body.
+
+## What a good quiz is
+
+The whole quiz is rewritten: questions, answer weights, outcomes, intro. The batch is drafted in one
+session, so it has one voice, with `"reviewed": false`.
+
+**The owner's bar, from 2026-12-02:** value for whoever lands on the page, not fooling a detector.
+Short and specific. Concrete questions, examples, and an outcome that says something useful the reader
+can act on. Structure that varies between quizzes. No AI clichés ("mergulhe", "jornada", "em um mundo
+onde", "desvende", lists of three adjectives). No user statistics, because the database has too few
+answers to back one. No invented human author.
+
+**What review kept finding**, batch after batch, in drafts that had passed the gate:
+
+- **Facts wrong or overstated**: dates, numbers, skill effects, official pt-BR names. Wikis and
+  official sites settle them, not memory.
+- **Text that assumes a male reader** ("Fico furioso", "sozinho"). Use neutral forms.
+- **Promises the page breaks**: an intro that announces a date, a legend or no spoilers, and outcomes
+  that do not deliver it.
+- **Answers scoring the wrong outcome**, or two answers that mean the same.
+- **Repeated moulds**, inside a quiz and across quizzes. Outcomes show together on one page, so two
+  that open a paragraph the same way read as a form. Batches 3 to 7 shipped with no shared opener in
+  the second or last paragraph of a quiz's outcomes, and at most 3% 5-gram overlap between outcomes of
+  different quizzes.
+- **Ties.** `QuizPlay.tsx` gives a tie to the outcome that entered the tally first. A one-point
+  secondary weight on each answer, spread evenly over the outcomes, cut ties from 19% to 5–7% in
+  8-outcome quizzes.
+
+**Relationship quizzes carry safety.** Fear, threat and control answers weigh 3. Every outcome points
+to 190, and the one those answers lead to opens with safety and names 180 and 188. Advice to talk it
+over or try therapy says it does not apply where there is fear, threat or control.
+
+## Ready for the owner
+
+A batch is ready to show when:
+
+- facts were checked against sources, for every claim in the final text, not only before drafting;
+- someone other than the author read the finished batch as a hostile reviewer, looking for the list
+  above and for sensitive content. A fresh subagent does this well, since the author stops seeing it;
+- `check.mjs` passes on all of them, and the openers and overlap were measured with a scratch script;
+- `report.mjs --target local` is N of N and `render.mjs` passes on the local web app, served from the
+  local copy of production (`d1-write` skill). `apply.mjs` needs `reviewed: true` even locally, so use
+  scratch copies of the drafts for this and leave the originals `false`;
+- one quiz was played to the end locally and landed on the result the weights predict.
+
+Fact-checking a franchise means reading many wiki pages. Subagents, one per quiz, keep those pages out
+of the main context, and are worth it when a batch has several franchises. Ask each for the traits the
+text may use, the sources, and red flags (age, abuse, spoilers).
+
+Then **stop and give the owner a short pt-BR summary**: the slugs, what was held back and why, what
+review found, and the numbers. Wait for the go.
+
+## After the owner's go
+
+1. Set `"reviewed": true` on what they approved, and only that.
+2. Back up, write with `apply.mjs --target remote`, and verify, as the `d1-write` skill says.
+3. Run `report.mjs --target remote` on the whole core and `render.mjs https://funsona.com` on the batch.
+4. Record the batch in its plan slice, in English: what was held back, what review found, the backup,
+   and the measured numbers.
 
 ## Images (fal)
 
-**Status:** done for the 66-quiz core on 2026-10-22 (slice 5b): every cover and every outcome has an
-image on R2. `scripts/adsense-core/rewrite/images.mjs` does the work: `fetch`, `generate`, `sheet`,
-`upload-covers` for covers, and `generate-outcomes`, `sheet-outcomes`, `upload-outcomes` for outcomes.
-Outcome images use `openai/gpt-image-2` at `low` quality, square, because they show at 208 px.
-`apply.mjs` keeps an outcome's image when its key survives a rewrite. A new or renamed outcome needs
-`generate-outcomes` and `upload-outcomes`.
+`scripts/adsense-core/rewrite/images.mjs` does the work: `fetch`, `generate`, `sheet`, `upload-covers`
+for covers, and `generate-outcomes`, `sheet-outcomes`, `upload-outcomes` for outcomes. Its header
+documents the input files. `apply.mjs` keeps an outcome's image when its key survives a rewrite, so
+only a new or renamed outcome needs one.
 
-- **Access.** `FAL_KEY` in the environment serves both routes:
-  - **MCP**, for discovery and one-off looks (`search_models`, `get_model_schema`, `get_pricing`,
-    `run_model`…). The project's `.mcp.json` points at `https://mcp.fal.ai/mcp`. Its
-    `headersHelper`, `scripts/fal-mcp-headers.sh`, reads the key from the Keychain and prints the
-    `Authorization: Bearer` header. A plain `${FAL_KEY}` header failed in the desktop app
-    (`AUTH_HEADER_REJECTED`, because the app does not inherit the shell profile). fal's own docs only
-    describe the OAuth relay (`https://mcp.fal.ai/mcp-relay`). The key route was checked on
-    2026-10-20: `initialize` returned 200, `tools/list` returned 60 tools, and `get_pricing`
-    answered;
-  - **REST**, for the slice 5b script that generates a batch and writes files to disk.
-
-  If the key is missing, the MCP server fails to connect. Say so and stop the image step. Text
-  still ships.
-- **Models**, checked on 2026-10-20 on fal's model pages. Prices change, so run `get_pricing`
-  before a batch:
-
-  | endpoint | price | commercial use |
-  |---|---|---|
-  | `fal-ai/nano-banana-2` (default) | $0.08 per image at 1K | "Commercial use enabled through fal.ai" |
-  | `openai/gpt-image-2` (fallback) | $0.037 at 1024×768, medium quality | "via fal Partner agreement" |
-
-- **Prompts.** The theme, not the character. No text or logos. 4:3 for covers, since the landing
-  card is `aspect-[4/3]`. One style suffix per quiz, so the outcomes look like a set.
+- **Order, by the owner's decision of 2026-10-22:**
+  1. **Find a licensed image**, for a cover. Only licences that need no on-page credit (CC0, public
+     domain, or the Pexels and Unsplash licences), since the page has no credit field; `images.mjs
+     fetch` accepts `pd` and `cc0` so far. Always download and rehost it on R2. Never hotlink, and
+     never use franchise character art, whatever its source. Check each source's API terms before
+     using it: some require hotlinking or attribution, which rules them out here.
+  2. **Generate what search cannot find**, with fal (`nano-banana-2`, then `gpt-image-2`). Outcome images are always generated: at their
+     price, checking licences one by one is not worth it.
+  3. **Otherwise, no image** (the gradient).
+- **Budget.** At most **$10 on fal** for the whole core; about $5.79 was spent by 2026-10-22. Record
+  the spend after each run and stop at the cap.
+- **Models.** Covers use `fal-ai/nano-banana-2` at 1K, 4:3, since the landing card is `aspect-[4/3]`.
+  Outcomes use `openai/gpt-image-2` at `low` quality, square, because they show at 208 px. fal allows
+  commercial use of both. Prices change, so run `get_pricing` before a batch.
+- **Prompts.** The theme, not the character. No people, text or logos. One style per quiz, so the
+  outcomes look like a set.
 - **Review.** The owner approves images like text: a local contact sheet per batch, before any
   upload.
-- **Hosting.** Approved files go to R2 bucket `funsona-quiz-images` and are referenced as
+- **Hosting.** R2 bucket `funsona-quiz-images`, referenced as
   `https://api.funsona.com/media/quiz-images/<path>`. Never store a fal URL in D1.
-- **Order, by the owner's decision of 2026-10-22:**
-  1. **Find a licensed image.** Only licences that need no on-page credit (CC0, public domain, or the
-     Pexels and Unsplash licences), since the page has no credit field. Always download and rehost it
-     on R2. Never hotlink, and never use franchise character art, whatever its source. Check each
-     source's API terms before using it: some require hotlinking or attribution, which rules them out
-     here.
-  2. **Generate what search cannot find.** Use fal (`nano-banana-2`, then `gpt-image-2`). OpenRouter
-     works too if its key is in the Keychain (service `openrouter.ai`), and it has $5 of credit.
-  3. **Otherwise, no image** (the gradient).
-- **Budget.** At most **$10 on fal** for the whole core. Record the spend after each run and stop at
-  the cap. A licensed photo costs nothing, so use search first.
+
+**Access.** The fal MCP server (`.mcp.json`) is for discovery and one-off looks: `search_models`,
+`get_model_schema`, `get_pricing`, `run_model`. `images.mjs` calls fal's REST API for batches. Both
+read the key from the macOS Keychain. If the key is missing, say so and stop the image step; text
+still ships.
 
 ## Setup, once per machine
 
@@ -150,12 +175,6 @@ agent never sees or types the key:
 security add-generic-password -a "$USER" -s fal.ai -w
 ```
 
-That prompts for the key. Then `~/.zshrc` reads it:
-
-```bash
-export FAL_KEY="$(security find-generic-password -a "$USER" -s fal.ai -w 2>/dev/null)"
-```
-
-That covers scripts run from a shell. The MCP server does not need it, because its helper reads the
-Keychain itself. Claude Code asks once to approve the project's `fal` server from `.mcp.json`. The
-helper is macOS-only. On another OS, replace it with that OS's secret store.
+That prompts for the key. `scripts/fal-mcp-headers.sh` reads it for the MCP server, because the desktop
+app does not inherit `FAL_KEY` from the shell profile. Claude Code asks once to approve the project's
+`fal` server. The helper is macOS-only. On another OS, replace it with that OS's secret store.
