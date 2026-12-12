@@ -140,8 +140,23 @@ Every outcome, question and intro was read against the live text. The counts alo
 already exist in the live quiz is 51% on average. It is over 50% in 22 quizzes (93% in "do I still love my
 ex", 87% in the PS4 quiz) and under 40% in 11. This was so before the review too (also 51%).
 
-So a null read would say little about what a real rewrite does, and the pitch's read has to be taken that way.
-Whether to run the experiment as it is, or to rewrite the 22 further first, is D9 in the pitch.
+So a null read would say little about what a real rewrite does. D9 in the pitch settles it: they are rewritten
+further first.
+
+### The similarity limit, fixed before the second rewrite (2026-12-12)
+
+| measure, on the outcomes | limit |
+|---|---|
+| share of a quiz's 5-word sequences that exist in the live quiz | **20%** |
+| the same, in its most similar outcome | **30%** |
+
+- `measure.py` prints both per quiz (`same5`, `same5_max`) and exits 1 when a draft is over.
+- The quizzes that were written again sit between 0% and 9%. The limit leaves room for what should stay the
+  same: names, official terms, emergency numbers.
+- **24 drafts are over it today**: the 22 above, plus the weapon quiz (27%) and werewolf or vampire (38%).
+- **No fact may be traded for a generic sentence to get under it.** Names and numbers are compared outcome by
+  outcome with the text being replaced.
+- The limit does not move after the rewrite. A draft that cannot meet it is reported, not excused.
 
 ## If stuck
 
