@@ -28,7 +28,7 @@ const { transparent = false } = Astro.props;
       </a>
 
       <!-- Desktop nav -->
-      <nav class="hidden items-center gap-1 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/80 p-1 lg:flex">
+      <nav aria-label="Principal" class="hidden items-center gap-1 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/80 p-1 lg:flex">
         <a href="/explore" class="rounded-xl px-3.5 py-2 text-sm font-black text-[var(--color-text-secondary)] transition hover:bg-brand-500/10 hover:text-brand-500">Explorar</a>
         <a href="/about" class="rounded-xl px-3.5 py-2 text-sm font-black text-[var(--color-text-secondary)] transition hover:bg-brand-500/10 hover:text-brand-500">Sobre</a>
         <a href="/contact" class="rounded-xl px-3.5 py-2 text-sm font-black text-[var(--color-text-secondary)] transition hover:bg-brand-500/10 hover:text-brand-500">Contato</a>
@@ -38,12 +38,13 @@ const { transparent = false } = Astro.props;
       <!-- Desktop search -->
       <form action="/explore" method="get" class="hidden min-w-0 flex-1 md:block">
         <div class="relative">
-          <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
             type="text"
             name="search"
+            aria-label="Buscar quizzes"
             placeholder="Buscar quizzes, temas, criadores..."
             class="h-12 w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/70 pl-11 pr-4 text-sm font-semibold text-[var(--color-text-primary)] outline-none transition placeholder:text-[var(--color-text-muted)] hover:border-brand-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
           />
@@ -53,7 +54,7 @@ const { transparent = false } = Astro.props;
       <div class="ml-auto flex shrink-0 items-center gap-1.5">
         <!-- Mobile search icon -->
         <a href="/explore" class="flex h-10 w-10 items-center justify-center rounded-2xl text-[var(--color-text-secondary)] transition hover:bg-brand-500/10 hover:text-brand-500 md:hidden" aria-label="Buscar">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </a>
@@ -68,7 +69,7 @@ const { transparent = false } = Astro.props;
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -96,6 +97,7 @@ const { transparent = false } = Astro.props;
   role="dialog"
   aria-modal="true"
   aria-label="Menu de navegação"
+  inert
   class="fixed right-0 top-0 z-50 flex h-full w-80 max-w-[90vw] translate-x-full flex-col bg-[var(--color-surface)] shadow-2xl shadow-black/30 transition-transform duration-300 ease-in-out"
 >
   <!-- Drawer header -->
@@ -111,7 +113,7 @@ const { transparent = false } = Astro.props;
       class="flex h-9 w-9 items-center justify-center rounded-xl text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"
       aria-label="Fechar menu"
     >
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
@@ -121,11 +123,12 @@ const { transparent = false } = Astro.props;
   <div class="border-b border-[var(--color-border)] px-5 py-4">
     <form action="/explore" method="get">
       <div class="relative">
-        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
           name="search"
+          aria-label="Buscar quizzes"
           placeholder="Buscar quizzes..."
           class="h-11 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] pl-10 pr-4 text-sm font-semibold text-[var(--color-text-primary)] outline-none transition placeholder:text-[var(--color-text-muted)] focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
         />
@@ -134,27 +137,27 @@ const { transparent = false } = Astro.props;
   </div>
 
   <!-- Nav links -->
-  <nav class="flex-1 overflow-y-auto px-3 py-4">
+  <nav aria-label="Menu" class="flex-1 overflow-y-auto px-3 py-4">
     <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-text-muted)]">Navegar</p>
     <div class="flex flex-col gap-0.5">
       <a href="/explore" class="drawer-link flex items-center gap-3.5 rounded-xl px-3 py-3 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-brand-500/8 hover:text-brand-500">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base">🔍</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base" aria-hidden="true">🔍</span>
         Explorar quizzes
       </a>
       <a href="/about" class="drawer-link flex items-center gap-3.5 rounded-xl px-3 py-3 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-brand-500/8 hover:text-brand-500">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base">ℹ️</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base" aria-hidden="true">ℹ️</span>
         Sobre
       </a>
       <a href="/contact" class="drawer-link flex items-center gap-3.5 rounded-xl px-3 py-3 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-brand-500/8 hover:text-brand-500">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base">📧</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base" aria-hidden="true">📧</span>
         Contato
       </a>
       <a href="/quiz/new" class="drawer-link flex items-center gap-3.5 rounded-xl px-3 py-3 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-brand-500/8 hover:text-brand-500">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base">✏️</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base" aria-hidden="true">✏️</span>
         Criar quiz
       </a>
       <a href="/premium" class="drawer-link flex items-center gap-3.5 rounded-xl px-3 py-3 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-brand-500/8 hover:text-brand-500">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base">⭐</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-surface-muted)] text-base" aria-hidden="true">⭐</span>
         Premium
       </a>
     </div>
@@ -163,16 +166,16 @@ const { transparent = false } = Astro.props;
       <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-text-muted)]">Categorias</p>
       <div class="flex flex-col gap-0.5">
         <a href="/explore/personality" class="flex items-center gap-3.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]">
-          <span>✨</span> Personalidade
+          <span aria-hidden="true">✨</span> Personalidade
         </a>
         <a href="/explore/love" class="flex items-center gap-3.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]">
-          <span>💕</span> Amor
+          <span aria-hidden="true">💕</span> Amor
         </a>
         <a href="/explore/games" class="flex items-center gap-3.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]">
-          <span>🎮</span> Games
+          <span aria-hidden="true">🎮</span> Games
         </a>
         <a href="/explore/movies" class="flex items-center gap-3.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]">
-          <span>🎬</span> Filmes
+          <span aria-hidden="true">🎬</span> Filmes
         </a>
       </div>
     </div>
@@ -181,7 +184,7 @@ const { transparent = false } = Astro.props;
   <!-- Bottom CTA -->
   <div class="border-t border-[var(--color-border)] px-5 py-5">
     <a href="/quiz/new" class="flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-3 font-extrabold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
       </svg>
       Criar um quiz agora
@@ -206,9 +209,16 @@ const { transparent = false } = Astro.props;
       backdrop.classList.remove("opacity-0", "pointer-events-none");
       backdrop.classList.add("opacity-100");
       openBtn.setAttribute("aria-expanded", "true");
+      // The closed drawer is inert (see its markup): off-screen links must not
+      // take Tab focus or be read out. Opening it hands focus to its close button.
+      drawer.toggleAttribute("inert", false);
+      closeBtn.focus();
     };
 
     const close = () => {
+      const focusWasInside = drawer.contains(document.activeElement);
+      drawer.toggleAttribute("inert", true);
+      if (focusWasInside) openBtn.focus();
       drawer.classList.add("translate-x-full");
       backdrop.classList.add("opacity-0", "pointer-events-none");
       backdrop.classList.remove("opacity-100");
