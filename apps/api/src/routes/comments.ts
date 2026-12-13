@@ -28,8 +28,9 @@ const ReportSchema = z.object({
 commentsApp.get("/", async (c) => {
   const quizSlug = c.req.param("slug");
   const { page = "1", limit = "20" } = c.req.query();
-  const pageNum = Math.max(1, parseInt(page));
-  const limitNum = Math.min(50, Math.max(1, parseInt(limit)));
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
+  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const offset = (pageNum - 1) * limitNum;
 
   const quiz = quizSlug ? await getQuizBySlug(c.env, quizSlug) : null;

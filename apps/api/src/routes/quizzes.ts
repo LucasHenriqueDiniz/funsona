@@ -139,8 +139,9 @@ function normalizeSettings(settings: unknown) {
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
-  const pageNum = Math.max(1, parseInt(page));
-  const limitNum = Math.min(50, Math.max(1, parseInt(limit)));
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
+  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
   const { data, total } = await listQuizzes(c.env, {
