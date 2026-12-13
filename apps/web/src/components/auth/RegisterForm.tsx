@@ -144,7 +144,7 @@ export default function RegisterForm() {
           id="register-username"
           type="text"
           required
-          autoComplete="username"
+          autoComplete="off"
           aria-describedby="register-username-hint"
           minLength={3}
           maxLength={30}
@@ -176,7 +176,7 @@ export default function RegisterForm() {
           id="register-email"
           type="email"
           required
-          autoComplete="email"
+          autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="seu@email.com"

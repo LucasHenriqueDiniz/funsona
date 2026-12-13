@@ -60,7 +60,7 @@ export default function LoginForm() {
           id="login-email"
           type="email"
           required
-          autoComplete="email"
+          autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="seu@email.com"
