@@ -6,8 +6,11 @@ const tag = Astro.url.searchParams.get("tag");
 const sort = Astro.url.searchParams.get("sort") || "";
 const page = parseInt(Astro.url.searchParams.get("page") || "1");
 const search = Astro.url.searchParams.get("search") || "";
+// Sort, tag and search reorder or filter the same catalogue, so they share
+// /explore as their canonical. A later page lists other quizzes and keeps its own.
+const canonical = page > 1 ? `/explore?page=${page}` : "/explore";
 ---
 
-<Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag.">
+<Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag." canonical={canonical}>
   <ExploreCatalog tag={tag} sort={sort} page={page} search={search} locale={Astro.currentLocale || "pt"} />
 </Layout>
