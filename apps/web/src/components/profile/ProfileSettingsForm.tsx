@@ -25,11 +25,11 @@ function getExt(file: File) {
 
 async function uploadProfileMedia(folder: "avatar" | "banner", file: File) {
   if (!ACCEPTED_TYPES.includes(file.type)) {
-    throw new Error("Formato nao suportado. Use JPEG, PNG, WebP ou AVIF.");
+    throw new Error("Formato não suportado. Use JPEG, PNG, WebP ou AVIF.");
   }
 
   if (file.size > MAX_MB * 1024 * 1024) {
-    throw new Error(`Arquivo muito grande. Maximo ${MAX_MB}MB.`);
+    throw new Error(`Arquivo muito grande. Máximo ${MAX_MB}MB.`);
   }
 
   const ext = getExt(file);
@@ -189,7 +189,7 @@ export default function ProfileSettingsForm({
           maxLength={500}
           rows={4}
           className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-text-primary)] outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-          placeholder="Fale um pouco sobre voce"
+          placeholder="Fale um pouco sobre você"
         />
       </div>
 
@@ -213,7 +213,7 @@ export default function ProfileSettingsForm({
               >
                 {uploadingAvatar ? "Enviando..." : "Trocar avatar"}
               </button>
-              <p className="mt-1 text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, ate 5MB</p>
+              <p className="mt-1 text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, até 5MB</p>
             </div>
           </div>
           <input
@@ -241,7 +241,7 @@ export default function ProfileSettingsForm({
             >
               {uploadingBanner ? "Enviando..." : "Trocar banner"}
             </button>
-            <p className="text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, ate 5MB</p>
+            <p className="text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, até 5MB</p>
           </div>
           <input
             ref={bannerInputRef}

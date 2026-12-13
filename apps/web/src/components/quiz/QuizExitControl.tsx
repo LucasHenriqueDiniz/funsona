@@ -38,7 +38,7 @@ export default function QuizExitControl({ href }: QuizExitControlProps) {
               </div>
               <h2 className="text-2xl font-black tracking-tight">Cancelar progresso do quiz?</h2>
               <p className="mt-3 text-sm font-medium leading-relaxed text-white/65">
-                Se voce sair agora, as respostas desta tentativa serao perdidas e o resultado nao sera salvo.
+                Se você sair agora, as respostas desta tentativa serão perdidas e o resultado não será salvo.
               </p>
               <div className="mt-7 grid gap-3 sm:grid-cols-2">
                 <button
