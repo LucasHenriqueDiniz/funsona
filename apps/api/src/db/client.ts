@@ -220,11 +220,25 @@ export async function upsertProfileFromClerk(
 
 // Clerk's user.deleted webhook carries the Clerk id, which for users carried
 // over from Supabase is not the profile's primary key.
+//
+// The foreign keys cascade the profile's likes away, but not the counter they
+// fed: without the UPDATE, every quiz the user liked kept showing their like.
+// It runs in the same batch as the delete, so neither lands without the other.
 export async function deleteProfileByClerkUserId(env: Env["Bindings"], clerkUserId: string) {
-  await getDb(env)
-    .prepare("DELETE FROM profiles WHERE clerk_user_id = ? OR (id = ? AND clerk_user_id IS NULL)")
+  const db = getDb(env);
+  const { results: profiles } = await db
+    .prepare("SELECT id FROM profiles WHERE clerk_user_id = ? OR (id = ? AND clerk_user_id IS NULL)")
     .bind(clerkUserId, clerkUserId)
-    .run();
+    .all<{ id: string }>();
+
+  for (const { id } of profiles) {
+    await db.batch([
+      db
+        .prepare("UPDATE quizzes SET likes_count = MAX(0, likes_count - 1) WHERE id IN (SELECT quiz_id FROM quiz_likes WHERE user_id = ?)")
+        .bind(id),
+      db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
+    ]);
+  }
 }
 
 export async function updateProfile(env: Env["Bindings"], id: string, updates: Record<string, unknown>) {
@@ -516,6 +530,22 @@ export function calculateLevel(xp: number) {
   return Math.max(1, Math.floor(Math.sqrt(xp / 50)) + 1);
 }
 
+/** Adds XP to a profile and moves `level` with it. Plays and achievement rewards both come through here, so
+ *  the level never lags the XP it is computed from. The level is written only while `xp` still holds the value
+ *  it came from: of two awards landing together, the later one sets it. */
+async function addProfileXp(env: Env["Bindings"], userId: string, amount: number, now: string) {
+  const db = getDb(env);
+  const row = await db
+    .prepare("UPDATE profiles SET xp = COALESCE(xp, 0) + ?, updated_at = ? WHERE id = ? RETURNING xp")
+    .bind(amount, now, userId)
+    .first<{ xp: number }>();
+  if (!row) return;
+  await db
+    .prepare("UPDATE profiles SET level = ? WHERE id = ? AND xp = ?")
+    .bind(calculateLevel(row.xp), userId, row.xp)
+    .run();
+}
+
 export async function insertQuizResult(
   env: Env["Bindings"],
   input: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
@@ -537,27 +567,21 @@ export async function insertQuizResult(
     .bind(input.quizId)
     .run();
 
-  const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(input.userId).first<{ xp: number }>();
-  const newXp = (profile?.xp ?? 0) + input.xpGained;
-  await db
-    .prepare("UPDATE profiles SET xp = ?, level = ?, updated_at = ? WHERE id = ?")
-    .bind(newXp, calculateLevel(newXp), now, input.userId)
-    .run();
+  await addProfileXp(env, input.userId, input.xpGained, now);
 
-  const existingLb = await db.prepare("SELECT user_id FROM leaderboard WHERE user_id = ?").bind(input.userId).first();
-  if (existingLb) {
-    await db
-      .prepare(
-        "UPDATE leaderboard SET xp_all_time = xp_all_time + ?, xp_weekly = xp_weekly + ?, xp_monthly = xp_monthly + ?, updated_at = ? WHERE user_id = ?"
-      )
-      .bind(input.xpGained, input.xpGained, input.xpGained, now, input.userId)
-      .run();
-  } else {
-    await db
-      .prepare("INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(input.userId, input.xpGained, input.xpGained, input.xpGained, now)
-      .run();
-  }
+  // One upsert: a read followed by an INSERT let two plays arriving together both insert, and the second
+  // failed on the primary key after its result was already saved.
+  await db
+    .prepare(
+      `INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET
+         xp_all_time = xp_all_time + excluded.xp_all_time,
+         xp_weekly = xp_weekly + excluded.xp_weekly,
+         xp_monthly = xp_monthly + excluded.xp_monthly,
+         updated_at = excluded.updated_at`
+    )
+    .bind(input.userId, input.xpGained, input.xpGained, input.xpGained, now)
+    .run();
 
   const streak = await db
     .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
@@ -614,12 +638,14 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
     if (earnedIds.has(a.id)) continue;
     const current = stats[a.criteria_type];
     if (current !== undefined && current >= a.criteria_value) {
-      await db
-        .prepare("INSERT INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)")
+      // OR IGNORE: a check running at the same time may have just inserted it. Only the insert that landed
+      // pays the reward, so it is paid once.
+      const { meta } = await db
+        .prepare("INSERT OR IGNORE INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)")
         .bind(userId, a.id, nowIso())
         .run();
-      if (a.xp_reward > 0) {
-        await db.prepare("UPDATE profiles SET xp = xp + ? WHERE id = ?").bind(a.xp_reward, userId).run();
+      if (meta.changes > 0 && a.xp_reward > 0) {
+        await addProfileXp(env, userId, a.xp_reward, nowIso());
       }
     }
   }
