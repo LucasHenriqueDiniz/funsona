@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import ProfileActivityTabs from "@/components/profile/ProfileActivityTabs";
 import { apiFetch } from "@/lib/api";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { levelProgress } from "@/lib/level";
 
 const { handle } = Astro.params;
 if (!handle) return Astro.redirect("/");
@@ -20,22 +21,23 @@ const { data: activity } = await apiFetch(`/users/${profile.id}/activity`);
 const createdQuizzes = activity?.created_quizzes || [];
 const playedQuizzes = activity?.played_quizzes || [];
 
-const totalPlays = createdQuizzes.reduce((sum: number, q: any) => sum + (q.attempts_count || 0), 0);
-const totalLikes = createdQuizzes.reduce((sum: number, q: any) => sum + (q.likes_count || 0), 0);
+// created_quizzes is only the six most recent, so the stats come from the API's totals.
+const totalCreated: number = activity?.totals?.created_quizzes ?? createdQuizzes.length;
+const totalPlays: number = activity?.totals?.plays_received ?? 0;
+const totalLikes: number = activity?.totals?.likes_received ?? 0;
 
-const xpForNextLevel = (profile.level || 1) * 100;
-const xpProgress = Math.min(100, Math.round(((profile.xp || 0) % xpForNextLevel) / xpForNextLevel * 100));
+const { next: xpForNextLevel, percent: xpProgress } = levelProgress(profile.xp || 0, profile.level || 1);
 const userInitial = profile.display_name?.charAt(0).toUpperCase() || "?";
 
 const statItems = [
-  { label: "Quizzes criados", value: createdQuizzes.length.toLocaleString("pt-BR"), icon: "✏️" },
+  { label: "Quizzes criados", value: totalCreated.toLocaleString("pt-BR"), icon: "✏️" },
   { label: "Jogadas recebidas", value: totalPlays.toLocaleString("pt-BR"),           icon: "🎮" },
   { label: "Curtidas recebidas", value: totalLikes.toLocaleString("pt-BR"),          icon: "❤️" },
   { label: "XP Total",           value: (profile.xp || 0).toLocaleString("pt-BR"),  icon: "⚡" },
 ];
 ---
 
-<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${createdQuizzes.length} quizzes criados.`}>
+<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${totalCreated} quizzes criados.`}>
   <div class="pb-16">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
