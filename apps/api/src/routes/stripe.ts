@@ -75,7 +75,9 @@ stripeApp.post("/webhook", async (c) => {
 
   let event;
   try {
-    event = stripe.webhooks.constructEvent(rawBody, signature, secret(c.env, "STRIPE_WEBHOOK_SECRET"));
+    // Async on purpose. On Workers the SDK checks the signature with Web Crypto, which has no synchronous
+    // API, so constructEvent() throws before it reads the signature and every event was answered 400.
+    event = await stripe.webhooks.constructEventAsync(rawBody, signature, secret(c.env, "STRIPE_WEBHOOK_SECRET"));
   } catch (err: unknown) {
     return c.json({ success: false, error: `Webhook error: ${getErrorMessage(err)}` }, 400);
   }
