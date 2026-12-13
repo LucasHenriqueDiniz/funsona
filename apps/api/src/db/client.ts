@@ -590,8 +590,11 @@ export async function insertQuizResult(
 
   const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   if (!streak) {
+    // DO NOTHING: a play landing at the same time may have just created the row, for the same day.
     await db
-      .prepare("INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?)")
+      .prepare(
+        "INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?) ON CONFLICT(user_id) DO NOTHING"
+      )
       .bind(input.userId, today, now)
       .run();
   } else if (streak.last_activity_date !== today) {
