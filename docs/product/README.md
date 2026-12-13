@@ -20,7 +20,7 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Likes and favourites
 
 ### Create a Quiz
-- Quiz editor: title, description, cover (Supabase Storage), tags
+- Quiz editor: title, description, cover (uploaded to R2 through the API), tags
 - Question and answer editor
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
@@ -28,11 +28,11 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 ### Discovery
 - Homepage with trending
 - Explore by tag/category
-- Full-text search (Postgres `to_tsvector`)
+- Search on title and description (a `LIKE` filter in D1)
 - Public creator profiles
 
 ### Gamification (simplified)
-- Automatic XP and levels (Postgres trigger)
+- Automatic XP and levels, worked out by the API on each play
 - Daily streak
 - Weekly and all-time leaderboard
 - Simple achievements for usage, XP, streak, creation and likes received
