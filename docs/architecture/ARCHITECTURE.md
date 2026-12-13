@@ -5,16 +5,19 @@ Technical decisions and system structure. Read this file before changing the sta
 ## Diagram
 
 ```
-Browser → Cloudflare CDN → Cloudflare Pages (Astro SSR)
+Browser → Cloudflare CDN → Cloudflare Pages (Astro SSR) ──── Clerk (auth)
                                     │
+                                    │ service binding `API`
                                     ▼
-                           Cloudflare Worker (Hono API)
+                           Cloudflare Worker (Hono API, api.funsona.com)
                                     │
-                    ┌───────────────┼───────────────┐
-                    ▼               ▼               ▼
-                Supabase       Cloudflare KV      Stripe
-                (Postgres)      (Cache)           (Payments)
+               ┌──────────────┬─────┴────────┬──────────────┐
+               ▼              ▼              ▼              ▼
+          D1 funsona-db   R2 (2 buckets)  KV FUNSONA_CACHE  Stripe
+          (data)          (images)        (Clerk id map)    (payments)
 ```
+
+The stack before July 2026, and why it changed, is in `docs/research/README.md` under **Superseded**.
 
 ## Decisions
 
@@ -38,43 +41,42 @@ Browser → Cloudflare CDN → Cloudflare Pages (Astro SSR)
 
 - **Why Astro**: it emits static HTML by default. React islands (`client:load`) only where interactivity is needed. Better for SEO than Next.js or Remix.
 - **Adapter**: `@astrojs/cloudflare` with `output: "server"` for SSR on the edge.
-- **Images**: Supabase Storage. Uploaded straight from the browser through `supabase-js`, with basic transforms via query params (`?width=800`).
-- **i18n**: native Astro i18n routing. `pt` is the default, with no prefix on the default URL.
+- **Data**: only through the API. Server-rendered pages call it through the `API` service binding (`apps/web/src/lib/api-transport.ts`), not over the internet, where Bot Fight Mode challenged them.
+- **Images**: uploaded to the API (`POST /media/quiz-images/upload`, `POST /api/users/me/media`), which stores them in R2 and serves them from `/media/*`. No transforms.
+- **i18n**: Astro's i18n config lists `pt`, `en` and `es`, with no prefix for `pt`, but only `pt` pages exist: `/en/*` and `/es/*` answer 404, and `/en/quiz/*` and `/es/quiz/*` redirect to `/quiz/*` (`apps/web/src/middleware.ts`).
 
 ### Hono + Cloudflare Worker (API)
 
 - **Why Hono**: ultralight (<20kb), runs natively on Workers, familiar middleware pattern, type-safe.
-- **Auth**: Supabase Auth with PKCE. The Worker owns the httpOnly cookies (`FunSona_session`). JWTs are verified with `jose` (Web Crypto API).
-- **CORS**: allowed origins are resolved dynamically. Dev allows any origin. Production filters by FunSona domain.
-- **Secrets**: `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY` and `JWT_SECRET` never reach the browser. They live only in `wrangler.toml` / `.dev.vars`.
+- **Auth**: Clerk. The browser signs in with Clerk directly; `authMiddleware` (`apps/api/src/middleware/auth.ts`) verifies the Clerk session, from a Bearer token or Clerk's `__session` cookie, and maps the Clerk user to the internal `profiles.id`. Users from before July 2026 keep their old UUID as `profiles.id`, with the Clerk id in `profiles.clerk_user_id`. The `user.created`, `user.updated` and `user.deleted` webhooks (`apps/api/src/routes/webhooks/clerk.ts`) keep the row in step.
+- **CORS**: one allowlist in `apps/api/src/lib/origins.ts`, shared with Clerk's `authorizedParties` check. Dev allows the localhost origins; production allows the FunSona hosts and their Pages previews.
+- **Secrets**: `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` never reach the browser. They are Worker secrets (`wrangler secret put`, `.dev.vars` locally), read through `secret()` in `apps/api/src/lib/env.ts`, which strips the BOM Cloudflare prepends.
 
-### Supabase (Database + Auth)
+### Cloudflare D1 (Database)
 
-- **Why Supabase (and not Cloudflare D1)**: Postgres has native full-text search (`to_tsvector`), rich JSONB for quiz content, PL/pgSQL triggers for XP/streaks/leaderboard, and built-in auth. D1 is SQLite and loses all of those.
-- **Connection**: only through `supabase-js` (PostgREST). Never through a direct connection string.
-- **RLS**: defined in plain SQL migrations (`002_rls.sql`). The API validates ownership before writing; RLS is the last line of defence.
-- **Migrations**: `supabase/migrations/001_schema.sql`, `002_rls.sql`, `003_functions.sql`, `004_indexes.sql`. Order matters.
+- **Database**: `funsona-db`, binding `DB`. Prepared statements in `apps/api/src/db/client.ts`, no ORM.
+- **No row-level security**: the ownership check in each API route is the only guard on a write.
+- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack.
+- **Migrations**: `apps/api/src/db/migrations/`, applied with `wrangler d1 migrations apply funsona-db`. They are not idempotent.
 
 ### Cloudflare KV (Cache)
 
-- **Use for**: trending quizzes (TTL 1h), leaderboard snapshots (TTL 15min), search suggestions.
-- **Do not use for**: user sessions (use cookies), relational data (use Postgres), anything needing strong consistency.
+- **Used for**: the Clerk user id → `profiles.id` mapping, for an hour (`FUNSONA_CACHE`), dropped by the `user.deleted` webhook.
+- **Do not use for**: user sessions, relational data, anything needing strong consistency.
 
-### Supabase Storage (Images)
+### Cloudflare R2 (Images)
 
-- **Bucket**: `quiz-images` — uploaded straight from the browser through `supabase-js` with RLS.
-- **Transforms**: basic ones via query params (`?width=800`). Simple transforms are enough for the MVP.
-- **Why not Cloudinary**: it removes one more vendor. Supabase Storage is already in the stack, with RLS built in.
+- **Buckets**: `funsona-quiz-images` (`QUIZ_IMAGES`) and `funsona-profile-media` (`PROFILE_MEDIA`), written and served by the API (`apps/api/src/routes/media.ts`, `/media/<bucket>/<key>`).
 
 ### Stripe (Payments)
 
 - **Checkout Sessions**: created in the Worker. Redirects to Stripe hosted checkout.
-- **Webhooks**: the `/api/stripe/webhook` endpoint on the Worker. Signature verified with `stripe.webhooks.constructEvent`.
+- **Webhooks**: the `/api/stripe/webhook` endpoint on the Worker, signature verified by the Stripe SDK. On Workers that check has to be `constructEventAsync`: the synchronous `constructEvent` throws there.
 - **Premium gates**: the Worker checks `profiles.is_premium` before serving premium features.
 
 ## Conventions
 
 - **API responses**: always `{ success: boolean, data?: T, error?: string, meta?: object }`.
-- **Database tables**: snake_case. TypeScript types: camelCase (converted by `supabase-js`).
+- **Database tables**: snake_case, and the API returns rows with the same snake_case keys.
 - **File naming**: React components: PascalCase. Utilities: camelCase. Constants: UPPER_SNAKE_CASE.
 - **Error handling**: never expose stack traces or secrets to the client. Log in the Worker, return a generic message to the client.

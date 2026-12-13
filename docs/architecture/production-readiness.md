@@ -10,10 +10,12 @@ This runbook defines go/no-go gates for FunSona production deploys.
 - `pnpm build`
 
 2. Infra gate:
-- `supabase db push --dry-run` must return no pending migrations.
+- `pnpm --filter @funsona/api exec wrangler d1 migrations list funsona-db --remote` must list no
+  unapplied migration.
 
 3. Security gate:
-- Supabase advisors (`security`) must have no open issues unless an explicit waiver is recorded.
+- D1 has no row-level security: every route that changes a user's data checks ownership in the API
+  route (`AGENTS.md`).
 
 4. SEO gate:
 - Quiz pages expose per-slug title, description, canonical, OG/Twitter metadata and JSON-LD `Quiz`.
@@ -30,7 +32,9 @@ Run:
 pnpm release:ready
 ```
 
-This verifies:
+It cannot pass today: three of its steps still check the previous stack's CLI, variables and
+secrets. Repointing it at D1 is slice 2 of the leftovers plan in `docs/plans/`.
+Once it does, it verifies:
 - lint/typecheck/build
 - migration sync dry-run
 - required web production env keys
@@ -65,7 +69,7 @@ SEO checks:
 Monitor:
 - API 4xx/5xx rates
 - Worker runtime exceptions
-- Supabase query errors
+- D1 query errors (`wrangler tail funsona-api`)
 - Stripe webhook errors (if enabled)
 
 Rollback triggers:
