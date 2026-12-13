@@ -93,8 +93,9 @@ export default function RegisterForm() {
           Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)]">{email}</span>.
         </div>
         <div>
-          <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>
+          <label htmlFor="register-code" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>
           <input
+            id="register-code"
             type="text"
             required
             inputMode="numeric"
@@ -108,8 +109,8 @@ export default function RegisterForm() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-            <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+            <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {error}
@@ -138,10 +139,13 @@ export default function RegisterForm() {
       <SocialButtons action="Cadastrar" disabled={loading} onSelect={handleOAuth} />
 
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de usuário</label>
+        <label htmlFor="register-username" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de usuário</label>
         <input
+          id="register-username"
           type="text"
           required
+          autoComplete="off"
+          aria-describedby="register-username-hint"
           minLength={3}
           maxLength={30}
           pattern="[a-zA-Z0-9_]+"
@@ -150,13 +154,15 @@ export default function RegisterForm() {
           placeholder="ex: maria_quiz"
           className={inputClass}
         />
-        <p className="text-xs text-[var(--color-text-muted)] mt-1">Apenas letras, números e underscores</p>
+        <p id="register-username-hint" className="text-xs text-[var(--color-text-muted)] mt-1">Apenas letras, números e underscores</p>
       </div>
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
+        <label htmlFor="register-display-name" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
         <input
+          id="register-display-name"
           type="text"
           required
+          autoComplete="nickname"
           maxLength={50}
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
@@ -165,10 +171,12 @@ export default function RegisterForm() {
         />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
+        <label htmlFor="register-email" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
         <input
+          id="register-email"
           type="email"
           required
+          autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="seu@email.com"
@@ -176,10 +184,12 @@ export default function RegisterForm() {
         />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
+        <label htmlFor="register-password" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
         <input
+          id="register-password"
           type="password"
           required
+          autoComplete="new-password"
           minLength={8}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -189,8 +199,8 @@ export default function RegisterForm() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           {error}

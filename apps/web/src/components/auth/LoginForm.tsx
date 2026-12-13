@@ -55,10 +55,12 @@ export default function LoginForm() {
       <SocialButtons action="Entrar" disabled={loading} onSelect={handleOAuth} />
 
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
+        <label htmlFor="login-email" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
         <input
+          id="login-email"
           type="email"
           required
+          autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="seu@email.com"
@@ -66,10 +68,12 @@ export default function LoginForm() {
         />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
+        <label htmlFor="login-password" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
         <input
+          id="login-password"
           type="password"
           required
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
@@ -78,8 +82,8 @@ export default function LoginForm() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           {error}
