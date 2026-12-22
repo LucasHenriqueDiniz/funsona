@@ -163,7 +163,15 @@ export default function CommentSection({ quizSlug, currentUserId }: CommentSecti
         </form>
       ) : (
         <div className="p-4 bg-[var(--color-surface-muted)] rounded-xl text-center text-sm text-[var(--color-text-muted)] border border-dashed border-[var(--color-border)]">
-          <a href="/login" className="text-brand-500 font-bold hover:underline">Faça login</a> para comentar
+          <a
+            href="/login"
+            // On click, not in the HTML: a crawler would find one more copy of the login page in every quiz.
+            onClick={(e) => (e.currentTarget.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`)}
+            className="text-brand-500 font-bold hover:underline"
+          >
+            Faça login
+          </a>{" "}
+          para comentar
         </div>
       )}
 
