@@ -2,6 +2,8 @@
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
 import type { Env } from "../index.js";
+import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
+import { nextStreak } from "../domain/streak.js";
 
 export function getDb(env: Env["Bindings"]) {
   return env.DB;
@@ -523,7 +525,7 @@ export async function insertQuizResult(
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
-  const today = now.slice(0, 10);
+  const today = dayInBrazil(new Date(now));
 
   await db
     .prepare(
@@ -564,19 +566,19 @@ export async function insertQuizResult(
     .bind(input.userId)
     .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
 
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   if (!streak) {
     await db
       .prepare("INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?)")
       .bind(input.userId, today, now)
       .run();
-  } else if (streak.last_activity_date !== today) {
-    const nextStreak = streak.last_activity_date === yesterday ? streak.current_streak + 1 : 1;
+  } else if ((streak.last_activity_date ?? "") < today) {
+    // `<`, not `!==`: rows written when the day was still UTC's can be one day ahead.
+    const next = nextStreak(streak.last_activity_date, streak.current_streak, today);
     await db
       .prepare(
         "UPDATE user_streaks SET current_streak = ?, longest_streak = MAX(longest_streak, ?), last_activity_date = ?, updated_at = ? WHERE user_id = ?"
       )
-      .bind(nextStreak, nextStreak, today, now, input.userId)
+      .bind(next, next, today, now, input.userId)
       .run();
   }
 
@@ -632,25 +634,12 @@ export async function checkCreatorAchievements(env: Env["Bindings"], authorId: s
 // ─── Leaderboard windows ────────────────────────────────────────────────────
 // Ported from get_leaderboard_window()/get_my_leaderboard_rank() (008_leaderboard_windows.sql).
 
-function windowStartIso(window: string) {
-  const now = new Date();
-  if (window === "weekly") {
-    const day = (now.getUTCDay() + 6) % 7; // Monday = 0
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day));
-    return start.toISOString();
-  }
-  if (window === "monthly") {
-    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
-  }
-  return null;
-}
-
 export type LeaderboardEntry = { user_id: string; xp: number; handle: string; display_name: string; avatar_url: string | null; level: number };
 
 export async function getLeaderboardWindow(env: Env["Bindings"], window: string, limit: number, offset: number): Promise<LeaderboardEntry[]> {
   const db = getDb(env);
   if (window === "weekly" || window === "monthly") {
-    const since = windowStartIso(window)!;
+    const since = rankingStart(window, new Date());
     const { results } = await db
       .prepare(
         `SELECT qr.user_id as user_id, SUM(qr.xp_gained) as xp, p.handle as handle, p.display_name as display_name, p.avatar_url as avatar_url, p.level as level
@@ -679,7 +668,7 @@ export async function getLeaderboardWindow(env: Env["Bindings"], window: string,
 // the next distinct score skips ahead.
 export async function getMyLeaderboardRank(env: Env["Bindings"], userId: string, window: string) {
   const db = getDb(env);
-  const since = windowStartIso(window);
+  const since = rankingStart(window, new Date());
   const statement = since
     ? db
         .prepare(
