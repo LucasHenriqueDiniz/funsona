@@ -114,6 +114,8 @@ export default function QuizEditor() {
     if (!res.data) {
       setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || "Erro ao criar quiz");
       setLoading(false);
+      // The button is fixed at the bottom of the screen and the message is at the top of the form.
+      window.scrollTo({ top: 0 });
       return;
     }
     window.location.href = `/quiz/${res.data.slug}`;

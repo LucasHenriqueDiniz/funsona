@@ -73,7 +73,6 @@ interface TriviaResult {
   value: string;
   title: string;
   description: string;
-  xpGained: number;
 }
 
 interface PersonalityResult {
@@ -82,7 +81,6 @@ interface PersonalityResult {
   title: string;
   description: string;
   imageUrl?: string;
-  xpGained: number;
 }
 
 type QuizResult = TriviaResult | PersonalityResult;
@@ -113,6 +111,7 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResult, setShowResult] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
+  const [xpGained, setXpGained] = useState(0);
   const [loading, setLoading] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -149,7 +148,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       const selected = allOpts.find((o) => o.id === selectedId);
       if (selected?.is_correct) score++;
     });
-    const xpGained = score * 10 + questions.length * 2;
     let title = "Continue praticando";
     if (score === questions.length) title = "Perfeito!";
     else if (score > questions.length / 2) title = "Muito bem!";
@@ -158,7 +156,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       value: `${score}/${questions.length}`,
       title,
       description: `Você acertou ${score} de ${questions.length} perguntas.`,
-      xpGained,
     };
   }
 
@@ -183,7 +180,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     const topKey = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0];
     const outcomes = quiz.content.outcomes || [];
     const outcome = outcomes.find((o) => o.key === topKey || o.title === topKey);
-    const xpGained = questions.length * 5;
 
     return {
       type: "outcome",
@@ -191,7 +187,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       title: outcome?.title || "Seu resultado",
       description: outcome?.description || "Obrigado por jogar!",
       imageUrl: outcome?.imageUrl || outcome?.image_url,
-      xpGained,
     };
   }
 
@@ -201,14 +196,14 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     try {
       // Auth is optional here on purpose: anonymous plays are still recorded,
       // they just don't earn XP for anyone.
-      await apiFetch(`/quizzes/${quiz.id}/results`, {
+      const { data } = await apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
         method: "POST",
         body: JSON.stringify({
           result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
           result_value: quizResult.value,
-          xp_gained: quizResult.xpGained,
         }),
       });
+      setXpGained(data?.xp_gained ?? 0);
     } catch (err) {
       console.error("Failed to save quiz result:", err);
     }
@@ -222,6 +217,7 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     setAnswers({});
     setShowResult(false);
     setResult(null);
+    setXpGained(0);
     setSelectedOption(null);
   }
 
@@ -244,7 +240,7 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
           title={result.title}
           description={result.description}
           imageUrl={result.type === "outcome" ? result.imageUrl : undefined}
-          xpGained={result.xpGained}
+          xpGained={xpGained}
           quizType={quizType}
           resultValue={result.value}
           quizId={quiz.id}

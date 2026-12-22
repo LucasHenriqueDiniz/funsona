@@ -2,6 +2,8 @@
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
 import type { Env } from "../index.js";
+import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
+import { nextStreak } from "../domain/streak.js";
 
 export function getDb(env: Env["Bindings"]) {
   return env.DB;
@@ -516,6 +518,12 @@ export function calculateLevel(xp: number) {
   return Math.max(1, Math.floor(Math.sqrt(xp / 50)) + 1);
 }
 
+/** Writes the level that goes with `xp`, only while the profile still has that much: of two awards landing
+ *  together, the later one sets it. */
+async function setLevel(env: Env["Bindings"], userId: string, xp: number) {
+  await getDb(env).prepare("UPDATE profiles SET level = ? WHERE id = ? AND xp = ?").bind(calculateLevel(xp), userId, xp).run();
+}
+
 export async function insertQuizResult(
   env: Env["Bindings"],
   input: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
@@ -523,66 +531,71 @@ export async function insertQuizResult(
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
-  const today = now.slice(0, 10);
+  const today = dayInBrazil(new Date(now));
 
-  await db
-    .prepare(
-      "INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-    )
-    .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now)
-    .run();
-
-  await db
-    .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
-    .bind(input.quizId)
-    .run();
-
-  const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(input.userId).first<{ xp: number }>();
-  const newXp = (profile?.xp ?? 0) + input.xpGained;
-  await db
-    .prepare("UPDATE profiles SET xp = ?, level = ?, updated_at = ? WHERE id = ?")
-    .bind(newXp, calculateLevel(newXp), now, input.userId)
-    .run();
-
-  const existingLb = await db.prepare("SELECT user_id FROM leaderboard WHERE user_id = ?").bind(input.userId).first();
-  if (existingLb) {
-    await db
+  // One batch, which is one transaction: the saved play is what says the XP was paid, so if the profile did
+  // not get it, the play must not stay. The statements after the first read the XP it saved.
+  const [saved, , profile] = await db.batch<{ xp_gained: number; xp: number }>([
+    // Only the first play of each quiz earns XP. The INSERT itself decides, so of two plays arriving together
+    // one is the first. A unique index cannot do it: repeated plays are kept, and there are many already.
+    db
       .prepare(
-        "UPDATE leaderboard SET xp_all_time = xp_all_time + ?, xp_weekly = xp_weekly + ?, xp_monthly = xp_monthly + ?, updated_at = ? WHERE user_id = ?"
+        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0 ELSE ?7 END, ?8)
+         RETURNING xp_gained`
       )
-      .bind(input.xpGained, input.xpGained, input.xpGained, now, input.userId)
-      .run();
-  } else {
-    await db
-      .prepare("INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(input.userId, input.xpGained, input.xpGained, input.xpGained, now)
-      .run();
-  }
+      .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now),
+    db
+      .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
+      .bind(input.quizId),
+    db
+      .prepare(
+        `UPDATE profiles SET xp = COALESCE(xp, 0) + (SELECT xp_gained FROM quiz_results WHERE id = ?), updated_at = ?
+         WHERE id = ? RETURNING xp`
+      )
+      .bind(id, now, input.userId),
+    db
+      .prepare(
+        `INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at)
+         SELECT user_id, xp_gained, xp_gained, xp_gained, created_at FROM quiz_results WHERE id = ?
+         ON CONFLICT(user_id) DO UPDATE SET
+           xp_all_time = xp_all_time + excluded.xp_all_time,
+           xp_weekly = xp_weekly + excluded.xp_weekly,
+           xp_monthly = xp_monthly + excluded.xp_monthly,
+           updated_at = excluded.updated_at`
+      )
+      .bind(id),
+  ]);
+  const xpGained = saved.results[0].xp_gained;
+  if (xpGained > 0) await setLevel(env, input.userId, profile.results[0].xp);
 
   const streak = await db
     .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
     .bind(input.userId)
     .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
 
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   if (!streak) {
+    // DO NOTHING: a play landing at the same time may have just created the row, for the same day.
     await db
-      .prepare("INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?)")
+      .prepare(
+        "INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?) ON CONFLICT(user_id) DO NOTHING"
+      )
       .bind(input.userId, today, now)
       .run();
-  } else if (streak.last_activity_date !== today) {
-    const nextStreak = streak.last_activity_date === yesterday ? streak.current_streak + 1 : 1;
+  } else if ((streak.last_activity_date ?? "") < today) {
+    // `<`, not `!==`: rows written when the day was still UTC's can be one day ahead.
+    const next = nextStreak(streak.last_activity_date, streak.current_streak, today);
     await db
       .prepare(
         "UPDATE user_streaks SET current_streak = ?, longest_streak = MAX(longest_streak, ?), last_activity_date = ?, updated_at = ? WHERE user_id = ?"
       )
-      .bind(nextStreak, nextStreak, today, now, input.userId)
+      .bind(next, next, today, now, input.userId)
       .run();
   }
 
   await checkUserAchievements(env, input.userId);
 
-  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: input.resultType, result_value: input.resultValue, xp_gained: input.xpGained, created_at: now };
+  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: input.resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now };
 }
 
 type AchievementRow = { id: string; criteria_type: string; criteria_value: number; xp_reward: number };
@@ -614,13 +627,19 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
     if (earnedIds.has(a.id)) continue;
     const current = stats[a.criteria_type];
     if (current !== undefined && current >= a.criteria_value) {
-      await db
-        .prepare("INSERT INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)")
-        .bind(userId, a.id, nowIso())
-        .run();
-      if (a.xp_reward > 0) {
-        await db.prepare("UPDATE profiles SET xp = xp + ? WHERE id = ?").bind(a.xp_reward, userId).run();
-      }
+      // One batch, for the reason insertQuizResult() has one. The reward goes first and only to who does not
+      // have the achievement yet: a check running at the same time may have just given it.
+      const [rewarded] = await db.batch<{ xp: number }>([
+        db
+          .prepare(
+            `UPDATE profiles SET xp = COALESCE(xp, 0) + ?1
+             WHERE id = ?2 AND NOT EXISTS (SELECT 1 FROM user_achievements WHERE user_id = ?2 AND achievement_id = ?3)
+             RETURNING xp`
+          )
+          .bind(a.xp_reward, userId, a.id),
+        db.prepare("INSERT OR IGNORE INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)").bind(userId, a.id, nowIso()),
+      ]);
+      if (rewarded.results.length > 0) await setLevel(env, userId, rewarded.results[0].xp);
     }
   }
 }
@@ -632,31 +651,19 @@ export async function checkCreatorAchievements(env: Env["Bindings"], authorId: s
 // ─── Leaderboard windows ────────────────────────────────────────────────────
 // Ported from get_leaderboard_window()/get_my_leaderboard_rank() (008_leaderboard_windows.sql).
 
-function windowStartIso(window: string) {
-  const now = new Date();
-  if (window === "weekly") {
-    const day = (now.getUTCDay() + 6) % 7; // Monday = 0
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day));
-    return start.toISOString();
-  }
-  if (window === "monthly") {
-    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
-  }
-  return null;
-}
-
 export type LeaderboardEntry = { user_id: string; xp: number; handle: string; display_name: string; avatar_url: string | null; level: number };
 
 export async function getLeaderboardWindow(env: Env["Bindings"], window: string, limit: number, offset: number): Promise<LeaderboardEntry[]> {
   const db = getDb(env);
   if (window === "weekly" || window === "monthly") {
-    const since = windowStartIso(window)!;
+    const since = rankingStart(window, new Date());
     const { results } = await db
       .prepare(
         `SELECT qr.user_id as user_id, SUM(qr.xp_gained) as xp, p.handle as handle, p.display_name as display_name, p.avatar_url as avatar_url, p.level as level
          FROM quiz_results qr JOIN profiles p ON p.id = qr.user_id
          WHERE qr.user_id IS NOT NULL AND qr.created_at >= ?
          GROUP BY qr.user_id, p.handle, p.display_name, p.avatar_url, p.level
+         HAVING SUM(qr.xp_gained) > 0
          ORDER BY xp DESC LIMIT ? OFFSET ?`
       )
       .bind(since, limit, offset)
@@ -679,13 +686,13 @@ export async function getLeaderboardWindow(env: Env["Bindings"], window: string,
 // the next distinct score skips ahead.
 export async function getMyLeaderboardRank(env: Env["Bindings"], userId: string, window: string) {
   const db = getDb(env);
-  const since = windowStartIso(window);
+  const since = rankingStart(window, new Date());
   const statement = since
     ? db
         .prepare(
           `WITH totals AS (
              SELECT user_id, SUM(xp_gained) AS xp FROM quiz_results
-             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id
+             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id HAVING SUM(xp_gained) > 0
            )
            SELECT me.xp AS xp, (SELECT count(*) FROM totals t WHERE t.xp > me.xp) + 1 AS rank
            FROM totals me WHERE me.user_id = ?`

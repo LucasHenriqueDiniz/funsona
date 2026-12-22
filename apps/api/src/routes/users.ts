@@ -10,6 +10,9 @@ import {
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
 } from "../db/client.js";
+import { dayInBrazil } from "../domain/brazil-day.js";
+import { streakOn } from "../domain/streak.js";
+import { writeLimit } from "../lib/write-limit.js";
 
 const usersApp = new Hono<Env>();
 
@@ -29,22 +32,17 @@ function getProfileMediaColumns(kind: "avatar" | "banner") {
     : { url: "banner_url", path: "banner_path", source: "banner_source" };
 }
 
-usersApp.get("/me/streak", authMiddleware, requireAuth, async (c) => {
-  const userId = currentUserId(c);
-
-  const row = await getDb(c.env)
+async function getStreak(env: Env["Bindings"], userId: string) {
+  const row = await getDb(env)
     .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
     .bind(userId)
     .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
+  if (!row) return { current_streak: 0, longest_streak: 0, last_activity_date: null };
+  return { ...row, current_streak: streakOn(row.last_activity_date, row.current_streak, dayInBrazil(new Date())) };
+}
 
-  if (!row) {
-    return c.json({
-      success: true,
-      data: { current_streak: 0, longest_streak: 0, last_activity_date: null },
-    });
-  }
-
-  return c.json({ success: true, data: row });
+usersApp.get("/me/streak", authMiddleware, requireAuth, async (c) => {
+  return c.json({ success: true, data: await getStreak(c.env, currentUserId(c)) });
 });
 
 usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
@@ -53,7 +51,7 @@ usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
   const db = getDb(c.env);
   const [profile, streak, resultsCount, createdCount] = await Promise.all([
     getProfileById(c.env, userId),
-    db.prepare("SELECT current_streak, longest_streak FROM user_streaks WHERE user_id = ?").bind(userId).first<{ current_streak: number; longest_streak: number }>(),
+    getStreak(c.env, userId),
     db.prepare("SELECT count(*) as n FROM quiz_results WHERE user_id = ?").bind(userId).first<{ n: number }>(),
     db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ?").bind(userId).first<{ n: number }>(),
   ]);
@@ -67,8 +65,8 @@ usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
     data: {
       xp: profile.xp || 0,
       level: profile.level || 1,
-      current_streak: streak?.current_streak || 0,
-      longest_streak: streak?.longest_streak || 0,
+      current_streak: streak.current_streak || 0,
+      longest_streak: streak.longest_streak || 0,
       quizzes_played: resultsCount?.n || 0,
       quizzes_created: createdCount?.n || 0,
     },
@@ -134,6 +132,9 @@ usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {
   if (fileRaw.size > MAX_MEDIA_BYTES) {
     return c.json({ success: false, error: "File too large" }, 400);
   }
+
+  const limited = await writeLimit(c, "image");
+  if (limited) return limited;
 
   const ext = (() => {
     const byType: Record<string, string> = {

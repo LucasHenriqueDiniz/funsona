@@ -6,6 +6,8 @@ import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.j
 import { requireAdmin } from "../middleware/admin.js";
 import { quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
+import { pageNumber } from "../lib/page.js";
+import { writeLimit } from "../lib/write-limit.js";
 import {
   getDb,
   newId,
@@ -140,8 +142,8 @@ function normalizeSettings(settings: unknown) {
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
-  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
   const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
@@ -249,7 +251,7 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
@@ -261,6 +263,9 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   if (await slugExists(c.env, slug)) {
     return c.json({ success: false, error: "Slug already exists" }, 409);
   }
+
+  const limited = await writeLimit(c, "quiz");
+  if (limited) return limited;
 
   const normalizedTags = normalizeTags(parsed.data.tags);
   const id = newId();
@@ -291,7 +296,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const id = c.req.param("id");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = UpdateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -355,7 +360,7 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
   const userId = c.get("userId");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizResultSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -365,6 +370,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   if (!quiz || quiz.status !== "PUBLISHED") {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "play");
+  if (limited) return limited;
 
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);
@@ -392,6 +400,13 @@ quizzesApp.post("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  if (!(await getQuizById(c.env, quizId))) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await likeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -401,6 +416,9 @@ quizzesApp.delete("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await unlikeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -430,6 +448,9 @@ quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   await createReport(c.env, "quiz", quizId, userId, parsed.data.reason || null);
   return c.json({ success: true }, 201);

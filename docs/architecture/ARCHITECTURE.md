@@ -49,14 +49,15 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 
 - **Why Hono**: ultralight (<20kb), runs natively on Workers, familiar middleware pattern, type-safe.
 - **Auth**: Clerk. The browser signs in with Clerk directly; `authMiddleware` (`apps/api/src/middleware/auth.ts`) verifies the Clerk session, from a Bearer token or Clerk's `__session` cookie, and maps the Clerk user to the internal `profiles.id`. Users from before July 2026 keep their old UUID as `profiles.id`, with the Clerk id in `profiles.clerk_user_id`. The `user.created`, `user.updated` and `user.deleted` webhooks (`apps/api/src/routes/webhooks/clerk.ts`) keep the row in step.
-- **CORS**: one allowlist in `apps/api/src/lib/origins.ts`, shared with Clerk's `authorizedParties` check. Dev allows the localhost origins; production allows the FunSona hosts and their Pages previews.
+- **CORS**: one allowlist in `apps/api/src/lib/origins.ts`, shared with Clerk's `authorizedParties` check. Dev allows the localhost origins; production allows `funsona.com` and its subdomains, and no `pages.dev` host.
+- **Write limits**: `writeLimit()` in `apps/api/src/lib/write-limit.ts` caps plays, images, quizzes, comments, reports and likes, by profile, or by connection for a visitor. Past the cap the route answers 429 with `Retry-After` and a message the screen can show. The counts are in D1 (`write_limits`) because the Workers rate limit binding has no hour or day window and counts per location. If the count fails, the write goes through.
 - **Secrets**: `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` never reach the browser. They are Worker secrets (`wrangler secret put`, `.dev.vars` locally), read through `secret()` in `apps/api/src/lib/env.ts`, which strips the BOM Cloudflare prepends.
 
 ### Cloudflare D1 (Database)
 
 - **Database**: `funsona-db`, binding `DB`. Prepared statements in `apps/api/src/db/client.ts`, no ORM.
 - **No row-level security**: the ownership check in each API route is the only guard on a write.
-- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack.
+- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack. Only the first play of each quiz earns XP. Streaks and the weekly and monthly rankings follow Brasília's calendar (`apps/api/src/domain/brazil-day.ts`).
 - **Migrations**: `apps/api/src/db/migrations/`, applied with `wrangler d1 migrations apply funsona-db`. They are not idempotent.
 
 ### Cloudflare KV (Cache)

@@ -3,6 +3,8 @@ import { z } from "zod";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
+import { pageNumber } from "../lib/page.js";
+import { writeLimit } from "../lib/write-limit.js";
 import {
   getQuizBySlug,
   listQuizComments,
@@ -28,8 +30,8 @@ const ReportSchema = z.object({
 commentsApp.get("/", async (c) => {
   const quizSlug = c.req.param("slug");
   const { page = "1", limit = "20" } = c.req.query();
-  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
   const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const offset = (pageNum - 1) * limitNum;
 
@@ -52,7 +54,7 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizSlug = c.req.param("slug");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateCommentSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
@@ -62,6 +64,9 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "comment");
+  if (limited) return limited;
 
   const data = await createQuizComment(c.env, quiz.id, userId, parsed.data.content);
   return c.json({ success: true, data }, 201);
@@ -101,6 +106,9 @@ commentsApp.post("/:commentId/report", authMiddleware, requireAuth, async (c) =>
   if (!ownerId) {
     return c.json({ success: false, error: "Comment not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   await createReport(c.env, "comment", commentId, userId, parsed.data.reason || null);
   return c.json({ success: true }, 201);

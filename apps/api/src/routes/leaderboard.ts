@@ -1,14 +1,15 @@
 import { Hono } from "hono";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
+import { pageNumber } from "../lib/page.js";
 import { getLeaderboardWindow, getMyLeaderboardRank } from "../db/client.js";
 
 const leaderboardApp = new Hono<Env>();
 
 leaderboardApp.get("/", async (c) => {
   const { window = "all_time", page = "1", limit = "50" } = c.req.query();
-  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
   const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 50));
   const offset = (pageNum - 1) * limitNum;
 
