@@ -6,6 +6,7 @@ import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.j
 import { requireAdmin } from "../middleware/admin.js";
 import { quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
+import { pageNumber } from "../lib/page.js";
 import {
   getDb,
   newId,
@@ -140,8 +141,8 @@ function normalizeSettings(settings: unknown) {
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
-  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?page=abc was a 500.
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
   const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
@@ -249,7 +250,7 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
@@ -291,7 +292,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const id = c.req.param("id");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = UpdateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -355,7 +356,7 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
   const userId = c.get("userId");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizResultSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -392,6 +393,10 @@ quizzesApp.post("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  if (!(await getQuizById(c.env, quizId))) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+
   await likeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
