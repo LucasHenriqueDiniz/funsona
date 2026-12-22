@@ -15,6 +15,7 @@ interface RawOption {
   image_url?: string;
   imageUrl?: string;
   is_correct?: boolean;
+  isCorrect?: boolean;
   outcome_key?: string;
   outcomeWeights?: Record<string, number>;
 }
@@ -146,7 +147,7 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       const selectedId = answers[q.id];
       const allOpts = q.options || q.answers || [];
       const selected = allOpts.find((o) => o.id === selectedId);
-      if (selected?.is_correct) score++;
+      if (selected?.is_correct ?? selected?.isCorrect) score++;
     });
     let title = "Continue praticando";
     if (score === questions.length) title = "Perfeito!";

@@ -40,11 +40,25 @@ export function quizBody({ type = "TRIVIA", questions = 5 }: { type?: "TRIVIA" |
       questions: Array.from({ length: questions }, (_, i) => ({
         id: `q${i}`,
         text: `Pergunta ${i}`,
-        options: [
-          { id: "a", text: "Sim", is_correct: true },
-          { id: "b", text: "Não" },
-        ],
+        options:
+          type === "TRIVIA"
+            ? [
+                { id: "a", text: "Sim", is_correct: true },
+                { id: "b", text: "Não" },
+              ]
+            : [
+                { id: "a", text: "Sim", outcome_key: "expresso" },
+                { id: "b", text: "Não", outcome_key: "coado" },
+              ],
       })),
+      ...(type === "PERSONALITY"
+        ? {
+            outcomes: [
+              { key: "expresso", title: "Expresso", description: "Curto e forte." },
+              { key: "coado", title: "Coado", description: "Sem pressa." },
+            ],
+          }
+        : {}),
     },
   };
 }
