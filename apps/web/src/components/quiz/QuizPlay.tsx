@@ -5,7 +5,7 @@ import QuizOptionButton from "./QuizOptionButton";
 import QuizResultScreen from "./QuizResultScreen";
 import QuizExitControl from "./QuizExitControl";
 import AdSlot from "@/components/ads/AdSlot";
-import { apiFetch } from "@/lib/auth-fetch";
+import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 
 // Support both old imported data format and new schema format
 interface RawOption {
@@ -162,6 +162,16 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     titleRef.current?.focus({ preventScroll: true });
   }, [currentQuestion, showResult]);
 
+  // Who is playing, asked while they read the last question: Clerk can take seconds to answer, or never do it, and
+  // the save has to start before the person leaves the result.
+  const auth = useRef<"optional" | "none">("optional");
+  useEffect(() => {
+    if (!isLast) return;
+    void getSessionToken().then((token) => {
+      auth.current = token ? "optional" : "none";
+    });
+  }, [isLast]);
+
   function calculateTriviaResult(): TriviaResult {
     const rawQuestions = quiz.content.questions || [];
     let score = 0;
@@ -228,6 +238,7 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     void apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
       method: "POST",
       keepalive: true,
+      auth: auth.current,
       body: JSON.stringify({
         result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
         result_value: quizResult.value,
