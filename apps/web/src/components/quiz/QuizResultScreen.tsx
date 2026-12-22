@@ -1,7 +1,9 @@
+import type { Ref } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import QuizGridLoader from "./QuizGridLoader";
 
 interface QuizResultScreenProps {
+  titleRef: Ref<HTMLHeadingElement>;
   title: string;
   description?: string;
   imageUrl?: string;
@@ -20,6 +22,7 @@ interface QuizResultScreenProps {
 }
 
 export default function QuizResultScreen({
+  titleRef,
   title,
   description,
   imageUrl,
@@ -99,7 +102,11 @@ export default function QuizResultScreen({
             </div>
           ) : null}
 
-          <h1 className="mb-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+          <h1
+            ref={titleRef}
+            tabIndex={-1}
+            className="mb-3 text-3xl font-black leading-tight tracking-tight text-white outline-none sm:text-4xl"
+          >
             {title}
           </h1>
 

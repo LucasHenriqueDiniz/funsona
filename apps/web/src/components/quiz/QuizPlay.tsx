@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import QuizProgressBar from "./QuizProgressBar";
 import QuizQuestionCard from "./QuizQuestionCard";
 import QuizOptionButton from "./QuizOptionButton";
@@ -117,6 +117,11 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   const [animating, setAnimating] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
+  // The question or the result on screen: where the page scrolls to, and what a screen reader reads.
+  const cardRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const opened = useRef(false);
+
   const question = questions[currentQuestion];
   const isLast = currentQuestion === questions.length - 1;
 
@@ -139,6 +144,20 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       img.src = src;
     });
   }, [currentQuestion, questions]);
+
+  useLayoutEffect(() => {
+    // The page opens where the browser puts it.
+    if (!opened.current) {
+      opened.current = true;
+      return;
+    }
+    const card = cardRef.current;
+    if (!card) return;
+    const { top, bottom } = card.getBoundingClientRect();
+    const header = parseFloat(getComputedStyle(card).scrollMarginTop);
+    if (top < header || bottom > window.innerHeight) card.scrollIntoView({ behavior: "instant" });
+    titleRef.current?.focus({ preventScroll: true });
+  }, [currentQuestion, showResult]);
 
   function calculateTriviaResult(): TriviaResult {
     const rawQuestions = quiz.content.questions || [];
@@ -236,8 +255,9 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   // Result screen
   if (showResult && result) {
     return (
-      <div className="mx-auto w-full max-w-6xl">
+      <div ref={cardRef} className="mx-auto w-full max-w-6xl scroll-mt-[6.5rem]">
         <QuizResultScreen
+          titleRef={titleRef}
           title={result.title}
           description={result.description}
           imageUrl={result.type === "outcome" ? result.imageUrl : undefined}
@@ -292,11 +312,14 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       </div>
 
       <section className="space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-        <QuizQuestionCard
-          title={question.title}
-          imageUrl={question.imageUrl}
-          isAnimating={animating}
-        />
+        <div ref={cardRef} className="scroll-mt-[6.5rem]">
+          <QuizQuestionCard
+            titleRef={titleRef}
+            title={question.title}
+            imageUrl={question.imageUrl}
+            isAnimating={animating}
+          />
+        </div>
 
         {(() => {
           const hasAnyImages = question.options.some(opt => opt.imageUrl);
