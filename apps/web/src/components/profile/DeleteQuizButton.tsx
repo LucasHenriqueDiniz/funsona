@@ -11,7 +11,8 @@ export default function DeleteQuizButton({ quizId, title }: { quizId: string; ti
     setDeleting(true);
     setError("");
     const res = await apiFetch(`/quizzes/${quizId}`, { method: "DELETE", auth: "required" });
-    if (!res.error) {
+    // 404: it is already gone, deleted in another tab or by a request whose answer never arrived.
+    if (!res.error || res.status === 404) {
       // The page counts and lists the quiz in more than one place, all from the server.
       window.location.reload();
       return;
@@ -34,13 +35,14 @@ export default function DeleteQuizButton({ quizId, title }: { quizId: string; ti
       <dialog
         ref={dialog}
         aria-labelledby={headingId}
+        onCancel={(e) => deleting && e.preventDefault()}
         onClose={() => setError("")}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 text-left text-[var(--color-text-primary)] shadow-2xl backdrop:bg-black/70"
       >
         <h2 id={headingId} className="text-xl font-black tracking-tight">Apagar este quiz?</h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
           <strong className="break-words text-[var(--color-text-primary)]">{title}</strong> sai do ar na hora, junto com as imagens, as
-          curtidas e os comentários dele. Não dá para desfazer.
+          jogadas, as curtidas e os comentários dele. Não dá para desfazer.
         </p>
         {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-600 dark:text-red-400">{error}</p>}
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
