@@ -79,7 +79,8 @@ usersApp.get("/me/activity", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const [created, played] = await Promise.all([
-    getUserCreatedQuizzes(c.env, userId, 6, false),
+    // All of them, not a sample: this list is where the author deletes a quiz.
+    getUserCreatedQuizzes(c.env, userId, 500, false),
     getUserPlayedQuizzes(c.env, userId, 30, 6, false),
   ]);
 
