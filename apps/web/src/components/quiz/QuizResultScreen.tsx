@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import { useEffect, useState, type Ref } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import QuizGridLoader from "./QuizGridLoader";
 
@@ -7,7 +7,7 @@ interface QuizResultScreenProps {
   title: string;
   description?: string;
   imageUrl?: string;
-  /** What the API saved. 0 for a visitor and for a quiz played before, and then nothing shows. */
+  /** What the API saved. 0 until it answers, for a visitor and for a quiz played before, and then nothing shows. */
   xpGained: number;
   quizType?: "TRIVIA" | "PERSONALITY";
   resultValue?: string;
@@ -38,6 +38,14 @@ export default function QuizResultScreen({
 }: QuizResultScreenProps) {
   const isTriviaResult = quizType === "TRIVIA";
 
+  // The result takes the place of the button under the finger, and the second tap of a double tap would land on
+  // "Jogar Novamente" or on the ad.
+  const [tappable, setTappable] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setTappable(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
   // "3/5" -> { correct: 3, total: 5, pct: 60 }
   const scoreMatch = isTriviaResult ? resultValue?.match(/^(\d+)\/(\d+)$/) : null;
   const correct = scoreMatch ? Number(scoreMatch[1]) : undefined;
@@ -53,14 +61,26 @@ export default function QuizResultScreen({
     // toggle, but QuizGridLoader's card colors are driven by theme CSS vars
     // that default to light — force dark scope here so the related-quizzes
     // cards match this page instead of the user's global theme.
-    <div data-theme="dark" className="mx-auto w-full max-w-2xl">
+    <div data-theme="dark" className={`mx-auto w-full max-w-2xl ${tappable ? "" : "pointer-events-none"}`}>
       <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-10">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-sm">
-            <div className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
-            <span className="text-xs font-black uppercase tracking-widest text-white/50">
-              {isTriviaResult ? "Quiz Concluído" : "Seu Resultado"}
-            </span>
+          {/* The XP comes from the API, after the result. In this row it does not push the buttons down when it
+              arrives. */}
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-2" role="status">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-sm">
+              <div className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
+              <span className="text-xs font-black uppercase tracking-widest text-white/50">
+                {isTriviaResult ? "Quiz Concluído" : "Seu Resultado"}
+              </span>
+            </div>
+            {xpGained > 0 && (
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-2">
+                <svg className="h-4 w-4 text-cyan-300" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <span className="text-xs font-black text-cyan-300">+{xpGained} XP</span>
+              </div>
+            )}
           </div>
 
           {imageUrl ? (
@@ -114,15 +134,6 @@ export default function QuizResultScreen({
             <p className="mb-6 max-w-md whitespace-pre-line text-sm leading-relaxed text-white/65 sm:text-base">
               {description}
             </p>
-          )}
-
-          {xpGained > 0 && (
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2">
-              <svg className="h-4 w-4 text-cyan-300" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              <span className="text-sm font-black text-cyan-300">+{xpGained} XP conquistados</span>
-            </div>
           )}
 
           <div className="mb-5 flex w-full flex-col gap-3 sm:flex-row">

@@ -113,9 +113,12 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   const [showResult, setShowResult] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [xpGained, setXpGained] = useState(0);
-  const [loading, setLoading] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+
+  // One play, from the first question to the result. "Jogar Novamente" starts another, so an answer from the API
+  // that arrives late knows it is not about the result on screen.
+  const play = useRef({ sent: false });
 
   // The question or the result on screen: where the page scrolls to, and what a screen reader reads.
   const cardRef = useRef<HTMLDivElement>(null);
@@ -210,29 +213,32 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     };
   }
 
-  async function finishQuiz() {
-    setLoading(true);
+  function finishQuiz() {
+    const current = play.current;
+    if (current.sent) return;
+    current.sent = true;
+
     const quizResult = quizType === "TRIVIA" ? calculateTriviaResult() : calculatePersonalityResult();
-    try {
-      // Auth is optional here on purpose: anonymous plays are still recorded,
-      // they just don't earn XP for anyone.
-      const { data } = await apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
-        method: "POST",
-        body: JSON.stringify({
-          result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
-          result_value: quizResult.value,
-        }),
-      });
-      setXpGained(data?.xp_gained ?? 0);
-    } catch (err) {
-      console.error("Failed to save quiz result:", err);
-    }
     setResult(quizResult);
     setShowResult(true);
-    setLoading(false);
+
+    // The result does not wait for this. `keepalive` lets it finish if the person leaves the page, and if it
+    // fails there is no XP badge and nothing else changes.
+    // Auth is optional here on purpose: anonymous plays are still recorded, they just don't earn XP for anyone.
+    void apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
+      method: "POST",
+      keepalive: true,
+      body: JSON.stringify({
+        result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
+        result_value: quizResult.value,
+      }),
+    }).then(({ data }) => {
+      if (play.current === current) setXpGained(data?.xp_gained ?? 0);
+    });
   }
 
   function restart() {
+    play.current = { sent: false };
     setCurrentQuestion(0);
     setAnswers({});
     setShowResult(false);
@@ -378,25 +384,13 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
           {isLast ? (
             <button
               onClick={finishQuiz}
-              disabled={!answers[question.id] || loading || animating}
+              disabled={!answers[question.id] || animating}
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 via-brand-500 to-accent-500 px-6 py-4 text-sm font-black text-white shadow-2xl shadow-brand-500/25 transition hover:-translate-y-0.5 hover:shadow-brand-500/35 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
             >
-              {loading ? (
-                <>
-                  <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
-                  Salvando...
-                </>
-              ) : (
-                <>
-                  Ver resultado
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                </>
-              )}
+              Ver resultado
+              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
             </button>
           ) : (
             <button
