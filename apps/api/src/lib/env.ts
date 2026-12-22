@@ -16,3 +16,10 @@ export function secret<K extends keyof Bindings>(env: Bindings, key: K): string 
   const value = env[key];
   return typeof value === "string" ? value.replace(/^\uFEFF/, "").trim() : "";
 }
+
+/** Premium went off sale in December 2026: it charged R$ 19,90 a month for a profile badge, promised three
+ *  things that do not exist, and could not be cancelled from the site. Turn `PREMIUM_SALES` on in
+ *  wrangler.toml only when what the page promises is built and a subscriber can cancel alone. */
+export function premiumOnSale(env: Bindings): boolean {
+  return env.PREMIUM_SALES === "on";
+}

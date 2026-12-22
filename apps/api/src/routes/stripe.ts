@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import Stripe from "stripe";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
-import { secret } from "../lib/env.js";
+import { secret, premiumOnSale } from "../lib/env.js";
 import { getProfileById, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
@@ -15,6 +15,15 @@ function getErrorMessage(err: unknown) {
   if (err instanceof Error) return err.message;
   return "Unknown error";
 }
+
+// Off sale, this answers before it looks at who is asking and before it reaches
+// Stripe. The webhook below is not gated: it still serves whoever already paid.
+stripeApp.use("/checkout", async (c, next) => {
+  if (!premiumOnSale(c.env)) {
+    return c.json({ success: false, error: "O FunSona Premium não está à venda no momento." }, 503);
+  }
+  await next();
+});
 
 // Create checkout session
 stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
@@ -40,7 +49,7 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
             currency: "brl",
             product_data: {
               name: "FunSona Premium",
-              description: "Remova anúncios, ganhe badge premium e acesse estatísticas avançadas",
+              description: "Badge premium no perfil",
             },
             unit_amount: 1990, // R$ 19,90
             recurring: { interval: "month" },
