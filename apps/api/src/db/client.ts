@@ -520,31 +520,39 @@ export function calculateLevel(xp: number) {
 
 export async function insertQuizResult(
   env: Env["Bindings"],
-  input: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
+  play: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
 ) {
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
   const today = dayInBrazil(new Date(now));
 
-  await db
+  // Only the first play of each quiz earns XP. The INSERT itself decides, so of two plays arriving together
+  // one is the first. A unique index cannot do it: repeated plays are kept, and there are many already.
+  const saved = await db
     .prepare(
-      "INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+      `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0 ELSE ?7 END, ?8)
+       RETURNING xp_gained`
     )
-    .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now)
-    .run();
+    .bind(id, play.quizId, play.userId, play.quizType, play.resultType, play.resultValue ?? "", play.xpGained, now)
+    .first<{ xp_gained: number }>();
+  const input = { ...play, xpGained: saved!.xp_gained };
 
   await db
     .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
     .bind(input.quizId)
     .run();
 
-  const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(input.userId).first<{ xp: number }>();
-  const newXp = (profile?.xp ?? 0) + input.xpGained;
-  await db
-    .prepare("UPDATE profiles SET xp = ?, level = ?, updated_at = ? WHERE id = ?")
-    .bind(newXp, calculateLevel(newXp), now, input.userId)
-    .run();
+  // Skipped at 0 XP: this writes back a total it read, which would undo the XP of a play landing in between.
+  if (input.xpGained > 0) {
+    const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(input.userId).first<{ xp: number }>();
+    const newXp = (profile?.xp ?? 0) + input.xpGained;
+    await db
+      .prepare("UPDATE profiles SET xp = ?, level = ?, updated_at = ? WHERE id = ?")
+      .bind(newXp, calculateLevel(newXp), now, input.userId)
+      .run();
+  }
 
   const existingLb = await db.prepare("SELECT user_id FROM leaderboard WHERE user_id = ?").bind(input.userId).first();
   if (existingLb) {
