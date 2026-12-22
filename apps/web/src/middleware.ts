@@ -41,7 +41,9 @@ const CSP = [
   [
     `connect-src 'self' ${PUBLIC_API_ORIGIN}`,
     "https://clerk.funsona.com https://*.clerk.com https://*.clerk.accounts.dev",
-    "https://*.protect.clerk.com https://challenges.cloudflare.com",
+    // ":*" because Clerk's protection hosts answer on ports other than 443, and
+    // a source without a port allows 443 only.
+    "https://*.protect.clerk.com:* https://challenges.cloudflare.com",
     "https://cloudflareinsights.com https://static.cloudflareinsights.com",
     "https://www.google-analytics.com https://*.google-analytics.com",
     "https://analytics.google.com https://www.googletagmanager.com",

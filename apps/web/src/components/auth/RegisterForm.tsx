@@ -213,13 +213,20 @@ export default function RegisterForm() {
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {loading ? "Criando conta..." : "Criar conta"}
-      </button>
+      <div>
+        {/* Clerk draws its robot check here when it wants a click. Without this
+            element it runs an invisible check that refuses a person it is unsure
+            about, with no way to prove otherwise. The check is at least 300px
+            wide, more than this column has on a phone, hence the margins. */}
+        <div id="clerk-captcha" data-cl-language="pt-br" data-cl-size="flexible" className="-mx-3 sm:mx-0" />
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Criando conta..." : "Criar conta"}
+        </button>
+      </div>
     </form>
   );
 }
