@@ -3,15 +3,9 @@ import { flushSync } from "react-dom";
 import { CreateQuizSchema, type QuizType, type CreateQuiz } from "@funsona/shared";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { apiFetch } from "@/lib/auth-fetch";
+import { editableContent, type Outcome, type Question, type SavedQuiz } from "@/lib/editable-quiz";
 
 type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
-
-interface Question {
-  id: string;
-  text: string;
-  image_url?: string;
-  options: { id: string; text: string; image_url?: string; is_correct?: boolean; outcome_key?: string }[];
-}
 
 /** How many missing things the page lists at once. */
 const PROBLEMS_SHOWN = 5;
@@ -19,24 +13,27 @@ const PROBLEMS_SHOWN = 5;
 /** The id of the field that a schema path points to, such as content.questions.0.text. */
 const fieldId = (...path: (string | number)[]) => path.join("-");
 
-interface Outcome {
-  key: string;
-  title: string;
-  description: string;
-  image_url?: string;
+interface QuizEditorProps {
+  /** The quiz to edit. Without it, the editor creates one. */
+  quiz?: SavedQuiz;
+  /** Saving takes the quiz out of the listings until an admin reads it again. */
+  leavesListings?: boolean;
 }
 
-export default function QuizEditor() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [introContext, setIntroContext] = useState("");
-  const [coverUrl, setCoverUrl] = useState("");
-  const [quizType, setQuizType] = useState<QuizType>("TRIVIA");
-  const [questions, setQuestions] = useState<Question[]>([
+export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorProps) {
+  const [saved] = useState(() => (quiz ? editableContent(quiz.type, quiz.content) : null));
+  const contentLocked = quiz !== undefined && saved === null;
+  const [title, setTitle] = useState(quiz?.title ?? "");
+  const [description, setDescription] = useState(quiz?.description ?? "");
+  const [introContext, setIntroContext] = useState(quiz?.intro_content?.context ?? "");
+  const [coverUrl, setCoverUrl] = useState(quiz?.cover_url ?? "");
+  const [uploading, setUploading] = useState(false);
+  const [quizType, setQuizType] = useState<QuizType>(quiz?.type ?? "TRIVIA");
+  const [questions, setQuestions] = useState<Question[]>(saved?.questions ?? [
     { id: crypto.randomUUID(), text: "", options: [{ id: crypto.randomUUID(), text: "" }, { id: crypto.randomUUID(), text: "" }] },
   ]);
-  const [outcomes, setOutcomes] = useState<Outcome[]>([]);
-  const [tags, setTags] = useState("");
+  const [outcomes, setOutcomes] = useState<Outcome[]>(saved?.outcomes ?? []);
+  const [tags, setTags] = useState(quiz?.tags.join(", ") ?? "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<"basic" | "questions" | "results">("basic");
@@ -93,10 +90,11 @@ export default function QuizEditor() {
     setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => oi === oIndex ? { ...o, outcome_key: key || undefined } : o) } : q));
   }
 
+  const intro = { ...quiz?.intro_content, context: introContext.trim() || undefined };
   const quizData: CreateQuiz = {
     title,
     description: description || null,
-    intro_content: introContext.trim() ? { context: introContext.trim() } : null,
+    intro_content: Object.values(intro).some(Boolean) ? intro : null,
     cover_url: coverUrl || null,
     type: quizType,
     status: "PUBLISHED",
@@ -118,7 +116,16 @@ export default function QuizEditor() {
     language: "pt",
     tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
   };
-  const problems = triedToPublish ? CreateQuizSchema.safeParse(quizData).error?.issues ?? [] : [];
+
+  // An edit sends only what changed, so a quiz from before a rule or a field keeps what this page does not show.
+  const [original] = useState(quizData);
+  const changes = Object.fromEntries(
+    Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
+  );
+  const missing = (CreateQuizSchema.safeParse(quizData).error?.issues ?? []).filter(
+    ({ path }) => !quiz || path[0] in changes
+  );
+  const problems = triedToPublish ? missing : [];
 
   function goToField(path: (string | number)[]) {
     const tab = path[1] === "outcomes" ? "results" : path[1] === "questions" ? "questions" : "basic";
@@ -131,21 +138,25 @@ export default function QuizEditor() {
   async function handleSubmit(e: FormSubmitEvent) {
     e.preventDefault();
     setError("");
-    if (!CreateQuizSchema.safeParse(quizData).success) {
+    if (missing.length > 0) {
       flushSync(() => setTriedToPublish(true));
       window.scrollTo({ top: 0 });
       problemsRef.current?.focus({ preventScroll: true });
       return;
     }
+    if (quiz && Object.keys(changes).length === 0) {
+      window.location.href = `/quiz/${quiz.slug}`;
+      return;
+    }
     setLoading(true);
 
-    const res = await apiFetch<{ slug: string }>("/quizzes", {
-      method: "POST",
+    const res = await apiFetch<{ slug: string }>(quiz ? `/quizzes/${quiz.id}` : "/quizzes", {
+      method: quiz ? "PATCH" : "POST",
       auth: "required",
-      body: JSON.stringify(quizData),
+      body: JSON.stringify(quiz ? changes : quizData),
     });
     if (!res.data) {
-      setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || "Erro ao criar quiz");
+      setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || (quiz ? "Erro ao salvar o quiz" : "Erro ao criar quiz"));
       setLoading(false);
       // The button is fixed at the bottom of the screen and the message is at the top of the form.
       window.scrollTo({ top: 0 });
@@ -159,7 +170,7 @@ export default function QuizEditor() {
     // Before the questions, because each option leads to one of them.
     { id: "results" as const, label: `🏆 Resultados (${outcomes.length})`, icon: "🏆" },
     { id: "questions" as const, label: `❓ Perguntas (${questions.length})`, icon: "❓" },
-  ];
+  ].filter((tab) => tab.id === "basic" || (!contentLocked && (tab.id !== "results" || quizType === "PERSONALITY")));
 
   return (
     // noValidate: the browser only checks the fields of the open tab. The list below covers all of them.
@@ -182,7 +193,7 @@ export default function QuizEditor() {
       {problems.length > 0 && (
         <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title"
           className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-[var(--color-text-primary)] outline-none">
-          <p id="quiz-problems-title" className="font-bold">Antes de publicar:</p>
+          <p id="quiz-problems-title" className="font-bold">{quiz ? "Antes de salvar:" : "Antes de publicar:"}</p>
           <ul className="mt-1 text-sm font-medium">
             {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
               <li key={problem.message}>
@@ -199,9 +210,21 @@ export default function QuizEditor() {
         </div>
       )}
 
+      {leavesListings && (
+        <p className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-sm font-medium text-[var(--color-text-primary)]">
+          Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua
+          funcionando.
+        </p>
+      )}
+      {contentLocked && (
+        <p className="p-4 sm:p-5 border border-[var(--color-border)] rounded-2xl text-sm font-medium text-[var(--color-text-secondary)]">
+          As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.
+        </p>
+      )}
+
       {/* Tab bar */}
       <div className="sticky top-24 z-20 flex gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-1.5 shadow-lg shadow-slate-950/5 backdrop-blur">
-        {tabs.filter((t) => t.id !== "results" || quizType === "PERSONALITY").map((tab) => (
+        {tabs.map((tab) => (
           <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)}
             className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-200 ${
               activeTab === tab.id
@@ -252,12 +275,12 @@ export default function QuizEditor() {
             Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.
           </p>
 
-          <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} currentUrl={coverUrl} />
+          <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} onUploading={setUploading} disabled={uploading} currentUrl={coverUrl} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Tipo de Quiz</label>
-              <select value={quizType} onChange={(e) => setQuizType(e.target.value as QuizType)}
+              <select value={quizType} disabled={contentLocked} onChange={(e) => setQuizType(e.target.value as QuizType)}
                 className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium appearance-none">
                 <option value="TRIVIA">🧠 Trivia (respostas certas/erradas)</option>
                 <option value="PERSONALITY">✨ Personalidade (resultados por perfil)</option>
@@ -429,13 +452,17 @@ export default function QuizEditor() {
       {/* Submit */}
       <div className="fixed bottom-4 left-0 right-0 z-30 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex justify-end rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-3 shadow-2xl shadow-slate-950/10 backdrop-blur">
-        <button type="submit" disabled={loading}
+        <button type="submit" disabled={loading || uploading}
           className="px-10 py-4 bg-brand-500 text-white font-black rounded-2xl hover:bg-brand-600 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-brand-500/20 text-base flex items-center gap-2">
           {loading ? (
             <>
               <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
-              Publicando...
+              {quiz ? "Salvando..." : "Publicando..."}
             </>
+          ) : uploading ? (
+            "Enviando a imagem..."
+          ) : quiz ? (
+            "Salvar mudanças"
           ) : (
             <>
               <span>🚀</span> Publicar Quiz

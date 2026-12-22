@@ -77,6 +77,9 @@ export const QuizSchema = z.object({
 // Quizzes imported before this schema keep other names for the same fields. QuizPlay reads both, so a rule
 // about what plays right has to read both too.
 type StoredOption = {
+  id?: string;
+  image_url?: string | null;
+  imageUrl?: string | null;
   text?: string | null;
   label?: string | null;
   is_correct?: boolean | null;
@@ -85,12 +88,21 @@ type StoredOption = {
   outcomeWeights?: Record<string, number> | null;
 };
 type StoredQuestion = {
+  id?: string;
+  image_url?: string | null;
+  imageUrl?: string | null;
   text?: string | null;
   title?: string | null;
   options?: StoredOption[] | null;
   answers?: StoredOption[] | null;
 };
-type StoredOutcome = { key?: string | null; title?: string | null; description?: string | null };
+type StoredOutcome = {
+  key?: string | null;
+  title?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  imageUrl?: string | null;
+};
 
 export type StoredQuizContent = { questions?: StoredQuestion[] | null; outcomes?: StoredOutcome[] | null };
 

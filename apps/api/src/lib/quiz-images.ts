@@ -23,9 +23,11 @@ function bucketKey(path: string) {
   }
 }
 
-/** Takes a quiz's pictures out of the public bucket. One that another quiz of the same author shows stays. */
-export async function deleteQuizImages(env: Env["Bindings"], quiz: QuizWithImages) {
-  const paths = ownImagePaths(quiz);
+/** Takes a quiz's pictures out of the public bucket: all of them, or the ones an edit left out. One that another
+ *  quiz of the same author shows stays. */
+export async function deleteQuizImages(env: Env["Bindings"], quiz: QuizWithImages, edited?: QuizWithImages) {
+  const kept = edited ? ownImagePaths(edited) : [];
+  const paths = ownImagePaths(quiz).filter((path) => !kept.includes(path));
   if (paths.length === 0) return;
 
   // One statement for all of them: D1 limits how many a request can run.

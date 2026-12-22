@@ -10,6 +10,7 @@ export type ProfileQuiz = {
   description?: string;
   cover_url?: string;
   type: string;
+  status?: string;
   likes_count: number;
   attempts_count: number;
 };
@@ -30,7 +31,7 @@ const tabs = [
 export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false }: Props) {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
 
-  const renderQuizCard = (quiz: ProfileQuiz, canDelete = false) => {
+  const renderQuizCard = (quiz: ProfileQuiz, isOwn = false) => {
     const isHot = quiz.likes_count > 50 || quiz.attempts_count > 100;
 
     return (
@@ -90,7 +91,20 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
             </div>
           </div>
         </a>
-        {canDelete && <DeleteQuizButton quizId={quiz.id} title={quiz.title} />}
+        {isOwn && (
+          <div className="flex justify-end gap-1 border-t border-[var(--color-border)] px-5 py-3">
+            {quiz.status === "PUBLISHED" && (
+              <a
+                href={`/quiz/${quiz.slug}/edit`}
+                aria-label={`Editar o quiz ${quiz.title}`}
+                className="rounded-lg px-3 py-2 text-xs font-bold text-brand-500 transition hover:bg-brand-500/10"
+              >
+                Editar
+              </a>
+            )}
+            <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
+          </div>
+        )}
       </article>
     );
   };
