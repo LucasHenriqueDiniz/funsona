@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AchievementBadges from "@/components/profile/AchievementBadges";
+import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
 import { publicCount } from "@/lib/public-count";
 
 export type ProfileQuiz = {
@@ -29,7 +30,7 @@ const tabs = [
 export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false }: Props) {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
 
-  const renderQuizCard = (quiz: ProfileQuiz) => {
+  const renderQuizCard = (quiz: ProfileQuiz, canDelete = false) => {
     const isHot = quiz.likes_count > 50 || quiz.attempts_count > 100;
 
     return (
@@ -89,6 +90,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
             </div>
           </div>
         </a>
+        {canDelete && <DeleteQuizButton quizId={quiz.id} title={quiz.title} />}
       </article>
     );
   };
@@ -123,7 +125,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
           {createdQuizzes.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {createdQuizzes.map((quiz) => (
-                renderQuizCard(quiz)
+                renderQuizCard(quiz, isOwnProfile)
               ))}
             </div>
           ) : (

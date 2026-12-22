@@ -5,6 +5,7 @@ import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
 import { quizXp } from "../domain/quiz-xp.js";
+import { deleteQuizImages } from "../lib/quiz-images.js";
 import {
   getDb,
   newId,
@@ -335,11 +336,18 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 
   const id = c.req.param("id");
   const quiz = await getQuizById(c.env, id);
-  if (!quiz || quiz.author_id !== userId) {
+  if (!quiz) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+  if (quiz.author_id !== userId) {
     return c.json({ success: false, error: "Forbidden" }, 403);
   }
 
+  // Pictures first: if the bucket fails, the quiz is still there and the author can try again. The other way
+  // round would leave them public with no row that names them.
+  await deleteQuizImages(c.env, quiz);
   await deleteQuiz(c.env, id);
+  await resolveOpenReports(c.env, "quiz", id, "deleted");
   return c.json({ success: true });
 });
 
