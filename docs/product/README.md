@@ -42,7 +42,7 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)
-- Premium through Stripe (removes ads, badge, advanced stats)
+- Premium through Stripe (removes ads, badge, advanced stats). Off sale since 2026-12-22: only the badge exists
 
 ## Out of Scope for v2.0
 
@@ -64,7 +64,7 @@ Do not implement without explicit approval:
 1. **Organic discovery**: Google → quiz page (/quiz/[slug]) → plays → shares the result
 2. **Creation**: logged in → /quiz/new → editor → preview → publishes
 3. **Engagement**: logged in → plays → earns XP → climbs the leaderboard → comes back tomorrow to keep the streak
-4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active
+4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active. Not possible today: Premium is off sale
 
 ## Product Decisions
 

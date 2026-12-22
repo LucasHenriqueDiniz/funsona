@@ -2,5 +2,5 @@
 export const DEFAULT_SHARE_IMAGE = "/og-default.png";
 
 export function quizShareImage(coverUrl: string | null | undefined): string {
-  return coverUrl && /\.(jpe?g|png|webp)$/i.test(coverUrl) ? coverUrl : DEFAULT_SHARE_IMAGE;
+  return coverUrl && /\.(jpe?g|png|webp)(\?|#|$)/i.test(coverUrl) ? coverUrl : DEFAULT_SHARE_IMAGE;
 }
