@@ -1,4 +1,5 @@
 import { useState, type ComponentProps } from "react";
+import { afterLoginUrl } from "@/lib/after-login";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
 import SocialButtons from "./SocialButtons";
 
@@ -69,7 +70,7 @@ export default function RegisterForm() {
       const attempt = await clerk.client!.signUp.attemptEmailAddressVerification({ code });
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
-        window.location.href = "/profile/me";
+        window.location.href = afterLoginUrl(window.location);
         return;
       }
       setError("Não foi possível concluir o cadastro. Tente novamente.");
@@ -94,7 +95,7 @@ export default function RegisterForm() {
     return (
       <form onSubmit={handleVerify} className="space-y-5">
         <div className="rounded-2xl border border-brand-500/25 bg-brand-500/10 px-4 py-3 text-sm text-[var(--color-text-secondary)]">
-          Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)]">{email}</span>.
+          Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)] [overflow-wrap:anywhere]">{email}</span>.
         </div>
         <div>
           <label htmlFor="register-code" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>

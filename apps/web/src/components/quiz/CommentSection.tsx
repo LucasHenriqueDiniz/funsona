@@ -163,7 +163,7 @@ export default function CommentSection({ quizSlug, currentUserId }: CommentSecti
         </form>
       ) : (
         <div className="p-4 bg-[var(--color-surface-muted)] rounded-xl text-center text-sm text-[var(--color-text-muted)] border border-dashed border-[var(--color-border)]">
-          <a href="/login" className="text-brand-500 font-bold hover:underline">Faça login</a> para comentar
+          <a href={`/login?redirect=${encodeURIComponent(`/quiz/${quizSlug}`)}`} className="text-brand-500 font-bold hover:underline">Faça login</a> para comentar
         </div>
       )}
 

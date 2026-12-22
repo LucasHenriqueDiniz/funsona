@@ -4,6 +4,8 @@
 // exposes no useSignIn/useSignUp hooks (only useAuth), so custom flows go
 // through the loaded Clerk instance directly.
 
+import { afterLoginUrl, keepRedirect } from "./after-login";
+
 type ClerkInstance = NonNullable<(Window & typeof globalThis)["Clerk"]>;
 
 export async function getClerk(): Promise<ClerkInstance> {
@@ -28,6 +30,11 @@ export async function getClerkIfLoaded(timeoutMs = 3000): Promise<ClerkInstance 
   return null;
 }
 
+/** The code of a Clerk API error, such as "form_identifier_not_found". */
+export function clerkErrorCode(err: unknown): string | undefined {
+  return (err as { errors?: Array<{ code?: string }> })?.errors?.[0]?.code;
+}
+
 /** Maps Clerk API errors to short pt-BR messages; falls back to Clerk's own text. */
 export function clerkErrorMessage(err: unknown, fallback: string): string {
   const first = (err as { errors?: Array<{ code?: string; longMessage?: string; message?: string }> })
@@ -46,6 +53,8 @@ export function clerkErrorMessage(err: unknown, fallback: string): string {
       return "Essa senha apareceu em vazamentos de dados — escolha outra";
     case "form_password_length_too_short":
       return "A senha precisa ter pelo menos 8 caracteres";
+    case "form_password_not_strong_enough":
+      return "Essa senha é fácil de adivinhar. Use uma mais longa ou misture palavras e números";
     case "form_code_incorrect":
       return "Código incorreto. Confira o email e tente de novo";
     case "verification_expired":
@@ -66,7 +75,9 @@ export async function beginOAuth(strategy: OAuthProvider): Promise<void> {
   const clerk = await getClerk();
   await clerk.client?.signIn.authenticateWithRedirect({
     strategy,
-    redirectUrl: "/sso-callback",
-    redirectUrlComplete: "/profile/me",
+    // Clerk goes straight to redirectUrlComplete for who already has an account, and through /sso-callback for
+    // a new one, so that page needs the destination too.
+    redirectUrl: keepRedirect("/sso-callback", window.location.search),
+    redirectUrlComplete: afterLoginUrl(window.location),
   });
 }

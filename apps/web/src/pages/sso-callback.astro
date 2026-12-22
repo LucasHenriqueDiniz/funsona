@@ -1,10 +1,12 @@
 ---
 import { AuthenticateWithRedirectCallback } from "@clerk/astro/components";
 import Layout from "@/layouts/Layout.astro";
+import { afterLoginUrl } from "@/lib/after-login";
 
 // Landing page for Clerk's OAuth redirect flow (see lib/clerk-client.ts
 // beginOAuth). Clerk's handleRedirectCallback runs here, finishes the
-// social sign-in/sign-up and forwards to redirectUrlComplete.
+// social sign-in/sign-up and forwards to the page the person came from.
+const destination = afterLoginUrl(Astro.url);
 ---
 
 <Layout title="Entrando... | FunSona" description="Concluindo login" hideNav={true} hideFooter={true} noindex={true}>
@@ -20,5 +22,5 @@ import Layout from "@/layouts/Layout.astro";
       <div id="clerk-captcha" class="w-[300px]" data-cl-language="pt-br" data-cl-size="flexible"></div>
     </div>
   </div>
-  <AuthenticateWithRedirectCallback signInFallbackRedirectUrl="/profile/me" signUpFallbackRedirectUrl="/profile/me" />
+  <AuthenticateWithRedirectCallback signInFallbackRedirectUrl={destination} signUpFallbackRedirectUrl={destination} />
 </Layout>
