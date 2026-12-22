@@ -1,6 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
+import { matchesSearch } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
 import { nextStreak } from "../domain/streak.js";
@@ -316,6 +317,18 @@ export type ListQuizzesFilters = {
 /** The seed account that authored the editorial catalogue (see 0004 and 0005). */
 export const SEED_AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
 
+/** Ids of the listed quizzes whose title, description or tags match `search`.
+ *  Compared here because SQLite's LIKE does not fold accents and D1 refuses a pattern over 50 bytes. Nothing
+ *  is stored for it on purpose: the editorial scripts write titles straight to D1, and a copy would go stale. */
+async function searchQuizIds(env: Env["Bindings"], search: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare("SELECT id, title, description, tags FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1")
+    .all<{ id: string; title: string; description: string | null; tags: string | null }>();
+  return results
+    .filter((quiz) => matchesSearch(search, [quiz.title, quiz.description, ...(JSON.parse(quiz.tags || "[]") as string[])]))
+    .map((quiz) => quiz.id);
+}
+
 /** Every public listing goes through here — home, explore, search, related,
  *  the result screen and the sitemap — so this is where curation applies:
  *  only quizzes with ads_eligible = 1 are listed. A non-curated quiz is still
@@ -327,17 +340,17 @@ export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilt
   const params: unknown[] = [];
 
   if (filters.tag) {
-    // tags is stored as a JSON array string; match a quoted element.
-    where.push("tags LIKE ?");
-    params.push(`%"${filters.tag}"%`);
+    // tags is stored as a JSON array string; match a quoted element. instr() because of LIKE's 50 bytes.
+    where.push("instr(lower(tags), ?) > 0");
+    params.push(JSON.stringify(filters.tag.toLowerCase()));
   }
   if (filters.minAttempts > 0) {
     where.push("attempts_count >= ?");
     params.push(filters.minAttempts);
   }
   if (filters.search) {
-    where.push("(title LIKE ? OR description LIKE ?)");
-    params.push(`%${filters.search}%`, `%${filters.search}%`);
+    where.push("id IN (SELECT value FROM json_each(?))");
+    params.push(JSON.stringify(await searchQuizIds(env, filters.search)));
   }
 
   const orderBy =
