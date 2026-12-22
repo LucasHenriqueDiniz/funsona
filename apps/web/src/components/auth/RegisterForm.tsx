@@ -7,6 +7,8 @@ type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]
 const inputClass =
   "w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15";
 
+const usernameRules = "De 4 a 30 caracteres: letras, números e underscores. Não pode ter só números.";
+
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
 // client SDK underneath (see lib/clerk-client.ts). Sign-up is a two-step flow:
 // create the account, then confirm the email verification code Clerk sends.
@@ -146,15 +148,18 @@ export default function RegisterForm() {
           required
           autoComplete="off"
           aria-describedby="register-username-hint"
-          minLength={3}
+          // Clerk asks for at least 4 characters and refuses a name made only of
+          // digits. 30 is the most a profile address holds.
+          minLength={4}
           maxLength={30}
-          pattern="[a-zA-Z0-9_]+"
+          pattern="(?=.*[^0-9])[a-zA-Z0-9_]+"
+          title={usernameRules}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="ex: maria_quiz"
           className={inputClass}
         />
-        <p id="register-username-hint" className="text-xs text-[var(--color-text-muted)] mt-1">Apenas letras, números e underscores</p>
+        <p id="register-username-hint" className="text-xs text-[var(--color-text-muted)] mt-1">{usernameRules}</p>
       </div>
       <div>
         <label htmlFor="register-display-name" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
