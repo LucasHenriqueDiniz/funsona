@@ -62,7 +62,7 @@ Data integrity checks (SQL spot checks):
 
 SEO checks:
 - Newly published quiz appears in sitemap generation.
-- OG image endpoint for quiz slug returns an image.
+- The `og:image` URL of a quiz page answers with a PNG, JPG or WebP.
 
 ## 4) Monitoring and Rollback
 

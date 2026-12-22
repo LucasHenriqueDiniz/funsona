@@ -33,7 +33,7 @@ if (q) {
 
   {q && (
     <>
-      <p class="text-gray-600 mb-4">{meta?.total ?? 0} resultados para "{q}"</p>
+      <p class="text-[var(--color-text-secondary)] mb-4">{meta?.total ?? 0} resultados para "{q}"</p>
       {quizzes.length > 0 ? (
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {quizzes.map((quiz: any) => (
@@ -51,7 +51,7 @@ if (q) {
           ))}
         </div>
       ) : (
-        <div class="text-center py-12 text-gray-500">
+        <div class="text-center py-12 text-[var(--color-text-secondary)]">
           <p>Nenhum resultado encontrado.</p>
         </div>
       )}
