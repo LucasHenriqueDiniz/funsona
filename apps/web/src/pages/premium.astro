@@ -1,45 +1,34 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { apiTransport } from "@/lib/api-transport";
-import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
-import CheckoutButton from "@/components/premium/CheckoutButton";
 
-const { data: settings } = await apiTransport(`${PUBLIC_API_BASE_URL}/settings/public`).then(r => r.json()).catch(() => null);
+// Off sale: the API refuses the checkout too (premiumOnSale() in apps/api/src/lib/env.ts). List a benefit here
+// only when it exists in the code.
 ---
 
-<Layout title="Premium | FunSona" description="Remova anúncios e desbloqueie recursos exclusivos com o FunSona Premium.">
-  <div class="max-w-3xl mx-auto text-center py-12">
-    <h1 class="text-4xl font-bold text-gray-900 mb-4">FunSona Premium</h1>
-    <p class="text-xl text-gray-600 mb-8">
-      A melhor experiência de quizzes, sem anúncios e com recursos exclusivos.
-    </p>
+<Layout title="Premium | FunSona" description="O FunSona Premium ainda não está à venda. Todos os quizzes do site são gratuitos.">
+  <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
+    <h1 class="mb-4 text-4xl font-black text-[var(--color-text-primary)] sm:text-5xl">FunSona Premium</h1>
+    <p class="mb-10 text-lg text-[var(--color-text-secondary)]">Em breve</p>
 
-    <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 mb-8">
-      <div class="text-5xl font-bold text-indigo-600 mb-2">R$ 19,90<span class="text-lg text-gray-500 font-normal">/mês</span></div>
-      <p class="text-gray-500 mb-8">Cancele a qualquer momento</p>
-
-      <ul class="text-left space-y-4 mb-8 max-w-md mx-auto">
-        {(settings?.data?.features || [
-          "Remover anúncios em todas as páginas",
-          "Badge premium no seu perfil",
-          "Estatísticas avançadas de quizzes",
-          "Suporte prioritário",
-        ]).map((feature: string) => (
-          <li class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-green-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-            </svg>
-            <span class="text-gray-700">{feature}</span>
-          </li>
-        ))}
-      </ul>
-
-      <CheckoutButton client:load />
+    <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-8">
+      <p class="mb-4 text-[var(--color-text-secondary)]">
+        O Premium ainda não está à venda. A assinatura só abre quando tudo o que ela oferecer estiver pronto,
+        e com cancelamento aqui mesmo, no site.
+      </p>
+      <p class="mb-8 text-[var(--color-text-secondary)]">
+        Até lá, todos os quizzes continuam gratuitos.
+      </p>
+      <a
+        href="/explore"
+        class="inline-block rounded-xl bg-brand-600 px-6 py-3 font-bold text-white transition hover:bg-brand-700"
+      >
+        Explorar quizzes
+      </a>
     </div>
 
-    <p class="text-sm text-gray-500">
-      Pagamento processado com segurança pelo Stripe. 
-      <a href="/terms" class="text-indigo-600 hover:underline">Termos de uso</a> aplicáveis.
+    <p class="mt-8 text-sm text-[var(--color-text-secondary)]">
+      Já assinou e quer cancelar ou tirar uma dúvida? Escreva para
+      <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->.
     </p>
   </div>
 </Layout>

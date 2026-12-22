@@ -30,6 +30,8 @@ export type Env = {
     QUIZ_IMAGES: R2Bucket;
     PROFILE_MEDIA: R2Bucket;
     ENVIRONMENT: string;
+    /** "on" opens the Premium checkout. Anything else, or nothing, keeps it closed. */
+    PREMIUM_SALES?: string;
   };
   Variables: {
     userId?: string;

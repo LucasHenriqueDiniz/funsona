@@ -30,6 +30,8 @@ bucket_name = "funsona-profile-media"
 
 [vars]
 ENVIRONMENT = "production"
+# "on" opens the Premium checkout. See premiumOnSale() in src/lib/env.ts before turning it on.
+PREMIUM_SALES = "off"
 
 # Local dev vars
 [env.dev]
