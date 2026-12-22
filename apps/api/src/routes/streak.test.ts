@@ -103,4 +103,12 @@ describe("rankings", () => {
     vi.setSystemTime("2027-01-01T00:00-03:00");
     expect(await xp("monthly")).toBe(0);
   });
+
+  test("someone whose plays earned nothing this week is not in it", async () => {
+    await playAt("2026-12-19T12:00");
+    await playAt("2026-12-21T12:00");
+    expect(await get("/api/leaderboard?window=weekly")).toEqual([]);
+    expect(await get("/api/leaderboard/me?window=weekly")).toBeNull();
+    expect(await xp("monthly")).toBeGreaterThan(0);
+  });
 });

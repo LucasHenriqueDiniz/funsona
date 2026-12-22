@@ -366,13 +366,13 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
 
-  const limited = await writeLimit(c, "play");
-  if (limited) return limited;
-
   const quiz = await getQuizById(c.env, quizId);
   if (!quiz || quiz.status !== "PUBLISHED") {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "play");
+  if (limited) return limited;
 
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);
@@ -444,13 +444,13 @@ quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
 
-  const limited = await writeLimit(c, "report");
-  if (limited) return limited;
-
   const quiz = await getQuizById(c.env, quizId);
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   await createReport(c.env, "quiz", quizId, userId, parsed.data.reason || null);
   return c.json({ success: true }, 201);

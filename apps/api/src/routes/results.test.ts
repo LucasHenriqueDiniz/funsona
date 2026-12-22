@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, test } from "vitest";
+import { calculateLevel } from "../db/client.js";
 import { useTestApi, type TestUser } from "../test/api.js";
 
 const api = useTestApi();
@@ -65,6 +66,34 @@ describe("XP of a play", () => {
     expect(await savedXp()).toEqual([0, 0, 10]);
     expect(await profileXp()).toBe(profile + 10);
     expect(await rankingXp()).toBe(ranking + 10);
+  });
+
+  test("someone's very first plays can arrive together, on two quizzes", async () => {
+    const other = await api.createQuiz(ana);
+    const bia = await api.createUser();
+
+    const xp = await Promise.all([quiz.id, other.id].map(async (id) => xpOf(await play(id, bia, "0/5"))));
+
+    expect(xp).toEqual([10, 10]);
+    expect(await row("SELECT xp_all_time AS xp FROM leaderboard WHERE user_id = ?", bia.id)).toEqual({ xp: 20 });
+    const { rewards } = (await row<{ rewards: number }>(
+      "SELECT COALESCE(SUM(a.xp_reward), 0) AS rewards FROM user_achievements ua JOIN achievements a ON a.id = ua.achievement_id WHERE ua.user_id = ?",
+      bia.id
+    ))!;
+    expect(rewards).toBeGreaterThan(0);
+    const profile = (await row<{ xp: number; level: number }>("SELECT xp, level FROM profiles WHERE id = ?", bia.id))!;
+    expect(profile).toEqual({ xp: 20 + rewards, level: calculateLevel(20 + rewards) });
+  });
+
+  test("a play that fails halfway is not saved, so the next one still earns the XP", async () => {
+    await api.env.DB.exec("ALTER TABLE leaderboard RENAME TO leaderboard_away");
+    try {
+      expect((await play(quiz.id, ana)).status).toBe(500);
+    } finally {
+      await api.env.DB.exec("ALTER TABLE leaderboard_away RENAME TO leaderboard");
+    }
+    expect(await savedXp()).toEqual([]);
+    expect(await xpOf(await play(quiz.id, ana))).toBe(60);
   });
 
   test("a visitor's play counts and earns nothing", async () => {

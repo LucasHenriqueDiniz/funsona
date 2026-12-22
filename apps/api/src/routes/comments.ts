@@ -60,13 +60,13 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
   }
 
-  const limited = await writeLimit(c, "comment");
-  if (limited) return limited;
-
   const quiz = quizSlug ? await getQuizBySlug(c.env, quizSlug) : null;
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "comment");
+  if (limited) return limited;
 
   const data = await createQuizComment(c.env, quiz.id, userId, parsed.data.content);
   return c.json({ success: true, data }, 201);
@@ -102,13 +102,13 @@ commentsApp.post("/:commentId/report", authMiddleware, requireAuth, async (c) =>
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
 
-  const limited = await writeLimit(c, "report");
-  if (limited) return limited;
-
   const ownerId = await getCommentOwner(c.env, commentId);
   if (!ownerId) {
     return c.json({ success: false, error: "Comment not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   await createReport(c.env, "comment", commentId, userId, parsed.data.reason || null);
   return c.json({ success: true }, 201);
