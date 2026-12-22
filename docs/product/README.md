@@ -24,6 +24,8 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Question and answer editor
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
+- Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown
+  by the editor and enforced by the API. A draft may be incomplete
 
 ### Discovery
 - Homepage with trending

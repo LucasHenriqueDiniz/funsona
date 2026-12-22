@@ -1,6 +1,12 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { CreateQuizSchema, UpdateQuizSchema, CreateQuizResultSchema } from "@funsona/shared";
+import {
+  CreateQuizSchema,
+  UpdateQuizSchema,
+  CreateQuizResultSchema,
+  publishProblems,
+  type StoredQuizContent,
+} from "@funsona/shared";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
@@ -255,7 +261,9 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
+    // Only the publish rule speaks to the author. The rest of the schema speaks to whoever calls the API.
+    const problem = parsed.error.issues.find((issue) => issue.code === "custom");
+    return c.json({ success: false, error: problem?.message ?? "Invalid input", details: parsed.error.format() }, 400);
   }
 
   const slug =
@@ -316,6 +324,17 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   // ARCHIVED is how an admin hides a quiz (POST "/:id/hide" below), so only an admin lifts it.
   if (quiz.status === "ARCHIVED" && (parsed.data.status ?? "ARCHIVED") !== "ARCHIVED" && !byAdmin) {
     return c.json({ success: false, error: "Archived quiz" }, 403);
+  }
+
+  // Only when the edit touches what the rule reads: a quiz published before the rule can still get a new title.
+  const { type, status, content } = parsed.data;
+  if (type !== undefined || status !== undefined || content !== undefined) {
+    const [problem] = publishProblems({
+      type: type ?? quiz.type,
+      status: status ?? quiz.status,
+      content: content ?? parseJson<StoredQuizContent>(quiz.content, {}),
+    });
+    if (problem) return c.json({ success: false, error: problem.message }, 400);
   }
 
   const normalizedTags = parsed.data.tags !== undefined ? normalizeTags(parsed.data.tags) : undefined;
