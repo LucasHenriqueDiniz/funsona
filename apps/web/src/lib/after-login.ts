@@ -8,8 +8,12 @@ const PROFILE = "/profile/me";
 export function afterLoginUrl({ origin, search }: { origin: string; search: string }): string {
   const target = new URLSearchParams(search).get("redirect");
   if (target?.startsWith("/")) {
-    const url = URL.canParse(target, origin) ? new URL(target, origin) : null;
-    if (url?.origin === origin) return url.href;
+    try {
+      const url = new URL(target, origin);
+      if (url.origin === origin) return url.href;
+    } catch {
+      // Not an address at all: the profile, as below. (URL.canParse would need Safari 17.)
+    }
   }
   return origin + PROFILE;
 }

@@ -16,6 +16,7 @@ export default function LoginForm() {
   // Clerk asks for a code by email when a right password comes from a device it has not seen.
   const [askingCode, setAskingCode] = useState(false);
   const [code, setCode] = useState("");
+  const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -47,9 +48,8 @@ export default function LoginForm() {
       }
 
       if (attempt.status === "needs_client_trust") {
-        await attempt.prepareSecondFactor({ strategy: "email_code" });
         setAskingCode(true);
-        setLoading(false);
+        await sendCode();
         return;
       }
 
@@ -58,7 +58,7 @@ export default function LoginForm() {
       setError("Essa conta exige verificação adicional. Entre pelo login social.");
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Email ou senha incorretos"));
+      setError(clerkErrorMessage(err, "Não foi possível entrar. Tente de novo em instantes."));
       setLoading(false);
     }
   }
@@ -66,6 +66,7 @@ export default function LoginForm() {
   async function handleCode(e: FormSubmitEvent) {
     e.preventDefault();
     setError("");
+    setNotice("");
     setLoading(true);
 
     try {
@@ -83,14 +84,18 @@ export default function LoginForm() {
     setLoading(false);
   }
 
-  async function handleResend() {
+  async function sendCode() {
     setError("");
+    setNotice("");
+    setLoading(true);
     try {
       const clerk = await getClerk();
       await clerk.client!.signIn.prepareSecondFactor({ strategy: "email_code" });
+      if (askingCode) setNotice("Código reenviado.");
     } catch (err) {
-      setError(clerkErrorMessage(err, "Não foi possível reenviar o código."));
+      setError(clerkErrorMessage(err, "Não foi possível enviar o código. Tente de novo em instantes."));
     }
+    setLoading(false);
   }
 
   const errorBox = error && (
@@ -126,6 +131,7 @@ export default function LoginForm() {
           />
         </div>
         {errorBox}
+        <p role="status" className="text-center text-sm font-semibold text-[var(--color-text-secondary)] empty:hidden">{notice}</p>
         <button
           type="submit"
           disabled={loading || code.length < 6}
@@ -135,8 +141,22 @@ export default function LoginForm() {
         </button>
         <p className="text-center text-sm text-[var(--color-text-secondary)]">
           Não chegou?{" "}
-          <button type="button" onClick={handleResend} className="font-bold text-brand-500 hover:text-brand-400 hover:underline">
+          <button type="button" disabled={loading} onClick={sendCode} className="font-bold text-brand-500 hover:text-brand-400 hover:underline">
             Reenviar código
+          </button>
+        </p>
+        <p className="text-center text-sm">
+          <button
+            type="button"
+            onClick={() => {
+              setAskingCode(false);
+              setCode("");
+              setError("");
+              setNotice("");
+            }}
+            className="font-bold text-brand-500 hover:text-brand-400 hover:underline"
+          >
+            Voltar para o login
           </button>
         </p>
       </form>

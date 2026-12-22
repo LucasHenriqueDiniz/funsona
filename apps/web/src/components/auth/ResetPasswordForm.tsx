@@ -17,8 +17,8 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
   const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
-  // Whether Clerk sent a code. When it did not, the screens stay the same, so nobody learns here which
-  // addresses have an account.
+  // Whether Clerk sent a code. When it did not, the screens and messages stay the same, so they do not say
+  // which addresses have an account.
   const [codeSent, setCodeSent] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -71,8 +71,14 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
         attempt = await attempt.resetPassword({ password, signOutOfOtherSessions: true });
       }
       if (attempt.status === "complete") {
-        await clerk.setActive({ session: attempt.createdSessionId });
-        window.location.href = afterLoginUrl(window.location);
+        try {
+          await clerk.setActive({ session: attempt.createdSessionId });
+          window.location.href = afterLoginUrl(window.location);
+        } catch {
+          // This code is spent, so sending the form again would only fail.
+          setError("A senha foi trocada, mas não deu para entrar. Volte para o login e use a senha nova.");
+          setLoading(false);
+        }
         return;
       }
       setError("Não foi possível trocar a senha. Tente de novo.");
