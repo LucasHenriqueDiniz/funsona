@@ -776,6 +776,7 @@ export async function getCommentOwner(env: Env["Bindings"], commentId: string) {
 
 export async function deleteComment(env: Env["Bindings"], commentId: string) {
   await getDb(env).prepare("DELETE FROM quiz_comments WHERE id = ?").bind(commentId).run();
+  await resolveOpenReports(env, "comment", commentId, "deleted");
 }
 
 export async function hideComment(env: Env["Bindings"], commentId: string) {
@@ -802,6 +803,15 @@ export async function resolveOpenReports(env: Env["Bindings"], targetType: "comm
   await getDb(env)
     .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = ? WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
     .bind(nowIso(), action, targetType, targetId)
+    .run();
+}
+
+export async function dismissReports(env: Env["Bindings"], ids: string[]) {
+  await getDb(env)
+    .prepare(
+      "UPDATE content_reports SET resolved_at = ?, resolved_action = 'dismissed' WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NULL"
+    )
+    .bind(nowIso(), JSON.stringify(ids))
     .run();
 }
 
