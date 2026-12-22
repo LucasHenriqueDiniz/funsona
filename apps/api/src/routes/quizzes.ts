@@ -220,10 +220,11 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 
   let personalized: QuizSummary[] = [];
   if (preferredTags.length > 0) {
-    const likeClauses = preferredTags.map(() => "tags LIKE ?").join(" OR ");
+    // instr(), not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a tag has no length limit.
+    const tagClauses = preferredTags.map(() => "instr(lower(tags), ?) > 0").join(" OR ");
     const { results } = await db
-      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${likeClauses}) ORDER BY attempts_count DESC LIMIT 48`)
-      .bind(...preferredTags.map((t) => `%"${t}"%`))
+      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
+      .bind(...preferredTags.map((t) => JSON.stringify(t)))
       .all<QuizSummary & { tags: string }>();
     personalized = results.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
   }

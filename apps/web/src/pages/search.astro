@@ -5,11 +5,13 @@ import { apiFetch } from "@/lib/api";
 const q = Astro.url.searchParams.get("q");
 let quizzes = [];
 let meta = null;
+let failed = false;
 
 if (q) {
   const res = await apiFetch(`/quizzes?search=${encodeURIComponent(q)}&limit=24`);
   quizzes = res.data || [];
   meta = res.meta;
+  failed = Boolean(res.error);
 }
 ---
 
@@ -31,10 +33,17 @@ if (q) {
     </div>
   </form>
 
-  {q && (
+  {q && failed && (
+    <div class="text-center py-12 text-[var(--color-text-secondary)]">
+      <p>Não conseguimos buscar agora. Tente de novo em alguns minutos.</p>
+    </div>
+  )}
+
+  {q && !failed && (
     <>
       <p class="text-[var(--color-text-secondary)] mb-4">{meta?.total ?? 0} resultados para "{q}"</p>
       {quizzes.length > 0 ? (
+        <>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {quizzes.map((quiz: any) => (
             <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
@@ -50,6 +59,12 @@ if (q) {
             </article>
           ))}
         </div>
+        {meta?.total > quizzes.length && (
+          <p class="mt-8 text-center">
+            <a href={`/explore?search=${encodeURIComponent(q)}`} class="font-semibold text-indigo-600 hover:underline">Ver todos os resultados</a>
+          </p>
+        )}
+        </>
       ) : (
         <div class="text-center py-12 text-[var(--color-text-secondary)]">
           <p>Nenhum resultado encontrado.</p>
