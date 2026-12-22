@@ -12,6 +12,7 @@ import {
 } from "../db/client.js";
 import { dayInBrazil } from "../domain/brazil-day.js";
 import { streakOn } from "../domain/streak.js";
+import { writeLimit } from "../lib/write-limit.js";
 
 const usersApp = new Hono<Env>();
 
@@ -131,6 +132,9 @@ usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {
   if (fileRaw.size > MAX_MEDIA_BYTES) {
     return c.json({ success: false, error: "File too large" }, 400);
   }
+
+  const limited = await writeLimit(c, "image");
+  if (limited) return limited;
 
   const ext = (() => {
     const byType: Record<string, string> = {

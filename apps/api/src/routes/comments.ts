@@ -4,6 +4,7 @@ import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
 import { pageNumber } from "../lib/page.js";
+import { writeLimit } from "../lib/write-limit.js";
 import {
   getQuizBySlug,
   listQuizComments,
@@ -59,6 +60,9 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
   }
 
+  const limited = await writeLimit(c, "comment");
+  if (limited) return limited;
+
   const quiz = quizSlug ? await getQuizBySlug(c.env, quizSlug) : null;
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
@@ -97,6 +101,9 @@ commentsApp.post("/:commentId/report", authMiddleware, requireAuth, async (c) =>
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   const ownerId = await getCommentOwner(c.env, commentId);
   if (!ownerId) {

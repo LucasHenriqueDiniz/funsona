@@ -7,6 +7,7 @@ import { requireAdmin } from "../middleware/admin.js";
 import { quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
 import { pageNumber } from "../lib/page.js";
+import { writeLimit } from "../lib/write-limit.js";
 import {
   getDb,
   newId,
@@ -263,6 +264,9 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Slug already exists" }, 409);
   }
 
+  const limited = await writeLimit(c, "quiz");
+  if (limited) return limited;
+
   const normalizedTags = normalizeTags(parsed.data.tags);
   const id = newId();
 
@@ -362,6 +366,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
 
+  const limited = await writeLimit(c, "play");
+  if (limited) return limited;
+
   const quiz = await getQuizById(c.env, quizId);
   if (!quiz || quiz.status !== "PUBLISHED") {
     return c.json({ success: false, error: "Quiz not found" }, 404);
@@ -397,6 +404,9 @@ quizzesApp.post("/:id/like", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
 
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await likeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -406,6 +416,9 @@ quizzesApp.delete("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await unlikeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -430,6 +443,9 @@ quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   const quiz = await getQuizById(c.env, quizId);
   if (!quiz) {

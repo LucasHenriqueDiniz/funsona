@@ -15,5 +15,7 @@ export default defineConfig({
         .flatMap((file) => unstable_splitSqlQuery(readFileSync(new URL(file, migrationsDir), "utf8"))),
     },
     silent: "passed-only",
+    // Every query is a round trip to workerd, and the limit tests send dozens of requests.
+    testTimeout: 30_000,
   },
 });
