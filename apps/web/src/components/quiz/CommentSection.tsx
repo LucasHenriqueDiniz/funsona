@@ -56,6 +56,7 @@ export default function CommentSection({ quizSlug, currentUserId }: CommentSecti
   async function handleSubmit(e: FormSubmitEvent) {
     e.preventDefault();
     if (!content.trim() || submitting) return;
+    setError("");
     setSubmitting(true);
     const res = await apiFetch<Comment>(`/quizzes/${quizSlug}/comments`, {
       method: "POST",

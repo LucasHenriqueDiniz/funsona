@@ -54,6 +54,9 @@ export default function ImageUpload({ onUpload, currentUrl, label = "Imagem" }: 
       setPreview(json.data.publicUrl);
     } catch (err: unknown) {
       const error = err as ErrorWithMessage;
+      // The file did not go up: show what is saved, and let the same file be picked again.
+      setPreview(currentUrl);
+      if (inputRef.current) inputRef.current.value = "";
       alert(error.message || "Falha no upload. Tente novamente.");
     } finally {
       setUploading(false);
