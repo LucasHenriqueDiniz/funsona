@@ -351,6 +351,8 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   if (normalizedTags !== undefined) {
     await syncQuizTags(c.env, id, normalizedTags);
   }
+  // The edit is saved whatever happens to the pictures it left out.
+  await deleteQuizImages(c.env, quiz, updated!).catch((error) => console.error("Pictures left after an edit:", error));
 
   return c.json({ success: true, data: serializeQuiz(updated!) });
 });

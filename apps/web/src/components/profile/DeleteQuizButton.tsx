@@ -22,7 +22,7 @@ export default function DeleteQuizButton({ quizId, title }: { quizId: string; ti
   }
 
   return (
-    <div className="border-t border-[var(--color-border)] px-5 py-3 text-right">
+    <>
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
@@ -64,6 +64,6 @@ export default function DeleteQuizButton({ quizId, title }: { quizId: string; ti
           </button>
         </div>
       </dialog>
-    </div>
+    </>
   );
 }
