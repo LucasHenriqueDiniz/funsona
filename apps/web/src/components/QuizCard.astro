@@ -7,11 +7,14 @@ interface Props {
   quiz: ListedQuiz;
   /** `card`: cover on top. `row`: cover at the side, for a list. `auto`: a row on a phone and a card from 640 px. */
   shape?: "card" | "row" | "auto";
+  /** Inside another quiz's page: the title is no heading there, and the description stays out of its text. */
+  brief?: boolean;
   class?: string;
 }
 
-const { quiz, shape = "card", class: className = "" } = Astro.props;
+const { quiz, shape = "card", brief = false, class: className = "" } = Astro.props;
 const { medals, hot, facts } = cardFacts(quiz);
+const Title = brief ? "p" : "h3";
 const shown = medals.slice(0, 4);
 const more = medals.length - shown.length;
 ---
@@ -20,7 +23,7 @@ const more = medals.length - shown.length;
   <a href={`/quiz/${quiz.slug}`} class="quiz-card-link">
     <div class="quiz-card-cover">
       {quiz.cover_url ? (
-        <img src={coverPicture(quiz.cover_url, 640)} alt={quiz.title} width="640" height="478" loading="lazy" decoding="async" />
+        <img src={coverPicture(quiz.cover_url, 640)} alt={brief ? "" : quiz.title} width="640" height="478" loading="lazy" decoding="async" />
       ) : (
         <span class="quiz-card-blank"><Icon name="star" className="h-10 w-10" /></span>
       )}
@@ -34,8 +37,8 @@ const more = medals.length - shown.length;
       </div>
     )}
     <div class="quiz-card-text">
-      <h3>{quiz.title}</h3>
-      {quiz.description && <p class="quiz-card-about">{quiz.description}</p>}
+      <Title class="quiz-card-title">{quiz.title}</Title>
+      {!brief && quiz.description && <p class="quiz-card-about">{quiz.description}</p>}
       <p class="quiz-card-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
     </div>
   </a>

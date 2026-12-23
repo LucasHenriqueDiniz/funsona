@@ -417,7 +417,8 @@ h6 {
   text-align: center;
   content: "·" / "";
 }
-.quiz-card h3 {
+.quiz-card-title {
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.25;
@@ -480,7 +481,7 @@ h6 {
     padding-top: 0;
   }
 }
-.quiz-card h3 {
+.quiz-card-title {
   @variant as-row {
     font-size: 1.02rem;
   }
@@ -510,6 +511,10 @@ h6 {
   font-size: clamp(1.65rem, 3.2vw, 2.25rem);
   font-weight: 800;
   line-height: 1.1;
+}
+.section-head p {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
 }
 .section-head a {
   flex: none;

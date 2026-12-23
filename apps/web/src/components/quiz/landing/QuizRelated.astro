@@ -16,7 +16,7 @@ const { quizzes, class: className = "" } = Astro.props;
   <aside class={className}>
     <h2 class="text-2xl font-bold">Mais para jogar</h2>
     <div class="mt-5 grid gap-7">
-      {quizzes.map((quiz) => <QuizCard quiz={quiz} shape="row" />)}
+      {quizzes.map((quiz) => <QuizCard quiz={quiz} brief shape="row" />)}
     </div>
   </aside>
 )}

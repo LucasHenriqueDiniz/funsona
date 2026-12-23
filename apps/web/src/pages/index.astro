@@ -149,7 +149,7 @@ const faqs = [
 
   <section class="mx-auto mt-16 max-w-7xl lg:mt-20">
     <div class="section-head">
-      <h2>Escolha seu mood</h2>
+      <div><h2>Escolha seu mood</h2><p>Temos quizzes para todos os gostos</p></div>
       <a href="/explore">Ver todas</a>
     </div>
     <ul class="no-bar flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 sm:scroll-px-6 sm:px-6 lg:gap-10 lg:px-8">
@@ -167,7 +167,7 @@ const faqs = [
   {firstTrending && (
     <section class="mx-auto mt-16 max-w-7xl lg:mt-20">
       <div class="section-head">
-        <h2>Em alta</h2>
+        <div><h2>Em alta</h2><p>Os mais jogados agora</p></div>
         <a href="/explore?sort=plays">Ver todos</a>
       </div>
       <div class="grid gap-x-10 gap-y-7 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:px-8">
@@ -182,7 +182,7 @@ const faqs = [
   {displayRecent.length > 0 && (
     <section class="mx-auto mt-16 max-w-7xl lg:mt-24">
       <div class="section-head">
-        <h2>Lançamentos</h2>
+        <div><h2>Lançamentos</h2><p>Fresquinhos do forno</p></div>
         <a href="/explore">Ver todos</a>
       </div>
       <div class="no-bar grid snap-x scroll-px-4 auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto px-4 pb-2 sm:scroll-px-6 sm:auto-cols-[44%] sm:px-6 lg:grid-flow-row lg:grid-cols-3 lg:gap-x-7 lg:gap-y-12 lg:px-8">
@@ -192,7 +192,10 @@ const faqs = [
   )}
 
   <section class="mx-auto mt-20 grid max-w-7xl gap-x-16 gap-y-6 px-4 sm:px-6 lg:mt-28 lg:grid-cols-[1fr_1.7fr] lg:px-8">
-    <h2 class="text-3xl font-extrabold leading-tight lg:text-4xl">Perguntas frequentes</h2>
+    <div>
+      <h2 class="text-3xl font-extrabold leading-tight lg:text-4xl">Perguntas frequentes</h2>
+      <p class="mt-2 text-lg text-[var(--color-text-muted)]">Tudo o que você precisa saber sobre o FunSona</p>
+    </div>
     <div>
       {faqs.map((faq) => (
         <details class="fold">
@@ -224,7 +227,7 @@ const faqs = [
         Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.
       </p>
       <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[var(--color-text-secondary)]">
-        {["Sem cadastro pra jogar", "Compartilhe em 1 clique", "Analytics grátis"].map((feature) => (
+        {["Publicação instantânea", "Sem cadastro pra jogar", "Compartilhe em 1 clique", "Analytics grátis"].map((feature) => (
           <li class="flex items-center gap-2"><Icon name="check" className="h-5 w-5 text-brand-300" />{feature}</li>
         ))}
       </ul>

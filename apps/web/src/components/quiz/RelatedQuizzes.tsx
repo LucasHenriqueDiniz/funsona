@@ -83,7 +83,7 @@ function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
           {medals.slice(0, 4).map((url) => <img key={url} className="object-cover" src={medalPicture(url, 240)} alt="" loading="lazy" />)}
         </div>
         <div className="quiz-card-text">
-          <h3>{quiz.title}</h3>
+          <h3 className="quiz-card-title">{quiz.title}</h3>
           <p className="quiz-card-facts facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
         </div>
       </a>
