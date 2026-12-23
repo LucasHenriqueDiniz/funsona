@@ -3,6 +3,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import Avatar from "@/components/ui/Avatar";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { xpOfLevel } from "@funsona/shared";
 
 // The top of a profile: the banner as the place, the person in front of it. Without a banner the place is the site's.
 interface Props {
@@ -23,8 +24,9 @@ const { profile, stats } = Astro.props;
 const place = profile.banner_url || SCENES.village;
 const level = profile.level || 1;
 const xp = profile.xp || 0;
-const xpForNextLevel = level * 100;
-const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
+const levelStart = xpOfLevel(level);
+const nextLevel = xpOfLevel(level + 1);
+const xpProgress = Math.min(1, Math.max(0, (xp - levelStart) / (nextLevel - levelStart)));
 ---
 
 <header class="who night tinted" style={`--hue:${coverHue(place)}`}>
@@ -46,7 +48,7 @@ const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
   </div>
 
   <div class="who-xp">
-    <p><span>Nível {level} → {level + 1}</span><span>{xp} / {xpForNextLevel} XP</span></p>
+    <p><span>Nível {level} → {level + 1}</span><span>{xp} / {nextLevel} XP</span></p>
     <div class="xp-bar"><i style={`--xp:${xpProgress}`}></i></div>
   </div>
 
