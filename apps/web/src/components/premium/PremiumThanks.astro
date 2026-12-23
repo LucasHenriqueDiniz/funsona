@@ -36,7 +36,7 @@ const sparks = Array.from({ length: 18 }, (_, i) => `left:${(i * 37 + 5) % 100}%
 
   <div class="thanks-you lively" aria-hidden="true">
     <Face player={look} className="thanks-face" eager />
-    <RankRow rank={<Icon name="star" className="h-6 w-6" />} xp={user.xp || 0} player={look} still />
+    <RankRow rank={null} xp={user.xp || 0} player={look} still />
   </div>
 </section>
 
