@@ -36,7 +36,7 @@ async function isPremium(user = ana) {
   return row?.is_premium === 1;
 }
 
-const checkout = (as = ana) => api.request("/api/stripe/checkout", { method: "POST", as });
+const checkout = (as = ana, plan = "year") => api.request("/api/stripe/checkout", { method: "POST", as, json: { plan } });
 const checkoutUrl = async () => ((await (await checkout()).json()) as { data: { url: string } }).data.url;
 
 test("a payment gives Premium, and the same notice twice changes nothing", async () => {
@@ -234,4 +234,67 @@ test("a customer deleted at Stripe gives place to a new one", async () => {
   }
   expect(stripe.customers).toHaveLength(2);
   expect(stripe.sessions[0].customer).toBe(stripe.customers[1].id);
+});
+
+test("the checkout charges the plan that was chosen, and changing the plan closes the other checkout", async () => {
+  await checkout(ana, "month");
+  await checkout(ana, "year");
+  expect(stripe.sessions.map(({ amount, status }) => [amount, status])).toEqual([[3900, "open"], [490, "expired"]]);
+  expect((await checkout(ana, "week")).status).toBe(400);
+});
+
+const mine = (as = ana) => api.request("/api/stripe/subscription", { as });
+const stop = (json: object = {}, as = ana) => api.request("/api/stripe/cancel", { method: "POST", as, json });
+const stateOf = async (response: Response) => ((await response.json()) as { data: { ends_at: string | null; refund_until: string | null; plan: string; amount: number } | null }).data;
+
+test("cancelling keeps Premium until the end of the paid time, and it can be taken back", async () => {
+  subscription("active");
+  await paid();
+  expect(await stateOf(await mine())).toMatchObject({ plan: "year", amount: 3900, ends_at: null, refund_until: null });
+
+  expect((await stateOf(await stop()))?.ends_at).toBe("2026-01-16T21:46:40.000Z");
+  expect(await isPremium()).toBe(true);
+  expect(stripe.refunds).toEqual([]);
+
+  const back = await api.request("/api/stripe/resume", { method: "POST", as: ana });
+  expect((await stateOf(back))?.ends_at).toBeNull();
+});
+
+test("in the first seven days the money comes back and Premium ends at once", async () => {
+  subscription("active");
+  stripe.subscriptions[0].created = Math.floor(Date.now() / 1000) - 6 * 86_400;
+  stripe.invoices.push({ id: "in_1", subscription: "sub_1", payment_intent: "pi_1", amount_paid: 3900 });
+  await paid();
+  expect((await stateOf(await mine()))?.refund_until).toEqual(expect.any(String));
+
+  expect((await stop({ refund: true })).status).toBe(200);
+  expect(stripe.refunds).toEqual(["pi_1"]);
+  expect(await isPremium()).toBe(false);
+  expect(await stateOf(await mine())).toBeNull();
+});
+
+test("after seven days there is no refund, and nothing is cancelled by asking for one", async () => {
+  subscription("active");
+  stripe.subscriptions[0].created = Math.floor(Date.now() / 1000) - 8 * 86_400;
+  await paid();
+  expect((await stop({ refund: true })).status).toBe(409);
+  expect(stripe.writes).toEqual([]);
+  expect(await isPremium()).toBe(true);
+});
+
+test("nobody cancels what they do not have, nor what is somebody else's", async () => {
+  subscription("active");
+  await paid();
+  const bia = await api.createUser();
+  expect((await stop({}, bia)).status).toBe(404);
+  expect(await stateOf(await mine(bia))).toBeNull();
+  expect((await api.request("/api/stripe/cancel", { method: "POST", json: {} })).status).toBe(401);
+  expect(stripe.writes).toEqual([]);
+});
+
+test("whoever already pays can cancel while Premium is off sale", async () => {
+  subscription("active");
+  await paid();
+  api.env.PREMIUM_SALES = "off";
+  expect((await stop()).status).toBe(200);
 });

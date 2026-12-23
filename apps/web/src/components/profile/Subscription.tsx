@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { SubscriptionState } from "@funsona/shared";
+import { money, type SubscriptionState } from "@funsona/shared";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
 
 const day = (value: string) => new Date(value).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-const money = (cents: number) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /** The subscription: what is paid, until when, and the way out. */
 export default function Subscription({ onSale }: { onSale: boolean }) {

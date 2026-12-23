@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { z } from "zod";
 import {
   CreateQuizSchema,
   UpdateQuizSchema,
@@ -33,14 +32,10 @@ import {
   insertQuizResult,
   isAdmin,
   parseJson,
-  createReport,
-  resolveOpenReports,
   serializeQuiz,
 } from "../db/client.js";
-
-const ReportQuizSchema = z.object({
-  reason: z.string().max(500).optional(),
-});
+import { closeReportsOfDeleted } from "../db/moderation.js";
+import { takeReport } from "../lib/report.js";
 
 const quizzesApp = new Hono<Env>();
 const DEFAULT_SETTINGS = {
@@ -321,7 +316,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
 
   const byAdmin = await isAdmin(c.env, userId);
 
-  // ARCHIVED is how an admin hides a quiz (POST "/:id/hide" below), so only an admin lifts it.
+  // ARCHIVED is how moderation hides a quiz (routes/moderation.ts), so only moderation lifts it.
   if (quiz.status === "ARCHIVED" && (parsed.data.status ?? "ARCHIVED") !== "ARCHIVED" && !byAdmin) {
     return c.json({ success: false, error: "Archived quiz" }, 403);
   }
@@ -374,7 +369,7 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
   // round would leave them public with no row that names them.
   await deleteQuizImages(c.env, quiz);
   await deleteQuiz(c.env, id);
-  await resolveOpenReports(c.env, "quiz", id, "deleted");
+  await closeReportsOfDeleted(c.env, "quiz", id);
   return c.json({ success: true });
 });
 
@@ -455,35 +450,10 @@ quizzesApp.get("/:id/like", authMiddleware, async (c) => {
   return c.json({ success: true, data: { liked } });
 });
 
-// Report a quiz (auth required)
-quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
-  const userId = currentUserId(c);
-
+// Report a quiz, with an account or without
+quizzesApp.post("/:id/report", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
-  const body = await c.req.json().catch(() => ({}));
-  const parsed = ReportQuizSchema.safeParse(body);
-  if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input" }, 400);
-  }
-
-  const quiz = await getQuizById(c.env, quizId);
-  if (!quiz) {
-    return c.json({ success: false, error: "Quiz not found" }, 404);
-  }
-
-  const limited = await writeLimit(c, "report");
-  if (limited) return limited;
-
-  await createReport(c.env, "quiz", quizId, userId, parsed.data.reason || null);
-  return c.json({ success: true }, 201);
-});
-
-// Hide a quiz by archiving it (admin only)
-quizzesApp.post("/:id/hide", authMiddleware, requireAdmin, async (c) => {
-  const quizId = c.req.param("id");
-  await updateQuiz(c.env, quizId, { status: "ARCHIVED" });
-  await resolveOpenReports(c.env, "quiz", quizId, "hidden");
-  return c.json({ success: true });
+  return takeReport(c, "quiz", quizId, async () => Boolean(await getQuizById(c.env, quizId)));
 });
 
 // Community quizzes publish instantly with no review (see POST "/" above),

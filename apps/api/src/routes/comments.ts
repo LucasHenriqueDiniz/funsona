@@ -2,8 +2,8 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
-import { requireAdmin } from "../middleware/admin.js";
 import { pageNumber } from "../lib/page.js";
+import { takeReport } from "../lib/report.js";
 import { writeLimit } from "../lib/write-limit.js";
 import {
   getQuizBySlug,
@@ -11,19 +11,14 @@ import {
   createQuizComment,
   getCommentOwner,
   deleteComment,
-  hideComment,
-  createReport,
   isAdmin,
 } from "../db/client.js";
+import { closeReportsOfDeleted } from "../db/moderation.js";
 
 const commentsApp = new Hono<Env>();
 
 const CreateCommentSchema = z.object({
   content: z.string().min(1).max(1000),
-});
-
-const ReportSchema = z.object({
-  reason: z.string().max(500).optional(),
 });
 
 // List comments for a quiz
@@ -88,37 +83,14 @@ commentsApp.delete("/:commentId", authMiddleware, requireAuth, async (c) => {
   }
 
   await deleteComment(c.env, commentId);
+  await closeReportsOfDeleted(c.env, "comment", commentId);
   return c.json({ success: true });
 });
 
-// Report a comment (auth required)
-commentsApp.post("/:commentId/report", authMiddleware, requireAuth, async (c) => {
-  const userId = currentUserId(c);
-
+// Report a comment, with an account or without
+commentsApp.post("/:commentId/report", authMiddleware, async (c) => {
   const commentId = c.req.param("commentId");
-  const body = await c.req.json().catch(() => ({}));
-  const parsed = ReportSchema.safeParse(body);
-  if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input" }, 400);
-  }
-
-  const ownerId = await getCommentOwner(c.env, commentId);
-  if (!ownerId) {
-    return c.json({ success: false, error: "Comment not found" }, 404);
-  }
-
-  const limited = await writeLimit(c, "report");
-  if (limited) return limited;
-
-  await createReport(c.env, "comment", commentId, userId, parsed.data.reason || null);
-  return c.json({ success: true }, 201);
-});
-
-// Hide a comment (admin only)
-commentsApp.post("/:commentId/hide", authMiddleware, requireAdmin, async (c) => {
-  const commentId = c.req.param("commentId");
-  await hideComment(c.env, commentId);
-  return c.json({ success: true });
+  return takeReport(c, "comment", commentId, async () => Boolean(await getCommentOwner(c.env, commentId)));
 });
 
 export { commentsApp };

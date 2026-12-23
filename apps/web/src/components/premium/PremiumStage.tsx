@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cosmetic, type Outfit, type PlayerLook } from "@funsona/shared";
+import { cosmetic, money, PLANS, type Outfit, type PlayerLook } from "@funsona/shared";
 import { Banner, Face, PlayerName, RankRow, worn } from "@/components/player/Player";
 import Icon from "@/components/ui/Icon";
 
@@ -38,7 +38,7 @@ export default function PremiumStage({ player, subscriber }: PremiumStageProps) 
             </>
           ) : (
             <>
-              <a href="#preco" className="btn premium-buy max-sm:w-full">Assinar por R$ 4,90 por mês</a>
+              <a href="#preco" className="btn premium-buy max-sm:w-full">Assinar por {money(PLANS.month.cents)} por mês</a>
               <a href="/profile/customize" className="act !text-white max-sm:w-full max-sm:justify-center">Experimentar no meu perfil<Icon name="next" className="h-4 w-4" /></a>
             </>
           )}

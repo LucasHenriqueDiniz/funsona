@@ -1,12 +1,26 @@
 import { Hono } from "hono";
 import type Stripe from "stripe";
+import { z } from "zod";
+import { PLANS } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { secret, premiumOnSale } from "../lib/env.js";
-import { customersOf, getStripe, ifAtStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
+import {
+  cancelAtPeriodEnd,
+  cancelWithRefund,
+  currentSubscription,
+  customersOf,
+  getStripe,
+  ifAtStripe,
+  openSubscriptions,
+  subscriptionState,
+  syncSubscription,
+} from "../lib/subscriptions.js";
 import { getProfileById, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
+
+const CheckoutSchema = z.object({ plan: z.enum(["month", "year"]) });
 
 function getErrorMessage(err: unknown) {
   if (err instanceof Error) return err.message;
@@ -56,6 +70,9 @@ stripeApp.use("/checkout", async (c, next) => {
 // Create checkout session
 stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
+  const parsed = CheckoutSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const { plan } = parsed.data;
 
   const profile = await getProfileById(c.env, userId);
   if (!profile) return c.json({ success: false, error: "Profile not found" }, 404);
@@ -74,7 +91,10 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
     // One checkout at a time, or two open tabs become two subscriptions. The session is read before the
     // subscriptions: if it was just paid, the subscription it created is already on the list.
     const { data: [last] } = await stripe.checkout.sessions.list({ customer, limit: 1 });
-    if (last?.status === "open") return c.json({ success: true, data: { url: last.url } });
+    if (last?.status === "open") {
+      if (last.metadata?.plan === plan) return c.json({ success: true, data: { url: last.url } });
+      await stripe.checkout.sessions.expire(last.id);
+    }
     for (const one of await customersOf(c.env, stripe, userId)) {
       if ((await openSubscriptions(stripe, one)).length > 0) return alreadySubscribed();
     }
@@ -87,10 +107,10 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
             currency: "brl",
             product_data: {
               name: "FunSona Premium",
-              description: "Badge premium no perfil",
+              description: "Banner, moldura, nome e comentários com estilo, e mais controle sobre os seus quizzes",
             },
-            unit_amount: 1990, // R$ 19,90
-            recurring: { interval: "month" },
+            unit_amount: PLANS[plan].cents,
+            recurring: { interval: PLANS[plan].interval },
           },
           quantity: 1,
         },
@@ -101,16 +121,52 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       },
       success_url: `${baseUrl}/profile/me?premium=success`,
       cancel_url: `${baseUrl}/profile/me?premium=cancel`,
-      metadata: { user_id: userId },
+      metadata: { user_id: userId, plan },
     }, {
       // Two requests that saw the same last session get the same new one.
-      idempotencyKey: onceKey(`checkout:${customer}:${last?.id ?? "first"}`),
+      idempotencyKey: onceKey(`checkout:${plan}:${customer}:${last?.id ?? "first"}`),
     });
 
     return c.json({ success: true, data: { url: session.url } });
   } catch (err: unknown) {
     return c.json({ success: false, error: getErrorMessage(err) }, 500);
   }
+});
+
+// The subscription of who asks: how it is, and the way out. Open with Premium off sale too, for whoever already pays.
+stripeApp.get("/subscription", authMiddleware, requireAuth, async (c) => {
+  const stripe = getStripe(c.env);
+  const found = await currentSubscription(c.env, stripe, currentUserId(c));
+  return c.json({ success: true, data: found && subscriptionState(found) });
+});
+
+const CancelSchema = z.object({ refund: z.boolean().default(false) });
+stripeApp.post("/cancel", authMiddleware, requireAuth, async (c) => {
+  const parsed = CancelSchema.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const stripe = getStripe(c.env);
+  const found = await currentSubscription(c.env, stripe, currentUserId(c));
+  if (!found) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
+
+  if (parsed.data.refund) {
+    if (!subscriptionState(found).refund_until) return c.json({ success: false, error: "O prazo de 7 dias para receber o dinheiro de volta já passou." }, 409);
+    await cancelWithRefund(stripe, found);
+    await syncSubscription(c.env, stripe, found.id);
+    return c.json({ success: true, data: null });
+  }
+  const changed = await cancelAtPeriodEnd(stripe, found, true);
+  await syncSubscription(c.env, stripe, found.id);
+  return c.json({ success: true, data: subscriptionState(changed) });
+});
+
+/** Changes one's mind before the paid time ends. */
+stripeApp.post("/resume", authMiddleware, requireAuth, async (c) => {
+  const stripe = getStripe(c.env);
+  const found = await currentSubscription(c.env, stripe, currentUserId(c));
+  if (!found) return c.json({ success: false, error: "Você não tem uma assinatura para continuar." }, 404);
+  const changed = await cancelAtPeriodEnd(stripe, found, false);
+  await syncSubscription(c.env, stripe, found.id);
+  return c.json({ success: true, data: subscriptionState(changed) });
 });
 
 // Webhook handler

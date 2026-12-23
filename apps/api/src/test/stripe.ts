@@ -1,12 +1,24 @@
 import Stripe from "stripe";
 
-type Subscription = { id: string; customer: string; status: string; metadata: Record<string, string> };
-type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string };
+type Subscription = {
+  id: string;
+  customer: string;
+  status: string;
+  metadata: Record<string, string>;
+  /** Unix seconds, as in Stripe. An old one by default. */
+  created?: number;
+  cancel_at_period_end?: boolean;
+};
+type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number };
+type Invoice = { id: string; subscription: string; payment_intent: string; amount_paid: number };
 
 /** Stripe in memory: the calls this API makes, answered the way api.stripe.com answers them. Give `fetch` to
  *  `vi.stubGlobal`, and change `subscriptions` and `sessions` to say what happened over there. */
 export function fakeStripe() {
   const subscriptions: Subscription[] = [];
+  /** Only the paid ones. */
+  const invoices: Invoice[] = [];
+  const refunds: string[] = [];
   /** Newest first, as Stripe lists them. */
   const sessions: Session[] = [];
   const customers: { id: string; email: string | null }[] = [];
@@ -33,10 +45,18 @@ export function fakeStripe() {
         const userId = url.searchParams.get("query")?.match(/^metadata\['user_id'\]:'(.+)'$/)?.[1];
         return list(subscriptions.filter((s) => s.metadata.user_id === userId));
       }
-      if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled"));
+      const items = { data: [{ price: { unit_amount: 3900, recurring: { interval: "year" } } }] };
+      const whole = (s: Subscription) => ({ object: "subscription", created: 1766000000, current_period_end: 1768600000, canceled_at: null, cancel_at_period_end: false, items, ...s });
+      if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled").map(whole));
       const found = subscriptions.find((s) => s.id === path[0]);
       if (found && method === "DELETE") found.status = "canceled";
-      return found && { object: "subscription", created: 1766000000, current_period_end: 1768600000, canceled_at: null, ...found };
+      if (found && method === "POST") found.cancel_at_period_end = form.get("cancel_at_period_end") === "true";
+      return found && whole(found);
+    }
+    if (resource === "invoices") return list(invoices.filter((invoice) => invoice.subscription === url.searchParams.get("subscription")));
+    if (resource === "refunds") {
+      refunds.push(form.get("payment_intent") ?? "");
+      return { id: `re_${refunds.length}`, status: "succeeded" };
     }
     if (resource === "checkout") {
       const [, id, action] = path;
@@ -50,7 +70,7 @@ export function fakeStripe() {
         return list(sessions.filter((s) => s.customer === customer && (!status || s.status === status)));
       }
       const next = `cs_${sessions.length + 1}`;
-      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}` });
+      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, metadata: { plan: form.get("metadata[plan]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
       return sessions[0];
     }
     return undefined;
@@ -58,6 +78,9 @@ export function fakeStripe() {
 
   return {
     subscriptions,
+    invoices,
+    /** The payments given back. */
+    refunds,
     sessions,
     customers,
     deletedCustomers,

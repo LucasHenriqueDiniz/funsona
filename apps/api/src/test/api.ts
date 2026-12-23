@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, inject } from "vitest";
 import { getPlatformProxy, type PlatformProxy } from "wrangler";
-import app, { type Env } from "../index.js";
+import { app, type Env } from "../index.js";
 import { fakeClerk } from "./clerk.js";
 
 declare module "vitest" {
