@@ -206,17 +206,16 @@ export async function resolveProfileIdForClerkUser(
   return clerkUserId;
 }
 
-export async function upsertProfileFromClerk(
+/** Brings over what changed at Clerk. Not the name: Clerk's only starts the profile off, and from then on it is
+ *  the one the person chose in Settings. */
+export async function updateProfileFromClerk(
   env: Env["Bindings"],
   id: string,
-  fields: { handleSeed: string; displayName: string; email: string | null; avatarUrl: string | null }
+  fields: { email: string | null; avatarUrl: string | null }
 ) {
   const existing = await getProfileById(env, id);
-  if (!existing) {
-    await ensureProfileExists(env, id, fields);
-    return;
-  }
-  const updates: Record<string, unknown> = { display_name: fields.displayName || existing.display_name };
+  if (!existing) return;
+  const updates: Record<string, unknown> = {};
   if (fields.email) updates.email = fields.email;
   if (fields.avatarUrl && existing.avatar_source !== "storage") updates.avatar_url = fields.avatarUrl;
   await updateProfile(env, id, updates);

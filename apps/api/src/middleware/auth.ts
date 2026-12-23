@@ -1,8 +1,8 @@
 import type { Context, MiddlewareHandler } from "hono";
-import { createClerkClient } from "@clerk/backend";
 import type { Env } from "../index.js";
 import { findProfileIdByClerkUserId, resolveProfileIdForClerkUser } from "../db/client.js";
 import { authorizedPartiesFor } from "../lib/origins.js";
+import { clerkClient } from "../lib/clerk.js";
 import { secret } from "../lib/env.js";
 
 // Verifies the Clerk session for the incoming request (cookie or Bearer
@@ -31,7 +31,7 @@ const PROFILE_CACHE_TTL_SECONDS = 3600;
 
 const profileCacheKey = (clerkUserId: string) => `clerk:profile:${clerkUserId}`;
 
-/** Exported so the user.deleted webhook can drop a stale mapping. */
+/** Exported so that deleting an account can drop a stale mapping. */
 export async function invalidateProfileCache(env: Env["Bindings"], clerkUserId: string) {
   await env.FUNSONA_CACHE.delete(profileCacheKey(clerkUserId));
 }
@@ -39,10 +39,7 @@ export async function invalidateProfileCache(env: Env["Bindings"], clerkUserId: 
 type ClerkIdentity = Parameters<typeof resolveProfileIdForClerkUser>[2];
 
 export const authMiddleware: MiddlewareHandler<Env> = async (c, next) => {
-  const clerk = createClerkClient({
-    secretKey: secret(c.env, "CLERK_SECRET_KEY"),
-    publishableKey: secret(c.env, "CLERK_PUBLISHABLE_KEY"),
-  });
+  const clerk = clerkClient(c.env);
 
   const bearer = c.req.header("Authorization")?.startsWith("Bearer ") ?? false;
   const sessionCookie = (c.req.header("Cookie") ?? "").includes("__session");

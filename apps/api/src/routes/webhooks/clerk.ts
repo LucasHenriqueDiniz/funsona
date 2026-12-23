@@ -1,8 +1,14 @@
 import { Hono } from "hono";
 import { Webhook } from "svix";
 import type { Env } from "../../index.js";
-import { upsertProfileFromClerk, deleteProfileByClerkUserId, resolveProfileIdForClerkUser } from "../../db/client.js";
+import {
+  updateProfileFromClerk,
+  deleteProfileByClerkUserId,
+  findProfileIdByClerkUserId,
+  resolveProfileIdForClerkUser,
+} from "../../db/client.js";
 import { invalidateProfileCache } from "../../middleware/auth.js";
+import { clerkClient, ifUserExists } from "../../lib/clerk.js";
 import { secret } from "../../lib/env.js";
 
 const clerkWebhookApp = new Hono<Env>();
@@ -49,24 +55,27 @@ clerkWebhookApp.post("/", async (c) => {
       ?? user.email_addresses[0]
       ?? null;
     const primaryEmail = emailRecord?.email_address ?? null;
-    const displayName = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username || primaryEmail?.split("@")[0] || "user";
 
-    // Resolve first so a returning Supabase-era user updates their existing
-    // profile instead of getting a second, empty one keyed by the Clerk id.
-    const profileId = await resolveProfileIdForClerkUser(c.env, user.id, {
-      handleSeed: user.username || primaryEmail?.split("@")[0] || `user_${user.id.slice(-8)}`,
-      displayName,
-      email: primaryEmail,
-      emailVerified: emailRecord?.verification?.status === "verified",
-      avatarUrl: user.image_url || null,
-    });
+    let profileId = await findProfileIdByClerkUserId(c.env, user.id);
+    if (event.type === "user.created") {
+      // Notices arrive late or twice. For a profile that exists, this one is old news. After user.deleted it would
+      // bring the profile back, so Clerk has the last word on who exists.
+      const isNew = !profileId && (await ifUserExists(clerkClient(c.env).users.getUser(user.id)));
+      // Claims the profile a returning Supabase-era user already has, instead of giving them a second, empty one
+      // keyed by the Clerk id.
+      profileId = isNew
+        ? await resolveProfileIdForClerkUser(c.env, user.id, {
+            handleSeed: user.username || primaryEmail?.split("@")[0] || `user_${user.id.slice(-8)}`,
+            displayName: [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username || primaryEmail?.split("@")[0] || "user",
+            email: primaryEmail,
+            emailVerified: emailRecord?.verification?.status === "verified",
+            avatarUrl: user.image_url || null,
+          })
+        : null;
+    }
 
-    await upsertProfileFromClerk(c.env, profileId, {
-      handleSeed: user.username || primaryEmail?.split("@")[0] || `user_${user.id.slice(-8)}`,
-      displayName,
-      email: primaryEmail,
-      avatarUrl: user.image_url || null,
-    });
+    // A user.updated never creates a profile: authMiddleware does, on the first visit.
+    if (profileId) await updateProfileFromClerk(c.env, profileId, { email: primaryEmail, avatarUrl: user.image_url || null });
   } else if (event.type === "user.deleted") {
     await deleteProfileByClerkUserId(c.env, event.data.id);
     // authMiddleware caches the Clerk id -> profile id mapping in KV for an
