@@ -46,9 +46,9 @@ export default function CommentItem({ comment, authorId, currentUserId, deleting
           )}
           {onReply && <button type="button" className="act" onClick={onReply}>Responder</button>}
           {mine ? (
-            <button type="button" className="act ml-auto" disabled={deleting} onClick={onRemove}><Icon name="trash" className="h-4 w-4" />{deleting ? "Excluindo…" : "Excluir"}</button>
+            <button type="button" className="act" disabled={deleting} onClick={onRemove}><Icon name="trash" className="h-4 w-4" />{deleting ? "Excluindo…" : "Excluir"}</button>
           ) : (
-            <button type="button" className="act ml-auto" aria-label={`Denunciar o comentário de ${user.display_name}`} title="Denunciar" onClick={onReport}><Icon name="flag" className="h-4 w-4" /></button>
+            <button type="button" className="act" aria-label={`Denunciar o comentário de ${user.display_name}`} title="Denunciar" onClick={onReport}><Icon name="flag" className="h-4 w-4" /></button>
           )}
         </div>
         {children}
