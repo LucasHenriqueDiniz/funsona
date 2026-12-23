@@ -59,7 +59,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
           quiz={quiz}
           result={result}
           revealed={given.id > 0 && pictures.length > 2}
-          xpGained={play.xpGained}
+          saved={play.saved}
           titleRef={play.titleRef}
           currentUserId={currentUserId}
           onRestart={play.restart}

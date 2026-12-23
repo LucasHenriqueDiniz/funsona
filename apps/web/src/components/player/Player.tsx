@@ -1,0 +1,74 @@
+import "@/styles/cosmetics.css";
+import "@/styles/player.css";
+import type { CSSProperties } from "react";
+import { DEFAULT_OUTFIT, type CosmeticSlot, type PlayerLook } from "@funsona/shared";
+import Avatar from "@/components/ui/Avatar";
+import Icon from "@/components/ui/Icon";
+
+// A person, dressed. The look of each item is in styles/cosmetics.css, and who may wear what is answered by the API:
+// what arrives here is only shown.
+
+export const worn = (player: Pick<PlayerLook, "outfit">, slot: CosmeticSlot) => player.outfit?.[slot] || DEFAULT_OUTFIT[slot];
+export const nameOf = (player: Pick<PlayerLook, "display_name" | "handle">) => player.display_name || player.handle || "Anônimo";
+export const profileHref = (player: Pick<PlayerLook, "handle">) => (player.handle ? `/profile/${player.handle}` : undefined);
+
+/** The picture in its frame. The size comes from the class. */
+export function Face({ player, className = "", eager }: { player: PlayerLook; className?: string; eager?: boolean }) {
+  return (
+    <span className={`frame cosmetic ${className}`} data-frame={worn(player, "frame")}>
+      <Avatar name={nameOf(player)} url={player.avatar_url} eager={eager} />
+    </span>
+  );
+}
+
+/** The name in its colour, and the small mark of who is Premium. */
+export function PlayerName({ player, className = "" }: { player: PlayerLook; className?: string }) {
+  return (
+    <span className={`player-name ${className}`}>
+      <span className="worn-name cosmetic" data-name={worn(player, "name")}>{nameOf(player)}</span>
+      {player.is_premium && <span className="premium-mark" title="Premium"><Icon name="star" className="h-full w-full" /><span className="sr-only">Premium</span></span>}
+    </span>
+  );
+}
+
+/** A banner drawn by the site. `image` is what the item "cena" shows: the person's own picture. */
+export function Banner({ id, image }: { id: string; image?: string | null }) {
+  return (
+    <span className="banner cosmetic" data-banner={id} aria-hidden="true">
+      {id === "cena" && image && <img src={image} alt="" loading="lazy" decoding="async" />}
+    </span>
+  );
+}
+
+interface RankRowProps {
+  rank: number | string;
+  xp?: number;
+  player: PlayerLook;
+  /** The row of who is looking. */
+  mine?: boolean;
+  /** In the narrow column: the XP goes under the name. */
+  tight?: boolean;
+  still?: boolean;
+  style?: CSSProperties;
+}
+
+/** A place in the ranking. Whoever chose a banner has it behind the row, dark enough to read over. */
+export function RankRow({ rank, xp, player, mine, tight, still, style }: RankRowProps) {
+  const banner = worn(player, "banner");
+  const href = still ? undefined : profileHref(player);
+  const Tag = href ? "a" : "div";
+  const points = xp === undefined ? null : <><strong>{xp.toLocaleString("pt-BR")}</strong> XP</>;
+  return (
+    <Tag href={href} className={`rank-row wakes ${banner === "cena" ? "" : "night"} ${mine ? "lively" : ""}`} data-tight={tight ? "" : undefined} data-mine={mine ? "" : undefined} data-place={typeof rank === "number" && rank <= 3 ? rank : undefined} style={style}>
+      {banner !== "cena" && <Banner id={banner} />}
+      <span className="rank-place title">{rank}</span>
+      <Face player={player} className="rank-face" />
+      <span className="rank-who">
+        <PlayerName player={player} />
+        <span className="rank-note">{tight ? points : <>{player.handle && `@${player.handle} · `}Nível {player.level || 1}</>}</span>
+      </span>
+      {!tight && <span className="rank-xp">{points}</span>}
+      {mine && <span className="rank-you">Você</span>}
+    </Tag>
+  );
+}

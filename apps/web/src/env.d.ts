@@ -42,6 +42,8 @@ interface UserProfile {
   /** Set from the first time they open the checkout. */
   stripe_customer_id?: string | null;
   is_admin: boolean;
+  /** What they wear: packages/shared/src/cosmetics.ts. */
+  outfit?: Partial<import("@funsona/shared").Outfit> | null;
 }
 
 declare namespace App {

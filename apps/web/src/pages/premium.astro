@@ -1,15 +1,18 @@
 ---
+import "@/styles/premium.css";
+import PremiumOffer from "@/components/premium/PremiumOffer.astro";
 import Place from "@/components/quiz/Place.astro";
 import Scene from "@/components/quiz/Scene.astro";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
-import { getProfile } from "@/lib/api-server";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
 
-// Off sale: the API refuses the checkout too (premiumOnSale() in apps/api/src/lib/env.ts). List a benefit here
-// only when it exists in the code.
-const user = await getProfile(Astro);
+// The API says whether Premium is on sale (premiumOnSale() in apps/api/src/lib/env.ts), and refuses the checkout when it
+// is not. Without an answer it is off sale. List a benefit, on either page, only when it exists in the code.
+const [user, { data: settings }] = await Promise.all([getProfile(Astro), apiFetchServer<{ stripe_enabled: boolean }>(Astro, "/settings/public")]);
+const onSale = Boolean(settings?.stripe_enabled);
 const subscriber = Boolean(user?.is_premium);
 
 const everyone = ["Jogar todos os quizzes", "Ver o resultado explicado e compartilhar", "Criar e publicar quizzes", "Curtir e comentar", "XP, conquistas e ranking"];
@@ -20,7 +23,9 @@ const questions = [
 ];
 ---
 
-<Layout title="Premium | FunSona" description="O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos." scene hue={coverHue(SCENES.castle)}>
+<Layout title="Premium | FunSona" description={onSale ? "Deixe seu perfil, seus comentários e seus quizzes com a sua cara. R$ 4,90 por mês, e você cancela no próprio site." : "O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos."} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
+  {onSale ? <PremiumOffer user={user} /> : (
+  <Fragment>
   <Place cover={SCENES.castle}>
     <h1 class="title text-[clamp(4.2rem,17vw,11rem)]">FunSona Premium</h1>
     <div class="speech mt-9 max-w-[44rem] px-5 pb-6 pt-9 text-lg leading-relaxed lg:px-8 lg:pb-8 lg:pt-11">
@@ -116,6 +121,8 @@ const questions = [
       </p>
     </div>
   </section>
+  </Fragment>
+  )}
 </Layout>
 
 <style>
@@ -200,68 +207,5 @@ const questions = [
     visibility: hidden;
     opacity: 0;
     transform: scale(0.4);
-  }
-
-  .compare {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
-  .compare :is(th, td) {
-    border-bottom: 1px solid var(--line);
-    padding: 1rem 0;
-  }
-  .compare tbody th {
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .compare tr > :nth-child(n + 2) {
-    width: clamp(5.5rem, 22%, 9rem);
-    padding-inline: 0.4rem;
-    text-align: center;
-  }
-  .compare thead th {
-    padding-block: 0.8rem;
-    font-size: 1.1rem;
-    font-weight: 800;
-  }
-  /* The column the page is about, in the gold of the badge. */
-  .compare tr > :nth-child(3) {
-    border-color: color-mix(in oklab, var(--color-earned) 28%, transparent);
-    background: color-mix(in oklab, var(--color-earned) 13%, transparent);
-  }
-  .compare thead th:nth-child(3) {
-    border-radius: 1rem 1rem 0 0;
-    background: #ffc24d;
-    padding-block: 0.8rem;
-    color: #2a1a00;
-  }
-  .compare .price td:nth-child(3) {
-    border-radius: 0 0 1rem 1rem;
-    padding-bottom: 1.2rem;
-    line-height: 1.2;
-  }
-  .compare td:nth-child(3) :global(svg) {
-    color: var(--color-earned);
-  }
-  .compare td :global(svg) {
-    display: inline-block;
-    color: var(--tint);
-  }
-  .compare .no {
-    color: var(--color-text-muted);
-  }
-  .compare .price > * {
-    border-bottom: 0;
-    padding-top: 1.4rem;
-    font-weight: 750;
-    vertical-align: top;
-  }
-  .compare .price td:nth-child(2) {
-    font-family: var(--font-display);
-    font-size: 2.6rem;
-    font-weight: 900;
-    line-height: 0.75;
   }
 </style>

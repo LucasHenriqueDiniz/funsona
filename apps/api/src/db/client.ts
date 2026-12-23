@@ -1,9 +1,8 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, publishProblems, rankingStart, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
-import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
 import { nextStreak } from "../domain/streak.js";
 
 export function getDb(env: Env["Bindings"]) {

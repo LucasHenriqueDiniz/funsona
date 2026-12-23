@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 import { readPlay, savePlay } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
+import { refreshRanking } from "@/lib/use-ranking";
+import type { RankingClimb } from "@funsona/shared";
 import { COMMENTS_ID } from "../use-comments";
 import { outcomePictures, questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
 
@@ -14,6 +16,12 @@ const hasReveal = (quiz: QuizPayload, result: QuizResult) =>
   result.type === "outcome" && Boolean(result.imageUrl) && outcomePictures(quiz).length > 2 &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** What the API answers to a saved result. The XP is 0 for a visitor and for a quiz played before. */
+export interface SavedPlay {
+  xp_gained: number;
+  climb?: RankingClimb | null;
+}
+
 /** One quiz being played: the questions, the answers, the result and what is saved. The screens only draw it. */
 export function useQuizPlay(quiz: QuizPayload) {
   const questions = useMemo(() => questionsOf(quiz), [quiz]);
@@ -21,7 +29,7 @@ export function useQuizPlay(quiz: QuizPayload) {
   const [answers, setAnswers] = useState<Answers>({});
   const [leaving, setLeaving] = useState<"next" | "back" | null>(null);
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [xpGained, setXpGained] = useState(0);
+  const [saved, setSaved] = useState<SavedPlay | null>(null);
   // Between the last answer and the result.
   const [revealing, setRevealing] = useState(false);
   // The answer just given, for what reacts to it. Going back to an answered question is not one.
@@ -166,7 +174,7 @@ export function useQuizPlay(quiz: QuizPayload) {
     // The result does not wait for this. `keepalive` lets it finish if the person leaves the page, and if it
     // fails there is no XP badge and nothing else changes.
     // Auth is optional here on purpose: anonymous plays are still recorded, they just don't earn XP for anyone.
-    void apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
+    void apiFetch<SavedPlay>(`/quizzes/${quiz.id}/results`, {
       method: "POST",
       keepalive: true,
       auth: auth.current,
@@ -175,7 +183,9 @@ export function useQuizPlay(quiz: QuizPayload) {
         result_value: quizResult.value,
       }),
     }).then(({ data }) => {
-      if (play.current === thisPlay) setXpGained(data?.xp_gained ?? 0);
+      if (!data) return;
+      if (play.current === thisPlay) setSaved(data);
+      if (data.xp_gained > 0) refreshRanking();
     });
   }
 
@@ -187,12 +197,12 @@ export function useQuizPlay(quiz: QuizPayload) {
     setCurrent(0);
     setAnswers({});
     setResult(null);
-    setXpGained(0);
+    setSaved(null);
   }
 
   const before = questions[current - 1];
   return {
-    questions, question, current, isLast, picked, leaving, result, xpGained, given, fresh, revealing,
+    questions, question, current, isLast, picked, leaving, result, saved, given, fresh, revealing,
     endReveal: () => setRevealing(false),
     /** What the person answered to the question before this one. */
     said: before?.options.find((option) => option.id === answers[before.id])?.label,

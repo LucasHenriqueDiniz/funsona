@@ -3,20 +3,22 @@ import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
+import { ClimbInvite, RankClimb } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
 import { Place } from "./QuizPlay";
 import RelatedQuizzes from "./RelatedQuizzes";
 import ShareResult from "./play/ShareResult";
 import { castOf, type QuizPayload, type QuizResult } from "./play/quiz-content";
 import { shareCard } from "./play/share-card";
+import type { SavedPlay } from "./play/use-quiz-play";
 
 interface QuizResultScreenProps {
   quiz: QuizPayload;
   result: QuizResult;
   /** The cast already showed who it is, so the screen does not make a second entrance. */
   revealed?: boolean;
-  /** What the API saved. 0 until it answers, for a visitor and for a quiz played before, and then nothing shows. */
-  xpGained: number;
+  /** What the API saved, once it answers. */
+  saved: SavedPlay | null;
   titleRef: Ref<HTMLHeadingElement>;
   currentUserId?: string | null;
   onRestart: () => void;
@@ -24,7 +26,7 @@ interface QuizResultScreenProps {
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
-export default function QuizResultScreen({ quiz, result, revealed, xpGained, titleRef, currentUserId, onRestart }: QuizResultScreenProps) {
+export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart }: QuizResultScreenProps) {
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
   // whatever is there now.
   const [tappable, setTappable] = useState(false);
@@ -36,6 +38,8 @@ export default function QuizResultScreen({ quiz, result, revealed, xpGained, tit
   const [relatedLoaded, setRelatedLoaded] = useState(false);
   const showAd = useCallback(() => setRelatedLoaded(true), []);
 
+  const xpGained = saved?.xp_gained ?? 0;
+  const climb = xpGained > 0 ? saved?.climb : null;
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
 
@@ -58,6 +62,9 @@ export default function QuizResultScreen({ quiz, result, revealed, xpGained, tit
           <p className="flex flex-wrap items-center gap-2 max-lg:justify-center" role="status">
             <span className="result-name">{result.type === "score" ? "Quiz concluído" : "Seu resultado"}</span>
             {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP</span>}
+            {climb && (climb.from === null || climb.from > climb.to) && (
+              <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
+            )}
           </p>
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           <div className="result-actions mt-5 lg:mt-8">
@@ -93,6 +100,7 @@ export default function QuizResultScreen({ quiz, result, revealed, xpGained, tit
       </div>
 
       <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
+        {climb ? <RankClimb climb={climb} xpGained={xpGained} /> : !currentUserId && <ClimbInvite slug={quiz.slug} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {quiz.ads_eligible && relatedLoaded && (

@@ -58,7 +58,7 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 
 - **Database**: `funsona-db`, binding `DB`. Prepared statements in `apps/api/src/db/client.ts`, no ORM.
 - **No row-level security**: the ownership check in each API route is the only guard on a write.
-- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack. Only the first play of each quiz earns XP. Streaks and the weekly and monthly rankings follow Brasília's calendar (`apps/api/src/domain/brazil-day.ts`).
+- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack. Only the first play of each quiz earns XP. Streaks and the weekly and monthly rankings follow Brasília's calendar (`packages/shared/src/brazil-day.ts`).
 - **Migrations**: `apps/api/src/db/migrations/`, applied with `wrangler d1 migrations apply funsona-db`. They are not idempotent.
 
 ### Cloudflare KV (Cache)

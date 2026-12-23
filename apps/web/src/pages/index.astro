@@ -4,6 +4,7 @@ import QuizCard from "@/components/QuizCard.astro";
 import Scene from "@/components/quiz/Scene.astro";
 import CategoryIcon from "@/components/ui/CategoryIcon";
 import Icon from "@/components/ui/Icon";
+import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
 import { categoryIcon } from "@/lib/categories";
 import { coverHue, coverPicture } from "@/lib/picture";
@@ -130,6 +131,8 @@ const faqs = [
     </div>
   </section>
 
+  <div class="strip-room px-4 pt-6 sm:px-6"><RankingStrip client:media="(width < 75rem)" /></div>
+
   <section class="mt-16 lg:mt-24">
     <div class="section-head px-4 sm:px-6 lg:px-10">
       <div><h2 class="title">Escolha seu mood</h2><p>Temos quizzes para todos os gostos</p></div>
@@ -147,29 +150,34 @@ const faqs = [
     </ul>
   </section>
 
-  {displayTrending.length > 0 && (
-    <section class="mt-16 lg:mt-24">
-      <div class="section-head px-4 sm:px-6 lg:px-10">
-        <div><h2 class="title">Em alta</h2><p>Os mais jogados agora</p></div>
-        <a href="/explore?sort=plays">Ver todos</a>
-      </div>
-      <div class="shelf no-bar">
-        {displayTrending.map((quiz) => <QuizCard quiz={quiz} style="--shape:3/4.4" />)}
-      </div>
-    </section>
-  )}
+  <div class="beside">
+    <div class="min-w-0">
+      {displayTrending.length > 0 && (
+        <section class="mt-16 lg:mt-24">
+          <div class="section-head px-4 sm:px-6 lg:px-10">
+            <div><h2 class="title">Em alta</h2><p>Os mais jogados agora</p></div>
+            <a href="/explore?sort=plays">Ver todos</a>
+          </div>
+          <div class="shelf no-bar">
+            {displayTrending.map((quiz) => <QuizCard quiz={quiz} style="--shape:3/4.4" />)}
+          </div>
+        </section>
+      )}
 
-  {displayRecent.length > 0 && (
-    <section class="mt-16 px-4 sm:px-6 lg:mt-24 lg:px-10">
-      <div class="section-head">
-        <div><h2 class="title">Lançamentos</h2><p>Fresquinhos do forno</p></div>
-        <a href="/explore">Ver todos</a>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11;--title-share:9" />)}
-      </div>
-    </section>
-  )}
+      {displayRecent.length > 0 && (
+        <section class="mt-16 px-4 sm:px-6 lg:mt-24 lg:px-10">
+          <div class="section-head">
+            <div><h2 class="title">Lançamentos</h2><p>Fresquinhos do forno</p></div>
+            <a href="/explore">Ver todos</a>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11;--title-share:9" />)}
+          </div>
+        </section>
+      )}
+    </div>
+    <aside class="rail mt-16 lg:mt-24"><RankingRail client:media="(width >= 75rem)" /></aside>
+  </div>
 
   <section class="mt-20 grid gap-x-16 gap-y-5 px-4 sm:px-6 lg:mt-28 lg:grid-cols-[1fr_1.6fr] lg:px-10">
     <div>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { getClerk } from "@/lib/clerk-client";
 import { useProfile } from "@/lib/use-profile";
+import { useRanking } from "@/lib/use-ranking";
 import Icon from "@/components/ui/Icon";
 
 // Signed-in state comes from Clerk (useProfile -> useAuth), so the right nav
@@ -8,6 +9,19 @@ import Icon from "@/components/ui/Icon";
 // the name/avatar/XP; when it fails the user still sees themselves as signed
 // in and can still sign out, instead of being shown a "Criar conta"
 // ("Create account") button.
+/** The person's place, always in sight. Nothing shows before the first XP of the week. */
+function MyPlace() {
+  const glance = useRanking();
+  const me = glance?.me;
+  if (!me?.rank) return null;
+  return (
+    <a href={`/leaderboard?window=${glance?.window}`} className="flex h-11 items-center gap-1.5 rounded-xl px-2 text-base font-bold tabular-nums text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:px-3" aria-label={`Ranking: você está em ${me.rank}º lugar`} title="Seu lugar no ranking">
+      <Icon name="ranking" className="h-5 w-5 text-[var(--color-earned)] max-sm:hidden" />
+      {me.rank}º
+    </a>
+  );
+}
+
 export default function AuthNav() {
   const { isLoaded, isSignedIn, profile, profileError } = useProfile();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -57,6 +71,8 @@ export default function AuthNav() {
       level: 1,
     };
     return (
+      <>
+      <MyPlace />
       <div className="relative" ref={dropdownRef}>
         <button
           type="button"
@@ -64,7 +80,7 @@ export default function AuthNav() {
           aria-haspopup="true"
           aria-expanded={dropdownOpen}
           aria-label={`Menu da conta: ${user.display_name}`}
-          className="flex h-11 items-center gap-2 rounded-full pr-2 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+          className="flex h-11 items-center gap-2 rounded-full text-base font-semibold sm:pr-2 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
         >
           {user.avatar_url ? (
             <img src={user.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover" />
@@ -74,7 +90,7 @@ export default function AuthNav() {
             </span>
           )}
           <span className="hidden max-w-28 truncate md:inline">{user.display_name}</span>
-          <Icon name="down" className={`h-4 w-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+          <Icon name="down" className={`h-4 w-4 transition-transform max-sm:hidden ${dropdownOpen ? "rotate-180" : ""}`} />
         </button>
 
         {dropdownOpen && (
@@ -94,6 +110,7 @@ export default function AuthNav() {
             </div>
             {[
               { href: "/profile/me", icon: "user" as const, label: "Meu Perfil" },
+              { href: "/profile/customize", icon: "brush" as const, label: "Personalizar" },
               { href: "/quiz/new", icon: "plus" as const, label: "Criar Quiz" },
               { href: "/leaderboard", icon: "ranking" as const, label: "Ranking" },
             ].map((item) => (
@@ -116,6 +133,7 @@ export default function AuthNav() {
           </div>
         )}
       </div>
+      </>
     );
   }
 

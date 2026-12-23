@@ -2,6 +2,7 @@
 import QuizCard from "@/components/QuizCard.astro";
 import CategoryIcon from "@/components/ui/CategoryIcon";
 import Icon from "@/components/ui/Icon";
+import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
 import { categoryHue, categoryIcon, EVERY_CATEGORY_ICON } from "@/lib/categories";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
@@ -111,6 +112,10 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   </div>
 </div>
 
+<div class="strip-room px-4 pb-4 sm:px-6"><RankingStrip client:media="(width < 75rem)" /></div>
+
+<div class="beside">
+<div class="min-w-0">
 <nav id="categorias" aria-label="Categorias" class="scroll-mt-20 px-4 sm:px-6 lg:px-10">
   <ul class="cats" data-folded={folded ? "" : undefined}>
     {tiles.map((tile, i) => (
@@ -199,9 +204,9 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     </p>
   </div>
 
-  <!-- The leaderboard rail is off while the ranking holds only test accounts
-       ("abc", "dasasdasd"): a reviewer reads that as an abandoned site. Restore the
-       ExploreEngagementRail island here once real players fill the ranking. -->
+</div>
+</div>
+<aside class="rail"><RankingRail client:media="(width >= 75rem)" /></aside>
 </div>
 
 <style>
@@ -404,6 +409,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     }
   }
   @media (width >= 75rem) {
+    .wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 105rem) {
     .wall {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }

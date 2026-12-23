@@ -1,32 +1,40 @@
 ---
+import "@/styles/player.css";
+import { rankingEnd, type RankedPlayer, type RankingWindow } from "@funsona/shared";
+import { Face, nameOf, PlayerName, profileHref, RankRow } from "@/components/player/Player";
 import Scene from "@/components/quiz/Scene.astro";
-import Avatar from "@/components/ui/Avatar";
+import { closesIn } from "@/components/ranking/RankingGlance";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
-import { apiFetch } from "@/lib/api";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
 
-const timeWindow = Astro.url.searchParams.get("window") || "all_time";
-const { data: entries } = await apiFetch(`/leaderboard?limit=100&window=${timeWindow}`);
-
-const top3 = entries?.slice(0, 3) || [];
-const rest = entries?.slice(3) || [];
-
-const tabs = [
+const tabs: { label: string; value: RankingWindow }[] = [
   { label: "Geral", value: "all_time" },
   { label: "Semanal", value: "weekly" },
   { label: "Mensal", value: "monthly" },
 ];
+const asked = Astro.url.searchParams.get("window");
+const timeWindow = tabs.find((tab) => tab.value === asked)?.value ?? "all_time";
 
-function getXp(entry: any) {
-  if (timeWindow === "weekly") return entry.xp_weekly ?? 0;
-  if (timeWindow === "monthly") return entry.xp_monthly ?? 0;
-  return entry.xp_all_time ?? 0;
-}
+const [{ data }, user] = await Promise.all([apiFetchServer<any[]>(Astro, `/leaderboard?limit=100&window=${timeWindow}`), getProfile(Astro)]);
+const xpField = `xp_${timeWindow}`;
+const entries: RankedPlayer[] = (data ?? []).map((entry: any, i: number) => ({ rank: i + 1, xp: entry[xpField] ?? 0, player: { display_name: "Anônimo", handle: "", ...entry.profiles } }));
 
-const nameOf = (entry: any) => entry.profiles?.display_name || "Anônimo";
-const profileOf = (entry: any) => (entry.profiles?.handle ? `/profile/${entry.profiles.handle}` : undefined);
+// The person's own place, when it is further down than the page shows.
+const mine = user && entries.find(({ player }) => player.handle === user.handle);
+const { data: far } = user && !mine
+  ? await apiFetchServer<{ rank?: number | null; xp?: number }>(Astro, `/leaderboard/me?window=${timeWindow}`)
+  : { data: null };
+const myRank = mine?.rank ?? far?.rank ?? null;
+const myXp = mine?.xp ?? far?.xp ?? 0;
+const next = myRank && myRank > 1 ? entries[myRank - 2] : undefined;
+
+const places = [entries[0], entries[1], entries[2]];
+const rest = entries.slice(3);
+const PERIOD = { weekly: "da semana", monthly: "do mês", all_time: "geral" };
+const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow, new Date()));
 ---
 
 <Layout title="Ranking | FunSona" description="Os jogadores mais ativos do FunSona. Suba no ranking jogando quizzes!" noindex scene>
@@ -37,65 +45,70 @@ const profileOf = (entry: any) => (entry.profiles?.handle ? `/profile/${entry.pr
     <div class="arena-words">
       <p class="font-bold text-[var(--tint-strong)]">Hall da Fama</p>
       <h1 class="title mt-1 text-[clamp(3.6rem,min(14vw,15svh),8.5rem)]">Ranking dos jogadores</h1>
-      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">Compare desempenho, acompanhe sua evolução e mire o topo.</p>
+      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">Compare desempenho, acompanhe sua evolução e mire o topo.{closes && <> A lista {PERIOD[timeWindow]} {closes}.</>}</p>
       <nav class="tabs mx-auto mt-6" aria-label="Período do ranking">
         {tabs.map((tab) => <a href={`?window=${tab.value}`} aria-current={timeWindow === tab.value ? "page" : undefined}>{tab.label}</a>)}
       </nav>
     </div>
 
-    {top3.length > 0 ? (
-      <ol class="podium">
-        {top3.map((entry: any, i: number) => {
-          const href = profileOf(entry);
-          const Tag = href ? "a" : "div";
-          return (
-            <li class={`podium-${i + 1}`}>
-              <Tag href={href}>
-                <Avatar name={nameOf(entry)} url={entry.profiles?.avatar_url} className="podium-face" eager />
-                <span class="podium-name">{nameOf(entry)}</span>
-                <span class="podium-step">
-                  <span class="title podium-place">{i + 1}<span class="sr-only">º lugar</span></span>
-                  <strong>{getXp(entry).toLocaleString("pt-BR")} XP</strong>
-                  <span>Nível {entry.profiles?.level || 1}</span>
-                </span>
-              </Tag>
-            </li>
-          );
-        })}
-      </ol>
-    ) : (
-      <div class="mx-auto mt-10 max-w-md text-center">
-        <p class="title text-[2.6rem]">Nenhum jogador no ranking ainda.</p>
-        <p class="mt-2 text-lg text-[var(--color-text-secondary)]">Seja o primeiro a jogar e subir no ranking.</p>
-        <a href="/explore" class="btn btn-play mt-5"><Icon name="play" className="h-5 w-5" />Explorar quizzes</a>
+    <ol class="podium" aria-label={`Os três primeiros do ranking ${PERIOD[timeWindow]}`}>
+      {places.map((entry, i) => {
+        const href = entry && profileHref(entry.player);
+        const Tag = href ? "a" : "div";
+        return (
+          <li class={`podium-${i + 1}`} data-vacant={entry ? undefined : ""}>
+            <Tag href={href} class="wakes">
+              {entry
+                ? <Face player={entry.player} className="podium-face" eager />
+                : <span class="frame podium-face"><span class="avatar title" aria-hidden="true"><span>?</span></span></span>}
+              {entry ? <PlayerName player={entry.player} className="podium-name" /> : <span class="podium-name">Lugar vago</span>}
+              <span class="podium-step">
+                <span class="title podium-place">{i + 1}<span class="sr-only">º lugar</span></span>
+                {entry && <strong>{entry.xp.toLocaleString("pt-BR")} XP</strong>}
+                {entry && <span>Nível {entry.player.level || 1}</span>}
+              </span>
+            </Tag>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <section class="mx-auto grid max-w-4xl gap-10 px-4 pb-20 pt-10 sm:px-6">
+    {entries.length < 3 && (
+      <div class="grid items-center justify-items-start gap-x-10 gap-y-5 sm:grid-cols-[1fr_auto]">
+        <div>
+          <h2 class="title text-[clamp(2.4rem,6vw,3.6rem)]">{entries.length ? "Ainda tem lugar no pódio" : `O pódio ${PERIOD[timeWindow]} está vazio`}</h2>
+          <p class="mt-2 max-w-lg text-lg leading-snug text-[var(--color-text-secondary)]">
+            {entries.length ? "Um quiz novo já pode te pôr entre os três." : "Um quiz novo já te põe em 1º."}
+            {timeWindow === "weekly" && " A semana recomeça do zero toda segunda."}
+          </p>
+        </div>
+        <a href="/explore" class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />Explorar quizzes</a>
+      </div>
+    )}
+
+    {user && entries.length > 0 && (
+      <div>
+        <h2 class="title mb-3 text-[2.2rem]">Seu lugar</h2>
+        <RankRow rank={myRank ?? "–"} xp={myXp} player={{ ...user, ...mine?.player }} mine />
+        <p class="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
+          {!myRank && "Você ainda não pontuou neste período. Um quiz novo já te põe na lista."}
+          {myRank === 1 && "Você está na frente. Agora é segurar."}
+          {next && <>Faltam <strong class="text-[var(--color-text-primary)]">{(next.xp - myXp + 1).toLocaleString("pt-BR")} XP</strong> para passar {nameOf(next.player)}.</>}
+        </p>
+      </div>
+    )}
+
+    {rest.length > 0 && (
+      <div>
+        <h2 class="title mb-3 text-[clamp(2.4rem,6vw,3.6rem)]">Demais posições</h2>
+        <ol class="grid gap-1.5" start="4">
+          {rest.map((entry) => <li><RankRow {...entry} mine={entry === mine} /></li>)}
+        </ol>
       </div>
     )}
   </section>
-
-  {rest.length > 0 && (
-    <section class="mx-auto max-w-4xl px-4 pb-20 pt-10 sm:px-6">
-      <h2 class="title text-[clamp(2.4rem,6vw,3.6rem)]">Demais posições</h2>
-      <ol class="mt-4 border-t border-[var(--line)]" start="4">
-        {rest.map((entry: any, index: number) => {
-          const href = profileOf(entry);
-          const Tag = href ? "a" : "div";
-          return (
-            <li>
-              <Tag href={href} class="rank">
-                <span class="title w-12 shrink-0 text-center text-[2rem] text-[var(--tint)]">{index + 4}</span>
-                <Avatar name={nameOf(entry)} url={entry.profiles?.avatar_url} className="h-12 w-12 text-2xl" />
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-lg font-bold">{nameOf(entry)}</span>
-                  <span class="block truncate text-[var(--color-text-muted)]">{entry.profiles?.handle && `@${entry.profiles.handle} · `}Nível {entry.profiles?.level || 1}</span>
-                </span>
-                <strong class="shrink-0 tabular-nums">{getXp(entry).toLocaleString("pt-BR")} XP</strong>
-              </Tag>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  )}
 </Layout>
 
 <style>
@@ -156,20 +169,18 @@ const profileOf = (entry: any) => (entry.profiles?.handle ? `/profile/${entry.pr
   .podium :global(.podium-face) {
     width: var(--face-size);
     height: var(--face-size);
-    border: 5px solid var(--metal);
-    font-size: calc(var(--face-size) * 0.6);
+    margin-top: 1.5rem;
   }
-  .podium-name {
-    display: -webkit-box;
-    overflow: hidden;
-    margin: 0.6rem 0.2rem;
+  /* Without a frame of its own, the face gets the metal of its place. */
+  .podium :global(.podium-face:is([data-frame="nenhuma"], :not([data-frame])) > .avatar) {
+    border: 5px solid var(--metal);
+  }
+  .podium :global(.podium-name) {
+    max-width: 100%;
+    margin: 1.1rem 0.2rem 0.7rem;
     font-size: clamp(1rem, 2.4vw, 1.3rem);
     font-weight: 750;
     line-height: 1.15;
-    overflow-wrap: anywhere;
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
   .podium-step {
     display: flex;
@@ -188,17 +199,19 @@ const profileOf = (entry: any) => (entry.profiles?.handle ? `/profile/${entry.pr
     font-size: clamp(3.4rem, 9vw, 5.5rem);
     line-height: 0.8;
   }
-  .rank {
-    display: flex;
-    min-height: 4.75rem;
-    align-items: center;
-    gap: 1rem;
-    border-bottom: 1px solid var(--line);
-    padding: 0.7rem 0.5rem;
-    transition: background-color 0.16s;
+  /* Nobody there yet. */
+  .podium [data-vacant] {
+    --metal: oklch(0.3 0.04 var(--hue));
   }
-  a.rank:hover {
-    background: var(--box);
+  .podium [data-vacant] .podium-step {
+    border: 2px dashed oklch(0.62 0.05 var(--hue));
+    border-bottom: 0;
+    background: oklch(0.2 0.04 var(--hue) / 0.75);
+    color: var(--color-text-secondary);
+  }
+  .podium [data-vacant] .podium-name {
+    color: var(--color-text-secondary);
+    font-weight: 600;
   }
   @media (width >= 40rem) {
     .podium-1 {
