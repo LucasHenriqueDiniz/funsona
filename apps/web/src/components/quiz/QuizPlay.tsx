@@ -9,11 +9,12 @@ import QuizResultScreen from "./QuizResultScreen";
 
 const LETTERS = "ABCDEFGH";
 
-/** The place the quiz happens in. `at` and `up` say where the camera looks, from 0 to 1. */
+/** The place the quiz happens in. `at` and `up` say where the camera looks, from 0 to 1. The picture gives way to the
+ *  words, which are what people wait for. */
 export function Place({ cover, at, up }: { cover: string | null | undefined; at: number; up: number }) {
   return (
     <div className="scene" style={{ "--at": at, "--up": up } as CSSProperties} aria-hidden="true">
-      {cover && <img src={coverPicture(cover, 1280)} alt="" />}
+      {cover && <img src={coverPicture(cover, 1280)} alt="" fetchPriority="low" />}
       <div className="scene-dust" />
     </div>
   );
@@ -76,7 +77,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
           <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
         </div>
 
-        <section ref={play.cardRef} className="stage-talk" data-leaving={leaving ?? undefined}>
+        <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
           <div className="speech question">
             <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
             {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}

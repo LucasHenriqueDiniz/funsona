@@ -8,9 +8,30 @@
    --hue is the cover's colour, set on the page or on a block; every tint below comes from it. Without a quiz it is
    violet. A picture always reaches the edge of what holds it. Titles are tall and narrow, like a film's: a quiz title
    has 50 letters on average, and this way it is large and still fits a phone. */
+/* What shows while the fonts travel: the device's own, squeezed to the width of ours, so no line breaks in another place
+   when they arrive. */
+@font-face {
+  font-family: "Title stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 900;
+  size-adjust: 63%;
+}
+@font-face {
+  font-family: "Title stand-in Android";
+  src: local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 69%;
+}
+@font-face {
+  font-family: "Text stand-in";
+  src: local("Arial"), local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 96%;
+}
+
 @theme {
-  --font-sans: "Sofia Sans", "Segoe UI", sans-serif;
-  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Sofia Sans", "Text stand-in", sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Title stand-in", "Title stand-in Android", "Arial Narrow", sans-serif;
 
   --color-brand-50: #f1eeff;
   --color-brand-100: #e4deff;
@@ -475,8 +496,10 @@ h6 {
   color: var(--color-text-muted);
 }
 .section-head a {
+  display: inline-flex;
+  min-height: 2.75rem;
   flex: none;
-  padding-block: 0.5rem;
+  align-items: center;
   color: var(--tint);
   font-weight: 700;
 }
@@ -739,11 +762,12 @@ h6 {
   .stage .scene > img {
     transition: transform 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
-  /* The question is said, word by word, in a third of a second; then the answers come up. */
-  .question h2 > span {
+  /* The question is said, word by word, in a third of a second; then the answers come up. The first one is there from
+     the start: it is what the page waits for. */
+  [data-said] .question h2 > span {
     animation: word 0.18s calc(var(--i) * 28ms) both;
   }
-  .choice {
+  [data-said] .choice {
     animation: rise 0.3s calc(0.14s + var(--i) * 45ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }

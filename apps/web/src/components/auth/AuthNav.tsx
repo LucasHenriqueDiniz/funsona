@@ -124,7 +124,7 @@ export default function AuthNav() {
       <a href="/login" className="hidden h-11 items-center rounded-xl px-3 text-base font-semibold text-white transition-colors hover:text-[var(--tint)] sm:flex">
         Entrar
       </a>
-      <a href="/register" className="flex h-10 items-center rounded-xl bg-white px-4 text-base font-bold text-[#10132b] transition-colors hover:bg-[var(--tint-strong)]">
+      <a href="/register" className="flex h-11 items-center rounded-xl bg-white px-4 text-base font-bold text-[#10132b] transition-colors hover:bg-[var(--tint-strong)]">
         Criar conta
       </a>
     </div>
