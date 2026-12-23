@@ -20,19 +20,21 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Likes and favourites
 
 ### Create a Quiz
-- Quiz editor: title, description, cover (Supabase Storage), tags
+- Quiz editor: title, description, cover (uploaded to R2 through the API), tags
 - Question and answer editor
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
+- Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown
+  by the editor and enforced by the API. A draft may be incomplete
 
 ### Discovery
 - Homepage with trending
 - Explore by tag/category
-- Full-text search (Postgres `to_tsvector`)
+- Search on title and description (a `LIKE` filter in D1)
 - Public creator profiles
 
 ### Gamification (simplified)
-- Automatic XP and levels (Postgres trigger)
+- Automatic XP and levels, worked out by the API on each play
 - Daily streak
 - Weekly and all-time leaderboard
 - Simple achievements for usage, XP, streak, creation and likes received
@@ -42,7 +44,7 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)
-- Premium through Stripe (removes ads, badge, advanced stats)
+- Premium through Stripe (removes ads, badge, advanced stats). Off sale since 2026-12-22: only the badge exists
 
 ## Out of Scope for v2.0
 
@@ -64,7 +66,7 @@ Do not implement without explicit approval:
 1. **Organic discovery**: Google → quiz page (/quiz/[slug]) → plays → shares the result
 2. **Creation**: logged in → /quiz/new → editor → preview → publishes
 3. **Engagement**: logged in → plays → earns XP → climbs the leaderboard → comes back tomorrow to keep the streak
-4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active
+4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active. Not possible today: Premium is off sale
 
 ## Product Decisions
 

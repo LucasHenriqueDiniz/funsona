@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AchievementBadges from "@/components/profile/AchievementBadges";
+import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
 import { publicCount } from "@/lib/public-count";
 
 export type ProfileQuiz = {
@@ -9,8 +10,11 @@ export type ProfileQuiz = {
   description?: string;
   cover_url?: string;
   type: string;
+  status?: string;
   likes_count: number;
   attempts_count: number;
+  /** What keeps a published quiz from playing right. Only the author's own list has it. */
+  problems?: string[];
 };
 
 type Props = {
@@ -29,7 +33,8 @@ const tabs = [
 export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false }: Props) {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
 
-  const renderQuizCard = (quiz: ProfileQuiz) => {
+  const renderQuizCard = (quiz: ProfileQuiz, isOwn = false) => {
+    const problems = quiz.problems ?? [];
     const isHot = quiz.likes_count > 50 || quiz.attempts_count > 100;
 
     return (
@@ -89,6 +94,31 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
             </div>
           </div>
         </a>
+        {isOwn && problems.length > 0 && (
+          <div className="border-t border-[var(--color-border)] px-5 py-3 text-sm">
+            <p className="font-black text-amber-700 dark:text-amber-400">Precisa de correção</p>
+            <ul className="mt-1 text-[var(--color-text-secondary)]">
+              {problems.slice(0, 2).map((problem) => (
+                <li key={problem}>{problem}</li>
+              ))}
+              {problems.length > 2 && <li>E mais {problems.length - 2}.</li>}
+            </ul>
+          </div>
+        )}
+        {isOwn && (
+          <div className="flex justify-end gap-1 border-t border-[var(--color-border)] px-5 py-3">
+            {quiz.status === "PUBLISHED" && (
+              <a
+                href={`/quiz/${quiz.slug}/edit`}
+                aria-label={`Editar o quiz ${quiz.title}`}
+                className="rounded-lg px-3 py-2 text-xs font-bold text-brand-500 transition hover:bg-brand-500/10"
+              >
+                Editar
+              </a>
+            )}
+            <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
+          </div>
+        )}
       </article>
     );
   };
@@ -123,7 +153,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
           {createdQuizzes.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {createdQuizzes.map((quiz) => (
-                renderQuizCard(quiz)
+                renderQuizCard(quiz, isOwnProfile)
               ))}
             </div>
           ) : (

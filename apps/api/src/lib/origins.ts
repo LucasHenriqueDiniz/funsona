@@ -5,7 +5,7 @@
 // `authorizedParties` wasn't passed at all — meaning a token minted for any
 // other app on the same Clerk instance was accepted.
 
-const PROD_HOSTS = new Set(["funsona.com", "www.funsona.com", "api.funsona.com", "funsona-v2.pages.dev"]);
+const PROD_HOSTS = new Set(["funsona.com", "www.funsona.com", "api.funsona.com"]);
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://localhost:3000"];
 
@@ -20,19 +20,15 @@ export function isAllowedOrigin(origin: string, environment: string): boolean {
 
   try {
     const { hostname } = new URL(origin);
-    return (
-      PROD_HOSTS.has(hostname) ||
-      hostname.endsWith(".funsona.com") ||
-      hostname.endsWith(".funsona-v2.pages.dev")
-    );
+    return PROD_HOSTS.has(hostname) || hostname.endsWith(".funsona.com");
   } catch {
     return false;
   }
 }
 
-// Clerk matches `authorizedParties` as exact strings — no wildcards — so a
-// preview deploy's unpredictable hostname can't be listed up front. Admit the
-// request's own Origin only when it passes the same allowlist CORS uses.
+// Clerk matches `authorizedParties` as exact strings — no wildcards — so the
+// subdomains of funsona.com can't be listed up front. Admit the request's own
+// Origin only when it passes the same allowlist CORS uses.
 export function authorizedPartiesFor(origin: string | undefined, environment: string): string[] {
   const parties = baseOrigins(environment);
   if (origin && isAllowedOrigin(origin, environment) && !parties.includes(origin)) {

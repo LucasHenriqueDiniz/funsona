@@ -234,6 +234,24 @@ export function getExploreCategoryUrl(slug: string) {
   return `/explore/${slug}`;
 }
 
+/** Quizzes on one page of the catalogue. */
+export const EXPLORE_PAGE_SIZE = 24;
+
+/**
+ * The canonical of a view of /explore. Sort, tag and search show the same catalogue in another
+ * order or in part, so they share /explore; a tag that is a category shows that category's own
+ * page. A later page lists other quizzes and keeps its number, up to the last one there is.
+ */
+export function getExploreCanonical(
+  { tag, sort, search, page }: { tag?: string | null; sort?: string; search?: string; page: number },
+  quizCount: number
+) {
+  const category = getExploreCategoryFromAnySlug(tag);
+  if (category) return getExploreCategoryUrl(category.slug);
+  const isPlain = !tag && !sort && !search;
+  return isPlain && page > 1 && page <= Math.ceil(quizCount / EXPLORE_PAGE_SIZE) ? `/explore?page=${page}` : "/explore";
+}
+
 export function getCategoryText(category: ExploreCategory, locale?: string | null) {
   const key = (locale || "pt") as ExploreLocale;
   return category.text[key] || category.text.pt;

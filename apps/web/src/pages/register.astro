@@ -1,12 +1,13 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import RegisterForm from "@/components/auth/RegisterForm";
+import { keepRedirect } from "@/lib/after-login";
 import { collageCovers } from "@/lib/collage-covers";
 
 const quizImages = collageCovers;
 ---
 
-<Layout title="Criar conta | FunSona" description="Crie sua conta FunSona gratuitamente e comece a jogar e criar quizzes." hideNav={true} hideFooter={true}>
+<Layout canonical="/register" title="Criar conta | FunSona" description="Crie sua conta FunSona gratuitamente e comece a jogar e criar quizzes." hideNav={true} hideFooter={true}>
   <div class="min-h-screen flex bg-[var(--color-surface)]">
     <!-- Left side - Form -->
     <div class="relative w-full lg:w-1/2 xl:w-[45%] flex items-center justify-center px-6 py-12 bg-[var(--color-surface)] overflow-hidden">
@@ -34,7 +35,7 @@ const quizImages = collageCovers;
           <div class="mt-8 text-center">
             <p class="text-sm text-[var(--color-text-secondary)]">
               Já tem uma conta?{" "}
-              <a href="/login" class="font-bold text-brand-500 hover:text-brand-400 transition hover:underline">
+              <a href={keepRedirect("/login", Astro.url.search)} class="font-bold text-brand-500 hover:text-brand-400 transition hover:underline">
                 Entrar
               </a>
             </p>

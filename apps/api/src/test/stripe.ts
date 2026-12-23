@@ -1,0 +1,96 @@
+import Stripe from "stripe";
+
+type Subscription = { id: string; customer: string; status: string; metadata: Record<string, string> };
+type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string };
+
+/** Stripe in memory: the calls this API makes, answered the way api.stripe.com answers them. Give `fetch` to
+ *  `vi.stubGlobal`, and change `subscriptions` and `sessions` to say what happened over there. */
+export function fakeStripe() {
+  const subscriptions: Subscription[] = [];
+  /** Newest first, as Stripe lists them. */
+  const sessions: Session[] = [];
+  const customers: { id: string; email: string | null }[] = [];
+  /** Ids of customers deleted in Stripe's dashboard. */
+  const deletedCustomers = new Set<string>();
+  /** Every request that changed something, in order: "DELETE /v1/subscriptions/sub_1". */
+  const writes: string[] = [];
+  const answers = new Map<string, unknown>();
+
+  const list = (data: unknown[]) => ({ object: "list", data, has_more: false });
+
+  function answer(method: string, url: URL, form: URLSearchParams): unknown {
+    const [, , resource, ...path] = url.pathname.split("/");
+    const customer = url.searchParams.get("customer");
+    if (customer && deletedCustomers.has(customer)) return undefined;
+
+    if (resource === "customers") {
+      if (method === "GET") return deletedCustomers.has(path[0]) ? { id: path[0], deleted: true } : customers.find((c) => c.id === path[0]);
+      customers.push({ id: `cus_${customers.length + 1}`, email: form.get("email") });
+      return customers.at(-1);
+    }
+    if (resource === "subscriptions") {
+      if (path[0] === "search") {
+        const userId = url.searchParams.get("query")?.match(/^metadata\['user_id'\]:'(.+)'$/)?.[1];
+        return list(subscriptions.filter((s) => s.metadata.user_id === userId));
+      }
+      if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled"));
+      const found = subscriptions.find((s) => s.id === path[0]);
+      if (found && method === "DELETE") found.status = "canceled";
+      return found && { object: "subscription", created: 1766000000, current_period_end: 1768600000, canceled_at: null, ...found };
+    }
+    if (resource === "checkout") {
+      const [, id, action] = path;
+      if (action === "expire") {
+        const session = sessions.find((s) => s.id === id);
+        if (session) session.status = "expired";
+        return session;
+      }
+      if (method === "GET") {
+        const status = url.searchParams.get("status");
+        return list(sessions.filter((s) => s.customer === customer && (!status || s.status === status)));
+      }
+      const next = `cs_${sessions.length + 1}`;
+      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}` });
+      return sessions[0];
+    }
+    return undefined;
+  }
+
+  return {
+    subscriptions,
+    sessions,
+    customers,
+    deletedCustomers,
+    writes,
+    /** Every call fails while this is true. */
+    down: false,
+
+    async fetch(input: string | URL | Request, init?: RequestInit): Promise<Response> {
+      const request = new Request(input, init);
+      const url = new URL(request.url);
+      if (url.hostname !== "api.stripe.com") throw new Error(`Unexpected request to ${url.origin}`);
+      if (this.down) return Response.json({ error: { type: "api_error", message: "Stripe is down" } }, { status: 500 });
+
+      // A repeated idempotency key gets the first answer again.
+      const key = request.headers.get("Idempotency-Key") ?? crypto.randomUUID();
+      const form = new URLSearchParams(await request.text());
+      if (!answers.has(key)) {
+        if (request.method !== "GET") writes.push(`${request.method} ${url.pathname}`);
+        answers.set(key, answer(request.method, url, form));
+      }
+      const body = answers.get(key);
+      return body
+        ? Response.json(body)
+        : Response.json({ error: { type: "invalid_request_error", code: "resource_missing", message: "No such object" } }, { status: 404 });
+    },
+  };
+}
+
+/** The headers and body of a webhook signed with `secret`. */
+export function stripeEvent(secret: string, type: string, object: Record<string, unknown>) {
+  const body = JSON.stringify({ id: `evt_${crypto.randomUUID()}`, object: "event", type, data: { object } });
+  return {
+    body,
+    headers: { "stripe-signature": new Stripe("sk_test_fake").webhooks.generateTestHeaderString({ payload: body, secret }) },
+  };
+}

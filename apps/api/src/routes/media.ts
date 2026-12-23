@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
+import { writeLimit } from "../lib/write-limit.js";
 
 const mediaApp = new Hono<Env>();
 
@@ -78,6 +79,9 @@ mediaApp.post("/quiz-images/upload", authMiddleware, requireAuth, async (c) => {
   if (fileRaw.size > MAX_MEDIA_BYTES) {
     return c.json({ success: false, error: "File too large" }, 400);
   }
+
+  const limited = await writeLimit(c, "image");
+  if (limited) return limited;
 
   const objectPath = `${userId}/${Date.now()}-${crypto.randomUUID()}.${extFor(fileRaw.type)}`;
   const fileBuffer = await fileRaw.arrayBuffer();

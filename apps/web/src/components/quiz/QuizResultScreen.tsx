@@ -1,11 +1,14 @@
+import { useEffect, useState, type Ref } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import QuizGridLoader from "./QuizGridLoader";
 
 interface QuizResultScreenProps {
+  titleRef: Ref<HTMLHeadingElement>;
   title: string;
   description?: string;
   imageUrl?: string;
-  xpGained?: number;
+  /** What the API saved. 0 until it answers, for a visitor and for a quiz played before, and then nothing shows. */
+  xpGained: number;
   quizType?: "TRIVIA" | "PERSONALITY";
   resultValue?: string;
   quizId?: string;
@@ -19,6 +22,7 @@ interface QuizResultScreenProps {
 }
 
 export default function QuizResultScreen({
+  titleRef,
   title,
   description,
   imageUrl,
@@ -33,6 +37,16 @@ export default function QuizResultScreen({
   onBackToQuiz,
 }: QuizResultScreenProps) {
   const isTriviaResult = quizType === "TRIVIA";
+
+  // The result takes the place of the button under the finger, and the second tap of a double tap would land on
+  // "Jogar Novamente".
+  const [tappable, setTappable] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setTappable(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const [relatedLoaded, setRelatedLoaded] = useState(false);
 
   // "3/5" -> { correct: 3, total: 5, pct: 60 }
   const scoreMatch = isTriviaResult ? resultValue?.match(/^(\d+)\/(\d+)$/) : null;
@@ -49,14 +63,26 @@ export default function QuizResultScreen({
     // toggle, but QuizGridLoader's card colors are driven by theme CSS vars
     // that default to light — force dark scope here so the related-quizzes
     // cards match this page instead of the user's global theme.
-    <div data-theme="dark" className="mx-auto w-full max-w-2xl">
+    <div data-theme="dark" className={`mx-auto w-full max-w-2xl ${tappable ? "" : "pointer-events-none"}`}>
       <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-10">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-sm">
-            <div className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
-            <span className="text-xs font-black uppercase tracking-widest text-white/50">
-              {isTriviaResult ? "Quiz Concluído" : "Seu Resultado"}
-            </span>
+          {/* The XP comes from the API, after the result. In this row it does not push the buttons down when it
+              arrives. */}
+          <div className="mb-6 flex items-center justify-center gap-1.5 whitespace-nowrap sm:gap-2" role="status">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-2 backdrop-blur-sm sm:px-4">
+              <div className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" />
+              <span className="text-[11px] font-black uppercase tracking-wide text-white/50 sm:text-xs sm:tracking-widest">
+                {isTriviaResult ? "Quiz Concluído" : "Seu Resultado"}
+              </span>
+            </div>
+            {xpGained > 0 && (
+              <div className="inline-flex items-center gap-1 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2.5 py-2 sm:px-3">
+                <svg className="h-4 w-4 text-cyan-300" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <span className="text-xs font-black text-cyan-300">+{xpGained} XP</span>
+              </div>
+            )}
           </div>
 
           {imageUrl ? (
@@ -98,7 +124,11 @@ export default function QuizResultScreen({
             </div>
           ) : null}
 
-          <h1 className="mb-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+          <h1
+            ref={titleRef}
+            tabIndex={-1}
+            className="mb-3 text-3xl font-black leading-tight tracking-tight text-white outline-none sm:text-4xl"
+          >
             {title}
           </h1>
 
@@ -106,15 +136,6 @@ export default function QuizResultScreen({
             <p className="mb-6 max-w-md whitespace-pre-line text-sm leading-relaxed text-white/65 sm:text-base">
               {description}
             </p>
-          )}
-
-          {xpGained !== undefined && (
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2">
-              <svg className="h-4 w-4 text-cyan-300" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              <span className="text-sm font-black text-cyan-300">+{xpGained} XP conquistados</span>
-            </div>
           )}
 
           <div className="mb-5 flex w-full flex-col gap-3 sm:flex-row">
@@ -148,12 +169,6 @@ export default function QuizResultScreen({
             Voltar ao quiz
           </button>
         </div>
-
-        {adsEligible && (
-          <div className="mt-8 border-t border-white/10 pt-6">
-            <AdSlot slot="quiz-result" />
-          </div>
-        )}
       </div>
 
       <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-8">
@@ -163,8 +178,16 @@ export default function QuizResultScreen({
           limit={3}
           excludeId={quizId}
           emptyMessage="Nenhum quiz relacionado encontrado."
+          onLoaded={() => setRelatedLoaded(true)}
         />
       </div>
+
+      {adsEligible && relatedLoaded && (
+        // Google asks for 150 px between an ad and what people press, against accidental clicks. This margin plus the
+        // padding of the block above keeps it, whether that block ends in a quiz, in "Tentar novamente" or in no quiz.
+        // The ad waits for that block to load, or it would jump up when three placeholders give way to one line.
+        <AdSlot slot="quiz-result" className="mt-32" />
+      )}
     </div>
   );
 }
