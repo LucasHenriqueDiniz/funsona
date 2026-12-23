@@ -1,7 +1,9 @@
 ---
+import Icon from "@/components/ui/Icon";
+import { medalPicture } from "@/lib/picture";
 import type { LandingOutcome } from "@/lib/quiz-landing";
 
-// One closed <details> per outcome, the title in the summary and the full text inside. The text
+// The cast: one closed <details> per outcome, the picture and the title in the summary and the full text inside. The text
 // is in the server HTML, which is what Search indexes and what the AdSense review reads; what the
 // reader sees before playing is the list of titles. See
 // docs/research/2026-10-20-folded-content-indexing.
@@ -20,23 +22,26 @@ const paragraphs = (text: string) =>
 ---
 
 {outcomes.length > 0 && (
-  <section class={`rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8 ${className}`}>
-    <h2 class="text-xl font-black text-[var(--color-text-primary)]">
+  <section class={className}>
+    <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">
       Os {outcomes.length} resultados possíveis
     </h2>
-    <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+    <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
       Abra um resultado para ler o perfil. O seu aparece no fim do quiz.
     </p>
 
     <div class="mt-4">
       {outcomes.map((outcome) => (
-        <details class="group border-t border-[var(--color-border)] last:border-b">
-          <summary class="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between gap-4 py-3 font-black text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden">
-            {outcome.title}
-            <svg class="h-[18px] w-[18px] shrink-0 text-[var(--color-text-muted)] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <details class="fold cast">
+          <summary>
+            {outcome.imageUrl
+              ? <img class="emblem" src={medalPicture(outcome.imageUrl, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
+              : <span class="grid place-items-center text-[var(--tint)]"><Icon name="star" className="h-9 w-9" /></span>}
+            <span class="title">{outcome.title}</span>
+            <Icon name="down" className="h-6 w-6" />
           </summary>
           {outcome.description && (
-            <div class="space-y-3 pb-5 text-[var(--color-text-secondary)]">
+            <div class="reading cast-text">
               {paragraphs(outcome.description).map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
@@ -47,3 +52,48 @@ const paragraphs = (text: string) =>
     </div>
   </section>
 )}
+
+<style>
+  .cast > summary {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1.1rem;
+    padding-block: 0.4rem;
+  }
+  .cast img,
+  .cast summary > span:first-child {
+    width: 5rem;
+    height: 5rem;
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+  .cast .title {
+    font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+    transition: color 0.16s;
+  }
+  .cast > summary:hover .title {
+    color: var(--tint);
+  }
+  .cast-text {
+    display: grid;
+    gap: 0.9rem;
+    padding-bottom: 1.6rem;
+  }
+  @media (width >= 48rem) {
+    .cast > summary {
+      grid-template-columns: 7rem 1fr auto;
+    }
+    .cast img,
+    .cast summary > span:first-child {
+      width: 7rem;
+      height: 7rem;
+    }
+    .cast-text {
+      padding-left: 8.1rem;
+    }
+  }
+  @media (hover: hover) {
+    .cast > summary:hover img {
+      transform: scale(1.08);
+    }
+  }
+</style>

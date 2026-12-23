@@ -4,13 +4,12 @@ import hues from "./cover-hues.json";
 // uploaded is asked for as it is.
 const EDITORIAL = "/media/quiz-images/editorial/";
 
-/** 240 and 640 for an outcome (a square), 640 and 1280 for a cover. */
-export function picture(url: string, width: 240 | 640 | 1280): string;
-export function picture(url: string | null | undefined, width: 240 | 640 | 1280): string | undefined;
-export function picture(url: string | null | undefined, width: 240 | 640 | 1280): string | undefined {
-  if (!url) return undefined;
-  return url.includes(EDITORIAL) ? url.replace(/\.\w+$/, `.w${width}.webp`) : url;
-}
+const copy = (url: string, name: string) => (url.includes(EDITORIAL) ? url.replace(/\.\w+$/, `.${name}.webp`) : url);
+
+export const coverPicture = (url: string, width: 640 | 1280) => copy(url, `w${width}`);
+
+/** An outcome, cut so that the medal in it fills a round frame. */
+export const medalPicture = (url: string, width: 240 | 640) => copy(url, `m${width}`);
 
 /** Violet, for a quiz with no cover or a cover somebody uploaded. */
 const DEFAULT_HUE = 285;

@@ -5,7 +5,10 @@
 // copies to a local folder and, with --upload, adds them to R2 next to the originals:
 //
 //   cover-<hash>.webp      -> cover-<hash>.w640.webp, cover-<hash>.w1280.webp
-//   outcome-0-<hash>.webp  -> outcome-0-<hash>.w240.webp, outcome-0-<hash>.w640.webp
+//   outcome-0-<hash>.webp  -> outcome-0-<hash>.m240.webp, outcome-0-<hash>.m640.webp
+//
+// An outcome is a round medal drawn on black, a little inside its square. The "m" copies cut 4% of each side, so
+// the medal reaches the edge and a round crop shows no black ring.
 //
 // Nothing is replaced or deleted: the keys are new, and apps/web/src/lib/picture.ts asks for them only for
 // pictures under quiz-images/editorial/. To undo, delete the keys listed in <folder>/uploaded.txt.
@@ -14,6 +17,7 @@
 //   node scripts/media/make-variants.mjs <folder> [--upload]
 import { execFile } from "node:child_process";
 import { appendFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -23,7 +27,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const API = "https://api.funsona.com/api";
 const EDITORIAL = "/media/quiz-images/editorial/";
 const BUCKET = "funsona-quiz-images";
-const SIZES = { cover: [[640, 70], [1280, 68]], outcome: [[240, 74], [640, 78]] };
+const COPIES = {
+  cover: [{ name: "w640", width: 640, quality: 70 }, { name: "w1280", width: 1280, quality: 68 }],
+  outcome: [{ name: "m240", width: 240, quality: 74 }, { name: "m640", width: 640, quality: 78 }],
+};
+const MEDAL_TRIM = 0.04;
 
 const [folder, ...flags] = process.argv.slice(2);
 if (!folder) throw new Error("Say where to write the copies: make-variants.mjs <folder> [--upload]");
@@ -83,14 +91,21 @@ for (const quiz of quizzes) {
 
 const hues = {};
 const made = [];
-await inParallel(pictures.values(), 6, async ({ url, kind, key }) => {
+await inParallel(pictures.values(), 3, async ({ url, kind, key }) => {
   const original = join(folder, key);
   await mkdir(dirname(original), { recursive: true });
   if (!(await exists(original))) await writeFile(original, Buffer.from(await (await fetch(url)).arrayBuffer()));
-  for (const [width, quality] of SIZES[kind]) {
-    const copy = original.replace(/\.\w+$/, `.w${width}.webp`);
-    if (!(await exists(copy))) await run("cwebp", ["-quiet", "-m", "6", "-q", String(quality), "-resize", String(width), "0", original, "-o", copy]);
-    made.push({ copy, key: key.replace(/\.\w+$/, `.w${width}.webp`) });
+  for (const { name, width, quality } of COPIES[kind]) {
+    const named = (path) => path.replace(/\.\w+$/, `.${name}.webp`);
+    const copy = named(original);
+    if (!(await exists(copy))) {
+      const { stdout } = await run("magick", ["identify", "-format", "%w", original]);
+      const trim = Math.round(Number(stdout) * MEDAL_TRIM);
+      const side = String(Number(stdout) - 2 * trim);
+      const crop = kind === "outcome" ? ["-crop", String(trim), String(trim), side, side] : [];
+      await run("cwebp", ["-quiet", "-q", String(quality), ...crop, "-resize", String(width), "0", original, "-o", copy]);
+    }
+    made.push({ copy, key: named(key) });
   }
   if (kind === "cover") hues[key.split("/").at(-1).replace(/^cover-|\.\w+$/g, "")] = await hueOf(original);
 });
@@ -104,10 +119,12 @@ console.log(`${quizzes.length} quizzes, ${pictures.size} pictures, ${made.length
 if (upload) {
   const log = join(folder, "uploaded.txt");
   const done = new Set((await readFile(log, "utf8").catch(() => "")).split("\n"));
-  await inParallel(made.filter(({ key }) => !done.has(key)), 6, async ({ copy, key }) => {
-    await run("pnpm", ["--filter", "@funsona/api", "exec", "wrangler", "r2", "object", "put", `${BUCKET}/${key}`,
-      "--file", copy, "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: root });
-    await appendFile(log, `${key}\n`);
-  });
+  const waiting = made.filter(({ key }) => !done.has(key));
+  // One wrangler for the whole list. The repo's wrangler 3 sends one object per process, which stalled the machine.
+  const list = join(folder, "upload.json");
+  await writeFile(list, JSON.stringify(waiting.map(({ copy, key }) => ({ key, file: copy }))));
+  await run("pnpm", ["dlx", "wrangler@4", "r2", "bulk", "put", BUCKET, "--filename", list, "--remote", "--concurrency", "6",
+    "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: tmpdir(), maxBuffer: 1e8 });
+  await appendFile(log, waiting.map(({ key }) => `${key}\n`).join(""));
   console.log(`uploaded, listed in ${log}`);
 }
