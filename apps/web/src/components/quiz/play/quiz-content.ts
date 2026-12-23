@@ -58,6 +58,12 @@ export interface Question {
   options: Option[];
 }
 
+/** Somebody the person can turn out to be. */
+export interface CastMember {
+  title: string;
+  imageUrl?: string;
+}
+
 /** A possible result, and how many points the answers gave it. */
 export interface Affinity {
   key: string;
@@ -110,6 +116,9 @@ export function questionsOf(quiz: QuizPayload): Question[] {
 export function outcomePictures(quiz: Pick<QuizPayload, "content">): string[] {
   return (quiz?.content?.outcomes || []).map(pictureOf).filter((url): url is string => Boolean(url));
 }
+
+export const castOf = (quiz: Pick<QuizPayload, "content">): CastMember[] =>
+  (quiz?.content?.outcomes || []).flatMap((outcome) => (outcome.title ? [{ title: outcome.title, imageUrl: pictureOf(outcome) }] : []));
 
 const chosen = (question: RawQuestion, answers: Answers) =>
   optionsOf(question).find((option) => option.id === answers[question.id]);

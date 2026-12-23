@@ -61,6 +61,12 @@
   --color-border-subtle: #1b1f42;
 }
 
+/* Typed, so that it can move from one size to another instead of jumping. */
+@property --medal {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 80px;
+}
 :root {
   --hue: 280;
   /* The ground of the page itself, for a block with a hue of its own that has to melt into it. */
@@ -353,6 +359,251 @@ h6 {
   translate: 0 -50%;
 }
 
+/* The box where people write, and who is asking. Without an account it is loud: the whole box takes the light of the
+   quiz, the way the call to create a quiz does. */
+.ask {
+  --face: 5.5rem;
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin-top: calc(var(--face) * 0.5 + 1rem);
+  border-radius: 1.5rem;
+  background: var(--box);
+  padding: 0 1rem 1rem;
+}
+.ask[data-loud] {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.ask-face,
+.ask-cast {
+  margin-top: calc(var(--face) * -0.5);
+}
+.ask-face {
+  width: calc(var(--face) * 1.35);
+  height: calc(var(--face) * 1.35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--ground);
+}
+/* The cast looks over the edge of the box. */
+.ask-cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0;
+}
+.ask-cast button {
+  min-width: 3.1rem;
+  max-width: var(--face);
+  flex: 1 1 0;
+  aspect-ratio: 1;
+  margin-inline: -0.15rem;
+  border-radius: 50%;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.ask-cast img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--ground);
+}
+.ask-cast [aria-pressed="true"] {
+  z-index: 1;
+  transform: translateY(-14%) scale(1.3);
+}
+.ask-cast [aria-pressed="true"] img {
+  box-shadow: 0 0 0 4px white;
+}
+@media (hover: hover) {
+  .ask-cast button:hover:not([aria-pressed="true"]) {
+    z-index: 1;
+    transform: translateY(-14%);
+  }
+}
+.ask-words {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+.ask-words .title {
+  font-size: clamp(2.2rem, 8.6vw, 3.4rem);
+}
+.ask-name {
+  border-radius: 0.6rem;
+  background: var(--tint-ink);
+  padding: 0.3rem 0.75rem;
+  color: white;
+  font-weight: 750;
+}
+.ask-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ask-replies button {
+  min-height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 1.4rem 1.4rem 1.4rem 0.3rem;
+  padding-inline: 1.1rem;
+  font-weight: 700;
+  transition: background-color 0.16s, color 0.16s;
+}
+.ask-replies button:hover {
+  background: var(--tint-ink);
+  color: white;
+}
+.ask-field {
+  border-radius: 1.1rem;
+  background: var(--ground);
+  color: white;
+}
+.ask-field:focus-within {
+  box-shadow: 0 0 0 3px white;
+}
+.ask-field textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  background: none;
+  padding: 1rem 1.15rem 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  outline: none;
+  field-sizing: content;
+  min-height: 4rem;
+}
+.ask-field textarea::placeholder {
+  color: var(--color-text-muted);
+}
+.ask-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.6rem 0.6rem 1.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.ask-send .btn {
+  margin-left: auto;
+}
+@media (width >= 48rem) {
+  .ask {
+    --face: 7rem;
+    padding: 0 1.75rem 1.75rem;
+  }
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.field-head label {
+  font-weight: 700;
+}
+.field-head span,
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.field-hint {
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--ground);
+  padding: 0.7rem 1rem;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.16s;
+}
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.85;
+}
+.input:hover:not(:disabled) {
+  border-color: oklch(0.5 0.08 var(--hue));
+}
+.input:focus {
+  border-color: var(--tint);
+}
+.input:disabled,
+fieldset:disabled .input {
+  opacity: 0.55;
+}
+/* A browser paints what it fills in with a colour of its own. */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 10rem var(--box-hover);
+}
+.input-code {
+  min-height: 4.75rem;
+  padding-left: 0.5em;
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding: 0.8rem 1rem;
+  line-height: 1.45;
+}
+.note-bad {
+  background: oklch(0.3 0.09 15);
+  color: oklch(0.94 0.04 15);
+}
+.note a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link {
+  color: var(--tint);
+  font-weight: 700;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.16s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.spin {
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note {
+    animation: rise 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
 /* ── Posters ────────────────────────────────────────────────────────────── */
 .poster {
   position: relative;
@@ -535,7 +786,11 @@ h6 {
 .fold[open] > summary svg:last-child {
   transform: rotate(180deg);
 }
-.fold > p {
+.fold-body {
+  display: flow-root;
+  overflow: clip;
+}
+.fold-body > p {
   max-width: 65ch;
   padding-bottom: 1.4rem;
   color: var(--color-text-secondary);
@@ -620,7 +875,34 @@ h6 {
   max-width: none;
   height: 126%;
   min-width: 118%;
-  transform: translate(calc(var(--at, 0.5) * (100cqw - 100%)), calc(var(--up, 0.5) * (100cqh - 100%)));
+  transform: translate(
+      calc(var(--at, 0.5) * (100cqw - 100%) + var(--px, 0) * -0.6%),
+      calc(var(--up, 0.5) * (100cqh - 100%) + var(--py, 0) * -0.6%)
+    )
+    scale(1.02);
+}
+/* The light of the quiz, where the camera looks. It grows with every answer. */
+.scene-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 50% at calc(80% - 60% * var(--at)) 38%, oklch(0.8 0.15 var(--hue) / 0.55), transparent);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.25 + var(--lit) * 0.75);
+  transition: opacity 0.8s;
+}
+/* Nearer than everything: specks out of focus, that cross the screen faster than the place behind them. */
+.scene-near {
+  position: absolute;
+  inset: 0 -45%;
+  background-image:
+    radial-gradient(circle at 12% 30%, oklch(0.86 0.12 var(--hue) / 0.34) 0 1.1rem, transparent 1.5rem),
+    radial-gradient(circle at 27% 58%, oklch(0.86 0.12 var(--hue) / 0.22) 0 2.1rem, transparent 2.6rem),
+    radial-gradient(circle at 44% 22%, oklch(0.86 0.12 var(--hue) / 0.26) 0 0.7rem, transparent 1rem),
+    radial-gradient(circle at 58% 46%, oklch(0.86 0.12 var(--hue) / 0.2) 0 1.5rem, transparent 2rem),
+    radial-gradient(circle at 74% 18%, oklch(0.86 0.12 var(--hue) / 0.28) 0 1.9rem, transparent 2.4rem),
+    radial-gradient(circle at 88% 52%, oklch(0.86 0.12 var(--hue) / 0.3) 0 0.9rem, transparent 1.2rem);
+  opacity: calc(0.15 + var(--lit) * 0.7);
+  transform: translate(calc((0.5 - var(--at)) * 55cqw + var(--px, 0) * -1.6rem), calc(var(--py, 0) * -1rem));
 }
 .stage-shade {
   position: absolute;
@@ -653,12 +935,170 @@ h6 {
     white-space: nowrap;
   }
 }
+.stage-flash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(45% 70% at calc(var(--from) * 100%) 90%, oklch(0.85 0.14 var(--hue) / 0.5), transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* ── The cast ───────────────────────────────────────────────────────────── */
+/* Everybody the person can turn out to be stands in an arch between the top of the scene and the question, in whatever
+   room there is. --t goes from -1 to 1 along the arch, --a is the place in the ring at the end. */
+.cast-room {
+  --m: clamp(2.5rem, min(56cqh, 88cqw / (var(--n) * 0.82)), 7.5rem);
+  --half: min((100cqw - var(--m)) / 2 - 1rem, var(--m) * 0.62 * (var(--n) - 1));
+  position: relative;
+  flex: 1;
+  min-height: 6.5rem;
+  container-type: size;
+  pointer-events: none;
+}
+.cast-member {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--m);
+  height: var(--m);
+  margin: calc(var(--m) / -2);
+  transform: translate(calc(var(--t) * var(--half) + var(--px, 0) * 0.5rem), calc((var(--t) * var(--t) - 0.45) * 24cqh + var(--py, 0) * 0.3rem));
+}
+.cast-idle,
+.cast-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cast-face {
+  position: relative;
+}
+.cast-face img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px oklch(0.8 0.12 var(--hue) / 0.35), 0 0.5rem 1.2rem oklch(0.1 0.04 var(--hue) / 0.6);
+}
+/* The dark they come out of. */
+.cast-face::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: oklch(0.14 0.05 var(--hue));
+  content: "";
+  opacity: calc(0.62 - var(--lit) * 0.55);
+  transition: opacity 0.8s;
+}
+[data-ring] .cast-member {
+  --r: min(37cqw, 33cqh);
+  transform: translate(calc(cos(var(--a)) * var(--r)), calc(sin(var(--a)) * var(--r))) scale(var(--big, 1));
+}
+[data-ring] .cast-face::after {
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+[data-ring] [data-on] .cast-face::after {
+  opacity: 0;
+  transition-duration: 0.04s;
+}
+[data-ring] [data-on] .cast-face img {
+  box-shadow: 0 0 0 4px var(--tint), 0 0 2.5rem 0.4rem oklch(0.8 0.15 var(--hue) / 0.7);
+}
+[data-ring="turning"] [data-on] {
+  --big: 1.16;
+}
+[data-ring="won"] .cast-member:not([data-on]) {
+  opacity: 0;
+}
+[data-ring="won"] [data-on] {
+  --r: 0px;
+  --big: calc(min(62cqw, 46cqh, 20rem) / var(--m));
+  z-index: 1;
+}
+.stage[data-reveal] .stage-shade {
+  background: oklch(0.13 0.035 var(--hue) / 0.72);
+}
+.stage[data-reveal] .stage-top {
+  visibility: hidden;
+}
+.reveal-talk {
+  padding: 0 1rem 9svh;
+  text-align: center;
+  /* Brings the page to its top, wherever it was. */
+  scroll-margin-top: 100svh;
+}
+.reveal-talk h2 {
+  font-size: clamp(2.8rem, 9vw, 5rem);
+}
+@supports not (width: calc(1rem / 1px * 1px)) {
+  [data-ring="won"] [data-on] {
+    --big: 2.4;
+  }
+}
+
 .stage-talk {
   display: grid;
   gap: 0.75rem;
-  margin-top: auto;
-  padding: 8rem 0.75rem 1rem;
+  padding: 1.1rem 0.75rem 1rem;
   scroll-margin-top: 4rem;
+}
+/* What the person answered before, on their side of the conversation. */
+.said {
+  display: flex;
+  width: fit-content;
+  max-width: 88%;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem auto;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: oklch(0.24 0.05 var(--hue) / 0.92);
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.said b {
+  color: var(--tint);
+}
+.said > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A short screen keeps the room for the question. */
+@media (height < 46rem) and (width < 64rem) {
+  .said {
+    display: none;
+  }
+}
+.stage-controls {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.stage-keys {
+  display: none;
+  color: var(--color-text-secondary);
+}
+.stage-keys kbd {
+  display: inline-grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  margin-right: 0.2rem;
+  border-radius: 0.4rem;
+  background: var(--box-hover);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) and (width >= 64rem) {
+  .stage-keys {
+    display: block;
+  }
 }
 .question {
   padding: 1.75rem 1.25rem 1.35rem;
@@ -691,6 +1131,7 @@ h6 {
   grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
 }
 .choice {
+  position: relative;
   display: flex;
   min-height: 3.75rem;
   align-items: center;
@@ -743,6 +1184,20 @@ h6 {
 .choice-picture .choice-label {
   padding: 0.85rem 1rem;
 }
+/* The answer throws sparks up into the scene. */
+.sparks {
+  position: absolute;
+  left: 1.8rem;
+  top: 50%;
+}
+.sparks i {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tint-strong);
+  opacity: 0;
+}
 .stage-talk[data-leaving] h2,
 .stage-talk[data-leaving] .choice {
   opacity: 0;
@@ -762,6 +1217,33 @@ h6 {
   .stage .scene > img {
     transition: transform 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
+  .scene-near {
+    transition: transform 1.7s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.8s;
+  }
+  .cast-member {
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.35s;
+  }
+  [data-ring="turning"] .cast-member {
+    transition-duration: 0.55s;
+  }
+  [data-ring="turning"] .cast-member[data-on] {
+    transition-duration: 0.12s;
+  }
+  .cast-idle {
+    animation: cast-idle 4.6s calc(var(--i) * -0.83s) ease-in-out infinite alternate;
+  }
+  .stage-flash {
+    animation: stage-flash 0.7s ease-out;
+  }
+  .sparks i {
+    animation: spark 0.55s calc(var(--s) * 12ms) cubic-bezier(0.1, 0.8, 0.4, 1);
+  }
+  .said {
+    animation: said 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .reveal-talk h2 {
+    animation: rise 0.5s 0.4s backwards;
+  }
   /* The question is said, word by word, in a third of a second; then the answers come up. The first one is there from
      the start: it is what the page waits for. */
   [data-said] .question h2 > span {
@@ -769,6 +1251,39 @@ h6 {
   }
   [data-said] .choice {
     animation: rise 0.3s calc(0.14s + var(--i) * 45ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes cast-idle {
+  from {
+    transform: translateY(-4%) rotate(-2deg);
+  }
+  to {
+    transform: translateY(5%) rotate(2deg);
+  }
+}
+@keyframes stage-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc((var(--s) - 2) * 1.7rem), calc(-3.5rem - mod(var(--s) * 7, 5) * 0.9rem)) scale(0.3);
+  }
+}
+@keyframes said {
+  from {
+    opacity: 0;
+    transform: translate(1rem, 2.5rem) scale(0.94);
   }
 }
 @keyframes word {
@@ -784,7 +1299,7 @@ h6 {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: end;
     gap: 1rem 1.25rem;
-    padding: 6rem 2.5rem 2.25rem;
+    padding: 1.5rem 2.5rem 1.5rem;
   }
   .question {
     padding: 2.4rem 2rem 1.9rem;
@@ -913,6 +1428,29 @@ h6 {
   }
   .result-actions {
     animation: rise 0.5s 1.6s both;
+  }
+}
+/* After the ring the person already knows who they are: everything is there, and only settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .result-stage[data-revealed] .scene {
+    animation: none;
+  }
+  .result-stage[data-revealed] .result-emblem {
+    animation: settle 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .result-stage[data-revealed] .result-name {
+    animation-delay: 0.1s;
+  }
+  .result-stage[data-revealed] h1 {
+    animation-delay: 0.15s;
+  }
+  .result-stage[data-revealed] .result-actions {
+    animation-delay: 0.5s;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.86);
   }
 }
 @keyframes lights {

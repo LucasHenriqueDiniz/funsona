@@ -7,12 +7,14 @@ import CommentSection from "./CommentSection";
 import { Place } from "./QuizPlay";
 import RelatedQuizzes from "./RelatedQuizzes";
 import ShareResult from "./play/ShareResult";
-import type { QuizPayload, QuizResult } from "./play/quiz-content";
+import { castOf, type QuizPayload, type QuizResult } from "./play/quiz-content";
 import { shareCard } from "./play/share-card";
 
 interface QuizResultScreenProps {
   quiz: QuizPayload;
   result: QuizResult;
+  /** The cast already showed who it is, so the screen does not make a second entrance. */
+  revealed?: boolean;
   /** What the API saved. 0 until it answers, for a visitor and for a quiz played before, and then nothing shows. */
   xpGained: number;
   titleRef: Ref<HTMLHeadingElement>;
@@ -22,7 +24,7 @@ interface QuizResultScreenProps {
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
-export default function QuizResultScreen({ quiz, result, xpGained, titleRef, currentUserId, onRestart }: QuizResultScreenProps) {
+export default function QuizResultScreen({ quiz, result, revealed, xpGained, titleRef, currentUserId, onRestart }: QuizResultScreenProps) {
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
   // whatever is there now.
   const [tappable, setTappable] = useState(false);
@@ -39,8 +41,8 @@ export default function QuizResultScreen({ quiz, result, xpGained, titleRef, cur
 
   return (
     <div className={tappable ? "" : "pointer-events-none"}>
-      <div className="stage result-stage">
-        <Place cover={quiz.cover_url} at={0.5} up={0.5} />
+      <div className="stage result-stage" data-revealed={revealed ? "" : undefined}>
+        <Place cover={quiz.cover_url} at={0.5} up={0.5} lit={1} />
         <div className="stage-shade" />
 
         {result.type === "score" ? (
@@ -92,7 +94,7 @@ export default function QuizResultScreen({ quiz, result, xpGained, titleRef, cur
 
       <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
-        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} currentUserId={currentUserId} /></div>
+        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {quiz.ads_eligible && relatedLoaded && (
           // Google asks for 150 px between an ad and what people press, against accidental clicks. The ad waits for the
           // quizzes above to load, or it would jump up when three placeholders give way to one line.

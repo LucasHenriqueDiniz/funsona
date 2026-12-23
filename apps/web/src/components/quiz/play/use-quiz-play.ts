@@ -1,10 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
-import { questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
+import { readPlay, savePlay } from "@/lib/last-play";
+import { medalPicture } from "@/lib/picture";
+import { COMMENTS_ID } from "../use-comments";
+import { outcomePictures, questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
 
 /** How long the picked answer stays on screen before the next question. Long enough to see it, and to correct it. */
 const SHOW_PICK_MS = 380;
 const LEAVE_MS = 180;
+
+/** Whether the end has a moment of its own before the result: only with somebody to show, and with motion allowed. */
+const hasReveal = (quiz: QuizPayload, result: QuizResult) =>
+  result.type === "outcome" && Boolean(result.imageUrl) && outcomePictures(quiz).length > 2 &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One quiz being played: the questions, the answers, the result and what is saved. The screens only draw it. */
 export function useQuizPlay(quiz: QuizPayload) {
@@ -14,6 +22,11 @@ export function useQuizPlay(quiz: QuizPayload) {
   const [leaving, setLeaving] = useState<"next" | "back" | null>(null);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [xpGained, setXpGained] = useState(0);
+  // Between the last answer and the result.
+  const [revealing, setRevealing] = useState(false);
+  // The answer just given, for what reacts to it. Going back to an answered question is not one.
+  const [given, setGiven] = useState({ id: 0, option: 0, from: 0 });
+  const [fresh, setFresh] = useState(false);
 
   // One play, from the first question to the result. "Jogar Novamente" starts another, so an answer from the API
   // that arrives late knows it is not about the result on screen.
@@ -24,6 +37,8 @@ export function useQuizPlay(quiz: QuizPayload) {
   const cardRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const opened = useRef(false);
+  // Back from the login: the page goes to the comments, not to the top of the result.
+  const returning = useRef(false);
 
   const question: Question | undefined = questions[current];
   const isLast = current === questions.length - 1;
@@ -36,6 +51,7 @@ export function useQuizPlay(quiz: QuizPayload) {
       timer.current = setTimeout(() => {
         setCurrent((index) => index + (direction === "next" ? 1 : -1));
         setLeaving(null);
+        setFresh(false);
       }, LEAVE_MS);
     }, wait);
   }, []);
@@ -45,6 +61,9 @@ export function useQuizPlay(quiz: QuizPayload) {
   const pick = useCallback((optionId: string) => {
     if (!question || leaving) return;
     setAnswers((before) => ({ ...before, [question.id]: optionId }));
+    const option = question.options.findIndex((item) => item.id === optionId);
+    setFresh(true);
+    setGiven((before) => ({ id: before.id + 1, option, from: question.options.length > 1 ? option / (question.options.length - 1) : 0.5 }));
     if (!isLast) go("next", SHOW_PICK_MS);
   }, [question, leaving, isLast, go]);
 
@@ -65,10 +84,13 @@ export function useQuizPlay(quiz: QuizPayload) {
       const index = /^[a-h]$/i.test(event.key) ? event.key.toLowerCase().charCodeAt(0) - 97 : Number(event.key) - 1;
       const option = question?.options[index];
       if (option) pick(option.id);
+      // The arrows walk through what was already answered.
+      if (event.key === "ArrowLeft" && current > 0 && !leaving) go("back");
+      if (event.key === "ArrowRight" && picked && !isLast && !leaving) go("next");
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [question, pick, result]);
+  }, [question, pick, result, current, leaving, picked, isLast, go]);
 
   // Warm the browser cache for the current and next question's images so
   // navigating between questions doesn't show a blank/stale image while the
@@ -84,10 +106,33 @@ export function useQuizPlay(quiz: QuizPayload) {
     });
   }, [current, questions]);
 
+  // The picture of the result comes while the person looks at the last answer.
+  useEffect(() => {
+    if (!isLast || !picked) return;
+    const next = resultOf(quiz, answers);
+    if (next.type === "outcome" && next.imageUrl) new window.Image().src = medalPicture(next.imageUrl, 640);
+  }, [isLast, picked, quiz, answers]);
+
+  // Somebody who left the result to log in comes back to it, in front of the comments. It was saved when it first showed.
+  useEffect(() => {
+    if (window.location.hash !== `#${COMMENTS_ID}`) return;
+    const last = readPlay(quiz.slug);
+    if (!last || !questions.every((item) => last.answers[item.id])) return;
+    play.current.sent = true;
+    returning.current = true;
+    setAnswers(last.answers);
+    setResult(resultOf(quiz, last.answers));
+  }, [quiz, questions]);
+
   useLayoutEffect(() => {
     // The page opens where the browser puts it.
     if (!opened.current) {
       opened.current = true;
+      return;
+    }
+    if (returning.current) {
+      returning.current = false;
+      document.getElementById(COMMENTS_ID)?.scrollIntoView({ behavior: "instant" });
       return;
     }
     const card = cardRef.current;
@@ -96,7 +141,7 @@ export function useQuizPlay(quiz: QuizPayload) {
     const header = parseFloat(getComputedStyle(card).scrollMarginTop);
     if (top < header || bottom > window.innerHeight) card.scrollIntoView({ behavior: "instant" });
     titleRef.current?.focus({ preventScroll: true });
-  }, [current, result]);
+  }, [current, result, revealing]);
 
   // Who is playing, asked while they read the last question: Clerk can take seconds to answer, or never do it, and
   // the save has to start before the person leaves the result.
@@ -115,6 +160,8 @@ export function useQuizPlay(quiz: QuizPayload) {
 
     const quizResult = resultOf(quiz, answers);
     setResult(quizResult);
+    setRevealing(hasReveal(quiz, quizResult));
+    savePlay(quiz.slug, { answers, title: quizResult.title, imageUrl: quizResult.type === "outcome" ? quizResult.imageUrl : undefined });
 
     // The result does not wait for this. `keepalive` lets it finish if the person leaves the page, and if it
     // fails there is no XP badge and nothing else changes.
@@ -134,14 +181,21 @@ export function useQuizPlay(quiz: QuizPayload) {
 
   function restart() {
     play.current = { sent: false };
+    savePlay(quiz.slug, null);
+    setGiven({ id: 0, option: 0, from: 0 });
+    setRevealing(false);
     setCurrent(0);
     setAnswers({});
     setResult(null);
     setXpGained(0);
   }
 
+  const before = questions[current - 1];
   return {
-    questions, question, current, isLast, picked, leaving, result, xpGained,
+    questions, question, current, isLast, picked, leaving, result, xpGained, given, fresh, revealing,
+    endReveal: () => setRevealing(false),
+    /** What the person answered to the question before this one. */
+    said: before?.options.find((option) => option.id === answers[before.id])?.label,
     answered: Object.keys(answers).length,
     pick, next, back, finish, restart, cardRef, titleRef,
   };

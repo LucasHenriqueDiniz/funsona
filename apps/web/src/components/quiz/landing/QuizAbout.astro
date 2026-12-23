@@ -18,23 +18,25 @@ const hasMore = Boolean(intro?.what_youll_learn || intro?.how_scoring_works);
     <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">Sobre este quiz</h2>
     <div class="reading mt-4 whitespace-pre-line">{intro.context}</div>
     {hasMore && (
-      <details class="group">
-        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold text-[var(--tint)] transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
+      <details class="fold !border-0">
+        <summary class="!inline-flex !min-h-11 !gap-1.5 !py-0 !text-[1.0625rem] !font-bold text-[var(--tint)] transition-colors hover:text-white">
           Ler mais
-          <Icon name="down" className="h-4 w-4 transition-transform group-open:rotate-180" />
+          <Icon name="down" className="h-4 w-4" />
         </summary>
-        {intro.what_youll_learn && (
-          <>
-            <h3 class="title mt-6 text-[2rem]">O que você vai descobrir</h3>
-            <div class="reading mt-2 whitespace-pre-line">{intro.what_youll_learn}</div>
-          </>
-        )}
-        {intro.how_scoring_works && (
-          <>
-            <h3 class="title mt-6 text-[2rem]">Como a pontuação funciona</h3>
-            <div class="reading mt-2 whitespace-pre-line">{intro.how_scoring_works}</div>
-          </>
-        )}
+        <div class="fold-body">
+          {intro.what_youll_learn && (
+            <>
+              <h3 class="title mt-6 text-[2rem]">O que você vai descobrir</h3>
+              <div class="reading mt-2 whitespace-pre-line">{intro.what_youll_learn}</div>
+            </>
+          )}
+          {intro.how_scoring_works && (
+            <>
+              <h3 class="title mt-6 text-[2rem]">Como a pontuação funciona</h3>
+              <div class="reading mt-2 whitespace-pre-line">{intro.how_scoring_works}</div>
+            </>
+          )}
+        </div>
       </details>
     )}
   </section>

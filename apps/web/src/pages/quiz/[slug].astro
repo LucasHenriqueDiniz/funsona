@@ -94,7 +94,7 @@ const curated = Boolean(quiz.ads_eligible);
     )}
 
     <div class="lg:col-start-1">
-      <CommentSection quizSlug={slug} currentUserId={currentUserId} client:load />
+      <CommentSection quizSlug={slug} currentUserId={currentUserId} cast={outcomes.map(({ title, imageUrl }) => ({ title, imageUrl }))} client:load />
     </div>
 
     <QuizRelated quizzes={related} class="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-start" />

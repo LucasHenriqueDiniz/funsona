@@ -160,5 +160,9 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   </main>
 
   {!hideFooter && <Footer transition:persist />}
+
+  <script>
+    import "@/lib/folds";
+  </script>
 </body>
 </html>

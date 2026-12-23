@@ -1,232 +1,229 @@
 ---
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
+import { coverHue, coverPicture } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+
+// The page goes from place to place, and each stop has the colour of its picture.
+const reasons = [
+  { title: "Descubra-se", text: "Testes de personalidade que revelam mais sobre você", scene: SCENES.tower },
+  { title: "Desafie-se", text: "Perguntas sobre situações do dia a dia, com resultado explicado", scene: SCENES.table },
+  { title: "Compartilhe", text: "Crie seus quizzes e compartilhe com amigos", scene: SCENES.village },
+  { title: "Divirta-se", text: "100% gratuito e sem limites de tempo", scene: SCENES.castle },
+];
+
+const values = [
+  ["Inclusão", "Acreditamos que todos merecem ter acesso a conteúdo divertido e de qualidade"],
+  ["Criatividade", "Encorajamos criadores a compartilhar suas ideias únicas"],
+  ["Comunidade", "Conectamos pessoas através de experiências compartilhadas"],
+  ["Qualidade", "Mantemos padrões altos em tudo o que criamos"],
+  ["Privacidade", "Protegemos os dados e a segurança de nossos usuários"],
+];
 ---
 
 <Layout
   title="Sobre o FunSona | Plataforma de Quizzes"
   description="Quem faz o FunSona, como os quizzes do catálogo são escritos, e o que o site promete a quem joga."
   canonical="/about"
+  scene
 >
-  <main class="flex-1">
-    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <!-- Hero Section -->
-      <section class="mb-16">
-        <h1 class="mb-4 text-4xl font-black text-[var(--color-text-primary)] sm:text-5xl">
-          Sobre o FunSona
-        </h1>
-        <p class="text-lg leading-relaxed text-[var(--color-text-secondary)]">
-          Bem-vindo ao FunSona, um site independente de quizzes de personalidade em português. Cada quiz do
-          catálogo foi escrito para ser jogado em poucos minutos e terminar num resultado que explica o porquê.
-        </p>
-      </section>
-
-      <!-- Mission Section -->
-      <section class="mb-16 rounded-2xl bg-[var(--color-surface-elevated)] p-8">
-        <h2 class="mb-4 text-2xl font-bold text-[var(--color-text-primary)]">
-          Nossa Missão
-        </h2>
-        <p class="text-[var(--color-text-secondary)]">
-          Queremos quizzes que valham o clique: perguntas sobre situações reais, resultados com texto de verdade
-          e nenhuma promessa que o teste não cumpre. Jogar é gratuito e não exige conta. Os quizzes servem para
-          diversão e autoconhecimento leve, nunca como diagnóstico.
-        </p>
-      </section>
-
-      <!-- History Section -->
-      <section class="mb-16">
-        <h2 class="mb-6 text-2xl font-bold text-[var(--color-text-primary)]">
-          Nossa História
-        </h2>
-        <div class="space-y-4 text-[var(--color-text-secondary)]">
-          <p>
-            O FunSona começou como um catálogo grande, montado depressa. Em 2026 a gente percebeu que quantidade
-            não era o que fazia alguém voltar e reduziu o catálogo aos quizzes que as pessoas de fato procuravam.
-          </p>
-          <p>
-            Hoje o catálogo editorial reúne algumas dezenas de quizzes de personalidade, cada um reescrito do zero:
-            perguntas novas, resultados novos e imagens próprias. O site está em português. Quem tem conta também
-            pode criar e publicar o próprio quiz.
-          </p>
-          <p>
-            O FunSona é um projeto independente e continua evoluindo a partir do retorno de quem joga e cria
-            quizzes aqui.
-          </p>
-        </div>
-      </section>
-
-      <!-- Team Section -->
-      <section class="mb-16">
-        <h2 class="mb-6 text-2xl font-bold text-[var(--color-text-primary)]">
-          Quem Somos
-        </h2>
-        <div class="space-y-4 text-[var(--color-text-secondary)]">
-          <p>
-            O FunSona é criado e mantido por Lucas Henrique Diniz Ostroski, desenvolvedor. Os quizzes do catálogo
-            editorial aparecem assinados como “Equipe FunSona” e são escritos com ferramentas de IA. Se
-            encontrar um fato errado, escreva para o email abaixo com o nome do quiz.
-          </p>
-          <p class="rounded-lg bg-[var(--color-surface-muted)] p-4">
-            <strong>Criado e mantido por:</strong> Lucas Henrique Diniz Ostroski<br />
-            <strong>Email de contato:</strong>{" "}
-            <!--email_off--><a
-              href="mailto:support@funsona.com"
-              class="text-brand-500 transition hover:text-brand-600"
-            >
-              support@funsona.com
-            </a><!--/email_off-->
-            <br />
-            <strong>Site:</strong>{" "}
-            <a
-              href="https://lucashdo.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-brand-500 transition hover:text-brand-600"
-            >
-              lucashdo.com
-            </a>
-            {" · "}
-            <strong>GitHub:</strong>{" "}
-            <a
-              href="https://github.com/LucasHenriqueDiniz"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-brand-500 transition hover:text-brand-600"
-            >
-              @LucasHenriqueDiniz
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <!-- Why FunSona Section -->
-      <section class="mb-16">
-        <h2 class="mb-8 text-2xl font-bold text-[var(--color-text-primary)]">
-          Por que escolher FunSona?
-        </h2>
-        <div class="grid gap-6 sm:grid-cols-2">
-          <div class="flex gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-brand-500/10 text-2xl">
-              ✨
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--color-text-primary)]">Descobra-se</h3>
-              <p class="text-sm text-[var(--color-text-muted)]">
-                Testes de personalidade que revelam mais sobre você
-              </p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-2xl">
-              🧠
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--color-text-primary)]">Desafie-se</h3>
-              <p class="text-sm text-[var(--color-text-muted)]">
-                Perguntas sobre situações do dia a dia, com resultado explicado
-              </p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-2xl">
-              💕
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--color-text-primary)]">Compartilhe</h3>
-              <p class="text-sm text-[var(--color-text-muted)]">
-                Crie seus quizzes e compartilhe com amigos
-              </p>
-            </div>
-          </div>
-
-          <div class="flex gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-2xl">
-              🎉
-            </div>
-            <div>
-              <h3 class="font-bold text-[var(--color-text-primary)]">Divirta-se</h3>
-              <p class="text-sm text-[var(--color-text-muted)]">
-                100% gratuito e sem limites de tempo
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Values Section -->
-      <section class="mb-16">
-        <h2 class="mb-6 text-2xl font-bold text-[var(--color-text-primary)]">
-          Nossos Valores
-        </h2>
-        <ul class="space-y-3 text-[var(--color-text-secondary)]">
-          <li class="flex items-start gap-3">
-            <span class="mt-1 text-brand-500">✓</span>
-            <span>
-              <strong>Inclusão:</strong> Acreditamos que todos merecem ter acesso a conteúdo divertido e de qualidade
-            </span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-1 text-brand-500">✓</span>
-            <span>
-              <strong>Criatividade:</strong> Encorajamos criadores a compartilhar suas ideias únicas
-            </span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-1 text-brand-500">✓</span>
-            <span>
-              <strong>Comunidade:</strong> Conectamos pessoas através de experiências compartilhadas
-            </span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-1 text-brand-500">✓</span>
-            <span>
-              <strong>Qualidade:</strong> Mantemos padrões altos em tudo o que criamos
-            </span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="mt-1 text-brand-500">✓</span>
-            <span>
-              <strong>Privacidade:</strong> Protegemos os dados e a segurança de nossos usuários
-            </span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- CTA Section -->
-      <section class="rounded-2xl bg-gradient-to-r from-brand-500/10 to-accent-500/10 p-8 text-center">
-        <h2 class="mb-4 text-2xl font-bold text-[var(--color-text-primary)]">
-          Pronto para começar?
-        </h2>
-        <p class="mb-8 text-[var(--color-text-secondary)]">
-          Explore nosso catálogo de quizzes e descubra algo novo sobre você mesmo.
-        </p>
-        <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <a
-            href="/explore"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 font-bold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600 hover:shadow-xl"
-          >
-            Explorar Quizzes →
-          </a>
-          <a
-            href="/quiz/new"
-            class="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-6 py-3 font-bold text-[var(--color-text-primary)] transition hover:border-brand-500 hover:bg-brand-500/5"
-          >
-            Criar um Quiz
-          </a>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section class="mt-16 border-t border-[var(--color-border)] pt-12 text-center">
-        <p class="text-[var(--color-text-secondary)]">
-          Tem dúvidas ou sugestões? Entre em contato conosco em{" "}
-          <a href="/contact" class="font-bold text-brand-500 hover:text-brand-600">
-            nossa página de contato
-          </a>
-          .
-        </p>
-      </section>
+  <section class="place place-first tinted" style={`--hue:${coverHue(SCENES.islands)}`}>
+    <Scene cover={SCENES.islands} eager />
+    <div class="place-shade"></div>
+    <div class="place-words">
+      <h1 class="title text-[clamp(4rem,min(19vw,17svh),11rem)]">Sobre o FunSona</h1>
+      <p class="mt-5 max-w-[44rem] text-xl font-medium leading-snug lg:text-2xl">
+        Bem-vindo ao FunSona, um site independente de quizzes de personalidade em português. Cada quiz do
+        catálogo foi escrito para ser jogado em poucos minutos e terminar num resultado que explica o porquê.
+      </p>
     </div>
-  </main>
+  </section>
+
+  <section class="tinted px-4 pt-14 sm:px-6 lg:px-10 lg:pt-20" style={`--hue:${coverHue(SCENES.islands)}`}>
+    <div class="speech px-5 pb-7 pt-10 lg:px-12 lg:pb-12 lg:pt-14">
+      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">Nossa Missão</h2>
+      <p class="max-w-[60rem] text-[1.35rem] font-medium leading-snug lg:text-[1.9rem] lg:leading-[1.35]">
+        Queremos quizzes que valham o clique: perguntas sobre situações reais, resultados com texto de verdade
+        e nenhuma promessa que o teste não cumpre. Jogar é gratuito e não exige conta. Os quizzes servem para
+        diversão e autoconhecimento leve, nunca como diagnóstico.
+      </p>
+    </div>
+  </section>
+
+  <section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:py-28">
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">Nossa História</h2>
+    <div class="reading space-y-5 lg:text-xl lg:leading-relaxed">
+      <p>
+        O FunSona começou como um catálogo grande, montado depressa. Em 2026 a gente percebeu que quantidade
+        não era o que fazia alguém voltar e reduziu o catálogo aos quizzes que as pessoas de fato procuravam.
+      </p>
+      <p>
+        Hoje o catálogo editorial reúne algumas dezenas de quizzes de personalidade, cada um reescrito do zero:
+        perguntas novas, resultados novos e imagens próprias. O site está em português. Quem tem conta também
+        pode criar e publicar o próprio quiz.
+      </p>
+      <p>
+        O FunSona é um projeto independente e continua evoluindo a partir do retorno de quem joga e cria
+        quizzes aqui.
+      </p>
+    </div>
+  </section>
+
+  <section class="place tinted" style={`--hue:${coverHue(SCENES.library)}`}>
+    <Scene cover={SCENES.library} />
+    <div class="place-shade"></div>
+    <div class="speech relative mx-auto w-full max-w-[56rem] px-5 pb-6 pt-10 lg:px-12 lg:pb-10 lg:pt-14">
+      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">Quem Somos</h2>
+      <p class="text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+        O FunSona é criado e mantido por Lucas Henrique Diniz Ostroski, desenvolvedor. Os quizzes do catálogo
+        editorial aparecem assinados como “Equipe FunSona” e são escritos com ferramentas de IA. Se
+        encontrar um fato errado, escreva para o email abaixo com o nome do quiz.
+      </p>
+      <p class="mt-6 border-t border-[var(--line)] pt-5 leading-[2.75rem] text-[var(--color-text-secondary)] [&>strong]:text-white">
+        <strong>Criado e mantido por:</strong> Lucas Henrique Diniz Ostroski<br />
+        <strong>Email de contato:</strong>{" "}
+        <!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off-->
+        <br />
+        <strong>Site:</strong>{" "}
+        <a href="https://lucashdo.com/" target="_blank" rel="noopener noreferrer" class="link">lucashdo.com</a>
+        {" · "}
+        <strong>GitHub:</strong>{" "}
+        <a href="https://github.com/LucasHenriqueDiniz" target="_blank" rel="noopener noreferrer" class="link">@LucasHenriqueDiniz</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Por que escolher FunSona?</h2>
+    <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4">
+      {reasons.map((reason) => (
+        <div class="reason tinted" style={`--hue:${coverHue(reason.scene)}`}>
+          <img src={coverPicture(reason.scene, 640)} alt="" loading="lazy" decoding="async" />
+          <h3 class="title text-[3.4rem] lg:text-[clamp(2.9rem,4.5vw,4.6rem)]">{reason.title}</h3>
+          <p>{reason.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:py-28">
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">Nossos Valores</h2>
+    <ul class="border-t border-[var(--line)]">
+      {values.map(([name, text]) => (
+        <li class="value">
+          <strong class="title">{name}<span class="sr-only">:</span></strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="px-4 pb-10 sm:px-6 lg:px-10">
+    <div class="grid items-end gap-x-12 gap-y-7 rounded-[1.75rem] bg-[var(--tint)] p-6 text-[var(--tint-ink)] sm:p-10 lg:grid-cols-[1fr_auto] lg:p-14">
+      <div>
+        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">Pronto para começar?</h2>
+        <p class="mt-4 max-w-xl text-lg font-medium leading-snug lg:text-xl">Explore nosso catálogo de quizzes e descubra algo novo sobre você mesmo.</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <a href="/explore" class="btn bg-[var(--tint-ink)] text-white hover:bg-black"><Icon name="play" className="h-5 w-5" />Explorar Quizzes</a>
+        <a href="/quiz/new" class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]"><Icon name="plus" className="h-5 w-5" />Criar um Quiz</a>
+      </div>
+    </div>
+    <p class="pt-8 text-center text-lg text-[var(--color-text-secondary)]">
+      Tem dúvidas ou sugestões? Entre em contato conosco em <a href="/contact" class="link">nossa página de contato</a>.
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .place {
+    position: relative;
+    display: grid;
+    align-items: end;
+    padding: 9rem 1rem 3rem;
+    isolation: isolate;
+  }
+  .place :global(.scene) {
+    z-index: -2;
+  }
+  .place-first {
+    min-height: min(92svh, 56rem);
+    padding-bottom: 1.5rem;
+  }
+  .place-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.72) 34%, transparent 72%, oklch(0.155 0.035 var(--hue) / 0.55));
+  }
+  .place:not(.place-first) .place-shade {
+    background: linear-gradient(to top, var(--page), transparent 35%, transparent 65%, var(--page));
+  }
+  .reason {
+    position: relative;
+    display: flex;
+    min-height: 15rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--box);
+    padding: 1.25rem;
+    isolation: isolate;
+  }
+  .reason::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--ground) 12%, oklch(0.155 0.035 var(--hue) / 0.75) 45%, transparent 85%);
+    content: "";
+  }
+  .reason img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reason h3 {
+    color: var(--tint-strong);
+  }
+  .reason p {
+    margin-top: 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  .value {
+    display: grid;
+    gap: 0.35rem 2rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.1rem;
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .value strong {
+    color: var(--color-text-primary);
+    font-size: 2.3rem;
+  }
+  @media (width >= 40rem) {
+    .value {
+      grid-template-columns: 13rem 1fr;
+      align-items: center;
+    }
+  }
+  @media (width >= 64rem) {
+    .place {
+      padding: 14rem 2.5rem 7rem;
+    }
+    .place-first {
+      padding-bottom: 3rem;
+    }
+    .reason {
+      min-height: 27rem;
+      padding: 1.5rem;
+    }
+  }
+</style>

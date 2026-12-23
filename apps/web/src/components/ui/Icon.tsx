@@ -20,6 +20,8 @@ const PATHS = {
   download: "M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14",
   link: "M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1m2 3a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1",
   pause: "M9 6v12M15 6v12",
+  alert: "M12 8v5m0 3.2v.1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+  mail: "M4 6.5h16v11H4zM4.5 7l7.5 6 7.5-6",
 } as const;
 
 const SOLID = {

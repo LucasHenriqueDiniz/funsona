@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 
 // There is no endpoint behind this form. It used to POST to /api/contact, which
 // neither the site nor the API serves, so every message ended in "Erro ao enviar
@@ -64,7 +65,7 @@ export default function ContactForm() {
     return true;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormSubmitEvent) => {
     e.preventDefault();
     setErrorMessage("");
     setStatus("idle");
@@ -80,110 +81,38 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Name Input */}
-      <div>
-        <label htmlFor="name" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Nome *
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          autoComplete="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Seu nome completo"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-        />
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Nome *" type="text" id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="Seu nome completo" />
+        <Field label="Email *" type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="seu@email.com" />
       </div>
+      <Field label="Assunto *" type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Ex: Dúvida sobre um quiz" />
+      <TextField
+        label="Mensagem *"
+        aside={`${formData.message.length}/${MAX_MESSAGE_LENGTH} caracteres`}
+        id="message"
+        name="message"
+        value={formData.message}
+        onChange={handleChange}
+        placeholder="Conte-nos tudo sobre sua dúvida ou sugestão..."
+        rows={5}
+        maxLength={MAX_MESSAGE_LENGTH}
+      />
 
-      {/* Email Input */}
-      <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Email *
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          autoComplete="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="seu@email.com"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-        />
-      </div>
-
-      {/* Subject Input */}
-      <div>
-        <label htmlFor="subject" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Assunto *
-        </label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleChange}
-          placeholder="Ex: Dúvida sobre um quiz"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-        />
-      </div>
-
-      {/* Message Textarea */}
-      <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Mensagem *
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          placeholder="Conte-nos tudo sobre sua dúvida ou sugestão..."
-          rows={5}
-          maxLength={MAX_MESSAGE_LENGTH}
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-        />
-        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-          {formData.message.length}/{MAX_MESSAGE_LENGTH} caracteres
-        </p>
-      </div>
-
-      {/* Error Message */}
-      {errorMessage && (
-        <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-          <p className="text-sm text-red-600 dark:text-red-400">{errorMessage}</p>
-        </div>
-      )}
+      <FormError>{errorMessage}</FormError>
 
       {/* The message leaves from the visitor's mail app, not from here */}
       {status === "opened" && (
-        <div role="status" className="rounded-lg border border-green-500/30 bg-green-500/10 p-3">
-          <p className="text-sm text-green-600 dark:text-green-400">
-            Abrimos o seu app de email com a mensagem pronta. Falta só enviar por lá. Se nada abriu, escreva
-            para{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </p>
-        </div>
+        <p role="status" className="note">
+          <span>
+            Abrimos o seu app de email com a mensagem pronta. Falta só enviar por lá. Se nada abriu, escreva para{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </span>
+        </p>
       )}
 
-      {/* Submit Button */}
-      <button
-        type="submit"
-        className="w-full rounded-lg bg-brand-500 px-4 py-2.5 font-bold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        Continuar no app de email
-      </button>
-
-      {/* Required Fields Note */}
-      <p className="text-xs text-[var(--color-text-muted)]">
-        * Campos obrigatórios
-      </p>
+      <SubmitButton busy={false} busyLabel="">Continuar no app de email</SubmitButton>
+      <p className="text-[0.95rem] text-[var(--color-text-muted)]">* Campos obrigatórios</p>
     </form>
   );
 }

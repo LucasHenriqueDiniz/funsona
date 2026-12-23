@@ -39,8 +39,7 @@ type Props = {
   onSelect: (strategy: OAuthProvider) => void;
 };
 
-const buttonClass =
-  "flex items-center justify-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] py-3 font-bold text-[var(--color-text-primary)] transition hover:-translate-y-0.5 hover:border-brand-500/60 disabled:cursor-not-allowed disabled:opacity-50";
+const buttonClass = "btn bg-white text-[#1f2033] hover:bg-[var(--tint-strong)]";
 
 export default function SocialButtons({ action, disabled, onSelect }: Props) {
   if (PROVIDERS.length === 0) return null;
@@ -69,14 +68,7 @@ export default function SocialButtons({ action, disabled, onSelect }: Props) {
         ))}
       </div>
 
-      <div className="relative pt-1">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[var(--color-border)]" />
-        </div>
-        <div className="relative flex justify-center text-xs font-bold uppercase tracking-[0.12em]">
-          <span className="px-3 bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]">ou</span>
-        </div>
-      </div>
+      <p className="flex items-center gap-4 text-[var(--color-text-muted)] before:h-px before:flex-1 before:bg-[var(--line)] after:h-px after:flex-1 after:bg-[var(--line)]">ou</p>
     </>
   );
 }

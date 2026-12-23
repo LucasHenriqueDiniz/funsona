@@ -1,12 +1,14 @@
-import { useState, type ComponentProps } from "react";
 import Icon from "@/components/ui/Icon";
-import { commentDate, loginHereHref, MAX_COMMENT, useComments, type Comment } from "./use-comments";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
+import CommentComposer from "./CommentComposer";
+import type { CastMember } from "./play/quiz-content";
+import { commentDate, COMMENTS_ID, useComments, type Comment } from "./use-comments";
 
 interface CommentSectionProps {
   quizSlug: string;
   currentUserId?: string | null;
+  /** The possible results of the quiz, for the question over the box. */
+  cast?: CastMember[];
+  result?: CastMember | null;
 }
 
 function Face({ user }: { user: Comment["user"] }) {
@@ -18,48 +20,15 @@ function Face({ user }: { user: Comment["user"] }) {
   );
 }
 
-export default function CommentSection({ quizSlug, currentUserId }: CommentSectionProps) {
+export default function CommentSection({ quizSlug, currentUserId, cast = [], result }: CommentSectionProps) {
   const { comments, total, loading, error, submitting, deletingId, reportedIds, load, send, remove, report } = useComments(quizSlug);
-  const [content, setContent] = useState("");
-
-  async function handleSubmit(event: FormSubmitEvent) {
-    event.preventDefault();
-    if (await send(content)) setContent("");
-  }
-
   return (
-    <section aria-labelledby="comentarios">
-      <h3 id="comentarios" className="title scroll-mt-24 text-[clamp(2.4rem,7vw,3.4rem)]">
+    <section aria-labelledby={COMMENTS_ID}>
+      <h3 id={COMMENTS_ID} className="title scroll-mt-24 text-[clamp(2.4rem,7vw,3.4rem)]">
         Comentários {total > 0 && <span className="text-[var(--tint)]">{total}</span>}
       </h3>
 
-      {currentUserId ? (
-        <form onSubmit={handleSubmit} className="mt-4 rounded-[1.25rem] border-2 border-[var(--line)] focus-within:border-[var(--tint)]">
-          <label htmlFor="novo-comentario" className="sr-only">Seu comentário</label>
-          <textarea
-            id="novo-comentario"
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
-            placeholder="Escreva um comentário..."
-            rows={3}
-            maxLength={MAX_COMMENT}
-            className="block w-full resize-none bg-transparent px-5 pt-4 text-lg leading-relaxed text-white outline-none placeholder:text-[var(--color-text-muted)]"
-          />
-          <div className="flex items-center justify-between gap-4 p-2.5 pl-5">
-            <span className="text-[var(--color-text-muted)]">{content.length}/{MAX_COMMENT}</span>
-            <button type="submit" disabled={submitting || !content.trim()} className="btn btn-play">
-              {submitting ? "Enviando..." : "Comentar"}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <p className="mt-4 rounded-[1.25rem] border-2 border-dashed border-[var(--line)] px-5 py-5 text-lg text-[var(--color-text-secondary)]">
-          <a href="/login" onClick={(event) => (event.currentTarget.href = loginHereHref())} className="font-bold text-[var(--tint)] underline underline-offset-4 hover:text-white">
-            Faça login
-          </a>{" "}
-          para comentar
-        </p>
-      )}
+      <CommentComposer quizSlug={quizSlug} signedIn={Boolean(currentUserId)} cast={cast} result={result} submitting={submitting} onSend={send} />
 
       {error && (
         <p role="alert" className="mt-4 text-[var(--color-like)]">

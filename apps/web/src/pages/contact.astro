@@ -1,121 +1,133 @@
 ---
-import Layout from "@/layouts/Layout.astro";
 import ContactForm from "@/components/contact/ContactForm";
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
+import Layout from "@/layouts/Layout.astro";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
 ---
 
 <Layout
   title="Contato | FunSona"
   description="Entre em contato conosco. Estamos prontos para responder suas dúvidas, sugestões e feedback sobre o FunSona."
   canonical="/contact"
+  scene
+  hue={coverHue(SCENES.room)}
 >
-  <div>
-    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <!-- Header -->
-      <div class="mb-16 text-center">
-        <h1 class="mb-4 text-4xl font-black text-[var(--color-text-primary)] sm:text-5xl">
-          Entre em Contato
-        </h1>
-        <p class="text-lg text-[var(--color-text-secondary)]">
-          Tem uma dúvida, sugestão ou feedback? Adoraríamos ouvir de você.
-        </p>
-      </div>
+  <section class="talk">
+    <div class="talk-scene"><Scene cover={SCENES.room} eager /></div>
 
-      <!-- Main Content -->
-      <div class="grid gap-12 lg:grid-cols-3">
-        <!-- Contact Form -->
-        <div class="lg:col-span-2">
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-8">
-            <h2 class="mb-6 text-2xl font-bold text-[var(--color-text-primary)]">
-              Enviar Mensagem
-            </h2>
-            <ContactForm client:visible />
-          </div>
-        </div>
-
-        <!-- Contact Info -->
-        <div class="space-y-6">
-          <!-- Email -->
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="mb-3 text-2xl">📧</div>
-            <h3 class="mb-2 font-bold text-[var(--color-text-primary)]">
-              Email
-            </h3>
-            <!--email_off--><a
-              href="mailto:support@funsona.com"
-              class="text-brand-500 transition hover:text-brand-600"
-            >
-              support@funsona.com
-            </a><!--/email_off-->
-          </div>
-
-          <!-- Response Time -->
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="mb-3 text-2xl">⏱️</div>
-            <h3 class="mb-2 font-bold text-[var(--color-text-primary)]">
-              Tempo de Resposta
-            </h3>
-            <p class="text-sm text-[var(--color-text-secondary)]">
-              Quem responde é a pessoa que mantém o site, sem prazo fixo.
-            </p>
-          </div>
-
-          <!-- FAQ Link -->
-          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6">
-            <div class="mb-3 text-2xl">❓</div>
-            <h3 class="mb-2 font-bold text-[var(--color-text-primary)]">
-              Dúvidas Comuns?
-            </h3>
-            <p class="mb-3 text-sm text-[var(--color-text-secondary)]">
-              Confira nossa página de Política de Privacidade e Termos de Uso.
-            </p>
-            <div class="space-y-1">
-              <a
-                href="/privacy"
-                class="block text-sm text-brand-500 transition hover:text-brand-600"
-              >
-                → Política de Privacidade
-              </a>
-              <a
-                href="/terms"
-                class="block text-sm text-brand-500 transition hover:text-brand-600"
-              >
-                → Termos de Uso
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Additional Info -->
-      <section class="mt-16 border-t border-[var(--color-border)] pt-12">
-        <h2 class="mb-6 text-2xl font-bold text-[var(--color-text-primary)]">
-          Sobre o FunSona
-        </h2>
-        <p class="mb-4 text-[var(--color-text-secondary)]">
-          O FunSona é uma plataforma independente de quizzes. Criamos um espaço seguro e divertido
-          para pessoas descobrirem mais sobre si mesmas através de testes de personalidade.
-        </p>
-        <p class="text-[var(--color-text-secondary)]">
-          Se deseja saber mais sobre nossa história e missão, visite nossa{" "}
-          <a href="/about" class="font-bold text-brand-500 hover:text-brand-600">
-            página sobre o FunSona
-          </a>
-          .
-        </p>
-      </section>
-
-      <!-- CTA -->
-      <section class="mt-12 rounded-2xl bg-gradient-to-r from-brand-500/10 to-accent-500/10 p-8 text-center">
-        <h3 class="mb-4 text-xl font-bold text-[var(--color-text-primary)]">
-          Pronto para explorar?
-        </h3>
-        <a
-          href="/explore"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 py-3 font-bold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600 hover:shadow-xl"
-        >
-          Voltar aos Quizzes →
-        </a>
-      </section>
+    <div class="talk-words">
+      <h1 class="title text-[clamp(4rem,min(17vw,17svh),9.5rem)]">Entre em Contato</h1>
+      <p class="mt-4 max-w-[30rem] text-xl font-medium leading-snug lg:text-2xl">Tem uma dúvida, sugestão ou feedback? Adoraríamos ouvir de você.</p>
     </div>
-  </div>
+
+    <div class="speech talk-form">
+      <h2 class="speech-name text-xl">Enviar Mensagem</h2>
+      <ContactForm client:load />
+    </div>
+
+    <div class="talk-info">
+      <div>
+        <h3>Email</h3>
+        <!--email_off--><a href="mailto:support@funsona.com" class="link title inline-flex min-h-11 items-center !normal-case text-[2.1rem] lg:text-[2.6rem]">support@funsona.com</a><!--/email_off-->
+      </div>
+      <div>
+        <h3>Tempo de Resposta</h3>
+        <p>Quem responde é a pessoa que mantém o site, sem prazo fixo.</p>
+      </div>
+      <div>
+        <h3>Dúvidas Comuns?</h3>
+        <p>Confira nossa página de Política de Privacidade e Termos de Uso.</p>
+        <p class="flex flex-wrap gap-x-6">
+          <a href="/privacy" class="link inline-flex min-h-11 items-center">Política de Privacidade</a>
+          <a href="/terms" class="link inline-flex min-h-11 items-center">Termos de Uso</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid gap-x-16 gap-y-5 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:pb-24 lg:pt-28">
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Sobre o FunSona</h2>
+    <div class="reading space-y-4">
+      <p>
+        O FunSona é uma plataforma independente de quizzes. Criamos um espaço seguro e divertido
+        para pessoas descobrirem mais sobre si mesmas através de testes de personalidade.
+      </p>
+      <p>
+        Se deseja saber mais sobre nossa história e missão, visite nossa <a href="/about" class="link">página sobre o FunSona</a>.
+      </p>
+      <h3 class="title pt-6 text-[2.4rem] text-white">Pronto para explorar?</h3>
+      <a href="/explore" class="btn btn-play"><Icon name="play" className="h-5 w-5" />Voltar aos Quizzes</a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .talk {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    padding: 8.5rem 1rem 0;
+    isolation: isolate;
+  }
+  .talk-scene {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(78svh, 44rem);
+  }
+  .talk-scene::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.55) 50%, oklch(0.155 0.035 var(--hue) / 0.45));
+    content: "";
+  }
+  .talk-form {
+    padding: 2.4rem 1.25rem 1.5rem;
+  }
+  .talk-info {
+    display: grid;
+    gap: 1.5rem;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+  .talk-info > div {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+  }
+  .talk-info h3 {
+    color: var(--color-text-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  @media (width >= 40rem) {
+    .talk {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .talk {
+      grid-template: auto 1fr / minmax(0, 1fr) minmax(26rem, 34rem);
+      gap: 3rem 5rem;
+      padding: 9rem 2.5rem 0;
+    }
+    .talk-scene {
+      height: min(100svh, 56rem);
+    }
+    .talk-words {
+      padding-top: 4rem;
+    }
+    .talk-form {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      align-self: start;
+      padding: 2.75rem 2rem 1.75rem;
+    }
+    .talk-info {
+      align-content: end;
+      max-width: 34rem;
+    }
+  }
+</style>

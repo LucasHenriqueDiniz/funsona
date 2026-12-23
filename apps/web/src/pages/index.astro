@@ -189,7 +189,7 @@ const faqs = [
       {faqs.map((faq) => (
         <details class="fold">
           <summary>{faq.question}<Icon name="down" className="h-5 w-5" /></summary>
-          <p>{faq.answer}</p>
+          <div class="fold-body"><p>{faq.answer}</p></div>
         </details>
       ))}
     </div>

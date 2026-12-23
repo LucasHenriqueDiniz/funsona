@@ -86,8 +86,11 @@ export function useComments(quizSlug: string) {
   return { comments, total, loading, error, submitting, deletingId, reportedIds, load, send, remove, report };
 }
 
+/** The comments' own address on the page: after the login the person is back in front of the box. */
+export const COMMENTS_ID = "comentarios";
+
 /** On click, not in the HTML: a crawler would find one more copy of the login page in every quiz. */
-export const loginHereHref = () => `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+export const loginHereHref = () => `/login?redirect=${encodeURIComponent(`${window.location.pathname}#${COMMENTS_ID}`)}`;
 
 export const commentDate = (value: string) =>
   new Date(value).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });

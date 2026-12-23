@@ -1,0 +1,177 @@
+---
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetch } from "@/lib/api";
+import { coverHue } from "@/lib/picture";
+
+// Login and sign-up: a place that fills the screen and the form in a box over it, with its name on the edge. Somebody
+// who came from a quiz is still in that quiz's place.
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  /** The place, when the person did not come from a quiz. */
+  scene: string;
+  /** Which side of a wide screen the form is on. */
+  side: "left" | "right";
+  /** The name on the edge of the box. */
+  plate: string;
+  headline: string;
+  lead: string;
+  facts: string[];
+}
+
+const { title, description, canonical, scene, side, plate, headline, lead, facts } = Astro.props;
+
+const slug = Astro.url.searchParams.get("redirect")?.match(/^\/quiz\/([a-z0-9-]+)(?:\/play)?(?:#|$)/)?.[1];
+const { data: quiz } = slug && slug !== "new" ? await apiFetch(`/quizzes/${slug}`) : { data: null };
+const cover: string = quiz?.cover_url || scene;
+---
+
+<Layout canonical={canonical} title={title} description={description} hideNav={true} hideFooter={true} scene hue={coverHue(cover)}>
+  <div class:list={["auth", side === "left" && "auth-left"]}>
+    <Scene cover={cover} eager />
+    <div class="auth-shade"></div>
+
+    <a href="/" class="auth-logo">
+      <img src="/android-chrome-192x192.png" alt="" width="44" height="44" />
+      FunSona
+    </a>
+
+    <div class="auth-words">
+      <h2 class="title">{headline}</h2>
+      <p>{lead}</p>
+      <ul class="facts">{facts.map((fact) => <li><span>{fact}</span></li>)}</ul>
+    </div>
+
+    <div class="auth-side">
+      <div class="speech auth-box">
+        <p class="speech-name">{plate}</p>
+        <slot />
+        {quiz && <p class="note mt-5"><Icon name="back" className="mt-0.5 h-5 w-5 shrink-0" /><span>Depois você volta para “{quiz.title}”</span></p>}
+        <div class="mt-6 text-center text-[var(--color-text-secondary)]"><slot name="other" /></div>
+      </div>
+      <p class="auth-terms"><slot name="terms" /></p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .auth {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    align-content: start;
+    padding: 1rem 0.75rem 1.5rem;
+    isolation: isolate;
+  }
+  .auth :global(.scene) {
+    z-index: -2;
+  }
+  .auth-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--ground) 30%, oklch(0.155 0.035 var(--hue) / 0.35) 80%, oklch(0.155 0.035 var(--hue) / 0.6));
+  }
+  .auth-logo {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .auth-logo img {
+    border-radius: 0.7rem;
+  }
+  .auth-words {
+    display: none;
+  }
+  .auth-side {
+    margin-top: clamp(4rem, 17svh, 9rem);
+  }
+  .auth-box {
+    padding: 2.4rem 1.25rem 1.5rem;
+  }
+  .auth-terms {
+    padding: 1.1rem 1rem 0;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .auth-terms :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .auth-terms :global(a:hover) {
+    color: white;
+  }
+  @media (width >= 64rem) {
+    .auth {
+      grid-template: auto 1fr / minmax(0, 1fr) 29rem;
+      column-gap: 4rem;
+      padding: 1.75rem 4vw 2rem 2.5rem;
+    }
+    .auth-left {
+      grid-template-columns: 29rem minmax(0, 1fr);
+      padding-inline: 4vw 2.5rem;
+    }
+    .auth-shade {
+      background:
+        linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.6) 38%, transparent 75%),
+        linear-gradient(to left, oklch(0.155 0.035 var(--hue) / 0.7), transparent 60%);
+    }
+    .auth-left .auth-shade {
+      background:
+        linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.6) 38%, transparent 75%),
+        linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.7), transparent 60%);
+    }
+    .auth-logo {
+      grid-column: 1 / -1;
+    }
+    .auth-words {
+      display: block;
+      align-self: end;
+    }
+    .auth-words h2 {
+      max-width: 13ch;
+      font-size: clamp(4.4rem, 8vw, 8.5rem);
+    }
+    .auth-words p {
+      max-width: 34rem;
+      margin-top: 1.1rem;
+      color: var(--color-text-secondary);
+      font-size: 1.3rem;
+      line-height: 1.4;
+    }
+    .auth-words ul {
+      margin-top: 1rem;
+      color: var(--tint-strong);
+      font-size: 1.1rem;
+      font-weight: 650;
+    }
+    .auth-words li:first-child span::before {
+      content: none;
+    }
+    .auth-side {
+      grid-row: 2;
+      grid-column: 2;
+      align-self: center;
+      margin-top: 1.5rem;
+    }
+    .auth-left .auth-side {
+      grid-column: 1;
+    }
+    .auth-left .auth-words {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+    }
+    .auth-box {
+      padding: 2.75rem 2rem 1.75rem;
+    }
+  }
+</style>

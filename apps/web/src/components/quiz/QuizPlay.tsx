@@ -1,46 +1,64 @@
-import type { CSSProperties } from "react";
+import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { coverPicture } from "@/lib/picture";
+import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
-import type { Option, QuizPayload } from "./play/quiz-content";
+import { outcomePictures, type Option, type QuizPayload } from "./play/quiz-content";
 import { useQuizPlay } from "./play/use-quiz-play";
+import { useReveal } from "./play/use-reveal";
 import QuizResultScreen from "./QuizResultScreen";
 
 const LETTERS = "ABCDEFGH";
 
-/** The place the quiz happens in. `at` and `up` say where the camera looks, from 0 to 1. The picture gives way to the
- *  words, which are what people wait for. */
-export function Place({ cover, at, up }: { cover: string | null | undefined; at: number; up: number }) {
+/** The place the quiz happens in, in three depths: the cover, the light of the quiz over it and, nearer than everything,
+ *  specks out of focus. `at` and `up` say where the camera looks and `lit` how bright it is, from 0 to 1. The picture
+ *  gives way to the words, which are what people wait for. */
+export function Place({ cover, at, up, lit = 0.6 }: { cover: string | null | undefined; at: number; up: number; lit?: number }) {
   return (
-    <div className="scene" style={{ "--at": at, "--up": up } as CSSProperties} aria-hidden="true">
+    <div className="scene" style={{ "--at": at, "--up": up, "--lit": lit } as CSSProperties} aria-hidden="true">
       {cover && <img src={coverPicture(cover, 1280)} alt="" fetchPriority="low" />}
+      <div className="scene-light" />
       <div className="scene-dust" />
+      <div className="scene-near" />
     </div>
   );
 }
 
-function Choice({ option, index, picked, onPick }: { option: Option; index: number; picked: boolean; onPick: () => void }) {
+function Choice({ option, index, picked, fresh, onPick }: { option: Option; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
   return (
     <button type="button" data-option onClick={onPick} aria-pressed={picked} className={`choice ${option.imageUrl ? "choice-picture" : ""}`} style={{ "--i": index } as CSSProperties}>
       {option.imageUrl && <img src={option.imageUrl} alt="" />}
       <span className="choice-letter" aria-hidden="true">{LETTERS[index] ?? index + 1}</span>
       <span className="choice-label">{option.label}</span>
+      {picked && fresh && <span className="sparks" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--s": i } as CSSProperties} />)}</span>}
     </button>
   );
 }
 
 export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; currentUserId?: string | null }) {
   const play = useQuizPlay(quiz);
-  const { questions, question, current, isLast, picked, leaving } = play;
+  const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
+  const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
+  const stage = useRef<HTMLDivElement>(null);
   const quizUrl = `/quiz/${quiz.slug}`;
+  const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
+  const light = useReveal(revealing, pictures.length, winner, play.endReveal);
 
-  if (play.result) {
+  // On a computer the depths move apart a little under the pointer.
+  function look(event: PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    stage.current?.style.setProperty("--px", String((event.clientX / window.innerWidth) * 2 - 1));
+    stage.current?.style.setProperty("--py", String((event.clientY / window.innerHeight) * 2 - 1));
+  }
+
+  if (result && !revealing) {
     return (
       <div ref={play.cardRef}>
         <QuizResultScreen
           quiz={quiz}
-          result={play.result}
+          result={result}
+          revealed={given.id > 0 && pictures.length > 2}
           xpGained={play.xpGained}
           titleRef={play.titleRef}
           currentUserId={currentUserId}
@@ -63,49 +81,66 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
   }
 
   const withPictures = question.options.some((option) => option.imageUrl);
-  const step = questions.length > 1 ? current / (questions.length - 1) : 0;
+  const step = revealing ? 0.5 : questions.length > 1 ? current / (questions.length - 1) : 0;
+  const lit = (current + (picked ? 1 : 0)) / questions.length;
 
   return (
     <>
-      <div className="stage">
-        <Place cover={quiz.cover_url} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} />
+      <div ref={stage} className="stage" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
+        <Place cover={quiz.cover_url} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} lit={lit} />
         <div className="stage-shade" />
+        {/* The light passes over the scene from the side of the answer. */}
+        {given.id > 0 && !revealing && <div key={given.id} className="stage-flash" style={{ "--from": given.from } as CSSProperties} aria-hidden="true" />}
 
-        <div className="stage-top">
+        <div className="stage-top" inert={revealing}>
           <ExitDialog href={quizUrl} answered={play.answered} />
           {/* The page's own title: on screen the question is what matters. */}
           <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
         </div>
 
-        <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
-          <div className="speech question">
-            <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
-            {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
-            <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="outline-none">
-              {question.title.split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
-            </h2>
-            <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
-              {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
+        <Cast pictures={pictures} answer={given} lit={lit} ring={revealing ? light : null} />
+
+        {revealing ? (
+          <section ref={play.cardRef} className="reveal-talk">
+            <h2 ref={play.titleRef} tabIndex={-1} className="title outline-none">E você é…</h2>
+          </section>
+        ) : (
+          <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
+            <div className="min-w-0">
+              {play.said && <p key={question.id} className="said"><b>Você<span className="sr-only">:</span></b> <span>{play.said}</span></p>}
+              <div className="speech question">
+                <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
+                {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
+                <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="outline-none">
+                  {question.title.split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+                </h2>
+                <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
+                  {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div key={question.id} className={withPictures ? "choices choices-pictures" : "choices"}>
-            {question.options.map((option, i) => (
-              <Choice key={option.id} option={option} index={i} picked={picked === option.id} onPick={() => play.pick(option.id)} />
-            ))}
-          </div>
+            <div key={question.id} className={withPictures ? "choices choices-pictures" : "choices"}>
+              {question.options.map((option, i) => (
+                <Choice key={option.id} option={option} index={i} picked={picked === option.id} fresh={play.fresh} onPick={() => play.pick(option.id)} />
+              ))}
+            </div>
 
-          <div className="stage-controls flex min-h-14 items-center justify-between gap-3">
-            {current > 0 ? (
-              <button type="button" onClick={play.back} className="act -ml-1 text-white"><Icon name="back" />Anterior</button>
-            ) : <span />}
-            {isLast ? (
-              <button type="button" onClick={play.finish} disabled={!picked} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">Ver resultado</button>
-            ) : picked && !leaving ? (
-              <button type="button" onClick={play.next} className="act -mr-1 text-white">Próxima<Icon name="next" /></button>
-            ) : null}
-          </div>
-        </section>
+            <div className="stage-controls">
+              {current > 0 ? (
+                <button type="button" onClick={play.back} className="act -ml-1 text-white"><Icon name="back" />Anterior</button>
+              ) : <span />}
+              <p className="stage-keys" aria-hidden="true">
+                {question.options.map((option, i) => <kbd key={option.id}>{LETTERS[i] ?? i + 1}</kbd>)} respondem pelo teclado
+              </p>
+              {isLast ? (
+                <button type="button" onClick={play.finish} disabled={!picked} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">Ver resultado</button>
+              ) : picked && !leaving ? (
+                <button type="button" onClick={play.next} className="act -mr-1 text-white">Próxima<Icon name="next" /></button>
+              ) : <span />}
+            </div>
+          </section>
+        )}
       </div>
 
       {quiz.ads_eligible && (
