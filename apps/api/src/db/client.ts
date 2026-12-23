@@ -351,7 +351,9 @@ export type QuizRow = {
   updated_at: string;
 };
 
-export function serializeQuiz(row: QuizRow, author?: { handle: string; display_name: string; avatar_url: string | null } | null) {
+type QuizAuthor = { handle: string; display_name: string; avatar_url: string | null };
+
+export function serializeQuiz(row: QuizRow, author?: QuizAuthor | null) {
   return {
     ...row,
     content: parseJson(row.content, { questions: [], outcomes: [] }),
@@ -363,29 +365,27 @@ export function serializeQuiz(row: QuizRow, author?: { handle: string; display_n
   };
 }
 
-type AuthorRow = { id: string; handle: string; display_name: string; avatar_url: string | null };
-
 /**
- * The quizzes that `from` selects ("FROM quizzes WHERE …"), each with its author. Both come in one
- * trip to the database: a page is made of several of these lists, and each trip is felt when the
- * database is far from the visitor. `more` goes along in the same trip.
+ * A quiz's columns and its author in one query, so that a list costs one trip to the database: a
+ * page is made of several lists, and each trip is felt when the database is far from the visitor.
  */
-async function selectQuizzes(env: Env["Bindings"], from: string, params: unknown[], more: D1PreparedStatement[] = []) {
-  const db = getDb(env);
-  const [quizzes, authorRows, ...rest] = await db.batch([
-    db.prepare(`SELECT * ${from}`).bind(...params),
-    db.prepare(`SELECT id, handle, display_name, avatar_url FROM profiles WHERE id IN (SELECT author_id ${from})`).bind(...params),
-    ...more,
-  ]);
-  const authors = new Map((authorRows.results as AuthorRow[]).map(({ id, ...author }) => [id, author]));
-  return { data: (quizzes.results as QuizRow[]).map((row) => serializeQuiz(row, authors.get(row.author_id) ?? null)), rest };
+const QUIZ_WITH_AUTHOR = `SELECT *, (
+  SELECT json_object('handle', handle, 'display_name', display_name, 'avatar_url', avatar_url)
+  FROM profiles WHERE profiles.id = quizzes.author_id
+) AS author FROM quizzes`;
+
+type QuizWithAuthorRow = QuizRow & { author: string | null };
+
+function serializeQuizWithAuthor({ author, ...row }: QuizWithAuthorRow) {
+  return serializeQuiz(row, parseJson<QuizAuthor | null>(author, null));
 }
 
 export async function getQuizBySlug(env: Env["Bindings"], slug: string, statusFilter: string | null = "PUBLISHED") {
-  const { data } = statusFilter
-    ? await selectQuizzes(env, "FROM quizzes WHERE slug = ? AND status = ?", [slug, statusFilter])
-    : await selectQuizzes(env, "FROM quizzes WHERE slug = ?", [slug]);
-  return data[0] ?? null;
+  const query = statusFilter
+    ? getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ? AND status = ?`).bind(slug, statusFilter)
+    : getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ?`).bind(slug);
+  const row = await query.first<QuizWithAuthorRow>();
+  return row ? serializeQuizWithAuthor(row) : null;
 }
 
 export async function getQuizById(env: Env["Bindings"], id: string) {
@@ -445,14 +445,16 @@ export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilt
     filters.sort === "likes" ? "likes_count DESC" : filters.sort === "plays" ? "attempts_count DESC" : "created_at DESC";
 
   const whereClause = where.join(" AND ");
-  const { data, rest } = await selectQuizzes(
-    env,
-    `FROM quizzes WHERE ${whereClause} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
-    [...params, filters.limit, offset],
-    [getDb(env).prepare(`SELECT count(*) as n FROM quizzes WHERE ${whereClause}`).bind(...params)]
-  );
+  const db = getDb(env);
+  const [quizzes, count] = await db.batch([
+    db.prepare(`${QUIZ_WITH_AUTHOR} WHERE ${whereClause} ORDER BY ${orderBy} LIMIT ? OFFSET ?`).bind(...params, filters.limit, offset),
+    db.prepare(`SELECT count(*) as n FROM quizzes WHERE ${whereClause}`).bind(...params),
+  ]);
 
-  return { data, total: (rest[0].results as { n: number }[])[0]?.n ?? 0 };
+  return {
+    data: (quizzes.results as QuizWithAuthorRow[]).map(serializeQuizWithAuthor),
+    total: (count.results as { n: number }[])[0]?.n ?? 0,
+  };
 }
 
 export async function insertQuiz(
