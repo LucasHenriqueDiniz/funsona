@@ -5,7 +5,7 @@ import type { QuizPayload, QuizResult } from "./quiz-content";
 /** The picture a friend gets: the medal, the wheel it came from, whose result it is and where to play. */
 export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[]) {
   return async (canvas: CanvasRenderingContext2D, width: number, height: number) => {
-    const centre = { x: width / 2, y: 505 };
+    const centre = { x: width / 2, y: 488 };
     canvas.fillStyle = "#0e1133";
     canvas.fillRect(0, 0, width, height);
 
@@ -50,7 +50,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[
     canvas.fillStyle = "#c6c8ec";
     canvas.font = "500 42px Outfit";
     const asked = balanceText(canvas, quiz.title, width - 160).slice(0, 2);
-    asked.forEach((line, i) => canvas.fillText(line, centre.x, 1036 + i * 52));
+    asked.forEach((line, i) => canvas.fillText(line, centre.x, 1006 + i * 52));
 
     const answer = result.type === "score" ? `${result.value} ${result.title}` : result.title;
     let size = 136;
@@ -61,7 +61,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[
       lines = balanceText(canvas, answer, width - 140);
     } while ((lines.length * size > 140 || lines.some((line) => canvas.measureText(line).width > width - 140)) && size > 40);
     canvas.fillStyle = "#ffffff";
-    const top = 1036 + (asked.length - 1) * 52 + 28 + size * 0.85;
+    const top = 1006 + (asked.length - 1) * 52 + 28 + size * 0.85;
     lines.forEach((line, i) => canvas.fillText(line, centre.x, top + i * size * 1.1));
 
     const logo = await loadForCanvas("/android-chrome-192x192.png");
