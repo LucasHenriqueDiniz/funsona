@@ -496,3 +496,6 @@ a.rank-row:hover {
   max-width: 42rem;
   margin-top: 1rem;
 }
+.piece .bubble[data-comment="padrao"] {
+  background: var(--line);
+}
