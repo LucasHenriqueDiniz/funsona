@@ -31,7 +31,7 @@ function Body({ glance }: { glance: Glance }) {
   return (
     <>
       <div className="flex items-end justify-between gap-3">
-        <h2 id="ranking-de-relance" className="title !whitespace-nowrap text-[2.1rem]">{RANKING_NAMES[window]}</h2>
+        <h2 id="ranking-de-relance" className="title !whitespace-nowrap text-[1.95rem]">{RANKING_NAMES[window]}</h2>
         {closes && <p className="shrink-0 text-[0.95rem] text-[var(--color-text-muted)]">{closes}</p>}
       </div>
       {window !== "weekly" && <p className="mt-2 leading-snug text-[var(--color-text-secondary)]">A semana começou do zero e ainda não tem ninguém. Um quiz já te põe em 1º.</p>}

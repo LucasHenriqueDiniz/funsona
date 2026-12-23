@@ -47,14 +47,14 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[1.25rem] bg-[var(--box)] p-5">
-        <Icon name="star" className="h-9 w-9 text-[var(--color-earned)]" />
-        <div className="min-w-0 flex-1">
+        <Icon name="star" className="h-9 w-9 shrink-0 text-[var(--color-earned)]" />
+        <div className="min-w-0 flex-1 basis-48">
           <p className="text-xl font-bold">Premium {plan === "year" ? "anual" : "mensal"}</p>
           <p className="text-[var(--color-text-secondary)]">{ends_at ? `Cancelado. Continua até ${day(ends_at)}, sem nova cobrança.` : `Renova em ${day(renews_at)} por ${money(amount)}.`}</p>
         </div>
         {ends_at
           ? <button type="button" className="btn btn-play" disabled={busy !== null} onClick={() => void change("resume")}>{busy ? "Voltando…" : "Continuar assinando"}</button>
-          : <button type="button" className="btn btn-quiet" onClick={() => dialog.current?.showModal()}>Cancelar assinatura</button>}
+          : <button type="button" className="btn btn-quiet max-sm:w-full" onClick={() => dialog.current?.showModal()}>Cancelar assinatura</button>}
       </div>
       {!dialog.current?.open && <div className="mt-3"><FormError>{error}</FormError></div>}
 
