@@ -5,7 +5,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/api";
 import { coverHue, coverPicture } from "@/lib/picture";
-import type { ListedQuiz } from "@/lib/quiz-card";
+import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 import { getExploreCategory, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 
@@ -103,7 +103,8 @@ const faqs = [
           <h2 class="title text-[clamp(3.1rem,min(15vw,9.6svh),4rem)] lg:text-[clamp(4.2rem,min(8vw,14svh),8rem)]">
             <a href={`/quiz/${quiz.slug}`}>{quiz.title}</a>
           </h2>
-          {quiz.description && <p class="mt-4 line-clamp-2 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{quiz.description}</p>}
+          <p class="facts mt-3 font-semibold text-[var(--tint-strong)]">{cardFacts(quiz).facts.map((fact) => <span>{fact}</span>)}</p>
+          {quiz.description && <p class="mt-2 line-clamp-2 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{quiz.description}</p>}
           <a href={`/quiz/${quiz.slug}`} class="btn btn-play mt-5 px-8 text-xl max-sm:w-full"><Icon name="play" className="h-6 w-6" />Jogar</a>
         </div>
       </article>
