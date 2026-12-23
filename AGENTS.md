@@ -21,9 +21,8 @@ The project left Supabase for D1, R2 and Clerk in July 2026. What still says Sup
 
 - `supabase/migrations/` is history. The live migrations are in `apps/api/src/db/migrations/`.
 - `pnpm release:ready` cannot pass: three of its steps still check Supabase.
-- `docs/architecture/ARCHITECTURE.md`, `docs/product/README.md`, `docs/roadmap/README.md`,
-  `docs/research/README.md` and `docs/architecture/production-readiness.md` describe Supabase for
-  database, auth and storage. Where they disagree with the code, the code is right.
+- The docs were rewritten against D1, R2 and Clerk on 2026-12-13; the reversed decisions are kept under
+  "Superseded" in `docs/research/README.md`. Where a doc disagrees with the code, the code is right.
 
 ## Commands
 
@@ -31,11 +30,13 @@ The project left Supabase for D1, R2 and Clerk in July 2026. What still says Sup
 pnpm install
 pnpm dev                              # web on 4321, API on 8787
 pnpm --filter @funsona/web dev        # one app
-pnpm lint && pnpm typecheck           # what CI runs; there are no tests
+pnpm lint && pnpm typecheck && pnpm test   # what CI runs
 pnpm build
 pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 ```
 
+- Tests are vitest, in `apps/api` only. `useTestApi()` in `apps/api/src/test/api.ts` gives a test the whole
+  API over an empty local D1, with a signed-in user when it needs one.
 - `pnpm --filter` with no match exits 0, so a wrong package name looks like success.
 - **A push to `main` deploys both apps to production** (`docs/architecture/deploy.md`). There is no
   separate deploy step.
@@ -62,7 +63,7 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
   request that needs the write is the go, and this replaces the go that older plans ask for, slice 04
   of the recovery plan included. What protects the data is the `d1-write` skill: backup, dry run,
   write, checks, then a report of what changed and how to undo it. It also says when to stop.
-- **Push, open the PR and merge it without asking**, once `pnpm lint` and `pnpm typecheck` pass and the PR's
+- **Push, open the PR and merge it without asking**, once `pnpm lint`, `pnpm typecheck` and `pnpm test` pass and the PR's
   checks are green (decided 2026-12-12). Here this replaces the `hexagram` rule that merging and pushing
   wait for the owner. It covers the PR of the task at hand: another open PR, or one that names a date or
   a condition, keeps its own terms, and so does the recovery experiment. A merge publishes, so open the
@@ -85,8 +86,9 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 - **Pages reads the `wrangler.toml` at the repo root**, not `apps/web/wrangler.toml`.
 - **Security headers and the CSP are set in `apps/web/src/middleware.ts`.** Cloudflare ignores
   `public/_headers` for routes the Worker handles. A new third-party script needs its host there.
-- **i18n is `pt` (no prefix), `en` and `es`, for static pages only.** A quiz exists in one language, so
-  `/en/quiz/*` and `/es/quiz/*` redirect to `/quiz/*`.
+- **Only `pt` pages exist.** Astro's i18n config lists `pt` (no prefix), `en` and `es`, but no page is
+  built under `/en/` or `/es/`, so those answer 404. A quiz exists in one language, and `/en/quiz/*` and
+  `/es/quiz/*` redirect to `/quiz/*`.
 - **Quiz slugs and outcome keys are stable.** A renamed slug loses its Search history; a renamed
   outcome key loses its image.
 

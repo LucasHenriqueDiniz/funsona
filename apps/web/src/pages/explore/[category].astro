@@ -23,7 +23,8 @@ if (slug !== category.slug) {
 // content" the AdSense policy names. It is not found until a quiz is tagged into it.
 // An empty catalogue is an outage, not an empty category (the site lists 66 quizzes):
 // answer 503 so Google retries instead of dropping every category at once.
-const catalogue = await fetchAllPublishedQuizzes<any>();
+const sort = Astro.url.searchParams.get("sort") || "";
+const catalogue = await fetchAllPublishedQuizzes<any>(sort);
 if (catalogue.length === 0) {
   return apiUnavailableResponse(Astro.url.pathname, { error: "empty quiz listing", status: 0 });
 }
@@ -31,7 +32,6 @@ if (!catalogue.some((quiz) => quizMatchesCategory(quiz, category))) {
   return Astro.rewrite("/404");
 }
 
-const sort = Astro.url.searchParams.get("sort") || "";
 const page = parseInt(Astro.url.searchParams.get("page") || "1");
 const search = Astro.url.searchParams.get("search") || "";
 const locale = Astro.currentLocale || "pt";
@@ -41,5 +41,5 @@ const description = `${text.description} Explore quizzes de ${text.name.toLowerC
 ---
 
 <Layout title={title} description={description} canonical={`/explore/${category.slug}`}>
-  <ExploreCatalog category={category} sort={sort} page={page} search={search} locale={locale} />
+  <ExploreCatalog catalogue={catalogue} category={category} sort={sort} page={page} search={search} locale={locale} />
 </Layout>

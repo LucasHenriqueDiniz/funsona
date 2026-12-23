@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import ExploreCatalog from "@/components/explore/ExploreCatalog.astro";
+import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
+import { apiUnavailableResponse } from "@/lib/api-unavailable";
 
 const tag = Astro.url.searchParams.get("tag");
 const sort = Astro.url.searchParams.get("sort") || "";
@@ -9,8 +11,14 @@ const search = Astro.url.searchParams.get("search") || "";
 // Sort, tag and search reorder or filter the same catalogue, so they share
 // /explore as their canonical. A later page lists other quizzes and keeps its own.
 const canonical = page > 1 ? `/explore?page=${page}` : "/explore";
+
+// An empty catalogue is an outage, as on the category pages: 503, not a page that says there are no quizzes.
+const catalogue = await fetchAllPublishedQuizzes<any>(sort);
+if (catalogue.length === 0) {
+  return apiUnavailableResponse(Astro.url.pathname, { error: "empty quiz listing", status: 0 });
+}
 ---
 
 <Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag." canonical={canonical}>
-  <ExploreCatalog tag={tag} sort={sort} page={page} search={search} locale={Astro.currentLocale || "pt"} />
+  <ExploreCatalog catalogue={catalogue} tag={tag} sort={sort} page={page} search={search} locale={Astro.currentLocale || "pt"} />
 </Layout>

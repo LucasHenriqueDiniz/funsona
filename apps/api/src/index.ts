@@ -30,6 +30,8 @@ export type Env = {
     QUIZ_IMAGES: R2Bucket;
     PROFILE_MEDIA: R2Bucket;
     ENVIRONMENT: string;
+    /** "on" opens the Premium checkout. Anything else, or nothing, keeps it closed. */
+    PREMIUM_SALES?: string;
   };
   Variables: {
     userId?: string;
@@ -41,6 +43,29 @@ export type Env = {
 const app = new Hono<Env>();
 
 app.use(logger());
+
+// Headers that tell the browser how to treat what this Worker sends, and block
+// nothing it already loads. The site sets its own in apps/web/src/middleware.ts;
+// api.funsona.com answered with none.
+// - nosniff only goes on a response with a real Content-Type. An R2 object
+//   stored without one would come back as application/octet-stream, and
+//   nosniff on that can stop the browser from showing it as an image on
+//   funsona.com, which loads /media/* cross-origin.
+// - Nothing frames the API, so X-Frame-Options can deny it outright.
+// - HSTS here matches the apex, which already sends it with includeSubDomains.
+// Hono's secureHeaders() is not used because its defaults include
+// Cross-Origin-Resource-Policy: same-origin, which would block those images.
+app.use(async (c, next) => {
+  await next();
+  const headers = c.res.headers;
+  const type = headers.get("Content-Type") ?? "";
+  if (type && !type.startsWith("application/octet-stream")) {
+    headers.set("X-Content-Type-Options", "nosniff");
+  }
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+});
+
 app.use(prettyJSON());
 app.use(
   cors({

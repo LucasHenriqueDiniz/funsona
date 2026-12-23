@@ -12,6 +12,7 @@ import { jsonForScript } from "@/lib/json-for-script";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import { getProfile } from "@/lib/api-server";
 import { BRAND_DISCLAIMER } from "@/lib/legal";
+import { quizShareImage } from "@/lib/share-image";
 import { landingOutcomes, landingQuestions, type LandingQuiz, type RelatedQuiz } from "@/lib/quiz-landing";
 
 const { slug } = Astro.params;
@@ -36,7 +37,7 @@ if (error || !data) {
 const quiz: LandingQuiz = data;
 const title = `${quiz.title} | FunSona`;
 const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
-const image = `${Astro.url.origin}/og/${slug}`;
+const image = quizShareImage(quiz.cover_url);
 
 // "Mais para jogar": curated quizzes sharing this quiz's first tag, or the most played when there
 // is no tag or nothing else carries it. Both listings are curated-only since AdSense slice 2.
@@ -69,7 +70,7 @@ const curated = Boolean(quiz.ads_eligible);
     "@type": "Quiz",
     name: quiz.title,
     description: quiz.description,
-    image: image,
+    image: new URL(image, Astro.url.origin).href,
     author: {
       "@type": "Person",
       name: quiz.author?.display_name || quiz.author?.handle,

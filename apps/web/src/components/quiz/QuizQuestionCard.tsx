@@ -1,10 +1,14 @@
+import type { Ref } from "react";
+
 interface QuizQuestionCardProps {
+  titleRef: Ref<HTMLHeadingElement>;
   title: string;
   imageUrl?: string;
   isAnimating: boolean;
 }
 
 export default function QuizQuestionCard({
+  titleRef,
   title,
   imageUrl,
   isAnimating,
@@ -36,7 +40,11 @@ export default function QuizQuestionCard({
       )}
 
       <div className={`relative ${imageUrl ? "-mt-10" : ""} p-6 sm:p-10 lg:p-12`}>
-        <h2 className="max-w-4xl text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h2
+          ref={titleRef}
+          tabIndex={-1}
+          className="max-w-4xl text-3xl font-black leading-[1.05] tracking-tight text-white outline-none sm:text-5xl lg:text-6xl"
+        >
           {title}
         </h2>
       </div>

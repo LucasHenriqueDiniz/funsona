@@ -2,9 +2,11 @@
 import QuizCard from "@/components/QuizCard.astro";
 import { apiFetch } from "@/lib/api";
 import { exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
-import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
+import { matchesSearch } from "@funsona/shared";
 
 interface Props {
+  /** Every listed quiz, in the order of `sort`. The page loads it, to answer 503 when the API is down. */
+  catalogue: any[];
   tag?: string | null;
   sort?: string;
   page?: number;
@@ -13,7 +15,7 @@ interface Props {
   locale?: string;
 }
 
-const { tag = null, sort = "", page = 1, search = "", category, locale = "pt" } = Astro.props;
+const { catalogue, tag = null, sort = "", page = 1, search = "", category, locale = "pt" } = Astro.props;
 const selectedCategory = category || getExploreCategoryFromAnySlug(tag);
 const basePath = selectedCategory ? getExploreCategoryUrl(selectedCategory.slug) : "/explore";
 const categoryText = selectedCategory ? getCategoryText(selectedCategory, locale) : null;
@@ -32,24 +34,9 @@ function withParams(path: string, params: Record<string, string | undefined>) {
   return queryString ? `${path}?${queryString}` : path;
 }
 
-const normalize = (value: string) =>
-  value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-
-const tokenize = (value: string) =>
-  normalize(value).split(/[^a-z0-9]+/).map((t) => t.trim()).filter((t) => t.length > 1);
-
-const searchTokens = tokenize(search || "");
-const matchesSearch = (quiz: any) => {
-  if (!search) return true;
-  const combined = `${normalize(quiz.title || "")} ${normalize(quiz.description || "")}`;
-  const normalizedSearch = normalize(search);
-  if (combined.includes(normalizedSearch)) return true;
-  if (searchTokens.length === 0) return false;
-  return searchTokens.every((token) => combined.includes(token));
-};
-
-
 const isCategoryMode = !!selectedCategory;
+// A tag that is not a category stays in the links, or sorting and paging would leave it.
+const tagParam = isCategoryMode ? undefined : tag || undefined;
 const params = new URLSearchParams();
 if (sort) params.set("sort", sort);
 if (!isCategoryMode && tag) params.set("tag", tag);
@@ -57,17 +44,15 @@ if (!isCategoryMode && search) params.set("search", search);
 if (!isCategoryMode) params.set("page", String(pageNum));
 params.set("limit", String(limit));
 
-// A category filters the whole catalogue, so it needs every page of it; the plain
-// listing pages through the API instead.
-const { data: rawQuizzes, meta: apiMeta } = isCategoryMode
-  ? { data: await fetchAllPublishedQuizzes<any>(sort), meta: null }
+// A category filters the whole catalogue; the plain listing pages through the API instead.
+const { data: rawQuizzes, meta: apiMeta, error: apiError } = isCategoryMode
+  ? { data: catalogue, meta: null, error: null }
   : await apiFetch(`/quizzes?${params.toString()}`);
 const allQuizzes = rawQuizzes || [];
 // Tabs link only categories that have a curated quiz: an empty one answers 404.
-const catalogueForTabs = isCategoryMode ? allQuizzes : await fetchAllPublishedQuizzes<any>();
-const populatedCategories = exploreCategories.filter((cat) => catalogueForTabs.some((quiz: any) => quizMatchesCategory(quiz, cat)));
+const populatedCategories = exploreCategories.filter((cat) => catalogue.some((quiz: any) => quizMatchesCategory(quiz, cat)));
 const filteredQuizzes = isCategoryMode
-  ? allQuizzes.filter((quiz: any) => quizMatchesCategory(quiz, selectedCategory!)).filter(matchesSearch)
+  ? allQuizzes.filter((quiz: any) => quizMatchesCategory(quiz, selectedCategory!)).filter((quiz: any) => !search || matchesSearch(search, [quiz.title, quiz.description, ...(quiz.tags || [])]))
   : allQuizzes;
 const offset = (pageNum - 1) * limit;
 const quizzes = isCategoryMode ? filteredQuizzes.slice(offset, offset + limit) : filteredQuizzes;
@@ -113,6 +98,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
         <!-- Search bar -->
         <form action={basePath} method="get" class="mt-7 flex gap-3">
           {sort && <input type="hidden" name="sort" value={sort} />}
+          {tagParam && <input type="hidden" name="tag" value={tagParam} />}
           <div class="relative flex-1">
             <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -221,17 +207,19 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
   <!-- Results header: count + sort -->
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <p class="text-sm font-medium text-[var(--color-text-muted)]">
-      <span class="font-extrabold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</span>
-      {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
-      {search && <span class="ml-1 text-[var(--color-text-muted)]">para "<span class="text-[var(--color-text-primary)]">{search}</span>"</span>}
-    </p>
+    {!apiError && (
+      <p class="text-sm font-medium text-[var(--color-text-muted)]">
+        <span class="font-extrabold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</span>
+        {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
+        {search && <span class="ml-1 text-[var(--color-text-muted)]">para "<span class="text-[var(--color-text-primary)]">{search}</span>"</span>}
+      </p>
+    )}
 
     <!-- Sort pills -->
     <div class="flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-1">
       {sortOptions.map((option) => (
         <a
-          href={withParams(basePath, { sort: option.value || undefined, search: search || undefined })}
+          href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })}
           class={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${sort === option.value ? "bg-brand-500 text-white shadow-sm" : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
         >
           {option.label}
@@ -244,6 +232,15 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   {quizzes.length > 0 ? (
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {quizzes.map((quiz: any) => <QuizCard {...quiz} />)}
+    </div>
+  ) : apiError ? (
+    <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-6 py-20 text-center">
+      <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-3xl">🔌</div>
+      <p class="text-lg font-extrabold text-[var(--color-text-primary)]">Não conseguimos carregar os quizzes agora.</p>
+      <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tente de novo em alguns minutos.</p>
+      <a href={Astro.url.pathname + Astro.url.search} class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
+        Tentar de novo
+      </a>
     </div>
   ) : (
     <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-20 text-center">
@@ -261,7 +258,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     <div class="flex items-center justify-center gap-2 pt-2">
       {pageNum > 1 ? (
         <a
-          href={withParams(basePath, { sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })}
+          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })}
           class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
@@ -275,7 +272,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
           const active = p === pageNum;
           return (
             <a
-              href={withParams(basePath, { sort: sort || undefined, search: search || undefined, page: String(p) })}
+              href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })}
               class={`flex h-10 min-w-[2.5rem] items-center justify-center rounded-xl px-2 text-sm font-bold transition ${active ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-brand-400/50 hover:text-brand-500"}`}
             >
               {p}
@@ -286,7 +283,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
       {pageNum < totalPages ? (
         <a
-          href={withParams(basePath, { sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })}
+          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })}
           class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -313,8 +310,8 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
         Sobre o catálogo de quizzes do FunSona
       </h2>
       <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade reescritos e revisados um a
-        um, cada um com imagens próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
+        Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
+        próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
         curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
         descrição, o que ele mede, como a pontuação funciona e o link para jogar.
       </p>

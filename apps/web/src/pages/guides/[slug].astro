@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { getEntry, render } from "astro:content";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/share-image";
 
 const locale = (Astro.currentLocale || "pt") as "pt" | "en" | "es";
 const { slug } = Astro.params;
@@ -13,7 +14,7 @@ if (!entry) {
 
 const { Content } = await render(entry);
 const canonical = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
-const image = `${Astro.url.origin}/og-default.svg`;
+const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 ---
 
 <Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads>

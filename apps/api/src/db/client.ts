@@ -1,7 +1,10 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
+import { hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
+import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
+import { nextStreak } from "../domain/streak.js";
 
 export function getDb(env: Env["Bindings"]) {
   return env.DB;
@@ -46,6 +49,7 @@ export type ProfileRow = {
   level: number;
   is_premium: number;
   is_admin: number;
+  stripe_customer_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -202,29 +206,45 @@ export async function resolveProfileIdForClerkUser(
   return clerkUserId;
 }
 
-export async function upsertProfileFromClerk(
+/** Brings over what changed at Clerk. Not the name: Clerk's only starts the profile off, and from then on it is
+ *  the one the person chose in Settings. */
+export async function updateProfileFromClerk(
   env: Env["Bindings"],
   id: string,
-  fields: { handleSeed: string; displayName: string; email: string | null; avatarUrl: string | null }
+  fields: { email: string | null; avatarUrl: string | null }
 ) {
   const existing = await getProfileById(env, id);
-  if (!existing) {
-    await ensureProfileExists(env, id, fields);
-    return;
-  }
-  const updates: Record<string, unknown> = { display_name: fields.displayName || existing.display_name };
+  if (!existing) return;
+  const updates: Record<string, unknown> = {};
   if (fields.email) updates.email = fields.email;
   if (fields.avatarUrl && existing.avatar_source !== "storage") updates.avatar_url = fields.avatarUrl;
   await updateProfile(env, id, updates);
 }
 
-// Clerk's user.deleted webhook carries the Clerk id, which for users carried
-// over from Supabase is not the profile's primary key.
-export async function deleteProfileByClerkUserId(env: Env["Bindings"], clerkUserId: string) {
-  await getDb(env)
-    .prepare("DELETE FROM profiles WHERE clerk_user_id = ? OR (id = ? AND clerk_user_id IS NULL)")
-    .bind(clerkUserId, clerkUserId)
-    .run();
+/** Deletes a profile. The cascade takes the quizzes, with everything other people did on them, and the person's
+ *  comments, likes and progress. Their plays of other quizzes stay, without a name. */
+export async function deleteProfile(env: Env["Bindings"], id: string) {
+  const db = getDb(env);
+  await db.batch([
+    // The likes go with the person, and the counters of the quizzes they liked are not part of the cascade.
+    db
+      .prepare(
+        `UPDATE quizzes SET likes_count = (SELECT count(*) FROM quiz_likes l WHERE l.quiz_id = quizzes.id AND l.user_id <> ?1)
+         WHERE id IN (SELECT quiz_id FROM quiz_likes WHERE user_id = ?1)`
+      )
+      .bind(id),
+    // Reports have no foreign key to what they are about: left open, they would stay in the queue about nothing.
+    db
+      .prepare(
+        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted'
+         WHERE resolved_at IS NULL AND (
+           (target_type = 'quiz' AND target_id IN (SELECT id FROM quizzes WHERE author_id = ?1))
+           OR (target_type = 'comment' AND target_id IN (
+             SELECT id FROM quiz_comments WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1))))`
+      )
+      .bind(id, nowIso()),
+    db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
+  ]);
 }
 
 export async function updateProfile(env: Env["Bindings"], id: string, updates: Record<string, unknown>) {
@@ -236,6 +256,74 @@ export async function updateProfile(env: Env["Bindings"], id: string, updates: R
     .bind(...cols.map((c) => updates[c]), nowIso(), id)
     .run();
   return getProfileById(env, id);
+}
+
+// ─── Subscriptions ──────────────────────────────────────────────────────────
+
+export type SubscriptionRow = {
+  id: string;
+  customer_id: string;
+  profile_id: string;
+  status: string;
+  current_period_end: string | null;
+  canceled_at: string | null;
+  created_at: string;
+  synced_at: string;
+};
+
+/** Stores a subscription as Stripe has it and works out `is_premium` again. Nothing else writes that column.
+ *  Returns false, and stores nothing, when no profile is behind the subscription. */
+export async function saveSubscription(
+  env: Env["Bindings"],
+  row: Omit<SubscriptionRow, "profile_id"> & { profile_id: string | null }
+): Promise<boolean> {
+  const db = getDb(env);
+  const [, premium] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO subscriptions (id, customer_id, profile_id, status, current_period_end, canceled_at, created_at, synced_at)
+         SELECT ?1, ?2, id, ?4, ?5, ?6, ?7, ?8 FROM profiles
+         WHERE id = COALESCE((SELECT profile_id FROM subscriptions WHERE id = ?1), ?3)
+         ON CONFLICT(id) DO UPDATE SET
+           status = excluded.status,
+           current_period_end = excluded.current_period_end,
+           canceled_at = excluded.canceled_at,
+           synced_at = excluded.synced_at
+         WHERE excluded.synced_at >= subscriptions.synced_at`
+      )
+      .bind(
+        row.id,
+        row.customer_id,
+        row.profile_id,
+        row.status,
+        row.current_period_end,
+        row.canceled_at,
+        row.created_at,
+        row.synced_at
+      ),
+    // A failed renewal (past_due) is not premium: it comes back when the card goes through.
+    db
+      .prepare(
+        `UPDATE profiles SET
+           is_premium = EXISTS (SELECT 1 FROM subscriptions WHERE profile_id = profiles.id AND status IN ('active', 'trialing')),
+           stripe_customer_id = COALESCE(stripe_customer_id, ?2)
+         WHERE id = (SELECT profile_id FROM subscriptions WHERE id = ?1)`
+      )
+      .bind(row.id, row.customer_id),
+  ]);
+  return premium.meta.changes > 0;
+}
+
+/** Every Stripe customer a person has been. One, unless they subscribed before the checkout reused it. */
+export async function stripeCustomersOf(env: Env["Bindings"], profileId: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare(
+      `SELECT customer_id FROM subscriptions WHERE profile_id = ?1
+       UNION SELECT stripe_customer_id FROM profiles WHERE id = ?1 AND stripe_customer_id IS NOT NULL`
+    )
+    .bind(profileId)
+    .all<{ customer_id: string }>();
+  return results.map((row) => row.customer_id);
 }
 
 // ─── Quizzes ────────────────────────────────────────────────────────────────
@@ -314,6 +402,18 @@ export type ListQuizzesFilters = {
 /** The seed account that authored the editorial catalogue (see 0004 and 0005). */
 export const SEED_AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
 
+/** Ids of the listed quizzes whose title, description or tags match `search`.
+ *  Compared here because SQLite's LIKE does not fold accents and D1 refuses a pattern over 50 bytes. Nothing
+ *  is stored for it on purpose: the editorial scripts write titles straight to D1, and a copy would go stale. */
+async function searchQuizIds(env: Env["Bindings"], search: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare("SELECT id, title, description, tags FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1")
+    .all<{ id: string; title: string; description: string | null; tags: string | null }>();
+  return results
+    .filter((quiz) => matchesSearch(search, [quiz.title, quiz.description, ...(JSON.parse(quiz.tags || "[]") as string[])]))
+    .map((quiz) => quiz.id);
+}
+
 /** Every public listing goes through here — home, explore, search, related,
  *  the result screen and the sitemap — so this is where curation applies:
  *  only quizzes with ads_eligible = 1 are listed. A non-curated quiz is still
@@ -325,17 +425,17 @@ export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilt
   const params: unknown[] = [];
 
   if (filters.tag) {
-    // tags is stored as a JSON array string; match a quoted element.
-    where.push("tags LIKE ?");
-    params.push(`%"${filters.tag}"%`);
+    // tags is stored as a JSON array string; match a quoted element. instr() because of LIKE's 50 bytes.
+    where.push("instr(lower(tags), ?) > 0");
+    params.push(JSON.stringify(filters.tag.toLowerCase()));
   }
   if (filters.minAttempts > 0) {
     where.push("attempts_count >= ?");
     params.push(filters.minAttempts);
   }
   if (filters.search) {
-    where.push("(title LIKE ? OR description LIKE ?)");
-    params.push(`%${filters.search}%`, `%${filters.search}%`);
+    where.push("id IN (SELECT value FROM json_each(?))");
+    params.push(JSON.stringify(await searchQuizIds(env, filters.search)));
   }
 
   const orderBy =
@@ -516,6 +616,12 @@ export function calculateLevel(xp: number) {
   return Math.max(1, Math.floor(Math.sqrt(xp / 50)) + 1);
 }
 
+/** Writes the level that goes with `xp`, only while the profile still has that much: of two awards landing
+ *  together, the later one sets it. */
+async function setLevel(env: Env["Bindings"], userId: string, xp: number) {
+  await getDb(env).prepare("UPDATE profiles SET level = ? WHERE id = ? AND xp = ?").bind(calculateLevel(xp), userId, xp).run();
+}
+
 export async function insertQuizResult(
   env: Env["Bindings"],
   input: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
@@ -523,66 +629,71 @@ export async function insertQuizResult(
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
-  const today = now.slice(0, 10);
+  const today = dayInBrazil(new Date(now));
 
-  await db
-    .prepare(
-      "INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-    )
-    .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now)
-    .run();
-
-  await db
-    .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
-    .bind(input.quizId)
-    .run();
-
-  const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(input.userId).first<{ xp: number }>();
-  const newXp = (profile?.xp ?? 0) + input.xpGained;
-  await db
-    .prepare("UPDATE profiles SET xp = ?, level = ?, updated_at = ? WHERE id = ?")
-    .bind(newXp, calculateLevel(newXp), now, input.userId)
-    .run();
-
-  const existingLb = await db.prepare("SELECT user_id FROM leaderboard WHERE user_id = ?").bind(input.userId).first();
-  if (existingLb) {
-    await db
+  // One batch, which is one transaction: the saved play is what says the XP was paid, so if the profile did
+  // not get it, the play must not stay. The statements after the first read the XP it saved.
+  const [saved, , profile] = await db.batch<{ xp_gained: number; xp: number }>([
+    // Only the first play of each quiz earns XP. The INSERT itself decides, so of two plays arriving together
+    // one is the first. A unique index cannot do it: repeated plays are kept, and there are many already.
+    db
       .prepare(
-        "UPDATE leaderboard SET xp_all_time = xp_all_time + ?, xp_weekly = xp_weekly + ?, xp_monthly = xp_monthly + ?, updated_at = ? WHERE user_id = ?"
+        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0 ELSE ?7 END, ?8)
+         RETURNING xp_gained`
       )
-      .bind(input.xpGained, input.xpGained, input.xpGained, now, input.userId)
-      .run();
-  } else {
-    await db
-      .prepare("INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(input.userId, input.xpGained, input.xpGained, input.xpGained, now)
-      .run();
-  }
+      .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now),
+    db
+      .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
+      .bind(input.quizId),
+    db
+      .prepare(
+        `UPDATE profiles SET xp = COALESCE(xp, 0) + (SELECT xp_gained FROM quiz_results WHERE id = ?), updated_at = ?
+         WHERE id = ? RETURNING xp`
+      )
+      .bind(id, now, input.userId),
+    db
+      .prepare(
+        `INSERT INTO leaderboard (user_id, xp_all_time, xp_weekly, xp_monthly, updated_at)
+         SELECT user_id, xp_gained, xp_gained, xp_gained, created_at FROM quiz_results WHERE id = ?
+         ON CONFLICT(user_id) DO UPDATE SET
+           xp_all_time = xp_all_time + excluded.xp_all_time,
+           xp_weekly = xp_weekly + excluded.xp_weekly,
+           xp_monthly = xp_monthly + excluded.xp_monthly,
+           updated_at = excluded.updated_at`
+      )
+      .bind(id),
+  ]);
+  const xpGained = saved.results[0].xp_gained;
+  if (xpGained > 0) await setLevel(env, input.userId, profile.results[0].xp);
 
   const streak = await db
     .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
     .bind(input.userId)
     .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
 
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   if (!streak) {
+    // DO NOTHING: a play landing at the same time may have just created the row, for the same day.
     await db
-      .prepare("INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?)")
+      .prepare(
+        "INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?) ON CONFLICT(user_id) DO NOTHING"
+      )
       .bind(input.userId, today, now)
       .run();
-  } else if (streak.last_activity_date !== today) {
-    const nextStreak = streak.last_activity_date === yesterday ? streak.current_streak + 1 : 1;
+  } else if ((streak.last_activity_date ?? "") < today) {
+    // `<`, not `!==`: rows written when the day was still UTC's can be one day ahead.
+    const next = nextStreak(streak.last_activity_date, streak.current_streak, today);
     await db
       .prepare(
         "UPDATE user_streaks SET current_streak = ?, longest_streak = MAX(longest_streak, ?), last_activity_date = ?, updated_at = ? WHERE user_id = ?"
       )
-      .bind(nextStreak, nextStreak, today, now, input.userId)
+      .bind(next, next, today, now, input.userId)
       .run();
   }
 
   await checkUserAchievements(env, input.userId);
 
-  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: input.resultType, result_value: input.resultValue, xp_gained: input.xpGained, created_at: now };
+  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: input.resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now };
 }
 
 type AchievementRow = { id: string; criteria_type: string; criteria_value: number; xp_reward: number };
@@ -614,13 +725,19 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
     if (earnedIds.has(a.id)) continue;
     const current = stats[a.criteria_type];
     if (current !== undefined && current >= a.criteria_value) {
-      await db
-        .prepare("INSERT INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)")
-        .bind(userId, a.id, nowIso())
-        .run();
-      if (a.xp_reward > 0) {
-        await db.prepare("UPDATE profiles SET xp = xp + ? WHERE id = ?").bind(a.xp_reward, userId).run();
-      }
+      // One batch, for the reason insertQuizResult() has one. The reward goes first and only to who does not
+      // have the achievement yet: a check running at the same time may have just given it.
+      const [rewarded] = await db.batch<{ xp: number }>([
+        db
+          .prepare(
+            `UPDATE profiles SET xp = COALESCE(xp, 0) + ?1
+             WHERE id = ?2 AND NOT EXISTS (SELECT 1 FROM user_achievements WHERE user_id = ?2 AND achievement_id = ?3)
+             RETURNING xp`
+          )
+          .bind(a.xp_reward, userId, a.id),
+        db.prepare("INSERT OR IGNORE INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)").bind(userId, a.id, nowIso()),
+      ]);
+      if (rewarded.results.length > 0) await setLevel(env, userId, rewarded.results[0].xp);
     }
   }
 }
@@ -632,31 +749,19 @@ export async function checkCreatorAchievements(env: Env["Bindings"], authorId: s
 // ─── Leaderboard windows ────────────────────────────────────────────────────
 // Ported from get_leaderboard_window()/get_my_leaderboard_rank() (008_leaderboard_windows.sql).
 
-function windowStartIso(window: string) {
-  const now = new Date();
-  if (window === "weekly") {
-    const day = (now.getUTCDay() + 6) % 7; // Monday = 0
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day));
-    return start.toISOString();
-  }
-  if (window === "monthly") {
-    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
-  }
-  return null;
-}
-
 export type LeaderboardEntry = { user_id: string; xp: number; handle: string; display_name: string; avatar_url: string | null; level: number };
 
 export async function getLeaderboardWindow(env: Env["Bindings"], window: string, limit: number, offset: number): Promise<LeaderboardEntry[]> {
   const db = getDb(env);
   if (window === "weekly" || window === "monthly") {
-    const since = windowStartIso(window)!;
+    const since = rankingStart(window, new Date());
     const { results } = await db
       .prepare(
         `SELECT qr.user_id as user_id, SUM(qr.xp_gained) as xp, p.handle as handle, p.display_name as display_name, p.avatar_url as avatar_url, p.level as level
          FROM quiz_results qr JOIN profiles p ON p.id = qr.user_id
          WHERE qr.user_id IS NOT NULL AND qr.created_at >= ?
          GROUP BY qr.user_id, p.handle, p.display_name, p.avatar_url, p.level
+         HAVING SUM(qr.xp_gained) > 0
          ORDER BY xp DESC LIMIT ? OFFSET ?`
       )
       .bind(since, limit, offset)
@@ -679,13 +784,13 @@ export async function getLeaderboardWindow(env: Env["Bindings"], window: string,
 // the next distinct score skips ahead.
 export async function getMyLeaderboardRank(env: Env["Bindings"], userId: string, window: string) {
   const db = getDb(env);
-  const since = windowStartIso(window);
+  const since = rankingStart(window, new Date());
   const statement = since
     ? db
         .prepare(
           `WITH totals AS (
              SELECT user_id, SUM(xp_gained) AS xp FROM quiz_results
-             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id
+             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id HAVING SUM(xp_gained) > 0
            )
            SELECT me.xp AS xp, (SELECT count(*) FROM totals t WHERE t.xp > me.xp) + 1 AS rank
            FROM totals me WHERE me.user_id = ?`
@@ -756,6 +861,7 @@ export async function getCommentOwner(env: Env["Bindings"], commentId: string) {
 
 export async function deleteComment(env: Env["Bindings"], commentId: string) {
   await getDb(env).prepare("DELETE FROM quiz_comments WHERE id = ?").bind(commentId).run();
+  await resolveOpenReports(env, "comment", commentId, "deleted");
 }
 
 export async function hideComment(env: Env["Bindings"], commentId: string) {
@@ -782,6 +888,15 @@ export async function resolveOpenReports(env: Env["Bindings"], targetType: "comm
   await getDb(env)
     .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = ? WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
     .bind(nowIso(), action, targetType, targetId)
+    .run();
+}
+
+export async function dismissReports(env: Env["Bindings"], ids: string[]) {
+  await getDb(env)
+    .prepare(
+      "UPDATE content_reports SET resolved_at = ?, resolved_action = 'dismissed' WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NULL"
+    )
+    .bind(nowIso(), JSON.stringify(ids))
     .run();
 }
 
@@ -848,19 +963,26 @@ export async function getUserAchievements(env: Env["Bindings"], userId: string) 
 /** On a public profile only published quizzes show, and the seed account shows
  *  only its curated ones — its profile is linked from every seed quiz page, so
  *  it would otherwise lead straight into the non-curated catalogue. A user's own
- *  view (publicView = false) keeps drafts and everything else. */
+ *  view (publicView = false) keeps drafts and everything else, and says what to fix in each published quiz. */
 const PUBLIC_QUIZ_FILTER = `q.status = 'PUBLISHED' AND (q.ads_eligible = 1 OR q.author_id != '${SEED_AUTHOR_ID}')`;
 
 export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string, limit: number, publicView: boolean) {
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.likes_count, q.attempts_count, q.created_at
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all();
-  return results;
+    .all<{ type: QuizType; status: string; content?: string | null }>();
+  if (publicView) return results;
+
+  return results.map(({ content: stored, ...quiz }) => {
+    const content = parseJson<StoredQuizContent>(stored, {});
+    // The author cannot fix a question that the editor does not open.
+    const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
+    return { ...quiz, problems: problems.map(({ message }) => message) };
+  });
 }
 
 export async function getUserPlayedQuizzes(

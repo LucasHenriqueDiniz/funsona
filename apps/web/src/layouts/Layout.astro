@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/share-image";
 
 export interface Props {
   title: string;
@@ -27,7 +28,7 @@ export interface Props {
   ads?: boolean;
 }
 
-const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = "/og-default.svg", canonical, transparentNav, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
+const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, transparentNav, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
 const siteUrl = Astro.site || new URL(Astro.url.origin);
 const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
 // A page that names no canonical gets its own path on the production host,
@@ -84,8 +85,14 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   <meta property="og:type" content="website" />
   <meta property="og:url" content={url} />
   <meta property="og:image" content={imageUrl} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  {/* Only the default image has a size known here. A cover is whatever its author uploaded, and a wrong
+      size is worse than none. */}
+  {image === DEFAULT_SHARE_IMAGE && (
+    <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )}
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />

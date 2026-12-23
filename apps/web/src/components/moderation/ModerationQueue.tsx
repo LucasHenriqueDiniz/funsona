@@ -22,7 +22,8 @@ export default function ModerationQueue() {
   const [reports, setReports] = useState<Report[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [actingId, setActingId] = useState<string | null>(null);
+  const [acting, setActing] = useState<{ id: string; action: "hide" | "dismiss" } | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchReports();
@@ -40,20 +41,31 @@ export default function ModerationQueue() {
     setLoading(false);
   }
 
-  async function handleHide(report: Report) {
-    setActingId(report.id);
-    try {
-      const path =
-        report.target_type === "comment"
-          ? `/quizzes/_/comments/${report.target_id}/hide`
-          : `/quizzes/${report.target_id}/hide`;
-      const res = await apiFetch(path, { method: "POST", auth: "required" });
-      if (!res.error) {
-        setReports((prev) => prev.filter((r) => r.id !== report.id));
-      }
-    } finally {
-      setActingId(null);
+  async function act(report: Report, action: "hide" | "dismiss") {
+    setActing({ id: report.id, action });
+    setFailedId(null);
+    const sameTarget = reports.filter((r) => r.target_id === report.target_id);
+    const hidePath =
+      report.target_type === "comment"
+        ? `/quizzes/_/comments/${report.target_id}/hide`
+        : `/quizzes/${report.target_id}/hide`;
+    const res =
+      action === "hide"
+        ? await apiFetch(hidePath, { method: "POST", auth: "required" })
+        : await apiFetch("/moderation/reports/dismiss", {
+            method: "POST",
+            auth: "required",
+            body: JSON.stringify({ ids: sameTarget.map((r) => r.id) }),
+          });
+    if (res.error) {
+      setFailedId(report.id);
+    } else {
+      const left = reports.filter((r) => !sameTarget.includes(r));
+      setReports(left);
+      // The API sends the 100 newest: there may be older ones.
+      if (left.length === 0) await fetchReports();
     }
+    setActing(null);
   }
 
   if (loading) return <p className="text-[var(--color-text-muted)]">Carregando…</p>;
@@ -72,22 +84,42 @@ export default function ModerationQueue() {
             <span>{new Date(report.created_at).toLocaleString("pt-BR")}</span>
           </div>
           <p className="mb-2 font-medium text-[var(--color-text-primary)]">
-            {report.target_type === "comment"
-              ? report.target?.content || "(conteúdo não encontrado)"
-              : report.target?.title || "(quiz não encontrado)"}
+            {report.target_type === "comment" ? (
+              report.target?.content || "(conteúdo não encontrado)"
+            ) : report.target?.status === "PUBLISHED" ? (
+              <a href={`/quiz/${report.target.slug}`} target="_blank" className="underline hover:text-brand-500">
+                {report.target.title}
+              </a>
+            ) : report.target ? (
+              `${report.target.title} (fora do ar)`
+            ) : (
+              "(quiz não encontrado)"
+            )}
           </p>
           {report.reason && (
             <p className="mb-3 text-sm text-[var(--color-text-secondary)]">Motivo: {report.reason}</p>
           )}
           <div className="flex items-center gap-3">
             <button
-              onClick={() => handleHide(report)}
-              disabled={actingId === report.id}
+              onClick={() => act(report, "hide")}
+              disabled={acting !== null}
               className="rounded-lg bg-red-500/10 px-4 py-2 text-sm font-bold text-red-500 transition hover:bg-red-500/20 disabled:opacity-50"
             >
-              {actingId === report.id ? "Ocultando…" : "Ocultar"}
+              {acting?.id === report.id && acting.action === "hide" ? "Ocultando…" : "Ocultar"}
+            </button>
+            <button
+              onClick={() => act(report, "dismiss")}
+              disabled={acting !== null}
+              className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+            >
+              {acting?.id === report.id && acting.action === "dismiss" ? "Descartando…" : "Descartar denúncia"}
             </button>
           </div>
+          {failedId === report.id && (
+            <p role="alert" className="mt-3 text-sm text-red-500">
+              Não deu certo. Recarregue a página e tente de novo.
+            </p>
+          )}
         </div>
       ))}
     </div>

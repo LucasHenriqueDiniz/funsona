@@ -4,28 +4,35 @@
 // exposes no useSignIn/useSignUp hooks (only useAuth), so custom flows go
 // through the loaded Clerk instance directly.
 
+import { afterLoginUrl, keepRedirect } from "./after-login";
+
 type ClerkInstance = NonNullable<(Window & typeof globalThis)["Clerk"]>;
 
+/**
+ * Clerk gives up on its own script after 15 s and does not try again on that page. The rest is for the requests it
+ * makes once the script is there.
+ */
+export const CLERK_TIMEOUT_MS = 20_000;
+
 export async function getClerk(): Promise<ClerkInstance> {
-  const clerk = await getClerkIfLoaded(10_000);
+  const clerk = await getClerkIfLoaded(CLERK_TIMEOUT_MS);
   if (!clerk) throw new Error("Clerk não carregou");
   return clerk;
 }
 
-/**
- * Same wait, but resolves null instead of throwing and gives up much sooner.
- * The 10s of getClerk() is fine while a user stares at a login button; it is
- * not fine on a data path, where a signed-out visitor would otherwise stall
- * every request behind a Clerk instance that is never going to appear.
- */
-export async function getClerkIfLoaded(timeoutMs = 3000): Promise<ClerkInstance | null> {
+/** Same wait, for as long as the caller says, and resolves null instead of throwing. */
+export async function getClerkIfLoaded(timeoutMs: number): Promise<ClerkInstance | null> {
   const deadline = Date.now() + timeoutMs;
-  do {
-    const clerk = window.Clerk;
-    if (clerk?.loaded) return clerk;
+  while (!window.Clerk?.loaded) {
+    if (Date.now() >= deadline) return null;
     await new Promise((resolve) => setTimeout(resolve, 50));
-  } while (Date.now() < deadline);
-  return null;
+  }
+  return window.Clerk;
+}
+
+/** The code of a Clerk API error, such as "form_identifier_not_found". */
+export function clerkErrorCode(err: unknown): string | undefined {
+  return (err as { errors?: Array<{ code?: string }> })?.errors?.[0]?.code;
 }
 
 /** Maps Clerk API errors to short pt-BR messages; falls back to Clerk's own text. */
@@ -46,6 +53,8 @@ export function clerkErrorMessage(err: unknown, fallback: string): string {
       return "Essa senha apareceu em vazamentos de dados — escolha outra";
     case "form_password_length_too_short":
       return "A senha precisa ter pelo menos 8 caracteres";
+    case "form_password_not_strong_enough":
+      return "Essa senha é fácil de adivinhar. Use uma mais longa ou misture palavras e números";
     case "form_code_incorrect":
       return "Código incorreto. Confira o email e tente de novo";
     case "verification_expired":
@@ -66,7 +75,9 @@ export async function beginOAuth(strategy: OAuthProvider): Promise<void> {
   const clerk = await getClerk();
   await clerk.client?.signIn.authenticateWithRedirect({
     strategy,
-    redirectUrl: "/sso-callback",
-    redirectUrlComplete: "/profile/me",
+    // Clerk goes straight to redirectUrlComplete for who already has an account, and through /sso-callback for
+    // a new one, so that page needs the destination too.
+    redirectUrl: keepRedirect("/sso-callback", window.location.search),
+    redirectUrlComplete: afterLoginUrl(window.location),
   });
 }
