@@ -133,7 +133,7 @@ body[data-scene] #site-header:not([data-moved]) {
     --color-text-secondary: #3b3957;
     --color-text-muted: #59577a;
     --color-like: #c41f58;
-    --color-earned: #8a5a00;
+    --color-earned: #7a4e00;
   }
 }
 
@@ -496,6 +496,12 @@ h6 {
   font-weight: 750;
   line-height: 1.2;
   translate: 0 -50%;
+}
+/* As a link it is 38 px tall: this makes the part that takes a finger 46. */
+a.speech-name::after {
+  position: absolute;
+  inset: -0.25rem 0;
+  content: "";
 }
 
 /* The box where people write, and who is asking. Without an account it is loud: the whole box takes the light of the
