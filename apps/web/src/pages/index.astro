@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 import { outcomePictures } from "@/components/quiz/play/quiz-content";
 import { apiFetch } from "@/lib/api";
 import { coverHue, coverPicture, medalPicture } from "@/lib/picture";
-import type { ListedQuiz } from "@/lib/quiz-card";
+import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 import { getExploreCategory, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 
@@ -119,6 +119,7 @@ const faqs = [
               <a href={`/quiz/${quiz.slug}`} class="hero-hub">
                 {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" width="640" height="478" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />}
                 <h2>{quiz.title}</h2>
+                <p class="facts text-sm text-[var(--color-text-secondary)] max-lg:hidden">{cardFacts(quiz).facts.slice(1).map((fact) => <span>{fact}</span>)}</p>
                 <span class="hero-play"><Icon name="play" className="h-4 w-4" />Jogar</span>
               </a>
             </Wheel>
