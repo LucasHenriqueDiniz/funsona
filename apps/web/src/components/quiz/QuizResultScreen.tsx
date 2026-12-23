@@ -1,7 +1,7 @@
-import { useEffect, useState, type CSSProperties, type Ref } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type Ref } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
-import { picture } from "@/lib/picture";
+import { coverHue, coverPicture, medalPicture } from "@/lib/picture";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
 import CommentSection from "./CommentSection";
 import RelatedQuizzes from "./RelatedQuizzes";
@@ -33,6 +33,7 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
   }, []);
 
   const [relatedLoaded, setRelatedLoaded] = useState(false);
+  const showAd = useCallback(() => setRelatedLoaded(true), []);
 
   const won = result.type === "outcome" ? result.imageUrl : undefined;
   // The wheel stops with the medal they won at the top, under the pointer, and then it fills the middle.
@@ -44,9 +45,9 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
     <div className={`result ${tappable ? "" : "pointer-events-none"}`}>
       <div className="result-top">
         <div className="result-wheel">
-          <Wheel medals={medals} className="wheel-spin" style={{ "--stop": `${stop}deg`, "--hub": "58cqw", "--medal-max": "17cqw", "--radius": "41cqw" } as CSSProperties}>
+          <Wheel medals={medals} hue={coverHue(quiz.cover_url)} className="wheel-spin" style={{ "--stop": `${stop}deg`, "--hub": "58cqw", "--medal-max": "17cqw", "--radius": "41cqw" } as CSSProperties}>
             {won ? (
-              <img src={picture(won, 640)} alt="" className="medal" />
+              <img src={medalPicture(won, 640)} alt="" className="medal" />
             ) : result.type === "score" ? (
               <span className="grid h-full place-items-center bg-[var(--color-surface-elevated)] text-center">
                 <span>
@@ -55,7 +56,7 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
                 </span>
               </span>
             ) : quiz.cover_url ? (
-              <img src={picture(quiz.cover_url, 640)} alt="" className="medal" />
+              <img src={coverPicture(quiz.cover_url, 640)} alt="" className="medal" />
             ) : null}
           </Wheel>
         </div>
@@ -89,7 +90,7 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
             <ol className="mt-5 space-y-3">
               {affinities.slice(0, 5).map((item, i) => (
                 <li key={item.key} className="pull" style={{ "--pull": item.points / most, "--i": i } as CSSProperties}>
-                  {item.imageUrl ? <img className="medal" src={picture(item.imageUrl, 240)} alt="" /> : <span className="medal" />}
+                  {item.imageUrl ? <img className="medal" src={medalPicture(item.imageUrl, 240)} alt="" /> : <span className="medal" />}
                   <span className="pull-name">{item.title}</span>
                   <span className="pull-points">{item.points} {item.points === 1 ? "ponto" : "pontos"}</span>
                   <span className="pull-bar" />
@@ -101,7 +102,7 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
       </div>
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 pb-20 sm:px-6 lg:px-8">
-        <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={() => setRelatedLoaded(true)} />
+        <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} currentUserId={currentUserId} /></div>
         {quiz.ads_eligible && relatedLoaded && (
           // Google asks for 150 px between an ad and what people press, against accidental clicks. The ad waits for the

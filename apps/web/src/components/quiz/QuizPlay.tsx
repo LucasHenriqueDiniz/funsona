@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
-import { picture } from "@/lib/picture";
+import { coverHue, coverPicture } from "@/lib/picture";
 import ExitDialog from "./play/ExitDialog";
 import Wheel from "./play/Wheel";
 import { outcomePictures, type Option, type QuizPayload } from "./play/quiz-content";
@@ -75,8 +75,8 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
       </div>
 
       <div className="play-wheel">
-        <Wheel medals={medals} turn={turn} style={{ "--hub": "50cqw", "--medal-max": "21cqw", "--radius": "39cqw" } as CSSProperties}>
-          {quiz.cover_url && <img src={picture(quiz.cover_url, 640)} alt="" className="h-full w-full object-cover" />}
+        <Wheel medals={medals} hue={coverHue(quiz.cover_url)} turn={turn} style={{ "--hub": "50cqw", "--medal-max": "21cqw", "--radius": "39cqw" } as CSSProperties}>
+          {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" className="h-full w-full object-cover" />}
         </Wheel>
       </div>
 

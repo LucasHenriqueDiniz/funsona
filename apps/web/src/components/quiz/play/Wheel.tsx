@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
-import { picture } from "@/lib/picture";
+import { medalPicture } from "@/lib/picture";
 
 /** The same wheel as Wheel.astro, for the screens that turn it. */
-export default function Wheel({ medals, turn = 0, className = "", style, children }: {
+export default function Wheel({ medals, hue, turn = 0, className = "", style, children }: {
   medals: string[];
+  hue: number;
   /** Degrees. Every medal turns back as much, so the pictures stay upright. */
   turn?: number;
   className?: string;
@@ -11,15 +12,15 @@ export default function Wheel({ medals, turn = 0, className = "", style, childre
   children?: ReactNode;
 }) {
   return (
-    <div className={`wheel wheel-steps ${className}`} style={{ "--n": Math.max(medals.length, 4), "--turn": `${turn}deg`, ...style } as CSSProperties} aria-hidden="true">
+    <div className={`wheel wheel-steps ${className}`} style={{ "--n": Math.max(medals.length, 4), "--turn": `${turn}deg`, "--hue": hue, ...style } as CSSProperties} aria-hidden="true">
       <svg className="wheel-track" viewBox="0 0 200 200" strokeWidth={0.6}>
-        <circle cx="100" cy="100" r="75" />
-        <circle cx="100" cy="100" r="97" strokeDasharray="0.6 5.49" strokeWidth={2.4} strokeLinecap="round" />
+        <circle className="wheel-plate" cx="100" cy="100" r="99" />
+        <circle cx="100" cy="100" r="96" strokeDasharray="0.35 3.42" strokeWidth={2.6} />
       </svg>
       <div className="wheel-ring">
         {medals.map((url, i) => (
           <span key={url} className="wheel-medal" style={{ "--i": i } as CSSProperties}>
-            <img className="medal" src={picture(url, 240)} alt="" width={240} height={240} decoding="async" />
+            <img className="medal" src={medalPicture(url, 240)} alt="" width={240} height={240} decoding="async" />
           </span>
         ))}
       </div>

@@ -1,6 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon";
-import { picture } from "@/lib/picture";
+import { medalPicture } from "@/lib/picture";
 import type { LandingOutcome } from "@/lib/quiz-landing";
 
 // The medals of the quiz, one closed <details> each: the picture and the title in the summary, the full text inside.
@@ -36,7 +36,7 @@ const paragraphs = (text: string) =>
         <details class="outcome">
           <summary>
             {outcome.imageUrl
-              ? <img class="medal" src={picture(outcome.imageUrl, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
+              ? <img class="medal" src={medalPicture(outcome.imageUrl, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
               : <span class="medal outcome-blank"><Icon name="star" className="h-9 w-9" /></span>}
             <span class="outcome-title">{outcome.title}</span>
             <Icon name="down" className="outcome-arrow h-5 w-5" />

@@ -1,5 +1,5 @@
 import { loadForCanvas, wrapText } from "@/lib/share-result";
-import { picture } from "@/lib/picture";
+import { coverPicture, medalPicture } from "@/lib/picture";
 import type { QuizPayload, QuizResult } from "./quiz-content";
 
 /** The picture a friend gets: the medal, the wheel it came from, whose result it is and where to play. */
@@ -28,13 +28,13 @@ export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[
     canvas.stroke();
 
     const won = result.type === "outcome" ? result.imageUrl : undefined;
-    const others = await Promise.all(medals.filter((url) => url !== won).map((url) => loadForCanvas(picture(url, 240))));
+    const others = await Promise.all(medals.filter((url) => url !== won).map((url) => loadForCanvas(medalPicture(url, 240))));
     others.forEach((image, i) => {
       if (!image) return;
       const angle = ((i + 0.5) / others.length) * Math.PI * 2 - Math.PI / 2;
       round(image, centre.x + Math.cos(angle) * 470, centre.y + Math.sin(angle) * 470, 92, 0.55);
     });
-    const big = await loadForCanvas(won ? picture(won, 640) : picture(quiz.cover_url, 640));
+    const big = await loadForCanvas(won ? medalPicture(won, 640) : coverPicture(quiz.cover_url, 640));
     if (big) round(big, centre.x, centre.y, 330);
 
     // The words sit on the night, over the lower part of the wheel.

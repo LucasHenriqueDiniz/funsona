@@ -2,7 +2,7 @@
 import Wheel from "@/components/quiz/Wheel.astro";
 import Icon from "@/components/ui/Icon";
 import { outcomePictures } from "@/components/quiz/play/quiz-content";
-import { picture } from "@/lib/picture";
+import { coverHue, coverPicture } from "@/lib/picture";
 import type { LandingQuiz } from "@/lib/quiz-landing";
 
 // One job above the fold: what the quiz asks, everything it may answer (the wheel) and one Play.
@@ -27,9 +27,9 @@ const play = `/quiz/${quiz.slug}/play`;
 <section class="mx-auto grid max-w-7xl items-center gap-x-12 overflow-x-clip px-4 sm:px-6 lg:grid-cols-[1fr_33rem] lg:px-8 lg:pt-4">
   <div class="mx-auto w-[min(21rem,86vw)] lg:order-last lg:w-full">
     {/* The button beside it says the same, so this one is only for the finger and the pointer. */}
-    <Wheel medals={medals} turning eager style="--hub:50cqw;--medal-max:22cqw;--radius:38.5cqw">
+    <Wheel medals={medals} hue={coverHue(quiz.cover_url)} turning eager style="--hub:50cqw;--medal-max:22cqw;--radius:38.5cqw">
       <a href={play} tabindex="-1" aria-hidden="true" class="hub-cover">
-        {quiz.cover_url && <img src={picture(quiz.cover_url, 640)} alt="" width="640" height="478" fetchpriority="high" />}
+        {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" width="640" height="478" fetchpriority="high" />}
         <span><Icon name="play" className="h-9 w-9 lg:h-12 lg:w-12" /></span>
       </a>
     </Wheel>

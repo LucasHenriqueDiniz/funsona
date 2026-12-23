@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
-import { picture } from "@/lib/picture";
+import { coverPicture, medalPicture } from "@/lib/picture";
 import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 
 const COUNT = 3;
@@ -35,8 +35,7 @@ export default function RelatedQuizzes({ quizId, tags, onLoaded }: RelatedQuizze
     }
     setFailed(true);
     onLoaded?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- onLoaded only tells the parent, it does not change what loads
-  }, [quizId, tag]);
+  }, [quizId, tag, onLoaded]);
 
   useEffect(() => {
     void load();
@@ -76,12 +75,12 @@ function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
     <article className="quiz-card quiz-card-auto group">
       <a href={`/quiz/${quiz.slug}`} className="quiz-card-link">
         <div className="quiz-card-cover">
-          {quiz.cover_url ? <img src={picture(quiz.cover_url, 640)} alt="" loading="lazy" /> : <span className="quiz-card-blank"><Icon name="star" className="h-10 w-10" /></span>}
+          {quiz.cover_url ? <img src={coverPicture(quiz.cover_url, 640)} alt="" loading="lazy" /> : <span className="quiz-card-blank"><Icon name="star" className="h-10 w-10" /></span>}
           {hot && <span className="quiz-card-hot">HOT</span>}
           <span className="quiz-card-play"><Icon name="play" className="h-6 w-6" /></span>
         </div>
         <div className="quiz-card-fan fan" aria-hidden="true">
-          {medals.slice(0, 4).map((url) => <img key={url} className="object-cover" src={picture(url, 240)} alt="" loading="lazy" />)}
+          {medals.slice(0, 4).map((url) => <img key={url} className="object-cover" src={medalPicture(url, 240)} alt="" loading="lazy" />)}
         </div>
         <div className="quiz-card-text">
           <h3>{quiz.title}</h3>

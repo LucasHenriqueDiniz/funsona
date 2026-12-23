@@ -5,7 +5,7 @@ import Wheel from "@/components/quiz/Wheel.astro";
 import Icon from "@/components/ui/Icon";
 import { outcomePictures } from "@/components/quiz/play/quiz-content";
 import { apiFetch } from "@/lib/api";
-import { picture } from "@/lib/picture";
+import { coverHue, coverPicture, medalPicture } from "@/lib/picture";
 import type { ListedQuiz } from "@/lib/quiz-card";
 import { getExploreCategory, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
@@ -39,13 +39,17 @@ for (const { slug } of [...allCategories].reverse()) {
   const quiz = quizzes.find((candidate) => !used.has(candidate.slug)) ?? quizzes[0];
   if (!quiz) continue;
   used.add(quiz.slug);
-  medalOf.set(slug, outcomePictures(quiz)[0] ?? quiz.cover_url);
+  const medal = outcomePictures(quiz)[0] ?? quiz.cover_url;
+  if (medal) medalOf.set(slug, medal);
 }
 const categories = allCategories.filter(({ slug }) => medalOf.has(slug));
 
 // No invented fallback: when the API fails, a section renders empty rather than
 // showing quizzes that do not exist (AGENTS.md rule 6).
-const heroQuizzes: ListedQuiz[] = (topQuizzes ?? []).slice(0, 5);
+// The five with most likes. Likes are few and tie, so among the five the most played opens the page.
+const heroQuizzes: ListedQuiz[] = (topQuizzes ?? [])
+  .slice(0, 5)
+  .sort((a: ListedQuiz, b: ListedQuiz) => (b.attempts_count ?? 0) - (a.attempts_count ?? 0));
 const [firstTrending, ...otherTrending]: ListedQuiz[] = trendingQuizzes ?? [];
 const displayRecent: ListedQuiz[] = recentQuizzes ?? [];
 
@@ -111,9 +115,9 @@ const faqs = [
       <div class="relative aspect-square">
         {heroQuizzes.map((quiz, i) => (
           <article class="hero-wheel" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0}>
-            <Wheel medals={outcomePictures(quiz)} eager={i === 0} turning style="--medal-max:19cqw;--radius:40cqw;--hub:57cqw">
+            <Wheel medals={outcomePictures(quiz)} hue={coverHue(quiz.cover_url)} eager={i === 0} turning style="--medal-max:19cqw;--radius:40cqw;--hub:57cqw">
               <a href={`/quiz/${quiz.slug}`} class="hero-hub">
-                {quiz.cover_url && <img src={picture(quiz.cover_url, 640)} alt="" width="640" height="478" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />}
+                {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" width="640" height="478" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />}
                 <h2>{quiz.title}</h2>
                 <span class="hero-play"><Icon name="play" className="h-4 w-4" />Jogar</span>
               </a>
@@ -152,7 +156,7 @@ const faqs = [
       {categories.map((category) => (
         <li class="shrink-0 snap-start">
           <a href={`/explore/${category.slug}`} class="mood">
-            <img src={picture(medalOf.get(category.slug), 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
+            <img src={medalPicture(medalOf.get(category.slug)!, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
             {category.name}
           </a>
         </li>
@@ -230,7 +234,7 @@ const faqs = [
       </div>
     </div>
     <div class="wheel mx-auto w-full max-w-[26rem] max-lg:hidden" style="--n:8" aria-hidden="true">
-      <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6"><circle cx="100" cy="100" r="75"></circle></svg>
+      
       <div class="wheel-ring">
         {Array.from({ length: 8 }, (_, i) => <span class="wheel-medal" style={`--i:${i}`}><span class="empty-medal" style={`--i:${i}`}></span></span>)}
       </div>

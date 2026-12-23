@@ -1,6 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon";
-import { picture } from "@/lib/picture";
+import { coverPicture, medalPicture } from "@/lib/picture";
 import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 
 interface Props {
@@ -20,7 +20,7 @@ const more = medals.length - shown.length;
   <a href={`/quiz/${quiz.slug}`} class="quiz-card-link">
     <div class="quiz-card-cover">
       {quiz.cover_url ? (
-        <img src={picture(quiz.cover_url, 640)} alt={quiz.title} width="640" height="478" loading="lazy" decoding="async" />
+        <img src={coverPicture(quiz.cover_url, 640)} alt={quiz.title} width="640" height="478" loading="lazy" decoding="async" />
       ) : (
         <span class="quiz-card-blank"><Icon name="star" className="h-10 w-10" /></span>
       )}
@@ -29,7 +29,7 @@ const more = medals.length - shown.length;
     </div>
     {shown.length > 0 && (
       <div class="quiz-card-fan fan" aria-hidden="true">
-        {shown.map((url) => <img class="object-cover" src={picture(url, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />)}
+        {shown.map((url) => <img class="object-cover" src={medalPicture(url, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />)}
         {more > 0 && <span class="quiz-card-more">+{more}</span>}
       </div>
     )}

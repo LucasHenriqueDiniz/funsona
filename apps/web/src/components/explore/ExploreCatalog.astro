@@ -2,7 +2,7 @@
 import QuizCard from "@/components/QuizCard.astro";
 import Icon from "@/components/ui/Icon";
 import { outcomePictures } from "@/components/quiz/play/quiz-content";
-import { picture } from "@/lib/picture";
+import { medalPicture } from "@/lib/picture";
 import { apiFetch } from "@/lib/api";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
@@ -113,11 +113,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
     <!-- Only the lower half of the wheel shows: the rest is above the page. -->
     <div class="relative max-lg:hidden" aria-hidden="true">
-      <div class="wheel wheel-turning absolute bottom-0 left-0 w-full" style={`--n:${Math.max(heroMedals.length, 6)};--radius:40cqw;--medal-max:19cqw`}>
-        <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6"><circle cx="100" cy="100" r="80"></circle></svg>
+      <div class="wheel wheel-turning absolute bottom-0 left-0 w-full" style={`--n:${Math.max(heroMedals.length, 6)};--hue:285;--radius:38cqw;--medal-max:19cqw`}>
+        <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6"><circle class="wheel-plate" cx="100" cy="100" r="99"></circle><circle cx="100" cy="100" r="96" stroke-dasharray="0.35 3.42" stroke-width="2.6"></circle></svg>
         <div class="wheel-ring">
           {heroMedals.map((url: string, i: number) => (
-            <span class="wheel-medal" style={`--i:${i}`}><img class="medal" src={picture(url, 240)} alt="" width="240" height="240" decoding="async" /></span>
+            <span class="wheel-medal" style={`--i:${i}`}><img class="medal" src={medalPicture(url, 240)} alt="" width="240" height="240" decoding="async" /></span>
           ))}
         </div>
       </div>
@@ -134,7 +134,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
       <li>
         {/* prefetch on viewport entry so clicking is instant */}
         <a href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })} data-astro-prefetch="viewport" class="filter filter-medal" aria-current={selectedCategory?.slug === cat.slug ? "page" : undefined}>
-          <img src={picture(medalOf.get(cat.slug), 240)} alt="" width="36" height="36" decoding="async" />
+          <img src={medalPicture(medalOf.get(cat.slug)!, 240)} alt="" width="36" height="36" decoding="async" />
           {getCategoryText(cat, locale).name}
         </a>
       </li>
