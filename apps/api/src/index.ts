@@ -11,9 +11,11 @@ import { stripeApp } from "./routes/stripe.js";
 import { usersApp } from "./routes/users.js";
 import { settingsApp } from "./routes/settings.js";
 import { profilesApp } from "./routes/profiles.js";
+import { contactApp } from "./routes/contact.js";
 import { moderationApp } from "./routes/moderation.js";
 import { clerkWebhookApp } from "./routes/webhooks/clerk.js";
 import { mediaApp } from "./routes/media.js";
+import { deleteExpired } from "./lib/retention.js";
 import { isAllowedOrigin } from "./lib/origins.js";
 import { secret } from "./lib/env.js";
 import type { AuthState } from "./middleware/auth.js";
@@ -128,6 +130,7 @@ app.route("/api/profiles", profilesApp);
 app.route("/api/settings", settingsApp);
 app.route("/api/stripe", stripeApp);
 app.route("/api/moderation", moderationApp);
+app.route("/api/contact", contactApp);
 app.route("/api/webhooks/clerk", clerkWebhookApp);
 app.route("/media", mediaApp);
 
@@ -137,4 +140,10 @@ app.onError((err, c) => {
   return c.json({ success: false, error: message }, 500);
 });
 
-export default app;
+export { app };
+
+export default {
+  fetch: app.fetch,
+  /** Once a day: see [triggers] in wrangler.toml. */
+  scheduled: (_event, env, ctx) => ctx.waitUntil(deleteExpired(env)),
+} satisfies ExportedHandler<Env["Bindings"]>;

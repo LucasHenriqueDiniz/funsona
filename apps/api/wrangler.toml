@@ -28,6 +28,10 @@ bucket_name = "funsona-quiz-images"
 binding = "PROFILE_MEDIA"
 bucket_name = "funsona-profile-media"
 
+# Deletes old messages and reports once a day: src/lib/retention.ts.
+[triggers]
+crons = ["17 6 * * *"]
+
 [vars]
 ENVIRONMENT = "production"
 # "on" opens the Premium checkout. See premiumOnSale() in src/lib/env.ts before turning it on.
