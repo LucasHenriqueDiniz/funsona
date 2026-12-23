@@ -1,7 +1,10 @@
 ---
+import Icon from "@/components/ui/Icon";
+import { picture } from "@/lib/picture";
 import type { LandingOutcome } from "@/lib/quiz-landing";
 
-// One closed <details> per outcome, the title in the summary and the full text inside. The text
+// The medals of the quiz, one closed <details> each: the picture and the title in the summary, the full text inside.
+// An open one takes the whole row, so the text gets a line it can be read in. The text
 // is in the server HTML, which is what Search indexes and what the AdSense review reads; what the
 // reader sees before playing is the list of titles. See
 // docs/research/2026-10-20-folded-content-indexing.
@@ -20,23 +23,26 @@ const paragraphs = (text: string) =>
 ---
 
 {outcomes.length > 0 && (
-  <section class={`rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8 ${className}`}>
-    <h2 class="text-xl font-black text-[var(--color-text-primary)]">
+  <section class={className}>
+    <h2 class="text-2xl font-bold lg:text-3xl">
       Os {outcomes.length} resultados possíveis
     </h2>
-    <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+    <p class="mt-1.5 text-[var(--color-text-muted)]">
       Abra um resultado para ler o perfil. O seu aparece no fim do quiz.
     </p>
 
-    <div class="mt-4">
+    <div class="outcomes">
       {outcomes.map((outcome) => (
-        <details class="group border-t border-[var(--color-border)] last:border-b">
-          <summary class="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between gap-4 py-3 font-black text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden">
-            {outcome.title}
-            <svg class="h-[18px] w-[18px] shrink-0 text-[var(--color-text-muted)] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <details class="outcome">
+          <summary>
+            {outcome.imageUrl
+              ? <img class="medal" src={picture(outcome.imageUrl, 240)} alt="" width="240" height="240" loading="lazy" decoding="async" />
+              : <span class="medal outcome-blank"><Icon name="star" className="h-9 w-9" /></span>}
+            <span class="outcome-title">{outcome.title}</span>
+            <Icon name="down" className="outcome-arrow h-5 w-5" />
           </summary>
           {outcome.description && (
-            <div class="space-y-3 pb-5 text-[var(--color-text-secondary)]">
+            <div class="reading outcome-text">
               {paragraphs(outcome.description).map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
@@ -47,3 +53,85 @@ const paragraphs = (text: string) =>
     </div>
   </section>
 )}
+
+<style>
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
+    gap: 1.75rem 1rem;
+    margin-top: 1.5rem;
+  }
+  .outcome > summary {
+    display: grid;
+    cursor: pointer;
+    justify-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    text-align: center;
+  }
+  .outcome > summary::-webkit-details-marker {
+    display: none;
+  }
+  .outcome .medal {
+    width: min(100%, 8.6rem);
+    height: auto;
+    aspect-ratio: 1;
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.2s;
+  }
+  .outcome-blank {
+    display: grid;
+    place-items: center;
+    color: var(--color-brand-300);
+  }
+  .outcome-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .outcome :global(.outcome-arrow) {
+    margin-top: -0.35rem;
+    color: var(--color-text-muted);
+    transition: transform 0.2s;
+  }
+  @media (hover: hover) {
+    .outcome > summary:hover .medal {
+      filter: brightness(1.15);
+      transform: scale(1.05) rotate(-4deg);
+    }
+  }
+  .outcome[open] {
+    grid-column: 1 / -1;
+    padding-block: 0.5rem 1rem;
+  }
+  .outcome[open] > summary {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    justify-items: start;
+    gap: 1.25rem;
+    text-align: left;
+  }
+  .outcome[open] .medal {
+    width: clamp(7rem, 24vw, 10rem);
+  }
+  .outcome[open] .outcome-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .outcome[open] :global(.outcome-arrow) {
+    margin: 0;
+    transform: rotate(180deg);
+  }
+  .outcome-text {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  @media (width >= 64rem) {
+    .outcome-text {
+      padding-left: 11.25rem;
+    }
+  }
+</style>

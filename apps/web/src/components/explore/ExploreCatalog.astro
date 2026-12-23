@@ -1,5 +1,8 @@
 ---
 import QuizCard from "@/components/QuizCard.astro";
+import Icon from "@/components/ui/Icon";
+import { outcomePictures } from "@/components/quiz/play/quiz-content";
+import { picture } from "@/lib/picture";
 import { apiFetch } from "@/lib/api";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
@@ -21,7 +24,6 @@ const basePath = selectedCategory ? getExploreCategoryUrl(selectedCategory.slug)
 const categoryText = selectedCategory ? getCategoryText(selectedCategory, locale) : null;
 const headline = categoryText?.headline || "Explore quizzes para qualquer mood.";
 const description = categoryText?.description || "Busque por tema, filtre por categoria e encontre o próximo quiz para jogar ou compartilhar.";
-const eyebrow = categoryText ? `${selectedCategory?.emoji} ${categoryText.name}` : null;
 const limit = EXPLORE_PAGE_SIZE;
 const pageNum = Math.max(1, page || 1);
 
@@ -59,11 +61,21 @@ const quizzes = isCategoryMode ? filteredQuizzes.slice(offset, offset + limit) :
 const total = isCategoryMode ? filteredQuizzes.length : Number(apiMeta?.total || quizzes.length || 0);
 const totalPages = Math.max(1, Math.ceil(total / limit));
 
-const currentSortLabel = sortOptions.find((o) => o.value === sort)?.label || "Mais recentes";
+// Half a wheel behind the title: one medal from each of the first quizzes listed here. On an empty search the band
+// keeps the catalogue's.
+const listed = filteredQuizzes.length > 0 ? filteredQuizzes : catalogue;
+const heroMedals = listed.map((quiz: any) => outcomePictures(quiz)[0]).filter(Boolean).slice(0, 11);
 
-// Hero collage: up to 3 covers of the quizzes listed here. It used to fill gaps with
-// images hotlinked from quizpanda.com, where the seed catalogue came from.
-const heroCovers = (isCategoryMode ? filteredQuizzes : allQuizzes).map((quiz: any) => quiz?.cover_url).filter(Boolean).slice(0, 3);
+// The first quiz of each category lends its medal to the filter, and no quiz lends it twice.
+const lenders = new Set<string>();
+const medalOf = new Map(
+  [...populatedCategories].reverse().map((cat) => {
+    const quizzes = catalogue.filter((quiz: any) => quizMatchesCategory(quiz, cat));
+    const lender = quizzes.find((quiz: any) => !lenders.has(quiz.slug)) ?? quizzes[0];
+    lenders.add(lender.slug);
+    return [cat.slug, outcomePictures(lender)[0] ?? lender.cover_url] as const;
+  }),
+);
 
 const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   if (totalPages <= 7) return i + 1;
@@ -75,251 +87,199 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 });
 ---
 
-<!-- ══════════════════════════════ HERO BANNER ══════════════════════════════ -->
-<div class="bg-slate-900 overflow-hidden">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <div class="flex items-center gap-10 lg:gap-16">
+<div class="overflow-clip">
+  <div class="mx-auto grid max-w-7xl gap-x-12 px-4 pb-6 pt-6 sm:px-6 lg:grid-cols-[1fr_31rem] lg:px-8 lg:pb-10 lg:pt-12">
+    <div>
+      <h1 class="text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold leading-[1.06] lg:text-[3.4rem]">{headline}</h1>
+      <p class="mt-3 max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]">{description}</p>
 
-      <!-- Left: text + search -->
-      <div class="min-w-0 flex-1">
-        {eyebrow ? (
-          <div class="mb-4 flex items-center gap-2">
-            <span class="text-2xl">{selectedCategory?.emoji}</span>
-            <span class="text-sm font-bold uppercase tracking-[0.15em] text-brand-400">{categoryText?.name}</span>
-          </div>
-        ) : (
-          <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Catálogo</p>
-        )}
-        <h1 class="mb-3 font-black leading-tight text-white" style="font-size:clamp(1.6rem,3.5vw,2.5rem)">
-          {headline}
-        </h1>
-        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>
-
-        <!-- Search bar -->
-        <form action={basePath} method="get" class="mt-7 flex gap-3">
-          {sort && <input type="hidden" name="sort" value={sort} />}
-          {tagParam && <input type="hidden" name="tag" value={tagParam} />}
-          <div class="relative flex-1">
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input
-              type="text"
-              name="search"
-              value={search}
-              placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
-              class="h-12 w-full rounded-xl border border-slate-700 bg-slate-800 pl-11 pr-4 text-sm font-medium text-white outline-none transition placeholder:text-slate-500 hover:border-slate-600 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20"
-            />
-          </div>
-          <button type="submit" class="h-12 rounded-xl bg-brand-500 px-6 font-bold text-white transition hover:bg-brand-600 whitespace-nowrap">
-            Buscar
-          </button>
-        </form>
-      </div>
-
-      <!-- Right: quiz cover collage (desktop only) -->
-      <!-- No overflow-hidden on outer container so rotated cards aren't clipped -->
-      <div class="relative hidden h-[300px] w-[280px] shrink-0 lg:block xl:w-[320px]">
-        <!-- ambient glow -->
-        <div class="absolute inset-0 rounded-full" style="background:radial-gradient(ellipse at center,rgba(99,102,241,0.14) 0%,transparent 70%);pointer-events:none"></div>
-
-        <!-- Card back-left -->
-        <div class="absolute" style="left:0px;top:36px;transform:rotate(-11deg);z-index:1">
-          <div class="h-[190px] w-[120px] overflow-hidden rounded-2xl border border-white/10 shadow-xl" style="opacity:0.72">
-            {heroCovers[1] && <img src={heroCovers[1]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
-          </div>
+      <form action={basePath} method="get" role="search" class="mt-6 flex max-w-xl gap-2">
+        {sort && <input type="hidden" name="sort" value={sort} />}
+        {tagParam && <input type="hidden" name="tag" value={tagParam} />}
+        <div class="relative min-w-0 flex-1">
+          <Icon name="search" className="pointer-events-none absolute left-4 top-4 h-6 w-6 text-[var(--color-text-muted)]" />
+          <input
+            type="search"
+            name="search"
+            value={search}
+            aria-label="Buscar quizzes"
+            placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
+            class="h-14 w-full rounded-2xl bg-[var(--color-surface-elevated)] pl-13 pr-4 text-lg text-white outline-none placeholder:text-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-400"
+          />
         </div>
+        <button type="submit" class="btn btn-quiet h-14 px-5">Buscar</button>
+      </form>
+    </div>
 
-        <!-- Card back-right -->
-        <div class="absolute" style="right:0px;top:28px;transform:rotate(10deg);z-index:1">
-          <div class="h-[190px] w-[120px] overflow-hidden rounded-2xl border border-white/10 shadow-xl" style="opacity:0.72">
-            {heroCovers[2] && <img src={heroCovers[2]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
-          </div>
-        </div>
-
-        <!-- Card front-center -->
-        <div class="absolute" style="left:50%;top:0;transform:translateX(-50%) rotate(-1.5deg);z-index:2">
-          <div class="relative h-[240px] w-[150px] overflow-hidden rounded-2xl border border-white/25 shadow-2xl shadow-black/60">
-            {heroCovers[0] && <img src={heroCovers[0]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-            <div class="absolute bottom-3 left-3 right-3">
-              <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-white/55">Em alta</p>
-              <p class="mt-0.5 text-xs font-black leading-snug text-white">Descubra seu resultado</p>
-            </div>
-          </div>
+    <!-- Only the lower half of the wheel shows: the rest is above the page. -->
+    <div class="relative max-lg:hidden" aria-hidden="true">
+      <div class="wheel wheel-turning absolute bottom-0 left-0 w-full" style={`--n:${Math.max(heroMedals.length, 6)};--radius:40cqw;--medal-max:19cqw`}>
+        <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6"><circle cx="100" cy="100" r="80"></circle></svg>
+        <div class="wheel-ring">
+          {heroMedals.map((url: string, i: number) => (
+            <span class="wheel-medal" style={`--i:${i}`}><img class="medal" src={picture(url, 240)} alt="" width="240" height="240" decoding="async" /></span>
+          ))}
         </div>
       </div>
-
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════ FILTER BAR ══════════════════════════════ -->
-<div class="sticky top-[5.8rem] z-30 border-b border-[var(--color-border)] bg-[var(--color-surface)]/90 backdrop-blur-md">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-3 overflow-x-auto py-3" style="scrollbar-width:none;-webkit-overflow-scrolling:touch">
-      <!-- "Todos" ("All") pill -->
-      <a
-        href={withParams("/explore", { sort, search })}
-        data-astro-prefetch="viewport"
-        class={`flex-shrink-0 rounded-full px-4 py-2 text-sm font-bold transition whitespace-nowrap ${!selectedCategory ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-      >
-        Todos
-      </a>
+<nav aria-label="Categorias" class="sticky top-16 z-30 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface)]/94 backdrop-blur-md">
+  <ul class="no-bar mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
+    <li>
+      <a href={withParams("/explore", { sort, search })} data-astro-prefetch="viewport" class="filter" aria-current={!selectedCategory ? "page" : undefined}>Todos</a>
+    </li>
+    {populatedCategories.map((cat) => (
+      <li>
+        {/* prefetch on viewport entry so clicking is instant */}
+        <a href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })} data-astro-prefetch="viewport" class="filter filter-medal" aria-current={selectedCategory?.slug === cat.slug ? "page" : undefined}>
+          <img src={picture(medalOf.get(cat.slug), 240)} alt="" width="36" height="36" decoding="async" />
+          {getCategoryText(cat, locale).name}
+        </a>
+      </li>
+    ))}
+    {(selectedCategory || search) && (
+      <li>
+        <a href="/explore" class="filter text-[var(--color-brand-300)]"><Icon name="close" className="h-4 w-4" />Limpar</a>
+      </li>
+    )}
+  </ul>
+</nav>
 
-      <!-- Divider -->
-      <div class="h-5 w-px flex-shrink-0 bg-[var(--color-border)]"></div>
-
-      <!-- Category pills — prefetch on viewport entry so clicking is instant -->
-      {populatedCategories.map((cat) => {
-        const text = getCategoryText(cat, locale);
-        const active = selectedCategory?.slug === cat.slug;
-        return (
-          <a
-            href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })}
-            data-astro-prefetch="viewport"
-            class={`flex-shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition whitespace-nowrap ${active ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-          >
-            <span class="text-base leading-none">{cat.emoji}</span>
-            {text.name}
-          </a>
-        );
-      })}
-
-      <!-- Right: clear filters -->
-      {(selectedCategory || search) && (
-        <>
-          <div class="h-5 w-px flex-shrink-0 bg-[var(--color-border)]"></div>
-          <a href="/explore" class="flex-shrink-0 flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-bold text-[var(--color-text-muted)] transition hover:border-red-400/50 hover:text-red-500 whitespace-nowrap">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-            Limpar
-          </a>
-        </>
-      )}
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════ MAIN CONTENT ══════════════════════════════ -->
-<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-
-  <!-- Results header: count + sort -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
+<div class="mx-auto max-w-7xl px-4 pb-20 pt-5 sm:px-6 lg:px-8">
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
     {!apiError && (
-      <p class="text-sm font-medium text-[var(--color-text-muted)]">
-        <span class="font-extrabold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</span>
+      <p class="py-2 text-[var(--color-text-secondary)]">
+        <strong class="font-bold text-white">{total.toLocaleString("pt-BR")}</strong>
         {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
-        {search && <span class="ml-1 text-[var(--color-text-muted)]">para "<span class="text-[var(--color-text-primary)]">{search}</span>"</span>}
+        {search && <> para "<strong class="font-bold text-white">{search}</strong>"</>}
       </p>
     )}
-
-    <!-- Sort pills -->
-    <div class="flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-1">
+    <ul class="-mx-2.5 flex" aria-label="Ordem">
       {sortOptions.map((option) => (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })}
-          class={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${sort === option.value ? "bg-brand-500 text-white shadow-sm" : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-        >
-          {option.label}
-        </a>
+        <li>
+          <a
+            href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })}
+            aria-current={sort === option.value ? "true" : undefined}
+            class="sort"
+          >{option.label}</a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 
-  <!-- Quiz grid -->
   {quizzes.length > 0 ? (
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {quizzes.map((quiz: any) => <QuizCard {...quiz} />)}
-    </div>
-  ) : apiError ? (
-    <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-6 py-20 text-center">
-      <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-3xl">🔌</div>
-      <p class="text-lg font-extrabold text-[var(--color-text-primary)]">Não conseguimos carregar os quizzes agora.</p>
-      <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tente de novo em alguns minutos.</p>
-      <a href={Astro.url.pathname + Astro.url.search} class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
-        Tentar de novo
-      </a>
+    <div class="mt-4 grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3 xl:grid-cols-4">
+      {quizzes.map((quiz: any) => <QuizCard quiz={quiz} shape="auto" />)}
     </div>
   ) : (
-    <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-20 text-center">
-      <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-3xl">🔎</div>
-      <p class="text-lg font-extrabold text-[var(--color-text-primary)]">Nenhum quiz encontrado.</p>
-      <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tente outro termo ou limpe os filtros.</p>
-      <a href="/explore" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
-        Ver todos os quizzes
-      </a>
+    <div class="mx-auto flex max-w-md flex-col items-center py-20 text-center">
+      <div class="wheel w-44" style="--n:8" aria-hidden="true">
+        <div class="wheel-ring">
+          {Array.from({ length: 8 }, (_, i) => <span class="wheel-medal" style={`--i:${i}`}><span class="block h-full w-full rounded-full border-2 border-dashed border-[var(--color-border)]"></span></span>)}
+        </div>
+        <span class="wheel-hub grid place-items-center text-[var(--color-text-muted)]"><Icon name={apiError ? "again" : "search"} className="h-10 w-10" /></span>
+      </div>
+      <p class="mt-6 font-display text-2xl font-bold tracking-[-0.03em]">{apiError ? "Não conseguimos carregar os quizzes agora." : "Nenhum quiz encontrado."}</p>
+      <p class="mt-2 text-[var(--color-text-secondary)]">{apiError ? "Tente de novo em alguns minutos." : "Tente outro termo ou limpe os filtros."}</p>
+      {apiError
+        ? <a href={Astro.url.pathname + Astro.url.search} class="btn btn-quiet mt-6">Tentar de novo</a>
+        : <a href="/explore" class="btn btn-quiet mt-6">Ver todos os quizzes</a>}
     </div>
   )}
 
-  <!-- Pagination -->
   {totalPages > 1 && (
-    <div class="flex items-center justify-center gap-2 pt-2">
-      {pageNum > 1 ? (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })}
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        </a>
-      ) : (
-        <div class="h-10 w-10"></div>
+    <nav aria-label="Páginas" class="mt-14 flex items-center justify-center gap-1">
+      {pageNum > 1 && (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })} class="page" aria-label="Página anterior"><Icon name="back" className="h-5 w-5" /></a>
       )}
-
-      <div class="flex items-center gap-1">
-        {pageNumbers.map((p) => {
-          const active = p === pageNum;
-          return (
-            <a
-              href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })}
-              class={`flex h-10 min-w-[2.5rem] items-center justify-center rounded-xl px-2 text-sm font-bold transition ${active ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-brand-400/50 hover:text-brand-500"}`}
-            >
-              {p}
-            </a>
-          );
-        })}
-      </div>
-
-      {pageNum < totalPages ? (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })}
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </a>
-      ) : (
-        <div class="h-10 w-10"></div>
+      {pageNumbers.map((p) => (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })} class="page" aria-label={`Página ${p}`} aria-current={p === pageNum ? "page" : undefined}>{p}</a>
+      ))}
+      {pageNum < totalPages && (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })} class="page" aria-label="Próxima página"><Icon name="next" className="h-5 w-5" /></a>
       )}
-    </div>
+    </nav>
   )}
 
   <!-- Editorial content — below the fold, crawlable, non-intrusive -->
-  {categoryText?.longDescription ? (
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-      <h2 class="mb-3 text-lg font-extrabold text-[var(--color-text-primary)]">
-        Sobre os quizzes de {categoryText.name}
-      </h2>
-      <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        {categoryText.longDescription}
-      </p>
-    </div>
-  ) : (
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-      <h2 class="mb-3 text-lg font-extrabold text-[var(--color-text-primary)]">
-        Sobre o catálogo de quizzes do FunSona
-      </h2>
-      <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
-        próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
-        curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
-        descrição, o que ele mede, como a pontuação funciona e o link para jogar.
-      </p>
-    </div>
-  )}
+  <div class="mt-20 max-w-3xl">
+    <h2 class="text-2xl font-bold">{categoryText?.longDescription ? `Sobre os quizzes de ${categoryText.name}` : "Sobre o catálogo de quizzes do FunSona"}</h2>
+    <p class="mt-3 text-[1.05rem] leading-relaxed text-[var(--color-text-secondary)]">
+      {categoryText?.longDescription || `Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
+      próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
+      curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
+      descrição, o que ele mede, como a pontuação funciona e o link para jogar.`}
+    </p>
+  </div>
 
   <!-- The leaderboard rail is off while the ranking holds only test accounts
        ("abc", "dasasdasd"): a reviewer reads that as an abandoned site. Restore the
        ExploreEngagementRail island here once real players fill the ranking. -->
-
 </div>
+
+<style>
+  .filter {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+    border-radius: 1.4rem;
+    padding-inline: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    transition: background-color 0.16s, color 0.16s;
+  }
+  .filter-medal {
+    padding-left: 0.3rem;
+  }
+  .filter img {
+    border-radius: 50%;
+  }
+  .filter:hover {
+    background: var(--color-surface-elevated);
+    color: white;
+  }
+  .filter[aria-current] {
+    background: var(--color-brand-600);
+    color: white;
+  }
+  .sort {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    white-space: nowrap;
+    padding-inline: 0.65rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: 2px underline transparent;
+    text-underline-offset: 0.45rem;
+    transition: color 0.16s, text-decoration-color 0.16s;
+  }
+  .sort:hover {
+    color: white;
+  }
+  .sort[aria-current] {
+    color: white;
+    text-decoration-color: var(--color-brand-400);
+  }
+  .page {
+    display: grid;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+  }
+  .page:hover {
+    background: var(--color-surface-elevated);
+    color: white;
+  }
+  .page[aria-current] {
+    background: var(--color-brand-600);
+    color: white;
+  }
+</style>

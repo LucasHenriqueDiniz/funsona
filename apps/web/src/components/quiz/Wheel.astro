@@ -1,0 +1,30 @@
+---
+import { picture } from "@/lib/picture";
+
+// A quiz as an object: its possible results around whatever goes in the slot, usually the cover.
+interface Props {
+  /** The outcome pictures. The medals say nothing the text does not, so they have no alt. */
+  medals: string[];
+  turning?: boolean;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { medals, turning = false, eager = false, class: className = "", style = "" } = Astro.props;
+---
+
+<div class:list={["wheel", turning && "wheel-turning", className]} style={`--n:${Math.max(medals.length, 4)};${style}`}>
+  <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6" aria-hidden="true">
+    <circle cx="100" cy="100" r="75"></circle>
+    <circle cx="100" cy="100" r="97" stroke-dasharray="0.6 5.49" stroke-width="2.4" stroke-linecap="round"></circle>
+  </svg>
+  <div class="wheel-ring">
+    {medals.map((url, i) => (
+      <span class="wheel-medal" style={`--i:${i}`}>
+        <img class="medal" src={picture(url, 240)} alt="" width="240" height="240" loading={eager ? "eager" : "lazy"} decoding="async" />
+      </span>
+    ))}
+  </div>
+  <div class="wheel-hub"><slot /></div>
+</div>

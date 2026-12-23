@@ -30,6 +30,8 @@ interface RawQuestion {
 interface RawOutcome {
   title?: string;
   description?: string;
+  image_url?: string;
+  imageUrl?: string;
 }
 
 export interface LandingContent {
@@ -55,16 +57,6 @@ export interface LandingQuiz {
   content?: LandingContent | null;
 }
 
-// What "Mais para jogar" reads from a GET /quizzes listing entry.
-export interface RelatedQuiz {
-  id: string;
-  slug: string;
-  title: string;
-  cover_url?: string | null;
-  type: string;
-  content?: LandingContent | null;
-}
-
 export interface LandingQuestion {
   title: string;
   options: string[];
@@ -73,6 +65,7 @@ export interface LandingQuestion {
 export interface LandingOutcome {
   title: string;
   description: string;
+  imageUrl?: string;
 }
 
 export function landingQuestions(content: LandingContent | null | undefined): LandingQuestion[] {
@@ -93,6 +86,7 @@ export function landingOutcomes(content: LandingContent | null | undefined): Lan
     .map((outcome) => ({
       title: (outcome?.title ?? "").trim(),
       description: (outcome?.description ?? "").trim(),
+      imageUrl: outcome?.imageUrl || outcome?.image_url,
     }))
     .filter((outcome) => outcome.title.length > 0);
 }

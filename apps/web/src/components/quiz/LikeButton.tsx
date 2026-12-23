@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/auth-fetch";
 import { publicCount } from "@/lib/public-count";
+import Icon from "@/components/ui/Icon";
 
 interface LikeButtonProps {
   quizId: string;
@@ -58,37 +59,20 @@ export default function LikeButton({ quizId, initialLikes, initialLiked = false 
     setLoading(false);
   }
 
-  // Below the public threshold the count is hidden, and the button is an icon, not an empty bar.
+  // Below the public threshold the count is hidden, and the word stands in its place.
   const count = publicCount(likes);
 
   return (
     <button
+      type="button"
       onClick={toggleLike}
       disabled={loading}
+      aria-pressed={liked}
       aria-label={liked ? "Remover curtida" : "Curtir"}
-      className={`flex h-10 items-center justify-center gap-2 rounded-xl border-2 font-bold transition-all duration-200 ${
-        count === null ? "w-11" : "px-4"
-      } ${
-        liked
-          ? "border-red-500/30 bg-red-500/10 text-red-500 hover:bg-red-500/20"
-          : "border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-red-500/30 hover:text-red-500"
-      }`}
+      className={`act ${liked ? "text-[var(--color-like)]" : ""}`}
     >
-      <svg
-        className={`h-5 w-5 transition-transform ${liked ? "scale-110" : ""} ${loading ? "animate-pulse" : ""}`}
-        fill={liked ? "currentColor" : "none"}
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-        />
-      </svg>
-      {count !== null && <span>{count}</span>}
+      <Icon name="heart" filled={liked} className={`h-6 w-6 ${liked ? "like-pop" : ""} ${loading ? "opacity-50" : ""}`} />
+      {count !== null ? count.toLocaleString("pt-BR") : liked ? "Curtido" : "Curtir"}
     </button>
   );
 }

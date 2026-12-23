@@ -2,41 +2,60 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-@theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-
-  --color-accent-400: #c084fc;
-  --color-accent-500: #a855f7;
-  --color-accent-600: #9333ea;
-
-  --color-surface: #ffffff;
-  --color-surface-elevated: #f8fafc;
-  --color-surface-muted: #f1f5f9;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
+/* A quiz card lies down as a row: always, or only on a phone. */
+@custom-variant as-row {
+  .quiz-card-row & {
+    @slot;
+  }
+  @media (width < 40rem) {
+    .quiz-card-auto & {
+      @slot;
+    }
+  }
 }
 
-[data-theme="dark"] {
-  --color-surface: #0f172a;
-  --color-surface-elevated: #1e293b;
-  --color-surface-muted: #334155;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #64748b;
-  --color-border: #334155;
-  --color-border-subtle: #1e293b;
+/* Direction A, "Medalhões". The site is a night sky and the results are the objects in it: every outcome picture is a
+   round medal, and a quiz is a wheel of medals around its cover.
+
+   One job per colour:
+     cyan    play, and nothing else
+     violet  where you are: the chosen filter, the picked answer, focus
+     pink    like
+     amber   what you earned: XP, level
+   Round means a medal or a person. Everything else has a 20 px corner. A block gets a background only when it is
+   something to press or to write in: text sits on the night. */
+@theme {
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --font-display: "Sora", "Outfit", "Segoe UI", sans-serif;
+
+  --color-brand-50: #f1eeff;
+  --color-brand-100: #e4deff;
+  --color-brand-200: #cdc2ff;
+  --color-brand-300: #b3a3ff;
+  --color-brand-400: #9a85ff;
+  --color-brand-500: #7a5cff;
+  --color-brand-600: #6a48f5;
+  --color-brand-700: #5735d6;
+  --color-brand-800: #4229a3;
+  --color-brand-900: #2f1f73;
+
+  --color-accent-400: #7de9f6;
+  --color-accent-500: #5ce1f2;
+  --color-accent-600: #38c6da;
+
+  --color-play: #5ce1f2;
+  --color-play-ink: #06142b;
+  --color-like: #ff6b95;
+  --color-earned: #ffb93d;
+
+  --color-surface: #0b0c22;
+  --color-surface-elevated: #15173b;
+  --color-surface-muted: #20234f;
+  --color-text-primary: #f6f6ff;
+  --color-text-secondary: #c6c8ec;
+  --color-text-muted: #979bcb;
+  --color-border: #2a2e63;
+  --color-border-subtle: #1c1f4a;
 }
 
 /* ── View Transitions ───────────────────────────────────────────────────── */
@@ -66,44 +85,6 @@
   animation: none;
 }
 
-/* ── Legacy animations ──────────────────────────────────────────────────── */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.5s ease-out both;
-}
-
-@keyframes fadeInSoft {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-fadeInSoft {
-  animation: fadeInSoft 0.45s ease-out both;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--rotate, 0deg)); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
@@ -113,19 +94,25 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #343872;
   border-radius: 4px;
 }
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #4b50a0;
 }
 
-/* Smooth scroll */
 html {
-  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 3px;
 }
 
 body {
@@ -139,27 +126,13 @@ h4,
 h5,
 h6 {
   font-family: "Sora", "Outfit", "Segoe UI", sans-serif;
-  letter-spacing: -0.02em;
-}
-
-/* Gradient text utility */
-.text-gradient-brand {
-  background: linear-gradient(135deg, var(--color-brand-300), #c084fc, #f0abfc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Glass card utility */
-.glass {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 /* Selection color */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgb(122 92 255 / 0.45);
 }
 
 /* ── Guide articles ─────────────────────────────────────────────────────── */
@@ -213,4 +186,785 @@ h6 {
   border-bottom: 1px solid var(--color-border);
   text-align: left;
   vertical-align: top;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 1rem;
+  padding: 0.7rem 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: background-color 0.16s, color 0.16s, transform 0.16s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn-play {
+  background: var(--color-play);
+  color: var(--color-play-ink);
+}
+.btn-play:hover:not(:disabled) {
+  background: #9af0fb;
+}
+.btn-quiet {
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+}
+.btn-quiet:hover:not(:disabled) {
+  background: #2c3069;
+}
+
+/* ── Wheel of medals ────────────────────────────────────────────────────── */
+/* The results of a quiz around its cover. Sizes are a share of the wheel's own width, so one drawing serves the
+   358 px of a phone and the 600 px of the home page. Only transforms move: the ring turns, and each medal turns
+   back as much, so the pictures stay upright. */
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.wheel {
+  --medal: min(var(--medal-max, 23cqw), calc(200cqw / var(--n)));
+  --radius: 37.5cqw;
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.wheel-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-border);
+}
+.wheel-ring {
+  position: absolute;
+  inset: 0;
+}
+.wheel-medal {
+  --angle: calc(360deg / var(--n) * var(--i));
+  position: absolute;
+  left: calc(50% - var(--medal) / 2);
+  top: calc(50% - var(--medal) / 2);
+  width: var(--medal);
+  height: var(--medal);
+  transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1));
+}
+.medal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-surface-elevated);
+}
+.wheel-hub {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--hub, 46cqw);
+  height: var(--hub, 46cqw);
+  overflow: hidden;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-turning .wheel-ring {
+    animation: wheel-turn 120s linear infinite;
+  }
+  .wheel-turning .medal {
+    animation: wheel-turn 120s linear infinite reverse;
+  }
+  .wheel-turning:hover .wheel-ring,
+  .wheel-turning:hover .medal {
+    animation-play-state: paused;
+  }
+}
+@keyframes wheel-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Quiz card ──────────────────────────────────────────────────────────── */
+/* No box: the cover, and the medals that hang from its lower edge and spread apart under the pointer. */
+.fan {
+  display: flex;
+  align-items: center;
+}
+.fan > * {
+  flex: none;
+  width: var(--size, 3rem);
+  height: var(--size, 3rem);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--color-surface);
+  transition: margin 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.fan > * + * {
+  margin-left: calc(var(--size, 3rem) * -0.26);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .fan > * + * {
+    margin-left: calc(var(--size, 3rem) * -0.08);
+  }
+}
+
+/* ── Loading ────────────────────────────────────────────────────────────── */
+.bone {
+  border-radius: 0.75rem;
+  background: var(--color-surface-elevated);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bone {
+    animation: bone 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes bone {
+  to {
+    background: var(--color-surface-muted);
+  }
+}
+
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.quiz-card-link {
+  display: grid;
+  border-radius: 1.25rem;
+}
+.quiz-card-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-surface-elevated);
+}
+.quiz-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.quiz-card-blank {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-brand-300);
+}
+.quiz-card-play {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-play);
+  color: var(--color-play-ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.18s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.quiz-card-hot {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-earned);
+  padding: 0.2rem 0.5rem;
+  color: #2a1a00;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.quiz-card-more {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.quiz-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.quiz-card-about {
+  display: -webkit-box;
+  margin-top: 0.4rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+.quiz-card-facts {
+  margin-top: 0.45rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+@media (hover: hover) {
+  .quiz-card-link:hover .quiz-card-play,
+  .quiz-card-link:focus-visible .quiz-card-play {
+    opacity: 1;
+    transform: none;
+  }
+  .quiz-card-link:hover .quiz-card-cover img {
+    filter: brightness(1.12);
+  }
+}
+
+.quiz-card-cover {
+  aspect-ratio: 16 / 10.5;
+  @variant as-row {
+    aspect-ratio: 1;
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+}
+.quiz-card-link {
+  @variant as-row {
+    grid-template-columns: 7.5rem 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 1rem;
+  }
+}
+.quiz-card-fan {
+  z-index: 1;
+  margin: calc(var(--size, 3rem) * -0.5) 0 0 0.85rem;
+  @variant as-row {
+    --size: 2.1rem;
+    grid-area: 2 / 2;
+    margin: 0.6rem 0 0;
+  }
+}
+.quiz-card-text {
+  padding-top: 0.7rem;
+  @variant as-row {
+    grid-area: 1 / 2;
+    padding-top: 0;
+  }
+}
+.quiz-card h3 {
+  @variant as-row {
+    font-size: 1.02rem;
+  }
+}
+.quiz-card-about,
+.quiz-card-play {
+  @variant as-row {
+    display: none;
+  }
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem 1.35rem;
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+  @variant lg {
+    padding-inline: 2rem;
+  }
+}
+.section-head h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.section-head a {
+  flex: none;
+  padding-block: 0.6rem;
+  color: var(--color-brand-300);
+  font-weight: 600;
+}
+.section-head a:hover {
+  color: white;
+}
+
+/* A question or a result that opens. Lines between them, no box around them. */
+.fold {
+  border-top: 1px solid var(--color-border);
+}
+.fold:last-of-type {
+  border-bottom: 1px solid var(--color-border);
+}
+.fold > summary {
+  display: flex;
+  min-height: 3.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary svg {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: transform 0.2s;
+}
+.fold[open] > summary svg {
+  transform: rotate(180deg);
+}
+.fold > p {
+  max-width: 65ch;
+  padding-bottom: 1.4rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.reading {
+  max-width: 65ch;
+  color: var(--color-text-secondary);
+  font-size: 1.075rem;
+  line-height: 1.7;
+}
+
+/* What a reader does about a quiz: like, comment, report. */
+.act {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding-inline: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: background-color 0.16s, color 0.16s;
+}
+.act:hover:not(:disabled) {
+  background: var(--color-surface-elevated);
+}
+.comment-act {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.comment-act:hover:not(:disabled) {
+  color: var(--color-like);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .like-pop {
+    animation: like-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+}
+@keyframes like-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* 150 px of clear space around an ad that came. Without one there is no gap and no label. */
+.ad-space:not(:has(ins[data-ad-status="filled"])) {
+  height: 0;
+  overflow: hidden;
+  margin-block: -1.5rem;
+}
+.ad-space:has(ins[data-ad-status="filled"]) {
+  padding-block: 110px;
+}
+
+/* ── Playing ────────────────────────────────────────────────────────────── */
+/* A phone sees the lower edge of a wheel larger than the screen, with the question under it. A computer sees the whole
+   wheel at the left. It takes one step at each question and one full turn per quiz. */
+.wheel-steps .wheel-ring {
+  transform: rotate(var(--turn));
+}
+.wheel-steps .medal {
+  transform: rotate(calc(var(--turn) * -1));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-steps .wheel-ring,
+  .wheel-steps .medal {
+    transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1.12);
+  }
+}
+
+.play {
+  display: grid;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0.25rem 1rem 3rem;
+  overflow-x: clip;
+}
+.play-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.play-steps {
+  display: flex;
+  gap: 0.3rem;
+}
+.play-steps span {
+  height: 0.4rem;
+  flex: 1;
+  border-radius: 1rem;
+  background: var(--color-surface-muted);
+  transition: background-color 0.3s;
+}
+.play-steps [data-now] {
+  background: var(--color-brand-700);
+}
+.play-steps [data-done] {
+  background: var(--color-brand-400);
+}
+.play-wheel {
+  position: relative;
+  height: 8.5rem;
+  margin: 0.75rem -1rem 1.25rem;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+.play-wheel .wheel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(27rem, 118%);
+  translate: -50% 0;
+}
+.play-title {
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.play-question {
+  scroll-margin-top: 5rem;
+}
+.play-question > * {
+  transition: opacity 0.16s, translate 0.18s ease-in;
+}
+.play-question[data-leaving] > :not(.play-title) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .play-question[data-leaving="next"] > :not(.play-title) {
+    translate: -1.5rem 0;
+  }
+  .play-question[data-leaving="back"] > :not(.play-title) {
+    translate: 1.5rem 0;
+  }
+}
+
+.answers {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.answers-pictures {
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+.answer {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.9rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface-elevated);
+  padding: 0.7rem 1.1rem 0.7rem 0.75rem;
+  text-align: left;
+  font-size: 1.075rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.14s, transform 0.14s;
+}
+.answer:active {
+  transform: scale(0.985);
+}
+.answer-letter {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+.answer[aria-pressed="true"] {
+  background: var(--color-brand-600);
+}
+.answer[aria-pressed="true"] .answer-letter {
+  background: white;
+  color: var(--color-brand-700);
+}
+@media (hover: hover) {
+  .answer:hover:not([aria-pressed="true"]) {
+    background: var(--color-surface-muted);
+  }
+  .answer:hover:not([aria-pressed="true"]) .answer-letter {
+    background: var(--color-brand-700);
+    color: white;
+  }
+}
+.answer-picture {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.answer-picture img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.answer-picture .answer-letter {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+}
+.answer-picture .answer-label {
+  padding: 0.85rem 1rem;
+}
+.play-ad {
+  margin-top: 9.5rem;
+}
+
+@media (width >= 64rem) {
+  .play {
+    grid-template-columns: 25rem minmax(0, 1fr) auto;
+    column-gap: 3.5rem;
+    padding: 0.75rem 2rem 4rem;
+  }
+  .play-bar,
+  .play-steps {
+    grid-column: 1 / -1;
+  }
+  .play-wheel {
+    height: auto;
+    margin: 2.5rem 0 0 -6rem;
+    overflow: visible;
+    mask-image: none;
+  }
+  .play-wheel .wheel {
+    position: sticky;
+    top: 7rem;
+    left: 0;
+    width: 31rem;
+    translate: none;
+  }
+  .play-question {
+    padding-top: 3.5rem;
+  }
+  .play-ad {
+    width: 300px;
+    margin-top: 3.5rem;
+  }
+  .play-ad > * {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ── Result ─────────────────────────────────────────────────────────────── */
+/* The wheel spins and stops with the medal they won at the top; the medal then opens in the middle. Two seconds, once,
+   and the words and buttons are on the page from the start. */
+.wheel-spin .wheel-ring {
+  transform: rotate(var(--stop));
+}
+.wheel-spin .wheel-medal .medal {
+  transform: rotate(calc(var(--stop) * -1));
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-spin .wheel-ring {
+    animation: spin-ring 1.7s cubic-bezier(0.16, 0.7, 0.2, 1) both;
+  }
+  .wheel-spin .wheel-medal .medal {
+    animation: spin-medal 1.7s cubic-bezier(0.16, 0.7, 0.2, 1) both, spin-dim 0.5s 1.6s both;
+  }
+  .wheel-spin .wheel-hub {
+    animation: hub-open 0.7s 1.45s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+  }
+  .result-text {
+    animation: rise 0.5s 1.7s both;
+  }
+  .pull-bar::after {
+    animation: pull 0.7s calc(1.9s + var(--i) * 80ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes spin-ring {
+  from {
+    transform: rotate(calc(var(--stop) - 900deg));
+  }
+}
+@keyframes spin-medal {
+  from {
+    transform: rotate(calc(900deg - var(--stop)));
+  }
+}
+@keyframes spin-dim {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes hub-open {
+  from {
+    transform: translateY(-41cqw) scale(0.29);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes pull {
+  from {
+    scale: 0 1;
+  }
+}
+
+.result {
+  overflow-x: clip;
+}
+.result-top {
+  display: grid;
+  max-width: 80rem;
+  align-items: center;
+  margin-inline: auto;
+  padding: 0.5rem 1rem 0;
+}
+.result-wheel {
+  width: min(23rem, 104vw);
+  margin: 0 auto;
+  justify-self: center;
+}
+.result-text {
+  margin-top: -0.25rem;
+  text-align: center;
+}
+.result-body {
+  display: grid;
+  max-width: 80rem;
+  align-items: start;
+  gap: 3.5rem 5rem;
+  margin: 2.5rem auto 5rem;
+  padding-inline: 1rem;
+}
+.xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-earned);
+  font-weight: 700;
+}
+.pull {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr auto;
+  align-items: center;
+  column-gap: 0.9rem;
+}
+.pull .medal {
+  grid-row: 1 / 3;
+  height: auto;
+  aspect-ratio: 1;
+}
+.pull-name {
+  font-weight: 600;
+}
+.pull-points {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.pull-bar {
+  grid-column: 2 / 4;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-surface-elevated);
+}
+.pull-bar::after {
+  display: block;
+  width: calc(var(--pull) * 100%);
+  height: 100%;
+  border-radius: 1rem;
+  background: var(--color-brand-700);
+  content: "";
+  transform-origin: left;
+}
+.pull:first-child .pull-bar::after {
+  background: var(--color-brand-400);
+}
+@media (width >= 64rem) {
+  .result-top {
+    grid-template-columns: 34rem 1fr;
+    column-gap: 4rem;
+    padding: 1.5rem 2rem 0;
+  }
+  .result-wheel {
+    width: 34rem;
+  }
+  .result-text {
+    text-align: left;
+  }
+  .result-body {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    margin-block: 4rem 6rem;
+    padding-inline: 2rem;
+  }
+}
+
+/* A dialog over the page: from the bottom on a phone, in the middle on a computer. */
+.sheet {
+  width: min(27rem, 100vw);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+}
+.sheet::backdrop {
+  background: rgb(5 6 18 / 0.75);
+}
+@media (width >= 40rem) {
+  .sheet {
+    margin: auto;
+    border-radius: 1.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }

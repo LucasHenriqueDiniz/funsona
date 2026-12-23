@@ -104,9 +104,10 @@ console.log(`${quizzes.length} quizzes, ${pictures.size} pictures, ${made.length
 if (upload) {
   const log = join(folder, "uploaded.txt");
   const done = new Set((await readFile(log, "utf8").catch(() => "")).split("\n"));
-  await inParallel(made.filter(({ key }) => !done.has(key)), 6, async ({ copy, key }) => {
-    await run("pnpm", ["--filter", "@funsona/api", "exec", "wrangler", "r2", "object", "put", `${BUCKET}/${key}`,
-      "--file", copy, "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: root });
+  // Each upload starts a wrangler, so few at a time.
+  await inParallel(made.filter(({ key }) => !done.has(key)), 3, async ({ copy, key }) => {
+    await run("node_modules/.bin/wrangler", ["r2", "object", "put", `${BUCKET}/${key}`,
+      "--file", copy, "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: join(root, "apps/api") });
     await appendFile(log, `${key}\n`);
   });
   console.log(`uploaded, listed in ${log}`);

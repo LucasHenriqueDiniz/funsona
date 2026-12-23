@@ -10,7 +10,6 @@ export interface Props {
   description?: string;
   image?: string;
   canonical?: string;
-  transparentNav?: boolean;
   hideNav?: boolean;
   hideFooter?: boolean;
   /** Keep the page out of the index while still letting crawlers follow its
@@ -28,7 +27,7 @@ export interface Props {
   ads?: boolean;
 }
 
-const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, transparentNav, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
+const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
 const siteUrl = Astro.site || new URL(Astro.url.origin);
 const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
 // A page that names no canonical gets its own path on the production host,
@@ -51,21 +50,11 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
 ---
 
 <!DOCTYPE html>
-<html lang={lang || Astro.currentLocale || "pt"}>
+<html lang={lang || Astro.currentLocale || "pt"} data-theme="dark">
 <head>
-  <script is:inline>
-    function applyTheme() {
-      const theme = localStorage.getItem("funsona-theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const isDark = theme === "dark" || (!theme && prefersDark);
-      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    }
-    applyTheme();
-    // Re-apply after each View Transition swap so theme is never lost
-    document.addEventListener("astro:after-swap", applyTheme);
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c22" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -159,8 +148,8 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
     <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous" />
   )}
 </head>
-<body class="bg-[var(--color-surface)] text-[var(--color-text-primary)] min-h-screen flex flex-col transition-colors duration-300">
-  {!hideNav && <Navbar transparent={transparentNav} transition:persist />}
+<body class="bg-[var(--color-surface)] text-[var(--color-text-primary)] min-h-screen flex flex-col">
+  {!hideNav && <Navbar transition:persist />}
 
   <main class="flex-1">
     <slot />
