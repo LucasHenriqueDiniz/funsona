@@ -22,6 +22,8 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 ### Create a Quiz
 - Quiz editor: title, description, cover (uploaded to R2 through the API), tags
 - Question and answer editor
+- Five types: personality, trivia, "isso ou aquilo" (two choices and what everybody chose), "adivinhe a imagem"
+  (a picture that shows itself) and tier list
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
 - Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown
@@ -36,15 +38,19 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 ### Gamification (simplified)
 - Automatic XP and levels, worked out by the API on each play
 - Daily streak
-- Weekly and all-time leaderboard
+- Weekly, monthly and all-time leaderboard, beside the lists of quizzes. A play with no account counts if the person signs up
+  on the same browser in the next 7 days
+- Banner, frame, name and comment styles: some from the start, some with an achievement, some Premium
 - Simple achievements for usage, XP, streak, creation and likes received
 
 ### Community
-- Simple comments on published quizzes
+- Comments on published quizzes, with likes and one level of answers
+- Reports of quizzes and comments, and a moderation queue
 
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)
-- Premium through Stripe (removes ads, badge, advanced stats). Off sale since 2026-12-22: only the badge exists
+- Premium through Stripe: the animated styles, the badge, a place and a colour for the person's own quizzes, and their
+  numbers. It never changes XP or position. Off sale until the owner opens it (`PREMIUM_SALES`)
 
 ## Out of Scope for v2.0
 
@@ -66,7 +72,8 @@ Do not implement without explicit approval:
 1. **Organic discovery**: Google → quiz page (/quiz/[slug]) → plays → shares the result
 2. **Creation**: logged in → /quiz/new → editor → preview → publishes
 3. **Engagement**: logged in → plays → earns XP → climbs the leaderboard → comes back tomorrow to keep the streak
-4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active. Not possible today: Premium is off sale
+4. **Premium conversion**: player tries a style on their own profile → Stripe checkout → premium active. Not possible while
+   Premium is off sale
 
 ## Product Decisions
 
