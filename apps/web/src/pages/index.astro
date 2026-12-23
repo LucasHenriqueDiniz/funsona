@@ -98,7 +98,7 @@ const faqs = [
     {heroQuizzes.map((quiz, i) => (
       <article class="stage-slide tinted" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
         <Scene cover={quiz.cover_url} eager={i === 0} />
-        <div class="stage-shade"></div>
+        <div class="stage-slide-shade"></div>
         <div class="stage-words">
           <h2 class="title text-[clamp(3.1rem,min(15vw,9.6svh),4rem)] lg:text-[clamp(4.2rem,min(8vw,14svh),8rem)]">
             <a href={`/quiz/${quiz.slug}`}>{quiz.title}</a>
@@ -239,7 +239,7 @@ const faqs = [
     z-index: 1;
     opacity: 1;
   }
-  .stage-shade {
+  .stage-slide-shade {
     position: absolute;
     inset: 0;
     background:
