@@ -1,65 +1,138 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { RankingClimb } from "@funsona/shared";
 import { nameOf, RankRow } from "@/components/player/Player";
+import { CLIMB_ID } from "@/lib/guest-plays";
 import { missingXp } from "./RankingGlance";
 import Icon from "@/components/ui/Icon";
 
 const WINDOWS = { weekly: "da semana", monthly: "do mês", all_time: "geral" };
 const places = (n: number) => (n === 1 ? "1 posição" : `${n} posições`);
 
-/** What a play did in the ranking: the person's row climbs over the ones it passed. */
-export function RankClimb({ climb, xpGained }: { climb: RankingClimb; xpGained: number }) {
+/** The list is there for a moment before anybody moves. */
+const LOOK_MS = 700;
+/** From the first row passed to the last one, however many they are. */
+const CLIMB_MS = 2600;
+const MOST_PER_ROW_MS = 620;
+
+interface RankClimbProps {
+  climb: RankingClimb;
+  xpGained: number;
+  /** Nobody is signed in: the place is the one this play would be worth, and this is how to take it. */
+  invite?: ReactNode;
+}
+
+/** What a play did in the ranking. The person starts where they were, their XP counts up, and with it they pass one row
+ *  after the other. */
+export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
+  const { from, to, around, window: span } = climb;
+  const at = around.findIndex((entry) => entry.mine);
+  const passed = around.length - 1 - at;
   const list = useRef<HTMLOListElement>(null);
-  const [climbed, setClimbed] = useState(false);
-  // It climbs when somebody can see it.
-  useEffect(() => {
-    if (!list.current) return;
+  // How much of the way is behind, from 0 to 1. The page comes with the end of it, for who sees no motion.
+  const [way, setWay] = useState(1);
+  const [moving, setMoving] = useState(false);
+  const frame = useRef(0);
+
+  const start = useCallback(() => {
+    cancelAnimationFrame(frame.current);
+    const span = Math.max(900, Math.min(CLIMB_MS, passed * MOST_PER_ROW_MS));
+    let first: number | undefined;
+    setMoving(true);
+    setWay(0);
+    frame.current = requestAnimationFrame(function step(now) {
+      first ??= now;
+      const part = Math.min(1, Math.max(0, (now - first - LOOK_MS) / span));
+      // It leaves slowly and arrives slowly.
+      setWay(part < 0.5 ? 2 * part * part : 1 - (2 - 2 * part) ** 2 / 2);
+      if (part < 1) frame.current = requestAnimationFrame(step);
+      else setMoving(false);
+    });
+  }, [passed]);
+
+  // It climbs when the whole list can be seen, or as much of it as fits.
+  useLayoutEffect(() => {
+    const element = list.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setWay(0);
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      setClimbed(true);
       seen.disconnect();
-    }, { threshold: 0.6 });
-    seen.observe(list.current);
-    return () => seen.disconnect();
+      start();
+    }, { threshold: Math.min(0.85, (window.innerHeight * 0.7) / element.offsetHeight) });
+    seen.observe(element);
+    return () => {
+      seen.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
+  }, [start]);
+
+  // Back from the sign-up: the address asks for this place, and it only exists now.
+  useEffect(() => {
+    if (window.location.hash === `#${CLIMB_ID}`) document.getElementById(CLIMB_ID)?.scrollIntoView({ block: "center", behavior: "instant" });
   }, []);
 
-  const { from, to, around, window } = climb;
-  const mine = around.findIndex((entry) => entry.mine);
-  if (mine < 0) return null;
-  const above = around[mine - 1];
-  const passed = around.length - 1 - mine;
-  const heading = from === null ? `Você entrou em ${to}º` : from > to ? `Você subiu ${places(from - to)}` : `Você segue em ${to}º`;
+  if (at < 0) return null;
+  const me = around[at];
+  const above = around[at - 1];
+  const behind = Math.floor(way * passed + 0.0001);
+  const xp = Math.round(me.xp - xpGained * (1 - way));
+  // Between the rows drawn there may be more places than rows.
+  const rank = from === null ? to : Math.round(from - (from - to) * way);
+  const done = way === 1 && !moving;
+  const heading = invite ? `Você entraria em ${to}º` : from === null ? `Você entrou em ${to}º` : from > to ? `Você subiu ${places(from - to)}` : `Você segue em ${to}º`;
 
   return (
-    <section aria-labelledby="subida" className="climb" data-climbed={climbed || !passed ? "" : undefined} style={{ "--passed": passed } as CSSProperties}>
+    <section aria-labelledby={CLIMB_ID} className="climb" data-done={done ? "" : undefined}>
       <div>
-        <h2 id="subida" className="title scroll-mt-28 text-[clamp(2.6rem,7vw,4.2rem)]">{heading}</h2>
+        <p className="climb-xp" aria-hidden="true"><Icon name="star" className="h-6 w-6" />+{Math.round(xpGained * way)} XP</p>
+        <h2 id={CLIMB_ID} className="title mt-3 scroll-mt-28 text-[clamp(2.6rem,7vw,4.6rem)]">{heading}</h2>
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">
-          Ranking {WINDOWS[window]}, com os {xpGained} XP deste quiz.
-          {above && <> {missingXp(above.xp, around[mine].xp).verb} <strong className="text-[var(--color-text-primary)]">{missingXp(above.xp, around[mine].xp).amount}</strong> para passar {nameOf(above.player)}.</>}
+          {invite ? <>Este quiz valeu <strong className="text-[var(--color-text-primary)]">{xpGained} XP</strong> no ranking {WINDOWS[span]}. Crie uma conta e salve seu resultado: ele conta de verdade.</> : <>
+            Ranking {WINDOWS[span]}, com os {xpGained} XP deste quiz.
+            {above && <> {missingXp(above.xp, me.xp).verb} <strong className="text-[var(--color-text-primary)]">{missingXp(above.xp, me.xp).amount}</strong> para passar {nameOf(above.player)}.</>}
+          </>}
         </p>
-        <a href={`/leaderboard?window=${window}`} className="act -ml-3 mt-1">Ver o ranking completo<Icon name="next" className="h-4 w-4" /></a>
+        {invite ?? (
+          <div className="-ml-3 mt-1 flex flex-wrap">
+            <a href={`/leaderboard?window=${span}`} className="act">Ver o ranking completo<Icon name="next" className="h-4 w-4" /></a>
+            {passed > 0 && <button type="button" onClick={start} className="act climb-again" disabled={!done}><Icon name="again" className="h-4 w-4" />Ver de novo</button>}
+          </div>
+        )}
       </div>
       <ol ref={list} className="grid grid-cols-1 gap-1.5">
-        {around.map((entry, i) => (
-          <li key={entry.player.handle} className={i === mine ? "climb-me" : i > mine ? "climb-passed" : ""}>
-            <RankRow rank={entry.rank} xp={entry.xp} player={entry.player} mine={i === mine} />
-          </li>
-        ))}
+        {around.map((entry, i) => {
+          if (i === at) {
+            return (
+              <li key="me" className="climb-me" style={{ "--down": passed - way * passed } as CSSProperties}>
+                <RankRow rank={rank} xp={xp} player={entry.player} mine still={Boolean(invite)} />
+              </li>
+            );
+          }
+          // The rows under the person, from the last one up, are the ones already passed.
+          const waiting = i > at && around.length - i > behind;
+          return (
+            <li key={entry.player.handle || i} className="climb-other" data-waiting={waiting ? "" : undefined} data-passed={i > at && !waiting && way < 1 ? "" : undefined}>
+              <RankRow rank={entry.rank - (waiting ? 1 : 0)} xp={entry.xp} player={entry.player} />
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
 }
 
-/** Without an account the XP goes to nobody. Said once, under the result. */
+/** For who played with no account: the way to make this result count. It goes back to the result, which is waiting. */
+export function SaveWithAccount({ slug }: { slug: string }) {
+  return <a href={`/register?redirect=${encodeURIComponent(`/quiz/${slug}/play#${CLIMB_ID}`)}`} className="btn btn-play mt-5 h-14 px-7 text-xl max-sm:w-full">Criar conta e salvar</a>;
+}
+
+/** The same, when the ranking did not answer. */
 export function ClimbInvite({ slug }: { slug: string }) {
   return (
-    <section aria-label="Ranking" className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 rounded-[1.25rem] bg-[var(--box)] p-5 sm:p-7">
-      <div className="max-w-xl">
-        <h2 className="title text-[clamp(2.1rem,5vw,3rem)]">Seu XP ficou sem dono</h2>
-        <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Com uma conta, cada quiz novo vale XP, e você entra no ranking da semana já no primeiro.</p>
-      </div>
-      <a href={`/register?redirect=${encodeURIComponent(`/quiz/${slug}`)}`} className="btn btn-play max-sm:w-full">Criar conta</a>
+    <section aria-label="Ranking" className="rounded-[1.25rem] bg-[var(--box)] p-5 sm:p-7">
+      <h2 className="title text-[clamp(2.1rem,5vw,3rem)]">Crie uma conta e salve seu resultado</h2>
+      <p className="mt-2 max-w-xl text-lg leading-snug text-[var(--color-text-secondary)]">Com uma conta, este quiz vira XP e você entra no ranking da semana.</p>
+      <SaveWithAccount slug={slug} />
     </section>
   );
 }

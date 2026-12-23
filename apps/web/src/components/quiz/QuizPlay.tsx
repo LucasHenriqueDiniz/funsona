@@ -26,12 +26,12 @@ export function Place({ cover, at, up, lit = 0.6 }: { cover: string | null | und
   );
 }
 
-function Choice({ option, index, picked, fresh, onPick }: { option: Option; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
+function Choice({ option, asked, index, picked, fresh, onPick }: { option: Option; asked: string; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
   return (
     <button type="button" data-option onClick={onPick} aria-pressed={picked} className={`choice ${option.imageUrl ? "choice-picture" : ""}`} style={{ "--i": index } as CSSProperties}>
       {option.imageUrl && <img src={option.imageUrl} alt="" />}
       <span className="choice-letter" aria-hidden="true">{LETTERS[index] ?? index + 1}</span>
-      <span className="choice-label">{option.label}</span>
+      <span key={asked} className="choice-label">{option.label}</span>
       {picked && fresh && <span className="sparks" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--s": i } as CSSProperties} />)}</span>}
     </button>
   );
@@ -48,6 +48,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const play = useQuizPlay(quiz, Boolean(onLeave));
   const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
   const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
+  const pictured = questions.some(({ options }) => options.some(({ imageUrl }) => imageUrl));
   const stage = useRef<HTMLDivElement>(null);
   const quizUrl = `/quiz/${quiz.slug}`;
   const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
@@ -90,13 +91,18 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   }
 
   const withPictures = question.options.some((option) => option.imageUrl);
-  const step = revealing ? 0.5 : questions.length > 1 ? current / (questions.length - 1) : 0;
+  // Every place on the screen has the size of the longest text that goes in it, so from one question to the next only
+  // the words change. Pictures have a size of their own.
+  const places = pictured ? null : Array.from({ length: Math.max(...questions.map(({ options }) => options.length)) }, (_, i) => i);
+  const choice = (option: Option, i: number) => (
+    <Choice key={i} option={option} asked={question.id} index={i} picked={picked === option.id} fresh={play.fresh} onPick={() => play.pick(option.id)} />
+  );
   const lit = (current + (picked ? 1 : 0)) / questions.length;
 
   return (
     <>
       <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
-        <Place cover={placeOf(quiz)} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} lit={lit} />
+        <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={lit} />
         <div className="stage-shade" />
         {/* The light passes over the scene from the side of the answer. */}
         {given.id > 0 && !revealing && <div key={given.id} className="stage-flash" style={{ "--from": given.from } as CSSProperties} aria-hidden="true" />}
@@ -116,23 +122,33 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         ) : (
           <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
             <div className="min-w-0">
-              {play.said && <p key={question.id} className="said"><b>Você<span className="sr-only">:</span></b> <span>{play.said}</span></p>}
+              {play.said
+                ? <p key={question.id} className="said"><b>Você<span className="sr-only">:</span></b> <span>{play.said}</span></p>
+                : <p className="said reserve" aria-hidden="true"><b>Você</b></p>}
               <div className="speech question">
                 <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
                 {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
-                <h2 key={question.id} ref={play.titleRef} tabIndex={-1}>
-                  {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
-                </h2>
+                <div className="same-place">
+                  <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="question-text">
+                    {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+                  </h2>
+                  {questions.map(({ id, title }) => <span key={id} className="question-text reserve" aria-hidden="true">{title}</span>)}
+                </div>
                 <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
                   {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
                 </div>
               </div>
             </div>
 
-            <div key={question.id} className={withPictures ? "choices choices-pictures" : "choices"}>
-              {question.options.map((option, i) => (
-                <Choice key={option.id} option={option} index={i} picked={picked === option.id} fresh={play.fresh} onPick={() => play.pick(option.id)} />
-              ))}
+            <div className={withPictures ? "choices choices-pictures" : "choices"}>
+              {places
+                ? places.map((i) => (
+                    <div key={i} className="same-place">
+                      {question.options[i] && choice(question.options[i], i)}
+                      {questions.map(({ id, options }) => options[i] && <span key={id} className="choice reserve" aria-hidden="true"><span className="choice-letter">A</span><span className="choice-label">{options[i].label}</span></span>)}
+                    </div>
+                  ))
+                : question.options.map(choice)}
             </div>
 
             <div className="stage-controls">

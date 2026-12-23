@@ -22,7 +22,7 @@ const tierHue = (tier: Tier) => ({ "--tier": TIER_HUES[tier] }) as CSSProperties
 function Face({ item }: { item: Item }) {
   return item.image_url
     ? <><img src={item.image_url} alt="" draggable={false} /><span className="tier-name">{item.text}</span></>
-    : <span className="tier-word title">{item.text}</span>;
+    : <span className="tier-word title" style={{ "--longest": Math.max(4, ...item.text.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{item.text}</span>;
 }
 
 /** The rows with what is in them, to look at. */

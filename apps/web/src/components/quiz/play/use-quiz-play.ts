@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { readPlay, savePlay } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
-import { COMMENTS_ID } from "../use-comments";
 import { isAsking } from "./ExitDialog";
 import { outcomePictures, questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
-import { useSavedPlay } from "./use-saved-play";
+import { comesBack, useSavedPlay } from "./use-saved-play";
 
 /** How long the picked answer stays on screen before the next question. Long enough to see it, and to correct it. */
 const SHOW_PICK_MS = 380;
@@ -27,6 +26,9 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   // The answer just given, for what reacts to it. Going back to an answered question is not one.
   const [given, setGiven] = useState({ id: 0, option: 0, from: 0 });
   const [fresh, setFresh] = useState(false);
+  // One answer per question: from the pick until the next question, the keys and the buttons wait. Without this, a key
+  // pressed over and over started the wait again each time and the quiz never went on.
+  const answered = useRef(false);
 
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -34,7 +36,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   const cardRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const opened = useRef(false);
-  // Back from the login: the page goes to the comments, not to the top of the result.
+  // Back from the login: the page goes to the comments or to the ranking, not to the top of the result.
   const returning = useRef(false);
 
   const question: Question | undefined = questions[current];
@@ -50,6 +52,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
         setCurrent((index) => index + (direction === "next" ? 1 : -1));
         setLeaving(null);
         setFresh(false);
+        answered.current = false;
       }, LEAVE_MS);
     }, wait);
   }, []);
@@ -57,7 +60,8 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
 
   /** Picking an answer goes on by itself, except at the last question, where the person asks for the result. */
   const pick = useCallback((optionId: string) => {
-    if (!question || leaving) return;
+    if (!question || leaving || answered.current) return;
+    answered.current = !isLast;
     setAnswers((before) => ({ ...before, [question.id]: optionId }));
     const option = question.options.findIndex((item) => item.id === optionId);
     setFresh(true);
@@ -111,9 +115,9 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
     if (next.type === "outcome" && next.imageUrl) new window.Image().src = medalPicture(next.imageUrl, 640);
   }, [isLast, picked, quiz, answers]);
 
-  // Somebody who left the result to log in comes back to it, in front of the comments. It was saved when it first showed.
+  // Somebody who left the result to log in or to sign up comes back to it. It was saved when it first showed.
   useEffect(() => {
-    if (rehearsal || window.location.hash !== `#${COMMENTS_ID}`) return;
+    if (rehearsal || !comesBack()) return;
     const last = readPlay(quiz.slug);
     if (!last || !questions.every((item) => last.answers[item.id])) return;
     alreadySaved();
@@ -130,7 +134,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
     }
     if (returning.current) {
       returning.current = false;
-      document.getElementById(COMMENTS_ID)?.scrollIntoView({ behavior: "instant" });
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       return;
     }
     const card = cardRef.current;
@@ -154,6 +158,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   function restart() {
     again();
     if (!rehearsal) savePlay(quiz.slug, null);
+    answered.current = false;
     setGiven({ id: 0, option: 0, from: 0 });
     setRevealing(false);
     setCurrent(0);

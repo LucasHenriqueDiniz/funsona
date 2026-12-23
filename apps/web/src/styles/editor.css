@@ -596,7 +596,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .mini-trivia [data-right] {
-    animation: mini-right 4s infinite;
+    animation: mini-right 4s step-end infinite;
   }
   .mini-cast img {
     animation: mini-one 5.2s calc(var(--i) * 0.35s) infinite;
@@ -618,13 +618,11 @@
   }
 }
 @keyframes mini-right {
-  0%,
-  35% {
+  0% {
     background: oklch(0.21 0.045 var(--hue));
     color: white;
   }
-  45%,
-  95% {
+  40% {
     background: oklch(0.82 0.16 150);
     color: oklch(0.2 0.06 150);
   }

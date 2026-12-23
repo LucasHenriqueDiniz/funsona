@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RankingClimb } from "@funsona/shared";
 import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
+import { claimGuestPlays, CLIMB_ID, keepTicket } from "@/lib/guest-plays";
 import { readPlay } from "@/lib/last-play";
 import { refreshRanking } from "@/lib/use-ranking";
 import { COMMENTS_ID } from "../use-comments";
@@ -10,7 +11,12 @@ import type { Answers } from "./quiz-content";
 export interface SavedPlay {
   xp_gained: number;
   climb?: RankingClimb | null;
+  /** For a visitor: what this play would be worth with an account, and the ticket that makes it count later. */
+  guest?: { xp: number; claim: string; climb: RankingClimb } | null;
 }
+
+/** Where the page of a result opens for who comes back from the login or the sign-up. */
+export const comesBack = () => [COMMENTS_ID, CLIMB_ID].includes(window.location.hash.slice(1));
 
 interface Finished {
   result_type: "TRIVIA_SUM" | "PERSONALITY_TALLY";
@@ -53,6 +59,7 @@ export function useSavedPlay(quizId: string, { nearEnd, rehearsal = false }: { n
     }).then(({ data }) => {
       if (!data) return;
       if (play.current === thisPlay) setSaved(data);
+      if (data.guest) keepTicket(data.guest.claim);
       if (data.xp_gained > 0) refreshRanking();
     });
     return true;
@@ -62,9 +69,11 @@ export function useSavedPlay(quizId: string, { nearEnd, rehearsal = false }: { n
     play.current = { sent: false };
     setSaved(null);
   }, []);
-  /** Back from the login: the result on screen was saved when it first showed. */
+  /** Back from the login: the result on screen was saved when it first showed. If it was with no account, it now gets an
+   *  owner. */
   const alreadySaved = useCallback(() => {
     play.current.sent = true;
+    void claimGuestPlays().then((claimed) => claimed && setSaved(claimed));
   }, []);
 
   return { saved, save, again, alreadySaved };
@@ -75,13 +84,13 @@ export function useComeBack<Game>(slug: string, rehearsal: boolean, show: (game:
   const [back, setBack] = useState(false);
   const showing = useRef(show);
   useEffect(() => {
-    if (rehearsal || window.location.hash !== `#${COMMENTS_ID}`) return;
+    if (rehearsal || !comesBack()) return;
     const game = readPlay(slug)?.game;
     if (!game) return;
     showing.current(game as Game);
     setBack(true);
   }, [slug, rehearsal]);
   useEffect(() => {
-    if (back) document.getElementById(COMMENTS_ID)?.scrollIntoView({ behavior: "instant" });
+    if (back) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }, [back]);
 }

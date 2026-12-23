@@ -332,6 +332,9 @@
   gap: 1rem;
 }
 .guess-worth p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 600;
 }
 .guess-worth .title {
@@ -503,8 +506,8 @@
   place-content: center;
   background: oklch(0.42 0.12 var(--hue));
   padding: 0.2rem;
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
+  /* The longest word fits in one line. */
+  font-size: min(1.6rem, calc(var(--s) * 2 / var(--longest)));
   text-align: center;
 }
 .tier-item[aria-pressed="true"] {
@@ -562,8 +565,8 @@
 .tier-big .tier-name {
   display: none;
 }
-.tier-big .tier-word {
-  font-size: 1.5rem;
+.tier-big {
+  --s: 6rem;
 }
 .tier-ask {
   overflow: hidden;
@@ -641,7 +644,7 @@
     grid-column: 1 / -1;
   }
   .tier-play .tier-board {
-    --s: clamp(4.2rem, 11.5svh, 6.5rem);
+    --s: clamp(3.6rem, 10.5svh, 6.5rem);
   }
   .tier-play .tier-row {
     grid-template-columns: 5.5rem minmax(0, 1fr);

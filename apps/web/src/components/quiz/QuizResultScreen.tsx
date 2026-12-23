@@ -4,7 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
-import { ClimbInvite, RankClimb } from "@/components/ranking/RankClimb";
+import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
 import { Place } from "./QuizPlay";
 import RelatedQuizzes from "./RelatedQuizzes";
@@ -114,7 +114,11 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
       </div>
 
       {!onLeave && <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
-        {climb ? <RankClimb climb={climb} xpGained={xpGained} /> : !currentUserId && <ClimbInvite slug={quiz.slug} />}
+        {climb
+          ? <RankClimb climb={climb} xpGained={xpGained} />
+          : saved?.guest
+            ? <RankClimb climb={saved.guest.climb} xpGained={saved.guest.xp} invite={<SaveWithAccount slug={quiz.slug} />} />
+            : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {quiz.ads_eligible && relatedLoaded && (
