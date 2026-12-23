@@ -1,5 +1,5 @@
 ---
-status: todo
+status: doing
 ---
 
 # Slice 05 — Readers from outside Google, only what one person keeps up
@@ -10,6 +10,10 @@ From [[recovery-after-10-03]] (pitch), move 5. AdSense asks for "genuine user in
 > **2026-12-02: reduced to Bing.** The heartopia.guide link and the community posts both hung on
 > hand-written quizzes (slice 03), retired with all hand work the same day. AI-written posts stay
 > out of scope. What is left costs Lucas one 10-minute sign-in, and he may skip it.
+
+> **2026-12-23:** the sitemap is in Bing Webmaster Tools, and `.github/workflows/indexnow.yml` sends the
+> new and changed pages to IndexNow once a day. The first run sends every page of the sitemap, not only
+> the 33 treatment quizzes. Left: the referrer table after 14 and 28 days.
 
 ## Delivers
 
