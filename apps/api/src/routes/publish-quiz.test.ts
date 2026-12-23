@@ -158,3 +158,30 @@ describe("quizzes that are already in the database", () => {
     await expectRefusal(await patch(id, { status: "PUBLISHED" }), "Crie pelo menos uma pergunta.");
   });
 });
+
+test("the author's own list says what to fix in a quiz published before this rule, and nobody else sees it", async () => {
+  const noAnswer = quiz("TRIVIA").content;
+  noAnswer.questions[1].options[0].is_correct = false;
+  const points = { questions: [{ id: "q1", text: "Sim?", options: [{ id: "a", text: "Sim", outcomeWeights: { gone: 1 } }, { id: "b", text: "Não" }] }] };
+  const old = async (type: "TRIVIA" | "PERSONALITY", content: unknown, status = "PUBLISHED") => {
+    const { id } = await api.createQuiz(ana, { type });
+    await api.env.DB.prepare("UPDATE quizzes SET content = ?, status = ? WHERE id = ?").bind(JSON.stringify(content), status, id).run();
+    return id;
+  };
+  const ids = [
+    await old("TRIVIA", noAnswer),
+    await old("TRIVIA", noAnswer, "DRAFT"),
+    await old("TRIVIA", quiz("TRIVIA").content),
+    // The editor does not open the questions of this one, so there is nothing to ask of the author.
+    await old("PERSONALITY", points),
+  ];
+
+  type Created = { id: string; problems?: string[]; content?: unknown }[];
+  const list = async (path: string, as?: TestUser) =>
+    ((await (await api.request(path, { as })).json()) as { data: { created_quizzes: Created } }).data.created_quizzes;
+
+  const own = await list("/api/users/me/activity", ana);
+  expect(ids.map((id) => own.find((q) => q.id === id)?.problems)).toEqual([["Pergunta 2: marque a resposta certa."], [], [], []]);
+  expect(own.every((q) => !("content" in q))).toBe(true);
+  expect((await list(`/api/users/${ana.id}/activity`)).some((q) => "problems" in q || "content" in q)).toBe(false);
+});

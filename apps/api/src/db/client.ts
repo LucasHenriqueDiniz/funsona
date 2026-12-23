@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { matchesSearch } from "@funsona/shared";
+import { hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
 import { nextStreak } from "../domain/streak.js";
@@ -878,19 +878,26 @@ export async function getUserAchievements(env: Env["Bindings"], userId: string) 
 /** On a public profile only published quizzes show, and the seed account shows
  *  only its curated ones — its profile is linked from every seed quiz page, so
  *  it would otherwise lead straight into the non-curated catalogue. A user's own
- *  view (publicView = false) keeps drafts and everything else. */
+ *  view (publicView = false) keeps drafts and everything else, and says what to fix in each published quiz. */
 const PUBLIC_QUIZ_FILTER = `q.status = 'PUBLISHED' AND (q.ads_eligible = 1 OR q.author_id != '${SEED_AUTHOR_ID}')`;
 
 export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string, limit: number, publicView: boolean) {
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", q.content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all();
-  return results;
+    .all<{ type: QuizType; status: string; content?: string }>();
+  if (publicView) return results;
+
+  return results.map(({ content: stored, ...quiz }) => {
+    const content = parseJson<StoredQuizContent>(stored, {});
+    // The author cannot fix a question that the editor does not open.
+    const problems = hasPointOptions(content) ? [] : publishProblems({ ...quiz, content });
+    return { ...quiz, problems: problems.map(({ message }) => message) };
+  });
 }
 
 export async function getUserPlayedQuizzes(

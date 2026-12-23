@@ -1,4 +1,4 @@
-import type { QuizType, StoredQuizContent } from "@funsona/shared";
+import { hasPointOptions, type QuizType, type StoredQuizContent } from "@funsona/shared";
 
 /** A quiz as the API sends it to the page that edits it. */
 export type SavedQuiz = {
@@ -29,16 +29,15 @@ export interface Outcome {
 
 const optionsOf = (question: NonNullable<StoredQuizContent["questions"]>[number]) => question.options ?? question.answers ?? [];
 
-/** The questions and results in the form the editor keeps. Null for a personality quiz whose options give points, as
- *  the oldest ones do: the editor links an option to one result, so saving would change who gets what. */
+/** The questions and results in the form the editor keeps. Null for a personality quiz whose options give points: the
+ *  editor links an option to one result, so saving would change who gets what. */
 export function editableContent(
   type: QuizType,
-  { questions, outcomes }: StoredQuizContent
+  content: StoredQuizContent
 ): { questions: Question[]; outcomes: Outcome[] } | null {
-  if (type === "PERSONALITY" && questions?.some((question) => optionsOf(question).some((option) => option.outcomeWeights))) {
-    return null;
-  }
+  if (type === "PERSONALITY" && hasPointOptions(content)) return null;
 
+  const { questions, outcomes } = content;
   const results = (outcomes ?? []).map(({ imageUrl, ...outcome }) => ({
     ...outcome,
     key: outcome.key ?? crypto.randomUUID(),
