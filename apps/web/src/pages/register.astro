@@ -16,8 +16,10 @@ import { SCENES } from "@/lib/scenes";
   lead="Abra sua conta, publique seus primeiros quizzes e acompanhe o que a comunidade mais joga."
   facts={["É 100% grátis", "5 min para publicar"]}
 >
-  <h1 class="title text-[2.9rem]">Criar conta</h1>
-  <p class="mb-6 mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Publique quizzes e construa seu perfil.</p>
+  <div class="auth-intro">
+    <h1 class="title text-[2.9rem]">Criar conta</h1>
+    <p class="mb-6 mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Publique quizzes e construa seu perfil.</p>
+  </div>
   <RegisterForm client:load />
 
   <Fragment slot="other">Já tem uma conta? <a href={keepRedirect("/login", Astro.url.search)} class="link">Entrar</a></Fragment>

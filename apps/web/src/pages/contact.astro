@@ -14,7 +14,7 @@ import { SCENES } from "@/lib/scenes";
   scene
   hue={coverHue(SCENES.room)}
 >
-  <section class="talk">
+  <section class="talk night tinted">
     <div class="talk-scene"><Scene cover={SCENES.room} eager /></div>
 
     <div class="talk-words">
@@ -57,7 +57,7 @@ import { SCENES } from "@/lib/scenes";
       <p>
         Se deseja saber mais sobre nossa história e missão, visite nossa <a href="/about" class="link">página sobre o FunSona</a>.
       </p>
-      <h3 class="title pt-6 text-[2.4rem] text-white">Pronto para explorar?</h3>
+      <h3 class="title pt-6 text-[2.4rem] text-[var(--color-text-primary)]">Pronto para explorar?</h3>
       <a href="/explore" class="btn btn-play"><Icon name="play" className="h-5 w-5" />Voltar aos Quizzes</a>
     </div>
   </section>
@@ -68,7 +68,8 @@ import { SCENES } from "@/lib/scenes";
     position: relative;
     display: grid;
     gap: 2.5rem;
-    padding: 8.5rem 1rem 0;
+    padding: 8.5rem 1rem 3rem;
+    background: var(--ground);
     isolation: isolate;
   }
   .talk-scene {
@@ -99,8 +100,8 @@ import { SCENES } from "@/lib/scenes";
   }
   .talk-info h3 {
     color: var(--color-text-primary);
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
   }
   @media (width >= 40rem) {
     .talk {
@@ -111,7 +112,7 @@ import { SCENES } from "@/lib/scenes";
     .talk {
       grid-template: auto 1fr / minmax(0, 1fr) minmax(26rem, 34rem);
       gap: 3rem 5rem;
-      padding: 9rem 2.5rem 0;
+      padding: 9rem 2.5rem 4rem;
     }
     .talk-scene {
       height: min(100svh, 56rem);

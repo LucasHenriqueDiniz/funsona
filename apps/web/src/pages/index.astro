@@ -94,9 +94,9 @@ const faqs = [
 
 <Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene>
   <!-- A quiz fills the screen. The others wait in the strip. -->
-  <section id="stage" class="relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
+  <section id="stage" class="night relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
     {heroQuizzes.map((quiz, i) => (
-      <article class="stage-slide tinted" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
+      <article class="stage-slide night tinted" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
         <Scene cover={quiz.cover_url} eager={i === 0} />
         <div class="stage-slide-shade"></div>
         <div class="stage-words">
@@ -146,7 +146,7 @@ const faqs = [
     </div>
     <ul class="moods no-bar">
       {categories.map((category) => (
-        <li class="tinted" style={`--hue:${coverHue(coverOf.get(category.slug))}`}>
+        <li class="night tinted" style={`--hue:${coverHue(coverOf.get(category.slug))}`}>
           <a href={`/explore/${category.slug}`}>
             <img src={coverPicture(coverOf.get(category.slug)!, 640)} alt="" loading="lazy" decoding="async" />
             <span class="title">{category.name}</span>
@@ -221,7 +221,7 @@ const faqs = [
         </ul>
       </div>
       <div class="flex flex-col gap-2.5">
-        <a href="/quiz/new" class="btn bg-[var(--tint-ink)] text-white hover:bg-black"><Icon name="plus" className="h-5 w-5" />Criar quiz agora</a>
+        <a href="/quiz/new" class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="plus" className="h-5 w-5" />Criar quiz agora</a>
         <a href="/explore" class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]">Ver quizzes em alta</a>
       </div>
     </div>

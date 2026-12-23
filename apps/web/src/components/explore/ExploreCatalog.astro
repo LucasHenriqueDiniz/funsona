@@ -108,9 +108,9 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   <div class="flex flex-wrap items-center justify-between gap-x-6">
     {!apiError && (
       <p class="py-2.5 text-[var(--color-text-secondary)]">
-        <strong class="font-bold text-white">{total.toLocaleString("pt-BR")}</strong>
+        <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
         {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
-        {search && <> para "<strong class="font-bold text-white">{search}</strong>"</>}
+        {search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}
       </p>
     )}
     <ul class="-mx-3 flex" aria-label="Ordem">

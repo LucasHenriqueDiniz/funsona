@@ -18,7 +18,7 @@ const { medals, hot, facts } = cardFacts(quiz);
 const Title = brief ? "p" : "h3";
 ---
 
-<article class:list={["poster tinted", className]} style={`--hue:${coverHue(quiz.cover_url)};${style}`}>
+<article class:list={["poster night tinted", className]} style={`--hue:${coverHue(quiz.cover_url)};${style}`}>
   <a href={`/quiz/${quiz.slug}`} class="poster-link">
     {quiz.cover_url && <img src={coverPicture(quiz.cover_url, large ? 1280 : 640)} alt={brief ? "" : quiz.title} loading="lazy" decoding="async" />}
     {hot && <span class="poster-hot">HOT</span>}

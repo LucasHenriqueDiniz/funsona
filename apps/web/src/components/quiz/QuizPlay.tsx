@@ -86,7 +86,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
 
   return (
     <>
-      <div ref={stage} className="stage" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
+      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
         <Place cover={quiz.cover_url} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} lit={lit} />
         <div className="stage-shade" />
         {/* The light passes over the scene from the side of the answer. */}

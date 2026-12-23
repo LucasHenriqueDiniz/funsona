@@ -69,7 +69,7 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
   return (
     <>
       <p className="mb-5 flex flex-wrap items-baseline gap-x-3 text-lg text-[var(--color-text-secondary)]">
-        <span className="title text-[2.6rem] text-white">{earnedCount} de {totalCount}</span> desbloqueadas
+        <span className="title text-[2.6rem] text-[var(--color-text-primary)]">{earnedCount} de {totalCount}</span> desbloqueadas
       </p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {achievements.map((a) => {

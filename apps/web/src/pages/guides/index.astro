@@ -74,7 +74,7 @@ const startHere =
 ---
 
 <Layout title={titleByLocale[locale]} description={descriptionByLocale[locale]} canonical={guidesPath} scene hue={coverHue(SCENES.library)}>
-  <header class="scene-head">
+  <header class="scene-head night tinted">
     <Scene cover={SCENES.library} eager />
     <div>
       <h1 class="title text-[clamp(3.8rem,min(15vw,16svh),9rem)]">{headingByLocale[locale]}</h1>
@@ -107,7 +107,7 @@ const startHere =
       const slug = guide.id.split("/")[1];
       const href = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
       return (
-        <article class="poster tinted" style={`--hue:${coverHue(guideScene(slug))};--shape:4/3.6;--title-share:9`}>
+        <article class="poster night tinted" style={`--hue:${coverHue(guideScene(slug))};--shape:4/3.6;--title-share:9`}>
           <a href={href} class="poster-link">
             <img src={coverPicture(guideScene(slug), 640)} alt="" loading="lazy" decoding="async" />
             <h2 class="poster-title">{guide.data.title}</h2>

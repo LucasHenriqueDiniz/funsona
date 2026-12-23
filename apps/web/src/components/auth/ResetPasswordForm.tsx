@@ -85,9 +85,9 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
 
   if (step === "email") {
     return (
-      <form onSubmit={handleEmail} className="space-y-5">
+      <form onSubmit={handleEmail} data-own-title className="space-y-5">
         <div>
-          <h2 className="title text-[2.2rem]">Trocar a senha</h2>
+          <h2 className="title text-[2.9rem]">Trocar a senha</h2>
           <p className="mt-2 leading-snug text-[var(--color-text-secondary)]">Digite o email da sua conta e enviamos um código para criar uma senha nova.</p>
         </div>
         <Field id="reset-email" label="Email" type="email" required autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
@@ -99,7 +99,8 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
   }
 
   return (
-    <form onSubmit={handleReset} className="space-y-5">
+    <form onSubmit={handleReset} data-own-title className="space-y-5">
+      <h2 className="title text-[2.9rem]">Trocar a senha</h2>
       <FormNote><span>Se existe uma conta com o email <b className="[overflow-wrap:anywhere]">{email}</b>, o código chega em instantes.</span></FormNote>
       <CodeField id="reset-code" label="Código de 6 dígitos" autoFocus minLength={6} value={code} onValue={setCode} />
       <PasswordField id="reset-password" label="Senha nova" required autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mínimo 8 caracteres" />

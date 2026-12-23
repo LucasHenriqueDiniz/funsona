@@ -27,7 +27,7 @@ const xpForNextLevel = level * 100;
 const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
 ---
 
-<header class="who tinted" style={`--hue:${coverHue(place)}`}>
+<header class="who night tinted" style={`--hue:${coverHue(place)}`}>
   <Scene cover={place} eager />
   <div class="who-shade"></div>
 
@@ -36,7 +36,7 @@ const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
     <div class="min-w-0">
       <p class="flex flex-wrap items-center gap-2 font-bold">
         <span class="rounded-[0.6rem] bg-[var(--tint)] px-3 py-1 text-[var(--tint-ink)]">Nível {level}</span>
-        {profile.is_premium && <span class="rounded-[0.6rem] bg-[var(--color-earned)] px-3 py-1 text-[#2a1a00]">Premium</span>}
+        {profile.is_premium && <span class="rounded-[0.6rem] bg-[#ffc24d] px-3 py-1 text-[#2a1a00]">Premium</span>}
         <span class="text-[var(--color-text-secondary)]">@{profile.handle}</span>
       </p>
       <h1 class="title mt-2 text-[clamp(3rem,min(13vw,14svh),8rem)] [overflow-wrap:anywhere]">{profile.display_name}</h1>
@@ -65,7 +65,8 @@ const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
     position: relative;
     display: grid;
     gap: 1.75rem;
-    padding: 11rem 1rem 0;
+    padding: 11rem 1rem 1.5rem;
+    background: var(--page);
     isolation: isolate;
   }
   .who :global(.scene) {
@@ -159,7 +160,7 @@ const xpProgress = Math.min(1, (xp % xpForNextLevel) / xpForNextLevel);
   }
   @media (width >= 64rem) {
     .who {
-      padding: 13rem 2.5rem 0;
+      padding: 13rem 2.5rem 2rem;
     }
     .who-stats dd {
       font-size: 3.6rem;

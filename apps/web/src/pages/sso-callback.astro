@@ -13,7 +13,7 @@ const destination = afterLoginUrl(Astro.url);
 ---
 
 <Layout title="Entrando... | FunSona" description="Concluindo login" hideNav={true} hideFooter={true} noindex={true} scene hue={coverHue(SCENES.ship)}>
-  <div class="relative isolate flex min-h-svh flex-col items-center justify-center gap-5 px-4 text-center">
+  <div class="night tinted relative isolate flex min-h-svh bg-[var(--ground)] flex-col items-center justify-center gap-5 px-4 text-center">
     <div class="absolute inset-0 -z-10 opacity-45"><Scene cover={SCENES.ship} eager /></div>
     <span class="spin !h-12 !w-12 !border-[5px] text-[var(--tint)]" aria-hidden="true"></span>
     <p class="title text-[3rem]" role="status">Concluindo login...</p>

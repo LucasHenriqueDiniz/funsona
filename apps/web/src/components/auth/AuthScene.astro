@@ -30,7 +30,7 @@ const cover: string = quiz?.cover_url || scene;
 ---
 
 <Layout canonical={canonical} title={title} description={description} hideNav={true} hideFooter={true} scene hue={coverHue(cover)}>
-  <div class:list={["auth", side === "left" && "auth-left"]}>
+  <div class:list={["auth night tinted", side === "left" && "auth-left"]}>
     <Scene cover={cover} eager />
     <div class="auth-shade"></div>
 
@@ -42,7 +42,7 @@ const cover: string = quiz?.cover_url || scene;
     <div class="auth-words">
       <h2 class="title">{headline}</h2>
       <p>{lead}</p>
-      <ul class="facts">{facts.map((fact) => <li><span>{fact}</span></li>)}</ul>
+      <p class="facts">{facts.map((fact) => <span>{fact}</span>)}</p>
     </div>
 
     <div class="auth-side">
@@ -60,6 +60,7 @@ const cover: string = quiz?.cover_url || scene;
 <style>
   .auth {
     position: relative;
+    background: var(--ground);
     display: grid;
     min-height: 100svh;
     align-content: start;
@@ -95,6 +96,10 @@ const cover: string = quiz?.cover_url || scene;
   }
   .auth-box {
     padding: 2.4rem 1.25rem 1.5rem;
+  }
+  /* A step that opens with a title of its own takes the place of the welcome. */
+  .auth-box:has(:global([data-own-title])) :global(.auth-intro) {
+    display: none;
   }
   .auth-terms {
     padding: 1.1rem 1rem 0;
@@ -147,20 +152,17 @@ const cover: string = quiz?.cover_url || scene;
       font-size: 1.3rem;
       line-height: 1.4;
     }
-    .auth-words ul {
+    .auth-words .facts {
       margin-top: 1rem;
       color: var(--tint-strong);
       font-size: 1.1rem;
       font-weight: 650;
     }
-    .auth-words li:first-child span::before {
-      content: none;
-    }
     .auth-side {
       grid-row: 2;
       grid-column: 2;
       align-self: center;
-      margin-top: 1.5rem;
+      margin-top: 2.25rem;
     }
     .auth-left .auth-side {
       grid-column: 1;

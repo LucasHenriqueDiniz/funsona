@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { FormSubmitEvent } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { readDraft, readPlay, saveDraft } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
 import type { CastMember } from "./play/quiz-content";
 import { COMMENTS_ID, loginHereHref, MAX_COMMENT } from "./use-comments";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
 
 interface CommentComposerProps {
   quizSlug: string;
@@ -80,7 +79,7 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
   return (
     <form onSubmit={submit} className="ask" data-loud={signedIn ? undefined : ""}>
       {canGuess ? (
-        <div className="ask-cast" role="group" aria-label="Seu palpite">
+        <div className="ask-cast" role="group" aria-label="Seu palpite" style={{ "--all": faces.length, "--per-row": faces.length > 6 ? Math.ceil(faces.length / 2) : faces.length } as CSSProperties}>
           {faces.map((member) => (
             <button key={member.title} type="button" aria-pressed={guess?.title === member.title} aria-label={member.title} title={member.title} onClick={() => { setGuess(member); offer(`Acho que vou tirar ${member.title}.`); }}>
               <img src={medalPicture(member.imageUrl!, 240)} alt="" width={240} height={240} loading="lazy" decoding="async" />

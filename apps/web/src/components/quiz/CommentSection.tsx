@@ -16,7 +16,7 @@ function Face({ user }: { user: Comment["user"] }) {
   return user.avatar_url ? (
     <img src={user.avatar_url} alt="" width={28} height={28} loading="lazy" className="-ml-1 h-7 w-7 rounded-md object-cover" />
   ) : (
-    <span className="-ml-1 flex h-7 w-7 items-center justify-center rounded-md bg-[var(--tint-ink)] text-sm font-bold text-white">{name[0].toUpperCase()}</span>
+    <span className="-ml-1 flex h-7 w-7 items-center justify-center rounded-md bg-[var(--tint-ink)] text-sm font-bold text-[var(--tint-strong)]">{name[0].toUpperCase()}</span>
   );
 }
 

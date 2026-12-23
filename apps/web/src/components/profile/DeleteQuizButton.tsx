@@ -34,7 +34,7 @@ export default function DeleteQuizButton({ quizId, title }: { quizId: string; ti
         <div className="p-6 sm:p-8">
           <h2 id={headingId} className="title text-[2.6rem]">Apagar este quiz?</h2>
           <p className="mb-5 mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
-            <strong className="break-words text-white">{title}</strong> sai do ar na hora, junto com as imagens, as jogadas, as
+            <strong className="break-words text-[var(--color-text-primary)]">{title}</strong> sai do ar na hora, junto com as imagens, as jogadas, as
             curtidas e os comentários dele. Não dá para desfazer.
           </p>
           <FormError>{error}</FormError>

@@ -34,13 +34,13 @@ export default function Cast({ pictures, answer, lit, ring }: CastProps) {
   }, [answer.id, answer.option, answer.from, count]);
 
   return (
-    <div className="cast-room" style={{ "--n": count, "--lit": lit } as CSSProperties} data-ring={ring ? (ring.won ? "won" : "turning") : undefined} aria-hidden="true">
+    <div className="cast-room" data-crowd={count > 5 ? "" : undefined} style={{ "--n": count, "--lit": lit } as CSSProperties} data-ring={ring ? (ring.won ? "won" : "turning") : undefined} aria-hidden="true">
       {pictures.map((url, i) => (
         <span
           key={url}
           className="cast-member"
           data-on={ring?.on === i ? "" : undefined}
-          style={{ "--t": count > 1 ? (i / (count - 1)) * 2 - 1 : 0, "--a": `${(i / count) * 360 - 90}deg`, "--i": i } as CSSProperties}
+          style={{ "--t": count > 1 ? (i / (count - 1)) * 2 - 1 : 0, "--a": `${(i / count) * 360 - 90}deg`, "--i": i, "--front": i % 2 === 0 ? 1 : 0 } as CSSProperties}
         >
           <span className="cast-idle">
             <span className="cast-face" ref={(face) => { faces.current[i] = face; }}>

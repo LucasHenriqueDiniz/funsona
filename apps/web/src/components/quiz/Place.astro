@@ -10,7 +10,7 @@ interface Props {
 const { cover } = Astro.props;
 ---
 
-<section class="lone tinted" style={`--hue:${coverHue(cover)}`}>
+<section class="lone night tinted" style={`--hue:${coverHue(cover)}`}>
   <Scene cover={cover} eager />
   <div class="lone-shade"></div>
   <div class="lone-words"><slot /></div>

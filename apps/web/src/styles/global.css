@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
 /* Direction B, "Cenário". Every quiz is a place: its cover fills the screen, its strongest colour dyes the page, and
    people talk in it the way characters do in a visual novel, in boxes with the speaker's name on the edge.
 
@@ -51,14 +49,14 @@
   --color-like: #ff6b95;
   --color-earned: #ffc24d;
 
-  --color-surface: #080a18;
-  --color-surface-elevated: #131731;
-  --color-surface-muted: #1e2347;
+  --color-surface: var(--ground);
+  --color-surface-elevated: var(--box);
+  --color-surface-muted: var(--box-hover);
+  --color-border: var(--line);
+  /* Set below, with the palette. The names here make the utilities. */
   --color-text-primary: #f7f7ff;
   --color-text-secondary: #cfd2ea;
   --color-text-muted: #9ca1c8;
-  --color-border: #2b3160;
-  --color-border-subtle: #1b1f42;
 }
 
 /* Typed, so that it can move from one size to another instead of jumping. */
@@ -67,21 +65,42 @@
   inherits: true;
   initial-value: 80px;
 }
+/* The page is light or dark, as the device asks. What happens over a picture is always at night: "night" goes on every
+   block that has a place behind it. */
+html {
+  color-scheme: light dark;
+}
+.night,
+body[data-scene] #site-header:not([data-moved]) {
+  color-scheme: dark;
+  color: var(--color-text-primary);
+}
 :root {
   --hue: 280;
-  /* The ground of the page itself, for a block with a hue of its own that has to melt into it. */
-  --page: oklch(0.155 0.035 var(--hue));
 }
-/* A custom property is computed where it is declared, so each block that brings a hue makes its own tints. */
+/* The ground of the page itself, for a block with a hue of its own that has to melt into it. */
 :root,
-.tinted {
-  --tint: oklch(0.82 0.13 var(--hue));
-  --tint-strong: oklch(0.88 0.12 var(--hue));
-  --tint-ink: oklch(0.2 0.06 var(--hue));
-  --ground: oklch(0.155 0.035 var(--hue));
-  --box: oklch(0.21 0.045 var(--hue));
-  --box-hover: oklch(0.28 0.06 var(--hue));
-  --line: oklch(0.36 0.06 var(--hue));
+.night,
+#site-header {
+  --page: light-dark(oklch(0.975 0.012 var(--page-hue, 280)), oklch(0.155 0.035 var(--page-hue, 280)));
+}
+/* A custom property is computed where it is declared, so each block that brings a hue or a night makes its own tints. */
+:root,
+.tinted,
+.night,
+#site-header {
+  --tint: light-dark(oklch(0.5 0.16 var(--hue)), oklch(0.82 0.13 var(--hue)));
+  --tint-strong: light-dark(oklch(0.42 0.15 var(--hue)), oklch(0.88 0.12 var(--hue)));
+  --tint-ink: light-dark(oklch(0.985 0.01 var(--hue)), oklch(0.2 0.06 var(--hue)));
+  --ground: light-dark(oklch(0.975 0.012 var(--hue)), oklch(0.155 0.035 var(--hue)));
+  --box: light-dark(oklch(0.935 0.028 var(--hue)), oklch(0.21 0.045 var(--hue)));
+  --box-hover: light-dark(oklch(0.885 0.045 var(--hue)), oklch(0.28 0.06 var(--hue)));
+  --line: light-dark(oklch(0.81 0.05 var(--hue)), oklch(0.36 0.06 var(--hue)));
+  --color-text-primary: light-dark(#17152b, #f7f7ff);
+  --color-text-secondary: light-dark(#3b3957, #cfd2ea);
+  --color-text-muted: light-dark(#59577a, #9ca1c8);
+  --color-like: light-dark(#c41f58, #ff6b95);
+  --color-earned: light-dark(#8a5a00, #ffc24d);
 }
 
 /* ── View Transitions ───────────────────────────────────────────────────── */
@@ -120,16 +139,13 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #343a6e;
+  background: light-dark(#b9b6d6, #343a6e);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4e569c;
+  background: light-dark(#8f8bb8, #4e569c);
 }
 
-html {
-  color-scheme: dark;
-}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -137,7 +153,7 @@ html {
 }
 
 :focus-visible {
-  outline: 3px solid white;
+  outline: 3px solid var(--color-text-primary);
   outline-offset: 3px;
 }
 
@@ -307,18 +323,18 @@ h6 {
 }
 .btn-quiet {
   background: var(--box-hover);
-  color: white;
+  color: var(--color-text-primary);
 }
 .btn-quiet:hover:not(:disabled) {
   background: var(--line);
 }
 /* For what cannot be undone. */
 .btn-bad {
-  background: oklch(0.72 0.17 15);
-  color: oklch(0.2 0.06 15);
+  background: light-dark(oklch(0.52 0.19 15), oklch(0.72 0.17 15));
+  color: light-dark(white, oklch(0.2 0.06 15));
 }
 .btn-bad:hover:not(:disabled) {
-  background: oklch(0.79 0.14 15);
+  background: light-dark(oklch(0.45 0.17 15), oklch(0.79 0.14 15));
 }
 .act {
   display: inline-flex;
@@ -332,8 +348,8 @@ h6 {
   transition: background-color 0.16s, color 0.16s;
 }
 .act:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.1);
-  color: white;
+  background: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+  color: var(--color-text-primary);
 }
 
 /* ── The place ──────────────────────────────────────────────────────────── */
@@ -472,17 +488,13 @@ h6 {
 }
 /* The cast looks over the edge of the box. */
 .ask-cast {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--per-row), minmax(0, var(--face)));
   justify-content: center;
-  gap: 0.3rem 0;
+  gap: 0.35rem 0;
 }
 .ask-cast button {
-  min-width: 3.1rem;
-  max-width: var(--face);
-  flex: 1 1 0;
   aspect-ratio: 1;
-  margin-inline: -0.15rem;
   border-radius: 50%;
   transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
@@ -497,12 +509,17 @@ h6 {
   transform: translateY(-14%) scale(1.3);
 }
 .ask-cast [aria-pressed="true"] img {
-  box-shadow: 0 0 0 4px white;
+  box-shadow: 0 0 0 4px var(--color-text-primary);
 }
 @media (hover: hover) {
   .ask-cast button:hover:not([aria-pressed="true"]) {
     z-index: 1;
     transform: translateY(-14%);
+  }
+}
+@media (width >= 40rem) {
+  .ask-cast {
+    grid-template-columns: repeat(var(--all), minmax(0, var(--face)));
   }
 }
 .ask-words {
@@ -517,7 +534,7 @@ h6 {
   border-radius: 0.6rem;
   background: var(--tint-ink);
   padding: 0.3rem 0.75rem;
-  color: white;
+  color: var(--tint-strong);
   font-weight: 750;
 }
 .ask-replies {
@@ -535,15 +552,15 @@ h6 {
 }
 .ask-replies button:hover {
   background: var(--tint-ink);
-  color: white;
+  color: var(--tint-strong);
 }
 .ask-field {
   border-radius: 1.1rem;
   background: var(--ground);
-  color: white;
+  color: var(--color-text-primary);
 }
 .ask-field:focus-within {
-  box-shadow: 0 0 0 3px white;
+  box-shadow: 0 0 0 3px var(--color-text-primary);
 }
 .ask-field textarea {
   display: block;
@@ -621,7 +638,7 @@ span.avatar > span {
 }
 .tabs > *:hover {
   background: var(--box-hover);
-  color: white;
+  color: var(--color-text-primary);
 }
 .tabs > [aria-current],
 .tabs > [aria-selected="true"] {
@@ -652,7 +669,7 @@ span.avatar > span {
 }
 .feat[data-earned] .feat-medal {
   border-color: var(--color-earned);
-  background: oklch(0.4 0.09 80);
+  background: light-dark(oklch(0.88 0.1 85), oklch(0.4 0.09 80));
   filter: none;
 }
 .feat:not([data-earned]) .title {
@@ -698,7 +715,7 @@ span.avatar > span {
   opacity: 0.85;
 }
 .input:hover:not(:disabled) {
-  border-color: oklch(0.5 0.08 var(--hue));
+  border-color: light-dark(oklch(0.65 0.09 var(--hue)), oklch(0.5 0.08 var(--hue)));
 }
 .input:focus {
   border-color: var(--tint);
@@ -709,7 +726,7 @@ fieldset:disabled .input {
 }
 select.input {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfd2ea' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9.5 12 16l6.5-6.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8fb5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9.5 12 16l6.5-6.5'/%3E%3C/svg%3E");
   background-position: right 0.8rem center;
   background-repeat: no-repeat;
   background-size: 1.3rem;
@@ -739,12 +756,12 @@ select.input {
   line-height: 1.45;
 }
 .note-bad {
-  background: oklch(0.3 0.09 15);
-  color: oklch(0.94 0.04 15);
+  background: light-dark(oklch(0.91 0.05 15), oklch(0.3 0.09 15));
+  color: light-dark(oklch(0.38 0.14 15), oklch(0.94 0.04 15));
 }
 .note-warn {
-  background: oklch(0.32 0.06 80);
-  color: oklch(0.94 0.05 85);
+  background: light-dark(oklch(0.92 0.07 88), oklch(0.32 0.06 80));
+  color: light-dark(oklch(0.36 0.07 70), oklch(0.94 0.05 85));
 }
 .note a {
   font-weight: 700;
@@ -866,7 +883,7 @@ button.slot-letter:hover,
   transition: border-color 0.16s, background-color 0.16s;
 }
 .pick:hover {
-  border-color: oklch(0.5 0.08 var(--hue));
+  border-color: light-dark(oklch(0.65 0.09 var(--hue)), oklch(0.5 0.08 var(--hue)));
 }
 .pick:has(:checked) {
   border-color: var(--tint);
@@ -876,7 +893,7 @@ button.slot-letter:hover,
   color: var(--tint);
 }
 .pick:has(:focus-visible) {
-  outline: 3px solid white;
+  outline: 3px solid var(--color-text-primary);
   outline-offset: 2px;
 }
 .pick:has(:disabled) {
@@ -994,7 +1011,7 @@ button.slot-letter:hover,
   right: 0.9rem;
   top: 0.9rem;
   border-radius: 0.5rem;
-  background: var(--color-earned);
+  background: #ffc24d;
   padding: 0.2rem 0.55rem;
   color: #2a1a00;
   font-size: 0.9rem;
@@ -1065,7 +1082,7 @@ button.slot-letter:hover,
   font-weight: 700;
 }
 .section-head a:hover {
-  color: white;
+  color: var(--tint-strong);
 }
 .fold {
   border-top: 1px solid var(--line);
@@ -1159,10 +1176,18 @@ button.slot-letter:hover,
   }
 }
 
-/* A result's picture is drawn on black. Lightening lets the black take the colour of the page, so the drawing stands on
-   it with no frame. */
+/* A result's picture is drawn on black. On a dark page, lightening lets the black take the page's colour, so the drawing
+   stands on it with no frame. On a light one it is a round medal. */
 .emblem {
+  border-radius: 50%;
+}
+.night .emblem {
   mix-blend-mode: lighten;
+}
+@media (prefers-color-scheme: dark) {
+  .emblem {
+    mix-blend-mode: lighten;
+  }
 }
 
 /* ── Playing ────────────────────────────────────────────────────────────── */
@@ -1258,15 +1283,16 @@ button.slot-letter:hover,
 /* Everybody the person can turn out to be stands in an arch between the top of the scene and the question, in whatever
    room there is. --t goes from -1 to 1 along the arch, --a is the place in the ring at the end. */
 .cast-room {
-  --m: clamp(2.5rem, min(56cqh, 88cqw / (var(--n) * 0.82)), 7.5rem);
-  --half: min((100cqw - var(--m)) / 2 - 1rem, var(--m) * 0.62 * (var(--n) - 1));
   position: relative;
-  flex: 1;
+  /* Not "flex: 1": a basis of 0% leaves cqh at zero inside. */
+  flex: 1 1 6.5rem;
   min-height: 6.5rem;
   container-type: size;
   pointer-events: none;
 }
 .cast-member {
+  --m: clamp(2.5rem, min(56cqh, 88cqw / (var(--n) * 0.82)), 8.5rem);
+  --half: min((100cqw - var(--m)) / 2 - 1rem, var(--m) * 0.62 * (var(--n) - 1));
   position: absolute;
   left: 50%;
   top: 50%;
@@ -1274,6 +1300,15 @@ button.slot-letter:hover,
   height: var(--m);
   margin: calc(var(--m) / -2);
   transform: translate(calc(var(--t) * var(--half) + var(--px, 0) * 0.5rem), calc((var(--t) * var(--t) - 0.45) * 24cqh + var(--py, 0) * 0.3rem));
+}
+/* Many people on a phone stand in two rows, like in a team photo: every other one behind and higher. */
+@container (width < 40rem) {
+  .cast-room[data-crowd]:not([data-ring]) .cast-member {
+    --m: clamp(2.75rem, min(50cqh, 93cqw / (var(--n) * 0.5 + 0.5)), 6.5rem);
+    --half: calc((100cqw - var(--m)) / 2 - 0.5rem);
+    z-index: var(--front);
+    transform: translate(calc(var(--t) * var(--half) + var(--px, 0) * 0.5rem), calc((var(--front) - 0.5) * 0.74 * var(--m)));
+  }
 }
 .cast-idle,
 .cast-face {
@@ -1298,7 +1333,7 @@ button.slot-letter:hover,
   border-radius: 50%;
   background: oklch(0.14 0.05 var(--hue));
   content: "";
-  opacity: calc(0.62 - var(--lit) * 0.55);
+  opacity: calc(0.48 - var(--lit) * 0.46);
   transition: opacity 0.8s;
 }
 [data-ring] .cast-member {
@@ -1360,7 +1395,7 @@ button.slot-letter:hover,
   width: fit-content;
   max-width: 88%;
   gap: 0.5rem;
-  margin: 0 0 1.5rem auto;
+  margin: 0 0 1.2rem auto;
   border-radius: 1rem 1rem 0.25rem 1rem;
   background: oklch(0.24 0.05 var(--hue) / 0.92);
   padding: 0.5rem 0.9rem;
@@ -1377,6 +1412,9 @@ button.slot-letter:hover,
 }
 /* A short screen keeps the room for the question. */
 @media (height < 46rem) and (width < 64rem) {
+  .cast-room {
+    min-height: 5.25rem;
+  }
   .said {
     display: none;
   }

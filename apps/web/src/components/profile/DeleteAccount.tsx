@@ -55,7 +55,7 @@ export default function DeleteAccount({ handle, mayPay }: { handle: string; mayP
           <h2 id={headingId} className="title text-[2.6rem]">Excluir sua conta?</h2>
           <p className="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
             Seu login, perfil, XP, quizzes, comentários, curtidas e imagens são apagados na hora.{" "}
-            <strong className="text-white">Não dá para desfazer.</strong>
+            <strong className="text-[var(--color-text-primary)]">Não dá para desfazer.</strong>
           </p>
           <ul className="mb-5 mt-3 list-disc space-y-1.5 pl-5 leading-snug text-[var(--color-text-secondary)]">
             <li>As jogadas e os comentários de outras pessoas nos seus quizzes somem junto.</li>

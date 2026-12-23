@@ -19,7 +19,7 @@ const hasMore = Boolean(intro?.what_youll_learn || intro?.how_scoring_works);
     <div class="reading mt-4 whitespace-pre-line">{intro.context}</div>
     {hasMore && (
       <details class="fold !border-0">
-        <summary class="!inline-flex !min-h-11 !gap-1.5 !py-0 !text-[1.0625rem] !font-bold text-[var(--tint)] transition-colors hover:text-white">
+        <summary class="!inline-flex !min-h-11 !gap-1.5 !py-0 !text-[1.0625rem] !font-bold text-[var(--tint)] transition-colors hover:text-[var(--color-text-primary)]">
           Ler mais
           <Icon name="down" className="h-4 w-4" />
         </summary>

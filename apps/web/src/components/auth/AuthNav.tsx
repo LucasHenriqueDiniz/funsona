@@ -64,7 +64,7 @@ export default function AuthNav() {
           aria-haspopup="true"
           aria-expanded={dropdownOpen}
           aria-label={`Menu da conta: ${user.display_name}`}
-          className="flex h-11 items-center gap-2 rounded-full pr-2 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:text-white"
+          className="flex h-11 items-center gap-2 rounded-full pr-2 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
         >
           {user.avatar_url ? (
             <img src={user.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover" />
@@ -80,7 +80,7 @@ export default function AuthNav() {
         {dropdownOpen && (
           <div className="absolute right-0 z-50 mt-2 w-72 rounded-[1.25rem] bg-[var(--box-hover)] p-2 shadow-[0_18px_50px_rgb(3_4_16/0.6)]">
             <div className="px-3 pb-3 pt-2">
-              <p className="truncate text-base font-bold text-white">{user.display_name}</p>
+              <p className="truncate text-base font-bold text-[var(--color-text-primary)]">{user.display_name}</p>
               {user.handle ? (
                 <p className="truncate text-sm text-[var(--color-text-secondary)]">@{user.handle}</p>
               ) : (
@@ -97,7 +97,7 @@ export default function AuthNav() {
               { href: "/quiz/new", icon: "plus" as const, label: "Criar Quiz" },
               { href: "/leaderboard", icon: "ranking" as const, label: "Ranking" },
             ].map((item) => (
-              <a key={item.href} href={item.href} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-white/8 hover:text-white">
+              <a key={item.href} href={item.href} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--line)] hover:text-[var(--color-text-primary)]">
                 <Icon name={item.icon} />
                 {item.label}
               </a>
@@ -106,7 +106,7 @@ export default function AuthNav() {
               type="button"
               onClick={handleSignOut}
               disabled={signOut === "leaving"}
-              className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-base font-semibold text-[var(--color-like)] transition-colors hover:bg-white/8"
+              className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-base font-semibold text-[var(--color-like)] transition-colors hover:bg-[var(--line)]"
             >
               <Icon name="leave" />
               {signOut === "idle" && "Sair"}
@@ -121,10 +121,10 @@ export default function AuthNav() {
 
   return (
     <div className="flex items-center gap-1">
-      <a href="/login" className="hidden h-11 items-center rounded-xl px-3 text-base font-semibold text-white transition-colors hover:text-[var(--tint)] sm:flex">
+      <a href="/login" className="hidden h-11 items-center rounded-xl px-3 text-base font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:flex">
         Entrar
       </a>
-      <a href="/register" className="flex h-11 items-center rounded-xl bg-white px-4 text-base font-bold text-[#10132b] transition-colors hover:bg-[var(--tint-strong)]">
+      <a href="/register" className="flex h-11 items-center rounded-xl bg-[var(--color-text-primary)] px-4 text-base font-bold text-[var(--page)] transition-colors hover:bg-[var(--tint-strong)]">
         Criar conta
       </a>
     </div>

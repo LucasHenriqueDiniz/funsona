@@ -205,7 +205,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
             <ul>
               {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
                 <li key={problem.message}>
-                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4 hover:text-white">{problem.message}</button>
+                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4">{problem.message}</button>
                 </li>
               ))}
             </ul>
