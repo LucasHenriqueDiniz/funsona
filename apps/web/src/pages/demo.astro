@@ -24,26 +24,34 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Equipar", "/profile/customize", "O que você equipar aparece nas outras telas."],
     ["Página Premium à venda", "/premium", ""],
   ]],
+  ["Novo: conversa, denúncia e conta", "entrou", [
+    ["Comentários", `${QUIZ}#comentarios`, "Curtir, responder e denunciar funcionam aqui."],
+    ["Denunciar um quiz", QUIZ, "O botão ao lado de Comentar abre uma janela."],
+    ["Configurações em duas colunas", "/settings", ""],
+    ["Contato", "/contact", "Envia direto, sem abrir o app de e-mail."],
+  ]],
   ["Novo: como Premium", "premium", [
+    ["Assinatura e cancelamento", "/settings#assinatura", ""],
     ["Perfil equipado", "/profile/me", ""],
     ["Equipar com tudo aberto", "/profile/customize", ""],
   ]],
   ["Novo: semana ainda vazia", "nova", [
+    ["Quiz ainda sem comentários", `${QUIZ}#comentarios`, ""],
     ["Explorar", "/explore", "Mostra o mês e convida para a semana."],
     ["Ranking da semana", "/leaderboard?window=weekly", "O pódio com lugares vagos."],
   ]],
   ["Novo: sem conta", "fora", [
+    ["Comentários e denúncia", `${QUIZ}#comentarios`, ""],
+    ["Jogar sem conta", `${QUIZ}/play`, "No fim aparece o convite."],
     ["Explorar", "/explore", "Os primeiros e um convite."],
     ["Página Premium", "/premium", ""],
   ]],
   ["Quem entrou", "entrou", [
     ["Perfil, XP e conquistas", "/profile/me", "As conquistas ficam na terceira aba."],
     ["Perfil visto por outra pessoa", "/profile/pessoa_exemplo", ""],
-    ["Configurações", "/settings", "Foto, capa, nome e excluir a conta."],
     ["Criar quiz", "/quiz/new", ""],
     ["Editar quiz", "/quiz/quiz-de-exemplo/edit", "Com perguntas e resultados."],
     ["Editar um quiz que já está no ar", `${QUIZ}/edit`, "Neste só dá para mudar os textos."],
-    ["Comentar em um quiz", `${QUIZ}#comentarios`, ""],
     ["Moderação", "/moderation", "Só você vê, como administrador."],
   ]],
   ["Quem é Premium", "premium", [
@@ -55,7 +63,6 @@ const screens: [string, Person, [string, string, string][]][] = [
   ["Quem não entrou", "fora", [
     ["Entrar, vindo de um quiz", `/login?redirect=${encodeURIComponent(QUIZ)}`, ""],
     ["Criar conta", "/register", ""],
-    ["Denunciar um quiz", QUIZ, "O botão fica ao lado de Comentar."],
     ["Explorar com 20 categorias", "/explore?categorias=20", "15 são inventadas, e quatro estão sem ícone próprio de propósito."],
   ]],
 ];

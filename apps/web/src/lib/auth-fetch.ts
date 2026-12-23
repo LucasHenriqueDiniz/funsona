@@ -1,6 +1,6 @@
 import { $authStore } from "@clerk/astro/client";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
-import { browserPerson, demoAnswer, demoPlay, keepOutfit } from "@/lib/demo";
+import { browserPerson, demoAnswer, demoWrite } from "@/lib/demo";
 import { CLERK_TIMEOUT_MS, getClerkIfLoaded } from "@/lib/clerk-client";
 
 // The single way the browser talks to the API.
@@ -93,12 +93,8 @@ async function send(path: string, init: ApiFetchInit | undefined, json: boolean)
 export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): Promise<ApiResult<T>> {
   const person = browserPerson();
   if (person && (init?.method ?? "GET") !== "GET") {
-    const answer = (data: unknown): ApiResult<T> => ({ data: data as T, error: null, meta: null, status: 200, unauthenticated: false, authUnavailable: false });
-    if (/^\/quizzes\/[^/]+\/results$/.test(path)) return answer(demoPlay(person));
-    if (path === "/users/me/outfit") {
-      keepOutfit(person, init?.body);
-      return answer({});
-    }
+    const made = demoWrite(path, init!.method!, init?.body, person);
+    if (made !== undefined) return { data: made as T, error: null, meta: null, status: 200, unauthenticated: false, authUnavailable: false };
     return { data: null, error: "Esta é uma demonstração: nada é salvo aqui.", meta: null, status: 403, unauthenticated: false, authUnavailable: false };
   }
   const made = person ? demoAnswer(path, person) : undefined;

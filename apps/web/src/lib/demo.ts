@@ -2,7 +2,7 @@
 // It lives only in the branch visual/b-logado, which is never merged, and astro.config.mjs turns __DEMO__ on only when
 // Cloudflare builds that branch: in any other build every use of it is dead code. Nothing here writes to the API.
 import { rankingEnd, type Outfit, type PlayerLook, type RankedPlayer, type RankingClimb, type RankingGlance, type RankingWindow } from "@funsona/shared";
-import { ALL_PREMIUM, CROWD } from "@/lib/demo-people";
+import { ALL_PREMIUM, CROWD, person } from "@/lib/demo-people";
 
 declare const __DEMO__: boolean;
 export const DEMO_ON = __DEMO__;
@@ -61,6 +61,7 @@ export function demoUser(person: Person | null, cookies = typeof document === "u
   return { ...user, outfit: outfitIn(cookies, person) ?? ("outfit" in user ? user.outfit : null) } as unknown as UserProfile;
 }
 
+let bonus = 0;
 // ── The ranking ──────────────────────────────────────────────────────────────
 const WEEK = [412, 385, 340, 296, 251, 240, 214, 190, 172, 160, 131, 118, 96, 74, 40];
 const others = (n: number): PlayerLook => ({ handle: `pessoa${n}`, display_name: `Pessoa ${n}`, level: 2 + (n % 3) });
@@ -74,7 +75,7 @@ function ranking(window: string, person: Person | null, cookies?: string): Ranke
     ...crowd.map((player, i) => ({ player, xp: Math.round(WEEK[i] * times) + 80 })),
     ...Array.from({ length: 11 }, (_, i) => ({ player: others(i + 1), xp: Math.round((78 - i * 5) * times) })),
   ];
-  if (user && person !== "nova") list.push({ player: user, xp: person === "premium" ? Math.round(255 * times) + 80 : Math.round(46 * times) });
+  if (user && person !== "nova") list.push({ player: user, xp: person === "premium" ? Math.round(255 * times) + 80 + bonus : Math.round(46 * times) + bonus });
   return list.sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1 }));
 }
 function glance(person: Person | null, cookies?: string): RankingGlance {
@@ -94,6 +95,7 @@ export function demoPlay(person: Person): { xp_gained: number; climb: RankingCli
   const user = demoUser(person);
   if (!user) return { xp_gained: 0, climb: null };
   const before = ranking("weekly", person);
+  bonus = 25;
   const from = before.find(({ player }) => player.handle === user.handle);
   const xp = (from?.xp ?? 0) + 25;
   const rest = (person === "nova" ? [] : before.filter((entry) => entry !== from)).map(({ player, xp }) => ({ player, xp }));
@@ -143,6 +145,47 @@ export const EXAMPLE_QUIZ = {
   },
 };
 
+const hours = (n: number) => new Date(Date.now() - n * 36e5).toISOString();
+/** The author of the catalogue's quizzes, so that one comment is theirs. */
+const AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
+function conversation(user: UserProfile | null) {
+  const says = (id: string, handle: string, ago: number, likes: number, content: string, more: object = {}) => ({
+    id, content, likes, liked: false, parent_id: null, created_at: hours(ago), updated_at: hours(ago), user: { id: `p-${handle}`, ...person(handle) }, ...more,
+  });
+  return [
+    says("c1", "marinaprado", 0.4, 14, "Deu Mercy, e eu só jogo de Mercy. Me senti observada.", { liked: true }),
+    says("c1a", "caiodz", 0.3, 5, "Eu tirei Reaper e jogo de Lúcio, então alguém aqui respondeu mentindo.", { parent_id: "c1" }),
+    says("c1b", "marinaprado", 0.2, 2, "Foi você 😂", { parent_id: "c1" }),
+    says("c2", "igor_", 3, 0, "certeiro demais"),
+    says("c3", "leonardo.m", 9, 8, "Fiz com o meu irmão do lado e a gente discutiu cada pergunta. Ele jurava que eu ia tirar Reinhardt porque eu entro na frente em tudo, e eu achava que ia dar Zenyatta porque no jogo eu fico quieto atrás e só curo.\n\nDeu Winston. Ele riu cinco minutos.\n\nRelendo o resultado, faz sentido: a parte de explicar tudo para o grupo antes de agir sou eu inteiro. A pergunta 6 é a melhor, porque nenhuma resposta parece certa e você acaba marcando a verdadeira. Só acho que podia ter mais uma opção para quem prefere não escolher lado nenhum."),
+    says("c3a", "x", 8, 11, "Valeu, Leonardo! Vou pensar nessa opção para a pergunta 6.", { parent_id: "c3", user: { id: AUTHOR_ID, handle: "funsona", display_name: "FunSona", avatar_url: "/android-chrome-192x192.png", level: 12 } }),
+    says("c4", "duda.reis", 26, 6, "Mandei no grupo da faculdade e ninguém tirou o mesmo que eu. Somos sete."),
+    ...(user ? [says("c5", "x", 30, 1, "Refiz mudando duas respostas e virei outra pessoa. Faz sentido.", { user })] : []),
+    says("c6", "sofiaaa", 75, 3, "Queria muito tirar D.Va, mas fui honesta."),
+    says("c7", "pedrohq", 200, 0, "Bom."),
+  ];
+}
+
+const SUBSCRIPTION = { plan: "year", amount: 3900, renews_at: "2027-12-20T12:00:00.000Z", ends_at: null, refund_until: new Date(Date.now() + 4 * 864e5).toISOString() };
+
+/** What a write answers. Nothing leaves the browser; undefined says that this one is refused. */
+export function demoWrite(path: string, method: string, body: unknown, who: Person): unknown {
+  const sent = typeof body === "string" ? JSON.parse(body || "{}") : {};
+  if (/^\/quizzes\/[^/]+\/results$/.test(path)) return demoPlay(who);
+  if (path === "/users/me/outfit") {
+    keepOutfit(who, body);
+    return {};
+  }
+  if (path === "/stripe/cancel") return sent.refund ? null : { ...SUBSCRIPTION, ends_at: SUBSCRIPTION.renews_at };
+  if (path === "/stripe/resume") return SUBSCRIPTION;
+  if (/\/comments$/.test(path) && method === "POST") {
+    const now = new Date().toISOString();
+    return { id: `novo-${now}`, content: sent.content, likes: 0, liked: false, parent_id: sent.parent_id ?? null, created_at: now, updated_at: now, user: demoUser(who) };
+  }
+  if (/\/(like|report)$/.test(path) || /\/comments\/[^/]+$/.test(path) || path === "/contact") return {};
+  return undefined;
+}
+
 /** The made-up answer for a path, or undefined to ask the real API. */
 export function demoAnswer(path: string, person: Person | null, cookies?: string): unknown {
   if (!DEMO_ON) return undefined;
@@ -171,12 +214,8 @@ export function demoAnswer(path: string, person: Person | null, cookies?: string
     const window = new URLSearchParams(path.split("?")[1]).get("window") ?? "all_time";
     return ranking(window, person, cookies).map(({ player, xp }) => ({ [`xp_${window}`]: xp, profiles: player }));
   }
-  if (/^\/quizzes\/[^/]+\/comments/.test(path)) {
-    return [
-      { id: "1", content: "Deu Mercy, e eu só jogo de Mercy. Me senti observada.", created_at: day(1), updated_at: day(1), user: { id: "p1", ...someone(1) } },
-      { id: "2", content: "Refiz mudando duas respostas e virei Winston. Faz sentido.", created_at: day(2), updated_at: day(2), user: user ?? { id: "p2", ...someone(2) } },
-    ];
-  }
+  if (/^\/quizzes\/[^/]+\/comments/.test(path)) return empty ? [] : conversation(user);
+  if (path === "/stripe/subscription") return user?.is_premium ? SUBSCRIPTION : undefined;
   return undefined;
 }
 
