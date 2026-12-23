@@ -201,11 +201,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     transition: color 0.16s, border-color 0.16s;
   }
   .tab:hover {
-    color: white;
+    color: var(--color-text-primary);
   }
   .tab[aria-current] {
     border-color: var(--tint);
-    color: white;
+    color: var(--color-text-primary);
   }
   .sort {
     display: flex;
@@ -217,7 +217,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     white-space: nowrap;
   }
   .sort:hover {
-    color: white;
+    color: var(--color-text-primary);
   }
   .sort[aria-current] {
     color: var(--tint);
@@ -268,7 +268,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   }
   .page:hover {
     background: var(--box-hover);
-    color: white;
+    color: var(--color-text-primary);
   }
   .page[aria-current] {
     background: var(--tint);
