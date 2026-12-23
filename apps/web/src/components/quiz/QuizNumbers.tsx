@@ -14,7 +14,7 @@ const percent = (part: number, whole: number) => (whole ? Math.round((part / who
 const people = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "pessoa" : "pessoas"}`;
 
 /** What happened with a quiz: how many played, what they got, and where they gave up. */
-export default function QuizNumbers({ data: { started, finished, outcomes, questions }, level = 2 }: { data: QuizNumbersData; level?: 2 | 3 }) {
+export default function QuizNumbers({ data: { started, finished, outcomes, questions }, level = 2, className = "" }: { data: QuizNumbersData; level?: 2 | 3; className?: string }) {
   const Heading = `h${level}` as "h2" | "h3";
   const ranked = [...outcomes].sort((a, b) => b.count - a.count);
   const most = ranked[0]?.count || 1;
@@ -22,7 +22,7 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
   const left = questions.map((question, i) => question.reached - (questions[i + 1]?.reached ?? finished));
   const worst = left.indexOf(Math.max(...left));
   return (
-    <div className="numbers">
+    <div className={`numbers ${className}`}>
       <dl className="numbers-top">
         <div><dt>Começaram</dt><dd className="title">{started.toLocaleString("pt-BR")}</dd></div>
         <div><dt>Foram até o fim</dt><dd className="title">{percent(finished, started)}%</dd></div>

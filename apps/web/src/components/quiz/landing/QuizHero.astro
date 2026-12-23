@@ -3,27 +3,25 @@ import Scene from "@/components/quiz/Scene.astro";
 import QuizByline from "@/components/quiz/landing/QuizByline.astro";
 import Icon from "@/components/ui/Icon";
 import type { LandingQuiz } from "@/lib/quiz-landing";
+import { placeOf, TYPE_NAMES } from "@/lib/quiz-look";
 
 // One job above the fold: the place, the question and one Play. It fills the first screen, and who made the quiz and
 // what a reader can do about it close it at the bottom.
 interface Props {
   quiz: LandingQuiz;
-  questionCount: number;
+  parts: { count: number; name: string };
 }
 
-const { quiz, questionCount } = Astro.props;
+const { quiz, parts } = Astro.props;
 
-// Ten questions read as about three minutes; a shorter quiz never claims less than one.
-const minutes = Math.max(1, Math.round(questionCount * 0.3));
-const typeLabel = quiz.type === "TRIVIA" ? "Trivia" : "Personalidade";
-const meta = [
-  ...(questionCount > 0 ? [`${questionCount} perguntas`, `~${minutes} min`] : []),
-  typeLabel,
-].join(" · ");
+// Ten questions read as about three minutes, and what has no text to read goes faster. Nothing claims less than one.
+const PACE = { TRIVIA: 0.3, PERSONALITY: 0.3, DUEL: 0.1, GUESS: 0.2, TIER: 0.15 };
+const minutes = Math.max(1, Math.round(parts.count * PACE[quiz.type]));
+const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes} min`] : []), TYPE_NAMES[quiz.type]].join(" · ");
 ---
 
 <section class="hero night tinted">
-  <Scene cover={quiz.cover_url} eager />
+  <Scene cover={placeOf(quiz)} eager />
   <div class="hero-shade"></div>
 
   <div class="relative px-4 sm:px-6 lg:px-10">

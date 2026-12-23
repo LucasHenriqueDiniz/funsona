@@ -1,0 +1,790 @@
+/* The three newer games: this or that, hidden pictures and tier lists. They stand on the stage of global.css. */
+
+/* The next one comes by itself, and the button shows when. */
+.duel-go {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.duel-go::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--line);
+  content: "";
+  scale: 0 1;
+  transform-origin: left;
+}
+.duel-go[data-waits]::before {
+  animation: duel-wait var(--wait) linear forwards;
+}
+@keyframes duel-wait {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ── This or that ───────────────────────────────────────────────────────── */
+.duel {
+  height: 100svh;
+  min-height: 34rem;
+}
+.duel::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: oklch(0.155 0.035 var(--hue) / 0.72);
+  content: "";
+}
+.duel-ask {
+  padding: 0.6rem 1rem 0;
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+}
+.duel-sides {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+.duel-side {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: var(--share) 1 0;
+  align-items: end;
+  overflow: hidden;
+  background: oklch(0.42 0.13 calc(var(--hue) + var(--turn) * 150));
+  color: white;
+  text-align: left;
+  isolation: isolate;
+}
+.duel-side > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.duel-side::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, oklch(0.12 0.035 var(--hue) / 0.92), oklch(0.12 0.035 var(--hue) / 0.35) 55%, transparent);
+  content: "";
+}
+.duel-side[data-plain]::before {
+  background: none;
+}
+.duel-side:focus-visible {
+  z-index: 1;
+  outline-offset: -6px;
+}
+.duel-words {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.duel-side[data-plain] {
+  align-items: center;
+}
+.duel-side[data-plain] .duel-words {
+  justify-items: center;
+  text-align: center;
+}
+.duel-name {
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  overflow-wrap: anywhere;
+}
+.duel-share {
+  color: var(--tint-strong);
+  font-size: clamp(4.2rem, 19vw, 11rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+.duel-side[data-plain] .duel-share {
+  color: white;
+}
+.duel-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.6rem;
+  background: var(--tint);
+  padding: 0.25rem 0.7rem;
+  color: var(--tint-ink);
+  font-weight: 750;
+}
+/* What was left behind goes dark, and its name can still be read. */
+.duel[data-voted] .duel-side:not([aria-pressed="true"]) > img {
+  filter: saturate(0.35) brightness(0.6);
+}
+.duel[data-voted] .duel-side[data-plain]:not([aria-pressed="true"]) {
+  background: oklch(0.27 0.05 calc(var(--hue) + var(--turn) * 150));
+}
+.duel-or {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--split) * 1%);
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--ground);
+  color: var(--tint-strong);
+  font-size: 1.7rem;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.duel-bar {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.2rem 1rem max(0.9rem, env(safe-area-inset-bottom));
+}
+.duel-bar .question-steps {
+  margin-top: 0.5rem;
+}
+.duel-next,
+.guess-next {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.duel-hint {
+  color: var(--color-text-secondary);
+}
+@media (width >= 48rem) {
+  .duel-sides {
+    flex-direction: row;
+  }
+  .duel-or {
+    left: calc(var(--split) * 1%);
+    top: 50%;
+    width: 5rem;
+    height: 5rem;
+    font-size: 2.4rem;
+  }
+  .duel-words {
+    padding: 2rem;
+  }
+  .duel-bar {
+    padding-inline: 2rem;
+  }
+}
+@media (hover: hover) {
+  .duel:not([data-voted]) .duel-side:hover {
+    flex-grow: 58;
+  }
+}
+
+/* After the end: every duel, with both sides over the line that splits them. */
+.duel-row {
+  border-radius: 1.1rem;
+  background: var(--box);
+  padding: 0.9rem;
+}
+.duel-row-ask {
+  margin-bottom: 0.6rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+.duel-row-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.duel-row-sides > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.duel-row-sides > div:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.duel-row-sides img {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+.duel-row-sides p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+}
+.duel-row-sides .title {
+  width: 100%;
+  font-size: 1.5rem;
+}
+.duel-row-sides b {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.duel-row-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--tint);
+  font-weight: 700;
+}
+.duel-row-bar {
+  display: flex;
+  height: 0.7rem;
+  gap: 3px;
+  margin-top: 0.8rem;
+}
+.duel-row-bar i {
+  flex-basis: 0;
+  border-radius: 0.2rem;
+  background: var(--line);
+}
+.duel-row-bar i:first-child {
+  border-radius: 1rem 0.2rem 0.2rem 1rem;
+}
+.duel-row-bar i:last-child {
+  border-radius: 0.2rem 1rem 1rem 0.2rem;
+}
+.duel-row-bar [data-mine] {
+  background: var(--tint);
+}
+
+/* ── Hidden pictures ────────────────────────────────────────────────────── */
+.hidden-picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.hidden-picture > img,
+.hidden-picture > canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hidden-picture > canvas {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.hidden-picture[data-effect="pixels"]:not([data-whole]) > img {
+  visibility: hidden;
+}
+.hidden-picture[data-effect="zoom"] > img {
+  transform: scale(calc(1 + 8 * (1 - var(--shown)) * (1 - var(--shown)) * (1 - var(--shown))));
+  transform-origin: 50% 46%;
+}
+.hidden-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(7, 1fr) / repeat(7, 1fr);
+}
+.hidden-tiles i {
+  margin: -0.5px;
+  background: oklch(0.3 0.07 var(--hue));
+}
+.hidden-tiles i:nth-child(odd) {
+  background: oklch(0.26 0.06 var(--hue));
+}
+.hidden-tiles [data-gone] {
+  opacity: 0;
+}
+
+.guess-play {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0.75rem max(0.9rem, env(safe-area-inset-bottom));
+}
+.guess-picture {
+  width: 100%;
+  max-height: 43svh;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--box);
+}
+.guess-side {
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+}
+.guess-worth {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.guess-worth p {
+  font-weight: 600;
+}
+.guess-worth .title {
+  display: inline-block;
+  min-width: 1.45em;
+  color: var(--color-earned);
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+.guess-clock {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--line);
+}
+.guess-clock i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-earned);
+  scale: var(--left) 1;
+  transform-origin: left;
+}
+.guess-ask {
+  font-size: clamp(2.1rem, 8.5vw, 2.6rem);
+}
+.guess-choices {
+  grid-template-columns: 1fr 1fr;
+}
+.guess-choices .choice {
+  min-width: 0;
+  gap: 0.6rem;
+  padding-inline: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.choice[data-answer="right"],
+.choice[data-answer="right"][aria-pressed="true"] {
+  background: oklch(0.82 0.16 150);
+  color: oklch(0.2 0.06 150);
+}
+.choice[data-answer="wrong"][aria-pressed="true"] {
+  background: var(--bad);
+  color: var(--bad-ink);
+}
+.choice[data-answer="right"] .choice-letter,
+.choice[data-answer="wrong"] .choice-letter {
+  color: inherit;
+}
+.choice[data-answer="other"] {
+  color: var(--color-text-muted);
+}
+@media (width >= 60rem) {
+  .guess-play {
+    width: 100%;
+    max-width: 82rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(21rem, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+    margin-inline: auto;
+    padding: 1rem 2.5rem 2rem;
+  }
+  .guess-picture {
+    width: min(100%, 100svh - 10.5rem);
+    max-height: none;
+    justify-self: end;
+  }
+  .guess-side {
+    gap: 1.4rem;
+  }
+  .guess-ask {
+    font-size: clamp(3rem, 5vw, 4.6rem);
+  }
+  .guess-worth .title {
+    font-size: 4rem;
+  }
+  .guess-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guess-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 45%), 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 1.25rem;
+}
+.guess-list img {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 0.6rem;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+.guess-how {
+  display: flex;
+  gap: 0.35rem;
+  color: var(--bad-strong);
+  font-weight: 600;
+  line-height: 1.3;
+}
+[data-right] .guess-how {
+  color: var(--color-text-secondary);
+}
+[data-right] .guess-how svg {
+  color: oklch(0.75 0.16 150);
+}
+
+/* ── Tier list ──────────────────────────────────────────────────────────── */
+.tier-board {
+  --s: 3.4rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.tier-row {
+  display: grid;
+  min-height: calc(var(--s) + 0.5rem);
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: oklch(0.21 0.045 var(--hue) / 0.92);
+}
+.tier-label {
+  display: grid;
+  place-content: center;
+  background: oklch(0.8 0.14 var(--tier));
+  color: oklch(0.2 0.05 var(--tier));
+  font-size: 2.4rem;
+}
+.tier-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+.tier-row[data-over] {
+  background: oklch(0.38 0.08 var(--tier));
+}
+.tier-item {
+  position: relative;
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: var(--box-hover);
+  color: white;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.tier-item img,
+.tier-big img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tier-item .tier-name {
+  display: none;
+}
+.tier-word {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  background: oklch(0.42 0.12 var(--hue));
+  padding: 0.2rem;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.tier-item[aria-pressed="true"] {
+  outline: 3px solid var(--tint);
+  outline-offset: 1px;
+}
+.tier-item:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 1px;
+}
+.tier-item[data-dragged] {
+  opacity: 0.25;
+}
+[data-dragging] {
+  cursor: grabbing;
+}
+
+.tier-shade {
+  background: linear-gradient(to top, var(--ground) 20%, oklch(0.155 0.035 var(--hue) / 0.7));
+}
+.tier-play {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem max(1rem, env(safe-area-inset-bottom));
+}
+.tier-title {
+  font-size: clamp(2rem, 8vw, 4rem);
+}
+.tier-side {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: 1.1rem;
+  background: oklch(0.21 0.045 var(--hue) / 0.94);
+  padding: 0.75rem;
+}
+.tier-side[data-over] {
+  background: var(--box-hover);
+}
+.tier-held {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+}
+.tier-big {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tier-big .tier-name {
+  display: none;
+}
+.tier-big .tier-word {
+  font-size: 1.5rem;
+}
+.tier-ask {
+  overflow: hidden;
+  font-size: 1.9rem;
+}
+.tier-letters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.tier-letters button {
+  min-height: 2.9rem;
+  border-radius: 0.6rem;
+  background: oklch(0.8 0.14 var(--tier));
+  color: oklch(0.2 0.05 var(--tier));
+  font-size: 1.8rem;
+}
+.tier-letters button:hover {
+  background: oklch(0.88 0.12 var(--tier));
+}
+.tier-tray {
+  --s: 3.4rem;
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+}
+/* A finger that goes sideways walks the row; one that goes up takes the item. */
+.tier-tray .tier-item {
+  touch-action: pan-x;
+}
+.tier-tip {
+  display: none;
+  color: var(--color-text-secondary);
+}
+.tier-all {
+  color: var(--color-text-secondary);
+}
+.tier-all .title {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: 2rem;
+}
+.tier-end {
+  display: grid;
+  gap: 0.5rem;
+}
+.tier-end p {
+  color: var(--color-text-secondary);
+}
+.tier-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  --s: 5rem;
+  margin: -2.5rem 0 0 -2.5rem;
+  box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.5);
+  pointer-events: none;
+  rotate: -4deg;
+}
+@media (width >= 60rem) {
+  .tier-play {
+    width: 100%;
+    max-width: 88rem;
+    flex: 1;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 1.25rem 1.75rem;
+    margin-inline: auto;
+    padding: 0.5rem 2.5rem 2rem;
+  }
+  .tier-title {
+    grid-column: 1 / -1;
+  }
+  .tier-play .tier-board {
+    --s: clamp(4.2rem, 11.5svh, 6.5rem);
+  }
+  .tier-play .tier-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+  .tier-play .tier-label {
+    font-size: 3.6rem;
+  }
+  .tier-play .tier-board .tier-name {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    overflow: hidden;
+    background: oklch(0.12 0.03 var(--hue) / 0.82);
+    padding: 0.1rem 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tier-side {
+    align-content: start;
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+  .tier-held {
+    grid-template-columns: 1fr;
+  }
+  .tier-big {
+    max-height: 32svh;
+  }
+  .tier-ask {
+    font-size: 2.6rem;
+  }
+  .tier-letters button {
+    min-height: 3.4rem;
+  }
+  .tier-tray {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .tier-tip {
+    display: block;
+  }
+}
+
+.tier-emblem {
+  --s: 2.9rem;
+  width: min(100%, 30rem);
+  text-align: left;
+}
+.tier-emblem .tier-item {
+  cursor: default;
+}
+.tier-crowd {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+.tier-crowd li {
+  display: grid;
+  min-height: 4rem;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--box);
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+}
+.tier-crowd li:not(:has(img)) {
+  grid-template-columns: 0 minmax(0, 1fr) auto auto;
+}
+.tier-crowd img {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+.tier-pair {
+  display: grid;
+  justify-items: center;
+}
+.tier-pair b {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-content: center;
+  border-radius: 0.5rem;
+  background: oklch(0.8 0.14 var(--tier));
+  color: oklch(0.2 0.05 var(--tier));
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+.tier-pair small {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duel-side {
+    transition: flex-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .duel-or {
+    transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .duel-side > img {
+    transition: filter 0.5s;
+  }
+  .duel-mine {
+    animation: rise 0.35s 0.25s backwards;
+  }
+  .duel-side {
+    animation: duel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .hidden-tiles i {
+    transition: opacity 0.35s, scale 0.35s;
+  }
+  .hidden-tiles [data-gone] {
+    scale: 0.4;
+  }
+  .hidden-picture[data-effect="zoom"] > img {
+    transition: transform 0.12s linear;
+  }
+  .hidden-picture[data-whole] > img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tier-row {
+    transition: background-color 0.14s;
+  }
+  .tier-row .tier-item {
+    animation: tier-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+@keyframes duel-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc((var(--turn) - 0.5) * 5rem));
+  }
+}
+@keyframes tier-in {
+  from {
+    transform: scale(1.35);
+  }
+}

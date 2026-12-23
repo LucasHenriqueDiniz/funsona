@@ -5,6 +5,7 @@ import QuizAbout from "@/components/quiz/landing/QuizAbout.astro";
 import QuizOutcomes from "@/components/quiz/landing/QuizOutcomes.astro";
 import QuizRelated from "@/components/quiz/landing/QuizRelated.astro";
 import CommentSection from "@/components/quiz/CommentSection";
+import { partsOf } from "@/components/quiz/play/quiz-content";
 import AdSlot from "@/components/ads/AdSlot";
 import { apiFetch } from "@/lib/api";
 import { jsonForScript } from "@/lib/json-for-script";
@@ -12,9 +13,9 @@ import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable"
 import { getProfile } from "@/lib/api-server";
 import { BRAND_DISCLAIMER } from "@/lib/legal";
 import type { ListedQuiz } from "@/lib/quiz-card";
-import { coverHue } from "@/lib/picture";
+import { hueOf } from "@/lib/quiz-look";
 import { quizShareImage } from "@/lib/share-image";
-import { landingOutcomes, landingQuestions, type LandingQuiz } from "@/lib/quiz-landing";
+import { landingOutcomes, type LandingQuiz } from "@/lib/quiz-landing";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect("/");
@@ -52,7 +53,6 @@ if (related.length === 0) {
 // The outcomes are published as static HTML on this canonical URL: they are the text crawlers and
 // the AdSense reviewer read. The questions are not; they belong to /play, and the landing only
 // counts them for the meta line.
-const questions = landingQuestions(quiz.content);
 const outcomes = landingOutcomes(quiz.content);
 
 // Current user for the comment section — null for anonymous visitors, who
@@ -65,7 +65,7 @@ const currentUserId = (await getProfile(Astro))?.id ?? null;
 const curated = Boolean(quiz.ads_eligible);
 ---
 
-<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!curated} ads={curated} scene hue={coverHue(quiz.cover_url)}>
+<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!curated} ads={curated} scene hue={hueOf(quiz)}>
   <script is:inline type="application/ld+json" set:html={jsonForScript({
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -79,7 +79,7 @@ const curated = Boolean(quiz.ads_eligible);
     datePublished: quiz.created_at,
   })} />
 
-  <QuizHero quiz={quiz} questionCount={questions.length} />
+  <QuizHero quiz={quiz} parts={partsOf(quiz)} />
 
   {/* One column on a phone, in DOM order. From lg the related list goes to the right and stays in view. */}
   <div class="grid gap-x-20 gap-y-14 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-y-20 lg:px-10 lg:pt-14">

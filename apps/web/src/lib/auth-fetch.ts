@@ -135,5 +135,10 @@ export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): 
 
 /** For requests whose body isn't JSON (file uploads) or whose response isn't. */
 export async function apiFetchRaw(path: string, init?: ApiFetchInit): Promise<Response | null> {
+  if (browserPerson()) {
+    // A picture chosen in the demonstration stays in the browser.
+    const file = init?.body instanceof FormData ? init.body.get("file") : null;
+    return Response.json(file instanceof Blob ? { success: true, data: { publicUrl: URL.createObjectURL(file) } } : { success: false, error: "Esta é uma demonstração: nada é salvo aqui." });
+  }
   return send(path, init, false);
 }

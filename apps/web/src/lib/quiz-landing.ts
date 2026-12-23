@@ -1,7 +1,8 @@
+import type { QuizType } from "@funsona/shared";
+import type { QuizPayload } from "@/components/quiz/play/quiz-content";
+
 // What the quiz landing page reads from GET /quizzes/:slug. The API returns more than this; it is
-// the page's contract, not the API's. Older imported quizzes name question and option fields
-// differently (`title`/`answers`/`label` vs `text`/`options`/`text`), so the normalisers read both,
-// the way QuizPlay.tsx does.
+// the page's contract, not the API's. What the game reads is in components/quiz/play/quiz-content.ts.
 
 export interface LandingAuthor {
   handle?: string;
@@ -15,18 +16,6 @@ export interface LandingIntro {
   how_scoring_works?: string;
 }
 
-interface RawOption {
-  text?: string;
-  label?: string;
-}
-
-interface RawQuestion {
-  text?: string;
-  title?: string;
-  options?: RawOption[];
-  answers?: RawOption[];
-}
-
 interface RawOutcome {
   title?: string;
   description?: string;
@@ -35,7 +24,6 @@ interface RawOutcome {
 }
 
 export interface LandingContent {
-  questions?: RawQuestion[];
   outcomes?: RawOutcome[];
 }
 
@@ -45,7 +33,7 @@ export interface LandingQuiz {
   title: string;
   description?: string | null;
   cover_url?: string | null;
-  type: string;
+  type: QuizType;
   language?: string | null;
   tags?: string[];
   likes_count?: number;
@@ -55,30 +43,14 @@ export interface LandingQuiz {
   author_id?: string;
   author?: LandingAuthor | null;
   intro_content?: LandingIntro | null;
-  content?: LandingContent | null;
-}
-
-export interface LandingQuestion {
-  title: string;
-  options: string[];
+  content?: (LandingContent & QuizPayload["content"]) | null;
+  settings?: QuizPayload["settings"];
 }
 
 export interface LandingOutcome {
   title: string;
   description: string;
   imageUrl?: string;
-}
-
-export function landingQuestions(content: LandingContent | null | undefined): LandingQuestion[] {
-  const raw = Array.isArray(content?.questions) ? content.questions : [];
-  return raw
-    .map((question) => ({
-      title: (question?.title ?? question?.text ?? "").trim(),
-      options: (question?.options ?? question?.answers ?? [])
-        .map((option) => (option?.text ?? option?.label ?? "").trim())
-        .filter(Boolean),
-    }))
-    .filter((question) => question.title.length > 0);
 }
 
 export function landingOutcomes(content: LandingContent | null | undefined): LandingOutcome[] {

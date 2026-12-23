@@ -9,6 +9,7 @@ import {
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
+import { isStoredType, TYPE_CLOSED } from "../domain/quiz-types.js";
 import { quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
 import { pageNumber } from "../lib/page.js";
@@ -260,6 +261,8 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     const problem = parsed.error.issues.find((issue) => issue.code === "custom");
     return c.json({ success: false, error: problem?.message ?? "Invalid input", details: parsed.error.format() }, 400);
   }
+  const { type } = parsed.data;
+  if (!isStoredType(type)) return c.json({ success: false, error: TYPE_CLOSED }, 400);
 
   const slug =
     normalizeRequestedSlug(parsed.data.slug) || `${slugify(parsed.data.title)}-${Date.now().toString(36)}`;
@@ -280,7 +283,7 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     title: parsed.data.title,
     description: parsed.data.description ?? null,
     cover_url: parsed.data.cover_url ?? null,
-    type: parsed.data.type,
+    type,
     status: parsed.data.status ?? "DRAFT",
     content: parsed.data.content,
     intro_content: (parsed.data as Record<string, unknown>).intro_content ?? null,
@@ -323,6 +326,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
 
   // Only when the edit touches what the rule reads: a quiz published before the rule can still get a new title.
   const { type, status, content } = parsed.data;
+  if (type && !isStoredType(type)) return c.json({ success: false, error: TYPE_CLOSED }, 400);
   if (type !== undefined || status !== undefined || content !== undefined) {
     const [problem] = publishProblems({
       type: type ?? quiz.type,

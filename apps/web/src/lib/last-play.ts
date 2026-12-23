@@ -6,6 +6,8 @@ export interface LastPlay {
   answers: Answers;
   title: string;
   imageUrl?: string;
+  /** What the newer games need to draw their result again. Each one knows its own. */
+  game?: unknown;
 }
 
 const playKey = (slug: string) => `funsona:play:${slug}`;

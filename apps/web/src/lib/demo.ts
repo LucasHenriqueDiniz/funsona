@@ -3,6 +3,7 @@
 // Cloudflare builds that branch: in any other build every use of it is dead code. Nothing here writes to the API.
 import { rankingEnd, type Outfit, type PlayerLook, type RankedPlayer, type RankingClimb, type RankingGlance, type RankingWindow } from "@funsona/shared";
 import { ALL_PREMIUM, CROWD, person } from "@/lib/demo-people";
+import { gameQuiz, gameTally } from "@/lib/demo-quizzes";
 
 declare const __DEMO__: boolean;
 export const DEMO_ON = __DEMO__;
@@ -144,6 +145,13 @@ export const EXAMPLE_QUIZ = {
   },
 };
 
+const NUMBERS = {
+  started: 1284,
+  finished: 1027,
+  outcomes: [{ title: "Noite", count: 498 }, { title: "Tarde", count: 334 }, { title: "Manhã", count: 195 }],
+  questions: [{ text: "O despertador tocou. E agora?", reached: 1284 }, { text: "Onde você rende mais?", reached: 1211 }, { text: "Qual convite você aceita na hora?", reached: 1062 }],
+};
+
 const hours = (n: number) => new Date(Date.now() - n * 36e5).toISOString();
 /** The author of the catalogue's quizzes, so that one comment is theirs. */
 const AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
@@ -203,6 +211,11 @@ export function demoAnswer(path: string, person: Person | null, cookies?: string
     }));
   }
   if (path === "/quizzes/quiz-de-exemplo") return EXAMPLE_QUIZ;
+  const [, game, more] = path.match(/^\/quizzes\/([\w-]+-de-exemplo)(\/tally|\/comments.*)?$/) ?? [];
+  if (game && !more) return gameQuiz(game, BASE);
+  if (game && more === "/tally") return gameTally(game);
+  if (game && more && game !== "quiz-de-exemplo") return [];
+  if (path === `/quizzes/${EXAMPLE_QUIZ.id}/numbers`) return NUMBERS;
   if (path === "/moderation/queue") {
     const report = (id: string, reason: string, ago: number, details: string | null = null, signed_in = true) => ({ id, reason, details, created_at: day(ago), signed_in });
     return [

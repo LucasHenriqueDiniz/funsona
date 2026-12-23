@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 import { readPlay, savePlay } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
-import { refreshRanking } from "@/lib/use-ranking";
-import type { RankingClimb } from "@funsona/shared";
 import { COMMENTS_ID } from "../use-comments";
+import { isAsking } from "./ExitDialog";
 import { outcomePictures, questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
+import { useSavedPlay } from "./use-saved-play";
 
 /** How long the picked answer stays on screen before the next question. Long enough to see it, and to correct it. */
 const SHOW_PICK_MS = 380;
@@ -16,29 +15,19 @@ const hasReveal = (quiz: QuizPayload, result: QuizResult) =>
   result.type === "outcome" && Boolean(result.imageUrl) && outcomePictures(quiz).length > 2 &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** What the API answers to a saved result. The XP is 0 for a visitor and for a quiz played before. */
-export interface SavedPlay {
-  xp_gained: number;
-  climb?: RankingClimb | null;
-}
-
 /** One quiz being played: the questions, the answers, the result and what is saved. The screens only draw it. */
-export function useQuizPlay(quiz: QuizPayload) {
+export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   const questions = useMemo(() => questionsOf(quiz), [quiz]);
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [leaving, setLeaving] = useState<"next" | "back" | null>(null);
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [saved, setSaved] = useState<SavedPlay | null>(null);
   // Between the last answer and the result.
   const [revealing, setRevealing] = useState(false);
   // The answer just given, for what reacts to it. Going back to an answered question is not one.
   const [given, setGiven] = useState({ id: 0, option: 0, from: 0 });
   const [fresh, setFresh] = useState(false);
 
-  // One play, from the first question to the result. "Jogar Novamente" starts another, so an answer from the API
-  // that arrives late knows it is not about the result on screen.
-  const play = useRef({ sent: false });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // The question or the result on screen: where the page scrolls to, and what a screen reader reads.
@@ -51,6 +40,7 @@ export function useQuizPlay(quiz: QuizPayload) {
   const question: Question | undefined = questions[current];
   const isLast = current === questions.length - 1;
   const picked = question ? answers[question.id] : undefined;
+  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { nearEnd: isLast, rehearsal });
 
   const go = useCallback((direction: "next" | "back", wait = 0) => {
     clearTimeout(timer.current);
@@ -88,7 +78,7 @@ export function useQuizPlay(quiz: QuizPayload) {
     function onKey(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
       if ((event.target as HTMLElement).closest?.("input, textarea, [role=dialog]")) return;
-      if (document.querySelector("dialog[open]")) return;
+      if (isAsking()) return;
       const index = /^[a-h]$/i.test(event.key) ? event.key.toLowerCase().charCodeAt(0) - 97 : Number(event.key) - 1;
       const option = question?.options[index];
       if (option) pick(option.id);
@@ -123,14 +113,14 @@ export function useQuizPlay(quiz: QuizPayload) {
 
   // Somebody who left the result to log in comes back to it, in front of the comments. It was saved when it first showed.
   useEffect(() => {
-    if (window.location.hash !== `#${COMMENTS_ID}`) return;
+    if (rehearsal || window.location.hash !== `#${COMMENTS_ID}`) return;
     const last = readPlay(quiz.slug);
     if (!last || !questions.every((item) => last.answers[item.id])) return;
-    play.current.sent = true;
+    alreadySaved();
     returning.current = true;
     setAnswers(last.answers);
     setResult(resultOf(quiz, last.answers));
-  }, [quiz, questions]);
+  }, [quiz, questions, rehearsal, alreadySaved]);
 
   useLayoutEffect(() => {
     // The page opens where the browser puts it.
@@ -151,53 +141,24 @@ export function useQuizPlay(quiz: QuizPayload) {
     titleRef.current?.focus({ preventScroll: true });
   }, [current, result, revealing]);
 
-  // Who is playing, asked while they read the last question: Clerk can take seconds to answer, or never do it, and
-  // the save has to start before the person leaves the result.
-  const auth = useRef<"optional" | "none">("optional");
-  useEffect(() => {
-    if (!isLast) return;
-    void getSessionToken().then((token) => {
-      auth.current = token ? "optional" : "none";
-    });
-  }, [isLast]);
-
   function finish() {
-    const thisPlay = play.current;
-    if (thisPlay.sent || !picked) return;
-    thisPlay.sent = true;
-
+    if (!picked) return;
     const quizResult = resultOf(quiz, answers);
+    const sent = save({ result_type: quizResult.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY", result_value: quizResult.value });
+    if (!sent) return;
     setResult(quizResult);
     setRevealing(hasReveal(quiz, quizResult));
-    savePlay(quiz.slug, { answers, title: quizResult.title, imageUrl: quizResult.type === "outcome" ? quizResult.imageUrl : undefined });
-
-    // The result does not wait for this. `keepalive` lets it finish if the person leaves the page, and if it
-    // fails there is no XP badge and nothing else changes.
-    // Auth is optional here on purpose: anonymous plays are still recorded, they just don't earn XP for anyone.
-    void apiFetch<SavedPlay>(`/quizzes/${quiz.id}/results`, {
-      method: "POST",
-      keepalive: true,
-      auth: auth.current,
-      body: JSON.stringify({
-        result_type: quizResult.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
-        result_value: quizResult.value,
-      }),
-    }).then(({ data }) => {
-      if (!data) return;
-      if (play.current === thisPlay) setSaved(data);
-      if (data.xp_gained > 0) refreshRanking();
-    });
+    if (!rehearsal) savePlay(quiz.slug, { answers, title: quizResult.title, imageUrl: quizResult.type === "outcome" ? quizResult.imageUrl : undefined });
   }
 
   function restart() {
-    play.current = { sent: false };
-    savePlay(quiz.slug, null);
+    again();
+    if (!rehearsal) savePlay(quiz.slug, null);
     setGiven({ id: 0, option: 0, from: 0 });
     setRevealing(false);
     setCurrent(0);
     setAnswers({});
     setResult(null);
-    setSaved(null);
   }
 
   const before = questions[current - 1];
