@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
 import type { PlayerLook } from "@funsona/shared";
-import { Banner, bannerHue, Face, nameOf, PlayerName, RankRow, worn } from "./Player";
+import { Banner, bannerHue, Face, inMyColour, mineHue, nameOf, PlayerName, RankRow, worn } from "./Player";
 
 // The three places where an outfit shows, small, for who is choosing one: the profile, a comment and the ranking.
 
 export function ProfileSpecimen({ player, image }: { player: PlayerLook; image?: string | null }) {
-  const hue = bannerHue(worn(player, "banner"));
+  const hue = bannerHue(player);
   return (
     <div className="specimen-profile night tinted lively" style={hue === undefined ? undefined : ({ "--hue": hue } as CSSProperties)}>
-      <Banner id={worn(player, "banner")} image={image} />
+      <Banner id={worn(player, "banner")} image={image} mine={mineHue(player)} />
       <div className="specimen-person">
         <Face player={player} className="specimen-face" eager />
         <div className="min-w-0">
@@ -16,7 +16,7 @@ export function ProfileSpecimen({ player, image }: { player: PlayerLook; image?:
             <span className="rounded-md bg-[var(--tint)] px-2 py-0.5 text-[var(--tint-ink)]">Nível {player.level || 1}</span>
             {player.is_premium && <span className="rounded-md bg-[#ffc24d] px-2 py-0.5 text-[#2a1a00]">Premium</span>}
           </p>
-          <p className="title worn-name cosmetic mt-1.5 truncate pb-1 text-[2.6rem]" data-name={worn(player, "name")}>{nameOf(player)}</p>
+          <p className="title worn-name cosmetic mt-1.5 truncate pb-1 text-[2.6rem]" data-name={worn(player, "name")} style={inMyColour(player)}>{nameOf(player)}</p>
         </div>
       </div>
     </div>
@@ -29,7 +29,7 @@ export function CommentSpecimen({ player, children }: { player: PlayerLook; chil
       <Face player={player} className="remark-face" />
       <div className="min-w-0">
         <p className="remark-head"><PlayerName player={player} /><span>agora</span></p>
-        <div className="bubble cosmetic" data-comment={worn(player, "comment")}><p>{children}</p></div>
+        <div className="bubble cosmetic" data-comment={worn(player, "comment")} style={inMyColour(player)}><p>{children}</p></div>
       </div>
     </div>
   );
