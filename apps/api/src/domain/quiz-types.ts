@@ -1,9 +1,12 @@
 import type { QuizType } from "@funsona/shared";
 
-/** The types the table takes: `type` has a CHECK in 0001_initial.sql. The editor already draws three more, and they stay
- *  closed here until a migration makes room for them. */
-export type StoredQuizType = Extract<QuizType, "TRIVIA" | "PERSONALITY">;
+/** How a quiz is stored: `type` has a CHECK with two types (0001), so a newer one goes in `game` and `type` keeps the one
+ *  that counts points like it. */
+export type StoredType = { type: "TRIVIA" | "PERSONALITY"; game: "DUEL" | "GUESS" | "TIER" | null };
 
-export const TYPE_CLOSED = "Este tipo de quiz ainda não está aberto.";
+export function storedType(type: QuizType): StoredType {
+  if (type === "TRIVIA" || type === "PERSONALITY") return { type, game: null };
+  return { type: type === "GUESS" ? "TRIVIA" : "PERSONALITY", game: type };
+}
 
-export const isStoredType = (type: QuizType): type is StoredQuizType => type === "TRIVIA" || type === "PERSONALITY";
+export const typeOf = ({ type, game }: { type: string; game?: string | null }) => (game ?? type) as QuizType;

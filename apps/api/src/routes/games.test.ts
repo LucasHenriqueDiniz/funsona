@@ -1,0 +1,125 @@
+import type { QuizTally, QuizType } from "@funsona/shared";
+import { beforeEach, describe, expect, test } from "vitest";
+import { useTestApi, type TestUser } from "../test/api.js";
+
+const api = useTestApi();
+let ana: TestUser;
+beforeEach(async () => {
+  ana = await api.createUser();
+});
+
+const data = async <T>(response: Response) => ((await response.json()) as { data: T }).data;
+const picture = "https://api.funsona.com/media/quiz-images/a.webp";
+const CONTENT = {
+  DUEL: { questions: [1, 2, 3].map((n) => ({ id: `d${n}`, text: "", options: [{ id: "l", text: "Praia" }, { id: "r", text: "Serra" }] })) },
+  GUESS: { reveal: "tiles", questions: [1, 2, 3].map((n) => ({ id: `g${n}`, text: "", image_url: picture, options: [{ id: "a", text: "Lisboa", is_correct: true }, { id: "b", text: "Porto" }] })) },
+  TIER: { questions: [], items: [1, 2, 3, 4, 5].map((n) => ({ id: `i${n}`, text: `Item ${n}` })) },
+};
+type Game = keyof typeof CONTENT;
+type Saved = { id: string; slug: string; type: QuizType; game?: unknown; settings: { theme?: unknown }; content: unknown };
+
+const create = (type: Game, more: object = {}, as = ana) =>
+  api.request("/api/quizzes", { method: "POST", as, json: { title: `Um ${type}`, description: null, cover_url: null, type, status: "PUBLISHED", content: CONTENT[type], ...more } });
+const read = async (slug: string) => data<Saved>(await api.request(`/api/quizzes/${slug}`));
+const finish = async (quizId: string, body: object, as?: TestUser) =>
+  data<{ xp_gained: number; guest?: { xp: number } }>(await api.request(`/api/quizzes/${quizId}/results`, { method: "POST", as, json: { result_type: "PERSONALITY_TALLY", result_value: "", ...body } }));
+const premium = (on = true, who = ana) => api.env.DB.prepare("UPDATE profiles SET is_premium = ? WHERE id = ?").bind(on ? 1 : 0, who.id).run();
+
+describe("the newer types", () => {
+  test.each(["DUEL", "GUESS", "TIER"] as const)("%s is saved, read and listed as what it is", async (type) => {
+    const saved = await data<Saved>(await create(type));
+    expect(saved.type).toBe(type);
+    const quiz = await read(saved.slug);
+    expect(quiz.type).toBe(type);
+    expect(quiz).not.toHaveProperty("game");
+    expect(quiz.content).toMatchObject(CONTENT[type]);
+    const { created_quizzes } = await data<{ created_quizzes: { type: string; problems: string[] }[] }>(await api.request("/api/users/me/activity", { as: ana }));
+    expect(created_quizzes[0]).toMatchObject({ type, problems: [] });
+  });
+
+  test("one that is not ready is refused with what is missing", async () => {
+    const response = await create("TIER", { content: { questions: [], items: [] } });
+    expect(response.status).toBe(400);
+    expect(((await response.json()) as { error: string }).error).toContain("itens");
+  });
+
+  test("a draft can change its type, both ways", async () => {
+    const { id, slug } = await data<Saved>(await create("DUEL", { status: "DRAFT" }));
+    const change = (body: object) => api.request(`/api/quizzes/${id}`, { method: "PATCH", as: ana, json: body });
+    expect((await data<Saved>(await change({ type: "PERSONALITY" }))).type).toBe("PERSONALITY");
+    expect((await data<Saved>(await change({ type: "TIER", content: CONTENT.TIER, status: "PUBLISHED" }))).type).toBe("TIER");
+    expect((await read(slug)).type).toBe("TIER");
+  });
+
+  test.each([["DUEL", "", 15], ["GUESS", "2/3", 26], ["TIER", "Item 1 no topo", 50]] as const)("the first play of a %s is worth its XP", async (type, result_value, xp) => {
+    const { id } = await data<Saved>(await create(type));
+    const bia = await api.createUser();
+    expect((await finish(id, { result_value }, bia)).xp_gained).toBe(xp);
+    expect((await finish(id, { result_value }, bia)).xp_gained).toBe(0);
+  });
+});
+
+describe("what everybody chose", () => {
+  test("adds up visitors and people, and only choices that exist", async () => {
+    const { id, slug } = await data<Saved>(await create("DUEL"));
+    await finish(id, { answers: { d1: "l", d2: "r", nada: "l" } });
+    await finish(id, { answers: { d1: "l", d2: "l", d3: "outra" } }, await api.createUser());
+    expect(await data<QuizTally>(await api.request(`/api/quizzes/${slug}/tally`))).toEqual({ d1: { l: 2 }, d2: { l: 1, r: 1 } });
+  });
+
+  test("of a tier list is by row", async () => {
+    const { id, slug } = await data<Saved>(await create("TIER"));
+    await finish(id, { answers: { i1: "S", i2: "Z" } });
+    expect(await data<QuizTally>(await api.request(`/api/quizzes/${slug}/tally`))).toEqual({ i1: { S: 1 } });
+  });
+});
+
+describe("the numbers of a quiz", () => {
+  const numbers = (id: string, as?: TestUser) => api.request(`/api/quizzes/${id}/numbers`, { as });
+  const leave = (id: string, at: number, before?: number) => api.request(`/api/quizzes/${id}/left`, { method: "POST", body: JSON.stringify({ at, before }) });
+
+  test("are for its author, with Premium", async () => {
+    const { id } = await api.createQuiz(ana);
+    expect((await numbers(id)).status).toBe(401);
+    expect((await numbers(id, await api.createUser())).status).toBe(404);
+    expect((await numbers(id, ana)).status).toBe(403);
+    await premium();
+    expect(await data(await numbers(id, ana))).toMatchObject({ started: 0, finished: 0 });
+  });
+
+  test("say how many saw each question, counting once who left and came back", async () => {
+    await premium();
+    const { id } = await api.createQuiz(ana, { type: "PERSONALITY", questions: 3 });
+    await leave(id, 0);
+    await leave(id, 1);
+    await leave(id, 2, 1);
+    await leave(id, 1);
+    await finish(id, { result_value: "expresso", left_at: 1 });
+    await finish(id, { result_value: "coado" }, await api.createUser());
+    await finish(id, { result_value: "inventado" });
+
+    const seen = await data<{ started: number; finished: number; outcomes: { title: string; count: number }[]; questions: { reached: number }[] }>(await numbers(id, ana));
+    expect(seen).toMatchObject({ started: 5, finished: 3 });
+    expect(seen.questions.map(({ reached }) => reached)).toEqual([5, 4, 4]);
+    expect(seen.outcomes.map(({ title, count }) => [title, count])).toEqual([["Expresso", 1], ["Coado", 1]]);
+    expect((await leave(id, 3)).status).toBe(400);
+  });
+});
+
+describe("the place and the colour of a quiz", () => {
+  const theme = { scene: "ship", hue: 200 };
+  test("are Premium: without it they are not kept, and after it they do not show", async () => {
+    const plain = await data<Saved>(await create("DUEL", { settings: { theme } }));
+    expect((await read(plain.slug)).settings.theme).toBeUndefined();
+
+    await premium();
+    const themed = await data<Saved>(await create("GUESS", { settings: { theme } }));
+    expect((await read(themed.slug)).settings.theme).toEqual(theme);
+
+    await premium(false);
+    expect((await read(themed.slug)).settings.theme).toBeUndefined();
+    await api.request(`/api/quizzes/${themed.id}`, { method: "PATCH", as: ana, json: { settings: { theme: null } } });
+    await premium();
+    expect((await read(themed.slug)).settings.theme).toEqual(theme);
+  });
+});

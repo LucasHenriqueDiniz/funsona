@@ -10,7 +10,7 @@ import {
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
 } from "../db/client.js";
-import { dayInBrazil } from "@funsona/shared";
+import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, DEFAULT_OUTFIT, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
 import { streakOn } from "../domain/streak.js";
 import { clerkClient, ifUserExists } from "../lib/clerk.js";
 import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
@@ -23,6 +23,12 @@ const UpdateProfileSchema = z.object({
   bio: z.string().max(500).nullable().optional(),
   avatar_url: z.string().url().nullable().optional(),
   banner_url: z.string().url().nullable().optional(),
+});
+
+const slotId = z.string().max(40).optional();
+const OutfitSchema = z.object({
+  ...(Object.fromEntries(COSMETIC_SLOTS.map((slot) => [slot, slotId])) as Record<CosmeticSlot, typeof slotId>),
+  colour: z.enum(COLOUR_IDS as [ColourId, ...ColourId[]]).optional(),
 });
 
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
@@ -232,8 +238,26 @@ usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {
 usersApp.get("/me/achievements", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
-  const data = await getUserAchievements(c.env, userId);
+  const data = await getUserAchievements(c.env, userId, true);
   return c.json({ success: true, data });
+});
+
+// What to wear in each slot. An item the person may not wear is refused, so nothing is kept that others would see.
+usersApp.put("/me/outfit", authMiddleware, requireAuth, async (c) => {
+  const userId = currentUserId(c);
+  const parsed = OutfitSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+
+  const [profile, achievements] = await Promise.all([getProfileById(c.env, userId), getUserAchievements(c.env, userId)]);
+  const chosen = { ...DEFAULT_OUTFIT, ...parsed.data };
+  const outfit = wearable(chosen, { is_premium: Boolean(profile?.is_premium), achievements: achievements.filter(({ earned }) => earned).map(({ slug }) => slug) });
+  if (COSMETIC_SLOTS.some((slot) => outfit[slot] !== chosen[slot])) return c.json({ success: false, error: "Você ainda não tem essa peça." }, 403);
+
+  const limited = await writeLimit(c, "outfit");
+  if (limited) return limited;
+
+  await updateProfile(c.env, userId, { outfit: JSON.stringify(outfit) });
+  return c.json({ success: true, data: outfit });
 });
 
 // Get achievements for any user by ID (public)

@@ -97,7 +97,7 @@ describe("XP of a play", () => {
   });
 
   test("a visitor's play counts and earns nothing", async () => {
-    expect(await xpOf(await play(quiz.id))).toBeUndefined();
+    expect(await xpOf(await play(quiz.id))).toBe(0);
     expect(await counters()).toEqual({ attempts_count: 1, completions_count: 0 });
   });
 });
