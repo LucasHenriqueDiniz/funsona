@@ -69,7 +69,7 @@ function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
         {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" loading="lazy" />}
         {hot && <span className="poster-hot">HOT</span>}
         <h3>{quiz.title}</h3>
-        <p className="poster-facts">{facts.join(" · ")}</p>
+        <p className="poster-facts facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
       </a>
     </article>
   );

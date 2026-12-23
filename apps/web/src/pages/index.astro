@@ -92,11 +92,11 @@ const faqs = [
 ];
 ---
 
-<Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene hue={coverHue(heroQuizzes[0]?.cover_url)}>
+<Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene>
   <!-- A quiz fills the screen. The others wait in the strip. -->
   <section id="stage" class="relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
     {heroQuizzes.map((quiz, i) => (
-      <article class="stage-slide tinted" data-slide={i} data-hue={coverHue(quiz.cover_url)} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
+      <article class="stage-slide tinted" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
         <Scene cover={quiz.cover_url} eager={i === 0} />
         <div class="stage-shade"></div>
         <div class="stage-words">
@@ -174,7 +174,7 @@ const faqs = [
         <a href="/explore">Ver todos</a>
       </div>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11" />)}
+        {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11;--title-share:9" />)}
       </div>
     </section>
   )}
@@ -239,8 +239,9 @@ const faqs = [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.72) 38%, transparent 75%),
-      linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.55), transparent 60%);
+      linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.78) 34%, transparent 78%),
+      linear-gradient(to bottom, oklch(0.155 0.035 var(--hue) / 0.75), transparent 26%),
+      linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.6), transparent 60%);
   }
   .stage-words {
     position: absolute;
@@ -456,8 +457,6 @@ const faqs = [
         slide.inert = i !== current;
       });
       thumbs.forEach((thumb, i) => (i === current ? thumb.setAttribute("aria-current", "true") : thumb.removeAttribute("aria-current")));
-      // The header and the rest of the page take the colour of the quiz on stage.
-      document.documentElement.style.setProperty("--hue", slides[current].dataset.hue ?? "");
     };
     const stop = () => {
       clearTimeout(timer);

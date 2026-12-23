@@ -20,7 +20,7 @@ const { hot, facts } = cardFacts(quiz);
     {quiz.cover_url && <img src={coverPicture(quiz.cover_url, large ? 1280 : 640)} alt={quiz.title} loading="lazy" decoding="async" />}
     {hot && <span class="poster-hot">HOT</span>}
     <h3>{quiz.title}</h3>
-    <p class="poster-facts">{facts.join(" · ")}</p>
+    <p class="poster-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
     {quiz.description && <div class="poster-about"><p><span class="block pt-2">{quiz.description}</span></p></div>}
   </a>
 </article>

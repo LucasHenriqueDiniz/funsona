@@ -14,7 +14,7 @@ export default function ExitDialog({ href, answered }: { href: string; answered:
           event.preventDefault();
           dialog.current?.showModal();
         }}
-        className="act -ml-3 text-white"
+        className="act text-white"
       >
         <Icon name="close" className="h-6 w-6" />
         Sair do quiz

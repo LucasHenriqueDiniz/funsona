@@ -73,7 +73,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
         <div className="stage-top">
           <ExitDialog href={quizUrl} answered={play.answered} />
           {/* The page's own title: on screen the question is what matters. */}
-          <h1 className="min-w-0 truncate font-semibold text-white/85 max-sm:sr-only" style={{ fontFamily: "var(--font-sans)", fontWeight: 600 }}>{quiz.title}</h1>
+          <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
         </div>
 
         <section ref={play.cardRef} className="stage-talk" data-leaving={leaving ?? undefined}>
