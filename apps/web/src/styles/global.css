@@ -517,8 +517,10 @@ h6 {
   color: var(--color-text-muted);
 }
 .section-head a {
+  display: inline-flex;
+  min-height: 2.75rem;
   flex: none;
-  padding-block: 0.6rem;
+  align-items: center;
   color: var(--color-brand-300);
   font-weight: 600;
 }

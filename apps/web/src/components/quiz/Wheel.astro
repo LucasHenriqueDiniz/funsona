@@ -24,7 +24,7 @@ const { medals, hue, turning = false, eager = false, class: className = "", styl
   <div class="wheel-ring">
     {medals.map((url, i) => (
       <span class="wheel-medal" style={`--i:${i}`}>
-        <img class="medal" src={medalPicture(url, 240)} alt="" width="240" height="240" loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img class="medal" src={medalPicture(url, 240)} alt="" width="240" height="240" fetchpriority="low" loading={eager ? "eager" : "lazy"} decoding="async" />
       </span>
     ))}
   </div>

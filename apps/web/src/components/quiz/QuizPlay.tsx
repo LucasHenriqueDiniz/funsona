@@ -76,7 +76,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
 
       <div className="play-wheel">
         <Wheel medals={medals} hue={coverHue(quiz.cover_url)} turn={turn} style={{ "--hub": "50cqw", "--medal-max": "21cqw", "--radius": "39cqw" } as CSSProperties}>
-          {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" className="h-full w-full object-cover" />}
+          {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" fetchPriority="low" className="h-full w-full object-cover" />}
         </Wheel>
       </div>
 

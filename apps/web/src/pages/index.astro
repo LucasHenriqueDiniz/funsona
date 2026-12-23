@@ -255,6 +255,9 @@ const faqs = [
     transform: rotate(-24deg) scale(0.86);
     transition: opacity 0.3s, transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
   }
+  .hero-wheel:not([data-on], [data-near]) {
+    display: none;
+  }
   .hero-wheel[data-on] {
     z-index: 1;
     opacity: 1;
@@ -372,8 +375,21 @@ const faqs = [
     let current = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
 
+    // The pictures of a slide load only when its turn is close: a hidden slide has no size, and a lazy picture without
+    // size does not load.
+    const near = (index: number) => slides[(index + slides.length) % slides.length].setAttribute("data-near", "");
+    let warm: ReturnType<typeof setTimeout> | undefined;
+    const warmNext = () => {
+      clearTimeout(warm);
+      warm = setTimeout(() => near(current + 1), 2500);
+    };
     const show = (index: number) => {
+      near(current);
+      near(index);
       current = (index + slides.length) % slides.length;
+      // It has to be on the page before it can fade in.
+      void slides[current].offsetWidth;
+      warmNext();
       slides.forEach((slide, i) => {
         slide.toggleAttribute("data-on", i === current);
         slide.inert = i !== current;
@@ -410,5 +426,6 @@ const faqs = [
       if (Math.abs(moved) > 45) choose(current + (moved < 0 ? 1 : -1));
     });
     start();
+    warmNext();
   });
 </script>

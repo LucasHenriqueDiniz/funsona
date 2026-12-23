@@ -22,7 +22,7 @@ export default function Wheel({ medals, hue, won, turn = 0, className = "", styl
       <div className="wheel-ring">
         {medals.map((url, i) => (
           <span key={url} className="wheel-medal" style={{ "--i": i } as CSSProperties}>
-            <img className="medal" data-won={url === won ? "" : undefined} src={medalPicture(url, 240)} alt="" width={240} height={240} decoding="async" />
+            <img className="medal" data-won={url === won ? "" : undefined} src={medalPicture(url, 240)} alt="" width={240} height={240} fetchPriority="low" decoding="async" />
           </span>
         ))}
       </div>
