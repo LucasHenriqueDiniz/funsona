@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import AchievementBadges from "@/components/profile/AchievementBadges";
 import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
 import Poster from "@/components/quiz/Poster";
@@ -27,67 +27,56 @@ type Props = {
   numbers?: boolean;
 };
 
-const tabs = [
-  { id: "created", label: "Quizzes criados" },
-  { id: "played", label: "Quizzes jogados" },
-  { id: "achievements", label: "Conquistas" },
-] as const;
-
-export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false, numbers = false }: Props) {
-  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
-
-  const counts = { created: createdQuizzes.length, played: playedQuizzes.length, achievements: null };
-
+/** What a person did here, one thing under the other: achievements, quizzes made, quizzes played. */
+export default function ProfileSections({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false, numbers = false }: Props) {
   return (
-    <section className="px-4 pb-20 pt-10 sm:px-6 lg:px-10">
-      <div className="tabs no-bar">
-        {tabs.map((tab) => (
-          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} aria-current={activeTab === tab.id ? "true" : undefined}>
-            {tab.label}
-            {counts[tab.id] !== null && <span className="font-medium">{counts[tab.id]}</span>}
-          </button>
-        ))}
-      </div>
-      <h2 className="sr-only">{tabs.find((tab) => tab.id === activeTab)?.label}</h2>
+    <div className="grid gap-16 px-4 pb-20 pt-12 sm:px-6 lg:gap-20 lg:px-10">
+      <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
+      <Quizzes anchor="criados" title="Quizzes criados" quizzes={createdQuizzes} own={isOwnProfile} numbers={numbers}>
+        <Empty text="Nenhum quiz criado ainda." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
+      </Quizzes>
+      <Quizzes anchor="jogados" title="Quizzes jogados" quizzes={playedQuizzes}>
+        <Empty text="Nenhum quiz jogado ainda." href={isOwnProfile ? "/explore" : undefined} action="Explorar quizzes" />
+      </Quizzes>
+    </div>
+  );
+}
 
-      <div className="mt-6">
-        {activeTab === "achievements" ? (
-          <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
-        ) : (
-          <QuizList quizzes={activeTab === "created" ? createdQuizzes : playedQuizzes} own={activeTab === "created" && isOwnProfile} numbers={numbers}>
-            {activeTab === "created" ? (
-              <Empty title="Nenhum quiz ainda" text="Ainda não há quizzes criados aqui." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
-            ) : (
-              <Empty title="Sem jogos ainda" text="Os quizzes jogados vão aparecer aqui." href={isOwnProfile ? "/explore" : undefined} action="Explorar quizzes" />
-            )}
-          </QuizList>
+function Empty({ text, href, action }: { text: string; href?: string; action: string }) {
+  return (
+    <>
+      <p className="text-lg text-[var(--color-text-secondary)]">{text}</p>
+      {href && <a href={href} className="btn btn-play mt-4">{action}</a>}
+    </>
+  );
+}
+
+// Two rows, until somebody asks for the rest: two posters a row on a phone, four on a computer.
+const ON_PHONE = 4;
+const ON_COMPUTER = 8;
+
+function Quizzes({ anchor, title, quizzes, own = false, numbers = false, children }: { anchor: string; title: string; quizzes: ProfileQuiz[]; own?: boolean; numbers?: boolean; children: ReactNode }) {
+  const [all, setAll] = useState(false);
+  const id = useId();
+  return (
+    <section id={anchor} className="scroll-mt-24" aria-labelledby={id}>
+      <div className="section-head">
+        <h2 id={id} className="title">{title}</h2>
+        {quizzes.length > ON_PHONE && (
+          <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : `Ver todos os ${quizzes.length}`}</button>
         )}
       </div>
-    </section>
-  );
-}
-
-function Empty({ title, text, href, action }: { title: string; text: string; href?: string; action: string }) {
-  return (
-    <div className="py-10">
-      <p className="title text-[clamp(2.6rem,8vw,4.5rem)]">{title}</p>
-      <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{text}</p>
-      {href && <a href={href} className="btn btn-play mt-5">{action}</a>}
-    </div>
-  );
-}
-
-function QuizList({ quizzes, own, numbers = false, children }: { quizzes: ProfileQuiz[]; own: boolean; numbers?: boolean; children: ReactNode }) {
-  if (quizzes.length === 0) return children;
-  return (
-    <div className="grid grid-cols-2 [--shape:3/4.6] sm:[--shape:3/4] gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
-      {quizzes.map((quiz) => (
-        <div key={quiz.id}>
-          <Poster quiz={quiz} about />
-          {own && <OwnQuiz quiz={quiz} numbers={numbers} />}
+      {quizzes.length === 0 ? children : (
+        <div className="grid grid-cols-2 [--shape:3/4.6] sm:[--shape:3/4] gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
+          {quizzes.map((quiz, i) => (
+            <div key={quiz.id} className={all || i < ON_PHONE ? undefined : i < ON_COMPUTER ? "max-lg:hidden" : "hidden"}>
+              <Poster quiz={quiz} about />
+              {own && <OwnQuiz quiz={quiz} numbers={numbers} />}
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      )}
+    </section>
   );
 }
 
