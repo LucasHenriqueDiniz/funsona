@@ -36,3 +36,17 @@ export function rankingStart(window: string, now: Date): string | null {
   if (window === "monthly") return startOfDay(`${today.slice(0, 8)}01`);
   return null;
 }
+
+/** When the current week or month gives way to the next one. Null for the all-time ranking. */
+export function rankingEnd(window: string, now: Date): string | null {
+  const today = dayInBrazil(now);
+  if (window === "weekly") {
+    const daysSinceMonday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
+    return startOfDay(daysBefore(today, daysSinceMonday - 7));
+  }
+  if (window === "monthly") {
+    const [year, month] = today.split("-").map(Number);
+    return startOfDay(new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10));
+  }
+  return null;
+}

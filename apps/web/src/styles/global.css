@@ -1141,6 +1141,35 @@ button.slot-letter:hover,
   line-height: 1.6;
 }
 
+/* What stays beside the page on a computer. It keeps its width while it loads and with nothing in it. */
+.rail {
+  display: none;
+}
+/* A phone gets a strip instead, with its height kept from the start. */
+.strip-room {
+  min-height: 4.25rem;
+  box-sizing: content-box;
+}
+@media (width >= 75rem) {
+  .strip-room {
+    display: none;
+  }
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+  }
+  .rail {
+    display: block;
+    padding-right: 2.5rem;
+  }
+  /* Under the header, for as long as what it is beside is on the screen. */
+  .rail > * {
+    position: sticky;
+    top: 5rem;
+    display: block;
+  }
+}
+
 /* A dialog over the page: from the bottom on a phone, in the middle on a computer. */
 .sheet {
   width: min(27rem, 100vw);

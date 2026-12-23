@@ -1,0 +1,35 @@
+---
+import Customize from "@/components/player/Customize";
+import Icon from "@/components/ui/Icon";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { coverPicture } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+import { wearable, type Wearer } from "@funsona/shared";
+
+const user = await getProfile(Astro);
+if (!user) return Astro.redirect("/login?redirect=/profile/customize");
+
+const { data: achievements } = await apiFetchServer<{ slug: string; earned: boolean }[]>(Astro, "/users/me/achievements");
+const who: Wearer = {
+  level: user.level || 1,
+  is_premium: user.is_premium,
+  achievements: (achievements ?? []).filter(({ earned }) => earned).map(({ slug }) => slug),
+};
+const { handle, display_name, avatar_url, level, is_premium, xp } = user;
+---
+
+<Layout title="Personalizar | FunSona" description="Escolha o banner, a moldura, a cor do nome e o estilo dos seus comentários." noindex>
+  <div class="mx-auto max-w-[84rem] px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pt-10">
+    <a href="/profile/me" class="act -ml-3"><Icon name="back" className="h-5 w-5" />Ver perfil</a>
+    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-9">Personalizar</h1>
+    <Customize
+      client:load
+      player={{ handle, display_name, avatar_url, level, is_premium, xp: xp || 0 }}
+      image={user.banner_url}
+      fallback={coverPicture(SCENES.village, 640)}
+      who={who}
+      outfit={wearable(user.outfit, who)}
+    />
+  </div>
+</Layout>

@@ -1,4 +1,4 @@
-import { daysBefore } from "./brazil-day.js";
+import { daysBefore } from "@funsona/shared";
 
 /** The streak after a play on `today`, for someone whose last play was on an earlier day. */
 export function nextStreak(lastActivityDate: string | null, currentStreak: number, today: string): number {

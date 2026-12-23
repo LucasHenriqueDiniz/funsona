@@ -10,7 +10,7 @@ import {
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
 } from "../db/client.js";
-import { dayInBrazil } from "../domain/brazil-day.js";
+import { dayInBrazil } from "@funsona/shared";
 import { streakOn } from "../domain/streak.js";
 import { clerkClient, ifUserExists } from "../lib/clerk.js";
 import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
