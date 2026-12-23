@@ -39,7 +39,7 @@ export default function QuizResultScreen({
   const isTriviaResult = quizType === "TRIVIA";
 
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
-  // "Jogar Novamente" or on the ad.
+  // "Jogar Novamente".
   const [tappable, setTappable] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setTappable(true), 500);
@@ -167,12 +167,6 @@ export default function QuizResultScreen({
             Voltar ao quiz
           </button>
         </div>
-
-        {adsEligible && (
-          <div className="mt-8 border-t border-white/10 pt-6">
-            <AdSlot slot="quiz-result" />
-          </div>
-        )}
       </div>
 
       <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-8">
@@ -184,6 +178,14 @@ export default function QuizResultScreen({
           emptyMessage="Nenhum quiz relacionado encontrado."
         />
       </div>
+
+      {adsEligible && (
+        // Google asks for 150 px between an ad and what people press, against accidental clicks. This margin plus the
+        // padding of the block above keeps it, whether that block ends in a quiz, in "Tentar novamente" or in no quiz.
+        <div className="mt-32">
+          <AdSlot slot="quiz-result" />
+        </div>
+      )}
     </div>
   );
 }
