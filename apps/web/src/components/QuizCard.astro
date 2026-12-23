@@ -36,7 +36,7 @@ const more = medals.length - shown.length;
     <div class="quiz-card-text">
       <h3>{quiz.title}</h3>
       {quiz.description && <p class="quiz-card-about">{quiz.description}</p>}
-      <p class="quiz-card-facts">{facts.join(" · ")}</p>
+      <p class="quiz-card-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
     </div>
   </a>
 </article>

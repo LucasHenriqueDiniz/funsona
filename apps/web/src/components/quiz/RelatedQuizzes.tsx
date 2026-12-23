@@ -84,7 +84,7 @@ function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
         </div>
         <div className="quiz-card-text">
           <h3>{quiz.title}</h3>
-          <p className="quiz-card-facts">{facts.join(" · ")}</p>
+          <p className="quiz-card-facts facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
         </div>
       </a>
     </article>

@@ -127,11 +127,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
 <nav aria-label="Categorias" class="sticky top-16 z-30 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface)]/94 backdrop-blur-md">
   <ul class="no-bar mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
-    <li>
+    <li class="shrink-0">
       <a href={withParams("/explore", { sort, search })} data-astro-prefetch="viewport" class="filter" aria-current={!selectedCategory ? "page" : undefined}>Todos</a>
     </li>
     {populatedCategories.map((cat) => (
-      <li>
+      <li class="shrink-0">
         {/* prefetch on viewport entry so clicking is instant */}
         <a href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })} data-astro-prefetch="viewport" class="filter filter-medal" aria-current={selectedCategory?.slug === cat.slug ? "page" : undefined}>
           <img src={medalPicture(medalOf.get(cat.slug)!, 240)} alt="" width="36" height="36" decoding="async" />
@@ -140,7 +140,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
       </li>
     ))}
     {(selectedCategory || search) && (
-      <li>
+      <li class="shrink-0">
         <a href="/explore" class="filter text-[var(--color-brand-300)]"><Icon name="close" className="h-4 w-4" />Limpar</a>
       </li>
     )}
@@ -236,6 +236,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     padding-left: 0.3rem;
   }
   .filter img {
+    max-width: none;
     border-radius: 50%;
   }
   .filter:hover {

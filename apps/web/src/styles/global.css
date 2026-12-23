@@ -396,11 +396,26 @@ h6 {
 }
 .quiz-card-more {
   display: grid;
+  scale: 0.84;
   place-items: center;
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
   font-size: 0.85rem;
   font-weight: 700;
+}
+/* Facts in a line, with a dot between two of them. The dot in front of the first fact of each line falls outside and is
+   cut. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.9em;
+  clip-path: inset(0 0 0 0.9em);
+}
+.facts > span::before {
+  display: inline-block;
+  width: 0.9em;
+  text-align: center;
+  content: "·" / "";
 }
 .quiz-card h3 {
   font-size: 1.125rem;
@@ -591,7 +606,7 @@ h6 {
 /* 150 px of clear space around an ad that came. Without one there is no gap and no label. */
 .ad-space:not(:has(ins[data-ad-status="filled"])) {
   position: absolute;
-  width: min(100%, 45rem);
+  width: min(100% - 3rem, 45rem);
   visibility: hidden;
 }
 .ad-space:has(ins[data-ad-status="filled"]) {
