@@ -1,24 +1,36 @@
 import type { Env } from "../index.js";
 import { deleteProfile, SEED_AUTHOR_ID, stripeCustomersOf } from "../db/client.js";
 import { deleteAuthorImages } from "./quiz-images.js";
-import { getStripe, openSubscriptions } from "./subscriptions.js";
+import { customerIdOf, getStripe, ifAtStripe, openSubscriptions } from "./subscriptions.js";
 
 /** The seed account holds the editorial catalogue, and without an admin nobody moderates: neither is deleted. */
 export function canDeleteAccount(profile: { id: string; is_admin: boolean }) {
   return profile.id !== SEED_AUTHOR_ID && !profile.is_admin;
 }
 
-/** Stops every charge of a person. Does nothing at Stripe for whoever never opened a checkout. */
-export async function cancelSubscriptions(env: Env["Bindings"], profileId: string) {
-  const customers = await stripeCustomersOf(env, profileId);
-  if (customers.length === 0) return;
+/** The customers of someone who subscribed before this API kept them: the checkout has always written the profile's id
+ *  on the subscription. Nothing here says that this person pays, so when Stripe does not answer they can still leave. */
+async function customersOnlyAtStripe(env: Env["Bindings"], profileId: string): Promise<string[]> {
+  try {
+    const { data } = await getStripe(env).subscriptions.search({ query: `metadata['user_id']:'${profileId}'`, limit: 100 });
+    return data.map(customerIdOf);
+  } catch (err) {
+    console.error("account deletion: could not look for old subscriptions", err instanceof Error ? err.message : err);
+    return [];
+  }
+}
 
-  const stripe = getStripe(env);
+/** Stops every charge of a person. */
+export async function cancelSubscriptions(env: Env["Bindings"], profileId: string) {
+  const known = await stripeCustomersOf(env, profileId);
+  const customers = known.length > 0 ? known : new Set(await customersOnlyAtStripe(env, profileId));
+
   for (const customer of customers) {
+    const stripe = getStripe(env);
     // A checkout left open in another tab could still be paid, for an account that is gone.
-    const { data: open } = await stripe.checkout.sessions.list({ customer, status: "open", limit: 100 });
-    for (const session of open) await stripe.checkout.sessions.expire(session.id);
-    for (const subscription of await openSubscriptions(stripe, customer)) await stripe.subscriptions.cancel(subscription.id);
+    const open = await ifAtStripe(stripe.checkout.sessions.list({ customer, status: "open", limit: 100 }));
+    for (const session of open?.data ?? []) await stripe.checkout.sessions.expire(session.id);
+    for (const subscription of await openSubscriptions(stripe, customer)) await ifAtStripe(stripe.subscriptions.cancel(subscription.id));
   }
 }
 

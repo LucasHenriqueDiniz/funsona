@@ -148,6 +148,7 @@ test("an event that is not about a subscriber here is accepted and stores nothin
   expect(await changed("created", "sub_8")).toBe(200);
   expect(await receive("invoice.paid", { id: "in_1", subscription: null })).toBe(200);
   expect(await receive("charge.succeeded", { id: "ch_1" })).toBe(200);
+  expect(await changed("updated", "sub_that_stripe_does_not_have")).toBe(200);
 
   const row = await api.env.DB.prepare("SELECT count(*) AS n FROM subscriptions").first<{ n: number }>();
   expect(row?.n).toBe(0);
@@ -212,4 +213,25 @@ test("whoever already subscribes cannot open another checkout, even before the w
   await changed("deleted");
   expect((await checkout()).status).toBe(200);
   expect(stripe.sessions).toHaveLength(2);
+});
+
+test("a subscription under another customer of the same person counts too", async () => {
+  subscription("canceled");
+  await changed("deleted");
+  stripe.subscriptions.push({ id: "sub_2", customer: "cus_other", status: "past_due", metadata: { user_id: ana.id } });
+  await changed("updated", "sub_2");
+  expect((await checkout()).status).toBe(400);
+});
+
+test("a customer deleted at Stripe gives place to a new one", async () => {
+  await checkoutUrl();
+  stripe.deletedCustomers.add(stripe.customers[0].id);
+  vi.useFakeTimers({ now: Date.now() + 3_600_000, toFake: ["Date"] });
+  try {
+    expect((await checkout()).status).toBe(200);
+  } finally {
+    vi.useRealTimers();
+  }
+  expect(stripe.customers).toHaveLength(2);
+  expect(stripe.sessions[0].customer).toBe(stripe.customers[1].id);
 });

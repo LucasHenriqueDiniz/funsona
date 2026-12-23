@@ -121,7 +121,7 @@ export function useTestApi() {
       await env.DB.prepare("INSERT INTO profiles (id, clerk_user_id, handle, display_name) VALUES (?, ?, ?, ?)")
         .bind(id, token, id.slice(0, 8), "Test User")
         .run();
-      fakeClerk.users.add(token);
+      fakeClerk.add(token);
       return { id, token };
     },
 

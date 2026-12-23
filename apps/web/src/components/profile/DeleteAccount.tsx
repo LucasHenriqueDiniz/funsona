@@ -3,7 +3,7 @@ import { apiFetch } from "@/lib/auth-fetch";
 
 type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
 
-export default function DeleteAccount({ handle, isPremium }: { handle: string; isPremium: boolean }) {
+export default function DeleteAccount({ handle, mayPay }: { handle: string; mayPay: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const headingId = useId();
   const inputId = useId();
@@ -27,7 +27,9 @@ export default function DeleteAccount({ handle, isPremium }: { handle: string; i
       return;
     }
     // 403 and 502 come with the reason, written for this screen.
-    if (res.unauthenticated) setError("Sua sessão terminou. Entre de novo para excluir a conta.");
+    if (res.unauthenticated) setError("Sua sessão terminou. Se a conta ainda existir, entre de novo para excluir.");
+    // The answer was lost, not necessarily the request.
+    else if (res.status === 0) setError("A resposta não chegou. Recarregue a página para ver se a conta já foi excluída.");
     else setError(res.status === 403 || res.status === 502 ? res.error : "Não deu para excluir agora. Tente de novo.");
     setDeleting(false);
   }
@@ -65,7 +67,7 @@ export default function DeleteAccount({ handle, isPremium }: { handle: string; i
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
             <li>As jogadas e os comentários de outras pessoas nos seus quizzes somem junto.</li>
             <li>Suas jogadas nos quizzes dos outros continuam na contagem, sem o seu nome.</li>
-            {isPremium && <li>Sua assinatura Premium é cancelada agora, sem reembolso do tempo que falta.</li>}
+            {mayPay && <li>Se você tem uma assinatura Premium, ela é cancelada agora, sem reembolso do tempo que falta.</li>}
           </ul>
           <label htmlFor={inputId} className="mt-5 block text-sm font-bold">
             Para confirmar, digite <span className="break-all">@{handle}</span>

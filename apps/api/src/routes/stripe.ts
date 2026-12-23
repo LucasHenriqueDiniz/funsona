@@ -3,8 +3,8 @@ import type Stripe from "stripe";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { secret, premiumOnSale } from "../lib/env.js";
-import { getStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
-import { getProfileById, updateProfile } from "../db/client.js";
+import { getStripe, ifAtStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
+import { getProfileById, stripeCustomersOf, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
 
@@ -13,13 +13,18 @@ function getErrorMessage(err: unknown) {
   return "Unknown error";
 }
 
+/** Requests for the same thing at about the same time get one answer from Stripe. It repeats that answer for a day, an
+ *  error too, so the key only lasts a few minutes. */
+const onceKey = (thing: string) => `${thing}:${Math.floor(Date.now() / 300_000)}`;
+
 /** The person's one Stripe customer, created the first time they open the checkout. */
 async function customerOf(env: Env["Bindings"], stripe: Stripe, profile: NonNullable<Awaited<ReturnType<typeof getProfileById>>>) {
-  if (profile.stripe_customer_id) return profile.stripe_customer_id;
+  const known = profile.stripe_customer_id && (await ifAtStripe(stripe.customers.retrieve(profile.stripe_customer_id)));
+  if (known && !known.deleted) return known.id;
   const customer = await stripe.customers.create(
     { email: profile.email ?? undefined, metadata: { user_id: profile.id } },
     // Two tabs at once get the same customer.
-    { idempotencyKey: `customer:${profile.id}` }
+    { idempotencyKey: onceKey(`customer:${profile.id}`) }
   );
   await updateProfile(env, profile.id, { stripe_customer_id: customer.id });
   return customer.id;
@@ -70,7 +75,9 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
     // subscriptions: if it was just paid, the subscription it created is already on the list.
     const { data: [last] } = await stripe.checkout.sessions.list({ customer, limit: 1 });
     if (last?.status === "open") return c.json({ success: true, data: { url: last.url } });
-    if ((await openSubscriptions(stripe, customer)).length > 0) return alreadySubscribed();
+    for (const one of new Set([customer, ...(await stripeCustomersOf(c.env, userId))])) {
+      if ((await openSubscriptions(stripe, one)).length > 0) return alreadySubscribed();
+    }
 
     const session = await stripe.checkout.sessions.create({
       customer,
@@ -97,7 +104,7 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       metadata: { user_id: userId },
     }, {
       // Two requests that saw the same last session get the same new one.
-      idempotencyKey: `checkout:${customer}:${last?.id ?? "first"}`,
+      idempotencyKey: onceKey(`checkout:${customer}:${last?.id ?? "first"}`),
     });
 
     return c.json({ success: true, data: { url: session.url } });
@@ -130,7 +137,7 @@ stripeApp.post("/webhook", async (c) => {
 
   try {
     if (!(await syncSubscription(c.env, stripe, subscriptionId))) {
-      console.warn("stripe webhook: the subscription is of no profile here", { eventType: event.type, eventId: event.id });
+      console.warn("stripe webhook: no such subscription, or it is of no profile here", { eventType: event.type, eventId: event.id });
     }
   } catch (err) {
     // Stripe sends the event again when it gets a 5xx.

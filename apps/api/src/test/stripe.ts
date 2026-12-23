@@ -10,6 +10,8 @@ export function fakeStripe() {
   /** Newest first, as Stripe lists them. */
   const sessions: Session[] = [];
   const customers: { id: string; email: string | null }[] = [];
+  /** Ids of customers deleted in Stripe's dashboard. */
+  const deletedCustomers = new Set<string>();
   /** Every request that changed something, in order: "DELETE /v1/subscriptions/sub_1". */
   const writes: string[] = [];
   const answers = new Map<string, unknown>();
@@ -19,12 +21,18 @@ export function fakeStripe() {
   function answer(method: string, url: URL, form: URLSearchParams): unknown {
     const [, , resource, ...path] = url.pathname.split("/");
     const customer = url.searchParams.get("customer");
+    if (customer && deletedCustomers.has(customer)) return undefined;
 
-    if (resource === "customers" && method === "POST") {
+    if (resource === "customers") {
+      if (method === "GET") return deletedCustomers.has(path[0]) ? { id: path[0], deleted: true } : customers.find((c) => c.id === path[0]);
       customers.push({ id: `cus_${customers.length + 1}`, email: form.get("email") });
       return customers.at(-1);
     }
     if (resource === "subscriptions") {
+      if (path[0] === "search") {
+        const userId = url.searchParams.get("query")?.match(/^metadata\['user_id'\]:'(.+)'$/)?.[1];
+        return list(subscriptions.filter((s) => s.metadata.user_id === userId));
+      }
       if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled"));
       const found = subscriptions.find((s) => s.id === path[0]);
       if (found && method === "DELETE") found.status = "canceled";
@@ -52,6 +60,7 @@ export function fakeStripe() {
     subscriptions,
     sessions,
     customers,
+    deletedCustomers,
     writes,
     /** Every call fails while this is true. */
     down: false,

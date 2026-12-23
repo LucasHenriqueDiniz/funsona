@@ -40,7 +40,7 @@ if (!user) return Astro.redirect("/login");
       />
     </div>
     <div class="mt-8 rounded-3xl border border-red-500/30 bg-[var(--color-surface-elevated)] p-6 shadow-lg sm:p-8">
-      <DeleteAccount client:load handle={user.handle} isPremium={user.is_premium} />
+      <DeleteAccount client:load handle={user.handle} mayPay={Boolean(user.stripe_customer_id)} />
     </div>
   </div>
 

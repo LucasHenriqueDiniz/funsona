@@ -126,7 +126,7 @@ test.each(["", " ", "/", ".", "user_", "user_a/b", "editorial", "00000000", SEED
 
 test("a profile whose id names a folder that is not theirs is left whole", async () => {
   await api.env.DB.prepare("INSERT INTO profiles (id, clerk_user_id, handle, display_name) VALUES ('editorial', 'user_odd', 'odd', 'Odd')").run();
-  fakeClerk.users.add("user_odd");
+  fakeClerk.add("user_odd");
   await api.env.QUIZ_IMAGES.put("editorial/some-quiz/a.png", "picture");
   const odd = { id: "editorial", token: "user_odd" };
   expect((await remove(odd)).status).toBe(500);
@@ -144,6 +144,26 @@ test("every subscription is cancelled, and a checkout left open is closed", asyn
   expect(stripe.subscriptions.map((s) => s.status)).toEqual(["canceled", "canceled", "active"]);
   expect(stripe.sessions[0].status).toBe("expired");
   expect(await count("subscriptions")).toBe(1);
+});
+
+test("a subscription that only Stripe knows about is cancelled too", async () => {
+  stripe.subscriptions.push({ id: "sub_old", customer: "cus_old", status: "active", metadata: { user_id: ana.id } });
+  await subscribe(bia, "cus_3");
+  expect((await remove(ana)).status).toBe(200);
+  expect(stripe.subscriptions.map((s) => s.status)).toEqual(["canceled", "active"]);
+});
+
+test("someone with no sign of a subscription can leave while Stripe is down", async () => {
+  stripe.down = true;
+  expect((await remove(ana)).status).toBe(200);
+  expect(await hasProfile(ana)).toBe(false);
+});
+
+test("a customer deleted at Stripe does not keep the account from being deleted", async () => {
+  await subscribe(ana, "cus_1", "cus_2");
+  stripe.deletedCustomers.add("cus_1");
+  expect((await remove(ana)).status).toBe(200);
+  expect(stripe.subscriptions[1].status).toBe("canceled");
 });
 
 test("nothing is deleted when the subscription cannot be cancelled", async () => {
@@ -207,6 +227,12 @@ test("neither an admin nor the seed account can be deleted", async () => {
     expect(await userDeleted(user.token)).toBe(200);
     expect(await hasProfile(user)).toBe(true);
   }
+});
+
+test("the session of a deleted account is nobody's", async () => {
+  expect((await remove(ana)).status).toBe(200);
+  expect((await remove(ana)).status).toBe(401);
+  expect(await hasProfile(ana)).toBe(false);
 });
 
 test("only who is signed in deletes an account", async () => {
