@@ -1,10 +1,13 @@
 import { apiTransport } from "@/lib/api-transport";
+import { demoAnswer } from "@/lib/demo";
 import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
 
 const API_BASE_URL = PUBLIC_API_BASE_URL;
 
 /** `status` is the API's HTTP status, or 0 when the request never got an answer. */
 export async function apiFetch(path: string, options?: RequestInit) {
+  const made = demoAnswer(path);
+  if (made) return { data: made as any, error: null, meta: null, status: 200 };
   const url = `${API_BASE_URL}${path}`;
   let res: Response;
   try {

@@ -112,7 +112,7 @@ const auth = defineMiddleware((context, next) => {
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
       const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || EDIT_QUIZ_PATH.test(path);
-      if (isProtected && !authFn().userId) {
+      if (isProtected && !readsThroughOwnServer(ctx.url.hostname) && !authFn().userId) {
         return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
       }
       return nextFn();

@@ -1,5 +1,6 @@
 import type { APIContext } from "astro";
 import { apiTransport } from "@/lib/api-transport";
+import { DEMO_USER, demoAnswer, isDemo } from "@/lib/demo";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
 
 // Server-side twin of lib/auth-fetch.ts, for .astro pages rendering on the
@@ -19,6 +20,15 @@ export async function apiFetchServer<T = unknown>(
   path: string,
   init?: RequestInit
 ): Promise<ServerResult<T>> {
+  if (isDemo(context.url.hostname)) {
+    const made = demoAnswer(path);
+    if (made) return { data: made as T, error: null, meta: null, status: 200 };
+    if (path === "/users/me/activity") {
+      const { data } = await apiFetchServer<Record<string, unknown>[]>(context, "/quizzes?limit=8&sort=plays");
+      const quizzes = (data ?? []).map((quiz) => ({ ...quiz, status: "PUBLISHED" }));
+      return { data: { created_quizzes: [{ ...quizzes[0], problems: ["A pergunta 3 precisa de uma resposta certa.", "Escreva o texto do resultado 2."] }, quizzes[1]], played_quizzes: quizzes.slice(2) } as T, error: null, meta: null, status: 200 };
+    }
+  }
   const base = path.startsWith("/media") ? PUBLIC_API_ORIGIN : PUBLIC_API_BASE_URL;
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
@@ -51,6 +61,7 @@ export async function apiFetchServer<T = unknown>(
  */
 export async function getProfile(context: APIContext): Promise<UserProfile | null> {
   if (context.locals.user) return context.locals.user;
+  if (isDemo(context.url.hostname)) return (context.locals.user = DEMO_USER);
   if (!context.locals.authToken) return null;
 
   const { data } = await apiFetchServer<UserProfile>(context, "/auth/me");

@@ -4,6 +4,7 @@ import QuizEditor from "@/components/quiz/QuizEditor";
 import EditorHead from "@/components/quiz/EditorHead.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { isDemo } from "@/lib/demo";
 import type { SavedQuiz } from "@/lib/editable-quiz";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
@@ -17,7 +18,7 @@ if (!user) {
   return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
 }
 // The API refuses the edit of anyone but the author, so nobody else sees the form.
-if (quiz.data?.author_id !== user.id) {
+if (!quiz.data || (quiz.data.author_id !== user.id && !isDemo(Astro.url.hostname))) {
   return Astro.rewrite("/404");
 }
 const cover = quiz.data.cover_url || SCENES.table;
