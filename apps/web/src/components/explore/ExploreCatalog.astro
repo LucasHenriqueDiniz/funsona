@@ -109,6 +109,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
         aria-label="Buscar quizzes"
         placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
       />
+      {search && <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined })} class="act !px-2.5" aria-label="Limpar a busca" title="Limpar a busca"><Icon name="close" className="h-6 w-6" /></a>}
       <button type="submit" class="btn btn-play min-h-12">Buscar</button>
     </form>
   </div>
@@ -138,9 +139,18 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 </nav>
 
 <div class="bar">
-  <a href="#categorias" class="act min-w-0 -ml-3" aria-label={`Categoria: ${chosen.name}. Trocar`}>
+  {/* How many there are; and once the categories are out of sight, which one this is and the way back to them. */}
+  <p class="bar-count">
+    {!apiError && (
+      <>
+        <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
+        {total === 1 ? " quiz" : " quizzes"}<span class="max-sm:sr-only">{total === 1 ? " encontrado" : " encontrados"}{search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}</span>
+      </>
+    )}
+  </p>
+  <a href="#categorias" class="bar-back act -ml-3" aria-label={`Categoria: ${chosen.name}. Trocar`}>
     <span class="tinted contents" style={chosen.hue === undefined ? undefined : `--hue:${chosen.hue}`}><CategoryIcon d={chosen.icon} className="h-6 w-6 shrink-0 text-[var(--tint)]" /></span>
-    <span class="truncate font-bold text-[var(--color-text-primary)] max-sm:hidden">{chosen.name}</span>
+    <span class="font-bold text-[var(--color-text-primary)] max-sm:sr-only">{chosen.name}</span>
     <Icon name="up" className="h-4 w-4 shrink-0" />
   </a>
   <ul class="-mr-3 flex" aria-label="Ordem">
@@ -153,17 +163,6 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 </div>
 
 <div class="px-4 pb-20 sm:px-6 lg:px-10">
-  {!apiError && (
-    <div class="flex min-h-11 flex-wrap items-center gap-x-3">
-      <p class="text-[var(--color-text-secondary)]">
-        <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
-        {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
-        {search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}
-      </p>
-      {(selectedCategory || search) && <a href="/explore" class="act whitespace-nowrap"><Icon name="close" className="h-5 w-5" />Limpar</a>}
-    </div>
-  )}
-
   {quizzes.length > 0 ? (
     <div class="wall">
       {quizzes.map((quiz: any, i: number) => <QuizCard quiz={quiz} large={i % 13 === 0} />)}
@@ -232,7 +231,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   .search input::placeholder {
     color: var(--color-text-muted);
   }
-  /* Three to a row on a phone, as many as fit on a computer: twenty categories take three rows there. */
+  /* Three to a row on a phone, as many as fit on a computer: twenty categories take four short rows there. */
   .cats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -262,10 +261,12 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     color: var(--tint);
   }
   .cat-name {
+    display: -webkit-box;
     max-width: 100%;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
   .cat-count {
     position: absolute;
@@ -294,7 +295,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   }
   @media (width >= 40rem) {
     .cats {
-      grid-template-columns: repeat(auto-fit, minmax(10.75rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(11.75rem, 1fr));
     }
     .cat-more {
       display: none;
@@ -330,6 +331,20 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     margin-top: 0.75rem;
     background: var(--ground);
     padding: 0.4rem 1rem;
+  }
+  .bar-count {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar-back,
+  .bar[data-stuck] .bar-count {
+    display: none;
+  }
+  .bar[data-stuck] .bar-back {
+    display: inline-flex;
   }
   @media (width >= 40rem) {
     .bar {
@@ -426,5 +441,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
       // The button leaves, so the focus goes to the first category it brought.
       list.querySelector<HTMLElement>("[data-extra] a")?.focus();
     });
+
+    const bar = document.querySelector(".bar");
+    if (!list || !bar) return;
+    const seen = new IntersectionObserver(([entry]) => bar.toggleAttribute("data-stuck", !entry.isIntersecting && entry.boundingClientRect.top < 0), { rootMargin: "-64px 0px 0px" });
+    seen.observe(list);
+    document.addEventListener("astro:before-swap", () => seen.disconnect(), { once: true });
   });
 </script>

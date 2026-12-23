@@ -122,7 +122,7 @@ const questions = [
   .show {
     position: relative;
     display: grid;
-    min-height: 21rem;
+    min-height: clamp(21rem, 34vw, 28rem);
     align-content: space-between;
     gap: 3rem;
     overflow: hidden;
@@ -222,8 +222,28 @@ const questions = [
     text-align: center;
   }
   .compare thead th {
-    padding-block: 0 0.8rem;
-    font-weight: 750;
+    padding-block: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  /* The column the page is about, in the gold of the badge. */
+  .compare tr > :nth-child(3) {
+    border-color: color-mix(in oklab, var(--color-earned) 28%, transparent);
+    background: color-mix(in oklab, var(--color-earned) 13%, transparent);
+  }
+  .compare thead th:nth-child(3) {
+    border-radius: 1rem 1rem 0 0;
+    background: #ffc24d;
+    padding-block: 0.8rem;
+    color: #2a1a00;
+  }
+  .compare .price td:nth-child(3) {
+    border-radius: 0 0 1rem 1rem;
+    padding-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .compare td:nth-child(3) :global(svg) {
+    color: var(--color-earned);
   }
   .compare td :global(svg) {
     display: inline-block;

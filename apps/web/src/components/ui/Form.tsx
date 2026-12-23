@@ -53,7 +53,7 @@ export function PasswordField({ label, hint, aside, id, ...input }: Shared & Com
     <Frame id={key} label={label} hint={hint} aside={aside}>
       <div className="relative">
         <input id={key} type={shown ? "text" : "password"} aria-describedby={hint ? `${key}-hint` : undefined} className="input !pr-24" {...input} />
-        <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={shown ? "Esconder a senha" : "Mostrar a senha"} className="act absolute inset-y-1 right-1 !min-h-0 text-[0.95rem]">
+        <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={shown ? "Esconder a senha" : "Mostrar a senha"} className="act absolute inset-y-0 right-1 !min-h-0 text-[0.95rem]">
           {shown ? "Esconder" : "Mostrar"}
         </button>
       </div>
