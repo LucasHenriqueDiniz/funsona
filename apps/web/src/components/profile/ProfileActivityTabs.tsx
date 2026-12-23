@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import AchievementBadges from "@/components/profile/AchievementBadges";
 import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
-import { publicCount } from "@/lib/public-count";
+import Poster from "@/components/quiz/Poster";
+import Icon from "@/components/ui/Icon";
 
 export type ProfileQuiz = {
   id: string;
   slug: string;
   title: string;
   description?: string;
-  cover_url?: string;
+  cover_url?: string | null;
   type: string;
   status?: string;
   likes_count: number;
@@ -33,168 +34,80 @@ const tabs = [
 export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false }: Props) {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
 
-  const renderQuizCard = (quiz: ProfileQuiz, isOwn = false) => {
-    const problems = quiz.problems ?? [];
-    const isHot = quiz.likes_count > 50 || quiz.attempts_count > 100;
-
-    return (
-      <article
-        key={quiz.id}
-        className="group relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-400/40 hover:shadow-2xl hover:shadow-brand-500/10"
-      >
-        <a href={`/quiz/${quiz.slug}`} className="block">
-          <div className="relative aspect-[4/3] overflow-hidden">
-            {quiz.cover_url ? (
-              <img
-                src={quiz.cover_url}
-                alt={quiz.title}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                loading="lazy"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-600 via-brand-700 to-accent-600">
-                <span className="text-5xl">🎯</span>
-              </div>
-            )}
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-500/15 via-transparent to-accent-500/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-
-            <div className="absolute left-3 top-3 flex gap-2">
-              <span className="rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md">
-                {quiz.type === "TRIVIA" ? "🧠 Trivia" : "✨ Personalidade"}
-              </span>
-              {isHot && (
-                <span className="flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-xs font-black text-white shadow-lg shadow-amber-500/35">
-                  🔥 HOT
-                </span>
-              )}
-            </div>
-
-            {publicCount(quiz.attempts_count) !== null && (
-              <div className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-                {quiz.attempts_count.toLocaleString()} jogadas
-              </div>
-            )}
-          </div>
-
-          <div className="p-5">
-            <h3 className="mb-1.5 line-clamp-1 font-extrabold text-[var(--color-text-primary)] transition-colors group-hover:text-brand-500">
-              {quiz.title}
-            </h3>
-            {quiz.description && (
-              <p className="mb-4 line-clamp-2 text-sm text-[var(--color-text-secondary)]">{quiz.description}</p>
-            )}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-xs font-semibold text-[var(--color-text-muted)]">
-                {publicCount(quiz.attempts_count) !== null && <span>{quiz.attempts_count} plays</span>}
-                {publicCount(quiz.likes_count) !== null && <span>{quiz.likes_count} likes</span>}
-              </div>
-              <span className="rounded-full bg-brand-500/10 px-2.5 py-1 text-xs font-bold text-brand-500">Jogar</span>
-            </div>
-          </div>
-        </a>
-        {isOwn && problems.length > 0 && (
-          <div className="border-t border-[var(--color-border)] px-5 py-3 text-sm">
-            <p className="font-black text-amber-700 dark:text-amber-400">Precisa de correção</p>
-            <ul className="mt-1 text-[var(--color-text-secondary)]">
-              {problems.slice(0, 2).map((problem) => (
-                <li key={problem}>{problem}</li>
-              ))}
-              {problems.length > 2 && <li>E mais {problems.length - 2}.</li>}
-            </ul>
-          </div>
-        )}
-        {isOwn && (
-          <div className="flex justify-end gap-1 border-t border-[var(--color-border)] px-5 py-3">
-            {quiz.status === "PUBLISHED" && (
-              <a
-                href={`/quiz/${quiz.slug}/edit`}
-                aria-label={`Editar o quiz ${quiz.title}`}
-                className="rounded-lg px-3 py-2 text-xs font-bold text-brand-500 transition hover:bg-brand-500/10"
-              >
-                Editar
-              </a>
-            )}
-            <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
-          </div>
-        )}
-      </article>
-    );
-  };
+  const counts = { created: createdQuizzes.length, played: playedQuizzes.length, achievements: null };
 
   return (
-    <section className="mt-10">
-      <div className="sticky top-24 z-10 mb-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-1.5 shadow-sm backdrop-blur-xl">
-        <div className="grid gap-1 sm:grid-cols-3">
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-xl px-4 py-3 text-sm font-black transition ${active ? "bg-brand-600 text-white shadow-lg shadow-brand-500/25" : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"}`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+    <section className="px-4 pb-20 pt-10 sm:px-6 lg:px-10">
+      <div className="tabs no-bar">
+        {tabs.map((tab) => (
+          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} aria-current={activeTab === tab.id ? "true" : undefined}>
+            {tab.label}
+            {counts[tab.id] !== null && <span className="opacity-75">{counts[tab.id]}</span>}
+          </button>
+        ))}
       </div>
+      <h2 className="sr-only">{tabs.find((tab) => tab.id === activeTab)?.label}</h2>
 
-      {activeTab === "created" && (
-        <div>
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-black tracking-tight text-[var(--color-text-primary)]">Quizzes criados</h2>
-            <span className="text-sm font-semibold text-[var(--color-text-muted)]">{createdQuizzes.length} total</span>
-          </div>
-
-          {createdQuizzes.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {createdQuizzes.map((quiz) => (
-                renderQuizCard(quiz, isOwnProfile)
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-16 text-center">
-              <p className="text-lg font-black text-[var(--color-text-primary)]">Nenhum quiz ainda</p>
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">Ainda não há quizzes criados aqui.</p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {activeTab === "played" && (
-        <div>
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-black tracking-tight text-[var(--color-text-primary)]">Quizzes jogados</h2>
-            <span className="text-sm font-semibold text-[var(--color-text-muted)]">{playedQuizzes.length} total</span>
-          </div>
-
-          {playedQuizzes.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {playedQuizzes.map((quiz) => (
-                renderQuizCard(quiz)
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-16 text-center">
-              <p className="text-lg font-black text-[var(--color-text-primary)]">Sem jogos ainda</p>
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">Os quizzes jogados vao aparecer aqui.</p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {activeTab === "achievements" && (
-        <div>
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-xl font-black tracking-tight text-[var(--color-text-primary)]">Conquistas</h2>
-          </div>
+      <div className="mt-6">
+        {activeTab === "achievements" ? (
           <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
+        ) : (
+          <QuizList quizzes={activeTab === "created" ? createdQuizzes : playedQuizzes} own={activeTab === "created" && isOwnProfile}>
+            {activeTab === "created" ? (
+              <Empty title="Nenhum quiz ainda" text="Ainda não há quizzes criados aqui." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
+            ) : (
+              <Empty title="Sem jogos ainda" text="Os quizzes jogados vão aparecer aqui." href={isOwnProfile ? "/explore" : undefined} action="Explorar quizzes" />
+            )}
+          </QuizList>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Empty({ title, text, href, action }: { title: string; text: string; href?: string; action: string }) {
+  return (
+    <div className="py-10">
+      <p className="title text-[clamp(2.6rem,8vw,4.5rem)]">{title}</p>
+      <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{text}</p>
+      {href && <a href={href} className="btn btn-play mt-5">{action}</a>}
+    </div>
+  );
+}
+
+function QuizList({ quizzes, own, children }: { quizzes: ProfileQuiz[]; own: boolean; children: ReactNode }) {
+  if (quizzes.length === 0) return children;
+  return (
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
+      {quizzes.map((quiz) => (
+        <div key={quiz.id}>
+          <Poster quiz={quiz} about />
+          {own && <OwnQuiz quiz={quiz} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OwnQuiz({ quiz }: { quiz: ProfileQuiz }) {
+  const problems = quiz.problems ?? [];
+  return (
+    <>
+      {problems.length > 0 && (
+        <div className="note mt-2 !block">
+          <p className="font-bold text-[var(--color-earned)]">Precisa de correção</p>
+          <ul className="text-[var(--color-text-secondary)]">
+            {problems.slice(0, 2).map((problem) => <li key={problem}>{problem}</li>)}
+            {problems.length > 2 && <li>E mais {problems.length - 2}.</li>}
+          </ul>
         </div>
       )}
-    </section>
+      <div className="flex flex-wrap">
+        {quiz.status === "PUBLISHED" && (
+          <a href={`/quiz/${quiz.slug}/edit`} aria-label={`Editar o quiz ${quiz.title}`} className="act"><Icon name="edit" />Editar</a>
+        )}
+        <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
+      </div>
+    </>
   );
 }

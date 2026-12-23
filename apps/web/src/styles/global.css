@@ -162,57 +162,103 @@ h6 {
   background: rgb(122 92 255 / 0.5);
 }
 
-/* ── Guide articles ─────────────────────────────────────────────────────── */
-/* Guides are Markdown rendered into this container. They used to carry the
-   `prose` classes, but @tailwindcss/typography is not installed, so headings
-   rendered at body size with no spacing and tables had no borders. */
-.guide-body > * + * {
-  margin-top: 1.25rem;
+/* ── Long texts ─────────────────────────────────────────────────────────── */
+/* Guides, which are Markdown, and the terms and the privacy policy. */
+.article-text {
+  max-width: 46rem;
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
-.guide-body p,
-.guide-body li {
-  line-height: 1.75;
+.article-text > * + * {
+  margin-top: 1.15rem;
 }
-.guide-body h2 {
+.article-text h2 {
   margin-top: 2.75rem;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  font-weight: 800;
   color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-.guide-body strong,
-.guide-body th {
-  font-weight: 700;
+.article-text h3 {
+  margin-top: 1.9rem;
   color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 750;
 }
-.guide-body a {
-  color: var(--color-brand-600);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-[data-theme="dark"] .guide-body a {
-  color: var(--color-brand-300);
-}
-.guide-body ul {
+.article-text ul,
+.article-text ol {
+  padding-left: 1.4rem;
   list-style: disc;
-  padding-left: 1.5rem;
 }
-.guide-body li + li {
+.article-text ol {
+  list-style: decimal;
+}
+.article-text li + li {
   margin-top: 0.5rem;
 }
-.guide-body table {
+.article-text li::marker {
+  color: var(--tint);
+}
+.article-text strong,
+.article-text th {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+.article-text a {
+  color: var(--tint);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.article-text a:hover {
+  color: var(--tint-strong);
+}
+.article-text table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
-.guide-body th,
-.guide-body td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--color-border);
+.article-text th,
+.article-text td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.9rem 0.65rem 0;
   text-align: left;
   vertical-align: top;
+}
+.legal {
+  display: grid;
+  gap: 1.75rem 4rem;
+  padding: 7rem 1rem 5rem;
+}
+.legal h1 {
+  font-size: clamp(3.6rem, 8vw, 7rem);
+}
+.legal-date {
+  color: var(--color-text-muted);
+}
+@media (width >= 40rem) {
+  .legal {
+    padding-inline: 1.5rem;
+  }
+}
+@media (width >= 64rem) {
+  .legal {
+    grid-template-columns: 1fr 1.5fr;
+    padding: 9rem 2.5rem 7rem;
+  }
+  .legal h1 {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
 }
 
 /* ── Words ──────────────────────────────────────────────────────────────── */
@@ -265,6 +311,14 @@ h6 {
 }
 .btn-quiet:hover:not(:disabled) {
   background: var(--line);
+}
+/* For what cannot be undone. */
+.btn-bad {
+  background: oklch(0.72 0.17 15);
+  color: oklch(0.2 0.06 15);
+}
+.btn-bad:hover:not(:disabled) {
+  background: oklch(0.79 0.14 15);
 }
 .act {
   display: inline-flex;
@@ -332,6 +386,37 @@ h6 {
   }
   to {
     transform: translate(0, 0);
+  }
+}
+
+/* The top of a page: its name over a place. */
+.scene-head {
+  position: relative;
+  display: grid;
+  min-height: min(70svh, 34rem);
+  align-items: end;
+  padding: 7rem 1rem 0;
+  isolation: isolate;
+}
+.scene-head > .scene {
+  z-index: -2;
+}
+.scene-head::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.72) 40%, oklch(0.155 0.035 var(--hue) / 0.25) 75%, oklch(0.155 0.035 var(--hue) / 0.55));
+  content: "";
+}
+@media (width >= 40rem) {
+  .scene-head {
+    padding-inline: 1.5rem;
+  }
+}
+@media (width >= 64rem) {
+  .scene-head {
+    min-height: min(76svh, 42rem);
+    padding: 9rem 2.5rem 0;
   }
 }
 
@@ -495,6 +580,85 @@ h6 {
   }
 }
 
+/* ── People and tabs ────────────────────────────────────────────────────── */
+.avatar {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  background: var(--box-hover);
+}
+span.avatar {
+  display: grid;
+  place-content: center;
+  color: var(--tint);
+}
+/* The capitals of the title face sit high in their line. */
+span.avatar > span {
+  translate: 0 0.04em;
+}
+.tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-radius: 1.1rem;
+  background: var(--box);
+  padding: 0.3rem;
+  scrollbar-width: none;
+}
+.tabs > * {
+  display: inline-flex;
+  min-height: 2.9rem;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.85rem;
+  padding-inline: 1.1rem;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  transition: background-color 0.16s, color 0.16s;
+}
+.tabs > *:hover {
+  background: var(--box-hover);
+  color: white;
+}
+.tabs > [aria-current],
+.tabs > [aria-selected="true"] {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+
+/* An achievement. The medal is metal once it is earned. */
+.feat {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 1.25rem;
+  background: var(--box);
+  padding: 0.9rem;
+}
+.feat-medal {
+  display: grid;
+  aspect-ratio: 1;
+  place-content: center;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: var(--ground);
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: grayscale(1) brightness(0.75);
+}
+.feat[data-earned] .feat-medal {
+  border-color: var(--color-earned);
+  background: oklch(0.4 0.09 80);
+  filter: none;
+}
+.feat:not([data-earned]) .title {
+  color: var(--color-text-secondary);
+}
+
 /* ── Forms ──────────────────────────────────────────────────────────────── */
 .field-head {
   display: flex;
@@ -543,6 +707,14 @@ h6 {
 fieldset:disabled .input {
   opacity: 0.55;
 }
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfd2ea' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9.5 12 16l6.5-6.5'/%3E%3C/svg%3E");
+  background-position: right 0.8rem center;
+  background-repeat: no-repeat;
+  background-size: 1.3rem;
+  padding-right: 2.6rem;
+}
 /* A browser paints what it fills in with a colour of its own. */
 .input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-text-primary);
@@ -569,6 +741,10 @@ fieldset:disabled .input {
 .note-bad {
   background: oklch(0.3 0.09 15);
   color: oklch(0.94 0.04 15);
+}
+.note-warn {
+  background: oklch(0.32 0.06 80);
+  color: oklch(0.94 0.05 85);
 }
 .note a {
   font-weight: 700;
@@ -604,6 +780,123 @@ fieldset:disabled .input {
   }
 }
 
+/* ── Quiz editor ────────────────────────────────────────────────────────── */
+/* A question is written where it will be read: in the box, with the letters of the answers. */
+.input-title {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  field-sizing: content;
+  resize: none;
+  border-radius: 0.6rem;
+  background: none;
+  padding: 0.35rem 0;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  outline: none;
+}
+.input-title::placeholder,
+.slot input::placeholder {
+  color: var(--color-text-muted);
+}
+.input-title:focus {
+  box-shadow: 0 3px 0 var(--tint);
+  border-radius: 0;
+}
+.slot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding: 0.3rem;
+}
+.slot:focus-within {
+  border-color: var(--tint);
+}
+.slot > input {
+  min-width: 0;
+  min-height: 2.9rem;
+  background: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  outline: none;
+}
+.slot-letter {
+  display: grid;
+  width: 2.9rem;
+  height: 2.9rem;
+  place-content: center;
+  border-radius: 0.65rem;
+  background: var(--ground);
+  color: var(--tint);
+  font-size: 1.7rem;
+}
+button.slot-letter:hover,
+.slot[data-correct] .slot-letter {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.slot-leads {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  padding: 0 0.4rem 0.4rem 0;
+  color: var(--color-text-secondary);
+}
+.slot-leads .input {
+  width: auto;
+  min-width: 12rem;
+  min-height: 2.75rem;
+  flex: 1;
+  padding-block: 0.4rem;
+  font-size: 1.05rem;
+}
+.pick {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.pick:hover {
+  border-color: oklch(0.5 0.08 var(--hue));
+}
+.pick:has(:checked) {
+  border-color: var(--tint);
+  background: var(--box-hover);
+}
+.pick:has(:checked) .title {
+  color: var(--tint);
+}
+.pick:has(:focus-visible) {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.pick:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.editor-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(to top, var(--page) 60%, transparent);
+  padding: 2rem max(1rem, (100vw - 72rem) / 2 + 1.5rem) max(1rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.editor-bar .btn {
+  pointer-events: auto;
+}
+
 /* ── Posters ────────────────────────────────────────────────────────────── */
 .poster {
   position: relative;
@@ -631,7 +924,7 @@ fieldset:disabled .input {
   background: linear-gradient(transparent 20%, oklch(0.13 0.04 var(--hue) / 0.62) 55%, oklch(0.13 0.04 var(--hue) / 0.95));
   content: "";
 }
-.poster img {
+.poster-link > img {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -639,6 +932,20 @@ fieldset:disabled .input {
   height: 100%;
   object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Who may come out at the end, looking over the title. */
+.poster-cast {
+  display: flex;
+  margin-bottom: 0.55rem;
+}
+.poster-cast img {
+  width: clamp(2rem, 15cqw, 3.5rem);
+  aspect-ratio: 1;
+  margin-right: -0.55rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px oklch(0.13 0.04 var(--hue));
+  transition: margin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .poster-title {
   font-family: var(--font-display);
@@ -694,8 +1001,11 @@ fieldset:disabled .input {
   font-weight: 800;
 }
 @media (hover: hover) {
-  .poster:hover img {
+  .poster:hover .poster-link > img {
     transform: scale(1.07);
+  }
+  .poster-link:hover .poster-cast img {
+    margin-right: -0.1rem;
   }
   .poster-link:hover .poster-about,
   .poster-link:focus-visible .poster-about {

@@ -22,7 +22,7 @@ const achievementText: Record<string, Record<Locale, AchievementText>> = {
     es: { name: "Fan de Quizzes", description: "Completa 50 quizzes." },
   },
   quizzes_100: {
-    pt: { name: "Lendario", description: "Complete 100 quizzes." },
+    pt: { name: "Lendário", description: "Complete 100 quizzes." },
     en: { name: "Legendary", description: "Complete 100 quizzes." },
     es: { name: "Legendario", description: "Completa 100 quizzes." },
   },

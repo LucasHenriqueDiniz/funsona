@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FormError } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
 // target_type and target arrive as separate columns, so neither narrows the other
@@ -68,60 +69,53 @@ export default function ModerationQueue() {
     setActing(null);
   }
 
-  if (loading) return <p className="text-[var(--color-text-muted)]">Carregando…</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
-  if (reports.length === 0) return <p className="text-[var(--color-text-muted)]">Nenhuma denúncia pendente.</p>;
+  if (loading) {
+    return (
+      <div className="space-y-9" role="status" aria-label="Carregando…">
+        <span className="bone block h-36 rounded-[1.25rem]" />
+        <span className="bone block h-36 rounded-[1.25rem]" />
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div className="space-y-4">
+        <FormError>{error}</FormError>
+        <button type="button" onClick={fetchReports} className="btn btn-quiet">Tentar de novo</button>
+      </div>
+    );
+  }
+  if (reports.length === 0) return <p className="text-xl text-[var(--color-text-secondary)]">Nenhuma denúncia pendente.</p>;
 
   return (
-    <div className="space-y-4">
+    <ul className="space-y-10">
       {reports.map((report) => (
-        <div
-          key={report.id}
-          className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-5"
-        >
-          <div className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-            <span>{report.target_type === "comment" ? "Comentário" : "Quiz"}</span>
-            <span>{new Date(report.created_at).toLocaleString("pt-BR")}</span>
-          </div>
-          <p className="mb-2 font-medium text-[var(--color-text-primary)]">
+        <li key={report.id} className="speech px-5 pb-5 pt-8">
+          <p className="speech-name">{report.target_type === "comment" ? "Comentário" : "Quiz"}</p>
+          <p className="whitespace-pre-wrap break-words text-xl font-medium leading-snug">
             {report.target_type === "comment" ? (
               report.target?.content || "(conteúdo não encontrado)"
             ) : report.target?.status === "PUBLISHED" ? (
-              <a href={`/quiz/${report.target.slug}`} target="_blank" className="underline hover:text-brand-500">
-                {report.target.title}
-              </a>
+              <a href={`/quiz/${report.target.slug}`} target="_blank" className="link">{report.target.title}</a>
             ) : report.target ? (
               `${report.target.title} (fora do ar)`
             ) : (
               "(quiz não encontrado)"
             )}
           </p>
-          {report.reason && (
-            <p className="mb-3 text-sm text-[var(--color-text-secondary)]">Motivo: {report.reason}</p>
-          )}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => act(report, "hide")}
-              disabled={acting !== null}
-              className="rounded-lg bg-red-500/10 px-4 py-2 text-sm font-bold text-red-500 transition hover:bg-red-500/20 disabled:opacity-50"
-            >
+          {report.reason && <p className="mt-2 text-[var(--color-text-secondary)]">Motivo: {report.reason}</p>}
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <button type="button" onClick={() => act(report, "hide")} disabled={acting !== null} className="btn btn-bad">
               {acting?.id === report.id && acting.action === "hide" ? "Ocultando…" : "Ocultar"}
             </button>
-            <button
-              onClick={() => act(report, "dismiss")}
-              disabled={acting !== null}
-              className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-bold text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
-            >
+            <button type="button" onClick={() => act(report, "dismiss")} disabled={acting !== null} className="btn btn-quiet">
               {acting?.id === report.id && acting.action === "dismiss" ? "Descartando…" : "Descartar denúncia"}
             </button>
+            <time dateTime={report.created_at} className="text-[var(--color-text-muted)] sm:ml-auto">{new Date(report.created_at).toLocaleString("pt-BR")}</time>
           </div>
-          {failedId === report.id && (
-            <p role="alert" className="mt-3 text-sm text-red-500">
-              Não deu certo. Recarregue a página e tente de novo.
-            </p>
-          )}
-        </div>
+          {failedId === report.id && <div className="mt-4"><FormError>Não deu certo. Recarregue a página e tente de novo.</FormError></div>}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

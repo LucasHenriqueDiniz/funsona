@@ -24,3 +24,14 @@ export const SCENES = {
   /** A map, a sword and candles on a table. */
   table: cover("que-arma-voce-tem-descubra-sua-arma-interior", "b93299dbce"),
 } as const;
+
+const GUIDE_SCENES: Record<string, string> = {
+  "como-funciona-a-pontuacao-dos-quizzes": SCENES.table,
+  "as-contas-por-tras-de-um-resultado": SCENES.castle,
+  "como-criar-um-bom-quiz-de-personalidade": SCENES.tower,
+  "categorias-de-quiz-mais-populares-explicadas": SCENES.islands,
+  "personagem-rival-ou-par": SCENES.village,
+  "testes-de-relacionamento-o-que-medem": SCENES.room,
+};
+
+export const guideScene = (slug: string) => GUIDE_SCENES[slug] ?? SCENES.library;

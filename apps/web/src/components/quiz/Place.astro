@@ -1,0 +1,50 @@
+---
+import Scene from "./Scene.astro";
+import { coverHue } from "@/lib/picture";
+
+// One screen that is a single message over a place: not found, off sale, out of reach.
+interface Props {
+  cover: string;
+}
+
+const { cover } = Astro.props;
+---
+
+<section class="lone tinted" style={`--hue:${coverHue(cover)}`}>
+  <Scene cover={cover} eager />
+  <div class="lone-shade"></div>
+  <div class="lone-words"><slot /></div>
+</section>
+
+<style>
+  .lone {
+    position: relative;
+    display: grid;
+    min-height: min(100svh, 58rem);
+    align-items: end;
+    padding: 7rem 1rem 2.5rem;
+    isolation: isolate;
+  }
+  .lone :global(.scene) {
+    z-index: -2;
+  }
+  .lone-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.75) 40%, oklch(0.155 0.035 var(--hue) / 0.15) 78%, oklch(0.155 0.035 var(--hue) / 0.55));
+  }
+  .lone-words {
+    max-width: 58rem;
+  }
+  @media (width >= 40rem) {
+    .lone {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .lone {
+      padding: 9rem 2.5rem 4rem;
+    }
+  }
+</style>

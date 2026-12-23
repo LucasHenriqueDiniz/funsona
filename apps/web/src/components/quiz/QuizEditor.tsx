@@ -1,14 +1,22 @@
-import { useRef, useState, type ComponentProps } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CreateQuizSchema, type QuizType, type CreateQuiz } from "@funsona/shared";
+import { Field, FormError, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import Icon from "@/components/ui/Icon";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { apiFetch } from "@/lib/auth-fetch";
 import { editableContent, type Outcome, type Question, type SavedQuiz } from "@/lib/editable-quiz";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
+import { SCENES } from "@/lib/scenes";
+import type { QuizPayload } from "./play/quiz-content";
+import Poster from "./Poster";
 
 /** How many missing things the page lists at once. */
 const PROBLEMS_SHOWN = 5;
+
+const TYPES: { value: QuizType; name: string; text: string }[] = [
+  { value: "TRIVIA", name: "Trivia", text: "respostas certas/erradas" },
+  { value: "PERSONALITY", name: "Personalidade", text: "resultados por perfil" },
+];
 
 /** The id of the field that a schema path points to, such as content.questions.0.text. */
 const fieldId = (...path: (string | number)[]) => path.join("-");
@@ -169,10 +177,10 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
   }
 
   const tabs = [
-    { id: "basic" as const, label: "📋 Básico", icon: "📝" },
+    { id: "basic" as const, label: "Básico", count: null },
     // Before the questions, because each option leads to one of them.
-    { id: "results" as const, label: `🏆 Resultados (${outcomes.length})`, icon: "🏆" },
-    { id: "questions" as const, label: `❓ Perguntas (${questions.length})`, icon: "❓" },
+    { id: "results" as const, label: "Resultados", count: outcomes.length },
+    { id: "questions" as const, label: "Perguntas", count: questions.length },
   ].filter((tab) => tab.id === "basic" || (!contentLocked && (tab.id !== "results" || quizType === "PERSONALITY")));
 
   return (
@@ -181,300 +189,258 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
       onSubmit={handleSubmit}
       onKeyDown={(e) => {
         // Enter in a text field would publish a quiz that is still being written.
-        if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();
+        if (e.key === "Enter" && (e.target instanceof HTMLInputElement || (e.target as HTMLElement).hasAttribute("data-line"))) e.preventDefault();
       }}
       noValidate
-      className="space-y-8 pb-24"
+      className="pb-28"
     >
-      {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-500 font-medium flex items-center gap-3">
-          <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-          {error}
-        </div>
-      )}
+      <div className="space-y-4 pb-6 empty:hidden">
+        <FormError>{error}</FormError>
 
-      {problems.length > 0 && (
-        <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title"
-          className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-[var(--color-text-primary)] outline-none">
-          <p id="quiz-problems-title" className="font-bold">
-            {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+        {problems.length > 0 && (
+          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block outline-none">
+            <p id="quiz-problems-title" className="font-bold">
+              {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+            </p>
+            <ul>
+              {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
+                <li key={problem.message}>
+                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4 hover:text-white">{problem.message}</button>
+                </li>
+              ))}
+            </ul>
+            {problems.length > PROBLEMS_SHOWN && <p>E mais {problems.length - PROBLEMS_SHOWN} depois destes.</p>}
+          </div>
+        )}
+
+        {leavesListings && (
+          <p className="note note-warn">
+            Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua
+            funcionando.
           </p>
-          <ul className="mt-1 text-sm font-medium">
-            {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
-              <li key={problem.message}>
-                <button type="button" onClick={() => goToField(problem.path)}
-                  className="py-1.5 text-left underline decoration-amber-500/60 underline-offset-4 transition hover:decoration-amber-500">
-                  {problem.message}
-                </button>
-              </li>
-            ))}
-          </ul>
-          {problems.length > PROBLEMS_SHOWN && (
-            <p className="mt-1.5 text-sm font-medium text-[var(--color-text-muted)]">E mais {problems.length - PROBLEMS_SHOWN} depois destes.</p>
-          )}
-        </div>
-      )}
+        )}
+        {contentLocked && (
+          <p className="note">
+            As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.
+          </p>
+        )}
+      </div>
 
-      {leavesListings && (
-        <p className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-sm font-medium text-[var(--color-text-primary)]">
-          Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua
-          funcionando.
-        </p>
-      )}
-      {contentLocked && (
-        <p className="p-4 sm:p-5 border border-[var(--color-border)] rounded-2xl text-sm font-medium text-[var(--color-text-secondary)]">
-          As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.
-        </p>
-      )}
-
-      {/* Tab bar */}
-      <div className="sticky top-24 z-20 flex gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-1.5 shadow-lg shadow-slate-950/5 backdrop-blur">
+      <div className="tabs no-bar sticky top-20 z-20 shadow-[0_0.5rem_1.5rem_var(--page)]">
         {tabs.map((tab) => (
-          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-200 ${
-              activeTab === tab.id
-                ? "bg-brand-600 text-white shadow-lg shadow-brand-500/25"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
-            }`}>
+          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} aria-current={activeTab === tab.id ? "true" : undefined}>
             {tab.label}
+            {tab.count !== null && <span className="opacity-75">{tab.count}</span>}
           </button>
         ))}
       </div>
 
-      {/* Basic Info */}
       {activeTab === "basic" && (
-        <div className="rounded-3xl border border-[var(--color-border)] p-6 sm:p-8 space-y-6 shadow-xl shadow-slate-950/5"
-          style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">📝</div>
-            <h2 className="text-xl font-black text-[var(--color-text-primary)]">Informações do Quiz</h2>
-          </div>
+        <div className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+          <div className="space-y-6">
+            <h2 className="title text-[2.6rem]">Informações do Quiz</h2>
 
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Título *</label>
-            <input id={fieldId("title")} type="text" required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-              placeholder="Ex: Quem você seria em Game of Thrones?" />
-          </div>
+            <Field id={fieldId("title")} label="Título *" type="text" required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex: Quem você seria em Game of Thrones?" />
 
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Descrição</label>
-            <textarea maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-24 resize-none"
-              placeholder="Descreva seu quiz em poucas palavras..." />
-          </div>
+            <fieldset disabled={contentLocked}>
+              <legend className="mb-1.5 font-bold">Tipo de Quiz</legend>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {TYPES.map((type) => (
+                  <label key={type.value} className="pick">
+                    <input type="radio" name="quiz-type" value={type.value} checked={quizType === type.value} onChange={() => setQuizType(type.value)} className="sr-only" />
+                    <span className="title text-[1.9rem]">{type.name}</span>
+                    <span>{type.text}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">
-              Contexto do quiz <span className="font-normal text-[var(--color-text-muted)]">(recomendado)</span>
-            </label>
-            <textarea maxLength={2000} value={introContext} onChange={(e) => setIntroContext(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-32 resize-none"
-              placeholder="Conte o que inspirou este quiz, o que ele revela, ou por que vale a pena jogar. Esse texto aparece na página do quiz e ajuda as pessoas a entenderem do que se trata antes de jogar." />
-            <p className="mt-1.5 text-xs font-medium text-[var(--color-text-muted)]">
-              {introContext.trim() ? introContext.trim().split(/\s+/).length : 0} palavras — quizzes com mais contexto original tendem a ser descobertos com mais facilidade.
+            <TextField label="Descrição" maxLength={1000} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descreva seu quiz em poucas palavras..." />
+
+            <TextField
+              label="Contexto do quiz"
+              aside="(recomendado)"
+              hint={`${introContext.trim() ? introContext.trim().split(/\s+/).length : 0} palavras. Quizzes com mais contexto original tendem a ser descobertos com mais facilidade.`}
+              maxLength={2000}
+              rows={5}
+              value={introContext}
+              onChange={(e) => setIntroContext(e.target.value)}
+              placeholder="Conte o que inspirou este quiz, o que ele revela, ou por que vale a pena jogar. Esse texto aparece na página do quiz e ajuda as pessoas a entenderem do que se trata antes de jogar."
+            />
+
+            <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} onUploading={setUploading} disabled={uploading} currentUrl={coverUrl} />
+
+            <Field label="Tags" type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="tv, series, got (separadas por vírgula)" />
+
+            <p className="text-[var(--color-text-muted)]">
+              Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.
             </p>
           </div>
 
-          <p className="text-xs font-medium text-[var(--color-text-muted)]">
-            Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.
-          </p>
-
-          <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} onUploading={setUploading} disabled={uploading} currentUrl={coverUrl} />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Tipo de Quiz</label>
-              <select value={quizType} disabled={contentLocked} onChange={(e) => setQuizType(e.target.value as QuizType)}
-                className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium appearance-none">
-                <option value="TRIVIA">🧠 Trivia (respostas certas/erradas)</option>
-                <option value="PERSONALITY">✨ Personalidade (resultados por perfil)</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Tags</label>
-              <input type="text" value={tags} onChange={(e) => setTags(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-                placeholder="tv, series, got (separadas por vírgula)" />
+          {/* The poster people will see in the lists, as it is being written. */}
+          <div className="hidden lg:block" aria-hidden="true" inert>
+            <div className="sticky top-40">
+              <Poster
+                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: quizData.content as QuizPayload["content"] }}
+              />
             </div>
           </div>
         </div>
       )}
 
-      {/* Questions */}
       {activeTab === "questions" && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">❓</div>
-              <h2 className="text-xl font-black text-[var(--color-text-primary)]">Perguntas</h2>
-            </div>
-            <button type="button" onClick={addQuestion}
-              className="px-5 py-2.5 bg-brand-600 text-white rounded-xl hover:bg-brand-700 transition font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center gap-2 hover:-translate-y-0.5">
-              <span>+</span> Adicionar pergunta
-            </button>
-          </div>
+        <div className="mt-7">
+          <h2 className="title text-[2.6rem]">Perguntas</h2>
+          {quizType === "TRIVIA" && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">Toque na letra da resposta certa.</p>}
 
           {quizType === "PERSONALITY" && outcomes.length === 0 && (
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5 text-sm font-medium text-[var(--color-text-secondary)]">
+            <div className="note mt-4 flex-wrap items-center justify-between">
               <p>Comece pelos resultados. Depois, escolha aqui a qual deles cada opção leva.</p>
-              <button type="button" onClick={() => setActiveTab("results")} className="mt-2 font-bold text-brand-500 hover:text-brand-600 transition">
-                Criar resultados
-              </button>
+              <button type="button" onClick={() => setActiveTab("results")} className="link min-h-11">Criar resultados</button>
             </div>
           )}
 
-          {questions.map((question, qIndex) => (
-            <div key={question.id} className="rounded-3xl border border-[var(--color-border)] overflow-hidden shadow-lg shadow-slate-950/5"
-              style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-              <div className="p-6 sm:p-8 space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-brand-500 uppercase tracking-wider">Pergunta {qIndex + 1}</span>
+          <ol className="mt-9 space-y-10">
+            {questions.map((question, qIndex) => (
+              <li key={question.id} className="speech px-4 pb-4 pt-7 sm:px-7 sm:pb-6">
+                <span className="speech-name">Pergunta {qIndex + 1}</span>
+                <div className="flex items-start gap-2">
+                  <textarea
+                    id={fieldId("content", "questions", qIndex, "text")}
+                    data-line
+                    required
+                    rows={1}
+                    aria-label={`Pergunta ${qIndex + 1}`}
+                    value={question.text}
+                    onChange={(e) => updateQuestion(qIndex, e.target.value.replace(/\n/g, " "))}
+                    className="input-title title"
+                    placeholder="Digite a pergunta..."
+                  />
                   {questions.length > 1 && (
-                    <button type="button" onClick={() => removeQuestion(qIndex)}
-                      className="text-red-500 hover:text-red-600 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition text-sm font-semibold">
-                      🗑️ Remover
-                    </button>
+                    <button type="button" onClick={() => removeQuestion(qIndex)} aria-label={`Remover pergunta ${qIndex + 1}`} title="Remover" className="act shrink-0 !px-3"><Icon name="trash" /></button>
                   )}
                 </div>
 
-                <input id={fieldId("content", "questions", qIndex, "text")} type="text" required value={question.text} onChange={(e) => updateQuestion(qIndex, e.target.value)}
-                  className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-bold text-lg"
-                  placeholder="Digite a pergunta..." />
-
-                <div className="space-y-3">
-                  <span className="text-sm font-bold text-[var(--color-text-secondary)]">Opções de resposta</span>
-                  {question.options.map((option, oIndex) => (
-                    <div key={option.id} className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        {quizType === "TRIVIA" && (
-                          <button id={fieldId("content", "questions", qIndex, "options", oIndex, "is_correct")} type="button" onClick={() => setCorrectOption(qIndex, oIndex)}
-                            className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition ${
-                              option.is_correct
-                                ? "bg-green-500 text-white shadow-lg shadow-green-500/25"
-                                : "bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] hover:bg-green-500/20 hover:text-green-500 border border-[var(--color-border)]"
-                            }`}
-                            title="Marcar como correta">
-                            {option.is_correct ? (
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
-                            ) : (
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" strokeWidth="2"/></svg>
-                            )}
+                <p className="mb-2 mt-4 text-[var(--color-text-muted)]">Opções de resposta</p>
+                <ul className="space-y-2.5">
+                  {question.options.map((option, oIndex) => {
+                    const letter = String.fromCharCode(65 + oIndex);
+                    return (
+                      <li key={option.id} className="slot" data-correct={quizType === "TRIVIA" && option.is_correct ? "" : undefined}>
+                        {quizType === "TRIVIA" ? (
+                          <button
+                            id={fieldId("content", "questions", qIndex, "options", oIndex, "is_correct")}
+                            type="button"
+                            onClick={() => setCorrectOption(qIndex, oIndex)}
+                            aria-pressed={Boolean(option.is_correct)}
+                            aria-label={`Marcar a opção ${oIndex + 1} como correta`}
+                            title="Marcar como correta"
+                            className="slot-letter title"
+                          >
+                            {option.is_correct ? <Icon name="check" className="h-6 w-6" /> : letter}
                           </button>
+                        ) : (
+                          <span aria-hidden="true" className="slot-letter title">{letter}</span>
                         )}
-                        <input id={fieldId("content", "questions", qIndex, "options", oIndex, "text")} type="text" required value={option.text} onChange={(e) => updateOption(qIndex, oIndex, e.target.value)}
-                          className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-                          placeholder={`Opção ${oIndex + 1}`} />
+                        <input
+                          id={fieldId("content", "questions", qIndex, "options", oIndex, "text")}
+                          type="text"
+                          required
+                          aria-label={`Pergunta ${qIndex + 1}, opção ${oIndex + 1}`}
+                          value={option.text}
+                          onChange={(e) => updateOption(qIndex, oIndex, e.target.value)}
+                          placeholder={`Opção ${oIndex + 1}`}
+                        />
                         {question.options.length > 2 && (
-                          <button type="button" onClick={() => removeOption(qIndex, oIndex)} aria-label={`Remover opção ${oIndex + 1}`}
-                            className="text-[var(--color-text-muted)] hover:text-red-500 hover:bg-red-500/10 p-2 rounded-lg transition">
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
-                          </button>
+                          <button type="button" onClick={() => removeOption(qIndex, oIndex)} aria-label={`Remover opção ${oIndex + 1}`} className="act !px-3"><Icon name="close" /></button>
                         )}
-                      </div>
-                      {quizType === "PERSONALITY" && outcomes.length > 0 && (
-                        <label className="flex items-center gap-3 pb-2 pl-4 text-sm font-medium text-[var(--color-text-secondary)]">
-                          <span className="flex-shrink-0">Leva ao resultado</span>
-                          <select id={fieldId("content", "questions", qIndex, "options", oIndex, "outcome_key")}
-                            aria-label={`Opção ${oIndex + 1} leva ao resultado`}
-                            value={option.outcome_key ?? ""} onChange={(e) => setOptionOutcome(qIndex, oIndex, e.target.value)}
-                            className="min-w-0 flex-1 px-3 py-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-bold">
-                            <option value="">Escolha…</option>
-                            {outcomes.map((outcome, index) => (
-                              <option key={outcome.key} value={outcome.key}>{outcome.title.trim() || `Resultado ${index + 1} (sem título)`}</option>
-                            ))}
-                          </select>
-                        </label>
-                      )}
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => addOption(qIndex)}
-                    className="text-sm font-bold text-brand-500 hover:text-brand-600 transition flex items-center gap-1.5 mt-2">
-                    <span>+</span> Adicionar opção
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
+                        {quizType === "PERSONALITY" && outcomes.length > 0 && (
+                          <label className="slot-leads">
+                            <span>Leva ao resultado</span>
+                            <select
+                              id={fieldId("content", "questions", qIndex, "options", oIndex, "outcome_key")}
+                              aria-label={`Opção ${oIndex + 1} leva ao resultado`}
+                              value={option.outcome_key ?? ""}
+                              onChange={(e) => setOptionOutcome(qIndex, oIndex, e.target.value)}
+                              className="input"
+                            >
+                              <option value="">Escolha…</option>
+                              {outcomes.map((outcome, index) => (
+                                <option key={outcome.key} value={outcome.key}>{outcome.title.trim() || `Resultado ${index + 1} (sem título)`}</option>
+                              ))}
+                            </select>
+                          </label>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                <button type="button" onClick={() => addOption(qIndex)} className="act -ml-3 mt-2"><Icon name="plus" />Adicionar opção</button>
+              </li>
+            ))}
+          </ol>
 
-          <button type="button" onClick={addQuestion}
-            className="w-full py-4 rounded-3xl border-2 border-dashed border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-brand-500 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-500/5 transition font-bold flex items-center justify-center gap-2">
-            <span className="text-xl">+</span> Adicionar nova pergunta
-          </button>
+          <button type="button" onClick={addQuestion} className="btn btn-quiet mt-6 w-full"><Icon name="plus" />Adicionar pergunta</button>
         </div>
       )}
 
-      {/* Outcomes */}
       {activeTab === "results" && quizType === "PERSONALITY" && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">🏆</div>
-              <h2 className="text-xl font-black text-[var(--color-text-primary)]">Resultados</h2>
-            </div>
-            <button id={fieldId("content", "outcomes")} type="button" onClick={addOutcome}
-              className="px-5 py-2.5 bg-brand-600 text-white rounded-xl hover:bg-brand-700 transition font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center gap-2">
-              <span>+</span> Adicionar resultado
-            </button>
-          </div>
-
-          {outcomes.map((outcome, index) => (
-            <div key={outcome.key} className="rounded-3xl border border-[var(--color-border)] overflow-hidden shadow-lg shadow-slate-950/5"
-              style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-              <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-brand-500 uppercase tracking-wider">Resultado {index + 1}</span>
-                  <button type="button" onClick={() => removeOutcome(index)}
-                    className="text-red-500 hover:text-red-600 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition text-sm font-semibold">
-                    🗑️ Remover
-                  </button>
-                </div>
-                <input id={fieldId("content", "outcomes", index, "title")} type="text" required value={outcome.title} onChange={(e) => updateOutcome(index, "title", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-bold text-lg"
-                  placeholder="Título do resultado" />
-                <textarea id={fieldId("content", "outcomes", index, "description")} required value={outcome.description} onChange={(e) => updateOutcome(index, "description", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-24 resize-none"
-                  placeholder="Descrição do resultado..." />
-              </div>
-            </div>
-          ))}
-
+        <div className="mt-7">
+          <h2 className="title text-[2.6rem]">Resultados</h2>
           {outcomes.length === 0 && (
-            <div className="text-center py-12 rounded-3xl border-2 border-dashed border-[var(--color-border)]">
-              <div className="text-4xl mb-3">🏆</div>
-              <p className="text-[var(--color-text-muted)] font-medium mb-1">Nenhum resultado ainda</p>
-              <p className="text-sm text-[var(--color-text-muted)]">Crie pelo menos 2. Depois você escolhe a qual deles cada opção leva.</p>
+            <div className="mt-2 text-lg text-[var(--color-text-secondary)]">
+              <p>Nenhum resultado ainda</p>
+              <p>Crie pelo menos 2. Depois você escolhe a qual deles cada opção leva.</p>
             </div>
           )}
 
-          <button type="button" onClick={addOutcome}
-            className="w-full py-4 rounded-3xl border-2 border-dashed border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-brand-500 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-500/5 transition font-bold flex items-center justify-center gap-2">
-            <span className="text-xl">+</span> Adicionar novo resultado
-          </button>
+          <ol className="mt-9 space-y-10 empty:hidden">
+            {outcomes.map((outcome, index) => (
+              <li key={outcome.key} className="speech px-4 pb-5 pt-7 sm:px-7 sm:pb-7">
+                <span className="speech-name">Resultado {index + 1}</span>
+                <div className="flex items-start gap-2">
+                  <input
+                    id={fieldId("content", "outcomes", index, "title")}
+                    type="text"
+                    required
+                    aria-label={`Título do resultado ${index + 1}`}
+                    value={outcome.title}
+                    onChange={(e) => updateOutcome(index, "title", e.target.value)}
+                    className="input-title title"
+                    placeholder="Título do resultado"
+                  />
+                  <button type="button" onClick={() => removeOutcome(index)} aria-label={`Remover resultado ${index + 1}`} title="Remover" className="act shrink-0 !px-3"><Icon name="trash" /></button>
+                </div>
+                <textarea
+                  id={fieldId("content", "outcomes", index, "description")}
+                  required
+                  rows={4}
+                  aria-label={`Descrição do resultado ${index + 1}`}
+                  value={outcome.description}
+                  onChange={(e) => updateOutcome(index, "description", e.target.value)}
+                  className="input mt-3"
+                  placeholder="Descrição do resultado..."
+                />
+              </li>
+            ))}
+          </ol>
+
+          <button id={fieldId("content", "outcomes")} type="button" onClick={addOutcome} className="btn btn-quiet mt-6 w-full"><Icon name="plus" />Adicionar resultado</button>
         </div>
       )}
 
-      {/* Submit */}
-      <div className="fixed bottom-4 left-0 right-0 z-30 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-end rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-3 shadow-2xl shadow-slate-950/10 backdrop-blur">
-        <button type="submit" disabled={loading || uploading}
-          className="px-10 py-4 bg-brand-500 text-white font-black rounded-2xl hover:bg-brand-600 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-brand-500/20 text-base flex items-center gap-2">
+      <div className="editor-bar">
+        <button type="submit" disabled={loading || uploading} className="btn btn-play h-14 px-8 text-xl max-sm:w-full">
           {loading ? (
-            <>
-              <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
-              {quiz ? "Salvando..." : "Publicando..."}
-            </>
+            <><span className="spin" aria-hidden="true" />{quiz ? "Salvando..." : "Publicando..."}</>
           ) : uploading ? (
             "Enviando a imagem..."
           ) : quiz ? (
             "Salvar mudanças"
           ) : (
-            <>
-              <span>🚀</span> Publicar Quiz
-            </>
+            "Publicar Quiz"
           )}
         </button>
-        </div>
       </div>
     </form>
   );

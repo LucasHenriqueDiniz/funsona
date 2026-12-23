@@ -1,5 +1,8 @@
 ---
+import Scene from "@/components/quiz/Scene.astro";
 import Layout from "@/layouts/Layout.astro";
+import { coverHue, coverPicture } from "@/lib/picture";
+import { guideScene, SCENES } from "@/lib/scenes";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 const locale = (Astro.currentLocale || "pt") as "pt" | "en" | "es";
@@ -70,54 +73,48 @@ const startHere =
     : [];
 ---
 
-<Layout
-  title={titleByLocale[locale]}
-  description={descriptionByLocale[locale]}
-  canonical={guidesPath}
->
-  <main class="flex-1">
-    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="mb-12 text-center">
-        <h1 class="mb-4 text-4xl font-black text-[var(--color-text-primary)] sm:text-5xl">
-          {headingByLocale[locale]}
-        </h1>
-        <p class="text-lg text-[var(--color-text-secondary)]">
-          {subtitleByLocale[locale]}
+<Layout title={titleByLocale[locale]} description={descriptionByLocale[locale]} canonical={guidesPath} scene hue={coverHue(SCENES.library)}>
+  <header class="scene-head">
+    <Scene cover={SCENES.library} eager />
+    <div>
+      <h1 class="title text-[clamp(3.8rem,min(15vw,16svh),9rem)]">{headingByLocale[locale]}</h1>
+      <p class="mt-4 max-w-2xl text-lg font-medium leading-snug lg:text-xl">{subtitleByLocale[locale]}</p>
+    </div>
+  </header>
+
+  {startHere.length > 0 && (
+    <section class="grid gap-x-16 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-10 lg:pt-20">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">Por onde começar</h2>
+        <p class="mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">
+          Cada guia responde a uma pergunta que costuma aparecer depois de jogar um quiz. Procure a sua:
         </p>
       </div>
+      <ul class="border-t border-[var(--line)]">
+        {startHere.map((entry) => (
+          <li class="border-b border-[var(--line)] py-5 text-lg leading-relaxed text-[var(--color-text-secondary)]">
+            <strong class="block text-xl font-bold leading-snug text-[var(--color-text-primary)] lg:text-2xl">{entry.question}</strong>{" "}
+            <a href={entry.href} class="link">{entry.title}</a>{" "}
+            {entry.answer}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
-      {startHere.length > 0 && (
-        <section class="mb-12 rounded-2xl border border-[var(--color-border)] p-6">
-          <h2 class="mb-2 text-2xl font-bold text-[var(--color-text-primary)]">Por onde começar</h2>
-          <p class="mb-4 text-[var(--color-text-secondary)]">
-            Cada guia responde a uma pergunta que costuma aparecer depois de jogar um quiz. Procure a sua:
-          </p>
-          <ul class="space-y-3 text-[var(--color-text-secondary)]">
-            {startHere.map((entry) => (
-              <li>
-                <strong class="text-[var(--color-text-primary)]">{entry.question}</strong>{" "}
-                <a href={entry.href} class="font-semibold text-brand-500 hover:underline">{entry.title}</a>{" "}
-                {entry.answer}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <div class="space-y-4">
-        {guides.map((guide) => {
-          const href = locale === "pt" ? `/guides/${guide.id.split("/")[1]}` : `/${locale}/guides/${guide.id.split("/")[1]}`;
-          return (
-            <a
-              href={href}
-              class="block rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 transition hover:border-brand-300 hover:bg-brand-500/5"
-            >
-              <h2 class="mb-2 text-xl font-bold text-[var(--color-text-primary)]">{guide.data.title}</h2>
-              <p class="text-[var(--color-text-secondary)]">{guide.data.description}</p>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </main>
+  <div class="grid gap-3 px-4 pb-20 pt-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:gap-4 lg:px-10 lg:pb-28 lg:pt-20">
+    {guides.map((guide) => {
+      const slug = guide.id.split("/")[1];
+      const href = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
+      return (
+        <article class="poster tinted" style={`--hue:${coverHue(guideScene(slug))};--shape:4/3.6;--title-share:9`}>
+          <a href={href} class="poster-link">
+            <img src={coverPicture(guideScene(slug), 640)} alt="" loading="lazy" decoding="async" />
+            <h2 class="poster-title">{guide.data.title}</h2>
+            <p class="mt-2 leading-snug text-[var(--color-text-secondary)]">{guide.data.description}</p>
+          </a>
+        </article>
+      );
+    })}
+  </div>
 </Layout>

@@ -1,0 +1,19 @@
+---
+import Scene from "./Scene.astro";
+
+interface Props {
+  cover: string;
+  label: string;
+  title: string;
+}
+
+const { cover, label, title } = Astro.props;
+---
+
+<header class="scene-head mb-6 !min-h-[17rem] lg:!min-h-[23rem]">
+  <Scene cover={cover} eager />
+  <div class="mx-auto w-full max-w-6xl lg:px-6">
+    <p class="font-bold text-[var(--tint-strong)]">{label}</p>
+    <h1 class="title mt-1 line-clamp-3 text-[clamp(3.2rem,9vw,6.5rem)] [overflow-wrap:anywhere]">{title}</h1>
+  </div>
+</header>

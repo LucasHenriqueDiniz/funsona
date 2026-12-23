@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { FormError } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 import { getAchievementText } from "@/lib/achievements";
 import { getLocaleFromPath, type Locale } from "@/lib/i18n";
@@ -47,88 +48,47 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
 
   if (loading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="flex flex-col items-center gap-2 p-4 bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] animate-pulse">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--color-surface-muted)]" />
-            <div className="w-20 h-3 bg-[var(--color-surface-muted)] rounded" />
-          </div>
-        ))}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Carregando…">
+        {Array.from({ length: 6 }, (_, i) => <span key={i} className="bone block h-[6.5rem] rounded-[1.25rem]" />)}
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-sm text-red-500 bg-red-500/10 rounded-xl p-3 border border-red-500/20">
-        {error}
+      <div className="space-y-4">
+        <FormError>{error}</FormError>
+        <button type="button" onClick={fetchAchievements} className="btn btn-quiet">Tentar de novo</button>
       </div>
     );
   }
 
-  if (achievements.length === 0) {
-    return (
-      <div className="text-center py-8 text-[var(--color-text-muted)] text-sm">
-        Nenhuma conquista disponível.
-      </div>
-    );
-  }
+  if (achievements.length === 0) return <p className="text-lg text-[var(--color-text-secondary)]">Nenhuma conquista disponível.</p>;
 
+  const dates = locale === "en" ? "en-US" : locale === "es" ? "es-ES" : "pt-BR";
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--color-text-muted)] font-medium">
-          {earnedCount} de {totalCount} desbloqueadas
-        </p>
-        <div className="w-32 h-2 bg-[var(--color-surface-muted)] rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-brand-500 to-accent-500 rounded-full transition-all"
-            style={{ width: `${totalCount > 0 ? (earnedCount / totalCount) * 100 : 0}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {achievements.map((a) => (
-          (() => {
-            const text = getAchievementText(a.slug, locale);
-            return (
-              <div
-                key={a.id}
-                className={`group relative flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all duration-300 ${
-                  a.earned
-                    ? "bg-gradient-to-br from-brand-500/10 to-accent-500/10 border-brand-500/30 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/10"
-                    : "bg-[var(--color-surface-elevated)] border-[var(--color-border)] opacity-60 grayscale hover:opacity-80"
-                }`}
-                title={text.description}
-              >
-                <div
-                  className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${
-                    a.earned
-                      ? "bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/25"
-                      : "bg-[var(--color-surface-muted)]"
-                  }`}
-                >
-                  {a.icon}
-                </div>
-                <span className={`text-xs font-bold text-center leading-tight ${a.earned ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-muted)]"}`}>
-                  {text.name}
-                </span>
-                {a.xp_reward > 0 && (
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${a.earned ? "bg-brand-500/20 text-brand-500" : "bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]"}`}>
-                    +{a.xp_reward} XP
-                  </span>
-                )}
-                {a.earned && a.earned_at && (
-                  <span className="text-[10px] text-[var(--color-text-muted)]">
-                    {new Date(a.earned_at).toLocaleDateString(locale === "en" ? "en-US" : locale === "es" ? "es-ES" : "pt-BR")}
-                  </span>
-                )}
+    <>
+      <p className="mb-5 flex flex-wrap items-baseline gap-x-3 text-lg text-[var(--color-text-secondary)]">
+        <span className="title text-[2.6rem] text-white">{earnedCount} de {totalCount}</span> desbloqueadas
+      </p>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {achievements.map((a) => {
+          const text = getAchievementText(a.slug, locale);
+          return (
+            <li key={a.id} className="feat" data-earned={a.earned ? "" : undefined}>
+              <span className="feat-medal" aria-hidden="true">{a.icon}</span>
+              <div className="min-w-0">
+                <h3 className="title text-[1.9rem]">{text.name}</h3>
+                <p className="mt-1 leading-snug text-[var(--color-text-secondary)]">{text.description}</p>
+                <p className="facts mt-1 text-[0.95rem] font-semibold text-[var(--color-text-muted)]">
+                  {a.xp_reward > 0 && <span>+{a.xp_reward} XP</span>}
+                  {a.earned && a.earned_at ? <span>{new Date(a.earned_at).toLocaleDateString(dates)}</span> : !a.earned && <span>Bloqueada</span>}
+                </p>
               </div>
-            );
-          })()
-        ))}
-      </div>
-    </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

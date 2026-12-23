@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/auth-fetch";
-import { coverHue, coverPicture } from "@/lib/picture";
-import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
+import type { ListedQuiz } from "@/lib/quiz-card";
+import Poster from "./Poster";
 
 const COUNT = 3;
 
@@ -53,24 +53,10 @@ export default function RelatedQuizzes({ quizId, tags, onLoaded }: RelatedQuizze
       ) : (
         <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:gap-4" aria-busy={!quizzes}>
           {quizzes
-            ? quizzes.map((quiz) => <NextQuiz key={quiz.id} quiz={quiz} />)
+            ? quizzes.map((quiz) => <Poster key={quiz.id} quiz={quiz} className="next-quiz" />)
             : Array.from({ length: COUNT }, (_, i) => <div key={i} className="bone aspect-[16/10] rounded-[1.1rem] sm:aspect-[3/4]" />)}
         </div>
       )}
     </section>
-  );
-}
-
-function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
-  const { hot, facts } = cardFacts(quiz);
-  return (
-    <article className="poster tinted next-quiz" style={{ "--hue": coverHue(quiz.cover_url) } as CSSProperties}>
-      <a href={`/quiz/${quiz.slug}`} className="poster-link">
-        {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" loading="lazy" />}
-        {hot && <span className="poster-hot">HOT</span>}
-        <h3 className="poster-title">{quiz.title}</h3>
-        <p className="poster-facts facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
-      </a>
-    </article>
   );
 }

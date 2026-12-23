@@ -1,12 +1,11 @@
-import { useId, useRef, useState, type ComponentProps } from "react";
+import { useId, useRef, useState } from "react";
+import { Field, FormError, type FormSubmitEvent } from "@/components/ui/Form";
+import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
 
 export default function DeleteAccount({ handle, mayPay }: { handle: string; mayPay: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const headingId = useId();
-  const inputId = useId();
   const [typed, setTyped] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
@@ -36,17 +35,11 @@ export default function DeleteAccount({ handle, mayPay }: { handle: string; mayP
 
   return (
     <section>
-      <h2 className="text-lg font-black tracking-tight text-[var(--color-text-primary)]">Excluir minha conta</h2>
-      <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+      <h2 className="title text-[2.4rem]">Excluir minha conta</h2>
+      <p className="mb-5 mt-2 max-w-xl text-lg leading-snug text-[var(--color-text-secondary)]">
         Apaga seu perfil, seus quizzes, seus comentários e suas imagens. Não tem volta.
       </p>
-      <button
-        type="button"
-        onClick={() => dialog.current?.showModal()}
-        className="mt-4 inline-flex h-11 items-center justify-center rounded-xl border border-red-500/40 px-5 text-sm font-black text-red-600 transition hover:bg-red-500/10 dark:text-red-400"
-      >
-        Excluir minha conta
-      </button>
+      <button type="button" onClick={() => dialog.current?.showModal()} className="btn btn-quiet"><Icon name="trash" />Excluir minha conta</button>
 
       <dialog
         ref={dialog}
@@ -56,24 +49,21 @@ export default function DeleteAccount({ handle, mayPay }: { handle: string; mayP
           setError("");
           setTyped("");
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 text-left text-[var(--color-text-primary)] shadow-2xl backdrop:bg-black/70"
+        className="sheet"
       >
-        <form onSubmit={handleDelete}>
-          <h2 id={headingId} className="text-xl font-black tracking-tight">Excluir sua conta?</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        <form onSubmit={handleDelete} className="p-6 sm:p-8">
+          <h2 id={headingId} className="title text-[2.6rem]">Excluir sua conta?</h2>
+          <p className="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
             Seu login, perfil, XP, quizzes, comentários, curtidas e imagens são apagados na hora.{" "}
-            <strong className="text-[var(--color-text-primary)]">Não dá para desfazer.</strong>
+            <strong className="text-white">Não dá para desfazer.</strong>
           </p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+          <ul className="mb-5 mt-3 list-disc space-y-1.5 pl-5 leading-snug text-[var(--color-text-secondary)]">
             <li>As jogadas e os comentários de outras pessoas nos seus quizzes somem junto.</li>
             <li>Suas jogadas nos quizzes dos outros continuam na contagem, sem o seu nome.</li>
             {mayPay && <li>Se você tem uma assinatura Premium, ela é cancelada agora, sem reembolso do tempo que falta.</li>}
           </ul>
-          <label htmlFor={inputId} className="mt-5 block text-sm font-bold">
-            Para confirmar, digite <span className="break-all">@{handle}</span>
-          </label>
-          <input
-            id={inputId}
+          <Field
+            label={`Para confirmar, digite @${handle}`}
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             disabled={deleting}
@@ -81,25 +71,11 @@ export default function DeleteAccount({ handle, mayPay }: { handle: string; mayP
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            className="mt-2 h-12 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-base font-semibold text-[var(--color-text-primary)] outline-none transition focus:border-red-500 focus:ring-4 focus:ring-red-500/15"
           />
-          {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-600 dark:text-red-400">{error}</p>}
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => dialog.current?.close()}
-              disabled={deleting}
-              className="rounded-xl border border-[var(--color-border)] px-5 py-3 text-sm font-bold transition hover:bg-[var(--color-surface-muted)] disabled:opacity-60"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              disabled={!confirmed || deleting}
-              className="rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700 disabled:opacity-60"
-            >
-              {deleting ? "Excluindo…" : "Excluir conta"}
-            </button>
+          <div className="mt-4"><FormError>{error}</FormError></div>
+          <div className="mt-6 grid gap-2 sm:grid-cols-2">
+            <button type="button" onClick={() => dialog.current?.close()} disabled={deleting} className="btn btn-quiet">Cancelar</button>
+            <button type="submit" disabled={!confirmed || deleting} className="btn btn-bad">{deleting ? "Excluindo…" : "Excluir conta"}</button>
           </div>
         </form>
       </dialog>

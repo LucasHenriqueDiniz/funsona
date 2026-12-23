@@ -1,9 +1,12 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import QuizEditor from "@/components/quiz/QuizEditor";
+import EditorHead from "@/components/quiz/EditorHead.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import type { SavedQuiz } from "@/lib/editable-quiz";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
 
 const quiz = await apiFetchServer<SavedQuiz & { author_id: string; ads_eligible: boolean }>(Astro, `/quizzes/${Astro.params.slug}`);
 if (isApiUnavailable(quiz)) {
@@ -17,22 +20,12 @@ if (!user) {
 if (quiz.data?.author_id !== user.id) {
   return Astro.rewrite("/404");
 }
+const cover = quiz.data.cover_url || SCENES.table;
 ---
 
-<Layout title="Editar quiz | FunSona" description="Edite o seu quiz no FunSona." noindex>
-  <div class="bg-slate-900 border-b border-slate-800">
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-4">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-500/15 text-2xl">✏️</div>
-        <div class="min-w-0">
-          <p class="mb-0.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Edição</p>
-          <h1 class="truncate text-2xl font-black leading-tight text-white sm:text-3xl">{quiz.data.title}</h1>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+<Layout title="Editar quiz | FunSona" description="Edite o seu quiz no FunSona." noindex scene hue={coverHue(cover)}>
+  <EditorHead cover={cover} label="Edição" title={quiz.data.title} />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <QuizEditor client:load quiz={quiz.data} leavesListings={quiz.data.ads_eligible && !user.is_admin} />
   </div>
 </Layout>
