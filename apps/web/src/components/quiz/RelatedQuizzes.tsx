@@ -68,7 +68,7 @@ function NextQuiz({ quiz }: { quiz: ListedQuiz }) {
       <a href={`/quiz/${quiz.slug}`} className="poster-link">
         {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" loading="lazy" />}
         {hot && <span className="poster-hot">HOT</span>}
-        <h3>{quiz.title}</h3>
+        <h3 className="poster-title">{quiz.title}</h3>
         <p className="poster-facts facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
       </a>
     </article>

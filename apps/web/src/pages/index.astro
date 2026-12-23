@@ -140,7 +140,7 @@ const faqs = [
 
   <section class="mt-16 lg:mt-24">
     <div class="section-head px-4 sm:px-6 lg:px-10">
-      <h2 class="title">Escolha seu mood</h2>
+      <div><h2 class="title">Escolha seu mood</h2><p>Temos quizzes para todos os gostos</p></div>
       <a href="/explore">Ver todas</a>
     </div>
     <ul class="moods no-bar">
@@ -158,7 +158,7 @@ const faqs = [
   {displayTrending.length > 0 && (
     <section class="mt-16 lg:mt-24">
       <div class="section-head px-4 sm:px-6 lg:px-10">
-        <h2 class="title">Em alta</h2>
+        <div><h2 class="title">Em alta</h2><p>Os mais jogados agora</p></div>
         <a href="/explore?sort=plays">Ver todos</a>
       </div>
       <div class="shelf no-bar">
@@ -170,7 +170,7 @@ const faqs = [
   {displayRecent.length > 0 && (
     <section class="mt-16 px-4 sm:px-6 lg:mt-24 lg:px-10">
       <div class="section-head">
-        <h2 class="title">Lançamentos</h2>
+        <div><h2 class="title">Lançamentos</h2><p>Fresquinhos do forno</p></div>
         <a href="/explore">Ver todos</a>
       </div>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
@@ -180,7 +180,10 @@ const faqs = [
   )}
 
   <section class="mt-20 grid gap-x-16 gap-y-5 px-4 sm:px-6 lg:mt-28 lg:grid-cols-[1fr_1.6fr] lg:px-10">
-    <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">Perguntas frequentes</h2>
+    <div>
+      <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">Perguntas frequentes</h2>
+      <p class="mt-2 text-lg text-[var(--color-text-muted)]">Tudo o que você precisa saber sobre o FunSona</p>
+    </div>
     <div>
       {faqs.map((faq) => (
         <details class="fold">
@@ -211,7 +214,7 @@ const faqs = [
         <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">Crie um quiz memorável ainda hoje.</h2>
         <p class="mt-5 max-w-xl text-lg font-medium leading-snug lg:text-xl">Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.</p>
         <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 font-semibold">
-          {["Sem cadastro pra jogar", "Compartilhe em 1 clique", "Analytics grátis"].map((feature) => (
+          {["Publicação instantânea", "Sem cadastro pra jogar", "Compartilhe em 1 clique", "Analytics grátis"].map((feature) => (
             <li class="flex items-center gap-2"><Icon name="check" className="h-5 w-5" />{feature}</li>
           ))}
         </ul>

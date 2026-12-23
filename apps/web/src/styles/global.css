@@ -368,7 +368,7 @@ h6 {
   object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.poster h3 {
+.poster-title {
   font-family: var(--font-display);
   /* A wide poster asks for a smaller share, or the title covers the picture. */
   font-size: clamp(1.5rem, calc(var(--title-share, 13.5) * 1cqw), 3.4rem);
@@ -469,6 +469,10 @@ h6 {
 }
 .section-head h2 {
   font-size: clamp(2.6rem, 6vw, 4.2rem);
+}
+.section-head p {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
 }
 .section-head a {
   flex: none;

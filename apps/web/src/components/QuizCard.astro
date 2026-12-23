@@ -7,20 +7,23 @@ interface Props {
   quiz: ListedQuiz;
   /** The larger copy of the cover, for a poster wider than 400 px. */
   large?: boolean;
+  /** Inside another quiz's page: the title is no heading there, and the description stays out of its text. */
+  brief?: boolean;
   class?: string;
   style?: string;
 }
 
-const { quiz, large = false, class: className = "", style = "" } = Astro.props;
+const { quiz, large = false, brief = false, class: className = "", style = "" } = Astro.props;
 const { hot, facts } = cardFacts(quiz);
+const Title = brief ? "p" : "h3";
 ---
 
 <article class:list={["poster tinted", className]} style={`--hue:${coverHue(quiz.cover_url)};${style}`}>
   <a href={`/quiz/${quiz.slug}`} class="poster-link">
-    {quiz.cover_url && <img src={coverPicture(quiz.cover_url, large ? 1280 : 640)} alt={quiz.title} loading="lazy" decoding="async" />}
+    {quiz.cover_url && <img src={coverPicture(quiz.cover_url, large ? 1280 : 640)} alt={brief ? "" : quiz.title} loading="lazy" decoding="async" />}
     {hot && <span class="poster-hot">HOT</span>}
-    <h3>{quiz.title}</h3>
+    <Title class="poster-title">{quiz.title}</Title>
     <p class="poster-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
-    {quiz.description && <div class="poster-about"><p><span class="block pt-2">{quiz.description}</span></p></div>}
+    {!brief && quiz.description && <div class="poster-about"><p><span class="block pt-2">{quiz.description}</span></p></div>}
   </a>
 </article>
