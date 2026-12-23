@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
 import { nextStreak } from "../domain/streak.js";
@@ -611,10 +611,6 @@ export async function hasLiked(env: Env["Bindings"], quizId: string, userId: str
 // ─── Quiz results + XP/streak/leaderboard/achievements ─────────────────────
 // Ported from handle_quiz_result() (003_functions.sql) and
 // check_user_achievements()/check_creator_achievements() (006_achievements.sql).
-
-export function calculateLevel(xp: number) {
-  return Math.max(1, Math.floor(Math.sqrt(xp / 50)) + 1);
-}
 
 /** Writes the level that goes with `xp`, only while the profile still has that much: of two awards landing
  *  together, the later one sets it. */

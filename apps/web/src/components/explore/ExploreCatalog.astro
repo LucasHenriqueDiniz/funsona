@@ -96,7 +96,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
 <div class="px-4 pb-7 pt-7 sm:px-6 lg:px-10 lg:pb-10 lg:pt-14">
   <h1 class="title max-w-[16ch] text-[clamp(3.4rem,16vw,4.6rem)] lg:max-w-none lg:text-[clamp(5rem,8.2vw,8.5rem)]">{headline}</h1>
-  <div class="mt-5 grid items-end gap-x-14 gap-y-6 lg:mt-7 lg:grid-cols-2">
+  <div class="mt-5 grid grid-cols-1 items-end gap-x-14 gap-y-6 lg:mt-7 lg:grid-cols-2">
     <p class="max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{description}</p>
     <form action={basePath} method="get" role="search" class="search">
       {sort && <input type="hidden" name="sort" value={sort} />}
