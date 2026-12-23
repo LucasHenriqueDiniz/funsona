@@ -17,8 +17,15 @@ const allCategories = [
   { name: "Conhecimentos", emoji: "📚", slug: "knowledge", ring: "ring-lime-300/40 dark:ring-lime-500/30", bg: "bg-lime-500/10 text-lime-700 dark:text-lime-300" },
 ];
 
+// All at once: the page waits for the slowest answer instead of for the sum of them.
+const [catalogue, { data: topQuizzes, meta: topMeta }, { data: trendingQuizzes }, { data: recentQuizzes }] = await Promise.all([
+  fetchAllPublishedQuizzes<any>(),
+  apiFetch("/quizzes?limit=8&sort=likes"),
+  apiFetch("/quizzes?limit=6&sort=plays&min_attempts=1"),
+  apiFetch("/quizzes?limit=6"),
+]);
+
 // Link only categories that hold a curated quiz: an empty one answers 404.
-const catalogue = await fetchAllPublishedQuizzes<any>();
 const categories = allCategories.filter((cat) => {
   const category = getExploreCategory(cat.slug);
   return category && catalogue.some((quiz) => quizMatchesCategory(quiz, category));
@@ -32,12 +39,6 @@ const CARD_ACCENTS = [
   { bar: "bg-emerald-500", gradient: "from-emerald-900 via-teal-900 to-slate-900",   emoji: "🎬" },
   { bar: "bg-amber-500",   gradient: "from-amber-900 via-orange-900 to-slate-900",   emoji: "🎵" },
 ];
-
-const [{ data: topQuizzes, meta: topMeta }, { data: trendingQuizzes }, { data: recentQuizzes }] = await Promise.all([
-  apiFetch("/quizzes?limit=8&sort=likes"),
-  apiFetch("/quizzes?limit=6&sort=plays&min_attempts=1"),
-  apiFetch("/quizzes?limit=6"),
-]);
 
 // No invented fallback: when the API fails, a section renders empty rather than
 // showing quizzes that do not exist (AGENTS.md rule 6).

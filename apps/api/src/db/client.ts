@@ -363,26 +363,29 @@ export function serializeQuiz(row: QuizRow, author?: { handle: string; display_n
   };
 }
 
-async function getAuthorsById(env: Env["Bindings"], authorIds: string[]) {
-  if (authorIds.length === 0) return new Map<string, { handle: string; display_name: string; avatar_url: string | null }>();
-  const placeholders = authorIds.map(() => "?").join(", ");
-  const { results } = await getDb(env)
-    .prepare(`SELECT id, handle, display_name, avatar_url FROM profiles WHERE id IN (${placeholders})`)
-    .bind(...authorIds)
-    .all<{ id: string; handle: string; display_name: string; avatar_url: string | null }>();
-  return new Map(results.map((r) => [r.id, { handle: r.handle, display_name: r.display_name, avatar_url: r.avatar_url }]));
+type AuthorRow = { id: string; handle: string; display_name: string; avatar_url: string | null };
+
+/**
+ * The quizzes that `from` selects ("FROM quizzes WHERE …"), each with its author. Both come in one
+ * trip to the database: a page is made of several of these lists, and each trip is felt when the
+ * database is far from the visitor. `more` goes along in the same trip.
+ */
+async function selectQuizzes(env: Env["Bindings"], from: string, params: unknown[], more: D1PreparedStatement[] = []) {
+  const db = getDb(env);
+  const [quizzes, authorRows, ...rest] = await db.batch([
+    db.prepare(`SELECT * ${from}`).bind(...params),
+    db.prepare(`SELECT id, handle, display_name, avatar_url FROM profiles WHERE id IN (SELECT author_id ${from})`).bind(...params),
+    ...more,
+  ]);
+  const authors = new Map((authorRows.results as AuthorRow[]).map(({ id, ...author }) => [id, author]));
+  return { data: (quizzes.results as QuizRow[]).map((row) => serializeQuiz(row, authors.get(row.author_id) ?? null)), rest };
 }
 
 export async function getQuizBySlug(env: Env["Bindings"], slug: string, statusFilter: string | null = "PUBLISHED") {
-  const sql = statusFilter
-    ? "SELECT * FROM quizzes WHERE slug = ? AND status = ?"
-    : "SELECT * FROM quizzes WHERE slug = ?";
-  const row = statusFilter
-    ? await getDb(env).prepare(sql).bind(slug, statusFilter).first<QuizRow>()
-    : await getDb(env).prepare(sql).bind(slug).first<QuizRow>();
-  if (!row) return null;
-  const authors = await getAuthorsById(env, [row.author_id]);
-  return serializeQuiz(row, authors.get(row.author_id) ?? null);
+  const { data } = statusFilter
+    ? await selectQuizzes(env, "FROM quizzes WHERE slug = ? AND status = ?", [slug, statusFilter])
+    : await selectQuizzes(env, "FROM quizzes WHERE slug = ?", [slug]);
+  return data[0] ?? null;
 }
 
 export async function getQuizById(env: Env["Bindings"], id: string) {
@@ -442,19 +445,14 @@ export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilt
     filters.sort === "likes" ? "likes_count DESC" : filters.sort === "plays" ? "attempts_count DESC" : "created_at DESC";
 
   const whereClause = where.join(" AND ");
-  const db = getDb(env);
+  const { data, rest } = await selectQuizzes(
+    env,
+    `FROM quizzes WHERE ${whereClause} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
+    [...params, filters.limit, offset],
+    [getDb(env).prepare(`SELECT count(*) as n FROM quizzes WHERE ${whereClause}`).bind(...params)]
+  );
 
-  const { results } = await db
-    .prepare(`SELECT * FROM quizzes WHERE ${whereClause} ORDER BY ${orderBy} LIMIT ? OFFSET ?`)
-    .bind(...params, filters.limit, offset)
-    .all<QuizRow>();
-
-  const countRow = await db.prepare(`SELECT count(*) as n FROM quizzes WHERE ${whereClause}`).bind(...params).first<{ n: number }>();
-
-  const authors = await getAuthorsById(env, [...new Set(results.map((r) => r.author_id))]);
-  const data = results.map((r) => serializeQuiz(r, authors.get(r.author_id) ?? null));
-
-  return { data, total: countRow?.n ?? 0 };
+  return { data, total: (rest[0].results as { n: number }[])[0]?.n ?? 0 };
 }
 
 export async function insertQuiz(
