@@ -39,8 +39,7 @@ const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 
   <Reading title={entry.data.title} lead={entry.data.description} cover={guideScene(slug)}>
     <Fragment slot="date">
-      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>
-      {updated && <>, atualizado em <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
+      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>{updated && <>, atualizado em <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
     </Fragment>
     <Content />
   </Reading>

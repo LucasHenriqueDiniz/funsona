@@ -194,6 +194,13 @@ const cover: string = quiz?.cover_url || scene;
       font-size: 2.5rem;
     }
   }
+  /* The four fields of the sign-up, one under the other on a phone, need the smaller sizes sooner. */
+  @media (height < 56rem) and (width < 40rem) {
+    .auth-left {
+      --gap: 0.6rem;
+      --control: 2.8rem;
+    }
+  }
   @media (height < 48rem) {
     .auth {
       --gap: 0.65rem;
