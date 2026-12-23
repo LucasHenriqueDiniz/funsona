@@ -39,12 +39,14 @@ export default function QuizResultScreen({
   const isTriviaResult = quizType === "TRIVIA";
 
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
-  // "Jogar Novamente" or on the ad.
+  // "Jogar Novamente".
   const [tappable, setTappable] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setTappable(true), 500);
     return () => clearTimeout(timer);
   }, []);
+
+  const [relatedLoaded, setRelatedLoaded] = useState(false);
 
   // "3/5" -> { correct: 3, total: 5, pct: 60 }
   const scoreMatch = isTriviaResult ? resultValue?.match(/^(\d+)\/(\d+)$/) : null;
@@ -167,12 +169,6 @@ export default function QuizResultScreen({
             Voltar ao quiz
           </button>
         </div>
-
-        {adsEligible && (
-          <div className="mt-8 border-t border-white/10 pt-6">
-            <AdSlot slot="quiz-result" />
-          </div>
-        )}
       </div>
 
       <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-8">
@@ -182,8 +178,16 @@ export default function QuizResultScreen({
           limit={3}
           excludeId={quizId}
           emptyMessage="Nenhum quiz relacionado encontrado."
+          onLoaded={() => setRelatedLoaded(true)}
         />
       </div>
+
+      {adsEligible && relatedLoaded && (
+        // Google asks for 150 px between an ad and what people press, against accidental clicks. This margin plus the
+        // padding of the block above keeps it, whether that block ends in a quiz, in "Tentar novamente" or in no quiz.
+        // The ad waits for that block to load, or it would jump up when three placeholders give way to one line.
+        <AdSlot slot="quiz-result" className="mt-32" />
+      )}
     </div>
   );
 }
