@@ -8,26 +8,26 @@ import { afterLoginUrl, keepRedirect } from "./after-login";
 
 type ClerkInstance = NonNullable<(Window & typeof globalThis)["Clerk"]>;
 
+/**
+ * Clerk gives up on its own script after 15 s and does not try again on that page. The rest is for the requests it
+ * makes once the script is there.
+ */
+export const CLERK_TIMEOUT_MS = 20_000;
+
 export async function getClerk(): Promise<ClerkInstance> {
-  const clerk = await getClerkIfLoaded(10_000);
+  const clerk = await getClerkIfLoaded(CLERK_TIMEOUT_MS);
   if (!clerk) throw new Error("Clerk não carregou");
   return clerk;
 }
 
-/**
- * Same wait, but resolves null instead of throwing and gives up much sooner.
- * The 10s of getClerk() is fine while a user stares at a login button; it is
- * not fine on a data path, where a signed-out visitor would otherwise stall
- * every request behind a Clerk instance that is never going to appear.
- */
-export async function getClerkIfLoaded(timeoutMs = 3000): Promise<ClerkInstance | null> {
+/** Same wait, for as long as the caller says, and resolves null instead of throwing. */
+export async function getClerkIfLoaded(timeoutMs: number): Promise<ClerkInstance | null> {
   const deadline = Date.now() + timeoutMs;
-  do {
-    const clerk = window.Clerk;
-    if (clerk?.loaded) return clerk;
+  while (!window.Clerk?.loaded) {
+    if (Date.now() >= deadline) return null;
     await new Promise((resolve) => setTimeout(resolve, 50));
-  } while (Date.now() < deadline);
-  return null;
+  }
+  return window.Clerk;
 }
 
 /** The code of a Clerk API error, such as "form_identifier_not_found". */

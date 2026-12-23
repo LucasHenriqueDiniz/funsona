@@ -29,7 +29,7 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
     setLoading(true);
     setError("");
     const endpoint = isOwnProfile ? "/users/me/achievements" : `/users/${userId}/achievements`;
-    const res = await apiFetch<Achievement[]>(endpoint);
+    const res = await apiFetch<Achievement[]>(endpoint, { auth: isOwnProfile ? "required" : "none" });
     if (res.data) {
       setAchievements(res.data);
     } else {

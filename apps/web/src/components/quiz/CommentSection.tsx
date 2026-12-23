@@ -39,7 +39,7 @@ export default function CommentSection({ quizSlug, currentUserId }: CommentSecti
   const fetchComments = useCallback(async () => {
     setLoading(true);
     setError("");
-    const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`);
+    const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`, { auth: "none" });
     if (res.data) {
       setComments(res.data);
       setTotal((res.meta as { total?: number } | null)?.total || 0);
