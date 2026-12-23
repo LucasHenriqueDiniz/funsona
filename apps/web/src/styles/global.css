@@ -78,29 +78,63 @@ body[data-scene] #site-header:not([data-moved]) {
 :root {
   --hue: 280;
 }
-/* The ground of the page itself, for a block with a hue of its own that has to melt into it. */
-:root,
-.night,
-#site-header {
-  --page: light-dark(oklch(0.975 0.012 var(--page-hue, 280)), oklch(0.155 0.035 var(--page-hue, 280)));
-}
-/* A custom property is computed where it is declared, so each block that brings a hue or a night makes its own tints. */
+/* A custom property is computed where it is declared, so each block that brings a hue or a night makes its own tints.
+   --page is the ground of the page itself, for a block with a hue of its own that has to melt into it. */
 :root,
 .tinted,
 .night,
 #site-header {
-  --tint: light-dark(oklch(0.5 0.16 var(--hue)), oklch(0.82 0.13 var(--hue)));
-  --tint-strong: light-dark(oklch(0.42 0.15 var(--hue)), oklch(0.88 0.12 var(--hue)));
-  --tint-ink: light-dark(oklch(0.985 0.01 var(--hue)), oklch(0.2 0.06 var(--hue)));
-  --ground: light-dark(oklch(0.975 0.012 var(--hue)), oklch(0.155 0.035 var(--hue)));
-  --box: light-dark(oklch(0.935 0.028 var(--hue)), oklch(0.21 0.045 var(--hue)));
-  --box-hover: light-dark(oklch(0.885 0.045 var(--hue)), oklch(0.28 0.06 var(--hue)));
-  --line: light-dark(oklch(0.81 0.05 var(--hue)), oklch(0.36 0.06 var(--hue)));
-  --color-text-primary: light-dark(#17152b, #f7f7ff);
-  --color-text-secondary: light-dark(#3b3957, #cfd2ea);
-  --color-text-muted: light-dark(#59577a, #9ca1c8);
-  --color-like: light-dark(#c41f58, #ff6b95);
-  --color-earned: light-dark(#8a5a00, #ffc24d);
+  --tint: oklch(0.82 0.13 var(--hue));
+  --tint-strong: oklch(0.88 0.12 var(--hue));
+  --tint-ink: oklch(0.2 0.06 var(--hue));
+  --page: oklch(0.155 0.035 var(--page-hue, 280));
+  --ground: oklch(0.155 0.035 var(--hue));
+  --box: oklch(0.21 0.045 var(--hue));
+  --box-hover: oklch(0.28 0.06 var(--hue));
+  --line: oklch(0.36 0.06 var(--hue));
+  --line-hover: oklch(0.5 0.08 var(--hue));
+  --bad: oklch(0.72 0.17 15);
+  --bad-strong: oklch(0.79 0.14 15);
+  --bad-ink: oklch(0.2 0.06 15);
+  --bad-box: oklch(0.3 0.09 15);
+  --bad-text: oklch(0.94 0.04 15);
+  --warn-box: oklch(0.32 0.06 80);
+  --warn-text: oklch(0.94 0.05 85);
+  --earned-box: oklch(0.4 0.09 80);
+  --color-text-primary: #f7f7ff;
+  --color-text-secondary: #cfd2ea;
+  --color-text-muted: #9ca1c8;
+  --color-like: #ff6b95;
+  --color-earned: #ffc24d;
+}
+@media (prefers-color-scheme: light) {
+  :root,
+  .tinted:not(.night, .night *),
+  body:not([data-scene]) #site-header,
+  #site-header[data-moved] {
+    --tint: oklch(0.5 0.16 var(--hue));
+    --tint-strong: oklch(0.42 0.15 var(--hue));
+    --tint-ink: oklch(0.985 0.01 var(--hue));
+    --page: oklch(0.975 0.012 var(--page-hue, 280));
+    --ground: oklch(0.975 0.012 var(--hue));
+    --box: oklch(0.935 0.028 var(--hue));
+    --box-hover: oklch(0.885 0.045 var(--hue));
+    --line: oklch(0.81 0.05 var(--hue));
+    --line-hover: oklch(0.65 0.09 var(--hue));
+    --bad: oklch(0.52 0.19 15);
+    --bad-strong: oklch(0.45 0.17 15);
+    --bad-ink: white;
+    --bad-box: oklch(0.91 0.05 15);
+    --bad-text: oklch(0.38 0.14 15);
+    --warn-box: oklch(0.92 0.07 88);
+    --warn-text: oklch(0.36 0.07 70);
+    --earned-box: oklch(0.88 0.1 85);
+    --color-text-primary: #17152b;
+    --color-text-secondary: #3b3957;
+    --color-text-muted: #59577a;
+    --color-like: #c41f58;
+    --color-earned: #8a5a00;
+  }
 }
 
 /* ── View Transitions ───────────────────────────────────────────────────── */
@@ -139,11 +173,11 @@ body[data-scene] #site-header:not([data-moved]) {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: light-dark(#b9b6d6, #343a6e);
+  background: var(--line);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: light-dark(#8f8bb8, #4e569c);
+  background: var(--line-hover);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -330,11 +364,11 @@ h6 {
 }
 /* For what cannot be undone. */
 .btn-bad {
-  background: light-dark(oklch(0.52 0.19 15), oklch(0.72 0.17 15));
-  color: light-dark(white, oklch(0.2 0.06 15));
+  background: var(--bad);
+  color: var(--bad-ink);
 }
 .btn-bad:hover:not(:disabled) {
-  background: light-dark(oklch(0.45 0.17 15), oklch(0.79 0.14 15));
+  background: var(--bad-strong);
 }
 .act {
   display: inline-flex;
@@ -669,7 +703,7 @@ span.avatar > span {
 }
 .feat[data-earned] .feat-medal {
   border-color: var(--color-earned);
-  background: light-dark(oklch(0.88 0.1 85), oklch(0.4 0.09 80));
+  background: var(--earned-box);
   filter: none;
 }
 .feat:not([data-earned]) .title {
@@ -715,7 +749,7 @@ span.avatar > span {
   opacity: 0.85;
 }
 .input:hover:not(:disabled) {
-  border-color: light-dark(oklch(0.65 0.09 var(--hue)), oklch(0.5 0.08 var(--hue)));
+  border-color: var(--line-hover);
 }
 .input:focus {
   border-color: var(--tint);
@@ -756,12 +790,12 @@ select.input {
   line-height: 1.45;
 }
 .note-bad {
-  background: light-dark(oklch(0.91 0.05 15), oklch(0.3 0.09 15));
-  color: light-dark(oklch(0.38 0.14 15), oklch(0.94 0.04 15));
+  background: var(--bad-box);
+  color: var(--bad-text);
 }
 .note-warn {
-  background: light-dark(oklch(0.92 0.07 88), oklch(0.32 0.06 80));
-  color: light-dark(oklch(0.36 0.07 70), oklch(0.94 0.05 85));
+  background: var(--warn-box);
+  color: var(--warn-text);
 }
 .note a {
   font-weight: 700;
@@ -883,7 +917,7 @@ button.slot-letter:hover,
   transition: border-color 0.16s, background-color 0.16s;
 }
 .pick:hover {
-  border-color: light-dark(oklch(0.65 0.09 var(--hue)), oklch(0.5 0.08 var(--hue)));
+  border-color: var(--line-hover);
 }
 .pick:has(:checked) {
   border-color: var(--tint);
@@ -1180,13 +1214,11 @@ button.slot-letter:hover,
    stands on it with no frame. On a light one it is a round medal. */
 .emblem {
   border-radius: 50%;
-}
-.night .emblem {
   mix-blend-mode: lighten;
 }
-@media (prefers-color-scheme: dark) {
-  .emblem {
-    mix-blend-mode: lighten;
+@media (prefers-color-scheme: light) {
+  .emblem:not(.night *) {
+    mix-blend-mode: normal;
   }
 }
 
