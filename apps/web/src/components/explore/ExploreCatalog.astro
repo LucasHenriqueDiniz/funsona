@@ -1,7 +1,7 @@
 ---
 import QuizCard from "@/components/QuizCard.astro";
 import { apiFetch } from "@/lib/api";
-import { exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
+import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
 
 interface Props {
@@ -22,7 +22,7 @@ const categoryText = selectedCategory ? getCategoryText(selectedCategory, locale
 const headline = categoryText?.headline || "Explore quizzes para qualquer mood.";
 const description = categoryText?.description || "Busque por tema, filtre por categoria e encontre o próximo quiz para jogar ou compartilhar.";
 const eyebrow = categoryText ? `${selectedCategory?.emoji} ${categoryText.name}` : null;
-const limit = 24;
+const limit = EXPLORE_PAGE_SIZE;
 const pageNum = Math.max(1, page || 1);
 
 function withParams(path: string, params: Record<string, string | undefined>) {
