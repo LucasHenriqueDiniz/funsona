@@ -42,7 +42,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   const question: Question | undefined = questions[current];
   const isLast = current === questions.length - 1;
   const picked = question ? answers[question.id] : undefined;
-  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { nearEnd: isLast, rehearsal });
+  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { at: current, nearEnd: isLast, rehearsal });
 
   const go = useCallback((direction: "next" | "back", wait = 0) => {
     clearTimeout(timer.current);

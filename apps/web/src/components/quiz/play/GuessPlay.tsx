@@ -56,7 +56,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const [seconds, setSeconds] = useState(0);
   const [ready, setReady] = useState(false);
   const isLast = current === pictures.length - 1;
-  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { nearEnd: isLast, rehearsal });
+  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { at: current, nearEnd: isLast, rehearsal });
   useComeBack<Record<string, Guess>>(quiz.slug, rehearsal, (kept) => {
     alreadySaved();
     setGuesses(kept);

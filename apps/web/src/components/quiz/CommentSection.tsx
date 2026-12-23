@@ -17,7 +17,7 @@ interface CommentSectionProps {
 }
 
 export default function CommentSection({ quizSlug, authorId, currentUserId, cast = [], result }: CommentSectionProps) {
-  const { comments, total, loading, error, submitting, deletingId, load, send, remove, like } = useComments(quizSlug);
+  const { comments, total, more, loading, loadingMore, error, submitting, deletingId, load, loadMore, send, remove, like } = useComments(quizSlug);
   const [answering, setAnswering] = useState<string | null>(null);
   const [reporting, setReporting] = useState<ReportTarget | null>(null);
   const goLogin = () => void (window.location.href = loginHereHref());
@@ -83,6 +83,8 @@ export default function CommentSection({ quizSlug, authorId, currentUserId, cast
           {comments.filter((comment) => !comment.parent_id).map((comment) => <li key={comment.id}>{item(comment, comment)}</li>)}
         </ul>
       )}
+
+      {more && <button type="button" className="btn btn-quiet mt-6 max-sm:w-full" disabled={loadingMore} onClick={() => void loadMore()}>{loadingMore ? "Carregando…" : "Ver mais comentários"}</button>}
 
       <ReportDialog target={reporting} onClose={() => setReporting(null)} />
     </section>
