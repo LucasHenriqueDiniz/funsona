@@ -92,7 +92,7 @@ export default function RegisterForm() {
 
   if (step === "verify") {
     return (
-      <form onSubmit={handleVerify} className="space-y-5">
+      <form onSubmit={handleVerify} className="auth-form">
         <FormNote><span>Enviamos um código de 6 dígitos para <b className="[overflow-wrap:anywhere]">{email}</b>.</span></FormNote>
         <CodeField id="register-code" label="Código de verificação" autoFocus value={code} onValue={setCode} />
         <FormError>{error}</FormError>
@@ -107,16 +107,16 @@ export default function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="auth-form">
       <SocialButtons action="Cadastrar" disabled={loading} onSelect={handleOAuth} />
 
       {/* Held while Clerk creates the account: its robot check can wait for a
           click, and an email corrected meanwhile would not be the one it uses. */}
-      <fieldset disabled={loading} className="space-y-4">
+      <fieldset disabled={loading} className="auth-form sm:!grid-cols-2">
         <Field
           id="register-username"
           label="Nome de usuário"
-          hint={usernameRules}
+          aria-describedby="register-username-hint"
           type="text"
           required
           autoComplete="off"
@@ -131,9 +131,16 @@ export default function RegisterForm() {
           onChange={(e) => setUsername(e.target.value)}
           placeholder="ex: maria_quiz"
         />
-        <Field id="register-display-name" label="Nome de exibição" type="text" required autoComplete="nickname" maxLength={50} value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ex: Maria Silva" />
-        <Field id="register-email" label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
-        <PasswordField id="register-password" label="Senha" required autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mínimo 8 caracteres" />
+        <p id="register-username-hint" className="field-hint !-mt-1 sm:col-span-2 sm:row-start-2">{usernameRules}</p>
+        <div className="sm:col-start-2 sm:row-start-1">
+          <Field id="register-display-name" label="Nome de exibição" type="text" required autoComplete="nickname" maxLength={50} value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ex: Maria Silva" />
+        </div>
+        <div className="sm:col-span-2">
+          <Field id="register-email" label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
+        </div>
+        <div className="sm:col-span-2">
+          <PasswordField id="register-password" label="Senha" required autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mínimo 8 caracteres" />
+        </div>
       </fieldset>
 
       <FormError>{error}</FormError>

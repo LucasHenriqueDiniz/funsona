@@ -6,14 +6,14 @@ import type { LandingAuthor } from "@/lib/quiz-landing";
 
 // Who made the quiz, and what a reader can do about it: like it, talk about it, report it.
 interface Props {
-  quizId: string;
+  quiz: { id: string; slug: string; title: string };
   author: LandingAuthor | null | undefined;
   likesCount: number;
   currentUserId: string | null;
   class?: string;
 }
 
-const { quizId, author, likesCount, currentUserId, class: className = "" } = Astro.props;
+const { quiz, author, likesCount, currentUserId, class: className = "" } = Astro.props;
 const name = author?.display_name || author?.handle || "?";
 ---
 
@@ -30,8 +30,8 @@ const name = author?.display_name || author?.handle || "?";
     </span>
   </a>
   <div class="-mx-3 flex flex-wrap items-center">
-    <LikeButton quizId={quizId} initialLikes={likesCount} client:load />
+    <LikeButton quizId={quiz.id} initialLikes={likesCount} client:load />
     <a href="#comentarios" class="act"><Icon name="comment" className="h-6 w-6" />Comentar</a>
-    <QuizReportButton quizId={quizId} currentUserId={currentUserId} client:load />
+    <QuizReportButton quizId={quiz.id} slug={quiz.slug} title={quiz.title} currentUserId={currentUserId} client:load />
   </div>
 </div>

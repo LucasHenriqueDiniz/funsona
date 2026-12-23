@@ -1,7 +1,9 @@
 ---
 import QuizCard from "@/components/QuizCard.astro";
+import CategoryIcon from "@/components/ui/CategoryIcon";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/api";
+import { categoryHue, categoryIcon, EVERY_CATEGORY_ICON } from "@/lib/categories";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
 
@@ -50,7 +52,9 @@ const { data: rawQuizzes, meta: apiMeta, error: apiError } = isCategoryMode
   : await apiFetch(`/quizzes?${params.toString()}`);
 const allQuizzes = rawQuizzes || [];
 // Tabs link only categories that have a curated quiz: an empty one answers 404.
-const populatedCategories = exploreCategories.filter((cat) => catalogue.some((quiz: any) => quizMatchesCategory(quiz, cat)));
+const populatedCategories = exploreCategories
+  .map((cat) => ({ cat, count: catalogue.filter((quiz: any) => quizMatchesCategory(quiz, cat)).length }))
+  .filter(({ count }) => count > 0);
 const filteredQuizzes = isCategoryMode
   ? allQuizzes.filter((quiz: any) => quizMatchesCategory(quiz, selectedCategory!)).filter((quiz: any) => !search || matchesSearch(search, [quiz.title, quiz.description, ...(quiz.tags || [])]))
   : allQuizzes;
@@ -58,6 +62,23 @@ const offset = (pageNum - 1) * limit;
 const quizzes = isCategoryMode ? filteredQuizzes.slice(offset, offset + limit) : filteredQuizzes;
 const total = isCategoryMode ? filteredQuizzes.length : Number(apiMeta?.total || quizzes.length || 0);
 const totalPages = Math.max(1, Math.ceil(total / limit));
+
+// "Todos" and the categories. A phone shows two rows of three and opens the rest; the chosen one is always in sight.
+const PHONE_TILES = 6;
+const tiles = [
+  { name: "Todos", count: catalogue.length, icon: EVERY_CATEGORY_ICON, hue: undefined as number | undefined, href: withParams("/explore", { sort, search }), current: !selectedCategory },
+  ...populatedCategories.map(({ cat, count }) => ({
+    name: getCategoryText(cat, locale).name,
+    count,
+    icon: categoryIcon(cat),
+    hue: categoryHue(cat),
+    href: withParams(getExploreCategoryUrl(cat.slug), { sort, search }),
+    current: selectedCategory?.slug === cat.slug,
+  })),
+];
+const folded = tiles.length > PHONE_TILES;
+const inSight = tiles.findIndex((tile) => tile.current) >= PHONE_TILES - 1 ? PHONE_TILES - 2 : PHONE_TILES - 1;
+const chosen = tiles.find((tile) => tile.current) ?? tiles[0];
 
 const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   if (totalPages <= 7) return i + 1;
@@ -89,38 +110,55 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   </div>
 </div>
 
-<nav aria-label="Categorias" class="sticky top-16 z-30 bg-[var(--ground)]">
-  <ul class="no-bar flex items-center gap-6 overflow-x-auto px-4 sm:px-6 lg:gap-9 lg:px-10">
-    <li><a href={withParams("/explore", { sort, search })} data-astro-prefetch="viewport" class="tab title" aria-current={!selectedCategory ? "page" : undefined}>Todos</a></li>
-    {populatedCategories.map((cat) => (
-      <li>
+<nav id="categorias" aria-label="Categorias" class="scroll-mt-20 px-4 sm:px-6 lg:px-10">
+  <ul class="cats" data-folded={folded ? "" : undefined}>
+    {tiles.map((tile, i) => (
+      <li data-extra={folded && i >= inSight && !tile.current ? "" : undefined}>
         {/* prefetch on viewport entry so clicking is instant */}
-        <a href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })} data-astro-prefetch="viewport" class="tab title" aria-current={selectedCategory?.slug === cat.slug ? "page" : undefined}>{getCategoryText(cat, locale).name}</a>
+        <a href={tile.href} data-astro-prefetch="viewport" class="cat tinted" style={tile.hue === undefined ? undefined : `--hue:${tile.hue}`} aria-current={tile.current ? "page" : undefined}>
+          <CategoryIcon d={tile.icon} className="cat-icon" />
+          <span class="cat-name">{tile.name}</span>
+          <span class="cat-count" aria-label={tile.count === 1 ? "1 quiz" : `${tile.count} quizzes`}>{tile.count}</span>
+        </a>
       </li>
     ))}
-    {(selectedCategory || search) && (
-      <li><a href="/explore" class="act whitespace-nowrap"><Icon name="close" className="h-5 w-5" />Limpar</a></li>
+    {folded && (
+      <li class="cat-more">
+        <button type="button" class="cat" aria-expanded="false">
+          <Icon name="down" className="cat-icon" />
+          <span class="cat-name">Mais {tiles.length - PHONE_TILES + 1}</span>
+        </button>
+      </li>
     )}
   </ul>
 </nav>
 
-<div class="px-4 pb-20 pt-3 sm:px-6 lg:px-10">
-  <div class="flex flex-wrap items-center justify-between gap-x-6">
-    {!apiError && (
-      <p class="py-2.5 text-[var(--color-text-secondary)]">
+<div class="bar">
+  <a href="#categorias" class="act min-w-0 -ml-3" aria-label={`Categoria: ${chosen.name}. Trocar`}>
+    <span class="tinted contents" style={chosen.hue === undefined ? undefined : `--hue:${chosen.hue}`}><CategoryIcon d={chosen.icon} className="h-6 w-6 shrink-0 text-[var(--tint)]" /></span>
+    <span class="truncate font-bold text-[var(--color-text-primary)] max-sm:hidden">{chosen.name}</span>
+    <Icon name="up" className="h-4 w-4 shrink-0" />
+  </a>
+  <ul class="-mr-3 flex" aria-label="Ordem">
+    {sortOptions.map((option) => (
+      <li>
+        <a href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })} aria-current={sort === option.value ? "true" : undefined} aria-label={option.label} class="sort"><span class="max-sm:hidden">Mais&nbsp;</span><span class="sort-word">{option.label.replace("Mais ", "")}</span></a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<div class="px-4 pb-20 sm:px-6 lg:px-10">
+  {!apiError && (
+    <div class="flex min-h-11 flex-wrap items-center gap-x-3">
+      <p class="text-[var(--color-text-secondary)]">
         <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
         {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
         {search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}
       </p>
-    )}
-    <ul class="-mx-3 flex" aria-label="Ordem">
-      {sortOptions.map((option) => (
-        <li>
-          <a href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })} aria-current={sort === option.value ? "true" : undefined} class="sort">{option.label}</a>
-        </li>
-      ))}
-    </ul>
-  </div>
+      {(selectedCategory || search) && <a href="/explore" class="act whitespace-nowrap"><Icon name="close" className="h-5 w-5" />Limpar</a>}
+    </div>
+  )}
 
   {quizzes.length > 0 ? (
     <div class="wall">
@@ -190,22 +228,114 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   .search input::placeholder {
     color: var(--color-text-muted);
   }
-  .tab {
+  /* Three to a row on a phone, as many as fit on a computer: twenty categories take three rows there. */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .cat {
+    position: relative;
     display: flex;
-    min-height: 3.75rem;
+    width: 100%;
+    height: 5.5rem;
+    flex-direction: column;
     align-items: center;
-    border-bottom: 4px solid transparent;
-    color: var(--color-text-muted);
-    font-size: 1.9rem;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 1rem;
+    background: var(--box);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: background-color 0.16s, color 0.16s;
+  }
+  .cat :global(.cat-icon) {
+    width: 1.85rem;
+    height: 1.85rem;
+    flex: none;
+    color: var(--tint);
+  }
+  .cat-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    transition: color 0.16s, border-color 0.16s;
   }
-  .tab:hover {
-    color: var(--color-text-primary);
+  .cat-count {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
   }
-  .tab[aria-current] {
-    border-color: var(--tint);
-    color: var(--color-text-primary);
+  .cat:hover {
+    background: var(--box-hover);
+  }
+  .cat[aria-current] {
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+  .cat[aria-current] :global(.cat-icon),
+  .cat[aria-current] .cat-count {
+    color: inherit;
+  }
+  @media (width < 40rem) {
+    .cats[data-folded]:not([data-open]) [data-extra],
+    .cats[data-open] .cat-more {
+      display: none;
+    }
+  }
+  @media (width >= 40rem) {
+    .cats {
+      grid-template-columns: repeat(auto-fit, minmax(10.75rem, 1fr));
+    }
+    .cat-more {
+      display: none;
+    }
+    .cat {
+      height: 3.75rem;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding-inline: 0.95rem;
+      font-size: 1.05rem;
+    }
+    .cat :global(.cat-icon) {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+    .cat-count {
+      position: static;
+      margin-left: auto;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Stays under the header: the order, and the way back to the categories. */
+  .bar {
+    position: sticky;
+    top: 4rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    background: var(--ground);
+    padding: 0.4rem 1rem;
+  }
+  @media (width >= 40rem) {
+    .bar {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .bar {
+      padding-inline: 2.5rem;
+    }
   }
   .sort {
     display: flex;
@@ -215,6 +345,14 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     color: var(--color-text-muted);
     font-weight: 650;
     white-space: nowrap;
+  }
+  .sort-word {
+    display: inline-block;
+  }
+  @media (width < 40rem) {
+    .sort-word::first-letter {
+      text-transform: uppercase;
+    }
   }
   .sort:hover {
     color: var(--color-text-primary);
@@ -275,3 +413,14 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
     color: var(--tint-ink);
   }
 </style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const list = document.querySelector<HTMLElement>(".cats");
+    list?.querySelector(".cat-more button")?.addEventListener("click", () => {
+      list.setAttribute("data-open", "");
+      // The button leaves, so the focus goes to the first category it brought.
+      list.querySelector<HTMLElement>("[data-extra] a")?.focus();
+    });
+  });
+</script>

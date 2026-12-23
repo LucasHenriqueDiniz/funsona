@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import { reportFromHash } from "@/lib/report-by-contact";
 
 // There is no endpoint behind this form. It used to POST to /api/contact, which
 // neither the site nor the API serves, so every message ended in "Erro ao enviar
@@ -26,6 +27,17 @@ export default function ContactForm() {
 
   const [status, setStatus] = useState<"idle" | "opened">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  const form = useRef<HTMLFormElement>(null);
+
+  // Somebody who came to report a quiz finds it written, and starts at what is missing: their name.
+  useEffect(() => {
+    const report = reportFromHash(window.location.hash);
+    if (!report) return;
+    setFormData((prev) => ({ ...prev, ...report }));
+    form.current?.scrollIntoView({ block: "center" });
+    form.current?.querySelector<HTMLInputElement>("#name")?.focus({ preventScroll: true });
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -81,7 +93,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form ref={form} onSubmit={handleSubmit} noValidate className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nome *" type="text" id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="Seu nome completo" />
         <Field label="Email *" type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="seu@email.com" />

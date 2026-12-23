@@ -99,7 +99,7 @@ export default function LoginForm() {
 
   if (askingCode) {
     return (
-      <form onSubmit={handleCode} className="space-y-5">
+      <form onSubmit={handleCode} className="auth-form">
         <FormNote>
           <span>
             É a sua primeira vez neste aparelho. Para confirmar que é você, enviamos um código de 6 dígitos para{" "}
@@ -135,13 +135,14 @@ export default function LoginForm() {
   if (resetting) return <ResetPasswordForm initialEmail={email} onBack={() => setResetting(false)} />;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="auth-form">
       <SocialButtons action="Entrar" disabled={loading} onSelect={handleOAuth} />
 
       <Field id="login-email" label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
-      <div>
+      <div className="relative">
         <PasswordField id="login-password" label="Senha" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-        <p className="text-right">
+        {/* Beside the label, and after the field for the keyboard. */}
+        <p className="absolute -top-2.5 right-0">
           <button
             type="button"
             onClick={() => {

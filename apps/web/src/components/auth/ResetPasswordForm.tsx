@@ -85,7 +85,7 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
 
   if (step === "email") {
     return (
-      <form onSubmit={handleEmail} data-own-title className="space-y-5">
+      <form onSubmit={handleEmail} data-own-title className="auth-form">
         <div>
           <h2 className="title text-[2.9rem]">Trocar a senha</h2>
           <p className="mt-2 leading-snug text-[var(--color-text-secondary)]">Digite o email da sua conta e enviamos um código para criar uma senha nova.</p>
@@ -99,7 +99,7 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
   }
 
   return (
-    <form onSubmit={handleReset} data-own-title className="space-y-5">
+    <form onSubmit={handleReset} data-own-title className="auth-form">
       <h2 className="title text-[2.9rem]">Trocar a senha</h2>
       <FormNote><span>Se existe uma conta com o email <b className="[overflow-wrap:anywhere]">{email}</b>, o código chega em instantes.</span></FormNote>
       <CodeField id="reset-code" label="Código de 6 dígitos" autoFocus minLength={6} value={code} onValue={setCode} />

@@ -1,5 +1,6 @@
+import { categoryOf } from "@/lib/categories";
 import { publicCount } from "@/lib/public-count";
-import { outcomePictures, questionsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
+import { questionsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
 
 /** A quiz as the listings return it. */
 export interface ListedQuiz extends Pick<QuizPayload, "id" | "slug" | "title" | "description" | "cover_url" | "tags"> {
@@ -16,10 +17,9 @@ export function cardFacts(quiz: ListedQuiz) {
   const likes = publicCount(quiz.likes_count);
   const plays = publicCount(quiz.attempts_count);
   return {
-    medals: outcomePictures({ content: quiz.content ?? {} }),
+    category: categoryOf(quiz),
     hot: (quiz.likes_count ?? 0) > 50 || (quiz.attempts_count ?? 0) > 100,
     facts: [
-      quiz.type === "TRIVIA" ? "Trivia" : "Personalidade",
       questions > 0 && `${questions} ${questions === 1 ? "pergunta" : "perguntas"}`,
       plays !== null && `${plays.toLocaleString("pt-BR")} jogadas`,
       likes !== null && `${likes.toLocaleString("pt-BR")} curtidas`,

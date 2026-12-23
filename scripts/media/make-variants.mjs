@@ -5,7 +5,7 @@
 // copies to a local folder and, with --upload, adds them to R2 next to the originals:
 //
 //   cover-<hash>.webp      -> cover-<hash>.w640.webp, cover-<hash>.w1280.webp
-//   outcome-0-<hash>.webp  -> outcome-0-<hash>.m120.webp, outcome-0-<hash>.m240.webp, outcome-0-<hash>.m640.webp
+//   outcome-0-<hash>.webp  -> outcome-0-<hash>.m240.webp, outcome-0-<hash>.m640.webp
 //
 // An outcome is a round medal drawn on black, a little inside its square. The "m" copies cut 4% of each side, so
 // the medal reaches the edge and a round crop shows no black ring.
@@ -29,7 +29,7 @@ const EDITORIAL = "/media/quiz-images/editorial/";
 const BUCKET = "funsona-quiz-images";
 const COPIES = {
   cover: [{ name: "w640", width: 640, quality: 70 }, { name: "w1280", width: 1280, quality: 68 }],
-  outcome: [{ name: "m120", width: 120, quality: 72 }, { name: "m240", width: 240, quality: 74 }, { name: "m640", width: 640, quality: 78 }],
+  outcome: [{ name: "m240", width: 240, quality: 74 }, { name: "m640", width: 640, quality: 78 }],
 };
 const MEDAL_TRIM = 0.04;
 

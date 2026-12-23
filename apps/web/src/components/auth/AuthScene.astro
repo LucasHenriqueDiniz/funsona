@@ -1,12 +1,12 @@
 ---
 import Scene from "@/components/quiz/Scene.astro";
-import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetch } from "@/lib/api";
 import { coverHue } from "@/lib/picture";
 
-// Login and sign-up: a place that fills the screen and the form in a box over it, with its name on the edge. Somebody
-// who came from a quiz is still in that quiz's place.
+// Login and sign-up: a place that fills the screen, no more and no less, and the form in a box over it, with its name on
+// the edge. Where the form does not fit, it scrolls inside the box and the page stays still. Somebody who came from a
+// quiz is still in that quiz's place.
 interface Props {
   title: string;
   description: string;
@@ -17,12 +17,15 @@ interface Props {
   side: "left" | "right";
   /** The name on the edge of the box. */
   plate: string;
+  /** The title of the box and the line under it. That line says where the person goes back to, when they came from a quiz. */
+  heading: string;
+  intro: string;
   headline: string;
   lead: string;
   facts: string[];
 }
 
-const { title, description, canonical, scene, side, plate, headline, lead, facts } = Astro.props;
+const { title, description, canonical, scene, side, plate, heading, intro, headline, lead, facts } = Astro.props;
 
 const slug = Astro.url.searchParams.get("redirect")?.match(/^\/quiz\/([a-z0-9-]+)(?:\/play)?(?:#|$)/)?.[1];
 const { data: quiz } = slug && slug !== "new" ? await apiFetch(`/quizzes/${slug}`) : { data: null };
@@ -48,23 +51,34 @@ const cover: string = quiz?.cover_url || scene;
     <div class="auth-side">
       <div class="speech auth-box">
         <p class="speech-name">{plate}</p>
-        <slot />
-        {quiz && <p class="note mt-5"><Icon name="back" className="mt-0.5 h-5 w-5 shrink-0" /><span>Depois você volta para “{quiz.title}”</span></p>}
-        <div class="mt-6 text-center text-[var(--color-text-secondary)]"><slot name="other" /></div>
+        <div class="auth-scroll">
+          <div class="auth-intro">
+            <h1 class="title">{heading}</h1>
+            {quiz
+              ? <p class="auth-back" title={quiz.title}>Depois você volta para <b>{quiz.title}</b></p>
+              : <p class="auth-lead">{intro}</p>}
+          </div>
+          <slot />
+          <p class="auth-other"><slot name="other" /></p>
+          <p class="auth-terms"><slot name="terms" /></p>
+        </div>
       </div>
-      <p class="auth-terms"><slot name="terms" /></p>
     </div>
   </div>
 </Layout>
 
 <style>
   .auth {
+    --gap: 1rem;
+    --control: 3.25rem;
     position: relative;
-    background: var(--ground);
     display: grid;
-    min-height: 100svh;
-    align-content: start;
-    padding: 1rem 0.75rem 1.5rem;
+    height: 100dvh;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 1.5rem;
+    overflow: hidden;
+    background: var(--ground);
+    padding: 0.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
     isolation: isolate;
   }
   .auth :global(.scene) {
@@ -92,19 +106,73 @@ const cover: string = quiz?.cover_url || scene;
     display: none;
   }
   .auth-side {
-    margin-top: clamp(4rem, 17svh, 9rem);
+    display: flex;
+    width: 100%;
+    max-width: 32rem;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: end;
+    justify-self: center;
   }
   .auth-box {
-    padding: 2.4rem 1.25rem 1.5rem;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    padding: 1.35rem 0 0.35rem;
+  }
+  .auth-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 1.25rem 1rem;
+    scrollbar-color: var(--line-hover) transparent;
+    scrollbar-width: thin;
+  }
+  .auth-intro {
+    margin-bottom: var(--gap);
+  }
+  .auth-intro h1 {
+    font-size: 2.9rem;
+  }
+  .auth-lead,
+  .auth-back {
+    margin-top: 0.45rem;
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .auth-back {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .auth-back b {
+    color: var(--tint-strong);
+    font-weight: 650;
+  }
+  .auth-scroll :global(.auth-form) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  .auth-scroll :global(:is(.input, .btn)) {
+    height: auto;
+    min-height: var(--control);
+    padding-block: 0.5rem;
   }
   /* A step that opens with a title of its own takes the place of the welcome. */
-  .auth-box:has(:global([data-own-title])) :global(.auth-intro) {
+  .auth-scroll:has(:global([data-own-title])) .auth-intro {
     display: none;
   }
-  .auth-terms {
-    padding: 1.1rem 1rem 0;
+  .auth-other {
+    margin-top: var(--gap);
     color: var(--color-text-secondary);
-    font-size: 0.95rem;
+    text-align: center;
+  }
+  .auth-terms {
+    margin-top: 0.6rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
     text-align: center;
   }
   .auth-terms :global(a) {
@@ -112,16 +180,41 @@ const cover: string = quiz?.cover_url || scene;
     text-underline-offset: 3px;
   }
   .auth-terms :global(a:hover) {
-    color: white;
+    color: var(--color-text-primary);
   }
+
+  /* A shorter screen takes less air, and then the line under the title. The controls keep their 44 px. */
+  @media (height < 56rem) {
+    .auth {
+      --gap: 0.8rem;
+      --control: 3rem;
+      gap: 1.15rem;
+    }
+    .auth-intro h1 {
+      font-size: 2.5rem;
+    }
+  }
+  @media (height < 48rem) {
+    .auth {
+      --gap: 0.65rem;
+      --control: 2.8rem;
+    }
+    .auth-intro h1 {
+      font-size: 2.2rem;
+    }
+    .auth-lead {
+      display: none;
+    }
+  }
+
   @media (width >= 64rem) {
     .auth {
-      grid-template: auto 1fr / minmax(0, 1fr) 29rem;
+      grid-template-columns: minmax(0, 1fr) 30rem;
       column-gap: 4rem;
-      padding: 1.75rem 4vw 2rem 2.5rem;
+      padding: 1.5rem 4vw 1.5rem 2.5rem;
     }
     .auth-left {
-      grid-template-columns: 29rem minmax(0, 1fr);
+      grid-template-columns: 32rem minmax(0, 1fr);
       padding-inline: 4vw 2.5rem;
     }
     .auth-shade {
@@ -134,16 +227,14 @@ const cover: string = quiz?.cover_url || scene;
         linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.6) 38%, transparent 75%),
         linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.7), transparent 60%);
     }
-    .auth-logo {
-      grid-column: 1 / -1;
-    }
     .auth-words {
       display: block;
       align-self: end;
+      grid-area: 2 / 1;
     }
     .auth-words h2 {
       max-width: 13ch;
-      font-size: clamp(4.4rem, 8vw, 8.5rem);
+      font-size: clamp(4rem, min(8vw, 15svh), 8.5rem);
     }
     .auth-words p {
       max-width: 34rem;
@@ -159,21 +250,18 @@ const cover: string = quiz?.cover_url || scene;
       font-weight: 650;
     }
     .auth-side {
-      grid-row: 2;
-      grid-column: 2;
-      align-self: center;
-      margin-top: 2.25rem;
+      grid-area: 1 / 2 / span 2;
+      justify-content: center;
     }
+    /* The box takes the whole height, so the name of the site stays with the words. */
     .auth-left .auth-side {
       grid-column: 1;
     }
-    .auth-left .auth-words {
+    .auth-left :is(.auth-words, .auth-logo) {
       grid-column: 2;
-      grid-row: 2;
-      justify-self: end;
     }
-    .auth-box {
-      padding: 2.75rem 2rem 1.75rem;
+    .auth-scroll {
+      padding: 0.9rem 2rem 1.1rem;
     }
   }
 </style>

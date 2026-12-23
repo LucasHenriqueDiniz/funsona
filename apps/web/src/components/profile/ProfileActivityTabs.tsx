@@ -42,7 +42,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
         {tabs.map((tab) => (
           <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} aria-current={activeTab === tab.id ? "true" : undefined}>
             {tab.label}
-            {counts[tab.id] !== null && <span className="opacity-75">{counts[tab.id]}</span>}
+            {counts[tab.id] !== null && <span className="font-medium">{counts[tab.id]}</span>}
           </button>
         ))}
       </div>

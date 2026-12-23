@@ -970,14 +970,15 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all<{ type: QuizType; status: string; content?: string | null }>();
-  if (publicView) return results;
+    .all<{ type: QuizType; status: string; tags: string; content?: string | null }>();
+  const quizzes = results.map((quiz) => ({ ...quiz, tags: parseJson<string[]>(quiz.tags, []) }));
+  if (publicView) return quizzes;
 
-  return results.map(({ content: stored, ...quiz }) => {
+  return quizzes.map(({ content: stored, ...quiz }) => {
     const content = parseJson<StoredQuizContent>(stored, {});
     // The author cannot fix a question that the editor does not open.
     const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
@@ -996,12 +997,12 @@ export async function getUserPlayedQuizzes(
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await db
     .prepare(
-      `SELECT qr.quiz_id, qr.created_at, q.id as q_id, q.slug, q.title, q.description, q.cover_url, q.type, q.likes_count, q.attempts_count
+      `SELECT qr.quiz_id, qr.created_at, q.id as q_id, q.slug, q.title, q.description, q.cover_url, q.type, q.likes_count, q.attempts_count, q.tags
        FROM quiz_results qr JOIN quizzes q ON q.id = qr.quiz_id
        WHERE qr.user_id = ? ${visibility} ORDER BY qr.created_at DESC LIMIT ?`
     )
     .bind(userId, resultLimit)
-    .all<{ quiz_id: string; q_id: string; slug: string; title: string; description: string | null; cover_url: string | null; type: string; likes_count: number; attempts_count: number }>();
+    .all<{ quiz_id: string; q_id: string; slug: string; title: string; description: string | null; cover_url: string | null; type: string; likes_count: number; attempts_count: number; tags: string }>();
 
   const seen = new Set<string>();
   const played: unknown[] = [];
@@ -1017,6 +1018,7 @@ export async function getUserPlayedQuizzes(
       type: row.type,
       likes_count: row.likes_count,
       attempts_count: row.attempts_count,
+      tags: parseJson<string[]>(row.tags, []),
     });
     if (played.length >= quizLimit) break;
   }
