@@ -18,6 +18,7 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
   const Heading = `h${level}` as "h2" | "h3";
   const ranked = [...outcomes].sort((a, b) => b.count - a.count);
   const most = ranked[0]?.count || 1;
+  // How many saw a question and not the next one.
   const left = questions.map((question, i) => question.reached - (questions[i + 1]?.reached ?? finished));
   const worst = left.indexOf(Math.max(...left));
   return (
@@ -47,13 +48,13 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
         <ol className="numbers-steps mt-4" style={{ "--n": questions.length } as CSSProperties}>
           {questions.map((question, i) => (
             <li key={question.text} data-worst={i === worst && left[i] > 0 ? "" : undefined} title={`${question.text}: ${people(question.reached)} chegaram aqui, ${people(left[i])} pararam`}>
-              <span className="numbers-column"><i style={{ "--share": question.reached / (started || 1) } as CSSProperties} /></span>
+              <span className="numbers-column"><span className="numbers-left">{left[i]}</span><i style={{ "--share": (left[i] / (left[worst] || 1)) * 0.78 } as CSSProperties} /></span>
               <span>{i + 1}</span>
-              <span className="sr-only">{question.text}: {people(question.reached)}</span>
+              <span className="sr-only">{question.text}: {people(left[i])} pararam aqui</span>
             </li>
           ))}
         </ol>
-        {left[worst] > 0 && <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">A pergunta {worst + 1} é a que mais perde gente: {people(left[worst])} saíram em <q>{questions[worst].text}</q></p>}
+        {left[worst] > 0 && <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">A pergunta {worst + 1} é a que mais perde gente: <q>{questions[worst].text}</q></p>}
       </section>
     </div>
   );

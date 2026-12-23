@@ -16,6 +16,12 @@ export function closesIn(endsAt: string | null, now = Date.now()): string | null
   return days <= 1 ? "fecha hoje" : `fecha em ${days} dias`;
 }
 
+/** "Faltam 12 XP": what it takes to have more than somebody. */
+export function missingXp(theirs: number, mine: number) {
+  const missing = theirs - mine + 1;
+  return { verb: missing === 1 ? "Falta" : "Faltam", amount: `${missing.toLocaleString("pt-BR")} XP` };
+}
+
 function Body({ glance }: { glance: Glance }) {
   const { window, top, me } = glance;
   const closes = closesIn(glance.ends_at);
@@ -25,12 +31,12 @@ function Body({ glance }: { glance: Glance }) {
   return (
     <>
       <div className="flex items-end justify-between gap-3">
-        <h2 id="ranking-de-relance" className="title text-[2.1rem]">{RANKING_NAMES[window]}</h2>
+        <h2 id="ranking-de-relance" className="title whitespace-nowrap text-[2.1rem]">{RANKING_NAMES[window]}</h2>
         {closes && <p className="shrink-0 text-[0.95rem] text-[var(--color-text-muted)]">{closes}</p>}
       </div>
       {window !== "weekly" && <p className="mt-2 leading-snug text-[var(--color-text-secondary)]">A semana começou do zero e ainda não tem ninguém. Um quiz já te põe em 1º.</p>}
 
-      <ol className="mt-3 grid gap-1.5">
+      <ol className="mt-3 grid grid-cols-1 gap-1.5">
         {top.map((entry) => <li key={entry.player.handle}><RankRow {...entry} tight mine={entry.rank === me?.rank} /></li>)}
         {above && above.rank > top.length + 1 && <li className="rank-gap" aria-hidden="true"><i /><i /><i /></li>}
         {above && <li><RankRow {...above} tight /></li>}
@@ -52,10 +58,10 @@ function NextStep({ glance: { me, window } }: { glance: Glance }) {
   if (!me) return null;
   if (!me.rank) return <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">Você ainda não pontuou {IN_THE_WINDOW[window]}. Um quiz novo já te põe aqui.</p>;
   if (!me.next) return <p className="mt-3 font-semibold leading-snug">Você está na frente. Agora é segurar.</p>;
-  const missing = me.next.xp - me.xp + 1;
+  const { verb, amount } = missingXp(me.next.xp, me.xp);
   return (
     <div className="mt-3">
-      <p className="leading-snug"><strong className="tabular-nums">{missing.toLocaleString("pt-BR")} XP</strong> para passar {nameOf(me.next.player)}</p>
+      <p className="leading-snug">{verb} <strong className="tabular-nums">{amount}</strong> para passar {nameOf(me.next.player)}</p>
       <div className="rank-chase" aria-hidden="true"><i style={{ width: `${Math.round((me.xp / (me.next.xp + 1)) * 100)}%` }} /></div>
     </div>
   );
@@ -91,7 +97,7 @@ export function RankingStrip() {
             <span className="title rank-strip-place">{me.rank}º</span>
             <span className="min-w-0 flex-1 text-left leading-tight">
               <strong className="block">Você {IN_THE_WINDOW[window]}</strong>
-              <span className="block truncate text-[var(--color-text-secondary)]">{me.next ? `${(me.next.xp - me.xp + 1).toLocaleString("pt-BR")} XP para passar ${nameOf(me.next.player)}` : "Na frente de todo mundo"}</span>
+              <span className="block truncate text-[var(--color-text-secondary)]">{me.next ? `${missingXp(me.next.xp, me.xp).amount} para passar ${nameOf(me.next.player)}` : "Na frente de todo mundo"}</span>
             </span>
           </>
         ) : (

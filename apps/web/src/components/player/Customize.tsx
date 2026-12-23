@@ -96,7 +96,7 @@ export default function Customize({ player, image, fallback, who, outfit }: Cust
       </div>
 
       <div className="min-w-0">
-        <div className="tabs" role="tablist" aria-label="O que mudar">
+        <div className="tabs dress-slots" role="tablist" aria-label="O que mudar">
           {SLOTS.map((item) => (
             <button key={item.slot} id={`peca-${item.slot}`} type="button" role="tab" aria-selected={slot === item.slot} aria-controls="pecas" onClick={() => open(item.slot)}>{item.label}</button>
           ))}

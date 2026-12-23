@@ -3,7 +3,7 @@ import "@/styles/player.css";
 import { rankingEnd, type RankedPlayer, type RankingWindow } from "@funsona/shared";
 import { Face, nameOf, PlayerName, profileHref, RankRow } from "@/components/player/Player";
 import Scene from "@/components/quiz/Scene.astro";
-import { closesIn } from "@/components/ranking/RankingGlance";
+import { closesIn, missingXp } from "@/components/ranking/RankingGlance";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
@@ -45,7 +45,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
     <div class="arena-words">
       <p class="font-bold text-[var(--tint-strong)]">Hall da Fama</p>
       <h1 class="title mt-1 text-[clamp(3.6rem,min(14vw,15svh),8.5rem)]">Ranking dos jogadores</h1>
-      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">Compare desempenho, acompanhe sua evolução e mire o topo.{closes && <> A lista {PERIOD[timeWindow]} {closes}.</>}</p>
+      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">Compare desempenho, acompanhe sua evolução e mire o topo.{closes && ` A lista ${PERIOD[timeWindow]} ${closes}.`}</p>
       <nav class="tabs mx-auto mt-6" aria-label="Período do ranking">
         {tabs.map((tab) => <a href={`?window=${tab.value}`} aria-current={timeWindow === tab.value ? "page" : undefined}>{tab.label}</a>)}
       </nav>
@@ -74,7 +74,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
     </ol>
   </section>
 
-  <section class="mx-auto grid max-w-4xl gap-10 px-4 pb-20 pt-10 sm:px-6">
+  <section class="mx-auto grid max-w-4xl grid-cols-1 gap-10 px-4 pb-20 pt-10 sm:px-6">
     {entries.length < 3 && (
       <div class="grid items-center justify-items-start gap-x-10 gap-y-5 sm:grid-cols-[1fr_auto]">
         <div>
@@ -95,7 +95,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
         <p class="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
           {!myRank && "Você ainda não pontuou neste período. Um quiz novo já te põe na lista."}
           {myRank === 1 && "Você está na frente. Agora é segurar."}
-          {next && <>Faltam <strong class="text-[var(--color-text-primary)]">{(next.xp - myXp + 1).toLocaleString("pt-BR")} XP</strong> para passar {nameOf(next.player)}.</>}
+          {next && <>{missingXp(next.xp, myXp).verb} <strong class="text-[var(--color-text-primary)]">{missingXp(next.xp, myXp).amount}</strong> para passar {nameOf(next.player)}.</>}
         </p>
       </div>
     )}
@@ -103,7 +103,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
     {rest.length > 0 && (
       <div>
         <h2 class="title mb-3 text-[clamp(2.4rem,6vw,3.6rem)]">Demais posições</h2>
-        <ol class="grid gap-1.5" start="4">
+        <ol class="grid grid-cols-1 gap-1.5" start="4">
           {rest.map((entry) => <li><RankRow {...entry} mine={entry === mine} /></li>)}
         </ol>
       </div>
@@ -127,7 +127,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to top, var(--page), transparent 30%, oklch(0.155 0.035 var(--hue) / 0.35) 60%, oklch(0.155 0.035 var(--hue) / 0.8));
+    background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.45) 34%, oklch(0.155 0.035 var(--hue) / 0.55) 60%, oklch(0.155 0.035 var(--hue) / 0.8));
   }
   .arena-words {
     text-align: center;
@@ -177,7 +177,8 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
   }
   .podium :global(.podium-name) {
     max-width: 100%;
-    margin: 1.1rem 0.2rem 0.7rem;
+    margin: 1.6rem 0.2rem 0.7rem;
+    filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000) drop-shadow(0 0 8px rgb(0 0 0 / 0.8));
     font-size: clamp(1rem, 2.4vw, 1.3rem);
     font-weight: 750;
     line-height: 1.15;
