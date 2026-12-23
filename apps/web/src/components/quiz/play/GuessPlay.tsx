@@ -26,7 +26,7 @@ interface Guess {
 /** The answers in an order that does not give away the first one, which is where the editor keeps the right one. It is
  *  the same order every time, so a reload does not help. */
 function mixed(question: Question): Question {
-  const weight = (id: string) => [...`${question.id}${id}`].reduce((sum, letter) => (sum * 33 + letter.charCodeAt(0)) >>> 0, 5);
+  const weight = (id: string) => [...`${id}${question.id}`].reduce((hash, letter) => Math.imul(hash ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261) % 9973;
   return { ...question, options: [...question.options].sort((a, b) => weight(a.id) - weight(b.id)) };
 }
 
@@ -177,7 +177,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const right = picture.options.find((option) => option.right);
   return (
     <div className="guess stage night tinted">
-      <Place cover={placeOf(quiz)} at={pictures.length > 1 ? current / (pictures.length - 1) : 0.5} up={0.5} lit={shown} />
+      <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={shown} />
       <div className="stage-shade" />
       <div className="stage-top">
         <ExitDialog href={`/quiz/${quiz.slug}`} answered={all.length} onLeave={onLeave} />

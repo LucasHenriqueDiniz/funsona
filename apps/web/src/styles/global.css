@@ -685,13 +685,59 @@ span.avatar > span {
   line-height: 1;
   filter: grayscale(1) brightness(0.75);
 }
-.feat[data-earned] .feat-medal {
+.feat-state[data-earned] .feat-medal {
   border-color: var(--color-earned);
   background: var(--earned-box);
   filter: none;
 }
 .feat:not([data-earned]) .title {
   color: var(--color-text-secondary);
+}
+.medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+@media (width >= 48rem) {
+  .medals {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+.medal {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  text-align: center;
+}
+.medal > :first-child {
+  width: min(100%, 6.5rem);
+  justify-self: center;
+}
+.medal .feat-medal {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+.medal-name {
+  font-weight: 650;
+  line-height: 1.2;
+}
+.medal:not([data-earned]) .medal-name {
+  color: var(--color-text-secondary);
+}
+
+/* The name of a part of the page, and what can be done with it at the far end. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.section-head h2 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+}
+.section-head .act {
+  margin-left: auto;
 }
 
 /* ── Forms ──────────────────────────────────────────────────────────────── */
@@ -1503,10 +1549,27 @@ button.slot-letter:hover,
 .question {
   padding: 1.75rem 1.25rem 1.35rem;
 }
-.question h2 {
+.question-text {
+  font-family: var(--font-display);
   font-size: clamp(2.15rem, 9.4vw, 2.7rem);
   font-weight: 800;
   line-height: 0.98;
+  text-wrap: balance;
+  transition: opacity 0.16s;
+}
+.choice-label {
+  transition: opacity 0.16s;
+}
+/* What is there now and what comes later, one over the other: the place has the size of the largest of them. */
+.same-place {
+  display: grid;
+}
+.same-place > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.reserve {
+  visibility: hidden;
 }
 .question-steps {
   display: flex;
@@ -1599,7 +1662,7 @@ button.slot-letter:hover,
   opacity: 0;
 }
 .stage-talk[data-leaving] h2,
-.stage-talk[data-leaving] .choice {
+.stage-talk[data-leaving] .choice-label {
   opacity: 0;
 }
 .play-ad {
@@ -1644,13 +1707,13 @@ button.slot-letter:hover,
   .reveal-talk h2 {
     animation: rise 0.5s 0.4s backwards;
   }
-  /* The question is said, word by word, in a third of a second; then the answers come up. The first one is there from
-     the start: it is what the page waits for. */
+  /* The question is said, word by word, in a third of a second; the answers come in where the others were. The first one
+     is there from the start: it is what the page waits for. */
   [data-said] .question h2 > span {
     animation: word 0.18s calc(var(--i) * 28ms) both;
   }
-  [data-said] .choice {
-    animation: rise 0.3s calc(0.14s + var(--i) * 45ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+  [data-said] .choice-label {
+    animation: word 0.22s 0.1s both;
   }
 }
 @keyframes cast-idle {
@@ -1683,7 +1746,6 @@ button.slot-letter:hover,
 @keyframes said {
   from {
     opacity: 0;
-    transform: translate(1rem, 2.5rem) scale(0.94);
   }
 }
 @keyframes word {
@@ -1704,7 +1766,7 @@ button.slot-letter:hover,
   .question {
     padding: 2.4rem 2rem 1.9rem;
   }
-  .question h2 {
+  .question-text {
     font-size: clamp(3rem, 4.6vw, 4.6rem);
     line-height: 0.95;
   }

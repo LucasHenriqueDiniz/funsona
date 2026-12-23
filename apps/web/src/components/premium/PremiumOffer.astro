@@ -10,12 +10,11 @@ import { SCENES } from "@/lib/scenes";
 import PremiumCheckout from "./PremiumCheckout";
 import PremiumStage from "./PremiumStage";
 
-// The page of a Premium on sale. It promises only what exists: take a line out before taking the feature out.
+// The page of a Premium on sale, for whoever does not have it. It promises only what exists: take a line out before taking the feature out.
 interface Props {
   user: UserProfile | null;
 }
 const { user } = Astro.props;
-const subscriber = Boolean(user?.is_premium);
 const player: PlayerLook & { xp: number } = {
   handle: "",
   display_name: user?.display_name || "Você",
@@ -45,18 +44,18 @@ const example: QuizNumbersData = {
   ],
 };
 
-const everyone = ["Jogar todos os quizzes, com resultado explicado", "Criar e publicar quizzes, de todos os tipos", "Curtir, comentar e aparecer no ranking", "Banners, molduras e cores que abrem com nível e conquista"];
+const everyone = ["Jogar todos os quizzes, com resultado explicado", "Criar e publicar quizzes, de todos os tipos", "Curtir, comentar e aparecer no ranking", "Peças na sua cor desde o começo, e outras que abrem com conquistas"];
 const premium = ["Banners, molduras e nomes que se mexem", "Comentários com estilo", "Selo dourado ao lado do nome", "Cor e cenário próprios nos seus quizzes", "Números dos seus quizzes"];
 const questions = [
   ["O Premium dá XP ou posição no ranking?", "Não. XP só se ganha jogando, e a conta é a mesma para todo mundo. O Premium muda como você aparece, não onde."],
-  ["Como eu cancelo?", "Em Configurações, no botão “Cancelar assinatura”. É na hora, sem e-mail e sem pergunta. Você continua Premium até o fim do período que já pagou."],
-  ["E se eu me arrepender?", "Nos primeiros 7 dias você pede o dinheiro de volta no mesmo lugar, e ele volta inteiro."],
+  ["Como eu cancelo?", "Em Configurações, no botão “Cancelar assinatura”. É na hora, sem e-mail e sem pergunta. Você continua Premium até o fim do período que já pagou e não é cobrado de novo. O mês em andamento não volta em parte."],
+  ["E se eu me arrepender?", "Nos primeiros 7 dias você pede o dinheiro de volta em Configurações, e ele volta inteiro. Depois disso o pagamento não é devolvido. Se aconteceu algo fora do comum, escreva pelo Contato: a gente avalia caso a caso."],
   ["O que acontece com o que eu equipei se eu cancelar?", "Fica guardado. Seu perfil volta para as peças grátis e, se você assinar de novo, tudo volta como estava."],
   ["Preciso do Premium para jogar?", "Não. Todos os quizzes são gratuitos, e dá para jogar sem criar conta."],
 ];
 ---
 
-<PremiumStage client:load player={player} subscriber={subscriber} />
+<PremiumStage client:load player={player} />
 
 <section class="px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
   <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Tudo isto se mexe</h2>
@@ -119,19 +118,17 @@ const questions = [
   </table>
 </section>
 
-{!subscriber && (
-  <section id="preco" class="scroll-mt-24 px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
-    <div class="offer-price">
-      <div>
-        <h2 class="title text-[clamp(3.4rem,9vw,7.5rem)]">Menos que um café</h2>
-        <ul class="mt-6 grid gap-2.5 text-lg font-semibold leading-snug">
-          {["Cancele aqui mesmo, em Configurações, na hora.", "7 dias para se arrepender, com o dinheiro de volta.", "XP e ranking iguais para todo mundo."].map((line) => <li class="flex gap-3"><Icon name="check" className="mt-0.5 h-6 w-6 shrink-0" />{line}</li>)}
-        </ul>
-      </div>
-      <PremiumCheckout client:visible signedIn={Boolean(user)} />
+<section id="preco" class="scroll-mt-24 px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+  <div class="offer-price">
+    <div>
+      <h2 class="title text-[clamp(3.4rem,9vw,7.5rem)]">Menos que um café</h2>
+      <ul class="mt-6 grid gap-2.5 text-lg font-semibold leading-snug">
+        {["Ajuda o FunSona a continuar no ar, de graça para todo mundo.", "Cancele quando quiser, em Configurações. Você continua Premium até o fim do que já pagou.", "XP e ranking iguais para todo mundo."].map((line) => <li class="flex gap-3"><Icon name="check" className="mt-0.5 h-6 w-6 shrink-0" />{line}</li>)}
+      </ul>
     </div>
-  </section>
-)}
+    <PremiumCheckout client:visible signedIn={Boolean(user)} />
+  </div>
+</section>
 
 <section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:px-10 lg:py-28">
   <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Dúvidas</h2>

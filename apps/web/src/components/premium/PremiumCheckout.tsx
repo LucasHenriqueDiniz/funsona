@@ -1,44 +1,39 @@
 import { useState } from "react";
-import { money, PLANS, type Plan } from "@funsona/shared";
+import { money, PLANS, REFUND_DAYS, type Plan } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 
-/** The price, by month or by year, and the way to the checkout. */
-export default function PremiumCheckout({ signedIn }: { signedIn: boolean }) {
-  const [plan, setPlan] = useState<Plan>("year");
-  const [leaving, setLeaving] = useState(false);
-  const [error, setError] = useState("");
-  const { cents, every } = PLANS[plan];
-  // R$ 39 and R$ 4,90: without cents when there are none.
-  const price = money(cents).replace(/^R\$\s*/, "").replace(/,00$/, "");
-  const freeMonths = Math.floor(12 - PLANS.year.cents / PLANS.month.cents);
+// R$ 39 and R$ 4,90: without cents when there are none.
+const price = (cents: number) => money(cents).replace(/,00$/, "");
 
-  async function buy() {
+/** The price by month and the way to the checkout, and the year for whoever prefers it. */
+export default function PremiumCheckout({ signedIn }: { signedIn: boolean }) {
+  const [leaving, setLeaving] = useState<Plan | null>(null);
+  const [error, setError] = useState("");
+
+  async function buy(plan: Plan) {
     if (!signedIn) {
       window.location.href = `/login?redirect=${encodeURIComponent("/premium#preco")}`;
       return;
     }
-    setLeaving(true);
+    setLeaving(plan);
     setError("");
     const { data, error } = await apiFetch<{ url: string }>("/stripe/checkout", { method: "POST", auth: "required", body: JSON.stringify({ plan }) });
     if (data?.url) window.location.href = data.url;
     else {
       setError(error || "Não deu para abrir o pagamento agora. Tente de novo.");
-      setLeaving(false);
+      setLeaving(null);
     }
   }
 
   return (
-    <div className="price">
-      <fieldset className="price-switch">
-        <legend className="sr-only">Como pagar</legend>
-        {(Object.keys(PLANS) as Plan[]).map((one) => (
-          <label key={one}><input type="radio" name="plano" value={one} checked={plan === one} onChange={() => setPlan(one)} />{PLANS[one].label}</label>
-        ))}
-      </fieldset>
-      <p className="price-value" aria-live="polite"><span>R$</span><strong className="title">{price}</strong><span>{every}</span></p>
-      <p className="mt-2 font-semibold">{plan === "month" ? "Cobrado todo mês." : `Sai por ${money(PLANS.year.cents / 12)} por mês: ${freeMonths} meses de graça.`}</p>
-      <button type="button" className="btn price-buy" disabled={leaving} onClick={() => void buy()}>{leaving ? "Abrindo o pagamento…" : signedIn ? "Assinar" : "Entrar e assinar"}</button>
+    <div>
+      <p className="price-value"><span>R$</span><strong className="title">{price(PLANS.month.cents).replace(/^R\$\s*/, "")}</strong><span>{PLANS.month.every}</span></p>
+      <button type="button" className="btn price-buy" disabled={leaving !== null} onClick={() => void buy("month")}>{leaving === "month" ? "Abrindo o pagamento…" : signedIn ? "Assinar por mês" : "Entrar e assinar"}</button>
+      <button type="button" className="price-year" disabled={leaving !== null} onClick={() => void buy("year")}>
+        {leaving === "year" ? "Abrindo o pagamento…" : <><span>Ou {price(PLANS.year.cents)} por ano</span> <span>dá {money(PLANS.year.cents / 12)} por mês</span></>}
+      </button>
       {error && <p role="alert" className="mt-3 font-semibold">{error}</p>}
+      <p className="mt-4 leading-snug">Arrependeu? Em até {REFUND_DAYS} dias devolvemos o valor inteiro.</p>
     </div>
   );
 }

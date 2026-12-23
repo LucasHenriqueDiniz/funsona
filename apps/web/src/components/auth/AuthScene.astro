@@ -13,8 +13,8 @@ interface Props {
   canonical: string;
   /** The place, when the person did not come from a quiz. */
   scene: string;
-  /** Which side of a wide screen the form is on. */
-  side: "left" | "right";
+  /** The form has more fields than fit a phone with the usual air. */
+  tall?: boolean;
   /** The name on the edge of the box. */
   plate: string;
   /** The title of the box and the line under it. That line says where the person goes back to, when they came from a quiz. */
@@ -25,7 +25,7 @@ interface Props {
   facts: string[];
 }
 
-const { title, description, canonical, scene, side, plate, heading, intro, headline, lead, facts } = Astro.props;
+const { title, description, canonical, scene, tall = false, plate, heading, intro, headline, lead, facts } = Astro.props;
 
 const slug = Astro.url.searchParams.get("redirect")?.match(/^\/quiz\/([a-z0-9-]+)(?:\/play)?(?:#|$)/)?.[1];
 const { data: quiz } = slug && slug !== "new" ? await apiFetch(`/quizzes/${slug}`) : { data: null };
@@ -33,7 +33,7 @@ const cover: string = quiz?.cover_url || scene;
 ---
 
 <Layout canonical={canonical} title={title} description={description} hideNav={true} hideFooter={true} scene hue={coverHue(cover)}>
-  <div class:list={["auth night tinted", side === "left" && "auth-left"]}>
+  <div class:list={["auth night tinted", tall && "auth-tall"]}>
     <Scene cover={cover} eager />
     <div class="auth-shade"></div>
 
@@ -196,7 +196,7 @@ const cover: string = quiz?.cover_url || scene;
   }
   /* The four fields of the sign-up, one under the other on a phone, need the smaller sizes sooner. */
   @media (height < 56rem) and (width < 40rem) {
-    .auth-left {
+    .auth-tall {
       --gap: 0.6rem;
       --control: 2.8rem;
     }
@@ -220,19 +220,13 @@ const cover: string = quiz?.cover_url || scene;
       column-gap: 4rem;
       padding: 1.5rem 4vw 1.5rem 2.5rem;
     }
-    .auth-left {
-      grid-template-columns: 32rem minmax(0, 1fr);
-      padding-inline: 4vw 2.5rem;
+    .auth-tall {
+      grid-template-columns: minmax(0, 1fr) 32rem;
     }
     .auth-shade {
       background:
         linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.6) 38%, transparent 75%),
         linear-gradient(to left, oklch(0.155 0.035 var(--hue) / 0.7), transparent 60%);
-    }
-    .auth-left .auth-shade {
-      background:
-        linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.6) 38%, transparent 75%),
-        linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.7), transparent 60%);
     }
     .auth-words {
       display: block;
@@ -259,13 +253,6 @@ const cover: string = quiz?.cover_url || scene;
     .auth-side {
       grid-area: 1 / 2 / span 2;
       justify-content: center;
-    }
-    /* The box takes the whole height, so the name of the site stays with the words. */
-    .auth-left .auth-side {
-      grid-column: 1;
-    }
-    .auth-left :is(.auth-words, .auth-logo) {
-      grid-column: 2;
     }
     .auth-scroll {
       padding: 0.9rem 2rem 1.1rem;

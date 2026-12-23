@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import ProfileHeader from "@/components/profile/ProfileHeader.astro";
-import ProfileActivityTabs from "@/components/profile/ProfileActivityTabs";
+import ProfileSections from "@/components/profile/ProfileSections";
 import { apiFetch } from "@/lib/api";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 
@@ -34,5 +34,5 @@ const stats = [
 
 <Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${createdQuizzes.length} quizzes criados.`} scene>
   <ProfileHeader profile={profile} stats={stats} />
-  <ProfileActivityTabs userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={false} client:load />
+  <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={false} client:load />
 </Layout>

@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import ProfileHeader from "@/components/profile/ProfileHeader.astro";
 import Icon from "@/components/ui/Icon";
-import ProfileActivityTabs, { type ProfileQuiz } from "@/components/profile/ProfileActivityTabs";
+import ProfileSections, { type ProfileQuiz } from "@/components/profile/ProfileSections";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { premiumNow } from "@/lib/premium-now";
 
@@ -42,5 +42,5 @@ const stats = [
       <a href="/settings" class="btn btn-quiet"><Icon name="edit" className="h-5 w-5" />Editar</a>
     </Fragment>
   </ProfileHeader>
-  <ProfileActivityTabs userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={true} numbers={has || onSale} client:load />
+  <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={true} numbers={has || onSale} client:load />
 </Layout>

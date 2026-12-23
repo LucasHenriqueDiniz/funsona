@@ -154,7 +154,7 @@ export default function DuelPlay({ quiz, currentUserId, onLeave }: PlayProps) {
 
   return (
     <div className="duel stage night tinted" data-voted={mine ? "" : undefined}>
-      <Place cover={placeOf(quiz)} at={duels.length > 1 ? current / (duels.length - 1) : 0.5} up={0.5} lit={0.7} />
+      <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={0.7} />
       <div className="stage-top duel-top">
         <ExitDialog href={`/quiz/${quiz.slug}`} answered={Object.keys(answers).length} onLeave={onLeave} />
         <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>

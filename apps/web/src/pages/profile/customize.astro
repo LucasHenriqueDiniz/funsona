@@ -10,9 +10,19 @@ import { wearable, type Wearer } from "@funsona/shared";
 const user = await getProfile(Astro);
 if (!user) return Astro.redirect("/login?redirect=/profile/customize");
 
-const { data: achievements } = await apiFetchServer<{ slug: string; earned: boolean }[]>(Astro, "/users/me/achievements");
+interface Achievement {
+  slug: string;
+  earned: boolean;
+  criteria_type: string;
+  criteria_value: number;
+  /** How much of it the person has. */
+  current?: number;
+}
+const { data: achievements } = await apiFetchServer<Achievement[]>(Astro, "/users/me/achievements");
+const goals = Object.fromEntries(
+  (achievements ?? []).filter(({ current }) => current !== undefined).map(({ slug, criteria_type, criteria_value, current }) => [slug, { have: Math.min(current!, criteria_value), need: criteria_value, of: criteria_type }])
+);
 const who: Wearer = {
-  level: user.level || 1,
   is_premium: user.is_premium,
   achievements: (achievements ?? []).filter(({ earned }) => earned).map(({ slug }) => slug),
 };
@@ -29,6 +39,7 @@ const { handle, display_name, avatar_url, level, is_premium, xp } = user;
       image={user.banner_url}
       fallback={coverPicture(SCENES.village, 640)}
       who={who}
+      goals={goals}
       outfit={wearable(user.outfit, who)}
     />
   </div>

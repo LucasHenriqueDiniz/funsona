@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Face, PlayerName, profileHref, worn } from "@/components/player/Player";
+import { Face, inMyColour, PlayerName, profileHref, worn } from "@/components/player/Player";
 import Icon from "@/components/ui/Icon";
 import { commentDate, fullDate, type Comment } from "./use-comments";
 
@@ -34,7 +34,7 @@ export default function CommentItem({ comment, authorId, currentUserId, deleting
           {authorId === user.id && <span className="remark-author">Fez este quiz</span>}
           <time dateTime={comment.created_at} title={fullDate(comment.created_at)}>{commentDate(comment.created_at)}</time>
         </p>
-        <div className="bubble cosmetic" data-comment={worn(user, "comment")}>
+        <div className="bubble cosmetic" data-comment={worn(user, "comment")} style={inMyColour(user)}>
           <p className={`whitespace-pre-wrap ${open ? "" : "line-clamp-5"}`}>{content}</p>
           {long && <button type="button" className="mt-1 min-h-11 font-bold underline underline-offset-4" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Mostrar menos" : "Ler tudo"}</button>}
         </div>

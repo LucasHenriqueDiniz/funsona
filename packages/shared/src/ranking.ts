@@ -27,6 +27,8 @@ export interface RankingGlance {
   top: RankedPlayer[];
   /** Who asks, when signed in. `rank` is null before the first XP of the window. */
   me: { rank: number | null; xp: number; player: PlayerLook; next: RankedPlayer | null } | null;
+  /** Premium is on sale and who asks does not have it. */
+  offer?: boolean;
 }
 
 /** What a saved result did to the person's place. */

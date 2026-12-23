@@ -56,18 +56,23 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
           ? <button type="button" className="btn btn-play" disabled={busy !== null} onClick={() => void change("resume")}>{busy ? "Voltando…" : "Continuar assinando"}</button>
           : <button type="button" className="btn btn-quiet max-sm:w-full" onClick={() => dialog.current?.showModal()}>Cancelar assinatura</button>}
       </div>
+      {!ends_at && <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">Se cancelar, você continua Premium até o fim do período que já pagou e não é cobrado de novo.</p>}
       {!dialog.current?.open && <div className="mt-3"><FormError>{error}</FormError></div>}
 
       <dialog ref={dialog} className="sheet" aria-labelledby="cancelar" onClose={() => setError("")} onClick={(event) => event.target === dialog.current && dialog.current?.close()}>
         <div className="p-6 sm:p-7">
           <h2 id="cancelar" className="title text-[2.6rem]">Cancelar o Premium?</h2>
-          <p className="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">Você não paga mais nada e continua Premium até {day(renews_at)}. O que você equipou fica guardado, caso volte.</p>
+          <p className="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">Você continua Premium até {day(renews_at)} e não é cobrado de novo. O valor do período em andamento não volta em parte. O que você equipou fica guardado, caso volte.</p>
           <div className="mt-6 grid gap-2.5">
             <button type="button" className="btn btn-bad" disabled={busy !== null} onClick={() => void change("cancel")}>{busy === "cancel" ? "Cancelando…" : "Cancelar assinatura"}</button>
             {refundable && <button type="button" className="btn btn-quiet" disabled={busy !== null} onClick={() => void change("refund")}>{busy === "refund" ? "Devolvendo…" : `Cancelar e receber ${money(amount)} de volta`}</button>}
             <button type="button" className="act justify-center" onClick={() => dialog.current?.close()}>Continuar Premium</button>
           </div>
-          {refundable && <p className="mt-4 leading-snug text-[var(--color-text-muted)]">O dinheiro de volta vale até {day(refund_until!)}. Com ele, o Premium termina na hora.</p>}
+          <p className="mt-4 leading-snug text-[var(--color-text-secondary)]">
+            {refundable
+              ? <>O dinheiro de volta vale até {day(refund_until!)}. Com ele, o Premium termina na hora.</>
+              : <>Precisa de um reembolso? Escreva pelo <a href="/contact" className="link">Contato</a>. A gente avalia caso a caso.</>}
+          </p>
           <div className="mt-3"><FormError>{error}</FormError></div>
         </div>
       </dialog>
