@@ -1,6 +1,7 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
+import { DEMO_ON, personIn } from "@/lib/demo";
 import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
