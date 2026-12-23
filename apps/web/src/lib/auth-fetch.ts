@@ -1,3 +1,4 @@
+import { $authStore } from "@clerk/astro/client";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
 import { getClerkIfLoaded } from "@/lib/clerk-client";
 
@@ -32,9 +33,20 @@ export type ApiFetchInit = Omit<RequestInit, "credentials"> & {
   auth?: "required" | "optional" | "none";
 };
 
+/**
+ * How long a request waits for Clerk's script. The page already says who is signed in (the server put it there): a
+ * visitor without an account has no token to wait for, and someone signed in would be shown as a stranger if the
+ * request went without one.
+ */
+function clerkWaitMs(): number | undefined {
+  const { userId } = $authStore.get();
+  if (userId === undefined) return undefined;
+  return userId ? 30_000 : 0;
+}
+
 /** Resolves a fresh Clerk session token, or null when signed out / Clerk unavailable. */
 export async function getSessionToken(opts?: { skipCache?: boolean }): Promise<string | null> {
-  const clerk = await getClerkIfLoaded();
+  const clerk = await getClerkIfLoaded(clerkWaitMs());
   if (!clerk?.session) return null;
   try {
     return await clerk.session.getToken(opts?.skipCache ? { skipCache: true } : undefined);

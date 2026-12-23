@@ -22,6 +22,32 @@ for (const [key, value] of Object.entries(process.env)) {
   }
 }
 
+// Clerk's integration makes every island on the page wait for the script of clerk.funsona.com before it
+// hydrates, so with that script slow or blocked nobody could play, signed in or not. This starts the same script
+// without waiting for it. What the first render needs is ready anyway: the server puts who is signed in into the
+// page, and runInjectionScript reads that before it loads anything.
+function hydrateBeforeClerk(integration) {
+  const setup = integration.hooks["astro:config:setup"];
+  return {
+    ...integration,
+    hooks: {
+      ...integration.hooks,
+      "astro:config:setup": (options) =>
+        setup({
+          ...options,
+          injectScript(stage, script) {
+            if (stage !== "before-hydration") return options.injectScript(stage, script);
+            const call = /await (runInjectionScript\([\s\S]*\));\s*$/;
+            if (!call.test(script)) {
+              throw new Error("@clerk/astro changed its before-hydration script: see hydrateBeforeClerk in astro.config.mjs");
+            }
+            options.injectScript(stage, script.replace(call, "$1.catch((error) => console.error(error));"));
+          },
+        }),
+    },
+  };
+}
+
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || "https://funsona.com",
   output: "server",
@@ -39,10 +65,12 @@ export default defineConfig({
     // wasted bytes. Localization still applies to Clerk-generated texts
     // (verification emails, error longMessages). Options here are
     // JSON-serialized into the injected script, so only plain values work.
-    clerk({
-      localization: ptBR,
-      prefetchUI: false,
-    }),
+    hydrateBeforeClerk(
+      clerk({
+        localization: ptBR,
+        prefetchUI: false,
+      }),
+    ),
   ],
   prefetch: {
     prefetchAll: false,
