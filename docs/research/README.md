@@ -20,14 +20,6 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - `client:*` directives control hydration precisely.
 - **Decision**: Astro is better for content-heavy, SEO-first apps. Do not revisit unless we need something exclusive to Next.js.
 
-## Supabase Auth on Workers
-
-- `supabase-js` works on Cloudflare Workers.
-- OAuth flow: callback handled by the Worker → exchange code → set httpOnly cookie.
-- JWT verification in the Worker with `jose` (Web Crypto API).
-- No need for `next/headers` or `cookies()`.
-- **Decision**: keep auth in the Worker with cookies. Do not revisit.
-
 ## Cloudflare KV Limits
 
 - Max key: 512 bytes
@@ -39,24 +31,19 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 
 ## Stripe on Workers
 
-- The `stripe` package works with the Node.js compat flag on Workers.
-- Webhook verification needs the raw body (`c.req.raw.text()` in Hono).
+- The `stripe` package runs on Workers without the Node.js compat flag, on `fetch` and Web Crypto.
+- Webhook verification needs the raw body (`c.req.raw.text()` in Hono) and `constructEventAsync`.
+  Web Crypto has no synchronous API, so `constructEvent` throws on Workers before it reads the
+  signature: found on 2026-12-13, when the live endpoint answered 400 to every event.
 - Checkout sessions are created in the Worker, redirecting to the Stripe hosted page.
 - **Decision**: keep Stripe in the Worker. Do not revisit.
 
 ## Alternatives Evaluated and Rejected
 
-### D1 (Cloudflare) instead of Supabase Postgres
-- Rejected: SQLite has no native full-text search, limited JSONB, no complex triggers, single-writer.
-- **Status**: do not revisit unless Supabase becomes indisputably expensive.
-
 ### Remix instead of Astro
 - Rejected: Remix hydrates the whole page. Astro is leaner for content.
 - **Status**: do not revisit unless we need something exclusive to Remix.
 
-### Clerk instead of Supabase Auth
-- Rejected: Clerk is paid and adds another vendor. Supabase Auth is free and integrated.
-- **Status**: do not revisit.
 
 ## Open Research Notes
 
@@ -103,3 +90,22 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - For Search, yes, if the text is in the server HTML: Google documents accordions as indexed and as
   not hidden-text spam. Text fetched on click is not indexed. No source covers the AdSense reviewer.
 - Full note and sources: `2026-10-20-folded-content-indexing/research.md`.
+
+## Superseded
+
+Decisions that the July 2026 move to D1, R2 and Clerk reversed. Kept as history; the stack on disk is
+in `../architecture/ARCHITECTURE.md`.
+
+### D1 (Cloudflare) instead of Supabase Postgres
+- Rejected at first: SQLite has no native full-text search, limited JSONB, no complex triggers,
+  single-writer.
+- Reversed in July 2026: the database is D1 `funsona-db`, and the XP and streak triggers became code
+  in `apps/api/src/db/client.ts`.
+
+### Clerk instead of Supabase Auth
+- Rejected at first: Clerk is paid and adds another vendor. Supabase Auth is free and integrated.
+- Reversed in July 2026: auth is Clerk, verified by the Worker (`apps/api/src/middleware/auth.ts`).
+
+### Supabase Auth on Workers
+- `supabase-js` ran on Workers; the Worker handled the OAuth callback, set an httpOnly cookie and
+  verified JWTs with `jose`. Retired with the move to Clerk.

@@ -122,6 +122,13 @@ outcome keys and scoring weights.
 
 **What the control group keeps:** everything, including the 10-19 → 10-22 text.
 
+**Changes that reached every quiz page after the write**, the same in both groups, so the read can
+name them:
+
+| date | change |
+|---|---|
+| 2026-12-22 | `og:image` and the JSON-LD `image` point at the quiz's cover instead of a generated SVG that no network draws (#59). Head only: no visible text, title or layout |
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 

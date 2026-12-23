@@ -18,9 +18,9 @@ Goal: a playable platform, indexable by Google, with auth and basic gamification
   - [ ] Complete quiz CRUD API
   - [ ] Quiz play (trivia + personality)
   - [ ] Results + sharing
-  - [x] Supabase Storage upload
+  - [x] Image upload (R2, through the API)
 - [ ] F3: Gamification
-  - [ ] XP/level triggers (already in the database, needs tests)
+  - [ ] XP and levels (written by the API, needs tests: `docs/plans/safety-net/`)
   - [ ] Streaks
   - [ ] Leaderboard pages
 - [ ] F4: Monetization

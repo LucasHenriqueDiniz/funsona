@@ -1,10 +1,19 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { CreateQuizSchema, UpdateQuizSchema, CreateQuizResultSchema } from "@funsona/shared";
+import {
+  CreateQuizSchema,
+  UpdateQuizSchema,
+  CreateQuizResultSchema,
+  publishProblems,
+  type StoredQuizContent,
+} from "@funsona/shared";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
 import { quizXp } from "../domain/quiz-xp.js";
+import { deleteQuizImages } from "../lib/quiz-images.js";
+import { pageNumber } from "../lib/page.js";
+import { writeLimit } from "../lib/write-limit.js";
 import {
   getDb,
   newId,
@@ -139,8 +148,9 @@ function normalizeSettings(settings: unknown) {
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
-  const pageNum = Math.max(1, parseInt(page));
-  const limitNum = Math.min(50, Math.max(1, parseInt(limit)));
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
+  const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
   const { data, total } = await listQuizzes(c.env, {
@@ -216,10 +226,11 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 
   let personalized: QuizSummary[] = [];
   if (preferredTags.length > 0) {
-    const likeClauses = preferredTags.map(() => "tags LIKE ?").join(" OR ");
+    // instr(), not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a tag has no length limit.
+    const tagClauses = preferredTags.map(() => "instr(lower(tags), ?) > 0").join(" OR ");
     const { results } = await db
-      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${likeClauses}) ORDER BY attempts_count DESC LIMIT 48`)
-      .bind(...preferredTags.map((t) => `%"${t}"%`))
+      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
+      .bind(...preferredTags.map((t) => JSON.stringify(t)))
       .all<QuizSummary & { tags: string }>();
     personalized = results.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
   }
@@ -247,10 +258,12 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
+    // Only the publish rule speaks to the author. The rest of the schema speaks to whoever calls the API.
+    const problem = parsed.error.issues.find((issue) => issue.code === "custom");
+    return c.json({ success: false, error: problem?.message ?? "Invalid input", details: parsed.error.format() }, 400);
   }
 
   const slug =
@@ -259,6 +272,9 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   if (await slugExists(c.env, slug)) {
     return c.json({ success: false, error: "Slug already exists" }, 409);
   }
+
+  const limited = await writeLimit(c, "quiz");
+  if (limited) return limited;
 
   const normalizedTags = normalizeTags(parsed.data.tags);
   const id = newId();
@@ -289,7 +305,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const id = c.req.param("id");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = UpdateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -310,6 +326,17 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Archived quiz" }, 403);
   }
 
+  // Only when the edit touches what the rule reads: a quiz published before the rule can still get a new title.
+  const { type, status, content } = parsed.data;
+  if (type !== undefined || status !== undefined || content !== undefined) {
+    const [problem] = publishProblems({
+      type: type ?? quiz.type,
+      status: status ?? quiz.status,
+      content: content ?? parseJson<StoredQuizContent>(quiz.content, {}),
+    });
+    if (problem) return c.json({ success: false, error: problem.message }, 400);
+  }
+
   const normalizedTags = parsed.data.tags !== undefined ? normalizeTags(parsed.data.tags) : undefined;
   const updates = {
     ...parsed.data,
@@ -324,6 +351,8 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   if (normalizedTags !== undefined) {
     await syncQuizTags(c.env, id, normalizedTags);
   }
+  // The edit is saved whatever happens to the pictures it left out.
+  await deleteQuizImages(c.env, quiz, updated!).catch((error) => console.error("Pictures left after an edit:", error));
 
   return c.json({ success: true, data: serializeQuiz(updated!) });
 });
@@ -334,11 +363,18 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 
   const id = c.req.param("id");
   const quiz = await getQuizById(c.env, id);
-  if (!quiz || quiz.author_id !== userId) {
+  if (!quiz) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+  if (quiz.author_id !== userId) {
     return c.json({ success: false, error: "Forbidden" }, 403);
   }
 
+  // Pictures first: if the bucket fails, the quiz is still there and the author can try again. The other way
+  // round would leave them public with no row that names them.
+  await deleteQuizImages(c.env, quiz);
   await deleteQuiz(c.env, id);
+  await resolveOpenReports(c.env, "quiz", id, "deleted");
   return c.json({ success: true });
 });
 
@@ -346,7 +382,7 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
   const userId = c.get("userId");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizResultSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -356,6 +392,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   if (!quiz || quiz.status !== "PUBLISHED") {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "play");
+  if (limited) return limited;
 
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);
@@ -383,6 +422,13 @@ quizzesApp.post("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  if (!(await getQuizById(c.env, quizId))) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await likeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -392,6 +438,9 @@ quizzesApp.delete("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await unlikeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -421,6 +470,9 @@ quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
   if (!quiz) {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
+
+  const limited = await writeLimit(c, "report");
+  if (limited) return limited;
 
   await createReport(c.env, "quiz", quizId, userId, parsed.data.reason || null);
   return c.json({ success: true }, 201);

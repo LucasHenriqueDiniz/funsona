@@ -41,7 +41,9 @@ const CSP = [
   [
     `connect-src 'self' ${PUBLIC_API_ORIGIN}`,
     "https://clerk.funsona.com https://*.clerk.com https://*.clerk.accounts.dev",
-    "https://*.protect.clerk.com https://challenges.cloudflare.com",
+    // ":*" because Clerk's protection hosts answer on ports other than 443, and
+    // a source without a port allows 443 only.
+    "https://*.protect.clerk.com:* https://challenges.cloudflare.com",
     "https://cloudflareinsights.com https://static.cloudflareinsights.com",
     "https://www.google-analytics.com https://*.google-analytics.com",
     "https://analytics.google.com https://www.googletagmanager.com",
@@ -84,6 +86,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
 const PROTECTED_PATHS = ["/profile/me", "/quiz/new", "/settings"];
+const EDIT_QUIZ_PATH = /^\/quiz\/[^/]+\/edit\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the
 // values it hands the Worker. Clerk then holds a secret key that isn't a key,
@@ -108,7 +111,8 @@ const auth = defineMiddleware((context, next) => {
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
-      if (PROTECTED_PATHS.some((p) => path.startsWith(p)) && !authFn().userId) {
+      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || EDIT_QUIZ_PATH.test(path);
+      if (isProtected && !authFn().userId) {
         return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
       }
       return nextFn();

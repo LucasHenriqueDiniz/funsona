@@ -1,11 +1,11 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import QuizProgressBar from "./QuizProgressBar";
 import QuizQuestionCard from "./QuizQuestionCard";
 import QuizOptionButton from "./QuizOptionButton";
 import QuizResultScreen from "./QuizResultScreen";
 import QuizExitControl from "./QuizExitControl";
 import AdSlot from "@/components/ads/AdSlot";
-import { apiFetch } from "@/lib/auth-fetch";
+import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 
 // Support both old imported data format and new schema format
 interface RawOption {
@@ -15,6 +15,7 @@ interface RawOption {
   image_url?: string;
   imageUrl?: string;
   is_correct?: boolean;
+  isCorrect?: boolean;
   outcome_key?: string;
   outcomeWeights?: Record<string, number>;
 }
@@ -73,7 +74,6 @@ interface TriviaResult {
   value: string;
   title: string;
   description: string;
-  xpGained: number;
 }
 
 interface PersonalityResult {
@@ -82,7 +82,6 @@ interface PersonalityResult {
   title: string;
   description: string;
   imageUrl?: string;
-  xpGained: number;
 }
 
 type QuizResult = TriviaResult | PersonalityResult;
@@ -113,9 +112,18 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResult, setShowResult] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [xpGained, setXpGained] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+
+  // One play, from the first question to the result. "Jogar Novamente" starts another, so an answer from the API
+  // that arrives late knows it is not about the result on screen.
+  const play = useRef({ sent: false });
+
+  // The question or the result on screen: where the page scrolls to, and what a screen reader reads.
+  const cardRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const opened = useRef(false);
 
   const question = questions[currentQuestion];
   const isLast = currentQuestion === questions.length - 1;
@@ -140,6 +148,30 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     });
   }, [currentQuestion, questions]);
 
+  useLayoutEffect(() => {
+    // The page opens where the browser puts it.
+    if (!opened.current) {
+      opened.current = true;
+      return;
+    }
+    const card = cardRef.current;
+    if (!card) return;
+    const { top, bottom } = card.getBoundingClientRect();
+    const header = parseFloat(getComputedStyle(card).scrollMarginTop);
+    if (top < header || bottom > window.innerHeight) card.scrollIntoView({ behavior: "instant" });
+    titleRef.current?.focus({ preventScroll: true });
+  }, [currentQuestion, showResult]);
+
+  // Who is playing, asked while they read the last question: Clerk can take seconds to answer, or never do it, and
+  // the save has to start before the person leaves the result.
+  const auth = useRef<"optional" | "none">("optional");
+  useEffect(() => {
+    if (!isLast) return;
+    void getSessionToken().then((token) => {
+      auth.current = token ? "optional" : "none";
+    });
+  }, [isLast]);
+
   function calculateTriviaResult(): TriviaResult {
     const rawQuestions = quiz.content.questions || [];
     let score = 0;
@@ -147,9 +179,8 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       const selectedId = answers[q.id];
       const allOpts = q.options || q.answers || [];
       const selected = allOpts.find((o) => o.id === selectedId);
-      if (selected?.is_correct) score++;
+      if (selected?.is_correct ?? selected?.isCorrect) score++;
     });
-    const xpGained = score * 10 + questions.length * 2;
     let title = "Continue praticando";
     if (score === questions.length) title = "Perfeito!";
     else if (score > questions.length / 2) title = "Muito bem!";
@@ -158,7 +189,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       value: `${score}/${questions.length}`,
       title,
       description: `Você acertou ${score} de ${questions.length} perguntas.`,
-      xpGained,
     };
   }
 
@@ -183,7 +213,6 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
     const topKey = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0];
     const outcomes = quiz.content.outcomes || [];
     const outcome = outcomes.find((o) => o.key === topKey || o.title === topKey);
-    const xpGained = questions.length * 5;
 
     return {
       type: "outcome",
@@ -191,37 +220,41 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       title: outcome?.title || "Seu resultado",
       description: outcome?.description || "Obrigado por jogar!",
       imageUrl: outcome?.imageUrl || outcome?.image_url,
-      xpGained,
     };
   }
 
-  async function finishQuiz() {
-    setLoading(true);
+  function finishQuiz() {
+    const current = play.current;
+    if (current.sent) return;
+    current.sent = true;
+
     const quizResult = quizType === "TRIVIA" ? calculateTriviaResult() : calculatePersonalityResult();
-    try {
-      // Auth is optional here on purpose: anonymous plays are still recorded,
-      // they just don't earn XP for anyone.
-      await apiFetch(`/quizzes/${quiz.id}/results`, {
-        method: "POST",
-        body: JSON.stringify({
-          result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
-          result_value: quizResult.value,
-          xp_gained: quizResult.xpGained,
-        }),
-      });
-    } catch (err) {
-      console.error("Failed to save quiz result:", err);
-    }
     setResult(quizResult);
     setShowResult(true);
-    setLoading(false);
+
+    // The result does not wait for this. `keepalive` lets it finish if the person leaves the page, and if it
+    // fails there is no XP badge and nothing else changes.
+    // Auth is optional here on purpose: anonymous plays are still recorded, they just don't earn XP for anyone.
+    void apiFetch<{ xp_gained: number }>(`/quizzes/${quiz.id}/results`, {
+      method: "POST",
+      keepalive: true,
+      auth: auth.current,
+      body: JSON.stringify({
+        result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
+        result_value: quizResult.value,
+      }),
+    }).then(({ data }) => {
+      if (play.current === current) setXpGained(data?.xp_gained ?? 0);
+    });
   }
 
   function restart() {
+    play.current = { sent: false };
     setCurrentQuestion(0);
     setAnswers({});
     setShowResult(false);
     setResult(null);
+    setXpGained(0);
     setSelectedOption(null);
   }
 
@@ -239,12 +272,13 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
   // Result screen
   if (showResult && result) {
     return (
-      <div className="mx-auto w-full max-w-6xl">
+      <div ref={cardRef} className="mx-auto w-full max-w-6xl scroll-mt-[6.5rem]">
         <QuizResultScreen
+          titleRef={titleRef}
           title={result.title}
           description={result.description}
           imageUrl={result.type === "outcome" ? result.imageUrl : undefined}
-          xpGained={result.xpGained}
+          xpGained={xpGained}
           quizType={quizType}
           resultValue={result.value}
           quizId={quiz.id}
@@ -295,11 +329,14 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
       </div>
 
       <section className="space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-        <QuizQuestionCard
-          title={question.title}
-          imageUrl={question.imageUrl}
-          isAnimating={animating}
-        />
+        <div ref={cardRef} className="scroll-mt-[6.5rem]">
+          <QuizQuestionCard
+            titleRef={titleRef}
+            title={question.title}
+            imageUrl={question.imageUrl}
+            isAnimating={animating}
+          />
+        </div>
 
         {(() => {
           const hasAnyImages = question.options.some(opt => opt.imageUrl);
@@ -358,25 +395,13 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
           {isLast ? (
             <button
               onClick={finishQuiz}
-              disabled={!answers[question.id] || loading || animating}
+              disabled={!answers[question.id] || animating}
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 via-brand-500 to-accent-500 px-6 py-4 text-sm font-black text-white shadow-2xl shadow-brand-500/25 transition hover:-translate-y-0.5 hover:shadow-brand-500/35 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
             >
-              {loading ? (
-                <>
-                  <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
-                  Salvando...
-                </>
-              ) : (
-                <>
-                  Ver resultado
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                </>
-              )}
+              Ver resultado
+              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
             </button>
           ) : (
             <button

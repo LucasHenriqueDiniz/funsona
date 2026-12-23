@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { SignOutButton } from "@clerk/astro/react";
+import { getClerk } from "@/lib/clerk-client";
 import { useProfile } from "@/lib/use-profile";
 
 // Signed-in state comes from Clerk (useProfile -> useAuth), so the right nav
@@ -10,6 +10,7 @@ import { useProfile } from "@/lib/use-profile";
 export default function AuthNav() {
   const { isLoaded, isSignedIn, profile, profileError } = useProfile();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [signOut, setSignOut] = useState<"idle" | "leaving" | "failed">("idle");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,6 +22,17 @@ export default function AuthNav() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // The menu can open before Clerk's script arrives, and Clerk's own SignOutButton does nothing until then.
+  async function handleSignOut() {
+    setSignOut("leaving");
+    try {
+      const clerk = await getClerk();
+      await clerk.signOut({ redirectUrl: "/" });
+    } catch {
+      setSignOut("failed");
+    }
+  }
 
   if (!isLoaded || (isSignedIn && !profile && !profileError)) {
     return <div className="h-10 w-10 animate-pulse rounded-2xl bg-[var(--color-surface-muted)]" />;
@@ -95,16 +107,18 @@ export default function AuthNav() {
               Ranking
             </a>
             <div className="border-t border-[var(--color-border)] mt-1 pt-1">
-              <SignOutButton redirectUrl="/">
-                <button
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-bold text-red-500 transition hover:bg-red-500/5"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
-                  Sair
-                </button>
-              </SignOutButton>
+              <button
+                onClick={handleSignOut}
+                disabled={signOut === "leaving"}
+                className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-bold text-red-500 transition hover:bg-red-500/5"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                {signOut === "idle" && "Sair"}
+                {signOut === "leaving" && "Saindo…"}
+                {signOut === "failed" && "Não deu para sair. Tentar de novo"}
+              </button>
             </div>
           </div>
         )}

@@ -1,4 +1,5 @@
 import { useState, type ComponentProps } from "react";
+import { afterLoginUrl } from "@/lib/after-login";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
 import SocialButtons from "./SocialButtons";
 
@@ -6,6 +7,8 @@ type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]
 
 const inputClass =
   "w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15";
+
+const usernameRules = "De 4 a 30 caracteres: letras sem acento, números e underscores. Não pode ter só números.";
 
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
 // client SDK underneath (see lib/clerk-client.ts). Sign-up is a two-step flow:
@@ -40,6 +43,8 @@ export default function RegisterForm() {
 
     try {
       const clerk = await getClerk();
+      // Clerk follows the system's theme otherwise, and the site has its own switch.
+      document.getElementById("clerk-captcha")?.setAttribute("data-cl-theme", document.documentElement.dataset.theme ?? "auto");
       await clerk.client!.signUp.create({
         username,
         firstName: displayName,
@@ -65,7 +70,7 @@ export default function RegisterForm() {
       const attempt = await clerk.client!.signUp.attemptEmailAddressVerification({ code });
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
-        window.location.href = "/profile/me";
+        window.location.href = afterLoginUrl(window.location);
         return;
       }
       setError("Não foi possível concluir o cadastro. Tente novamente.");
@@ -90,11 +95,12 @@ export default function RegisterForm() {
     return (
       <form onSubmit={handleVerify} className="space-y-5">
         <div className="rounded-2xl border border-brand-500/25 bg-brand-500/10 px-4 py-3 text-sm text-[var(--color-text-secondary)]">
-          Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)]">{email}</span>.
+          Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)] [overflow-wrap:anywhere]">{email}</span>.
         </div>
         <div>
-          <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>
+          <label htmlFor="register-code" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>
           <input
+            id="register-code"
             type="text"
             required
             inputMode="numeric"
@@ -108,8 +114,8 @@ export default function RegisterForm() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-            <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+            <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {error}
@@ -137,73 +143,97 @@ export default function RegisterForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <SocialButtons action="Cadastrar" disabled={loading} onSelect={handleOAuth} />
 
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de usuário</label>
-        <input
-          type="text"
-          required
-          minLength={3}
-          maxLength={30}
-          pattern="[a-zA-Z0-9_]+"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="ex: maria_quiz"
-          className={inputClass}
-        />
-        <p className="text-xs text-[var(--color-text-muted)] mt-1">Apenas letras, números e underscores</p>
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
-        <input
-          type="text"
-          required
-          maxLength={50}
-          value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
-          placeholder="ex: Maria Silva"
-          className={inputClass}
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="seu@email.com"
-          className={inputClass}
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
-        <input
-          type="password"
-          required
-          minLength={8}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Mínimo 8 caracteres"
-          className={inputClass}
-        />
-      </div>
+      {/* Held while Clerk creates the account: its robot check can wait for a
+          click, and an email corrected meanwhile would not be the one it uses. */}
+      <fieldset disabled={loading} className="space-y-4">
+        <div>
+          <label htmlFor="register-username" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de usuário</label>
+          <input
+            id="register-username"
+            type="text"
+            required
+            autoComplete="off"
+            aria-describedby="register-username-hint"
+            // Clerk asks for at least 4 characters and refuses a name made only of
+            // digits. The API cuts the profile address at 30 and drops the "_" at
+            // its ends, so a letter is required: "1234_" would become "1234".
+            minLength={4}
+            maxLength={30}
+            pattern="(?=.*[a-zA-Z])[a-zA-Z0-9_]+"
+            title={usernameRules}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="ex: maria_quiz"
+            className={inputClass}
+          />
+          <p id="register-username-hint" className="text-xs text-[var(--color-text-muted)] mt-1">{usernameRules}</p>
+        </div>
+        <div>
+          <label htmlFor="register-display-name" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
+          <input
+            id="register-display-name"
+            type="text"
+            required
+            autoComplete="nickname"
+            maxLength={50}
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+            placeholder="ex: Maria Silva"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="register-email" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
+          <input
+            id="register-email"
+            type="email"
+            required
+            autoComplete="username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="seu@email.com"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="register-password" className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
+          <input
+            id="register-password"
+            type="password"
+            required
+            autoComplete="new-password"
+            minLength={8}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Mínimo 8 caracteres"
+            className={inputClass}
+          />
+        </div>
+      </fieldset>
 
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           {error}
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {loading ? "Criando conta..." : "Criar conta"}
-      </button>
+      <div>
+        {/* Clerk draws its robot check here when it wants a click. Without this
+            element it runs an invisible check that refuses a person it is unsure
+            about, with no way to prove otherwise. The check is at least 300px
+            wide, more than this column has on a phone, hence the margins. */}
+        <div id="clerk-captcha" data-cl-language="pt-br" data-cl-size="flexible" className="-mx-7 sm:mx-0" />
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Criando conta..." : "Criar conta"}
+        </button>
+      </div>
     </form>
   );
 }

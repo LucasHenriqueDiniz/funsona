@@ -56,7 +56,7 @@ export const QuizIntroContentSchema = z.object({
 export const QuizSchema = z.object({
   id: z.string().uuid(),
   slug: z.string().min(1).max(200),
-  title: z.string().min(1).max(200),
+  title: z.string().trim().min(1, "Dê um título ao quiz.").max(200),
   description: z.string().max(1000).nullable(),
   cover_url: z.string().url().nullable(),
   type: QuizTypeSchema,
@@ -74,7 +74,125 @@ export const QuizSchema = z.object({
   updated_at: z.string().datetime(),
 });
 
-export const CreateQuizSchema = QuizSchema.omit({
+// Quizzes imported before this schema keep other names for the same fields. QuizPlay reads both, so a rule
+// about what plays right has to read both too.
+type StoredOption = {
+  id?: string;
+  image_url?: string | null;
+  imageUrl?: string | null;
+  text?: string | null;
+  label?: string | null;
+  is_correct?: boolean | null;
+  isCorrect?: boolean | null;
+  outcome_key?: string | null;
+  outcomeWeights?: Record<string, number> | null;
+};
+type StoredQuestion = {
+  id?: string;
+  image_url?: string | null;
+  imageUrl?: string | null;
+  text?: string | null;
+  title?: string | null;
+  options?: StoredOption[] | null;
+  answers?: StoredOption[] | null;
+};
+type StoredOutcome = {
+  key?: string | null;
+  title?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  imageUrl?: string | null;
+};
+
+export type StoredQuizContent = { questions?: StoredQuestion[] | null; outcomes?: StoredOutcome[] | null };
+
+/** What is missing, in the words the author reads, and the field it is missing from. */
+export type QuizProblem = { path: (string | number)[]; message: string };
+
+/** What keeps a quiz from playing right once it is published. A draft or an archived quiz may be incomplete.
+ *  The editor shows these and the API refuses the quiz with them. */
+export function publishProblems(quiz: {
+  status: string;
+  type: QuizType;
+  content: StoredQuizContent;
+}): QuizProblem[] {
+  if (quiz.status !== "PUBLISHED") return [];
+
+  const problems: QuizProblem[] = [];
+  const questions = quiz.content.questions ?? [];
+  const outcomes = quiz.content.outcomes ?? [];
+
+  if (quiz.type === "PERSONALITY") {
+    if (outcomes.length < 2) {
+      problems.push({ path: ["content", "outcomes"], message: "Crie pelo menos 2 resultados." });
+    }
+    outcomes.forEach((outcome, i) => {
+      for (const [field, name] of [["title", "o título"], ["description", "a descrição"]] as const) {
+        if (isBlank(outcome[field])) {
+          problems.push({ path: ["content", "outcomes", i, field], message: `Resultado ${i + 1}: escreva ${name}.` });
+        }
+      }
+    });
+  }
+
+  if (questions.length === 0) {
+    problems.push({ path: ["content", "questions"], message: "Crie pelo menos uma pergunta." });
+  }
+  questions.forEach((question, i) => {
+    const path = ["content", "questions", i];
+    const add = (message: string, ...field: (string | number)[]) =>
+      problems.push({ path: [...path, ...field], message: `Pergunta ${i + 1}: ${message}` });
+
+    if (isBlank(question.title || question.text)) add("escreva a pergunta.", "text");
+
+    const options = question.options ?? question.answers ?? [];
+    if (options.length < 2) add("crie pelo menos 2 opções.", "options");
+    const blank = indexesOf(options, (option) => isBlank(option.label || option.text));
+    if (blank.length > 0) add(`escreva ${optionList("a", blank)}.`, "options", blank[0], "text");
+
+    if (quiz.type === "TRIVIA") {
+      // The game gives the point for any option marked right, so one is enough and two still play right.
+      if (!options.some((option) => option.is_correct ?? option.isCorrect)) {
+        add("marque a resposta certa.", "options", 0, "is_correct");
+      }
+    } else if (outcomes.length > 0) {
+      const loose = indexesOf(options, (option) => !leadsToOutcome(option, outcomes));
+      if (loose.length > 0) {
+        add(`escolha o resultado ${optionList("da", loose)}.`, "options", loose[0], "outcome_key");
+      }
+    }
+  });
+
+  return problems;
+}
+
+/** The oldest personality quizzes: an option gives points to several results. The editor cannot show that, so it leaves
+ *  their questions and results alone. */
+export function hasPointOptions(type: QuizType, { questions }: StoredQuizContent) {
+  return type === "PERSONALITY" && (questions ?? []).some((question) => (question.options ?? question.answers ?? []).some((option) => option.outcomeWeights));
+}
+
+function isBlank(text: string | null | undefined) {
+  return !text?.trim();
+}
+
+function leadsToOutcome(option: StoredOption, outcomes: StoredOutcome[]) {
+  const keys = [...(option.outcome_key ? [option.outcome_key] : []), ...Object.keys(option.outcomeWeights ?? {})];
+  return keys.length > 0 && keys.every((key) => outcomes.some((outcome) => outcome.key === key || outcome.title === key));
+}
+
+function indexesOf<T>(items: T[], matches: (item: T) => boolean) {
+  return items.flatMap((item, i) => (matches(item) ? [i] : []));
+}
+
+/** "a opção 2", or "as opções 1, 2 e 4". */
+function optionList(article: "a" | "da", indexes: number[]) {
+  const numbers = indexes.map((i) => String(i + 1));
+  const last = numbers.pop();
+  return numbers.length === 0 ? `${article} opção ${last}` : `${article}s opções ${numbers.join(", ")} e ${last}`;
+}
+
+const QuizInputSchema = QuizSchema.omit({
   id: true,
   slug: true,
   author_id: true,
@@ -89,8 +207,13 @@ export const CreateQuizSchema = QuizSchema.omit({
   slug: z.string().min(1).max(200).optional(),
 });
 
+export const CreateQuizSchema = QuizInputSchema.superRefine((quiz, ctx) => {
+  for (const problem of publishProblems(quiz)) ctx.addIssue({ code: z.ZodIssueCode.custom, ...problem });
+});
+
 // No slug: it is the quiz's public URL, and it is fixed once the quiz exists.
-export const UpdateQuizSchema = CreateQuizSchema.omit({ slug: true }).partial();
+// A partial quiz cannot be checked on its own: whoever saves it runs publishProblems() on the quiz as it will be.
+export const UpdateQuizSchema = QuizInputSchema.omit({ slug: true }).partial();
 
 // Quiz Result
 export const QuizResultSchema = z.object({

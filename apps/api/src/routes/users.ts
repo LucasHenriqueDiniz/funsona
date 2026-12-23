@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { Env } from "../index.js";
-import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
+import { authMiddleware, requireAuth, currentUserId, invalidateProfileCache } from "../middleware/auth.js";
 import {
   getDb,
   getProfileById,
@@ -10,6 +10,11 @@ import {
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
 } from "../db/client.js";
+import { dayInBrazil } from "../domain/brazil-day.js";
+import { streakOn } from "../domain/streak.js";
+import { clerkClient, ifUserExists } from "../lib/clerk.js";
+import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
+import { writeLimit } from "../lib/write-limit.js";
 
 const usersApp = new Hono<Env>();
 
@@ -29,22 +34,17 @@ function getProfileMediaColumns(kind: "avatar" | "banner") {
     : { url: "banner_url", path: "banner_path", source: "banner_source" };
 }
 
-usersApp.get("/me/streak", authMiddleware, requireAuth, async (c) => {
-  const userId = currentUserId(c);
-
-  const row = await getDb(c.env)
+async function getStreak(env: Env["Bindings"], userId: string) {
+  const row = await getDb(env)
     .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
     .bind(userId)
     .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
+  if (!row) return { current_streak: 0, longest_streak: 0, last_activity_date: null };
+  return { ...row, current_streak: streakOn(row.last_activity_date, row.current_streak, dayInBrazil(new Date())) };
+}
 
-  if (!row) {
-    return c.json({
-      success: true,
-      data: { current_streak: 0, longest_streak: 0, last_activity_date: null },
-    });
-  }
-
-  return c.json({ success: true, data: row });
+usersApp.get("/me/streak", authMiddleware, requireAuth, async (c) => {
+  return c.json({ success: true, data: await getStreak(c.env, currentUserId(c)) });
 });
 
 usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
@@ -53,7 +53,7 @@ usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
   const db = getDb(c.env);
   const [profile, streak, resultsCount, createdCount] = await Promise.all([
     getProfileById(c.env, userId),
-    db.prepare("SELECT current_streak, longest_streak FROM user_streaks WHERE user_id = ?").bind(userId).first<{ current_streak: number; longest_streak: number }>(),
+    getStreak(c.env, userId),
     db.prepare("SELECT count(*) as n FROM quiz_results WHERE user_id = ?").bind(userId).first<{ n: number }>(),
     db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ?").bind(userId).first<{ n: number }>(),
   ]);
@@ -67,8 +67,8 @@ usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
     data: {
       xp: profile.xp || 0,
       level: profile.level || 1,
-      current_streak: streak?.current_streak || 0,
-      longest_streak: streak?.longest_streak || 0,
+      current_streak: streak.current_streak || 0,
+      longest_streak: streak.longest_streak || 0,
       quizzes_played: resultsCount?.n || 0,
       quizzes_created: createdCount?.n || 0,
     },
@@ -79,7 +79,8 @@ usersApp.get("/me/activity", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const [created, played] = await Promise.all([
-    getUserCreatedQuizzes(c.env, userId, 6, false),
+    // All of them, not a sample: this list is where the author deletes a quiz.
+    getUserCreatedQuizzes(c.env, userId, 500, false),
     getUserPlayedQuizzes(c.env, userId, 30, 6, false),
   ]);
 
@@ -110,6 +111,48 @@ usersApp.patch("/me", authMiddleware, requireAuth, async (c) => {
   return c.json({ success: true, data });
 });
 
+/** Deletes the account for good. The order is what matters: the charge stops first, so nobody pays for an account
+ *  they no longer have, and the login goes before the data, so it cannot create the profile again. */
+usersApp.delete("/me", authMiddleware, requireAuth, async (c) => {
+  const auth = c.get("authState");
+  if (auth?.state !== "signed-in") throw new Error("requireAuth let through a request without a user");
+
+  const profile = await getProfileById(c.env, auth.profileId);
+  if (!profile) return c.json({ success: false, error: "Profile not found" }, 404);
+  if (!canDeleteAccount(profile)) {
+    return c.json({ success: false, error: "Contas de administrador não podem ser excluídas por aqui." }, 403);
+  }
+  // Throws on an id that is not one, while nothing is deleted yet.
+  uploadsPrefix(profile.id);
+
+  const steps: [string, () => Promise<unknown>][] = [
+    [
+      "Não deu para cancelar sua assinatura, então nada foi excluído. Tente de novo em alguns minutos.",
+      () => cancelSubscriptions(c.env, profile.id),
+    ],
+    [
+      "Não deu para excluir sua conta agora. Tente de novo em alguns minutos.",
+      () => ifUserExists(clerkClient(c.env).users.deleteUser(auth.clerkUserId)),
+    ],
+    [
+      "Seu login foi excluído, mas parte dos seus dados ainda não. Tente de novo agora ou escreva para support@funsona.com.",
+      () => deleteProfileAndFiles(c.env, profile.id),
+    ],
+  ];
+  for (const [failure, run] of steps) {
+    try {
+      await run();
+    } catch (err) {
+      console.error("account deletion stopped:", failure, err instanceof Error ? err.message : err);
+      return c.json({ success: false, error: failure }, 502);
+    }
+  }
+
+  // Only a cache: it expires in an hour, and Clerk no longer accepts this user.
+  await invalidateProfileCache(c.env, auth.clerkUserId).catch(() => null);
+  return c.json({ success: true });
+});
+
 usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
@@ -133,6 +176,9 @@ usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {
   if (fileRaw.size > MAX_MEDIA_BYTES) {
     return c.json({ success: false, error: "File too large" }, 400);
   }
+
+  const limited = await writeLimit(c, "image");
+  if (limited) return limited;
 
   const ext = (() => {
     const byType: Record<string, string> = {
