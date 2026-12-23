@@ -48,14 +48,14 @@
   --color-like: #ff6b95;
   --color-earned: #ffb93d;
 
-  --color-surface: #0b0c22;
-  --color-surface-elevated: #15173b;
-  --color-surface-muted: #20234f;
+  --color-surface: #0e1133;
+  --color-surface-elevated: #1a1e50;
+  --color-surface-muted: #282d69;
   --color-text-primary: #f6f6ff;
-  --color-text-secondary: #c6c8ec;
-  --color-text-muted: #979bcb;
-  --color-border: #2a2e63;
-  --color-border-subtle: #1c1f4a;
+  --color-text-secondary: #cdd0f2;
+  --color-text-muted: #a3a8d8;
+  --color-border: #353b80;
+  --color-border-subtle: #22275c;
 }
 
 /* ── View Transitions ───────────────────────────────────────────────────── */
@@ -220,7 +220,7 @@ h6 {
   color: var(--color-text-primary);
 }
 .btn-quiet:hover:not(:disabled) {
-  background: #2c3069;
+  background: #343a80;
 }
 
 /* ── Wheel of medals ────────────────────────────────────────────────────── */
@@ -245,10 +245,10 @@ h6 {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: oklch(0.46 0.1 var(--hue, 285));
+  stroke: oklch(0.55 0.11 var(--hue, 285));
 }
 .wheel-plate {
-  fill: oklch(0.205 0.05 var(--hue, 285));
+  fill: oklch(0.255 0.07 var(--hue, 285));
   stroke: none;
 }
 .wheel-ring {
@@ -590,9 +590,9 @@ h6 {
 
 /* 150 px of clear space around an ad that came. Without one there is no gap and no label. */
 .ad-space:not(:has(ins[data-ad-status="filled"])) {
-  height: 0;
-  overflow: hidden;
-  margin-block: -1.5rem;
+  position: absolute;
+  width: min(100%, 45rem);
+  visibility: hidden;
 }
 .ad-space:has(ins[data-ad-status="filled"]) {
   padding-block: 110px;
@@ -616,10 +616,9 @@ h6 {
 
 .play {
   display: grid;
-  max-width: 80rem;
+  max-width: 96rem;
   margin-inline: auto;
   padding: 0.25rem 1rem 3rem;
-  overflow-x: clip;
 }
 .play-bar {
   display: flex;
@@ -762,11 +761,14 @@ h6 {
 .play-ad {
   margin-top: 9.5rem;
 }
+.play-ad:not(:has(ins[data-ad-status="filled"])) {
+  visibility: hidden;
+}
 
 @media (width >= 64rem) {
   .play {
-    grid-template-columns: 25rem minmax(0, 1fr) auto;
-    column-gap: 3.5rem;
+    grid-template-columns: 24rem minmax(0, 1fr) auto;
+    column-gap: 3rem;
     padding: 0.75rem 2rem 4rem;
   }
   .play-bar,
@@ -775,7 +777,7 @@ h6 {
   }
   .play-wheel {
     height: auto;
-    margin: 2.5rem 0 0 -6rem;
+    margin: 2.5rem 0 0 -7rem;
     overflow: visible;
     mask-image: none;
   }
@@ -807,7 +809,13 @@ h6 {
 }
 .wheel-spin .wheel-medal .medal {
   transform: rotate(calc(var(--stop) * -1));
-  opacity: 0.5;
+  opacity: 0.45;
+}
+.wheel-spin .medal[data-won] {
+  --dim: 1;
+  opacity: 1;
+  outline: 0.5cqw solid var(--color-play);
+  outline-offset: 0.4cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
   .wheel-spin .wheel-ring {
@@ -839,6 +847,9 @@ h6 {
 @keyframes spin-dim {
   from {
     opacity: 1;
+  }
+  to {
+    opacity: var(--dim, 0.45);
   }
 }
 @keyframes hub-open {
@@ -971,4 +982,12 @@ h6 {
   .sheet[open] {
     animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+}
+
+/* The first quiz of a list, large. */
+.quiz-card-big .quiz-card-fan {
+  --size: clamp(3.6rem, 9vw, 5.5rem);
+}
+.quiz-card-big h3 {
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
 }

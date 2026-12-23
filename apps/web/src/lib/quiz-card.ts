@@ -21,6 +21,9 @@ export function cardFacts(quiz: ListedQuiz) {
       questions > 0 && `${questions} perguntas`,
       plays !== null && `${plays.toLocaleString("pt-BR")} jogadas`,
       likes !== null && `${likes.toLocaleString("pt-BR")} curtidas`,
-    ].filter((fact): fact is string => Boolean(fact)),
+    ]
+      .filter((fact): fact is string => Boolean(fact))
+      // A line may break between two facts, not inside one.
+      .map((fact) => fact.replace(" ", "\u00a0")),
   };
 }

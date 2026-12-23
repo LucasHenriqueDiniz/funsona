@@ -88,7 +88,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 ---
 
 <div class="overflow-clip">
-  <div class="mx-auto grid max-w-7xl gap-x-12 px-4 pb-6 pt-6 sm:px-6 lg:grid-cols-[1fr_31rem] lg:px-8 lg:pb-10 lg:pt-12">
+  <div class="mx-auto grid max-w-7xl gap-x-12 px-4 pb-6 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_31rem] lg:px-8 lg:pb-12 lg:pt-14">
     <div>
       <h1 class="text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold leading-[1.06] lg:text-[3.4rem]">{headline}</h1>
       <p class="mt-3 max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]">{description}</p>
@@ -113,14 +113,14 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
     <!-- Only the lower half of the wheel shows: the rest is above the page. -->
     <div class="relative max-lg:hidden" aria-hidden="true">
-      <div class="wheel wheel-turning absolute bottom-0 left-0 w-full" style={`--n:${Math.max(heroMedals.length, 6)};--hue:285;--radius:38cqw;--medal-max:19cqw`}>
+      <div class="absolute bottom-0 left-0 w-full"><div class="wheel wheel-turning" style={`--n:${Math.max(heroMedals.length, 6)};--hue:285;--radius:38cqw;--medal-max:19cqw`}>
         <svg class="wheel-track" viewBox="0 0 200 200" stroke-width="0.6"><circle class="wheel-plate" cx="100" cy="100" r="99"></circle><circle cx="100" cy="100" r="96" stroke-dasharray="0.35 3.42" stroke-width="2.6"></circle></svg>
         <div class="wheel-ring">
           {heroMedals.map((url: string, i: number) => (
             <span class="wheel-medal" style={`--i:${i}`}><img class="medal" src={medalPicture(url, 240)} alt="" width="240" height="240" decoding="async" /></span>
           ))}
         </div>
-      </div>
+      </div></div>
     </div>
   </div>
 </div>

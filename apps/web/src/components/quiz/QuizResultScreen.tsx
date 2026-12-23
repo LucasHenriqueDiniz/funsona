@@ -45,7 +45,7 @@ export default function QuizResultScreen({ quiz, result, medals, xpGained, title
     <div className={`result ${tappable ? "" : "pointer-events-none"}`}>
       <div className="result-top">
         <div className="result-wheel">
-          <Wheel medals={medals} hue={coverHue(quiz.cover_url)} className="wheel-spin" style={{ "--stop": `${stop}deg`, "--hub": "58cqw", "--medal-max": "17cqw", "--radius": "41cqw" } as CSSProperties}>
+          <Wheel medals={medals} hue={coverHue(quiz.cover_url)} won={won} className="wheel-spin" style={{ "--stop": `${stop}deg`, "--hub": "58cqw", "--medal-max": "17cqw", "--radius": "41cqw" } as CSSProperties}>
             {won ? (
               <img src={medalPicture(won, 640)} alt="" className="medal" />
             ) : result.type === "score" ? (

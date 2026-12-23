@@ -96,7 +96,7 @@ const faqs = [
 
 <Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais.">
   <!-- One quiz at a time, as the object it is: the cover, and around it everything you may turn out to be. -->
-  <section class="mx-auto grid max-w-7xl items-center gap-y-6 overflow-x-clip px-4 pt-4 sm:px-6 lg:grid-cols-[1fr_35rem] lg:gap-x-10 lg:px-8 lg:pt-6">
+  <section class="mx-auto grid max-w-7xl items-center gap-y-6 grid-cols-[minmax(0,1fr)] overflow-x-clip px-4 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_35rem] lg:gap-x-10 lg:px-8 lg:pt-6">
     <div class="lg:row-span-2">
       <h1 class="text-[clamp(2.15rem,9.2vw,2.75rem)] font-extrabold leading-[1.04] lg:text-[clamp(3rem,4.9vw,4.4rem)]">
         Quizzes para jogar, <span class="text-brand-300">criar e compartilhar.</span>
@@ -111,7 +111,7 @@ const faqs = [
       {quizzesStat && <p class="mt-5 text-[var(--color-text-muted)] max-lg:hidden">{quizzesStat} quizzes, todos grátis.</p>}
     </div>
 
-    <div id="hero-wheels" class="relative mx-auto w-[min(29rem,116vw)] max-lg:-mx-[8vw] lg:w-full" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
+    <div id="hero-wheels" class="relative left-1/2 w-[min(29rem,116vw)] -translate-x-1/2 lg:left-0 lg:w-full lg:translate-x-0" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
       <div class="relative aspect-square">
         {heroQuizzes.map((quiz, i) => (
           <article class="hero-wheel" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0}>
@@ -352,12 +352,6 @@ const faqs = [
     inset: 0;
     border: 2px dashed var(--color-border);
     border-radius: 50%;
-  }
-  .quiz-card-big :global(.fan) {
-    --size: clamp(3.6rem, 9vw, 5.5rem);
-  }
-  .quiz-card-big :global(h3) {
-    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
   }
 </style>
 

@@ -2,9 +2,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { medalPicture } from "@/lib/picture";
 
 /** The same wheel as Wheel.astro, for the screens that turn it. */
-export default function Wheel({ medals, hue, turn = 0, className = "", style, children }: {
+export default function Wheel({ medals, hue, won, turn = 0, className = "", style, children }: {
   medals: string[];
   hue: number;
+  /** The medal the wheel stopped at. */
+  won?: string;
   /** Degrees. Every medal turns back as much, so the pictures stay upright. */
   turn?: number;
   className?: string;
@@ -20,7 +22,7 @@ export default function Wheel({ medals, hue, turn = 0, className = "", style, ch
       <div className="wheel-ring">
         {medals.map((url, i) => (
           <span key={url} className="wheel-medal" style={{ "--i": i } as CSSProperties}>
-            <img className="medal" src={medalPicture(url, 240)} alt="" width={240} height={240} decoding="async" />
+            <img className="medal" data-won={url === won ? "" : undefined} src={medalPicture(url, 240)} alt="" width={240} height={240} decoding="async" />
           </span>
         ))}
       </div>

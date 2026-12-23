@@ -38,5 +38,5 @@ const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
     it) so AdSense can inspect the in-quiz ad slots, but is kept out of the
     index with noindex,follow. */}
 <Layout title={title} description={description} image={quizShareImage(quiz.cover_url)} canonical={`/quiz/${slug}/play`} noindex lang={quiz.language || "pt"} hideFooter ads={Boolean(quiz.ads_eligible)}>
-  <QuizPlay quiz={quiz} currentUserId={currentUserId} client:load />
+  <div class="overflow-x-clip"><QuizPlay quiz={quiz} currentUserId={currentUserId} client:load /></div>
 </Layout>

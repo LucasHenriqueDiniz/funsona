@@ -6,7 +6,7 @@ import type { QuizPayload, QuizResult } from "./quiz-content";
 export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[]) {
   return async (canvas: CanvasRenderingContext2D, width: number, height: number) => {
     const centre = { x: width / 2, y: 500 };
-    canvas.fillStyle = "#0b0c22";
+    canvas.fillStyle = "#0e1133";
     canvas.fillRect(0, 0, width, height);
 
     const round = (image: HTMLImageElement, x: number, y: number, radius: number, alpha = 1) => {
@@ -21,7 +21,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[
       canvas.restore();
     };
 
-    canvas.strokeStyle = "#2a2e63";
+    canvas.strokeStyle = "#353b80";
     canvas.lineWidth = 4;
     canvas.beginPath();
     canvas.arc(centre.x, centre.y, 470, 0, Math.PI * 2);
@@ -34,13 +34,13 @@ export function shareCard(quiz: QuizPayload, result: QuizResult, medals: string[
       const angle = ((i + 0.5) / others.length) * Math.PI * 2 - Math.PI / 2;
       round(image, centre.x + Math.cos(angle) * 470, centre.y + Math.sin(angle) * 470, 92, 0.55);
     });
-    const big = await loadForCanvas(won ? medalPicture(won, 640) : coverPicture(quiz.cover_url, 640));
+    const big = await loadForCanvas(won ? medalPicture(won, 640) : quiz.cover_url && coverPicture(quiz.cover_url, 640));
     if (big) round(big, centre.x, centre.y, 330);
 
     // The words sit on the night, over the lower part of the wheel.
     const shade = canvas.createLinearGradient(0, 760, 0, 960);
-    shade.addColorStop(0, "rgb(11 12 34 / 0)");
-    shade.addColorStop(1, "rgb(11 12 34 / 1)");
+    shade.addColorStop(0, "rgb(14 17 51 / 0)");
+    shade.addColorStop(1, "rgb(14 17 51 / 1)");
     canvas.fillStyle = shade;
     canvas.fillRect(0, 760, width, height - 760);
 

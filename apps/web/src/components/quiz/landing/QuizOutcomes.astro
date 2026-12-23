@@ -57,9 +57,15 @@ const paragraphs = (text: string) =>
 <style>
   .outcomes {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
-    gap: 1.75rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+    gap: 1.5rem 1rem;
     margin-top: 1.5rem;
+  }
+  @media (width >= 40rem) {
+    .outcomes {
+      grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
+      row-gap: 2rem;
+    }
   }
   .outcome > summary {
     display: grid;
@@ -84,9 +90,10 @@ const paragraphs = (text: string) =>
     color: var(--color-brand-300);
   }
   .outcome-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.25;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
   .outcome :global(.outcome-arrow) {
