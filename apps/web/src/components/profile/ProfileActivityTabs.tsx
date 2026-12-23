@@ -159,7 +159,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
           ) : (
             <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-16 text-center">
               <p className="text-lg font-black text-[var(--color-text-primary)]">Nenhum quiz ainda</p>
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">Ainda nao ha quizzes criados aqui.</p>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)]">Ainda não há quizzes criados aqui.</p>
             </div>
           )}
         </div>
