@@ -72,8 +72,9 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 ### Stripe (Payments)
 
 - **Off sale since 2026-12-22**: `PREMIUM_SALES` in `apps/api/wrangler.toml` is `off`, so `/api/stripe/checkout` answers 503 before it reaches Stripe, and `/premium` says it is not for sale. The webhook keeps working for whoever already paid. Before turning it on, what the page promises has to exist and a subscriber has to be able to cancel from the site.
-- **Checkout Sessions**: created in the Worker. Redirects to Stripe hosted checkout.
-- **Webhooks**: the `/api/stripe/webhook` endpoint on the Worker, signature verified by the Stripe SDK. On Workers that check has to be `constructEventAsync`: the synchronous `constructEvent` throws there.
+- **Checkout Sessions**: created in the Worker. Redirects to Stripe hosted checkout. A person has one Stripe customer (`profiles.stripe_customer_id`) and one open session at a time, and whoever has a subscription that did not end is refused.
+- **Webhooks**: the `/api/stripe/webhook` endpoint on the Worker, signature verified by the Stripe SDK. On Workers that check has to be `constructEventAsync`: the synchronous `constructEvent` throws there. Stripe repeats events and does not keep their order, so an event only says which subscription to look at: the API asks Stripe for it and stores the answer in `subscriptions`. The endpoint in Stripe has to send `checkout.session.completed`, `customer.subscription.*` and `invoice.*`.
+- **Who is Premium**: whoever has a subscription in `subscriptions` that is `active` or `trialing`. `profiles.is_premium` is a copy that `saveSubscription()` works out, and nothing else writes it.
 - **Premium gates**: none yet. `profiles.is_premium` only shows a badge on the profile.
 
 ## Conventions

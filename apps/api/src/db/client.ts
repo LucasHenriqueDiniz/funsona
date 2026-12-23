@@ -49,6 +49,7 @@ export type ProfileRow = {
   level: number;
   is_premium: number;
   is_admin: number;
+  stripe_customer_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -239,6 +240,62 @@ export async function updateProfile(env: Env["Bindings"], id: string, updates: R
     .bind(...cols.map((c) => updates[c]), nowIso(), id)
     .run();
   return getProfileById(env, id);
+}
+
+// ─── Subscriptions ──────────────────────────────────────────────────────────
+
+export type SubscriptionRow = {
+  id: string;
+  customer_id: string;
+  profile_id: string;
+  status: string;
+  current_period_end: string | null;
+  canceled_at: string | null;
+  created_at: string;
+  synced_at: string;
+};
+
+/** Stores a subscription as Stripe has it and works out `is_premium` again. Nothing else writes that column.
+ *  Returns false, and stores nothing, when no profile is behind the subscription. */
+export async function saveSubscription(
+  env: Env["Bindings"],
+  row: Omit<SubscriptionRow, "profile_id"> & { profile_id: string | null }
+): Promise<boolean> {
+  const db = getDb(env);
+  const [, premium] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO subscriptions (id, customer_id, profile_id, status, current_period_end, canceled_at, created_at, synced_at)
+         SELECT ?1, ?2, id, ?4, ?5, ?6, ?7, ?8 FROM profiles
+         WHERE id = COALESCE((SELECT profile_id FROM subscriptions WHERE id = ?1), ?3)
+         ON CONFLICT(id) DO UPDATE SET
+           status = excluded.status,
+           current_period_end = excluded.current_period_end,
+           canceled_at = excluded.canceled_at,
+           synced_at = excluded.synced_at
+         WHERE excluded.synced_at >= subscriptions.synced_at`
+      )
+      .bind(
+        row.id,
+        row.customer_id,
+        row.profile_id,
+        row.status,
+        row.current_period_end,
+        row.canceled_at,
+        row.created_at,
+        row.synced_at
+      ),
+    // A failed renewal (past_due) is not premium: it comes back when the card goes through.
+    db
+      .prepare(
+        `UPDATE profiles SET
+           is_premium = EXISTS (SELECT 1 FROM subscriptions WHERE profile_id = profiles.id AND status IN ('active', 'trialing')),
+           stripe_customer_id = COALESCE(stripe_customer_id, ?2)
+         WHERE id = (SELECT profile_id FROM subscriptions WHERE id = ?1)`
+      )
+      .bind(row.id, row.customer_id),
+  ]);
+  return premium.meta.changes > 0;
 }
 
 // ─── Quizzes ────────────────────────────────────────────────────────────────

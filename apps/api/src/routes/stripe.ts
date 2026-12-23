@@ -1,19 +1,42 @@
 import { Hono } from "hono";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { secret, premiumOnSale } from "../lib/env.js";
+import { getStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
 import { getProfileById, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
 
-function getStripe(env: Env["Bindings"]) {
-  return new Stripe(secret(env, "STRIPE_SECRET_KEY"), { apiVersion: "2025-02-24.acacia" });
-}
-
 function getErrorMessage(err: unknown) {
   if (err instanceof Error) return err.message;
   return "Unknown error";
+}
+
+/** The person's one Stripe customer, created the first time they open the checkout. */
+async function customerOf(env: Env["Bindings"], stripe: Stripe, profile: NonNullable<Awaited<ReturnType<typeof getProfileById>>>) {
+  if (profile.stripe_customer_id) return profile.stripe_customer_id;
+  const customer = await stripe.customers.create(
+    { email: profile.email ?? undefined, metadata: { user_id: profile.id } },
+    // Two tabs at once get the same customer.
+    { idempotencyKey: `customer:${profile.id}` }
+  );
+  await updateProfile(env, profile.id, { stripe_customer_id: customer.id });
+  return customer.id;
+}
+
+/** The subscription an event is about, or null when it is about none. */
+function subscriptionIdOf(event: Stripe.Event): string | null {
+  if (event.type.startsWith("customer.subscription.")) return (event.data.object as Stripe.Subscription).id;
+  if (!event.type.startsWith("checkout.session.") && !event.type.startsWith("invoice.")) return null;
+  // The version of the event is the one set on the endpoint in Stripe, not the SDK's. From 2025-03-31 on, an
+  // invoice names its subscription under `parent`.
+  const { subscription, parent } = event.data.object as {
+    subscription?: string | { id: string } | null;
+    parent?: { subscription_details?: { subscription?: string | { id: string } } | null } | null;
+  };
+  const found = subscription ?? parent?.subscription_details?.subscription ?? null;
+  return typeof found === "string" ? found : (found?.id ?? null);
 }
 
 // Off sale, this answers before it looks at who is asking and before it reaches
@@ -30,10 +53,10 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const profile = await getProfileById(c.env, userId);
+  if (!profile) return c.json({ success: false, error: "Profile not found" }, 404);
 
-  if (profile?.is_premium) {
-    return c.json({ success: false, error: "User already has premium" }, 400);
-  }
+  const alreadySubscribed = () => c.json({ success: false, error: "Você já tem uma assinatura do FunSona Premium." }, 400);
+  if (profile.is_premium) return alreadySubscribed();
 
   const stripe = getStripe(c.env);
   const baseUrl = c.env.ENVIRONMENT === "production"
@@ -41,8 +64,16 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
     : "http://localhost:4321";
 
   try {
+    const customer = await customerOf(c.env, stripe, profile);
+
+    // One checkout at a time, or two open tabs become two subscriptions. The session is read before the
+    // subscriptions: if it was just paid, the subscription it created is already on the list.
+    const { data: [last] } = await stripe.checkout.sessions.list({ customer, limit: 1 });
+    if (last?.status === "open") return c.json({ success: true, data: { url: last.url } });
+    if ((await openSubscriptions(stripe, customer)).length > 0) return alreadySubscribed();
+
     const session = await stripe.checkout.sessions.create({
-      customer_email: profile?.email ?? undefined,
+      customer,
       line_items: [
         {
           price_data: {
@@ -64,6 +95,9 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       success_url: `${baseUrl}/profile/me?premium=success`,
       cancel_url: `${baseUrl}/profile/me?premium=cancel`,
       metadata: { user_id: userId },
+    }, {
+      // Two requests that saw the same last session get the same new one.
+      idempotencyKey: `checkout:${customer}:${last?.id ?? "first"}`,
     });
 
     return c.json({ success: true, data: { url: session.url } });
@@ -91,42 +125,17 @@ stripeApp.post("/webhook", async (c) => {
     return c.json({ success: false, error: `Webhook error: ${getErrorMessage(err)}` }, 400);
   }
 
-  switch (event.type) {
-    case "checkout.session.completed": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      const userId = session.metadata?.user_id;
+  const subscriptionId = subscriptionIdOf(event);
+  if (!subscriptionId) return c.json({ success: true });
 
-      if (userId) {
-        try {
-          await updateProfile(c.env, userId, { is_premium: 1 });
-        } catch (err) {
-          console.error("stripe webhook profile update failed", {
-            eventType: event.type,
-            userId,
-            error: getErrorMessage(err),
-          });
-          return c.json({ success: false, error: "Failed to update premium status" }, 500);
-        }
-      }
-      break;
+  try {
+    if (!(await syncSubscription(c.env, stripe, subscriptionId))) {
+      console.warn("stripe webhook: the subscription is of no profile here", { eventType: event.type, eventId: event.id });
     }
-    case "customer.subscription.deleted": {
-      const subscription = event.data.object as Stripe.Subscription;
-      const userId = subscription.metadata?.user_id;
-      if (userId) {
-        try {
-          await updateProfile(c.env, userId, { is_premium: 0 });
-        } catch (err) {
-          console.error("stripe webhook profile downgrade failed", {
-            eventType: event.type,
-            userId,
-            error: getErrorMessage(err),
-          });
-          return c.json({ success: false, error: "Failed to downgrade premium status" }, 500);
-        }
-      }
-      break;
-    }
+  } catch (err) {
+    // Stripe sends the event again when it gets a 5xx.
+    console.error("stripe webhook sync failed", { eventType: event.type, eventId: event.id, error: getErrorMessage(err) });
+    return c.json({ success: false, error: "Failed to update the subscription" }, 500);
   }
 
   return c.json({ success: true });
