@@ -1,5 +1,5 @@
+import { calculateLevel } from "@funsona/shared";
 import { beforeEach, describe, expect, test } from "vitest";
-import { calculateLevel } from "../db/client.js";
 import { useTestApi, type TestUser } from "../test/api.js";
 
 const api = useTestApi();
