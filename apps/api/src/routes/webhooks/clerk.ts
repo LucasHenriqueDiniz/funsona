@@ -3,12 +3,13 @@ import { Webhook } from "svix";
 import type { Env } from "../../index.js";
 import {
   updateProfileFromClerk,
-  deleteProfileByClerkUserId,
   findProfileIdByClerkUserId,
+  getProfileById,
   resolveProfileIdForClerkUser,
 } from "../../db/client.js";
 import { invalidateProfileCache } from "../../middleware/auth.js";
 import { clerkClient, ifUserExists } from "../../lib/clerk.js";
+import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles } from "../../lib/delete-account.js";
 import { secret } from "../../lib/env.js";
 
 const clerkWebhookApp = new Hono<Env>();
@@ -77,7 +78,16 @@ clerkWebhookApp.post("/", async (c) => {
     // A user.updated never creates a profile: authMiddleware does, on the first visit.
     if (profileId) await updateProfileFromClerk(c.env, profileId, { email: primaryEmail, avatarUrl: user.image_url || null });
   } else if (event.type === "user.deleted") {
-    await deleteProfileByClerkUserId(c.env, event.data.id);
+    // DELETE /api/users/me already did all of this, unless it stopped halfway or the user was deleted at Clerk.
+    // A profile's id is not the Clerk id for users carried over from Supabase.
+    const profileId = (await findProfileIdByClerkUserId(c.env, event.data.id)) ?? event.data.id;
+    const profile = await getProfileById(c.env, profileId);
+    if (profile && canDeleteAccount(profile)) {
+      await cancelSubscriptions(c.env, profile.id);
+      await deleteProfileAndFiles(c.env, profile.id);
+    } else if (profile) {
+      console.error("clerk webhook: kept the profile of an admin whose Clerk user was deleted");
+    }
     // authMiddleware caches the Clerk id -> profile id mapping in KV for an
     // hour; without this a deleted user keeps resolving until it expires.
     await invalidateProfileCache(c.env, event.data.id);

@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { Env } from "../index.js";
-import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
+import { authMiddleware, requireAuth, currentUserId, invalidateProfileCache } from "../middleware/auth.js";
 import {
   getDb,
   getProfileById,
@@ -12,6 +12,8 @@ import {
 } from "../db/client.js";
 import { dayInBrazil } from "../domain/brazil-day.js";
 import { streakOn } from "../domain/streak.js";
+import { clerkClient, ifUserExists } from "../lib/clerk.js";
+import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
 import { writeLimit } from "../lib/write-limit.js";
 
 const usersApp = new Hono<Env>();
@@ -107,6 +109,48 @@ usersApp.patch("/me", authMiddleware, requireAuth, async (c) => {
 
   const data = await updateProfile(c.env, userId, updates);
   return c.json({ success: true, data });
+});
+
+/** Deletes the account for good. The order is what matters: the charge stops first, so nobody pays for an account
+ *  they no longer have, and the login goes before the data, so it cannot create the profile again. */
+usersApp.delete("/me", authMiddleware, requireAuth, async (c) => {
+  const auth = c.get("authState");
+  if (auth?.state !== "signed-in") throw new Error("requireAuth let through a request without a user");
+
+  const profile = await getProfileById(c.env, auth.profileId);
+  if (!profile) return c.json({ success: false, error: "Profile not found" }, 404);
+  if (!canDeleteAccount(profile)) {
+    return c.json({ success: false, error: "Contas de administrador não podem ser excluídas por aqui." }, 403);
+  }
+  // Throws on an id that is not one, while nothing is deleted yet.
+  uploadsPrefix(profile.id);
+
+  const steps: [string, () => Promise<unknown>][] = [
+    [
+      "Não deu para cancelar sua assinatura, então nada foi excluído. Tente de novo em alguns minutos.",
+      () => cancelSubscriptions(c.env, profile.id),
+    ],
+    [
+      "Não deu para excluir sua conta agora. Tente de novo em alguns minutos.",
+      () => ifUserExists(clerkClient(c.env).users.deleteUser(auth.clerkUserId)),
+    ],
+    [
+      "Seu login foi excluído, mas parte dos seus dados ainda não. Tente de novo agora ou escreva para support@funsona.com.",
+      () => deleteProfileAndFiles(c.env, profile.id),
+    ],
+  ];
+  for (const [failure, run] of steps) {
+    try {
+      await run();
+    } catch (err) {
+      console.error("account deletion stopped:", failure, err instanceof Error ? err.message : err);
+      return c.json({ success: false, error: failure }, 502);
+    }
+  }
+
+  // Only a cache: it expires in an hour, and Clerk no longer accepts this user.
+  await invalidateProfileCache(c.env, auth.clerkUserId).catch(() => null);
+  return c.json({ success: true });
 });
 
 usersApp.post("/me/media", authMiddleware, requireAuth, async (c) => {

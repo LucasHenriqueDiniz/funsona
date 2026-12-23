@@ -40,7 +40,20 @@ export async function deleteQuizImages(env: Env["Bindings"], quiz: QuizWithImage
     .bind(JSON.stringify(paths), quiz.author_id, quiz.id)
     .all<{ path: string }>();
 
-  const keys = unused.map(({ path }) => bucketKey(path));
+  await deletePaths(env, unused.map(({ path }) => path));
+}
+
+/** Takes the pictures of all of an author's quizzes out of the public bucket, for when the quizzes go too. */
+export async function deleteAuthorImages(env: Env["Bindings"], authorId: string) {
+  const { results: quizzes } = await getDb(env)
+    .prepare("SELECT id, author_id, cover_url, content FROM quizzes WHERE author_id = ?")
+    .bind(authorId)
+    .all<QuizWithImages>();
+  await deletePaths(env, quizzes.flatMap(ownImagePaths));
+}
+
+async function deletePaths(env: Env["Bindings"], paths: string[]) {
+  const keys = paths.map(bucketKey);
   for (let i = 0; i < keys.length; i += R2_KEYS_PER_DELETE) {
     await env.QUIZ_IMAGES.delete(keys.slice(i, i + R2_KEYS_PER_DELETE));
   }

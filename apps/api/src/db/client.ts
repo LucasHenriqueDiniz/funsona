@@ -221,13 +221,30 @@ export async function updateProfileFromClerk(
   await updateProfile(env, id, updates);
 }
 
-// Clerk's user.deleted webhook carries the Clerk id, which for users carried
-// over from Supabase is not the profile's primary key.
-export async function deleteProfileByClerkUserId(env: Env["Bindings"], clerkUserId: string) {
-  await getDb(env)
-    .prepare("DELETE FROM profiles WHERE clerk_user_id = ? OR (id = ? AND clerk_user_id IS NULL)")
-    .bind(clerkUserId, clerkUserId)
-    .run();
+/** Deletes a profile. The cascade takes the quizzes, with everything other people did on them, and the person's
+ *  comments, likes and progress. Their plays of other quizzes stay, without a name. */
+export async function deleteProfile(env: Env["Bindings"], id: string) {
+  const db = getDb(env);
+  await db.batch([
+    // The likes go with the person, and the counters of the quizzes they liked are not part of the cascade.
+    db
+      .prepare(
+        `UPDATE quizzes SET likes_count = (SELECT count(*) FROM quiz_likes l WHERE l.quiz_id = quizzes.id AND l.user_id <> ?1)
+         WHERE id IN (SELECT quiz_id FROM quiz_likes WHERE user_id = ?1)`
+      )
+      .bind(id),
+    // Reports have no foreign key to what they are about: left open, they would stay in the queue about nothing.
+    db
+      .prepare(
+        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted'
+         WHERE resolved_at IS NULL AND (
+           (target_type = 'quiz' AND target_id IN (SELECT id FROM quizzes WHERE author_id = ?1))
+           OR (target_type = 'comment' AND target_id IN (
+             SELECT id FROM quiz_comments WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1))))`
+      )
+      .bind(id, nowIso()),
+    db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
+  ]);
 }
 
 export async function updateProfile(env: Env["Bindings"], id: string, updates: Record<string, unknown>) {
@@ -295,6 +312,18 @@ export async function saveSubscription(
       .bind(row.id, row.customer_id),
   ]);
   return premium.meta.changes > 0;
+}
+
+/** Every Stripe customer a person has been. One, unless they subscribed before the checkout reused it. */
+export async function stripeCustomersOf(env: Env["Bindings"], profileId: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare(
+      `SELECT customer_id FROM subscriptions WHERE profile_id = ?1
+       UNION SELECT stripe_customer_id FROM profiles WHERE id = ?1 AND stripe_customer_id IS NOT NULL`
+    )
+    .bind(profileId)
+    .all<{ customer_id: string }>();
+  return results.map((row) => row.customer_id);
 }
 
 // ─── Quizzes ────────────────────────────────────────────────────────────────
