@@ -16,9 +16,13 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const ORIGIN = "https://funsona.com";
-const SITEMAP = `${ORIGIN}/sitemap.xml`;
+// The same deployment on its Pages address. Bot Fight Mode on funsona.com answers 403 to GitHub's
+// machines; it does not cover this address, and the URLs inside the sitemap are funsona.com's.
+const READ_ORIGIN = "https://funsona-web.pages.dev";
+const SITEMAP = `${READ_ORIGIN}/sitemap.xml`;
 const KEY = "615c1cf82ac67541f71c4fd4f6a22645";
 const KEY_URL = `${ORIGIN}/${KEY}.txt`;
+const DEPLOYED_KEY_URL = `${READ_ORIGIN}/${KEY}.txt`;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const TIMEOUT_MS = 30_000;
 
@@ -50,7 +54,7 @@ console.log([`${Object.keys(live).length} pages in the sitemap, ${urlList.length
 
 if (flag === "--submit") {
   if (urlList.length > 0) {
-    if ((await read(KEY_URL)).trim() !== KEY) throw new Error(`${KEY_URL} does not serve the key.`);
+    if ((await read(DEPLOYED_KEY_URL)).trim() !== KEY) throw new Error(`${DEPLOYED_KEY_URL} does not serve the key.`);
     const sent = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json; charset=utf-8" },
