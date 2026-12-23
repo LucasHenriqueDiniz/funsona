@@ -86,7 +86,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
 const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/settings"];
-const EDIT_QUIZ_PATH = /^\/quiz\/[^/]+\/edit\/?$/;
+const OWN_QUIZ_PATH = /^\/quiz\/[^/]+\/(edit|numbers)\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the
 // values it hands the Worker. Clerk then holds a secret key that isn't a key,
@@ -111,7 +111,7 @@ const auth = defineMiddleware((context, next) => {
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
-      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || EDIT_QUIZ_PATH.test(path);
+      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
       if (isProtected && !authFn().userId) {
         return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
       }

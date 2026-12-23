@@ -1,160 +1,131 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CreateQuizSchema, type QuizType, type CreateQuiz } from "@funsona/shared";
-import { Field, FormError, TextField, type FormSubmitEvent } from "@/components/ui/Form";
-import Icon from "@/components/ui/Icon";
-import ImageUpload from "@/components/ui/ImageUpload";
+import { CreateQuizSchema, type CreateQuiz, type QuizType } from "@funsona/shared";
+import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
-import { editableContent, type Outcome, type Question, type SavedQuiz } from "@/lib/editable-quiz";
+import { draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDraft, type Draft, type SavedQuiz } from "@/lib/editable-quiz";
 import { SCENES } from "@/lib/scenes";
+import BasicTab from "./editor/BasicTab";
+import DuelsTab from "./editor/DuelsTab";
+import ItemsTab from "./editor/ItemsTab";
+import LookTab from "./editor/LookTab";
+import PicturesTab from "./editor/PicturesTab";
+import QuestionsTab from "./editor/QuestionsTab";
+import Rehearsal from "./editor/Rehearsal";
+import ResultsTab from "./editor/ResultsTab";
+import TypePicker from "./editor/TypePicker";
+import { fieldId } from "./editor/parts";
 import type { QuizPayload } from "./play/quiz-content";
-import Poster from "./Poster";
+import "@/styles/editor.css";
 
 /** How many missing things the page lists at once. */
 const PROBLEMS_SHOWN = 5;
+/** How long after the last key the draft is kept. */
+const KEEP_MS = 700;
 
-const TYPES: { value: QuizType; name: string; text: string }[] = [
-  { value: "TRIVIA", name: "Trivia", text: "respostas certas/erradas" },
-  { value: "PERSONALITY", name: "Personalidade", text: "resultados por perfil" },
-];
-
-/** The id of the field that a schema path points to, such as content.questions.0.text. */
-const fieldId = (...path: (string | number)[]) => path.join("-");
+type Tab = "basic" | "results" | "content" | "look";
 
 interface QuizEditorProps {
   /** The quiz to edit. Without it, the editor creates one. */
   quiz?: SavedQuiz;
   /** Saving takes the quiz out of the listings until an admin reads it again. */
   leavesListings?: boolean;
+  /** The type of the new quiz, when the address already says it. Without it, the editor asks. */
+  start?: QuizType | null;
+  /** Whether the author may publish with a look of their own, and whether anybody can buy it today. */
+  premium: { has: boolean; onSale: boolean };
 }
 
-export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorProps) {
-  const [saved] = useState(() => (quiz ? editableContent(quiz.type, quiz.content) : null));
-  const contentLocked = quiz !== undefined && saved === null;
-  const [title, setTitle] = useState(quiz?.title ?? "");
-  const [description, setDescription] = useState(quiz?.description ?? "");
-  const [introContext, setIntroContext] = useState(quiz?.intro_content?.context ?? "");
-  const [coverUrl, setCoverUrl] = useState(quiz?.cover_url ?? "");
-  const [uploading, setUploading] = useState(false);
-  const [quizType, setQuizType] = useState<QuizType>(quiz?.type ?? "TRIVIA");
-  const [questions, setQuestions] = useState<Question[]>(saved?.questions ?? [
-    { id: crypto.randomUUID(), text: "", options: [{ id: crypto.randomUUID(), text: "" }, { id: crypto.randomUUID(), text: "" }] },
-  ]);
-  const [outcomes, setOutcomes] = useState<Outcome[]>(saved?.outcomes ?? []);
-  const [tags, setTags] = useState(quiz?.tags.join(", ") ?? "");
+export default function QuizEditor({ quiz, leavesListings = false, start = null, premium }: QuizEditorProps) {
+  const [opened] = useState(() => (quiz ? draftOf(quiz) : { draft: emptyDraft(start ?? "PERSONALITY"), contentLocked: false }));
+  const { contentLocked } = opened;
+  const [draft, setDraft] = useState<Draft>(opened.draft);
+  const [picking, setPicking] = useState<"first" | "change" | null>(quiz || start ? null : "first");
+  const [uploads, setUploads] = useState(0);
+  const uploading = uploads > 0;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [activeTab, setActiveTab] = useState<"basic" | "questions" | "results">("basic");
+  const [activeTab, setActiveTab] = useState<Tab>("basic");
+  const [testing, setTesting] = useState(false);
   // From the first press of "Publicar" on, the page lists what is missing and the list shrinks as it is filled in.
   const [triedToPublish, setTriedToPublish] = useState(false);
   const problemsRef = useRef<HTMLDivElement>(null);
 
-  function addQuestion() {
-    setQuestions((prev) => [...prev, { id: crypto.randomUUID(), text: "", options: [{ id: crypto.randomUUID(), text: "" }, { id: crypto.randomUUID(), text: "" }] }]);
+  const change = (part: Partial<Draft> | ((now: Draft) => Partial<Draft>)) => setDraft((now) => ({ ...now, ...(typeof part === "function" ? part(now) : part) }));
+  const onUploading = (busy: boolean) => setUploads((n) => n + (busy ? 1 : -1));
+
+  // ── The draft in this browser ──
+  const [kept, setKept] = useState<Draft | null>(null);
+  const [keeping, setKeeping] = useState<"no" | "yes">("no");
+  const published = useRef(false);
+  useEffect(() => {
+    if (quiz) return;
+    const found = readQuizDraft();
+    // A page that was loaded again goes on from where it was.
+    if (found && found.type === start) setDraft(found);
+    else setKept(found);
+  }, [quiz, start]);
+  useEffect(() => {
+    if (quiz || picking === "first" || !isWritten(draft)) return;
+    const timer = setTimeout(() => {
+      if (!published.current && keepQuizDraft(draft)) setKeeping("yes");
+    }, KEEP_MS);
+    return () => clearTimeout(timer);
+  }, [draft, quiz, picking]);
+
+  function open(next: Draft) {
+    setDraft(next);
+    setPicking(null);
+    setActiveTab("basic");
+    setKept(null);
+    if (!quiz) window.history.replaceState(null, "", `?tipo=${next.type.toLowerCase()}`);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function updateQuestion(index: number, text: string) {
-    setQuestions((prev) => prev.map((q, i) => (i === index ? { ...q, text } : q)));
-  }
-
-  function addOption(qIndex: number) {
-    setQuestions((prev) => prev.map((q, i) => i === qIndex ? { ...q, options: [...q.options, { id: crypto.randomUUID(), text: "" }] } : q));
-  }
-
-  function updateOption(qIndex: number, oIndex: number, text: string) {
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => oi === oIndex ? { ...o, text } : o) } : q));
-  }
-
-  function setCorrectOption(qIndex: number, oIndex: number) {
-    if (quizType !== "TRIVIA") return;
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => ({ ...o, is_correct: oi === oIndex })) } : q));
-  }
-
-  function removeQuestion(index: number) {
-    setQuestions((prev) => prev.filter((_, i) => i !== index));
-  }
-
-  function removeOption(qIndex: number, oIndex: number) {
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.filter((_, oi) => oi !== oIndex) } : q));
-  }
-
-  function addOutcome() {
-    setOutcomes((prev) => [...prev, { key: crypto.randomUUID(), title: "", description: "" }]);
-  }
-
-  function updateOutcome(index: number, field: keyof Outcome, value: string) {
-    setOutcomes((prev) => prev.map((o, i) => (i === index ? { ...o, [field]: value } : o)));
-  }
-
-  function removeOutcome(index: number) {
-    const { key } = outcomes[index];
-    setOutcomes((prev) => prev.filter((_, i) => i !== index));
-    // The options that led to it ask for a result again.
-    setQuestions((prev) => prev.map((q) => ({ ...q, options: q.options.map((o) => o.outcome_key === key ? { ...o, outcome_key: undefined } : o) })));
-  }
-
-  // An option holds the key of its result, not the title, so renaming a result keeps the link.
-  function setOptionOutcome(qIndex: number, oIndex: number, key: string) {
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => oi === oIndex ? { ...o, outcome_key: key || undefined } : o) } : q));
-  }
-
-  const intro = { ...quiz?.intro_content, context: introContext.trim() || undefined };
-  const quizData: CreateQuiz = {
-    title,
-    description: description || null,
-    intro_content: Object.values(intro).some(Boolean) ? intro : null,
-    cover_url: coverUrl || null,
-    type: quizType,
-    status: "PUBLISHED",
-    content: {
-      questions: questions.map((q) => ({
-        ...q,
-        image_url: q.image_url || null,
-        options: q.options.map((o) => ({
-          ...o,
-          image_url: o.image_url || null,
-          is_correct: quizType === "TRIVIA" ? o.is_correct || false : undefined,
-          outcome_key: quizType === "PERSONALITY" ? o.outcome_key : undefined,
-          points: quizType === "TRIVIA" ? (o.is_correct ? 1 : 0) : undefined,
-        })),
-      })),
-      outcomes: quizType === "PERSONALITY" ? outcomes : undefined,
-    },
-    settings: { show_correct_answers: true, randomize_questions: false },
-    language: "pt",
-    tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
-  };
-
+  // ── What goes to the API ──
+  const quizData = quizToSave(draft, quiz);
   // An edit sends only what changed, so a quiz from before a rule or a field keeps what this page does not show.
   const [original] = useState(quizData);
   const changes = Object.fromEntries(
     Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
   );
-  const invalid = CreateQuizSchema.safeParse(quizData).error?.issues ?? [];
+  const invalid = [
+    ...(CreateQuizSchema.safeParse(quizData).error?.issues ?? []),
+    ...(draft.theme && !premium.has ? [{ path: ["settings", "theme"], message: "Este visual é do Premium. Volte ao padrão ou assine." }] : []),
+  ];
   const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);
   // A quiz from before these rules opens with what to fix in it. That does not stop who only changes the rest.
   const [openedBroken] = useState(quiz !== undefined && !contentLocked && invalid.some(({ path }) => path[0] === "content"));
+  // Trying the quiz needs its questions, and not its title.
+  const [triedToTest, setTriedToTest] = useState(false);
+  const unplayable = invalid.filter(({ path }) => path[0] === "content");
   const problems = invalid.filter(
-    (problem) => (openedBroken && problem.path[0] === "content") || (triedToPublish && missing.includes(problem))
+    (problem) => ((openedBroken || triedToTest) && problem.path[0] === "content") || (triedToPublish && missing.includes(problem))
   );
 
   function goToField(path: (string | number)[]) {
-    const tab = path[1] === "outcomes" ? "results" : path[1] === "questions" ? "questions" : "basic";
+    const tab: Tab = path[0] === "settings" ? "look" : path[1] === "outcomes" ? "results" : path[0] === "content" ? "content" : "basic";
     flushSync(() => setActiveTab(tab));
     const field = document.getElementById(fieldId(...path));
     field?.scrollIntoView({ block: "center", behavior: "instant" });
     field?.focus({ preventScroll: true });
   }
 
+  function showProblems(tell: () => void) {
+    flushSync(tell);
+    window.scrollTo({ top: 0 });
+    problemsRef.current?.focus({ preventScroll: true });
+  }
+
+  function test() {
+    if (unplayable.length > 0 && !contentLocked) return showProblems(() => setTriedToTest(true));
+    setTesting(true);
+  }
+
   async function handleSubmit(e: FormSubmitEvent) {
     e.preventDefault();
     setError("");
-    if (missing.length > 0) {
-      flushSync(() => setTriedToPublish(true));
-      window.scrollTo({ top: 0 });
-      problemsRef.current?.focus({ preventScroll: true });
-      return;
-    }
+    if (missing.length > 0) return showProblems(() => setTriedToPublish(true));
     if (quiz && Object.keys(changes).length === 0) {
       window.location.href = `/quiz/${quiz.slug}`;
       return;
@@ -173,15 +144,40 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
       window.scrollTo({ top: 0 });
       return;
     }
+    if (!quiz) {
+      published.current = true;
+      keepQuizDraft(null);
+    }
     window.location.href = `/quiz/${res.data.slug}`;
   }
 
-  const tabs = [
+  if (picking) {
+    return (
+      <TypePicker
+        current={picking === "change" ? draft.type : undefined}
+        kept={picking === "first" ? kept : null}
+        onPick={(type) => open(picking === "change" ? { ...draft, type } : emptyDraft(type))}
+        onResume={() => kept && open(kept)}
+        onDiscard={() => {
+          keepQuizDraft(null);
+          setKept(null);
+        }}
+        onBack={picking === "change" ? () => setPicking(null) : undefined}
+      />
+    );
+  }
+
+  const { type } = draft;
+  const content = (contentLocked ? quiz!.content : quizData.content) as QuizPayload["content"];
+  const count = { TRIVIA: draft.questions.length, PERSONALITY: draft.questions.length, DUEL: draft.duels.length, GUESS: draft.pictures.length, TIER: draft.items.length }[type];
+  const tabs: { id: Tab; label: string; count: number | null }[] = [
     { id: "basic" as const, label: "Básico", count: null },
     // Before the questions, because each option leads to one of them.
-    { id: "results" as const, label: "Resultados", count: outcomes.length },
-    { id: "questions" as const, label: "Perguntas", count: questions.length },
-  ].filter((tab) => tab.id === "basic" || (!contentLocked && (tab.id !== "results" || quizType === "PERSONALITY")));
+    ...(type === "PERSONALITY" && !contentLocked ? [{ id: "results" as const, label: "Resultados", count: draft.outcomes.length }] : []),
+    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: "Perguntas", PERSONALITY: "Perguntas", DUEL: "Duelos", GUESS: "Imagens", TIER: "Itens" }[type], count }]),
+    ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: "Visual", count: null }] : []),
+  ];
+  const tab = { draft, change, onUploading };
 
   return (
     // noValidate: the browser only checks the fields of the open tab. The list below covers all of them.
@@ -200,7 +196,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
         {problems.length > 0 && (
           <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block">
             <p id="quiz-problems-title" className="font-bold">
-              {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+              {triedToTest && !triedToPublish ? "Antes de testar:" : missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
             </p>
             <ul>
               {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
@@ -227,210 +223,28 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
       </div>
 
       <div className="tabs no-bar sticky top-20 z-20 shadow-[0_0.5rem_1.5rem_var(--page)]">
-        {tabs.map((tab) => (
-          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} aria-current={activeTab === tab.id ? "true" : undefined}>
-            {tab.label}
-            {tab.count !== null && <span className="opacity-75">{tab.count}</span>}
+        {tabs.map(({ id, label, count }) => (
+          <button key={id} type="button" onClick={() => setActiveTab(id)} aria-current={activeTab === id ? "true" : undefined}>
+            {label}
+            {count !== null && <span className="opacity-75">{count}</span>}
           </button>
         ))}
       </div>
 
-      {activeTab === "basic" && (
-        <div className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-          <div className="space-y-6">
-            <h2 className="title text-[2.6rem]">Informações do Quiz</h2>
-
-            <Field id={fieldId("title")} label="Título *" type="text" required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex: Quem você seria em Game of Thrones?" />
-
-            <fieldset disabled={contentLocked}>
-              <legend className="mb-1.5 font-bold">Tipo de Quiz</legend>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {TYPES.map((type) => (
-                  <label key={type.value} className="pick">
-                    <input type="radio" name="quiz-type" value={type.value} checked={quizType === type.value} onChange={() => setQuizType(type.value)} className="sr-only" />
-                    <span className="title text-[1.9rem]">{type.name}</span>
-                    <span>{type.text}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <TextField label="Descrição" maxLength={1000} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descreva seu quiz em poucas palavras..." />
-
-            <TextField
-              label="Contexto do quiz"
-              aside="(recomendado)"
-              hint={`${introContext.trim() ? introContext.trim().split(/\s+/).length : 0} palavras. Quizzes com mais contexto original tendem a ser descobertos com mais facilidade.`}
-              maxLength={2000}
-              rows={5}
-              value={introContext}
-              onChange={(e) => setIntroContext(e.target.value)}
-              placeholder="Conte o que inspirou este quiz, o que ele revela, ou por que vale a pena jogar. Esse texto aparece na página do quiz e ajuda as pessoas a entenderem do que se trata antes de jogar."
-            />
-
-            <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} onUploading={setUploading} disabled={uploading} currentUrl={coverUrl} />
-
-            <Field label="Tags" type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="tv, series, got (separadas por vírgula)" />
-
-            <p className="text-[var(--color-text-muted)]">
-              Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.
-            </p>
-          </div>
-
-          {/* The poster people will see in the lists, as it is being written. */}
-          <div className="hidden lg:block" aria-hidden="true" inert>
-            <div className="sticky top-40">
-              <Poster
-                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: (contentLocked ? quiz.content : quizData.content) as QuizPayload["content"] }}
-              />
-            </div>
-          </div>
-        </div>
+      {activeTab === "basic" && <BasicTab {...tab} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} />}
+      {activeTab === "results" && type === "PERSONALITY" && <ResultsTab {...tab} />}
+      {activeTab === "content" && (
+        type === "DUEL" ? <DuelsTab {...tab} />
+          : type === "GUESS" ? <PicturesTab {...tab} />
+            : type === "TIER" ? <ItemsTab {...tab} />
+              : <QuestionsTab {...tab} toResults={() => setActiveTab("results")} />
       )}
-
-      {activeTab === "questions" && (
-        <div className="mt-7">
-          <h2 className="title text-[2.6rem]">Perguntas</h2>
-          {quizType === "TRIVIA" && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">Toque na letra da resposta certa.</p>}
-
-          {quizType === "PERSONALITY" && outcomes.length === 0 && (
-            <div className="note mt-4 flex-wrap items-center justify-between">
-              <p>Comece pelos resultados. Depois, escolha aqui a qual deles cada opção leva.</p>
-              <button type="button" onClick={() => setActiveTab("results")} className="link min-h-11">Criar resultados</button>
-            </div>
-          )}
-
-          <ol className="mt-9 space-y-10">
-            {questions.map((question, qIndex) => (
-              <li key={question.id} className="speech px-4 pb-4 pt-7 sm:px-7 sm:pb-6">
-                <span className="speech-name">Pergunta {qIndex + 1}</span>
-                <div className="flex items-start gap-2">
-                  <textarea
-                    id={fieldId("content", "questions", qIndex, "text")}
-                    data-line
-                    required
-                    rows={1}
-                    aria-label={`Pergunta ${qIndex + 1}`}
-                    value={question.text}
-                    onChange={(e) => updateQuestion(qIndex, e.target.value.replace(/\n/g, " "))}
-                    className="input-title title"
-                    placeholder="Digite a pergunta..."
-                  />
-                  {questions.length > 1 && (
-                    <button type="button" onClick={() => removeQuestion(qIndex)} aria-label={`Remover pergunta ${qIndex + 1}`} title="Remover" className="act shrink-0 !px-3"><Icon name="trash" /></button>
-                  )}
-                </div>
-
-                <p className="mb-2 mt-4 text-[var(--color-text-muted)]">Opções de resposta</p>
-                <ul className="space-y-2.5">
-                  {question.options.map((option, oIndex) => {
-                    const letter = String.fromCharCode(65 + oIndex);
-                    return (
-                      <li key={option.id} className="slot" data-correct={quizType === "TRIVIA" && option.is_correct ? "" : undefined}>
-                        {quizType === "TRIVIA" ? (
-                          <button
-                            id={fieldId("content", "questions", qIndex, "options", oIndex, "is_correct")}
-                            type="button"
-                            onClick={() => setCorrectOption(qIndex, oIndex)}
-                            aria-pressed={Boolean(option.is_correct)}
-                            aria-label={`Marcar a opção ${oIndex + 1} como correta`}
-                            title="Marcar como correta"
-                            className="slot-letter title"
-                          >
-                            {option.is_correct ? <Icon name="check" className="h-6 w-6" /> : letter}
-                          </button>
-                        ) : (
-                          <span aria-hidden="true" className="slot-letter title">{letter}</span>
-                        )}
-                        <input
-                          id={fieldId("content", "questions", qIndex, "options", oIndex, "text")}
-                          type="text"
-                          required
-                          aria-label={`Pergunta ${qIndex + 1}, opção ${oIndex + 1}`}
-                          value={option.text}
-                          onChange={(e) => updateOption(qIndex, oIndex, e.target.value)}
-                          placeholder={`Opção ${oIndex + 1}`}
-                        />
-                        {question.options.length > 2 && (
-                          <button type="button" onClick={() => removeOption(qIndex, oIndex)} aria-label={`Remover opção ${oIndex + 1}`} className="act !px-3"><Icon name="close" /></button>
-                        )}
-                        {quizType === "PERSONALITY" && outcomes.length > 0 && (
-                          <label className="slot-leads">
-                            <span>Leva ao resultado</span>
-                            <select
-                              id={fieldId("content", "questions", qIndex, "options", oIndex, "outcome_key")}
-                              aria-label={`Opção ${oIndex + 1} leva ao resultado`}
-                              value={option.outcome_key ?? ""}
-                              onChange={(e) => setOptionOutcome(qIndex, oIndex, e.target.value)}
-                              className="input"
-                            >
-                              <option value="">Escolha…</option>
-                              {outcomes.map((outcome, index) => (
-                                <option key={outcome.key} value={outcome.key}>{outcome.title.trim() || `Resultado ${index + 1} (sem título)`}</option>
-                              ))}
-                            </select>
-                          </label>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <button type="button" onClick={() => addOption(qIndex)} className="act -ml-3 mt-2"><Icon name="plus" />Adicionar opção</button>
-              </li>
-            ))}
-          </ol>
-
-          <button type="button" onClick={addQuestion} className="btn btn-quiet mt-6 w-full"><Icon name="plus" />Adicionar pergunta</button>
-        </div>
-      )}
-
-      {activeTab === "results" && quizType === "PERSONALITY" && (
-        <div className="mt-7">
-          <h2 className="title text-[2.6rem]">Resultados</h2>
-          {outcomes.length === 0 && (
-            <div className="mt-2 text-lg text-[var(--color-text-secondary)]">
-              <p>Nenhum resultado ainda</p>
-              <p>Crie pelo menos 2. Depois você escolhe a qual deles cada opção leva.</p>
-            </div>
-          )}
-
-          <ol className="mt-9 space-y-10 empty:hidden">
-            {outcomes.map((outcome, index) => (
-              <li key={outcome.key} className="speech px-4 pb-5 pt-7 sm:px-7 sm:pb-7">
-                <span className="speech-name">Resultado {index + 1}</span>
-                <div className="flex items-start gap-2">
-                  <input
-                    id={fieldId("content", "outcomes", index, "title")}
-                    type="text"
-                    required
-                    aria-label={`Título do resultado ${index + 1}`}
-                    value={outcome.title}
-                    onChange={(e) => updateOutcome(index, "title", e.target.value)}
-                    className="input-title title"
-                    placeholder="Título do resultado"
-                  />
-                  <button type="button" onClick={() => removeOutcome(index)} aria-label={`Remover resultado ${index + 1}`} title="Remover" className="act shrink-0 !px-3"><Icon name="trash" /></button>
-                </div>
-                <textarea
-                  id={fieldId("content", "outcomes", index, "description")}
-                  required
-                  rows={4}
-                  aria-label={`Descrição do resultado ${index + 1}`}
-                  value={outcome.description}
-                  onChange={(e) => updateOutcome(index, "description", e.target.value)}
-                  className="input mt-3"
-                  placeholder="Descrição do resultado..."
-                />
-              </li>
-            ))}
-          </ol>
-
-          <button id={fieldId("content", "outcomes")} type="button" onClick={addOutcome} className="btn btn-quiet mt-6 w-full"><Icon name="plus" />Adicionar resultado</button>
-        </div>
-      )}
+      {activeTab === "look" && <LookTab {...tab} premium={premium.has} />}
 
       <div className="editor-bar">
-        <button type="submit" disabled={loading || uploading} className="btn btn-play h-14 px-8 text-xl max-sm:w-full">
+        {keeping === "yes" && !quiz && <p role="status" className="editor-kept">Rascunho guardado neste aparelho</p>}
+        <button type="button" onClick={test} disabled={uploading} className="btn btn-quiet h-14 px-6 text-xl">Testar</button>
+        <button type="submit" disabled={loading || uploading} className="btn btn-play h-14 px-8 text-xl max-sm:flex-1">
           {loading ? (
             <><span className="spin" aria-hidden="true" />{quiz ? "Salvando..." : "Publicando..."}</>
           ) : uploading ? (
@@ -442,6 +256,13 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
           )}
         </button>
       </div>
+
+      {testing && (
+        <Rehearsal
+          onLeave={() => setTesting(false)}
+          quiz={{ id: "", slug: quiz?.slug ?? "", title: draft.title.trim() || "Seu quiz", description: draft.description, cover_url: draft.coverUrl || SCENES.table, type, content, settings: { theme: draft.theme } }}
+        />
+      )}
     </form>
   );
 }

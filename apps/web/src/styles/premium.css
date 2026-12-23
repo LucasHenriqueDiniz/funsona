@@ -388,6 +388,24 @@
   font-weight: 800;
 }
 
+/* On a page of its own. */
+@media (width >= 60rem) {
+  .numbers-wide {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 5rem;
+  }
+  .numbers-wide .numbers-top {
+    grid-column: 1 / -1;
+    max-width: 40rem;
+  }
+  .numbers-wide .numbers-top dd {
+    font-size: 6rem;
+  }
+  .numbers-wide .numbers-column {
+    height: 16rem;
+  }
+}
+
 /* ── Free and Premium, side by side ─────────────────────────────────────── */
 .compare {
   width: 100%;

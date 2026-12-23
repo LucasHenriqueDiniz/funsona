@@ -1,6 +1,6 @@
 import { categoryOf } from "@/lib/categories";
 import { publicCount } from "@/lib/public-count";
-import { questionsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
+import { partsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
 
 /** A quiz as the listings return it. */
 export interface ListedQuiz extends Pick<QuizPayload, "id" | "slug" | "title" | "description" | "cover_url" | "tags"> {
@@ -13,14 +13,14 @@ export interface ListedQuiz extends Pick<QuizPayload, "id" | "slug" | "title" | 
 
 /** What a card says about a quiz. Counts below the public threshold are absent, not zero. */
 export function cardFacts(quiz: ListedQuiz) {
-  const questions = questionsOf(quiz as QuizPayload).length;
+  const parts = partsOf(quiz as QuizPayload);
   const likes = publicCount(quiz.likes_count);
   const plays = publicCount(quiz.attempts_count);
   return {
     category: categoryOf(quiz),
     hot: (quiz.likes_count ?? 0) > 50 || (quiz.attempts_count ?? 0) > 100,
     facts: [
-      questions > 0 && `${questions} ${questions === 1 ? "pergunta" : "perguntas"}`,
+      parts.count > 0 && `${parts.count} ${parts.name}`,
       plays !== null && `${plays.toLocaleString("pt-BR")} jogadas`,
       likes !== null && `${likes.toLocaleString("pt-BR")} curtidas`,
     ]

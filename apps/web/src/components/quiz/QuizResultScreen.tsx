@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState, type CSSProperties, type Ref } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
+import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
 import { ClimbInvite, RankClimb } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
@@ -10,7 +11,7 @@ import RelatedQuizzes from "./RelatedQuizzes";
 import ShareResult from "./play/ShareResult";
 import { castOf, type QuizPayload, type QuizResult } from "./play/quiz-content";
 import { shareCard } from "./play/share-card";
-import type { SavedPlay } from "./play/use-quiz-play";
+import type { SavedPlay } from "./play/use-saved-play";
 
 interface QuizResultScreenProps {
   quiz: QuizPayload;
@@ -22,11 +23,20 @@ interface QuizResultScreenProps {
   titleRef: Ref<HTMLHeadingElement>;
   currentUserId?: string | null;
   onRestart: () => void;
+  /** The author trying the quiz: nothing was saved, so there is nothing to share, to climb or to comment. */
+  onLeave?: () => void;
+  /** What a game shows in place of the medal, and what comes under the words. */
+  emblem?: ReactNode;
+  children?: ReactNode;
+  /** The picture to share, when the game draws its own. */
+  card?: (canvas: CanvasRenderingContext2D, width: number, height: number) => Promise<void>;
 }
+
+const LABELS = { score: "Quiz concluído", outcome: "Seu resultado" };
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
-export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart }: QuizResultScreenProps) {
+export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart, onLeave, emblem, children, card }: QuizResultScreenProps) {
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
   // whatever is there now.
   const [tappable, setTappable] = useState(false);
@@ -42,25 +52,26 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const climb = xpGained > 0 ? saved?.climb : null;
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
+  const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
 
   return (
     <div className={tappable ? "" : "pointer-events-none"}>
       <div className="stage result-stage night tinted" data-revealed={revealed ? "" : undefined}>
-        <Place cover={quiz.cover_url} at={0.5} up={0.5} lit={1} />
+        <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={1} />
         <div className="stage-shade" />
 
-        {result.type === "score" ? (
+        {emblem ?? (score ? (
           <div className="result-emblem result-score">
-            <span className="title text-[clamp(5rem,22vw,10rem)]">{result.value}</span>
-            <span className="text-lg font-semibold text-[var(--color-text-secondary)]">Acertos</span>
+            <span className="title text-[clamp(5rem,22vw,10rem)]">{score.value}</span>
+            <span className="text-lg font-semibold text-[var(--color-text-secondary)]">{score.label}</span>
           </div>
-        ) : result.imageUrl ? (
+        ) : result.type === "outcome" && result.imageUrl ? (
           <img src={medalPicture(result.imageUrl, 640)} alt="" className="result-emblem" />
-        ) : null}
+        ) : null)}
 
         <div className="w-full min-w-0">
           <p className="flex flex-wrap items-center gap-2 max-lg:justify-center" role="status">
-            <span className="result-name">{result.type === "score" ? "Quiz concluído" : "Seu resultado"}</span>
+            <span className="result-name">{result.type === "game" ? result.name : LABELS[result.type]}</span>
             {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP</span>}
             {climb && (climb.from === null || climb.from > climb.to) && (
               <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
@@ -69,10 +80,12 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           <div className="result-actions mt-5 lg:mt-8">
             <div className="grid gap-2.5 sm:grid-cols-2 lg:max-w-xl">
-              <ShareResult {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(shareCard(quiz, result))} />
+              {onLeave
+                ? <button type="button" onClick={onLeave} className="btn btn-play h-16 text-xl">Voltar a editar</button>
+                : <ShareResult {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(card ?? shareCard(quiz, result))} />}
               <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />Jogar novamente</button>
             </div>
-            <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />Voltar ao quiz</a>
+            {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />Voltar ao quiz</a>}
           </div>
         </div>
       </div>
@@ -97,9 +110,10 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             </ol>
           </section>
         )}
+        {children}
       </div>
 
-      <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
+      {!onLeave && <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
         {climb ? <RankClimb climb={climb} xpGained={xpGained} /> : !currentUserId && <ClimbInvite slug={quiz.slug} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
@@ -108,7 +122,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           // quizzes above to load, or it would jump up when three placeholders give way to one line.
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

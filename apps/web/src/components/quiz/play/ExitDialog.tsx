@@ -1,9 +1,16 @@
 import { useRef } from "react";
 import Icon from "@/components/ui/Icon";
 
-/** The way out of a play. It asks first, because the answers are lost. With nothing answered yet it just leaves. */
-export default function ExitDialog({ href, answered }: { href: string; answered: number }) {
+/** Whether a question is open over the game: the keys and the clock wait. The rehearsal of the editor is a dialog too. */
+export const isAsking = () => document.querySelector("dialog[open]:not(.rehearsal)") !== null;
+
+/** The way out of a play. It asks first, because the answers are lost. With nothing answered yet it just leaves. The author
+ *  trying a quiz has nothing to lose, and goes back to the editor. */
+export default function ExitDialog({ href, answered, onLeave }: { href: string; answered: number; onLeave?: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  if (onLeave) {
+    return <button type="button" onClick={onLeave} className="act text-white"><Icon name="back" />Voltar a editar</button>;
+  }
 
   return (
     <>

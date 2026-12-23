@@ -1,21 +1,42 @@
-import { coverHue, coverPicture, medalPicture } from "@/lib/picture";
+import { coverPicture, medalPicture } from "@/lib/picture";
 import { balanceText, loadForCanvas } from "@/lib/share-result";
+import { hueOf, placeOf } from "@/lib/quiz-look";
 import type { QuizPayload, QuizResult } from "./quiz-content";
+
+const MARGIN = 72;
+
+/** Draws a picture so that it covers a box, cut in the middle. */
+export function drawCover(canvas: CanvasRenderingContext2D, picture: HTMLImageElement, x: number, y: number, width: number, height: number) {
+  const scale = Math.max(width / picture.naturalWidth, height / picture.naturalHeight);
+  const [w, h] = [width / scale, height / scale];
+  canvas.drawImage(picture, (picture.naturalWidth - w) / 2, (picture.naturalHeight - h) / 2, w, h, x, y, width, height);
+}
+
+/** The place of the quiz behind everything. */
+export async function drawPlace(canvas: CanvasRenderingContext2D, quiz: QuizPayload, width: number, height: number) {
+  canvas.fillStyle = `oklch(0.155 0.035 ${hueOf(quiz)})`;
+  canvas.fillRect(0, 0, width, height);
+  const cover = placeOf(quiz);
+  const place = await loadForCanvas(cover && coverPicture(cover, 1280));
+  if (place) drawCover(canvas, place, 0, 0, width, height);
+}
+
+/** The logo and the address, at the bottom left. */
+export async function drawAddress(canvas: CanvasRenderingContext2D, hue: number, height: number) {
+  const logo = await loadForCanvas("/android-chrome-192x192.png");
+  canvas.textBaseline = "alphabetic";
+  if (logo) canvas.drawImage(logo, MARGIN, height - 120, 60, 60);
+  canvas.font = '700 42px "Sofia Sans"';
+  canvas.fillStyle = `oklch(0.82 0.13 ${hue})`;
+  canvas.fillText("funsona.com", MARGIN + 78, height - 76);
+}
 
 /** The picture a friend gets: a film poster with the result in the title role. */
 export function shareCard(quiz: QuizPayload, result: QuizResult) {
   return async (canvas: CanvasRenderingContext2D, width: number, height: number) => {
-    const hue = coverHue(quiz.cover_url);
-    const margin = 72;
-    canvas.fillStyle = `oklch(0.155 0.035 ${hue})`;
-    canvas.fillRect(0, 0, width, height);
-
-    const place = await loadForCanvas(quiz.cover_url && coverPicture(quiz.cover_url, 1280));
-    if (place) {
-      const scale = Math.max(width / place.naturalWidth, height / place.naturalHeight);
-      const [w, h] = [place.naturalWidth * scale, place.naturalHeight * scale];
-      canvas.drawImage(place, (width - w) / 2, (height - h) / 2, w, h);
-    }
+    const hue = hueOf(quiz);
+    const margin = MARGIN;
+    await drawPlace(canvas, quiz, width, height);
     const shade = canvas.createLinearGradient(0, 0, 0, height);
     shade.addColorStop(0, `oklch(0.155 0.035 ${hue} / 0.35)`);
     shade.addColorStop(0.5, `oklch(0.155 0.035 ${hue} / 0.55)`);
@@ -36,14 +57,10 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     }
 
     // From the bottom up: the address, the result, the question.
-    const logo = await loadForCanvas("/android-chrome-192x192.png");
-    canvas.textBaseline = "alphabetic";
-    if (logo) canvas.drawImage(logo, margin, height - 120, 60, 60);
-    canvas.font = '700 42px "Sofia Sans"';
-    canvas.fillStyle = `oklch(0.82 0.13 ${hue})`;
-    canvas.fillText("funsona.com", margin + 78, height - 76);
+    await drawAddress(canvas, hue, height);
 
-    const answer = (result.type === "score" ? `${result.value} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
+    const score = result.type === "score" ? result.value : result.type === "game" ? result.score?.value : undefined;
+    const answer = (score ? `${score} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
     let size = 380;
     let lines: string[];
     do {

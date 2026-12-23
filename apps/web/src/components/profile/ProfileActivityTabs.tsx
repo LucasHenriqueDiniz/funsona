@@ -23,6 +23,8 @@ type Props = {
   createdQuizzes: ProfileQuiz[];
   playedQuizzes: ProfileQuiz[];
   isOwnProfile?: boolean;
+  /** Whether the author's own quizzes link to their numbers. */
+  numbers?: boolean;
 };
 
 const tabs = [
@@ -31,7 +33,7 @@ const tabs = [
   { id: "achievements", label: "Conquistas" },
 ] as const;
 
-export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false }: Props) {
+export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false, numbers = false }: Props) {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]["id"]>("created");
 
   const counts = { created: createdQuizzes.length, played: playedQuizzes.length, achievements: null };
@@ -52,7 +54,7 @@ export default function ProfileActivityTabs({ userId, createdQuizzes, playedQuiz
         {activeTab === "achievements" ? (
           <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
         ) : (
-          <QuizList quizzes={activeTab === "created" ? createdQuizzes : playedQuizzes} own={activeTab === "created" && isOwnProfile}>
+          <QuizList quizzes={activeTab === "created" ? createdQuizzes : playedQuizzes} own={activeTab === "created" && isOwnProfile} numbers={numbers}>
             {activeTab === "created" ? (
               <Empty title="Nenhum quiz ainda" text="Ainda não há quizzes criados aqui." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
             ) : (
@@ -75,21 +77,21 @@ function Empty({ title, text, href, action }: { title: string; text: string; hre
   );
 }
 
-function QuizList({ quizzes, own, children }: { quizzes: ProfileQuiz[]; own: boolean; children: ReactNode }) {
+function QuizList({ quizzes, own, numbers = false, children }: { quizzes: ProfileQuiz[]; own: boolean; numbers?: boolean; children: ReactNode }) {
   if (quizzes.length === 0) return children;
   return (
     <div className="grid grid-cols-2 [--shape:3/4.6] sm:[--shape:3/4] gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
       {quizzes.map((quiz) => (
         <div key={quiz.id}>
           <Poster quiz={quiz} about />
-          {own && <OwnQuiz quiz={quiz} />}
+          {own && <OwnQuiz quiz={quiz} numbers={numbers} />}
         </div>
       ))}
     </div>
   );
 }
 
-function OwnQuiz({ quiz }: { quiz: ProfileQuiz }) {
+function OwnQuiz({ quiz, numbers }: { quiz: ProfileQuiz; numbers: boolean }) {
   const problems = quiz.problems ?? [];
   return (
     <>
@@ -105,6 +107,9 @@ function OwnQuiz({ quiz }: { quiz: ProfileQuiz }) {
       <div className="flex flex-wrap">
         {quiz.status === "PUBLISHED" && (
           <a href={`/quiz/${quiz.slug}/edit`} aria-label={`Editar o quiz ${quiz.title}`} className="act"><Icon name="edit" />Editar</a>
+        )}
+        {numbers && quiz.status === "PUBLISHED" && (
+          <a href={`/quiz/${quiz.slug}/numbers`} aria-label={`Números do quiz ${quiz.title}`} className="act"><Icon name="ranking" />Números</a>
         )}
         <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
       </div>

@@ -1,3 +1,5 @@
+import type { QuizTheme, QuizType, Reveal } from "@funsona/shared";
+
 // What a quiz holds, read the same way for the play screen and the result. Older imported quizzes name the fields
 // differently (`title`/`answers`/`label` against `text`/`options`/`text`), so both names are read.
 
@@ -31,6 +33,13 @@ interface RawOutcome {
   image_url?: string;
 }
 
+/** Something to put in a row of a tier list. */
+export interface Item {
+  id: string;
+  text: string;
+  image_url?: string | null;
+}
+
 export interface QuizPayload {
   id: string;
   slug: string;
@@ -38,8 +47,9 @@ export interface QuizPayload {
   description?: string;
   cover_url?: string | null;
   author_id?: string;
-  type: "TRIVIA" | "PERSONALITY";
-  content: { questions?: RawQuestion[]; outcomes?: RawOutcome[] };
+  type: QuizType;
+  content: { questions?: RawQuestion[]; outcomes?: RawOutcome[]; items?: Item[]; reveal?: Reveal };
+  settings?: { theme?: QuizTheme | null } | null;
   tags?: string[];
   // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
   // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.
@@ -50,6 +60,7 @@ export interface Option {
   id: string;
   label: string;
   imageUrl?: string;
+  right?: boolean;
 }
 
 export interface Question {
@@ -92,25 +103,45 @@ export interface PersonalityResult {
   affinities: Affinity[];
 }
 
-export type QuizResult = TriviaResult | PersonalityResult;
+/** The end of a duel, of hidden pictures or of a tier list. Each game says it in its own words. */
+export interface GameResult {
+  type: "game";
+  /** What is stored. */
+  value: string;
+  /** The words over the title, such as "Seus votos". */
+  name: string;
+  title: string;
+  description: string;
+  score?: { value: string; label: string };
+}
+
+export type QuizResult = TriviaResult | PersonalityResult | GameResult;
 
 /** Question id to option id. */
 export type Answers = Record<string, string>;
 
 const optionsOf = (question: RawQuestion) => question.options || question.answers || [];
-const pictureOf = (item: { imageUrl?: string; image_url?: string }) => item.imageUrl || item.image_url;
+const pictureOf = (item: { imageUrl?: string; image_url?: string }) => item.imageUrl || item.image_url || undefined;
 
 export function questionsOf(quiz: QuizPayload): Question[] {
   return (quiz?.content?.questions || []).map((question) => ({
     id: question.id,
-    title: question.title || question.text || "Pergunta",
+    title: question.title || question.text || "",
     imageUrl: pictureOf(question),
     options: optionsOf(question).map((option) => ({
       id: option.id,
       label: option.label || option.text || "Opção",
       imageUrl: pictureOf(option),
+      right: option.is_correct ?? option.isCorrect,
     })),
   }));
+}
+
+/** How many parts a quiz has, in the words of its type. */
+export function partsOf(quiz: { type: QuizType; content?: QuizPayload["content"] | null }): { count: number; name: string } {
+  const [one, many] = { DUEL: ["duelo", "duelos"], GUESS: ["imagem", "imagens"], TIER: ["item", "itens"], TRIVIA: ["pergunta", "perguntas"], PERSONALITY: ["pergunta", "perguntas"] }[quiz.type] ?? ["pergunta", "perguntas"];
+  const count = (quiz.type === "TIER" ? quiz.content?.items : quiz.content?.questions)?.length ?? 0;
+  return { count, name: count === 1 ? one : many };
 }
 
 /** The pictures of the possible results, for the screens that show them before the end. */

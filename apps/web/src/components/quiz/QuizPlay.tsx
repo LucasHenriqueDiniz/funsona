@@ -2,6 +2,7 @@ import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { coverPicture } from "@/lib/picture";
+import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
 import { outcomePictures, type Option, type QuizPayload } from "./play/quiz-content";
@@ -36,8 +37,15 @@ function Choice({ option, index, picked, fresh, onPick }: { option: Option; inde
   );
 }
 
-export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; currentUserId?: string | null }) {
-  const play = useQuizPlay(quiz);
+export interface PlayProps {
+  quiz: QuizPayload;
+  currentUserId?: string | null;
+  /** The author trying the quiz before it is published: what to do to leave. Nothing is saved, and there is no ad. */
+  onLeave?: () => void;
+}
+
+export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
+  const play = useQuizPlay(quiz, Boolean(onLeave));
   const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
   const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
   const stage = useRef<HTMLDivElement>(null);
@@ -63,6 +71,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
           titleRef={play.titleRef}
           currentUserId={currentUserId}
           onRestart={play.restart}
+          onLeave={onLeave}
         />
       </div>
     );
@@ -74,7 +83,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
         <div className="speech mx-auto max-w-xl p-6 pt-10 text-center">
           <span className="speech-name">FunSona</span>
           <p className="title text-[2.8rem]">Este quiz não possui perguntas.</p>
-          <a href={quizUrl} className="btn btn-play mt-6">Voltar ao quiz</a>
+          {onLeave ? <button type="button" onClick={onLeave} className="btn btn-play mt-6">Voltar a editar</button> : <a href={quizUrl} className="btn btn-play mt-6">Voltar ao quiz</a>}
         </div>
       </div>
     );
@@ -87,13 +96,13 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
   return (
     <>
       <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
-        <Place cover={quiz.cover_url} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} lit={lit} />
+        <Place cover={placeOf(quiz)} at={step} up={0.5 + Math.sin(step * Math.PI * 2) / 2} lit={lit} />
         <div className="stage-shade" />
         {/* The light passes over the scene from the side of the answer. */}
         {given.id > 0 && !revealing && <div key={given.id} className="stage-flash" style={{ "--from": given.from } as CSSProperties} aria-hidden="true" />}
 
         <div className="stage-top" inert={revealing}>
-          <ExitDialog href={quizUrl} answered={play.answered} />
+          <ExitDialog href={quizUrl} answered={play.answered} onLeave={onLeave} />
           {/* The page's own title: on screen the question is what matters. */}
           <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
         </div>
@@ -112,7 +121,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
                 <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
                 {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
                 <h2 key={question.id} ref={play.titleRef} tabIndex={-1}>
-                  {question.title.split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+                  {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
                 </h2>
                 <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
                   {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
@@ -143,7 +152,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
         )}
       </div>
 
-      {quiz.ads_eligible && (
+      {quiz.ads_eligible && !onLeave && (
         // Under the scene, at least 150 px below the last button: the 2026-10-22 audit measured 41 px, an
         // accidental-click placement.
         <aside className="play-ad"><AdSlot slot="quiz-play-interval" /></aside>

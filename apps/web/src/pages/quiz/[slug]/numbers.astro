@@ -1,0 +1,50 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import EditorHead from "@/components/quiz/EditorHead.astro";
+import QuizNumbers, { type QuizNumbersData } from "@/components/quiz/QuizNumbers";
+import Icon from "@/components/ui/Icon";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { hueOf, placeOf } from "@/lib/quiz-look";
+import { SCENES } from "@/lib/scenes";
+import type { LandingQuiz } from "@/lib/quiz-landing";
+import "@/styles/premium.css";
+
+// What happened with a quiz, for whoever wrote it.
+const quiz = await apiFetchServer<LandingQuiz>(Astro, `/quizzes/${Astro.params.slug}`);
+if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
+const user = await getProfile(Astro);
+if (!user) return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
+if (quiz.data?.author_id !== user.id) return Astro.rewrite("/404");
+
+const numbers = user.is_premium ? (await apiFetchServer<QuizNumbersData>(Astro, `/quizzes/${quiz.data.id}/numbers`)).data : null;
+const cover = placeOf(quiz.data) ?? SCENES.table;
+---
+
+<Layout title="Números do quiz | FunSona" description="O que aconteceu com o seu quiz no FunSona." noindex scene hue={hueOf(quiz.data)}>
+  <EditorHead cover={cover} label="Números" title={quiz.data.title} />
+  <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div class="-mx-3 mb-6 flex flex-wrap">
+      <a href="/profile/me" class="act"><Icon name="back" className="h-5 w-5" />Seus quizzes</a>
+      <a href={`/quiz/${quiz.data.slug}`} class="act">Ver o quiz</a>
+      <a href={`/quiz/${quiz.data.slug}/edit`} class="act"><Icon name="edit" className="h-5 w-5" />Editar</a>
+    </div>
+    {numbers ? (
+      numbers.started > 0 ? <QuizNumbers data={numbers} className="numbers-wide" /> : (
+        <div class="speech max-w-xl p-6 pt-9">
+          <span class="speech-name">Ainda sem números</span>
+          <p class="text-lg">Ninguém jogou este quiz desde que a contagem começou. Mande o link para alguém e volte aqui.</p>
+        </div>
+      )
+    ) : user.is_premium ? (
+      <p class="note max-w-xl">Não deu para carregar os números agora. Tente de novo em alguns minutos.</p>
+    ) : (
+      <div class="speech max-w-2xl p-6 pt-9">
+        <span class="speech-name">Do Premium</span>
+        <p class="title text-[2.2rem]">Veja onde as pessoas param</p>
+        <p class="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Quem assina vê quantas pessoas começaram e terminaram cada quiz, qual resultado mais sai e em qual pergunta elas desistem.</p>
+        <a href="/premium" class="btn mt-5 bg-[#ffc24d] text-[#2a1a00] hover:bg-[#ffd27d]"><Icon name="star" className="h-5 w-5" />Ver o Premium</a>
+      </div>
+    )}
+  </div>
+</Layout>

@@ -6,6 +6,7 @@ import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import type { SavedQuiz } from "@/lib/editable-quiz";
 import { coverHue } from "@/lib/picture";
+import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
 
 const quiz = await apiFetchServer<SavedQuiz & { author_id: string; ads_eligible: boolean }>(Astro, `/quizzes/${Astro.params.slug}`);
@@ -26,6 +27,6 @@ const cover = quiz.data.cover_url || SCENES.table;
 <Layout title="Editar quiz | FunSona" description="Edite o seu quiz no FunSona." noindex scene hue={coverHue(cover)}>
   <EditorHead cover={cover} label="Edição" title={quiz.data.title} />
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <QuizEditor client:load quiz={quiz.data} leavesListings={quiz.data.ads_eligible && !user.is_admin} />
+    <QuizEditor client:load quiz={quiz.data} leavesListings={quiz.data.ads_eligible && !user.is_admin} premium={await premiumNow(Astro, user)} />
   </div>
 </Layout>
