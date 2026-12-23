@@ -5,6 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/api";
 import { categoryHue, categoryIcon, EVERY_CATEGORY_ICON } from "@/lib/categories";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
+import { DEMO_ON, MORE_CATEGORIES } from "@/lib/demo";
 import { matchesSearch } from "@funsona/shared";
 
 interface Props {
@@ -76,6 +77,9 @@ const tiles = [
     current: selectedCategory?.slug === cat.slug,
   })),
 ];
+if (DEMO_ON && Astro.url.searchParams.get("categorias") === "20") {
+  tiles.push(...MORE_CATEGORIES.map((cat, i) => ({ name: cat.name, count: 3 + ((i * 7) % 19), icon: categoryIcon(cat), hue: categoryHue(cat) as number | undefined, href: "/explore?categorias=20", current: false })));
+}
 const folded = tiles.length > PHONE_TILES;
 const inSight = tiles.findIndex((tile) => tile.current) >= PHONE_TILES - 1 ? PHONE_TILES - 2 : PHONE_TILES - 1;
 const chosen = tiles.find((tile) => tile.current) ?? tiles[0];

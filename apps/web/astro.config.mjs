@@ -84,6 +84,8 @@ export default defineConfig({
     },
   },
   vite: {
+    // The demonstration (src/lib/demo.ts) exists only where Cloudflare builds this branch.
+    define: { __DEMO__: JSON.stringify(process.env.CF_PAGES_BRANCH === "visual/b-logado") },
     plugins: [tailwindcss()],
     resolve: {
       alias: {

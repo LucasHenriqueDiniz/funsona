@@ -1,6 +1,6 @@
 import { $authStore } from "@clerk/astro/client";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
-import { demoAnswer, isDemo } from "@/lib/demo";
+import { browserPerson, demoAnswer } from "@/lib/demo";
 import { CLERK_TIMEOUT_MS, getClerkIfLoaded } from "@/lib/clerk-client";
 
 // The single way the browser talks to the API.
@@ -91,7 +91,11 @@ async function send(path: string, init: ApiFetchInit | undefined, json: boolean)
 }
 
 export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): Promise<ApiResult<T>> {
-  const made = isDemo(window.location.hostname) && (init?.method ?? "GET") === "GET" ? demoAnswer(path) : undefined;
+  const person = browserPerson();
+  if (person && (init?.method ?? "GET") !== "GET") {
+    return { data: null, error: "Esta é uma demonstração: nada é salvo aqui.", meta: null, status: 403, unauthenticated: false, authUnavailable: false };
+  }
+  const made = person ? demoAnswer(path, person) : undefined;
   if (made) return { data: made as T, error: null, meta: { total: (made as unknown[]).length }, status: 200, unauthenticated: false, authUnavailable: false };
   let res: Response | null;
   try {
