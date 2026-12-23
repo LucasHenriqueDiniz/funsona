@@ -20,9 +20,10 @@ export async function apiFetchServer<T = unknown>(
   path: string,
   init?: RequestInit
 ): Promise<ServerResult<T>> {
-  const person = demoPerson(context.request.headers.get("cookie"));
+  const cookies = context.request.headers.get("cookie") ?? "";
+  const person = demoPerson(cookies);
   if (person) {
-    const made = demoAnswer(path, person);
+    const made = demoAnswer(path, person, cookies);
     if (made) return { data: made as T, error: null, meta: null, status: 200 };
     if (path === "/users/me/activity") {
       const { data } = await apiFetchServer<Record<string, unknown>[]>(context, "/quizzes?limit=8&sort=plays");
@@ -62,8 +63,9 @@ export async function apiFetchServer<T = unknown>(
  */
 export async function getProfile(context: APIContext): Promise<UserProfile | null> {
   if (context.locals.user) return context.locals.user;
-  const person = demoPerson(context.request.headers.get("cookie"));
-  if (person) return (context.locals.user = demoUser(person) ?? undefined) ?? null;
+  const cookies = context.request.headers.get("cookie") ?? "";
+  const person = demoPerson(cookies);
+  if (person) return (context.locals.user = demoUser(person, cookies) ?? undefined) ?? null;
   if (!context.locals.authToken) return null;
 
   const { data } = await apiFetchServer<UserProfile>(context, "/auth/me");

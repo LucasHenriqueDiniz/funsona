@@ -1,6 +1,9 @@
 // The demonstration: made-up people, so that the screens behind the login can be seen where Clerk does not work.
 // It lives only in the branch visual/b-logado, which is never merged, and astro.config.mjs turns __DEMO__ on only when
 // Cloudflare builds that branch: in any other build every use of it is dead code. Nothing here writes to the API.
+import { rankingEnd, type Outfit, type PlayerLook, type RankedPlayer, type RankingClimb, type RankingGlance, type RankingWindow } from "@funsona/shared";
+import { ALL_PREMIUM, CROWD } from "@/lib/demo-people";
+
 declare const __DEMO__: boolean;
 export const DEMO_ON = __DEMO__;
 
@@ -34,14 +37,69 @@ const BASE = {
   stripe_customer_id: null,
 };
 
-export function demoUser(person: Person | null): UserProfile | null {
+/** The equip screen saves here, so that what was chosen shows on the other screens. */
+const OUTFIT_COOKIE = "demo_roupa";
+export function keepOutfit(person: Person, outfit: unknown) {
+  document.cookie = `${OUTFIT_COOKIE}_${person}=${encodeURIComponent(String(outfit))}; path=/; samesite=lax`;
+}
+function outfitIn(cookies: string, person: Person): Partial<Outfit> | null {
+  const kept = cookies.match(new RegExp(`(?:^|;\\s*)${OUTFIT_COOKIE}_${person}=([^;]+)`))?.[1];
+  try {
+    return kept ? JSON.parse(decodeURIComponent(kept)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function demoUser(person: Person | null, cookies = typeof document === "undefined" ? "" : document.cookie): UserProfile | null {
   if (!person || person === "fora") return null;
   const user = {
     entrou: BASE,
-    premium: { ...BASE, display_name: "Pessoa Premium", is_premium: true, xp: 980, level: 5 },
+    premium: { ...BASE, display_name: "Pessoa Premium", is_premium: true, xp: 980, level: 5, outfit: { banner: "constelacao", frame: "orbita", name: "ouro", comment: "vidro" } },
     nova: { ...BASE, display_name: "Conta Nova", bio: null, xp: 0, level: 1, is_admin: false },
   }[person];
-  return user as unknown as UserProfile;
+  return { ...user, outfit: outfitIn(cookies, person) ?? ("outfit" in user ? user.outfit : null) } as unknown as UserProfile;
+}
+
+// ── The ranking ──────────────────────────────────────────────────────────────
+const WEEK = [412, 385, 340, 296, 251, 240, 214, 190, 172, 160, 131, 118, 96, 74, 40];
+const others = (n: number): PlayerLook => ({ handle: `pessoa${n}`, display_name: `Pessoa ${n}`, level: 2 + (n % 3) });
+/** Twenty-six people, and the one looking among them. */
+function ranking(window: string, person: Person | null, cookies?: string): RankedPlayer[] {
+  if (person === "nova" && window === "weekly") return [];
+  const user = demoUser(person, cookies);
+  const crowd = window === "monthly" ? ALL_PREMIUM : CROWD;
+  const times = { weekly: 1, monthly: 3.4, all_time: 9 }[window] ?? 1;
+  const list = [
+    ...crowd.map((player, i) => ({ player, xp: Math.round(WEEK[i] * times) + 80 })),
+    ...Array.from({ length: 11 }, (_, i) => ({ player: others(i + 1), xp: Math.round((78 - i * 5) * times) })),
+  ];
+  if (user && person !== "nova") list.push({ player: user, xp: person === "premium" ? Math.round(255 * times) + 80 : Math.round(46 * times) });
+  return list.sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1 }));
+}
+function glance(person: Person | null, cookies?: string): RankingGlance {
+  const window: RankingWindow = person === "nova" ? "monthly" : "weekly";
+  const list = ranking(window, person, cookies);
+  const user = demoUser(person, cookies);
+  const at = user ? list.findIndex(({ player }) => player.handle === user.handle) : -1;
+  return {
+    window,
+    ends_at: rankingEnd(window, new Date()),
+    top: list.slice(0, 5),
+    me: user && { rank: at < 0 ? null : list[at].rank, xp: at < 0 ? 0 : list[at].xp, player: user, next: at > 0 ? list[at - 1] : null },
+  };
+}
+/** The answer to a finished quiz: 25 XP, and the places it is worth. */
+export function demoPlay(person: Person): { xp_gained: number; climb: RankingClimb | null } {
+  const user = demoUser(person);
+  if (!user) return { xp_gained: 0, climb: null };
+  const before = ranking("weekly", person);
+  const from = before.find(({ player }) => player.handle === user.handle);
+  const xp = (from?.xp ?? 0) + 25;
+  const rest = (person === "nova" ? [] : before.filter((entry) => entry !== from)).map(({ player, xp }) => ({ player, xp }));
+  const after = [...rest, { player: user as PlayerLook, xp }].sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1, mine: entry.player === user }));
+  const to = after.findIndex((entry) => entry.mine);
+  return { xp_gained: 25, climb: { window: "weekly", from: from?.rank ?? null, to: to + 1, around: after.slice(Math.max(0, to - 1), Math.max(to + 1, from?.rank ?? 0)) } };
 }
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 20 - n)).toISOString();
@@ -86,12 +144,12 @@ export const EXAMPLE_QUIZ = {
 };
 
 /** The made-up answer for a path, or undefined to ask the real API. */
-export function demoAnswer(path: string, person: Person | null): unknown {
+export function demoAnswer(path: string, person: Person | null, cookies?: string): unknown {
   if (!DEMO_ON) return undefined;
-  const user = demoUser(person ?? "entrou");
+  const user = demoUser(person ?? "entrou", cookies);
   const empty = person === "nova";
   if (path === "/auth/me") return user ?? undefined;
-  if (path === "/profiles/pessoa_exemplo") return user ?? demoUser("entrou");
+  if (path === "/profiles/pessoa_exemplo") return user ?? demoUser("entrou", cookies);
   if (path === "/users/me/stats") return empty ? { current_streak: 0, quizzes_played: 0, quizzes_created: 0 } : { current_streak: 4, quizzes_played: 12, quizzes_created: 2 };
   if (path === "/users/me/activity" && empty) return { created_quizzes: [], played_quizzes: [] };
   if (/^\/users\/(me|exemplo-eu)\/achievements$/.test(path)) {
@@ -107,8 +165,11 @@ export function demoAnswer(path: string, person: Person | null): unknown {
       { id: "2", target_type: "quiz", target_id: "q1", reason: null, created_at: day(3), reporter: someone(2), target: { title: "Quiz de exemplo", slug: "qual-personagem-overwatch-e-voce", status: "PUBLISHED" } },
     ];
   }
+  if (path === "/settings/public") return { stripe_enabled: true };
+  if (path === "/leaderboard/glance") return glance(person, cookies);
   if (path.startsWith("/leaderboard?")) {
-    return [1840, 1420, 990, 760, 510, 430, 220, 90].map((xp, i) => ({ xp_all_time: xp, xp_weekly: xp / 10, xp_monthly: xp / 2, profiles: someone(i + 1) }));
+    const window = new URLSearchParams(path.split("?")[1]).get("window") ?? "all_time";
+    return ranking(window, person, cookies).map(({ player, xp }) => ({ [`xp_${window}`]: xp, profiles: player }));
   }
   if (/^\/quizzes\/[^/]+\/comments/.test(path)) {
     return [
