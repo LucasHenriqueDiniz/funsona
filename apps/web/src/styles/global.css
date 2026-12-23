@@ -190,6 +190,10 @@ body[data-scene] #site-header:not([data-moved]) {
   outline: 3px solid var(--color-text-primary);
   outline-offset: 3px;
 }
+/* Focus is sent here so that a screen reader reads it. It is not a control, so it gets no ring. */
+:is(h1, h2, [role="group"])[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 body {
   font-family: var(--font-sans);
@@ -501,7 +505,8 @@ h6 {
   position: relative;
   display: grid;
   gap: 1rem;
-  margin-top: calc(var(--face) * 0.5 + 1rem);
+  /* Half a medal stands above the box, and a chosen one grows and rises by a third: neither reaches the heading. */
+  margin-top: calc(var(--face) * 0.75 + 1.25rem);
   border-radius: 1.5rem;
   background: var(--box);
   padding: 0 1rem 1rem;

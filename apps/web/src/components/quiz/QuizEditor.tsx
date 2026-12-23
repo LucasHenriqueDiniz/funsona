@@ -198,7 +198,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
         <FormError>{error}</FormError>
 
         {problems.length > 0 && (
-          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block outline-none">
+          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block">
             <p id="quiz-problems-title" className="font-bold">
               {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
             </p>

@@ -102,7 +102,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
 
         {revealing ? (
           <section ref={play.cardRef} className="reveal-talk">
-            <h2 ref={play.titleRef} tabIndex={-1} className="title outline-none">E você é…</h2>
+            <h2 ref={play.titleRef} tabIndex={-1} className="title">E você é…</h2>
           </section>
         ) : (
           <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
@@ -111,7 +111,7 @@ export default function QuizPlay({ quiz, currentUserId }: { quiz: QuizPayload; c
               <div className="speech question">
                 <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
                 {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
-                <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="outline-none">
+                <h2 key={question.id} ref={play.titleRef} tabIndex={-1}>
                   {question.title.split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
                 </h2>
                 <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
