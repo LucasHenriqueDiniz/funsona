@@ -39,6 +39,8 @@ interface UserProfile {
   xp: number;
   level: number;
   is_premium: boolean;
+  /** Set from the first time they open the checkout. */
+  stripe_customer_id?: string | null;
   is_admin: boolean;
 }
 

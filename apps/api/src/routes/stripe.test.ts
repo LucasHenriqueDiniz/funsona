@@ -1,0 +1,237 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { useTestApi, type TestUser } from "../test/api.js";
+import { fakeStripe, stripeEvent } from "../test/stripe.js";
+
+const api = useTestApi();
+
+let stripe: ReturnType<typeof fakeStripe>;
+let ana: TestUser;
+
+beforeEach(async () => {
+  stripe = fakeStripe();
+  vi.stubGlobal("fetch", stripe.fetch.bind(stripe));
+  api.env.PREMIUM_SALES = "on";
+  ana = await api.createUser();
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+/** What happened at Stripe: Ana's subscription is now `status`. */
+function subscription(status: string, id = "sub_1") {
+  const found = stripe.subscriptions.find((s) => s.id === id);
+  if (found) found.status = status;
+  else stripe.subscriptions.push({ id, customer: "cus_ana", status, metadata: { user_id: ana.id } });
+}
+
+async function receive(type: string, object: Record<string, unknown>) {
+  return (await api.request("/api/stripe/webhook", { method: "POST", ...stripeEvent(api.env.STRIPE_WEBHOOK_SECRET, type, object) })).status;
+}
+
+const paid = (id = "sub_1", fields = {}) =>
+  receive("checkout.session.completed", { id: "cs_1", subscription: id, payment_status: "paid", metadata: { user_id: ana.id }, ...fields });
+const changed = (type: string, id = "sub_1") => receive(`customer.subscription.${type}`, { id, metadata: { user_id: ana.id } });
+
+async function isPremium(user = ana) {
+  const row = await api.env.DB.prepare("SELECT is_premium FROM profiles WHERE id = ?").bind(user.id).first<{ is_premium: number }>();
+  return row?.is_premium === 1;
+}
+
+const checkout = (as = ana) => api.request("/api/stripe/checkout", { method: "POST", as });
+const checkoutUrl = async () => ((await (await checkout()).json()) as { data: { url: string } }).data.url;
+
+test("a payment gives Premium, and the same notice twice changes nothing", async () => {
+  subscription("active");
+  expect(await paid()).toBe(200);
+  expect(await paid()).toBe(200);
+  expect(await isPremium()).toBe(true);
+});
+
+test("a trial is Premium", async () => {
+  subscription("trialing");
+  await changed("created");
+  expect(await isPremium()).toBe(true);
+});
+
+test.each(["past_due", "unpaid", "canceled", "paused", "incomplete"])("%s takes Premium away, and paying gives it back", async (status) => {
+  subscription("active");
+  await paid();
+  subscription(status);
+  await changed("updated");
+  expect(await isPremium()).toBe(false);
+
+  subscription("active");
+  await changed("updated");
+  expect(await isPremium()).toBe(true);
+});
+
+test("a failed invoice takes Premium away, in both shapes Stripe sends it", async () => {
+  subscription("active");
+  await paid();
+  subscription("past_due");
+  await receive("invoice.payment_failed", { id: "in_1", subscription: "sub_1" });
+  expect(await isPremium()).toBe(false);
+
+  subscription("active");
+  await receive("invoice.paid", { id: "in_2", parent: { subscription_details: { subscription: "sub_1" } } });
+  expect(await isPremium()).toBe(true);
+});
+
+test("a payment notice that arrives after the cancellation does not bring Premium back", async () => {
+  subscription("canceled");
+  expect(await changed("deleted")).toBe(200);
+  expect(await paid()).toBe(200);
+  expect(await isPremium()).toBe(false);
+});
+
+test("a checkout that finished without payment is not Premium", async () => {
+  subscription("incomplete");
+  await paid("sub_1", { payment_status: "unpaid" });
+  expect(await isPremium()).toBe(false);
+});
+
+test("with two subscriptions, cancelling one keeps Premium", async () => {
+  subscription("active");
+  subscription("active", "sub_2");
+  await paid();
+  await paid("sub_2");
+
+  subscription("canceled");
+  await changed("deleted");
+  expect(await isPremium()).toBe(true);
+
+  subscription("canceled", "sub_2");
+  await changed("deleted", "sub_2");
+  expect(await isPremium()).toBe(false);
+});
+
+test("an answer from Stripe that arrives late does not undo a newer one", async () => {
+  subscription("active");
+  await paid();
+
+  // Stripe answers the first request while the subscription is still active, and the answer is held on the way.
+  let answered = () => {};
+  let release = () => {};
+  const asked = new Promise<void>((resolve) => (answered = resolve));
+  const held = new Promise<void>((resolve) => (release = resolve));
+  vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+    const response = await stripe.fetch(input, init);
+    answered();
+    await held;
+    return response;
+  });
+  const late = changed("updated");
+  await asked;
+
+  vi.stubGlobal("fetch", stripe.fetch.bind(stripe));
+  subscription("canceled");
+  await changed("deleted");
+  release();
+  await late;
+  expect(await isPremium()).toBe(false);
+});
+
+test("when Stripe does not answer, the webhook fails so that Stripe sends it again", async () => {
+  subscription("active");
+  stripe.down = true;
+  expect(await paid()).toBe(500);
+  expect(await isPremium()).toBe(false);
+
+  stripe.down = false;
+  expect(await paid()).toBe(200);
+  expect(await isPremium()).toBe(true);
+});
+
+test("an event that is not about a subscriber here is accepted and stores nothing", async () => {
+  stripe.subscriptions.push({ id: "sub_9", customer: "cus_9", status: "active", metadata: { user_id: "nobody" } });
+  stripe.subscriptions.push({ id: "sub_8", customer: "cus_8", status: "active", metadata: {} });
+  expect(await changed("created", "sub_9")).toBe(200);
+  expect(await changed("created", "sub_8")).toBe(200);
+  expect(await receive("invoice.paid", { id: "in_1", subscription: null })).toBe(200);
+  expect(await receive("charge.succeeded", { id: "ch_1" })).toBe(200);
+  expect(await changed("updated", "sub_that_stripe_does_not_have")).toBe(200);
+
+  const row = await api.env.DB.prepare("SELECT count(*) AS n FROM subscriptions").first<{ n: number }>();
+  expect(row?.n).toBe(0);
+});
+
+test("a webhook with the wrong signature is refused", async () => {
+  subscription("active");
+  const { body, headers } = stripeEvent("whsec_b3V0cm8=", "checkout.session.completed", { subscription: "sub_1" });
+  expect((await api.request("/api/stripe/webhook", { method: "POST", body, headers })).status).toBe(400);
+  expect(await isPremium()).toBe(false);
+});
+
+test("the checkout stays closed while Premium is off sale", async () => {
+  api.env.PREMIUM_SALES = "off";
+  expect((await checkout()).status).toBe(503);
+  expect(stripe.writes).toEqual([]);
+});
+
+test("two tabs get the same checkout, at the same time or one after the other", async () => {
+  // Both tabs hear that there is no session yet before either of them creates one.
+  let heard = 0;
+  let release = () => {};
+  const both = new Promise<void>((resolve) => (release = resolve));
+  vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+    const response = await stripe.fetch(input, init);
+    if (input.includes("/checkout/sessions?")) {
+      if (++heard === 2) release();
+      await both;
+    }
+    return response;
+  });
+
+  const [first, second] = await Promise.all([checkoutUrl(), checkoutUrl()]);
+  expect(second).toBe(first);
+  expect(await checkoutUrl()).toBe(first);
+  expect(stripe.customers).toHaveLength(1);
+  expect(stripe.sessions).toHaveLength(1);
+});
+
+test("an expired checkout gives place to a new one, for the same customer", async () => {
+  const first = await checkoutUrl();
+  stripe.sessions[0].status = "expired";
+  expect(await checkoutUrl()).not.toBe(first);
+  expect(stripe.customers).toHaveLength(1);
+});
+
+test("whoever already subscribes cannot open another checkout, even before the webhook arrives", async () => {
+  await checkoutUrl();
+  Object.assign(stripe.sessions[0], { status: "complete" });
+  stripe.subscriptions.push({ id: "sub_1", customer: stripe.customers[0].id, status: "active", metadata: { user_id: ana.id } });
+  expect((await checkout()).status).toBe(400);
+
+  await paid();
+  expect((await checkout()).status).toBe(400);
+
+  // Late with the payment, the subscription is still theirs.
+  subscription("past_due");
+  await changed("updated");
+  expect((await checkout()).status).toBe(400);
+
+  subscription("canceled");
+  await changed("deleted");
+  expect((await checkout()).status).toBe(200);
+  expect(stripe.sessions).toHaveLength(2);
+});
+
+test("a subscription under another customer of the same person counts too", async () => {
+  subscription("canceled");
+  await changed("deleted");
+  // From before this API kept the customer: only Stripe knows.
+  stripe.subscriptions.push({ id: "sub_2", customer: "cus_other", status: "past_due", metadata: { user_id: ana.id } });
+  expect((await checkout()).status).toBe(400);
+});
+
+test("a customer deleted at Stripe gives place to a new one", async () => {
+  await checkoutUrl();
+  stripe.deletedCustomers.add(stripe.customers[0].id);
+  vi.useFakeTimers({ now: Date.now() + 3_600_000, toFake: ["Date"] });
+  try {
+    expect((await checkout()).status).toBe(200);
+  } finally {
+    vi.useRealTimers();
+  }
+  expect(stripe.customers).toHaveLength(2);
+  expect(stripe.sessions[0].customer).toBe(stripe.customers[1].id);
+});

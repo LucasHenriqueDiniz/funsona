@@ -49,6 +49,7 @@ export type ProfileRow = {
   level: number;
   is_premium: number;
   is_admin: number;
+  stripe_customer_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -205,29 +206,45 @@ export async function resolveProfileIdForClerkUser(
   return clerkUserId;
 }
 
-export async function upsertProfileFromClerk(
+/** Brings over what changed at Clerk. Not the name: Clerk's only starts the profile off, and from then on it is
+ *  the one the person chose in Settings. */
+export async function updateProfileFromClerk(
   env: Env["Bindings"],
   id: string,
-  fields: { handleSeed: string; displayName: string; email: string | null; avatarUrl: string | null }
+  fields: { email: string | null; avatarUrl: string | null }
 ) {
   const existing = await getProfileById(env, id);
-  if (!existing) {
-    await ensureProfileExists(env, id, fields);
-    return;
-  }
-  const updates: Record<string, unknown> = { display_name: fields.displayName || existing.display_name };
+  if (!existing) return;
+  const updates: Record<string, unknown> = {};
   if (fields.email) updates.email = fields.email;
   if (fields.avatarUrl && existing.avatar_source !== "storage") updates.avatar_url = fields.avatarUrl;
   await updateProfile(env, id, updates);
 }
 
-// Clerk's user.deleted webhook carries the Clerk id, which for users carried
-// over from Supabase is not the profile's primary key.
-export async function deleteProfileByClerkUserId(env: Env["Bindings"], clerkUserId: string) {
-  await getDb(env)
-    .prepare("DELETE FROM profiles WHERE clerk_user_id = ? OR (id = ? AND clerk_user_id IS NULL)")
-    .bind(clerkUserId, clerkUserId)
-    .run();
+/** Deletes a profile. The cascade takes the quizzes, with everything other people did on them, and the person's
+ *  comments, likes and progress. Their plays of other quizzes stay, without a name. */
+export async function deleteProfile(env: Env["Bindings"], id: string) {
+  const db = getDb(env);
+  await db.batch([
+    // The likes go with the person, and the counters of the quizzes they liked are not part of the cascade.
+    db
+      .prepare(
+        `UPDATE quizzes SET likes_count = (SELECT count(*) FROM quiz_likes l WHERE l.quiz_id = quizzes.id AND l.user_id <> ?1)
+         WHERE id IN (SELECT quiz_id FROM quiz_likes WHERE user_id = ?1)`
+      )
+      .bind(id),
+    // Reports have no foreign key to what they are about: left open, they would stay in the queue about nothing.
+    db
+      .prepare(
+        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted'
+         WHERE resolved_at IS NULL AND (
+           (target_type = 'quiz' AND target_id IN (SELECT id FROM quizzes WHERE author_id = ?1))
+           OR (target_type = 'comment' AND target_id IN (
+             SELECT id FROM quiz_comments WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1))))`
+      )
+      .bind(id, nowIso()),
+    db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
+  ]);
 }
 
 export async function updateProfile(env: Env["Bindings"], id: string, updates: Record<string, unknown>) {
@@ -239,6 +256,74 @@ export async function updateProfile(env: Env["Bindings"], id: string, updates: R
     .bind(...cols.map((c) => updates[c]), nowIso(), id)
     .run();
   return getProfileById(env, id);
+}
+
+// ─── Subscriptions ──────────────────────────────────────────────────────────
+
+export type SubscriptionRow = {
+  id: string;
+  customer_id: string;
+  profile_id: string;
+  status: string;
+  current_period_end: string | null;
+  canceled_at: string | null;
+  created_at: string;
+  synced_at: string;
+};
+
+/** Stores a subscription as Stripe has it and works out `is_premium` again. Nothing else writes that column.
+ *  Returns false, and stores nothing, when no profile is behind the subscription. */
+export async function saveSubscription(
+  env: Env["Bindings"],
+  row: Omit<SubscriptionRow, "profile_id"> & { profile_id: string | null }
+): Promise<boolean> {
+  const db = getDb(env);
+  const [, premium] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO subscriptions (id, customer_id, profile_id, status, current_period_end, canceled_at, created_at, synced_at)
+         SELECT ?1, ?2, id, ?4, ?5, ?6, ?7, ?8 FROM profiles
+         WHERE id = COALESCE((SELECT profile_id FROM subscriptions WHERE id = ?1), ?3)
+         ON CONFLICT(id) DO UPDATE SET
+           status = excluded.status,
+           current_period_end = excluded.current_period_end,
+           canceled_at = excluded.canceled_at,
+           synced_at = excluded.synced_at
+         WHERE excluded.synced_at >= subscriptions.synced_at`
+      )
+      .bind(
+        row.id,
+        row.customer_id,
+        row.profile_id,
+        row.status,
+        row.current_period_end,
+        row.canceled_at,
+        row.created_at,
+        row.synced_at
+      ),
+    // A failed renewal (past_due) is not premium: it comes back when the card goes through.
+    db
+      .prepare(
+        `UPDATE profiles SET
+           is_premium = EXISTS (SELECT 1 FROM subscriptions WHERE profile_id = profiles.id AND status IN ('active', 'trialing')),
+           stripe_customer_id = COALESCE(stripe_customer_id, ?2)
+         WHERE id = (SELECT profile_id FROM subscriptions WHERE id = ?1)`
+      )
+      .bind(row.id, row.customer_id),
+  ]);
+  return premium.meta.changes > 0;
+}
+
+/** Every Stripe customer a person has been. One, unless they subscribed before the checkout reused it. */
+export async function stripeCustomersOf(env: Env["Bindings"], profileId: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare(
+      `SELECT customer_id FROM subscriptions WHERE profile_id = ?1
+       UNION SELECT stripe_customer_id FROM profiles WHERE id = ?1 AND stripe_customer_id IS NOT NULL`
+    )
+    .bind(profileId)
+    .all<{ customer_id: string }>();
+  return results.map((row) => row.customer_id);
 }
 
 // ─── Quizzes ────────────────────────────────────────────────────────────────
