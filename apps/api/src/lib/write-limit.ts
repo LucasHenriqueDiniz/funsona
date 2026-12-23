@@ -1,7 +1,7 @@
 import type { Context } from "hono";
 import type { Env } from "../index.js";
 import { getDb } from "../db/client.js";
-import { secret } from "./env.js";
+import { sign } from "./sign.js";
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
@@ -12,6 +12,9 @@ const LIMITS = {
   play: { max: 20, seconds: MINUTE, message: "Muitas jogadas seguidas." },
   comment: { max: 5, seconds: MINUTE, message: "Muitos comentários seguidos." },
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
+  left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },
+  claim: { max: 10, seconds: HOUR, message: "Muitas tentativas seguidas." },
+  outfit: { max: 60, seconds: HOUR, message: "Muitas trocas seguidas." },
   like: { max: 30, seconds: MINUTE, message: "Muitas curtidas seguidas." },
   image: { max: 20, seconds: HOUR, message: "Você enviou 20 imagens na última hora." },
   quiz: { max: 10, seconds: DAY, message: "Você criou 10 quizzes nas últimas 24 horas." },
@@ -62,18 +65,7 @@ export async function writeLimit(c: Context<Env>, name: keyof typeof LIMITS, who
 }
 
 /** Who a visitor without an account is: a keyed hash of the address, so the address itself is never stored. */
-export async function visitorKey(c: Context<Env>): Promise<string> {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret(c.env, "CLERK_SECRET_KEY")),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const hash = await crypto.subtle.sign("HMAC", key, encoder.encode(connection(c.req.header("CF-Connecting-IP") ?? "")));
-  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
+export const visitorKey = (c: Context<Env>): Promise<string> => sign(c.env, connection(c.req.header("CF-Connecting-IP") ?? ""));
 
 /** One connection gets one IPv4 address, or a whole IPv6 /64: the first four of its eight groups. */
 function connection(address: string): string {

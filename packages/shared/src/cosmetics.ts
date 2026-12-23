@@ -110,6 +110,13 @@ export function canWear({ unlock }: Cosmetic, who: Wearer): boolean {
   }
 }
 
+/** What the others see of a kept outfit: a Premium item shows only while the person is Premium. The achievements were checked
+ *  when it was kept, and nobody loses one. */
+export function shownOutfit(outfit: Partial<Outfit>, isPremium: boolean): Partial<Outfit> {
+  const locked = COSMETIC_SLOTS.filter((slot) => outfit[slot] && !isPremium && cosmetic(slot, outfit[slot])?.unlock.by === "premium");
+  return Object.fromEntries(Object.entries(outfit).filter(([slot]) => !locked.includes(slot as CosmeticSlot)));
+}
+
 /** The outfit without what the person may no longer wear, such as a Premium item after the subscription ended. */
 export function wearable(outfit: Partial<Outfit> | null | undefined, who: Wearer): Outfit {
   const worn: Outfit = { ...DEFAULT_OUTFIT };

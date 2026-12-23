@@ -63,7 +63,7 @@ function Quizzes({ anchor, title, quizzes, own = false, numbers = false, childre
       <div className="section-head">
         <h2 id={id} className="title">{title}</h2>
         {quizzes.length > ON_PHONE && (
-          <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : `Ver todos os ${quizzes.length}`}</button>
+          <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:!hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : `Ver todos os ${quizzes.length}`}</button>
         )}
       </div>
       {quizzes.length === 0 ? children : (

@@ -21,7 +21,10 @@ export const MAX_COMMENT = 1000;
 export function useComments(quizSlug: string) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [more, setMore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -31,8 +34,11 @@ export function useComments(quizSlug: string) {
     setError("");
     const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`, { auth: "optional" });
     if (res.data) {
+      const meta = res.meta as { total?: number; more?: boolean } | null;
       setComments(res.data);
-      setTotal((res.meta as { total?: number } | null)?.total || 0);
+      setTotal(meta?.total || 0);
+      setPage(1);
+      setMore(Boolean(meta?.more));
     } else {
       setError(res.error || "Erro ao carregar comentários");
     }
@@ -42,6 +48,17 @@ export function useComments(quizSlug: string) {
   useEffect(() => {
     void load();
   }, [load]);
+
+  async function loadMore() {
+    setLoadingMore(true);
+    const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments?page=${page + 1}`, { auth: "optional" });
+    setLoadingMore(false);
+    if (!res.data) return setError(res.error || "Erro ao carregar comentários");
+    // One written since the first page pushes the last one of it into this one.
+    setComments((before) => [...before, ...res.data!.filter(({ id }) => !before.some((comment) => comment.id === id))]);
+    setPage(page + 1);
+    setMore(Boolean((res.meta as { more?: boolean } | null)?.more));
+  }
 
   /** True when it was saved, and the form can be cleared. */
   async function send(content: string, parentId?: string): Promise<boolean> {
@@ -87,7 +104,7 @@ export function useComments(quizSlug: string) {
     if (res.error) setComments((before) => before.map(flip));
   }
 
-  return { comments, total, loading, error, submitting, deletingId, load, send, remove, like };
+  return { comments, total, more, loading, loadingMore, error, submitting, deletingId, load, loadMore, send, remove, like };
 }
 
 /** The comments' own address on the page: after the login the person is back in front of the box. */

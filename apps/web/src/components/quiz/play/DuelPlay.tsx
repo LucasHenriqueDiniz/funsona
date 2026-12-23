@@ -62,7 +62,7 @@ export default function DuelPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const [answers, setAnswers] = useState<Answers>({});
   const [done, setDone] = useState(false);
   const isLast = current === duels.length - 1;
-  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { nearEnd: isLast, rehearsal });
+  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { at: current, nearEnd: isLast, rehearsal });
   useComeBack<Answers>(quiz.slug, rehearsal, (kept) => {
     alreadySaved();
     setAnswers(kept);

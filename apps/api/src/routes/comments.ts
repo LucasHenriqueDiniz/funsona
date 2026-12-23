@@ -5,24 +5,19 @@ import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.j
 import { pageNumber } from "../lib/page.js";
 import { takeReport } from "../lib/report.js";
 import { writeLimit } from "../lib/write-limit.js";
-import {
-  getQuizBySlug,
-  listQuizComments,
-  createQuizComment,
-  getCommentOwner,
-  deleteComment,
-  isAdmin,
-} from "../db/client.js";
-import { closeReportsOfDeleted } from "../db/moderation.js";
+import { getQuizBySlug, isAdmin } from "../db/client.js";
+import { createQuizComment, deleteComment, getCommentOwner, likeComment, listQuizComments, threadOf, unlikeComment } from "../db/comments.js";
 
 const commentsApp = new Hono<Env>();
 
 const CreateCommentSchema = z.object({
   content: z.string().min(1).max(1000),
+  /** The comment it answers. */
+  parent_id: z.string().max(100).optional(),
 });
 
 // List comments for a quiz
-commentsApp.get("/", async (c) => {
+commentsApp.get("/", authMiddleware, async (c) => {
   const quizSlug = c.req.param("slug");
   const { page = "1", limit = "20" } = c.req.query();
   const pageNum = pageNumber(page);
@@ -35,12 +30,12 @@ commentsApp.get("/", async (c) => {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
 
-  const { data, total } = await listQuizComments(c.env, quiz.id, limitNum, offset);
+  const { data, total, more } = await listQuizComments(c.env, quiz.id, limitNum, offset, c.get("userId") ?? null);
 
   return c.json({
     success: true,
     data,
-    meta: { page: pageNum, limit: limitNum, total },
+    meta: { page: pageNum, limit: limitNum, total, more },
   });
 });
 
@@ -60,10 +55,14 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
 
+  const { content, parent_id } = parsed.data;
+  const thread = parent_id ? await threadOf(c.env, quiz.id, parent_id) : null;
+  if (parent_id && !thread) return c.json({ success: false, error: "Este comentário não existe mais." }, 404);
+
   const limited = await writeLimit(c, "comment");
   if (limited) return limited;
 
-  const data = await createQuizComment(c.env, quiz.id, userId, parsed.data.content);
+  const data = await createQuizComment(c.env, quiz.id, userId, content, thread);
   return c.json({ success: true, data }, 201);
 });
 
@@ -83,7 +82,21 @@ commentsApp.delete("/:commentId", authMiddleware, requireAuth, async (c) => {
   }
 
   await deleteComment(c.env, commentId);
-  await closeReportsOfDeleted(c.env, "comment", commentId);
+  return c.json({ success: true });
+});
+
+// Like a comment, and take the like back
+commentsApp.post("/:commentId/like", authMiddleware, requireAuth, async (c) => {
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+  if (!(await likeComment(c.env, c.req.param("commentId"), currentUserId(c)))) return c.json({ success: false, error: "Comment not found" }, 404);
+  return c.json({ success: true });
+});
+
+commentsApp.delete("/:commentId/like", authMiddleware, requireAuth, async (c) => {
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+  await unlikeComment(c.env, c.req.param("commentId"), currentUserId(c));
   return c.json({ success: true });
 });
 

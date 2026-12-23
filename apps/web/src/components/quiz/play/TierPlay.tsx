@@ -57,7 +57,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const placed = items.length - waiting.length;
   // What the letters act on: what was tapped, or the next one waiting.
   const held = items.find(({ id }) => id === chosen) ?? waiting[0];
-  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { nearEnd: waiting.length <= 1, rehearsal });
+  const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { at: 0, nearEnd: waiting.length <= 1, rehearsal });
   useComeBack<Board>(quiz.slug, rehearsal, (kept) => {
     alreadySaved();
     setBoard(kept);

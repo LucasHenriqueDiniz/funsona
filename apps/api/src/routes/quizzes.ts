@@ -1,16 +1,18 @@
 import { Hono } from "hono";
+import { z } from "zod";
 import {
   CreateQuizSchema,
   UpdateQuizSchema,
   CreateQuizResultSchema,
   publishProblems,
+  type PlayerLook,
+  type QuizTheme,
   type StoredQuizContent,
 } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
-import { isStoredType, TYPE_CLOSED } from "../domain/quiz-types.js";
-import { quizXp } from "../domain/quiz-xp.js";
+import { partsOf, quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
 import { pageNumber } from "../lib/page.js";
 import { writeLimit } from "../lib/write-limit.js";
@@ -31,14 +33,53 @@ import {
   unlikeQuiz,
   hasLiked,
   insertQuizResult,
+  hasPlayed,
+  getProfileById,
   isAdmin,
   parseJson,
   serializeQuiz,
 } from "../db/client.js";
 import { closeReportsOfDeleted } from "../db/moderation.js";
+import { countFinished, countLeft, numbersOf, tallyOf } from "../db/quiz-counts.js";
+import { weeklyClimb } from "../db/ranking.js";
+import { playTicket, readTicket } from "../lib/play-ticket.js";
 import { takeReport } from "../lib/report.js";
 
 const quizzesApp = new Hono<Env>();
+
+/** A visitor in the ranking of the week, where nobody is saved. */
+const VISITOR: PlayerLook = { handle: "", display_name: "Você", level: 1 };
+const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).min(1).max(20) });
+const LeftSchema = z.object({ at: z.number().int().min(0), before: z.number().int().min(0).nullish() });
+
+/** Something that goes along with a play and is not worth losing it. */
+async function extra<T>(what: string, run: () => Promise<T>): Promise<T | null> {
+  try {
+    return await run();
+  } catch (error) {
+    console.error(`[PLAY] ${what}`, error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
+/** What saved plays did to the person's place in the week. Null when they brought no XP. */
+async function climbOf(env: Env["Bindings"], userId: string, plays: { id: string; xp_gained: number }[]) {
+  const gained = plays.reduce((sum, play) => sum + play.xp_gained, 0);
+  if (gained === 0) return null;
+  return extra("climb", async () => {
+    const { handle, display_name, avatar_url, level, is_premium, outfit } = (await getProfileById(env, userId))!;
+    return weeklyClimb(env, { handle, display_name, avatar_url, level, is_premium, outfit }, gained, { userId, playIds: plays.map(({ id }) => id) });
+  });
+}
+
+/** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
+ *  shows again if they come back. */
+async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unknown, before?: string | null) {
+  const { theme } = (sent ?? {}) as { theme?: QuizTheme | null };
+  const premium = (await getProfileById(env, authorId))?.is_premium;
+  const kept = premium && theme !== undefined ? theme : parseJson<{ theme?: QuizTheme | null }>(before, {}).theme;
+  return { ...normalizeSettings(sent), ...(kept && { theme: kept }) };
+}
 const DEFAULT_SETTINGS = {
   show_correct_answers: true,
   randomize_questions: false,
@@ -218,7 +259,7 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
     .slice(0, 4)
     .map(([tag]) => tag);
 
-  const baseSelect = "id, slug, title, description, cover_url, type, likes_count, attempts_count, tags";
+  const baseSelect = "id, slug, title, description, cover_url, COALESCE(game, type) AS type, likes_count, attempts_count, tags";
 
   let personalized: QuizSummary[] = [];
   if (preferredTags.length > 0) {
@@ -262,7 +303,6 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: problem?.message ?? "Invalid input", details: parsed.error.format() }, 400);
   }
   const { type } = parsed.data;
-  if (!isStoredType(type)) return c.json({ success: false, error: TYPE_CLOSED }, 400);
 
   const slug =
     normalizeRequestedSlug(parsed.data.slug) || `${slugify(parsed.data.title)}-${Date.now().toString(36)}`;
@@ -287,7 +327,7 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     status: parsed.data.status ?? "DRAFT",
     content: parsed.data.content,
     intro_content: (parsed.data as Record<string, unknown>).intro_content ?? null,
-    settings: normalizeSettings(parsed.data.settings) ?? {},
+    settings: await settingsToKeep(c.env, userId, parsed.data.settings),
     author_id: userId,
     language: parsed.data.language ?? "pt",
     tags: normalizedTags,
@@ -326,7 +366,6 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
 
   // Only when the edit touches what the rule reads: a quiz published before the rule can still get a new title.
   const { type, status, content } = parsed.data;
-  if (type && !isStoredType(type)) return c.json({ success: false, error: TYPE_CLOSED }, 400);
   if (type !== undefined || status !== undefined || content !== undefined) {
     const [problem] = publishProblems({
       type: type ?? quiz.type,
@@ -340,7 +379,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   const updates = {
     ...parsed.data,
     ...(normalizedTags !== undefined ? { tags: normalizedTags } : {}),
-    ...(parsed.data.settings !== undefined ? { settings: normalizeSettings(parsed.data.settings) ?? {} } : {}),
+    ...(parsed.data.settings !== undefined ? { settings: await settingsToKeep(c.env, userId, parsed.data.settings, quiz.settings) } : {}),
     // The approval is for the text an admin read, so an edit sends the quiz back to review.
     ...(quiz.ads_eligible && !byAdmin ? { ads_eligible: 0 } : {}),
   };
@@ -395,25 +434,73 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const limited = await writeLimit(c, "play");
   if (limited) return limited;
 
+  const resultValue = parsed.data.result_value ?? null;
+  const content = parseJson<StoredQuizContent>(quiz.content, {});
+  const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
+  const count = () =>
+    extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: parsed.data.answers, leftAt: parsed.data.left_at }));
+
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);
-    return c.json({ success: true, data: null }, 201);
+    await count();
+    // Nothing of a visitor is kept. The ticket makes the play theirs if they sign up, and the place is the one it would take today.
+    const [claim, climb] = await Promise.all([playTicket(c.env, { quizId, resultValue, xp }), extra("climb", () => weeklyClimb(c.env, VISITOR, xp))]);
+    return c.json({ success: true, data: { xp_gained: 0, climb: null, guest: climb && { xp, claim, climb } } }, 201);
   }
 
-  const canonicalResultType = quiz.type === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY";
-  const resultValue = parsed.data.result_value ?? null;
-  const questions = parseJson<{ questions?: unknown[] | null }>(quiz.content, {}).questions ?? [];
+  const saved = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp });
+  await count();
+  return c.json({ success: true, data: { ...saved, climb: await climbOf(c.env, userId, [saved]) } }, 201);
+});
 
-  const data = await insertQuizResult(c.env, {
-    quizId,
-    userId,
-    quizType: quiz.type,
-    resultType: canonicalResultType,
-    resultValue,
-    xpGained: quizXp(quiz.type, questions.length, resultValue),
-  });
+// The plays from before the account, by the tickets that the browser kept. A quiz that the person has played since then, or
+// a ticket handed in twice, brings nothing.
+quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
+  const userId = currentUserId(c);
+  const parsed = ClaimSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const limited = await writeLimit(c, "claim");
+  if (limited) return limited;
 
-  return c.json({ success: true, data }, 201);
+  const saved: { id: string; xp_gained: number }[] = [];
+  for (const ticket of parsed.data.claims) {
+    const play = await readTicket(c.env, ticket);
+    const quiz = play && (await getQuizById(c.env, play.quizId));
+    if (!quiz || quiz.status !== "PUBLISHED" || (await hasPlayed(c.env, userId, quiz.id))) continue;
+    saved.push(await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue: play.resultValue, xpGained: play.xp, counted: true }));
+  }
+  const xp_gained = saved.reduce((sum, play) => sum + play.xp_gained, 0);
+  return c.json({ success: true, data: { xp_gained, climb: await climbOf(c.env, userId, saved) } }, 201);
+});
+
+// Somebody closed the page in the middle of a quiz. It is only a count: which question, not who.
+quizzesApp.post("/:id/left", async (c) => {
+  const parsed = LeftSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const quiz = await getQuizById(c.env, c.req.param("id"));
+  if (!quiz || quiz.status !== "PUBLISHED") return c.json({ success: false, error: "Quiz not found" }, 404);
+  const parts = partsOf(quiz.type, parseJson<StoredQuizContent>(quiz.content, {}));
+  const { at, before = null } = parsed.data;
+  if (at >= parts || (before ?? 0) >= parts) return c.json({ success: false, error: "Invalid input" }, 400);
+  const limited = await writeLimit(c, "left");
+  if (limited) return limited;
+  await countLeft(c.env, quiz.id, at, before);
+  return c.json({ success: true });
+});
+
+// What everybody chose, for the types that show it.
+quizzesApp.get("/:slug/tally", async (c) => {
+  const quiz = await getQuizBySlug(c.env, c.req.param("slug"));
+  if (!quiz) return c.json({ success: false, error: "Quiz not found" }, 404);
+  return c.json({ success: true, data: await tallyOf(c.env, quiz.id) });
+});
+
+// What happened with a quiz, for its author. Premium.
+quizzesApp.get("/:id/numbers", authMiddleware, requireAuth, async (c) => {
+  const quiz = await getQuizById(c.env, c.req.param("id"));
+  if (!quiz || quiz.author_id !== currentUserId(c)) return c.json({ success: false, error: "Quiz not found" }, 404);
+  if (!(await getProfileById(c.env, quiz.author_id))?.is_premium) return c.json({ success: false, error: "Os números são do Premium." }, 403);
+  return c.json({ success: true, data: await numbersOf(c.env, { id: quiz.id, type: quiz.type, content: parseJson<StoredQuizContent>(quiz.content, {}) }) });
 });
 
 // Like a quiz

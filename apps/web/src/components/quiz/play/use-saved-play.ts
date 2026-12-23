@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RankingClimb } from "@funsona/shared";
 import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
+import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
 import { claimGuestPlays, CLIMB_ID, keepTicket } from "@/lib/guest-plays";
 import { readPlay } from "@/lib/last-play";
 import { refreshRanking } from "@/lib/use-ranking";
@@ -18,6 +19,9 @@ export interface SavedPlay {
 /** Where the page of a result opens for who comes back from the login or the sign-up. */
 export const comesBack = () => [COMMENTS_ID, CLIMB_ID].includes(window.location.hash.slice(1));
 
+/** As plain text: a JSON body would first ask the API for permission, and the page is closing. */
+const sendLeft = (quizId: string, at: number, before: number | null) => navigator.sendBeacon(`${PUBLIC_API_BASE_URL}/quizzes/${quizId}/left`, JSON.stringify({ at, before }));
+
 interface Finished {
   result_type: "TRIVIA_SUM" | "PERSONALITY_TALLY";
   result_value: string;
@@ -25,14 +29,32 @@ interface Finished {
   answers?: Answers;
 }
 
-/** Saves one play. `nearEnd` is when to find out who is playing: Clerk can take seconds to answer, or never do it, and the
+/** Somebody who opens a quiz and closes it at once did not start it. */
+const STARTED_MS = 4000;
+
+/** Saves one play, and counts where it stopped if the person leaves before the end: `at` is the question on screen, from 0.
+ *  `nearEnd` is when to find out who is playing: Clerk can take seconds to answer, or never do it, and the
  *  save has to start before the person leaves the result. A `rehearsal` is the author trying the quiz: nothing is saved. */
-export function useSavedPlay(quizId: string, { nearEnd, rehearsal = false }: { nearEnd: boolean; rehearsal?: boolean }) {
+export function useSavedPlay(quizId: string, { at, nearEnd, rehearsal = false }: { at: number; nearEnd: boolean; rehearsal?: boolean }) {
   const [saved, setSaved] = useState<SavedPlay | null>(null);
   const auth = useRef<"optional" | "none">("optional");
   // One play, from the first question to the result. "Jogar Novamente" starts another, so an answer from the API that
   // arrives late knows it is not about the result on screen.
-  const play = useRef({ sent: false });
+  const play = useRef<{ sent: boolean; leftAt: number | null }>({ sent: false, leftAt: null });
+
+  useEffect(() => {
+    if (rehearsal) return;
+    const opened = Date.now();
+    // The page may never come back from hidden, so it is counted then. If it does come back, the count moves with it.
+    function onHide() {
+      const { sent, leftAt } = play.current;
+      if (document.visibilityState !== "hidden" || sent || leftAt === at || (at === 0 && Date.now() - opened < STARTED_MS)) return;
+      play.current.leftAt = at;
+      sendLeft(quizId, at, leftAt);
+    }
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, [quizId, at, rehearsal]);
 
   useEffect(() => {
     if (!nearEnd || rehearsal) return;
@@ -55,7 +77,7 @@ export function useSavedPlay(quizId: string, { nearEnd, rehearsal = false }: { n
       method: "POST",
       keepalive: true,
       auth: auth.current,
-      body: JSON.stringify(finished),
+      body: JSON.stringify({ ...finished, left_at: thisPlay.leftAt }),
     }).then(({ data }) => {
       if (!data) return;
       if (play.current === thisPlay) setSaved(data);
@@ -66,7 +88,7 @@ export function useSavedPlay(quizId: string, { nearEnd, rehearsal = false }: { n
   }, [quizId, rehearsal]);
 
   const again = useCallback(() => {
-    play.current = { sent: false };
+    play.current = { sent: false, leftAt: null };
     setSaved(null);
   }, []);
   /** Back from the login: the result on screen was saved when it first showed. If it was with no account, it now gets an

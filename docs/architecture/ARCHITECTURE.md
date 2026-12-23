@@ -51,6 +51,13 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 - **Auth**: Clerk. The browser signs in with Clerk directly; `authMiddleware` (`apps/api/src/middleware/auth.ts`) verifies the Clerk session, from a Bearer token or Clerk's `__session` cookie, and maps the Clerk user to the internal `profiles.id`. Users from before July 2026 keep their old UUID as `profiles.id`, with the Clerk id in `profiles.clerk_user_id`. The `user.created`, `user.updated` and `user.deleted` webhooks (`apps/api/src/routes/webhooks/clerk.ts`) keep the row in step. Clerk's name only starts a profile off: after that `display_name` is the person's, and the webhooks bring over the email and the photo.
 - **Deleting an account**: `DELETE /api/users/me`, from Settings. It cancels the person's subscriptions at Stripe, deletes the Clerk user, and then deletes the files and the profile, whose cascade takes the quizzes. It stops at the first step that fails. The `user.deleted` webhook does the same work, so it also finishes a deletion that stopped halfway. Admins and the seed account are refused in both. Uploads are found by the `<profile id>/` prefix (`apps/api/src/lib/delete-account.ts`).
 - **CORS**: one allowlist in `apps/api/src/lib/origins.ts`, shared with Clerk's `authorizedParties` check. Dev allows the localhost origins; production allows `funsona.com` and its subdomains, and no `pages.dev` host.
+- **A play with no account**: nothing about it is stored except counts. The API answers with a ticket, signed with a key only
+  it has (`apps/api/src/lib/play-ticket.ts`), and the browser hands it in after the sign-up. A stored row would be an
+  anonymous write to the database for each visitor, and a table to clean.
+- **Newer quiz types**: `quizzes.type` has a `CHECK` with two values, and SQLite changes a `CHECK` only by making the table
+  again. A newer type is in `quizzes.game`, with the old type that counts points like it in `type`. `readQuiz()` in
+  `apps/api/src/db/client.ts` puts them together, so everything above the database sees one `type`.
+- **Counts of a quiz** (`quiz_counts`): where plays stop, what they get and what they choose, with nobody's name.
 - **Write limits**: `writeLimit()` in `apps/api/src/lib/write-limit.ts` caps plays, images, quizzes, comments, reports and likes, by profile, or by connection for a visitor. Past the cap the route answers 429 with `Retry-After` and a message the screen can show. The counts are in D1 (`write_limits`) because the Workers rate limit binding has no hour or day window and counts per location. If the count fails, the write goes through.
 - **Secrets**: `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` never reach the browser. They are Worker secrets (`wrangler secret put`, `.dev.vars` locally), read through `secret()` in `apps/api/src/lib/env.ts`, which strips the BOM Cloudflare prepends.
 
@@ -58,7 +65,7 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 
 - **Database**: `funsona-db`, binding `DB`. Prepared statements in `apps/api/src/db/client.ts`, no ORM.
 - **No row-level security**: the ownership check in each API route is the only guard on a write.
-- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack. Only the first play of each quiz earns XP. Streaks and the weekly and monthly rankings follow Brasília's calendar (`packages/shared/src/brazil-day.ts`).
+- **XP, levels, streaks, leaderboard, achievements**: written by the API in `insertQuizResult` and `checkUserAchievements`, ported from the Postgres triggers of the earlier stack. Only the first play of each quiz earns XP. A place in a ranking is the position in the list: of two people with the same XP, the one who got there first is in front (`apps/api/src/db/ranking.ts`). Streaks and the weekly and monthly rankings follow Brasília's calendar (`packages/shared/src/brazil-day.ts`).
 - **Migrations**: `apps/api/src/db/migrations/`, applied with `wrangler d1 migrations apply funsona-db`. They are not idempotent.
 
 ### Cloudflare KV (Cache)
@@ -76,7 +83,9 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 - **Checkout Sessions**: created in the Worker. Redirects to Stripe hosted checkout. A person has one Stripe customer (`profiles.stripe_customer_id`) and one open session at a time, and whoever has a subscription that did not end is refused.
 - **Webhooks**: the `/api/stripe/webhook` endpoint on the Worker, signature verified by the Stripe SDK. On Workers that check has to be `constructEventAsync`: the synchronous `constructEvent` throws there. Stripe repeats events and does not keep their order, so an event only says which subscription to look at: the API asks Stripe for it and stores the answer in `subscriptions`. The endpoint in Stripe has to send `checkout.session.completed`, `customer.subscription.*` and `invoice.*`.
 - **Who is Premium**: whoever has a subscription in `subscriptions` that is `active` or `trialing`. `profiles.is_premium` is a copy that `saveSubscription()` works out, and nothing else writes it.
-- **Premium gates**: none yet. `profiles.is_premium` only shows a badge on the profile.
+- **Premium gates**: in the API, never only on the page. `PUT /users/me/outfit` refuses a Premium item, `/quizzes/:id/numbers`
+  answers 403, and a quiz keeps its own place and colour only from a Premium author. When a subscription ends nothing is
+  deleted: `shownOutfit()` and `serializeQuizWithAuthor()` stop showing it, and it is back if the person subscribes again.
 
 ## Conventions
 

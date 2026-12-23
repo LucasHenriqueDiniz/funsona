@@ -1,0 +1,57 @@
+import { beforeEach, expect, test } from "vitest";
+import { useTestApi, type TestUser } from "../test/api.js";
+
+const api = useTestApi();
+let ana: TestUser;
+beforeEach(async () => {
+  ana = await api.createUser();
+});
+
+const wear = (outfit: unknown, as: TestUser | undefined = ana) => api.request("/api/users/me/outfit", { method: "PUT", as, json: outfit });
+const premium = (on: boolean) => api.env.DB.prepare("UPDATE profiles SET is_premium = ? WHERE id = ?").bind(on ? 1 : 0, ana.id).run();
+const seen = async () => {
+  const handle = await api.env.DB.prepare("SELECT handle FROM profiles WHERE id = ?").bind(ana.id).first<string>("handle");
+  return ((await (await api.request(`/api/profiles/${handle}`)).json()) as { data: { outfit: Record<string, string> | null } }).data.outfit;
+};
+
+test("what is everybody's can be worn from the start, in the person's colour", async () => {
+  expect(await seen()).toBeNull();
+  expect((await wear({ banner: "cor", comment: "cor", colour: "verde" })).status).toBe(200);
+  expect(await seen()).toMatchObject({ banner: "cor", comment: "cor", frame: "nenhuma", colour: "verde" });
+});
+
+test("an item that is not theirs is refused, and nothing changes", async () => {
+  await wear({ banner: "noite" });
+  expect((await wear({ banner: "aurora" })).status).toBe(403);
+  expect((await wear({ banner: "poente" })).status).toBe(403);
+  expect((await wear({ banner: "nao-existe" })).status).toBe(403);
+  expect((await wear({ colour: "cinza" })).status).toBe(400);
+  expect((await wear(null)).status).toBe(400);
+  expect((await api.request("/api/users/me/outfit", { method: "PUT", json: {} })).status).toBe(401);
+  expect(await seen()).toMatchObject({ banner: "noite" });
+});
+
+test("an achievement opens its item", async () => {
+  await api.env.DB.prepare("INSERT INTO user_achievements (user_id, achievement_id) VALUES (?, 'ach_first_quiz')").bind(ana.id).run();
+  expect((await wear({ banner: "poente" })).status).toBe(200);
+});
+
+test("when Premium ends its items stop showing, and come back with it", async () => {
+  await premium(true);
+  expect((await wear({ banner: "aurora", name: "ouro", comment: "cor" })).status).toBe(200);
+  expect(await seen()).toMatchObject({ banner: "aurora" });
+  await premium(false);
+  const without = (await seen())!;
+  expect(without.banner).toBeUndefined();
+  expect(without.comment).toBe("cor");
+  await premium(true);
+  expect(await seen()).toMatchObject({ banner: "aurora" });
+});
+
+test("only the owner sees how far they are from each achievement", async () => {
+  type Listed = { data: { slug: string; current?: number }[] };
+  const own = (await (await api.request("/api/users/me/achievements", { as: ana })).json()) as Listed;
+  expect(own.data.find(({ slug }) => slug === "quizzes_10")).toMatchObject({ current: 0 });
+  const others = (await (await api.request(`/api/users/${ana.id}/achievements`)).json()) as Listed;
+  expect(others.data[0]).not.toHaveProperty("current");
+});
