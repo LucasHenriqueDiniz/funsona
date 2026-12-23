@@ -23,9 +23,10 @@ const footerLinks = {
   support: {
     title: "Suporte",
     links: [
+      { label: "Sobre", href: "/about" },
+      { label: "Contato", href: "/contact" },
       { label: "Termos de Uso", href: "/terms" },
       { label: "Privacidade", href: "/privacy" },
-      { label: "Contato", href: "/contact" },
     ],
   },
 };
@@ -58,9 +59,8 @@ const footerLinks = {
       ))}
     </div>
 
-    <div class="flex flex-col gap-3 text-sm leading-relaxed text-[var(--color-text-muted)] lg:col-span-2 lg:flex-row lg:justify-between lg:gap-12">
+    <div class="text-sm leading-relaxed text-[var(--color-text-muted)] lg:col-span-2">
       <p class="max-w-3xl">&copy; {new Date().getFullYear()} FunSona. Todos os direitos reservados. {BRAND_DISCLAIMER}</p>
-      <p class="shrink-0">Feito com <span class="text-[var(--color-like)]" aria-hidden="true">♥</span><span class="sr-only">amor</span> no Brasil</p>
     </div>
   </div>
 </footer>

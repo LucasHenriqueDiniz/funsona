@@ -1,5 +1,5 @@
 ---
-import Scene from "@/components/quiz/Scene.astro";
+import Reading from "@/components/Reading.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getEntry, render } from "astro:content";
 import { coverHue } from "@/lib/picture";
@@ -17,10 +17,12 @@ if (!entry) {
 
 const { Content } = await render(entry);
 const canonical = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
+const { publishedDate: published, updatedDate: updated } = entry.data;
+const longDate = (date: Date) => date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 ---
 
-<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads scene hue={coverHue(guideScene(slug))}>
+<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads hue={coverHue(guideScene(slug))}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -35,14 +37,11 @@ const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
     },
   })} />
 
-  <article>
-    <header class="scene-head night tinted">
-      <Scene cover={guideScene(slug)} eager />
-      <div>
-        <h1 class="title max-w-[20ch] text-[clamp(3.2rem,min(12vw,13svh),7rem)]">{entry.data.title}</h1>
-        <p class="mt-4 max-w-2xl text-lg font-medium leading-snug lg:text-xl">{entry.data.description}</p>
-      </div>
-    </header>
-    <div class="article-text mx-auto px-4 pb-20 pt-10 sm:px-6 lg:pb-28 lg:pt-14"><Content /></div>
-  </article>
+  <Reading title={entry.data.title} lead={entry.data.description} cover={guideScene(slug)}>
+    <Fragment slot="date">
+      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>
+      {updated && <>, atualizado em <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
+    </Fragment>
+    <Content />
+  </Reading>
 </Layout>

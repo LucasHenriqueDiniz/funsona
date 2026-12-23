@@ -36,7 +36,7 @@ const meta = [
       <a href={`/quiz/${quiz.slug}/play`} class="btn btn-play h-16 px-9 text-xl"><Icon name="play" className="h-7 w-7" />Jogar agora</a>
       <p class="font-semibold text-[var(--tint-strong)] lg:text-lg">{meta}</p>
     </div>
-    <QuizByline quizId={quiz.id} author={quiz.author} likesCount={quiz.likes_count || 0} currentUserId={currentUserId} class="mt-5 lg:mt-8" />
+    <QuizByline quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title }} author={quiz.author} likesCount={quiz.likes_count || 0} currentUserId={currentUserId} class="mt-5 lg:mt-8" />
   </div>
 </section>
 

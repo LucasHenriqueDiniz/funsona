@@ -12,14 +12,12 @@ import { SCENES } from "@/lib/scenes";
   scene={SCENES.ship}
   side="right"
   plate="Entrar na conta"
+  heading="Bem-vindo de volta"
+  intro="Continue jogando, curtindo e criando quizzes."
   headline="Entre e volte para suas descobertas."
   lead="Acesse seus quizzes favoritos, acompanhe suas jogadas e crie novas experiências para compartilhar."
   facts={["100% grátis para jogar", "Ranking semanal e geral"]}
 >
-  <div class="auth-intro">
-    <h1 class="title text-[2.9rem]">Bem-vindo de volta</h1>
-    <p class="mb-6 mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Continue jogando, curtindo e criando quizzes.</p>
-  </div>
   <LoginForm client:load />
 
   <Fragment slot="other">Ainda não tem uma conta? <a href={keepRedirect("/register", Astro.url.search)} class="link">Criar conta</a></Fragment>

@@ -287,33 +287,6 @@ h6 {
   text-align: left;
   vertical-align: top;
 }
-.legal {
-  display: grid;
-  gap: 1.75rem 4rem;
-  padding: 7rem 1rem 5rem;
-}
-.legal h1 {
-  font-size: clamp(3.6rem, 8vw, 7rem);
-}
-.legal-date {
-  color: var(--color-text-muted);
-}
-@media (width >= 40rem) {
-  .legal {
-    padding-inline: 1.5rem;
-  }
-}
-@media (width >= 64rem) {
-  .legal {
-    grid-template-columns: 1fr 1.5fr;
-    padding: 9rem 2.5rem 7rem;
-  }
-  .legal h1 {
-    position: sticky;
-    top: 7rem;
-    align-self: start;
-  }
-}
 
 /* ── Words ──────────────────────────────────────────────────────────────── */
 /* A film title. The text keeps its case in the HTML. */
@@ -995,19 +968,21 @@ button.slot-letter:hover,
   object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* Who may come out at the end, looking over the title. */
-.poster-cast {
-  display: flex;
-  margin-bottom: 0.55rem;
-}
-.poster-cast img {
-  width: clamp(2rem, 15cqw, 3.5rem);
-  aspect-ratio: 1;
-  margin-right: -0.55rem;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px oklch(0.13 0.04 var(--hue));
-  transition: margin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* What the quiz is about, in the colour of the category: a label on the corner of the poster. */
+.poster-category {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0 0 0.9rem;
+  background: var(--tint);
+  padding: 0.42rem 0.8rem 0.42rem 0.7rem;
+  color: var(--tint-ink);
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.2;
 }
 .poster-title {
   font-family: var(--font-display);
@@ -1066,9 +1041,6 @@ button.slot-letter:hover,
   .poster:hover .poster-link > img {
     transform: scale(1.07);
   }
-  .poster-link:hover .poster-cast img {
-    margin-right: -0.1rem;
-  }
   .poster-link:hover .poster-about,
   .poster-link:focus-visible .poster-about {
     grid-template-rows: 1fr;
@@ -1076,12 +1048,6 @@ button.slot-letter:hover,
 }
 @container (width < 16rem) {
   .poster-about {
-    display: none;
-  }
-}
-/* A narrow poster has no room for them over a long title. */
-@container (width < 11.5rem) {
-  .poster-cast {
     display: none;
   }
 }

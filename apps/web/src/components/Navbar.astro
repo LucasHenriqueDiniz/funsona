@@ -1,28 +1,21 @@
 ---
 import AuthNav from "@/components/auth/AuthNav";
+import CategoryIcon from "@/components/ui/CategoryIcon";
 import Icon from "@/components/ui/Icon";
+import { categoryHue, categoryIcon, categoryMarks } from "@/lib/categories";
 
 const links = [
   { label: "Explorar", href: "/explore" },
-  { label: "Sobre", href: "/about" },
-  { label: "Contato", href: "/contact" },
   { label: "Criar", href: "/quiz/new" },
 ];
 
 const menuLinks = [
   { label: "Explorar quizzes", href: "/explore" },
   { label: "Criar quiz", href: "/quiz/new" },
-  { label: "Sobre", href: "/about" },
-  { label: "Contato", href: "/contact" },
   { label: "Premium", href: "/premium" },
 ];
 
-const menuCategories = [
-  { label: "Personalidade", href: "/explore/personality" },
-  { label: "Amor", href: "/explore/love" },
-  { label: "Games", href: "/explore/games" },
-  { label: "Filmes", href: "/explore/movies" },
-];
+const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug) => categoryMarks.filter((mark) => mark.slug === slug));
 ---
 
 <header id="site-header" class="fixed inset-x-0 top-0 z-40">
@@ -89,8 +82,13 @@ const menuCategories = [
         </ul>
         <p class="mt-7 text-base font-semibold text-[var(--color-text-muted)]">Categorias</p>
         <ul class="mt-1 grid grid-cols-2 gap-x-4">
-          {menuCategories.map((link) => (
-            <li><a href={link.href} class="nav-link flex min-h-11 items-center text-base font-medium text-[var(--color-text-secondary)]">{link.label}</a></li>
+          {menuCategories.map((mark) => (
+            <li>
+              <a href={`/explore/${mark.slug}`} class="nav-link flex min-h-11 items-center gap-2.5 text-base font-medium text-[var(--color-text-secondary)]">
+                <span class="tinted contents" style={`--hue:${categoryHue(mark)}`}><CategoryIcon d={categoryIcon(mark)} className="h-5 w-5 shrink-0 text-[var(--tint)]" /></span>
+                {mark.name}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
@@ -103,29 +101,27 @@ const menuCategories = [
 </dialog>
 
 <style>
-  /* Over the picture the header is only its words, on a shade. Once the page moves it gets a ground of its own. */
+  /* Frosted glass, always: a cover of any colour can pass behind the words. With 78% of the ground in it, the words keep
+     a contrast of 4.5 over a white cover at night and over a black one by day. On a layer of its own, so that the
+     account's menu is not blurred with it. */
   #site-header::before {
-    position: absolute;
-    inset: 0 0 -1.5rem;
-    z-index: -1;
-    background: linear-gradient(color-mix(in oklab, var(--ground) 85%, transparent), transparent);
-    pointer-events: none;
-    content: "";
-  }
-  #site-header::after {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: color-mix(in oklab, var(--ground) 95%, transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
+    background: color-mix(in srgb, var(--ground) 78%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transition: background-color 0.2s;
     content: "";
   }
-  #site-header[data-moved]::after {
-    opacity: 1;
-  }
-  .nav-link[aria-current="page"] {
+  .menu .nav-link[aria-current="page"] {
     color: var(--tint);
+  }
+  /* Over glass the colour alone could be too close to what passes behind. */
+  #site-header .nav-link[aria-current="page"] {
+    color: var(--color-text-primary);
+    text-decoration: underline 3px var(--tint);
+    text-underline-offset: 0.45em;
   }
   .menu {
     position: fixed;
