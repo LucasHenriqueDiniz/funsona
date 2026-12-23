@@ -1158,6 +1158,10 @@ button.slot-letter:hover,
     display: grid;
     grid-template-columns: minmax(0, 1fr) 22.5rem;
   }
+  .beside .shelf {
+    margin-right: 1.5rem;
+    padding-right: 0;
+  }
   .rail {
     display: block;
     padding-right: 2.5rem;
@@ -1869,4 +1873,31 @@ button.slot-letter:hover,
   to {
     clip-path: inset(-10% -5% -10% -5%);
   }
+}
+
+/* ── Reporting ──────────────────────────────────────────────────────────── */
+.reason {
+  display: flex;
+  min-height: 2.9rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding-inline: 0.95rem;
+  font-weight: 600;
+}
+.reason:has(:checked) {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.reason:has(:focus-visible) {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.reason input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  accent-color: var(--tint-ink);
 }

@@ -46,10 +46,10 @@ export default function PremiumStage({ player, subscriber }: PremiumStageProps) 
       </div>
 
       <div className="premium-look" aria-label="Como fica">
-        <div className="talk">
+        <div className="remark">
           <Face player={look} className="premium-face" />
           <div className="min-w-0 self-end">
-            <p className="talk-head"><PlayerName player={look} className="!text-2xl" /></p>
+            <p className="remark-head"><PlayerName player={look} className="!text-2xl" /></p>
             <div className="bubble cosmetic" data-comment={worn(look, "comment")}><p>É assim que você aparece nos comentários.</p></div>
           </div>
         </div>

@@ -37,6 +37,7 @@ export interface QuizPayload {
   title: string;
   description?: string;
   cover_url?: string | null;
+  author_id?: string;
   type: "TRIVIA" | "PERSONALITY";
   content: { questions?: RawQuestion[]; outcomes?: RawOutcome[] };
   tags?: string[];

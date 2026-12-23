@@ -95,7 +95,7 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
         <p class="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
           {!myRank && "Você ainda não pontuou neste período. Um quiz novo já te põe na lista."}
           {myRank === 1 && "Você está na frente. Agora é segurar."}
-          {next && <>{missingXp(next.xp, myXp).verb} <strong class="text-[var(--color-text-primary)]">{missingXp(next.xp, myXp).amount}</strong> para passar {nameOf(next.player)}.</>}
+          {next && <>{`${missingXp(next.xp, myXp).verb} `}<strong class="text-[var(--color-text-primary)]">{missingXp(next.xp, myXp).amount}</strong> para passar {nameOf(next.player)}.</>}
         </p>
       </div>
     )}

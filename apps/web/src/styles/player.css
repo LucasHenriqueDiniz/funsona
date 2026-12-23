@@ -214,17 +214,17 @@ a.rank-row:hover {
 }
 
 /* ── A comment ──────────────────────────────────────────────────────────── */
-.talk {
+.remark {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.9rem;
 }
-.talk-face {
+.remark-face {
   width: 2.75rem;
   height: 2.75rem;
   margin-top: 0.35rem;
 }
-.talk-head {
+.remark-head {
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
@@ -234,10 +234,10 @@ a.rank-row:hover {
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }
-.talk-head .player-name {
+.remark-head .player-name {
   font-size: 1.1rem;
 }
-.talk .bubble {
+.remark .bubble {
   width: fit-content;
   max-width: 100%;
   font-size: 1.1rem;
@@ -351,7 +351,7 @@ a.rank-row:hover {
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   margin-inline: -1rem;
-  background: color-mix(in srgb, var(--box) 94%, transparent);
+  background: var(--box-hover);
   padding: 0.9rem 1rem;
   font-weight: 650;
 }
@@ -405,8 +405,11 @@ a.rank-row:hover {
   .dress-bar .flex {
     width: 100%;
   }
-  .dress-bar .btn {
+  .dress-bar .btn:last-child {
     flex: 1;
+  }
+  .dress-bar .btn-quiet {
+    background: var(--line);
   }
 }
 @media (width >= 40rem) {
@@ -436,7 +439,60 @@ a.rank-row:hover {
     gap: 1.6rem;
   }
   .dress-bar {
-    grid-column: 1 / -1;
+    grid-column: 2;
     padding-inline: 1.4rem;
   }
+}
+
+/* ── The conversation under a quiz ──────────────────────────────────────── */
+.remarks {
+  display: grid;
+  gap: 1.9rem;
+  margin-top: 2.75rem;
+}
+.remark-author {
+  border-radius: 0.5rem;
+  background: var(--tint);
+  padding: 0.12rem 0.55rem;
+  color: var(--tint-ink);
+  font-weight: 750;
+}
+.remark-acts {
+  display: flex;
+  max-width: 42rem;
+  margin: 0.15rem 0 0 0.35rem;
+  color: var(--color-text-muted);
+}
+.remark-acts .act {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+}
+/* The answers hang from a line that comes down from the face. */
+.remark-answers:not(:empty) {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 0.9rem;
+}
+.remark-answers .remark {
+  gap: 0.7rem;
+}
+.remark-answers .remark-face {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+.remark:has(> div > .remark-answers:not(:empty)) {
+  position: relative;
+}
+.remark:has(> div > .remark-answers:not(:empty))::before {
+  position: absolute;
+  inset: 4.1rem auto 1.5rem 1.3rem;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line);
+  content: "";
+}
+.reply {
+  max-width: 42rem;
+  margin-top: 1rem;
 }

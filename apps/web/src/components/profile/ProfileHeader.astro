@@ -1,6 +1,6 @@
 ---
 import Scene from "@/components/quiz/Scene.astro";
-import { Banner, Face, worn } from "@/components/player/Player";
+import { Banner, bannerHue, Face, worn } from "@/components/player/Player";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
 import { xpOfLevel, type Outfit } from "@funsona/shared";
@@ -23,7 +23,7 @@ interface Props {
 
 const { profile, stats } = Astro.props;
 const place = profile.banner_url || SCENES.village;
-// A banner of the site takes the place of the picture. The colours of the page stay those of the picture.
+// A banner of the site takes the place of the picture, and gives the page its colour.
 const banner = worn(profile, "banner");
 const level = profile.level || 1;
 const xp = profile.xp || 0;
@@ -32,7 +32,7 @@ const nextLevel = xpOfLevel(level + 1);
 const xpProgress = Math.min(1, Math.max(0, (xp - levelStart) / (nextLevel - levelStart)));
 ---
 
-<header class="who night tinted" style={`--hue:${coverHue(place)}`}>
+<header class="who night tinted" style={`--hue:${bannerHue(banner) ?? coverHue(place)}`}>
   {banner === "cena" ? <Scene cover={place} eager /> : <div class="who-banner lively"><Banner id={banner} /></div>}
   <div class="who-shade"></div>
 

@@ -79,7 +79,7 @@ const curated = Boolean(quiz.ads_eligible);
     datePublished: quiz.created_at,
   })} />
 
-  <QuizHero quiz={quiz} questionCount={questions.length} currentUserId={currentUserId} />
+  <QuizHero quiz={quiz} questionCount={questions.length} />
 
   {/* One column on a phone, in DOM order. From lg the related list goes to the right and stays in view. */}
   <div class="grid gap-x-20 gap-y-14 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-y-20 lg:px-10 lg:pt-14">
@@ -94,7 +94,7 @@ const curated = Boolean(quiz.ads_eligible);
     )}
 
     <div class="lg:col-start-1">
-      <CommentSection quizSlug={slug} currentUserId={currentUserId} cast={outcomes.map(({ title, imageUrl }) => ({ title, imageUrl }))} client:load />
+      <CommentSection quizSlug={slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={outcomes.map(({ title, imageUrl }) => ({ title, imageUrl }))} client:load />
     </div>
 
     <QuizRelated quizzes={related} class="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-start" />
