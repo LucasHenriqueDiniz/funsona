@@ -105,7 +105,6 @@ export function demoPlay(person: Person): { xp_gained: number; climb: RankingCli
 }
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 20 - n)).toISOString();
-const someone = (n: number) => ({ handle: `exemplo${n}`, display_name: `Pessoa de exemplo ${n}`, avatar_url: null, level: 9 - n });
 const ACHIEVEMENTS: [string, string, number, number | null][] = [
   ["first_quiz", "🎯", 10, 12], ["quizzes_10", "🔎", 50, 3], ["quizzes_50", "🎮", 200, null], ["quizzes_100", "👑", 500, null],
   ["xp_100", "⚡", 20, 6], ["xp_1000", "🚀", 100, null], ["streak_7", "🔥", 70, null],
@@ -182,6 +181,8 @@ export function demoWrite(path: string, method: string, body: unknown, who: Pers
     const now = new Date().toISOString();
     return { id: `novo-${now}`, content: sent.content, likes: 0, liked: false, parent_id: sent.parent_id ?? null, created_at: now, updated_at: now, user: demoUser(who) };
   }
+  if (path === "/moderation/keys") return { id: "k2", key: "fsmod_exemplo_que_nao_abre_nada_0000000000000000000000000000" };
+  if (path.startsWith("/moderation/")) return {};
   if (/\/(like|report)$/.test(path) || /\/comments\/[^/]+$/.test(path) || path === "/contact") return {};
   return undefined;
 }
@@ -202,12 +203,21 @@ export function demoAnswer(path: string, person: Person | null, cookies?: string
     }));
   }
   if (path === "/quizzes/quiz-de-exemplo") return EXAMPLE_QUIZ;
-  if (path === "/moderation/reports") {
+  if (path === "/moderation/queue") {
+    const report = (id: string, reason: string, ago: number, details: string | null = null, signed_in = true) => ({ id, reason, details, created_at: day(ago), signed_in });
     return [
-      { id: "1", target_type: "comment", target_id: "c1", reason: "Ofensa", created_at: day(1), reporter: someone(1), target: { content: "Comentário de exemplo que alguém denunciou.", quiz_id: "q", hidden: false, deleted_at: null } },
-      { id: "2", target_type: "quiz", target_id: "q1", reason: null, created_at: day(3), reporter: someone(2), target: { title: "Quiz de exemplo", slug: "qual-personagem-overwatch-e-voce", status: "PUBLISHED" } },
+      { target_type: "comment", target_id: "c1", content: "Comentário de exemplo que duas pessoas denunciaram.", hidden: false, catalogue: false, quiz: { slug: "qual-personagem-overwatch-e-voce", title: "Qual herói de Overwatch combina com o seu estilo?" }, reports: [report("1", "offense", 1), report("2", "spam", 1, "Já postou a mesma coisa em outros três quizzes.", false)] },
+      { target_type: "quiz", target_id: "q1", content: "Quiz de exemplo\nUm quiz inventado, escrito por uma pessoa.", hidden: false, catalogue: false, quiz: { slug: "quiz-de-exemplo", title: "Quiz de exemplo" }, reports: [report("3", "copy", 3, "O texto é igual ao de outro site.")] },
     ];
   }
+  if (path === "/moderation/messages") return [{ id: "m1", email: "exemplo@exemplo.com", message: "Oi! No quiz de Overwatch, a pergunta 4 repete uma resposta. Dá para arrumar?", created_at: day(1) }];
+  if (path === "/moderation/actions") {
+    return [
+      { id: "a1", agent: "Agente de moderação", action: "hide", target_type: "comment", content: "Comentário de exemplo com propaganda.", note: "Propaganda repetida em quatro quizzes.", created_at: day(1), undone_at: null },
+      { id: "a2", agent: null, action: "dismiss", target_type: "quiz", content: "Quiz de exemplo", note: null, created_at: day(2), undone_at: null },
+    ];
+  }
+  if (path === "/moderation/keys") return [{ id: "k1", name: "Agente de moderação", created_at: day(6), last_used_at: day(1) }];
   if (path === "/settings/public") return { stripe_enabled: true };
   if (path === "/leaderboard/glance") return glance(person, cookies);
   if (path.startsWith("/leaderboard?")) {
