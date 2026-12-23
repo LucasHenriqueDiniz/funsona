@@ -102,7 +102,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
       <div className="space-y-20 px-4 pb-20 sm:px-6 lg:px-10">
         {climb ? <RankClimb climb={climb} xpGained={xpGained} /> : !currentUserId && <ClimbInvite slug={quiz.slug} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
-        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
+        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {quiz.ads_eligible && relatedLoaded && (
           // Google asks for 150 px between an ad and what people press, against accidental clicks. The ad waits for the
           // quizzes above to load, or it would jump up when three placeholders give way to one line.

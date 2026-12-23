@@ -9,11 +9,10 @@ interface Props {
   quiz: { id: string; slug: string; title: string };
   author: LandingAuthor | null | undefined;
   likesCount: number;
-  currentUserId: string | null;
   class?: string;
 }
 
-const { quiz, author, likesCount, currentUserId, class: className = "" } = Astro.props;
+const { quiz, author, likesCount, class: className = "" } = Astro.props;
 const name = author?.display_name || author?.handle || "?";
 ---
 
@@ -32,6 +31,6 @@ const name = author?.display_name || author?.handle || "?";
   <div class="-mx-3 flex flex-wrap items-center">
     <LikeButton quizId={quiz.id} initialLikes={likesCount} client:load />
     <a href="#comentarios" class="act"><Icon name="comment" className="h-6 w-6" />Comentar</a>
-    <QuizReportButton quizId={quiz.id} slug={quiz.slug} title={quiz.title} currentUserId={currentUserId} client:load />
+    <QuizReportButton quizId={quiz.id} title={quiz.title} client:load />
   </div>
 </div>

@@ -244,3 +244,27 @@ export type CreateQuiz = z.infer<typeof CreateQuizSchema>;
 export type UpdateQuiz = z.infer<typeof UpdateQuizSchema>;
 export type QuizResult = z.infer<typeof QuizResultSchema>;
 export type CreateQuizResult = z.infer<typeof CreateQuizResultSchema>;
+
+// ─── Reports and messages ───────────────────────────────────────────────────
+/** Why somebody reports a quiz or a comment. The id is what is stored. */
+export const REPORT_REASONS = [
+  { id: "offense", label: "Ofensa ou preconceito" },
+  { id: "adult", label: "Conteúdo sexual ou violento" },
+  { id: "false", label: "Informação errada ou enganosa" },
+  { id: "copy", label: "Cópia de conteúdo de outra pessoa" },
+  { id: "spam", label: "Spam ou propaganda" },
+  { id: "other", label: "Outro motivo" },
+] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
+
+/** A Premium subscription, as its owner sees it. */
+export interface SubscriptionState {
+  plan: "month" | "year";
+  /** In cents of real. */
+  amount: number;
+  renews_at: string;
+  /** Set once it is cancelled: Premium goes on until then. */
+  ends_at: string | null;
+  /** Until when the last payment can be undone, by the 7 days of the consumer code. */
+  refund_until: string | null;
+}

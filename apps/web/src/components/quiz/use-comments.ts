@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import type { PlayerLook } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 
 export interface Comment {
@@ -6,12 +7,17 @@ export interface Comment {
   content: string;
   created_at: string;
   updated_at: string;
-  user: { id: string; handle: string; display_name: string; avatar_url: string | null };
+  user: PlayerLook & { id: string };
+  /** The comment this one answers. An answer to an answer hangs from the same comment. */
+  parent_id?: string | null;
+  /** Absent while the API does not count likes, and then there is no button. */
+  likes?: number;
+  liked?: boolean;
 }
 
 export const MAX_COMMENT = 1000;
 
-/** The comments of a quiz: reading, writing, deleting one's own and reporting others'. The sections only draw it. */
+/** The comments of a quiz: reading, writing, liking, answering and deleting one's own. The sections only draw it. */
 export function useComments(quizSlug: string) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [total, setTotal] = useState(0);
@@ -19,12 +25,11 @@ export function useComments(quizSlug: string) {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [reportedIds, setReportedIds] = useState<Set<string>>(new Set());
 
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
-    const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`, { auth: "none" });
+    const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`, { auth: "optional" });
     if (res.data) {
       setComments(res.data);
       setTotal((res.meta as { total?: number } | null)?.total || 0);
@@ -39,14 +44,14 @@ export function useComments(quizSlug: string) {
   }, [load]);
 
   /** True when it was saved, and the form can be cleared. */
-  async function send(content: string): Promise<boolean> {
+  async function send(content: string, parentId?: string): Promise<boolean> {
     if (!content.trim() || submitting) return false;
     setError("");
     setSubmitting(true);
     const res = await apiFetch<Comment>(`/quizzes/${quizSlug}/comments`, {
       method: "POST",
       auth: "required",
-      body: JSON.stringify({ content: content.trim() }),
+      body: JSON.stringify({ content: content.trim(), ...(parentId && { parent_id: parentId }) }),
     });
     setSubmitting(false);
     if (!res.data) {
@@ -54,7 +59,7 @@ export function useComments(quizSlug: string) {
       return false;
     }
     const saved = res.data;
-    setComments((before) => [saved, ...before]);
+    setComments((before) => (parentId ? [...before, saved] : [saved, ...before]));
     setTotal((count) => count + 1);
     return true;
   }
@@ -66,24 +71,23 @@ export function useComments(quizSlug: string) {
     if (res.error) {
       setError(res.error || "Erro ao excluir comentário");
     } else {
-      setComments((before) => before.filter((comment) => comment.id !== commentId));
-      setTotal((count) => Math.max(0, count - 1));
+      const gone = comments.filter((comment) => comment.id === commentId || comment.parent_id === commentId).length;
+      setComments((before) => before.filter((comment) => comment.id !== commentId && comment.parent_id !== commentId));
+      setTotal((count) => Math.max(0, count - gone));
     }
     setDeletingId(null);
   }
 
-  async function report(commentId: string) {
-    if (reportedIds.has(commentId)) return;
-    // Silent on failure — reporting isn't critical-path.
-    const res = await apiFetch(`/quizzes/${quizSlug}/comments/${commentId}/report`, {
-      method: "POST",
-      auth: "required",
-      body: JSON.stringify({}),
-    });
-    if (!res.error) setReportedIds((before) => new Set(before).add(commentId));
+  /** The heart fills at once, and empties again if the API refuses. */
+  async function like(commentId: string) {
+    const flip = (comment: Comment) => (comment.id === commentId ? { ...comment, liked: !comment.liked, likes: (comment.likes ?? 0) + (comment.liked ? -1 : 1) } : comment);
+    const liked = comments.find((comment) => comment.id === commentId)?.liked;
+    setComments((before) => before.map(flip));
+    const res = await apiFetch(`/quizzes/${quizSlug}/comments/${commentId}/like`, { method: liked ? "DELETE" : "POST", auth: "required" });
+    if (res.error) setComments((before) => before.map(flip));
   }
 
-  return { comments, total, loading, error, submitting, deletingId, reportedIds, load, send, remove, report };
+  return { comments, total, loading, error, submitting, deletingId, load, send, remove, like };
 }
 
 /** The comments' own address on the page: after the login the person is back in front of the box. */
@@ -92,5 +96,14 @@ export const COMMENTS_ID = "comentarios";
 /** On click, not in the HTML: a crawler would find one more copy of the login page in every quiz. */
 export const loginHereHref = () => `/login?redirect=${encodeURIComponent(`${window.location.pathname}#${COMMENTS_ID}`)}`;
 
-export const commentDate = (value: string) =>
-  new Date(value).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+/** "há 3 h" for what is recent, the day for what is not. */
+export function commentDate(value: string, now = Date.now()): string {
+  const minutes = Math.floor((now - new Date(value).getTime()) / 60_000);
+  if (minutes < 1) return "agora";
+  if (minutes < 60) return `há ${minutes} min`;
+  if (minutes < 60 * 24) return `há ${Math.floor(minutes / 60)} h`;
+  const days = Math.floor(minutes / (60 * 24));
+  if (days < 7) return days === 1 ? "há 1 dia" : `há ${days} dias`;
+  return new Date(value).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" });
+}
+export const fullDate = (value: string) => new Date(value).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" });

@@ -12,6 +12,10 @@ export const worn = (player: Pick<PlayerLook, "outfit">, slot: CosmeticSlot) => 
 export const nameOf = (player: Pick<PlayerLook, "display_name" | "handle">) => player.display_name || player.handle || "Anônimo";
 export const profileHref = (player: Pick<PlayerLook, "handle">) => (player.handle ? `/profile/${player.handle}` : undefined);
 
+/** The colour each banner gives to what is around it. "cena" takes it from its picture. */
+const HUES: Record<string, number> = { noite: 285, poente: 350, mata: 165, mar: 230, gibi: 85, brasa: 35, aurora: 175, constelacao: 275, neon: 330, petalas: 355, lava: 40, holo: 300 };
+export const bannerHue = (id: string): number | undefined => HUES[id];
+
 /** The picture in its frame. The size comes from the class. */
 export function Face({ player, className = "", eager }: { player: PlayerLook; className?: string; eager?: boolean }) {
   return (

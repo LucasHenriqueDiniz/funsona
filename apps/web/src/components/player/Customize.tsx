@@ -119,7 +119,7 @@ export default function Customize({ player, image, fallback, who, outfit }: Cust
         <div className="flex gap-2">
           {changed && <button type="button" className="btn btn-quiet" onClick={() => { setTried(saved); setNote(null); }}>Desfazer</button>}
           {changed && !toEarn.length && (needPremium.length
-            ? <a href="/premium" className="btn bg-[#ffc24d] text-[#2a1a00] hover:bg-[#ffd27d]"><Icon name="star" className="h-5 w-5" />Ver o Premium</a>
+            ? <a href="/premium" className="btn whitespace-nowrap bg-[#ffc24d] text-[#2a1a00] hover:bg-[#ffd27d]"><Icon name="star" className="h-5 w-5" />Ver o Premium</a>
             : <button type="button" className="btn btn-play" disabled={sending} onClick={() => void save()}>{sending ? "Equipando…" : "Equipar"}</button>)}
         </div>
       </div>
@@ -144,7 +144,7 @@ function Group({ title, note, items, slot, tried, saved, who, look, image, tryOn
   if (!items.length) return null;
   return (
     <section className="mt-7">
-      <h2 className="flex flex-wrap items-baseline gap-x-3"><span className="title text-[1.9rem]">{title}</span>{note && <span className="text-[var(--color-text-muted)]">{note}</span>}</h2>
+      <div className="flex flex-wrap items-baseline gap-x-3"><h2 className="title text-[1.9rem]">{title}</h2>{note && <p className="text-[var(--color-text-muted)]">{note}</p>}</div>
       <ul className="pieces" data-slot={slot}>
         {items.map((item) => (
           <li key={item.id}>
@@ -170,7 +170,7 @@ function Piece({ item: { slot, id }, look, image }: { item: Cosmetic; look: Play
     case "frame":
       return <span className="piece-show"><Face player={{ ...look, outfit: { ...DEFAULT_OUTFIT, frame: id } }} className="h-16 w-16" /></span>;
     case "name":
-      return <span className="piece-show"><span className="worn-name cosmetic max-w-full truncate px-3 text-xl font-bold" data-name={id}>{look.display_name}</span></span>;
+      return <span className="piece-show"><span className="worn-name cosmetic max-w-full truncate px-3 text-xl font-bold" data-name={id}>{look.display_name.split(" ")[0]}</span></span>;
     case "comment":
       return <span className="piece-show"><span className="bubble cosmetic block !px-4 !py-2.5 text-base" data-comment={id}><span>Que quiz bom!</span></span></span>;
   }

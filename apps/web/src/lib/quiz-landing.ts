@@ -52,6 +52,7 @@ export interface LandingQuiz {
   attempts_count?: number;
   created_at: string;
   ads_eligible?: boolean;
+  author_id?: string;
   author?: LandingAuthor | null;
   intro_content?: LandingIntro | null;
   content?: LandingContent | null;

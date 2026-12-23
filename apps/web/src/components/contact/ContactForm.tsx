@@ -1,130 +1,50 @@
 import { useEffect, useRef, useState } from "react";
 import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
-import { reportFromHash } from "@/lib/report-by-contact";
+import { apiFetch } from "@/lib/auth-fetch";
 
-// There is no endpoint behind this form. It used to POST to /api/contact, which
-// neither the site nor the API serves, so every message ended in "Erro ao enviar
-// mensagem". Until the API can send mail, the form hands the message to the
-// visitor's own email app, addressed to the inbox the page already lists.
 const CONTACT_EMAIL = "support@funsona.com";
+const MAX_MESSAGE = 2000;
 
-// Some mail apps cut a mailto: link past a few thousand characters, and
-// percent-encoding can triple the length of accented text, so the message is capped.
-const MAX_MESSAGE_LENGTH = 1200;
-
-function buildMailto(data: { name: string; email: string; subject: string; message: string }): string {
-  const body = `${data.message.trim()}\n\n--\n${data.name.trim()}\n${data.email.trim()}`;
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.subject.trim())}&body=${encodeURIComponent(body)}`;
-}
-
+/** Straight to whoever keeps the site: no mail app in between. */
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  // For robots, as in ReportDialog.
+  const [trap, setTrap] = useState("");
+  const openedAt = useRef(0);
+  const [state, setState] = useState<"writing" | "sending" | "sent">("writing");
+  const [error, setError] = useState("");
+  useEffect(() => void (openedAt.current = Date.now()), []);
 
-  const [status, setStatus] = useState<"idle" | "opened">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  async function submit(event: FormSubmitEvent) {
+    event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Escreva um e-mail válido, para a resposta chegar.");
+    if (message.trim().length < 10) return setError("Escreva a mensagem.");
+    setError("");
+    setState("sending");
+    const res = await apiFetch("/contact", { method: "POST", auth: "none", body: JSON.stringify({ email: email.trim(), message: message.trim(), website: trap, took_ms: Date.now() - openedAt.current }) });
+    if (!res.error) return setState("sent");
+    setState("writing");
+    setError(res.status === 429 ? "Você já mandou várias mensagens hoje. Tente de novo amanhã." : `Não deu para enviar agora. Tente de novo ou escreva para ${CONTACT_EMAIL}.`);
+  }
 
-  const form = useRef<HTMLFormElement>(null);
-
-  // Somebody who came to report a quiz finds it written, and starts at what is missing: their name.
-  useEffect(() => {
-    const report = reportFromHash(window.location.hash);
-    if (!report) return;
-    setFormData((prev) => ({ ...prev, ...report }));
-    form.current?.scrollIntoView({ block: "center" });
-    form.current?.querySelector<HTMLInputElement>("#name")?.focus({ preventScroll: true });
-  }, []);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const validateForm = (): boolean => {
-    if (!formData.name.trim()) {
-      setErrorMessage("Por favor, insira seu nome");
-      return false;
-    }
-    if (!formData.email.trim()) {
-      setErrorMessage("Por favor, insira seu email");
-      return false;
-    }
-    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-      setErrorMessage("Por favor, insira um email válido");
-      return false;
-    }
-    if (!formData.subject.trim()) {
-      setErrorMessage("Por favor, insira um assunto");
-      return false;
-    }
-    if (!formData.message.trim()) {
-      setErrorMessage("Por favor, insira sua mensagem");
-      return false;
-    }
-    if (formData.message.length < 10) {
-      setErrorMessage("A mensagem deve ter pelo menos 10 caracteres");
-      return false;
-    }
-    return true;
-  };
-
-  const handleSubmit = (e: FormSubmitEvent) => {
-    e.preventDefault();
-    setErrorMessage("");
-    setStatus("idle");
-
-    if (!validateForm()) {
-      return;
-    }
-
-    // The fields are kept: if no mail app opens, the visitor can still copy
-    // the text and write to the address shown below.
-    window.location.href = buildMailto(formData);
-    setStatus("opened");
-  };
+  if (state === "sent") {
+    return (
+      <div role="status">
+        <p className="title text-[2.4rem]">Mensagem enviada</p>
+        <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">A resposta vai para {email.trim()}. Quem responde é a pessoa que mantém o site.</p>
+        <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>Escrever outra</button>
+      </div>
+    );
+  }
 
   return (
-    <form ref={form} onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nome *" type="text" id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} placeholder="Seu nome completo" />
-        <Field label="Email *" type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} placeholder="seu@email.com" />
-      </div>
-      <Field label="Assunto *" type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Ex: Dúvida sobre um quiz" />
-      <TextField
-        label="Mensagem *"
-        aside={`${formData.message.length}/${MAX_MESSAGE_LENGTH} caracteres`}
-        id="message"
-        name="message"
-        value={formData.message}
-        onChange={handleChange}
-        placeholder="Conte-nos tudo sobre sua dúvida ou sugestão..."
-        rows={5}
-        maxLength={MAX_MESSAGE_LENGTH}
-      />
-
-      <FormError>{errorMessage}</FormError>
-
-      {/* The message leaves from the visitor's mail app, not from here */}
-      {status === "opened" && (
-        <p role="status" className="note">
-          <span>
-            Abrimos o seu app de email com a mensagem pronta. Falta só enviar por lá. Se nada abriu, escreva para{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-          </span>
-        </p>
-      )}
-
-      <SubmitButton busy={false} busyLabel="">Continuar no app de email</SubmitButton>
-      <p className="text-[0.95rem] text-[var(--color-text-muted)]">* Campos obrigatórios</p>
+    <form onSubmit={submit} noValidate className="space-y-4">
+      <Field label="Seu e-mail" type="email" name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@email.com" hint="Só para responder. A mensagem é apagada depois de 6 meses." />
+      <TextField label="Mensagem" name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={6} maxLength={MAX_MESSAGE} aside={message.length > MAX_MESSAGE - 300 ? `${message.length}/${MAX_MESSAGE}` : undefined} />
+      <input type="text" name="website" value={trap} onChange={(event) => setTrap(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
+      <FormError>{error}</FormError>
+      <SubmitButton busy={state === "sending"} busyLabel="Enviando…">Enviar</SubmitButton>
     </form>
   );
 }

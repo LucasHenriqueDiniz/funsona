@@ -9,10 +9,9 @@ import type { LandingQuiz } from "@/lib/quiz-landing";
 interface Props {
   quiz: LandingQuiz;
   questionCount: number;
-  currentUserId: string | null;
 }
 
-const { quiz, questionCount, currentUserId } = Astro.props;
+const { quiz, questionCount } = Astro.props;
 
 // Ten questions read as about three minutes; a shorter quiz never claims less than one.
 const minutes = Math.max(1, Math.round(questionCount * 0.3));
@@ -36,7 +35,7 @@ const meta = [
       <a href={`/quiz/${quiz.slug}/play`} class="btn btn-play h-16 px-9 text-xl"><Icon name="play" className="h-7 w-7" />Jogar agora</a>
       <p class="font-semibold text-[var(--tint-strong)] lg:text-lg">{meta}</p>
     </div>
-    <QuizByline quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title }} author={quiz.author} likesCount={quiz.likes_count || 0} currentUserId={currentUserId} class="mt-5 lg:mt-8" />
+    <QuizByline quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title }} author={quiz.author} likesCount={quiz.likes_count || 0} class="mt-5 lg:mt-8" />
   </div>
 </section>
 

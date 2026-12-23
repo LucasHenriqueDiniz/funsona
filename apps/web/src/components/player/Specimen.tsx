@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import type { PlayerLook } from "@funsona/shared";
-import { Banner, Face, nameOf, PlayerName, RankRow, worn } from "./Player";
+import { Banner, bannerHue, Face, nameOf, PlayerName, RankRow, worn } from "./Player";
 
 // The three places where an outfit shows, small, for who is choosing one: the profile, a comment and the ranking.
 
 export function ProfileSpecimen({ player, image }: { player: PlayerLook; image?: string | null }) {
+  const hue = bannerHue(worn(player, "banner"));
   return (
-    <div className="specimen-profile night lively">
+    <div className="specimen-profile night tinted lively" style={hue === undefined ? undefined : ({ "--hue": hue } as CSSProperties)}>
       <Banner id={worn(player, "banner")} image={image} />
       <div className="specimen-person">
         <Face player={player} className="specimen-face" eager />
@@ -24,10 +25,10 @@ export function ProfileSpecimen({ player, image }: { player: PlayerLook; image?:
 
 export function CommentSpecimen({ player, children }: { player: PlayerLook; children: string }) {
   return (
-    <div className="talk lively">
-      <Face player={player} className="talk-face" />
+    <div className="remark lively">
+      <Face player={player} className="remark-face" />
       <div className="min-w-0">
-        <p className="talk-head"><PlayerName player={player} /><span>agora</span></p>
+        <p className="remark-head"><PlayerName player={player} /><span>agora</span></p>
         <div className="bubble cosmetic" data-comment={worn(player, "comment")}><p>{children}</p></div>
       </div>
     </div>
