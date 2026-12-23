@@ -985,6 +985,20 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
   });
 }
 
+/** Counts over every quiz {@link getUserCreatedQuizzes} would list, not just the page it returns. */
+export async function getUserCreatedQuizTotals(env: Env["Bindings"], userId: string, publicView: boolean) {
+  const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
+  const row = await getDb(env)
+    .prepare(
+      `SELECT count(*) AS created_quizzes, COALESCE(SUM(q.attempts_count), 0) AS plays_received,
+              COALESCE(SUM(q.likes_count), 0) AS likes_received
+       FROM quizzes q WHERE q.author_id = ? ${visibility}`
+    )
+    .bind(userId)
+    .first<{ created_quizzes: number; plays_received: number; likes_received: number }>();
+  return row ?? { created_quizzes: 0, plays_received: 0, likes_received: 0 };
+}
+
 export async function getUserPlayedQuizzes(
   env: Env["Bindings"],
   userId: string,

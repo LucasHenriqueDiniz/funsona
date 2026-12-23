@@ -8,6 +8,7 @@ import {
   updateProfile,
   getUserAchievements,
   getUserCreatedQuizzes,
+  getUserCreatedQuizTotals,
   getUserPlayedQuizzes,
 } from "../db/client.js";
 import { dayInBrazil } from "../domain/brazil-day.js";
@@ -246,14 +247,16 @@ usersApp.get("/:id/achievements", async (c) => {
 usersApp.get("/:id/activity", async (c) => {
   const userId = c.req.param("id");
 
-  const [created, played] = await Promise.all([
+  // `created_quizzes` is the six most recent; `totals` counts all of them, for the profile's stats.
+  const [created, played, totals] = await Promise.all([
     getUserCreatedQuizzes(c.env, userId, 6, true),
     getUserPlayedQuizzes(c.env, userId, 30, 6, true),
+    getUserCreatedQuizTotals(c.env, userId, true),
   ]);
 
   return c.json({
     success: true,
-    data: { created_quizzes: created, played_quizzes: played },
+    data: { created_quizzes: created, played_quizzes: played, totals },
   });
 });
 

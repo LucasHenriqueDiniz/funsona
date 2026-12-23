@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import ProfileActivityTabs, { type ProfileQuiz } from "@/components/profile/ProfileActivityTabs";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { levelProgress } from "@/lib/level";
 
 // clerkMiddleware already redirected anonymous visitors away from /profile/me;
 // a missing profile here means the Clerk user has no local row yet.
@@ -23,8 +24,7 @@ const { data: activity } = await apiFetchServer<{
 const createdQuizzes = activity?.created_quizzes || [];
 const playedQuizzes = activity?.played_quizzes || [];
 
-const xpForNextLevel = (profile.level || 1) * 100;
-const xpProgress = Math.min(100, Math.round(((profile.xp || 0) % xpForNextLevel) / xpForNextLevel * 100));
+const { next: xpForNextLevel, percent: xpProgress } = levelProgress(profile.xp || 0, profile.level || 1);
 
 const statItems = [
   { label: "XP Total",        value: (profile.xp || 0).toLocaleString("pt-BR"),                    icon: "⚡" },
