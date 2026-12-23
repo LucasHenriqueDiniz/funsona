@@ -198,7 +198,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
         <FormError>{error}</FormError>
 
         {problems.length > 0 && (
-          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block outline-none">
+          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block">
             <p id="quiz-problems-title" className="font-bold">
               {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
             </p>
@@ -281,7 +281,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
           <div className="hidden lg:block" aria-hidden="true" inert>
             <div className="sticky top-40">
               <Poster
-                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: quizData.content as QuizPayload["content"] }}
+                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: (contentLocked ? quiz.content : quizData.content) as QuizPayload["content"] }}
               />
             </div>
           </div>

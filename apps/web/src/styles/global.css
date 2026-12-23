@@ -190,6 +190,10 @@ body[data-scene] #site-header:not([data-moved]) {
   outline: 3px solid var(--color-text-primary);
   outline-offset: 3px;
 }
+/* Focus is sent here so that a screen reader reads it. It is not a control, so it gets no ring. */
+:is(h1, h2, [role="group"])[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 body {
   font-family: var(--font-sans);
@@ -501,7 +505,8 @@ h6 {
   position: relative;
   display: grid;
   gap: 1rem;
-  margin-top: calc(var(--face) * 0.5 + 1rem);
+  /* Half a medal stands above the box, and a chosen one grows and rises by a third: neither reaches the heading. */
+  margin-top: calc(var(--face) * 0.75 + 1.25rem);
   border-radius: 1.5rem;
   background: var(--box);
   padding: 0 1rem 1rem;
@@ -1068,6 +1073,12 @@ button.slot-letter:hover,
     display: none;
   }
 }
+/* A narrow poster has no room for them over a long title. */
+@container (width < 11.5rem) {
+  .poster-cast {
+    display: none;
+  }
+}
 
 /* ── Loading ────────────────────────────────────────────────────────────── */
 .bone {
@@ -1382,6 +1393,10 @@ button.slot-letter:hover,
 }
 [data-ring] [data-on] .cast-face img {
   box-shadow: 0 0 0 4px var(--tint), 0 0 2.5rem 0.4rem oklch(0.8 0.15 var(--hue) / 0.7);
+}
+/* The winner is drawn small and scaled up, its ring too. */
+[data-ring="won"] [data-on] .cast-face img {
+  box-shadow: 0 0 0 1.5px var(--tint), 0 0 1.2rem 0.2rem oklch(0.8 0.15 var(--hue) / 0.7);
 }
 [data-ring="turning"] [data-on] {
   --big: 1.16;

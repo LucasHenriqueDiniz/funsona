@@ -200,6 +200,17 @@ const profileOf = (entry: any) => (entry.profiles?.handle ? `/profile/${entry.pr
   a.rank:hover {
     background: var(--box);
   }
+  @media (width >= 40rem) {
+    .podium-1 {
+      --step: clamp(11.5rem, 27svh, 15rem);
+    }
+    .podium-2 {
+      --step: clamp(10rem, 20svh, 12rem);
+    }
+    .podium-3 {
+      --step: clamp(8.75rem, 16svh, 9.5rem);
+    }
+  }
   @media (hover: hover) {
     .podium :global(.podium-face) {
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);

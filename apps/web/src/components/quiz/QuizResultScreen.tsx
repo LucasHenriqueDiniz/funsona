@@ -59,7 +59,7 @@ export default function QuizResultScreen({ quiz, result, revealed, xpGained, tit
             <span className="result-name">{result.type === "score" ? "Quiz concluído" : "Seu resultado"}</span>
             {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP</span>}
           </p>
-          <h1 ref={titleRef} tabIndex={-1} className="title mt-3 outline-none">{result.title}</h1>
+          <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           <div className="result-actions mt-5 lg:mt-8">
             <div className="grid gap-2.5 sm:grid-cols-2 lg:max-w-xl">
               <ShareResult {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(shareCard(quiz, result))} />
