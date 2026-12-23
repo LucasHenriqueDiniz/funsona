@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import ExploreCatalog from "@/components/explore/ExploreCatalog.astro";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 import { apiUnavailableResponse } from "@/lib/api-unavailable";
+import { getExploreCanonical } from "@/lib/explore-categories";
 
 const tag = Astro.url.searchParams.get("tag");
 const sort = Astro.url.searchParams.get("sort") || "";
@@ -14,8 +15,9 @@ const catalogue = await fetchAllPublishedQuizzes<any>(sort);
 if (catalogue.length === 0) {
   return apiUnavailableResponse(Astro.url.pathname, { error: "empty quiz listing", status: 0 });
 }
+const canonical = getExploreCanonical({ tag, sort, search, page }, catalogue.length);
 ---
 
-<Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag.">
+<Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag." canonical={canonical} noindex={Boolean(search)}>
   <ExploreCatalog catalogue={catalogue} tag={tag} sort={sort} page={page} search={search} locale={Astro.currentLocale || "pt"} />
 </Layout>

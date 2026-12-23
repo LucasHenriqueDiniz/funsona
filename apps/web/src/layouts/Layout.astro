@@ -31,7 +31,14 @@ export interface Props {
 const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, transparentNav, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
 const siteUrl = Astro.site || new URL(Astro.url.origin);
 const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
-const url = canonical ? toAbsoluteUrl(canonical) : Astro.url.href;
+// A page that names no canonical gets its own path on the production host,
+// without the query string, repeated slashes or a trailing slash. It used to
+// get the raw request URL, so /explore/, //explore, /explore?sort=likes and
+// /explore?search=naruto each declared themselves a separate page, and a
+// preview deploy declared its own host. The slashes are collapsed before the
+// URL is built: new URL("//explore", site) would read "explore" as a host.
+const ownPath = Astro.url.pathname.replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
+const url = toAbsoluteUrl(canonical || ownPath);
 const imageUrl = toAbsoluteUrl(image);
 
 const gaId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
