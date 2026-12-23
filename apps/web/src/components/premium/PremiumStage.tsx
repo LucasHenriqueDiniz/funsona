@@ -13,12 +13,7 @@ const SETS: Outfit[] = [
   { banner: "holo", frame: "pixel", name: "arcoiris", comment: "quadrinho" },
 ];
 
-interface PremiumStageProps {
-  player: PlayerLook & { xp: number };
-  subscriber: boolean;
-}
-
-export default function PremiumStage({ player, subscriber }: PremiumStageProps) {
+export default function PremiumStage({ player }: { player: PlayerLook & { xp: number } }) {
   const [set, setSet] = useState(SETS[0]);
   const look: PlayerLook = { ...player, is_premium: true, outfit: set };
   return (
@@ -31,17 +26,8 @@ export default function PremiumStage({ player, subscriber }: PremiumStageProps) 
           Seu perfil, seus comentários e seu lugar no ranking com a sua cara. E mais controle sobre os quizzes que você cria.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {subscriber ? (
-            <>
-              <a href="/profile/customize" className="btn premium-buy max-sm:w-full"><Icon name="brush" className="h-5 w-5" />Escolher o que usar</a>
-              <p className="font-semibold">Você já é Premium.</p>
-            </>
-          ) : (
-            <>
-              <a href="#preco" className="btn premium-buy max-sm:w-full">Assinar por {money(PLANS.month.cents)} por mês</a>
-              <a href="/profile/customize" className="act !text-white max-sm:w-full max-sm:justify-center">Experimentar no meu perfil<Icon name="next" className="h-4 w-4" /></a>
-            </>
-          )}
+          <a href="#preco" className="btn premium-buy max-sm:w-full">Assinar por {money(PLANS.month.cents)} por mês</a>
+          <a href="/profile/customize" className="act !text-white max-sm:w-full max-sm:justify-center">Experimentar no meu perfil<Icon name="next" className="h-4 w-4" /></a>
         </div>
       </div>
 

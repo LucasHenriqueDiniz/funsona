@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { RANKING_NAMES, type RankingGlance as Glance } from "@funsona/shared";
+import { money, PLANS, RANKING_NAMES, type RankingGlance as Glance } from "@funsona/shared";
 import { Face, nameOf, RankRow } from "@/components/player/Player";
 import Icon from "@/components/ui/Icon";
 import { useRanking } from "@/lib/use-ranking";
@@ -50,6 +50,12 @@ function Body({ glance }: { glance: Glance }) {
         </div>
       )}
       <a href={`/leaderboard?window=${window}`} className="act mt-1 w-full justify-center">Ver o ranking completo<Icon name="next" className="h-4 w-4" /></a>
+      {glance.offer && (
+        <a href="/premium" className="rank-offer">
+          <Icon name="star" className="h-6 w-6" />
+          <span><strong>Apareça aqui com a sua cara.</strong> <span className="text-[var(--color-text-secondary)]">Premium por {money(PLANS.month.cents)} por mês.</span></span>
+        </a>
+      )}
     </>
   );
 }

@@ -1,0 +1,77 @@
+---
+import "@/styles/player.css";
+import type { Outfit } from "@funsona/shared";
+import { Banner, Face, inMyColour, mineHue, PlayerName, RankRow, worn } from "@/components/player/Player";
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+
+// What somebody who already pays sees in the place of the sale: thanks, and the way to everything that is theirs.
+interface Props {
+  user: UserProfile & { outfit?: Partial<Outfit> | null };
+}
+const { user } = Astro.props;
+const look = { ...user, is_premium: true };
+const first = (user.display_name || user.handle).trim().split(/\s+/)[0];
+const banner = worn(look, "banner");
+
+// Where each spark stands and when it falls.
+const sparks = Array.from({ length: 18 }, (_, i) => `left:${(i * 37 + 5) % 100}%;--wait:${-((i * 53) % 90) / 10}s;--fall:${7 + ((i * 29) % 50) / 10}s;--size:${0.7 + ((i * 17) % 10) / 9}rem`);
+---
+
+<section class="thanks night tinted" style={`--hue:${coverHue(SCENES.castle)}`}>
+  <Scene cover={SCENES.castle} eager />
+  <div class="thanks-shade"></div>
+  <div class="thanks-sparks" aria-hidden="true">{sparks.map((style) => <i style={style}><Icon name="star" className="h-full w-full" /></i>)}</div>
+
+  <div class="thanks-words">
+    <h1 class="title text-[clamp(4.2rem,min(17vw,24svh),11rem)] [overflow-wrap:anywhere]">Valeu, {first}!</h1>
+    <p class="mt-5 max-w-xl text-xl font-medium leading-snug lg:text-2xl">Sua assinatura ajuda o FunSona a continuar no ar, de graça para todo mundo.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <a href="/profile/customize" class="btn premium-buy max-sm:w-full"><Icon name="brush" className="h-5 w-5" />Trocar meu visual</a>
+      <a href="/settings#assinatura" class="act !text-white max-sm:w-full max-sm:justify-center">Minha assinatura<Icon name="next" className="h-4 w-4" /></a>
+    </div>
+  </div>
+
+  <div class="thanks-you lively" aria-hidden="true">
+    <Face player={look} className="thanks-face" eager />
+    <RankRow rank={<Icon name="star" className="h-6 w-6" />} xp={user.xp || 0} player={look} still />
+  </div>
+</section>
+
+<section class="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">O que é seu</h2>
+  <ul class="yours">
+    <li>
+      <a href="/profile/customize">
+        <span class="yours-view night lively">
+          {banner === "cena" ? <Scene cover={user.banner_url || SCENES.village} drift={false} dust={false} /> : <Banner id={banner} mine={mineHue(look)} />}
+          <span class="bubble cosmetic" data-comment={worn(look, "comment")} style={inMyColour(look)}><PlayerName player={look} /></span>
+        </span>
+        <strong class="title">Seu visual</strong>
+        <span>Banner, moldura, nome e comentário, trocados quando quiser.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/quiz/new">
+        <span class="yours-view night tinted" style={`--hue:${coverHue(SCENES.street)}`}>
+          <Scene cover={SCENES.street} drift={false} dust={false} />
+          <span class="yours-choice"><b>A</b>Seu quiz, na sua cor</span>
+        </span>
+        <strong class="title">Cor e cenário do quiz</strong>
+        <span>Na aba Visual do editor, da capa até o resultado.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/profile/me#criados">
+        <span class="yours-view night tinted" style={`--hue:${coverHue(SCENES.islands)}`}>
+          <Scene cover={SCENES.islands} drift={false} dust={false} />
+          <span class="yours-bars">{[96, 88, 84, 61, 57, 52].map((height) => <i style={`height:${height}%`}></i>)}</span>
+        </span>
+        <strong class="title">Números dos seus quizzes</strong>
+        <span>Quantos jogaram e em que pergunta param.</span>
+      </a>
+    </li>
+  </ul>
+</section>
