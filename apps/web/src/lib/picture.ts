@@ -9,7 +9,7 @@ const copy = (url: string, name: string) => (url.includes(EDITORIAL) ? url.repla
 export const coverPicture = (url: string, width: 640 | 1280) => copy(url, `w${width}`);
 
 /** An outcome, cut so that the medal in it fills a round frame. */
-export const medalPicture = (url: string, width: 240 | 640) => copy(url, `m${width}`);
+export const medalPicture = (url: string, width: 120 | 240 | 640) => copy(url, `m${width}`);
 
 /** Violet, for a quiz with no cover or a cover somebody uploaded. */
 const DEFAULT_HUE = 285;

@@ -281,7 +281,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
           <div className="hidden lg:block" aria-hidden="true" inert>
             <div className="sticky top-40">
               <Poster
-                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: quizData.content as QuizPayload["content"] }}
+                quiz={{ id: "", slug: "", title: title.trim() || "Seu quiz", description, cover_url: coverUrl || SCENES.table, type: quizType, content: (contentLocked ? quiz.content : quizData.content) as QuizPayload["content"] }}
               />
             </div>
           </div>

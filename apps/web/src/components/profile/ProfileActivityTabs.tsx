@@ -78,7 +78,7 @@ function Empty({ title, text, href, action }: { title: string; text: string; hre
 function QuizList({ quizzes, own, children }: { quizzes: ProfileQuiz[]; own: boolean; children: ReactNode }) {
   if (quizzes.length === 0) return children;
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
+    <div className="grid grid-cols-2 [--shape:3/4.6] sm:[--shape:3/4] gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-7">
       {quizzes.map((quiz) => (
         <div key={quiz.id}>
           <Poster quiz={quiz} about />

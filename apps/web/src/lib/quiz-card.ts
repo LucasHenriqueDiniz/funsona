@@ -20,7 +20,7 @@ export function cardFacts(quiz: ListedQuiz) {
     hot: (quiz.likes_count ?? 0) > 50 || (quiz.attempts_count ?? 0) > 100,
     facts: [
       quiz.type === "TRIVIA" ? "Trivia" : "Personalidade",
-      questions > 0 && `${questions} perguntas`,
+      questions > 0 && `${questions} ${questions === 1 ? "pergunta" : "perguntas"}`,
       plays !== null && `${plays.toLocaleString("pt-BR")} jogadas`,
       likes !== null && `${likes.toLocaleString("pt-BR")} curtidas`,
     ]
