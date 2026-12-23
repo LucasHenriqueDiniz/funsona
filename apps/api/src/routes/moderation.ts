@@ -17,13 +17,13 @@ import {
 } from "../db/moderation.js";
 import { requireAdmin } from "../middleware/admin.js";
 import { authMiddleware, currentUserId } from "../middleware/auth.js";
-import { requireModerationKey, type AgentEnv } from "../middleware/moderation-key.js";
+import { currentKeyId, requireModerationKey } from "../middleware/moderation-key.js";
 
 const moderationApp = new Hono<Env>();
 
 /** The same decision for an admin and for an agent. An agent does not take down a quiz of the catalogue: those are the pages
  *  that Google sends people to. */
-async function decide<E extends Env>(c: Context<E>, who: Moderator) {
+async function decide(c: Context<Env>, who: Moderator) {
   const parsed = ModerationSchema.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" }, 400);
   const { action, target_type: type, target_id: id, report_ids: reportIds, note } = parsed.data;
@@ -38,7 +38,7 @@ async function decide<E extends Env>(c: Context<E>, who: Moderator) {
   return c.json({ success: true, data: { action_id: actionId } });
 }
 
-async function undo<E extends Env>(c: Context<E>, id: string, keyId?: string) {
+async function undo(c: Context<Env>, id: string, keyId?: string) {
   const outcome = await undoModeration(c.env, id, keyId);
   if (outcome === "missing") return c.json({ success: false, error: "Not found" }, 404);
   if (outcome === "already") return c.json({ success: false, error: "Already undone" }, 409);
@@ -49,12 +49,12 @@ async function undo<E extends Env>(c: Context<E>, id: string, keyId?: string) {
 // Reads the queue, dismisses, hides, restores and undoes what it did. Nothing here deletes, names a person, shows an e-mail or
 // reaches an account. The guide for whoever writes one is docs/architecture/moderation-agent.md.
 
-const agentApp = new Hono<AgentEnv>();
+const agentApp = new Hono<Env>();
 agentApp.use("*", requireModerationKey);
 agentApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 50) }));
-agentApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 100, c.get("keyId")) }));
-agentApp.post("/actions", (c) => decide(c, { keyId: c.get("keyId") }));
-agentApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id"), c.get("keyId")));
+agentApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 100, currentKeyId(c)) }));
+agentApp.post("/actions", (c) => decide(c, { keyId: currentKeyId(c) }));
+agentApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id"), currentKeyId(c)));
 moderationApp.route("/agent", agentApp);
 
 // ─── The admin ──────────────────────────────────────────────────────────────

@@ -39,6 +39,8 @@ export type Env = {
     userId?: string;
     session?: Record<string, unknown>;
     authState?: AuthState;
+    /** The key of a moderation agent: middleware/moderation-key.ts. */
+    keyId?: string;
   };
 };
 

@@ -77,7 +77,7 @@ export async function moderationQueue(env: Bindings, limit: number): Promise<Que
     hidden: Boolean(hidden),
     catalogue: Boolean(catalogue),
     quiz: slug && title ? { slug, title } : null,
-    reports: (JSON.parse(reports) as (QueueItem["reports"][number] & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
+    reports: (JSON.parse(reports) as (Omit<QueueItem["reports"][number], "signed_in"> & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
   }));
 }
 

@@ -257,18 +257,6 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
 
-/** A Premium subscription, as its owner sees it. */
-export interface SubscriptionState {
-  plan: "month" | "year";
-  /** In cents of real. */
-  amount: number;
-  renews_at: string;
-  /** Set once it is cancelled: Premium goes on until then. */
-  ends_at: string | null;
-  /** Until when the last payment can be undone, by the 7 days of the consumer code. */
-  refund_until: string | null;
-}
-
 /** What both forms send besides the text: a field that people do not see, and how long it took. A robot gives itself away in them. */
 const formSigns = { website: z.string().max(200).optional(), took_ms: z.number().nonnegative().optional() };
 

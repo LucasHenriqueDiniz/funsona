@@ -6,6 +6,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { money, PLANS } from "@funsona/shared";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
 
@@ -23,7 +24,7 @@ const questions = [
 ];
 ---
 
-<Layout title="Premium | FunSona" description={onSale ? "Deixe seu perfil, seus comentários e seus quizzes com a sua cara. R$ 4,90 por mês, e você cancela no próprio site." : "O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos."} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
+<Layout title="Premium | FunSona" description={onSale ? "Deixe seu perfil, seus comentários e seus quizzes com a sua cara. A partir de " + money(PLANS.month.cents) + " por mês, e você cancela no próprio site." : "O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos."} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
   {onSale ? <PremiumOffer user={user} /> : (
   <Fragment>
   <Place cover={SCENES.castle}>
