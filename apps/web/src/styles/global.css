@@ -611,17 +611,20 @@ h6 {
 /* They lie on whatever the cover has there, a bright sky included. */
 .stage-top .act,
 .stage-title {
-  border-radius: 0.8rem;
   background: oklch(0.155 0.035 var(--hue) / 0.82);
 }
-.stage-title {
-  min-width: 0;
-  overflow: hidden;
-  padding: 0.6rem 1rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* A phone only reads it aloud. */
+@media (width >= 40rem) {
+  .stage-title {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 .stage-talk {
   display: grid;
