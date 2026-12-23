@@ -1,7 +1,7 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
-import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
 // "Advanced Mode" — Cloudflare then ignores public/_headers entirely for any
@@ -164,8 +164,10 @@ const apiBinding = defineMiddleware((context, next) => {
   return next();
 });
 
-const securityHeaders = defineMiddleware(async (_context, next) => {
+const securityHeaders = defineMiddleware(async (context, next) => {
   const response = await next();
+  // A preview deploy is a whole copy of the site on another address. Cloudflare marks no page of it as noindex.
+  if (readsThroughOwnServer(context.url.hostname)) response.headers.set("X-Robots-Tag", "noindex");
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }

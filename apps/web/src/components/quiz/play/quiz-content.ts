@@ -1,0 +1,170 @@
+// What a quiz holds, read the same way for the play screen and the result. Older imported quizzes name the fields
+// differently (`title`/`answers`/`label` against `text`/`options`/`text`), so both names are read.
+
+interface RawOption {
+  id: string;
+  text?: string;
+  label?: string;
+  image_url?: string;
+  imageUrl?: string;
+  is_correct?: boolean;
+  isCorrect?: boolean;
+  outcome_key?: string;
+  outcomeWeights?: Record<string, number>;
+}
+
+interface RawQuestion {
+  id: string;
+  text?: string;
+  title?: string;
+  image_url?: string;
+  imageUrl?: string;
+  options?: RawOption[];
+  answers?: RawOption[];
+}
+
+interface RawOutcome {
+  key?: string;
+  title?: string;
+  description?: string;
+  imageUrl?: string;
+  image_url?: string;
+}
+
+export interface QuizPayload {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string;
+  cover_url?: string | null;
+  type: "TRIVIA" | "PERSONALITY";
+  content: { questions?: RawQuestion[]; outcomes?: RawOutcome[] };
+  tags?: string[];
+  // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
+  // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.
+  ads_eligible?: boolean;
+}
+
+export interface Option {
+  id: string;
+  label: string;
+  imageUrl?: string;
+}
+
+export interface Question {
+  id: string;
+  title: string;
+  imageUrl?: string;
+  options: Option[];
+}
+
+/** A possible result, and how many points the answers gave it. */
+export interface Affinity {
+  key: string;
+  title: string;
+  imageUrl?: string;
+  points: number;
+}
+
+export interface TriviaResult {
+  type: "score";
+  value: string;
+  title: string;
+  description: string;
+  correct: number;
+  total: number;
+}
+
+export interface PersonalityResult {
+  type: "outcome";
+  value: string;
+  title: string;
+  description: string;
+  imageUrl?: string;
+  /** Every result the answers gave points to, the winner first. */
+  affinities: Affinity[];
+}
+
+export type QuizResult = TriviaResult | PersonalityResult;
+
+/** Question id to option id. */
+export type Answers = Record<string, string>;
+
+const optionsOf = (question: RawQuestion) => question.options || question.answers || [];
+const pictureOf = (item: { imageUrl?: string; image_url?: string }) => item.imageUrl || item.image_url;
+
+export function questionsOf(quiz: QuizPayload): Question[] {
+  return (quiz?.content?.questions || []).map((question) => ({
+    id: question.id,
+    title: question.title || question.text || "Pergunta",
+    imageUrl: pictureOf(question),
+    options: optionsOf(question).map((option) => ({
+      id: option.id,
+      label: option.label || option.text || "Opção",
+      imageUrl: pictureOf(option),
+    })),
+  }));
+}
+
+/** The pictures of the possible results, for the screens that show them before the end. */
+export function outcomePictures(quiz: Pick<QuizPayload, "content">): string[] {
+  return (quiz?.content?.outcomes || []).map(pictureOf).filter((url): url is string => Boolean(url));
+}
+
+const chosen = (question: RawQuestion, answers: Answers) =>
+  optionsOf(question).find((option) => option.id === answers[question.id]);
+
+function triviaResult(quiz: QuizPayload, answers: Answers): TriviaResult {
+  const questions = quiz.content.questions || [];
+  const total = questions.length;
+  const correct = questions.filter((question) => {
+    const option = chosen(question, answers);
+    return option?.is_correct ?? option?.isCorrect;
+  }).length;
+
+  let title = "Continue praticando";
+  if (correct === total) title = "Perfeito!";
+  else if (correct > total / 2) title = "Muito bem!";
+
+  return {
+    type: "score",
+    value: `${correct}/${total}`,
+    title,
+    description: `Você acertou ${correct} de ${total} perguntas.`,
+    correct,
+    total,
+  };
+}
+
+function personalityResult(quiz: QuizPayload, answers: Answers): PersonalityResult {
+  const points: Record<string, number> = {};
+  for (const question of quiz.content.questions || []) {
+    const option = chosen(question, answers);
+    if (option?.outcome_key) points[option.outcome_key] = (points[option.outcome_key] || 0) + 1;
+    // Imported quizzes weigh each option instead of naming one outcome.
+    for (const [key, weight] of Object.entries(option?.outcomeWeights ?? {})) points[key] = (points[key] || 0) + weight;
+  }
+
+  const outcomes = quiz.content.outcomes || [];
+  const outcomeOf = (key: string | undefined) => outcomes.find((outcome) => outcome.key === key || outcome.title === key);
+  // The sort is stable: on a tie the first outcome to score wins, as it always has.
+  const ranking = Object.entries(points).sort((a, b) => b[1] - a[1]);
+  const topKey = ranking[0]?.[0];
+  const outcome = outcomeOf(topKey);
+
+  return {
+    type: "outcome",
+    value: topKey || "unknown",
+    title: outcome?.title || "Seu resultado",
+    description: outcome?.description || "Obrigado por jogar!",
+    imageUrl: outcome && pictureOf(outcome),
+    affinities: ranking.flatMap(([key, value]) => {
+      const scored = outcomeOf(key);
+      return scored?.title && value > 0 ? [{ key, title: scored.title, imageUrl: pictureOf(scored), points: value }] : [];
+    }),
+  };
+}
+
+export function resultOf(quiz: QuizPayload, answers: Answers): QuizResult {
+  return quiz.type === "TRIVIA" ? triviaResult(quiz, answers) : personalityResult(quiz, answers);
+}
