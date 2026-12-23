@@ -12,6 +12,7 @@ export const PEOPLE = {
   entrou: "Quem entrou",
   premium: "Quem entrou e é Premium",
   nova: "Quem acabou de criar a conta",
+  veio: "Quem jogou sem conta e criou uma",
   fora: "Quem não entrou",
 } as const;
 export type Person = keyof typeof PEOPLE;
@@ -58,6 +59,7 @@ export function demoUser(person: Person | null, cookies = typeof document === "u
     entrou: BASE,
     premium: { ...BASE, display_name: "Pessoa Premium", is_premium: true, xp: 980, level: 5, outfit: { banner: "constelacao", frame: "orbita", name: "ouro", comment: "vidro" } },
     nova: { ...BASE, display_name: "Conta Nova", bio: null, xp: 0, level: 1, is_admin: false },
+    veio: { ...BASE, handle: "recem_chegada", display_name: "Recém-chegada", bio: null, xp: 25, level: 1, is_admin: false },
   }[person];
   return { ...user, outfit: outfitIn(cookies, person) ?? ("outfit" in user ? user.outfit : null) } as unknown as UserProfile;
 }
@@ -65,6 +67,7 @@ export function demoUser(person: Person | null, cookies = typeof document === "u
 let bonus = 0;
 // ── The ranking ──────────────────────────────────────────────────────────────
 const WEEK = [412, 385, 340, 296, 251, 240, 214, 190, 172, 160, 131, 118, 96, 74, 40];
+const TAIL = [78, 73, 68, 63, 58, 53, 48, 40, 22, 15, 8];
 const others = (n: number): PlayerLook => ({ handle: `pessoa${n}`, display_name: `Pessoa ${n}`, level: 2 + (n % 3) });
 /** Twenty-six people, and the one looking among them. */
 function ranking(window: string, person: Person | null, cookies?: string): RankedPlayer[] {
@@ -74,9 +77,9 @@ function ranking(window: string, person: Person | null, cookies?: string): Ranke
   const times = { weekly: 1, monthly: 3.4, all_time: 9 }[window] ?? 1;
   const list = [
     ...crowd.map((player, i) => ({ player, xp: Math.round(WEEK[i] * times) + 80 })),
-    ...Array.from({ length: 11 }, (_, i) => ({ player: others(i + 1), xp: Math.round((78 - i * 5) * times) })),
+    ...TAIL.map((xp, i) => ({ player: others(i + 1), xp: Math.round(xp * times) })),
   ];
-  if (user && person !== "nova") list.push({ player: user, xp: person === "premium" ? Math.round(255 * times) + 80 + bonus : Math.round(46 * times) + bonus });
+  if (user && person !== "nova") list.push({ player: user, xp: person === "premium" ? Math.round(255 * times) + 80 + bonus : person === "veio" ? 25 + bonus : Math.round(46 * times) + bonus });
   return list.sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1 }));
 }
 function glance(person: Person | null, cookies?: string): RankingGlance {
@@ -89,27 +92,49 @@ function glance(person: Person | null, cookies?: string): RankingGlance {
     ends_at: rankingEnd(window, new Date()),
     top: list.slice(0, 5),
     me: user && { rank: at < 0 ? null : list[at].rank, xp: at < 0 ? 0 : list[at].xp, player: user, next: at > 0 ? list[at - 1] : null },
+    offer: !user?.is_premium,
   };
 }
-/** The answer to a finished quiz: 25 XP, and the places it is worth. */
-export function demoPlay(person: Person): { xp_gained: number; climb: RankingClimb | null } {
+const PLAY_XP = 25;
+/** The way of somebody up the week with `gained` more XP: from the one above them to the last one they passed. */
+function climb(player: PlayerLook, had: number, gained: number, rest: { player: PlayerLook; xp: number }[]): RankingClimb {
+  const from = had ? rest.filter(({ xp }) => xp >= had).length + 1 : null;
+  const list = [...rest, { player, xp: had + gained }].sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1, mine: entry.player === player }));
+  const to = list.findIndex(({ mine }) => mine) + 1;
+  return { window: "weekly", from, to, around: list.slice(Math.max(0, to - 2), Math.min(from ?? list.length, to + 6)) };
+}
+/** The answer to a finished quiz. With no account it says the place this play would take. */
+export function demoPlay(person: Person): { xp_gained: number; climb: RankingClimb | null; guest?: { xp: number; claim: string; climb: RankingClimb } } {
   const user = demoUser(person);
-  if (!user) return { xp_gained: 0, climb: null };
-  const before = ranking("weekly", person);
-  bonus = 25;
-  const from = before.find(({ player }) => player.handle === user.handle);
-  const xp = (from?.xp ?? 0) + 25;
-  const rest = (person === "nova" ? [] : before.filter((entry) => entry !== from)).map(({ player, xp }) => ({ player, xp }));
-  const after = [...rest, { player: user as PlayerLook, xp }].sort((a, b) => b.xp - a.xp).map((entry, i) => ({ ...entry, rank: i + 1, mine: entry.player === user }));
-  const to = after.findIndex((entry) => entry.mine);
-  return { xp_gained: 25, climb: { window: "weekly", from: from?.rank ?? null, to: to + 1, around: after.slice(Math.max(0, to - 1), Math.max(to + 1, from?.rank ?? 0)) } };
+  const rest = (person === "nova" ? [] : ranking("weekly", person)).filter(({ player }) => player.handle !== user?.handle);
+  if (!user) return { xp_gained: 0, climb: null, guest: { xp: PLAY_XP, claim: "exemplo", climb: climb({ handle: "", display_name: "Você", level: 1 }, 0, PLAY_XP, rest) } };
+  const had = ranking("weekly", person).find(({ player }) => player.handle === user.handle)?.xp ?? 0;
+  bonus = PLAY_XP;
+  return { xp_gained: PLAY_XP, climb: climb(user, had, PLAY_XP, rest) };
+}
+/** The plays made before the account, now with an owner. */
+function demoClaim(person: Person) {
+  const user = demoUser(person);
+  if (!user || person !== "veio") return { xp_gained: 0, climb: null };
+  return { xp_gained: PLAY_XP, climb: climb(user, 0, PLAY_XP, ranking("weekly", person).filter(({ player }) => player.handle !== user.handle)) };
 }
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 20 - n)).toISOString();
-const ACHIEVEMENTS: [string, string, number, number | null][] = [
-  ["first_quiz", "🎯", 10, 12], ["quizzes_10", "🔎", 50, 3], ["quizzes_50", "🎮", 200, null], ["quizzes_100", "👑", 500, null],
-  ["xp_100", "⚡", 20, 6], ["xp_1000", "🚀", 100, null], ["streak_7", "🔥", 70, null],
+const ACHIEVEMENTS: [string, string, number, string, number, number][] = [
+  ["first_quiz", "🎯", 10, "quiz_count", 1, 12], ["quizzes_10", "📚", 25, "quiz_count", 10, 3], ["quizzes_50", "🔥", 50, "quiz_count", 50, 0], ["quizzes_100", "👑", 100, "quiz_count", 100, 0],
+  ["xp_100", "⭐", 0, "xp", 100, 6], ["xp_500", "🌟", 0, "xp", 500, 2], ["xp_1000", "💎", 0, "xp", 1000, 0], ["xp_5000", "🏅", 0, "xp", 5000, 0],
+  ["streak_3", "🔥", 15, "streak", 3, 1], ["streak_7", "⚡", 30, "streak", 7, 0], ["streak_30", "🌙", 100, "streak", 30, 0],
+  ["creator_first", "✍️", 20, "quiz_created", 1, 9], ["creator_10", "🎬", 50, "quiz_created", 10, 0], ["liked_5", "❤️", 10, "likes_received", 5, 0], ["liked_50", "💜", 50, "likes_received", 50, 0],
 ];
+function achievements(user: UserProfile, own: boolean) {
+  const xp = user.xp ?? 0;
+  const have: Record<string, number> = xp <= 25 ? { xp, quiz_count: xp ? 1 : 0 } : { quiz_count: 12, xp, streak: 4, quiz_created: 2, likes_received: 3 };
+  return ACHIEVEMENTS.map(([slug, icon, xp_reward, criteria_type, criteria_value, ago], i) => {
+    const current = have[criteria_type] ?? 0;
+    const earned = current >= criteria_value;
+    return { id: String(i), slug, icon, criteria_type, criteria_value, xp_reward, earned, earned_at: earned ? day(ago) : null, ...(own ? { current } : {}) };
+  });
+}
 
 const options = (texts: [string, string][]) => texts.map(([text, outcome_key], i) => ({ id: `o${i}`, text, outcome_key }));
 /** A quiz in the format that the editor opens whole. The catalogue's own are older, and there it edits only the texts. */
@@ -179,6 +204,7 @@ const SUBSCRIPTION = { plan: "year", amount: 3900, renews_at: "2027-12-20T12:00:
 export function demoWrite(path: string, method: string, body: unknown, who: Person): unknown {
   const sent = typeof body === "string" ? JSON.parse(body || "{}") : {};
   if (/^\/quizzes\/[^/]+\/results$/.test(path)) return demoPlay(who);
+  if (path === "/quizzes/results/claim") return demoClaim(who);
   if (path === "/users/me/outfit") {
     keepOutfit(who, body);
     return {};
@@ -199,17 +225,12 @@ export function demoWrite(path: string, method: string, body: unknown, who: Pers
 export function demoAnswer(path: string, person: Person | null, cookies?: string): unknown {
   if (!DEMO_ON) return undefined;
   const user = demoUser(person ?? "entrou", cookies);
-  const empty = person === "nova";
+  const empty = person === "nova" || person === "veio";
   if (path === "/auth/me") return user ?? undefined;
   if (path === "/profiles/pessoa_exemplo") return user ?? demoUser("entrou", cookies);
   if (path === "/users/me/stats") return empty ? { current_streak: 0, quizzes_played: 0, quizzes_created: 0 } : { current_streak: 4, quizzes_played: 12, quizzes_created: 2 };
   if (path === "/users/me/activity" && empty) return { created_quizzes: [], played_quizzes: [] };
-  if (/^\/users\/(me|exemplo-eu)\/achievements$/.test(path)) {
-    return ACHIEVEMENTS.map(([slug, icon, xp_reward, ago], i) => ({
-      id: String(i), slug, icon, criteria_type: "", criteria_value: 1, xp_reward,
-      earned: !empty && ago !== null, earned_at: empty || ago === null ? null : day(ago),
-    }));
-  }
+  if (/^\/users\/(me|exemplo-eu)\/achievements$/.test(path) && user) return achievements(user, path.includes("/me/"));
   if (path === "/quizzes/quiz-de-exemplo") return EXAMPLE_QUIZ;
   const [, game, more] = path.match(/^\/quizzes\/([\w-]+-de-exemplo)(\/tally|\/comments.*)?$/) ?? [];
   if (game && !more) return gameQuiz(game, BASE);
@@ -237,7 +258,7 @@ export function demoAnswer(path: string, person: Person | null, cookies?: string
     const window = new URLSearchParams(path.split("?")[1]).get("window") ?? "all_time";
     return ranking(window, person, cookies).map(({ player, xp }) => ({ [`xp_${window}`]: xp, profiles: player }));
   }
-  if (/^\/quizzes\/[^/]+\/comments/.test(path)) return empty ? [] : conversation(user);
+  if (/^\/quizzes\/[^/]+\/comments/.test(path)) return person === "nova" ? [] : conversation(user);
   if (path === "/stripe/subscription") return user?.is_premium ? SUBSCRIPTION : undefined;
   return undefined;
 }

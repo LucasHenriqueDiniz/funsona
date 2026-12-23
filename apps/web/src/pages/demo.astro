@@ -18,9 +18,8 @@ const screens: [string, Person, [string, string, string][]][] = [
   ["Novo: ranking, Premium e equipar", "entrou", [
     ["Explorar com o ranking ao lado", "/explore", "No celular vira uma faixa que abre."],
     ["Página inicial com o ranking", "/", "Desça até “Em alta”."],
-    ["Jogar e ver a subida", `${QUIZ}/play`, "No fim aparecem o XP e as posições."],
+    ["Jogar e ver a subida", `${QUIZ}/play`, "No fim, sua linha passa as outras e o XP conta."],
     ["Ranking da semana", "/leaderboard?window=weekly", ""],
-    ["Dez Premium seguidos", "/leaderboard?window=monthly", "O mês, para ver se a lista cansa."],
     ["Equipar", "/profile/customize", "O que você equipar aparece nas outras telas."],
     ["Página Premium à venda", "/premium", ""],
   ]],
@@ -56,12 +55,12 @@ const screens: [string, Person, [string, string, string][]][] = [
   ]],
   ["Novo: sem conta", "fora", [
     ["Comentários e denúncia", `${QUIZ}#comentarios`, ""],
-    ["Jogar sem conta", `${QUIZ}/play`, "No fim aparece o convite."],
+    ["Jogar sem conta", `${QUIZ}/play`, "No fim, o lugar que você teria. “Criar conta e salvar” leva ao cadastro, e a etiqueta amarela finge que você o fez."],
     ["Explorar", "/explore", "Os primeiros e um convite."],
     ["Página Premium", "/premium", ""],
   ]],
   ["Quem entrou", "entrou", [
-    ["Perfil, XP e conquistas", "/profile/me", "As conquistas ficam na terceira aba."],
+    ["Perfil, XP e conquistas", "/profile/me", "Conquistas primeiro, depois os quizzes."],
     ["Perfil visto por outra pessoa", "/profile/pessoa_exemplo", ""],
     ["Criar quiz", "/quiz/new", ""],
     ["Editar quiz", "/quiz/quiz-de-exemplo/edit", "Com perguntas e resultados."],
@@ -69,7 +68,7 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Moderação", "/moderation", "Só você vê. Tem mensagens, histórico e a chave do agente."],
   ]],
   ["Quem é Premium", "premium", [
-    ["Página Premium de quem já assina", "/premium", ""],
+    ["O obrigado de quem já assina", "/premium", ""],
   ]],
   ["Quem acabou de criar a conta", "nova", [
     ["Perfil vazio", "/profile/me", ""],
