@@ -20,6 +20,8 @@ interface QuizGridLoaderProps {
   limit?: number;
   emptyMessage?: string;
   excludeId?: string;
+  /** The list has reached its final height: quizzes, none, or an error that the retries did not fix. */
+  onLoaded?: () => void;
 }
 
 function SkeletonCard() {
@@ -117,7 +119,7 @@ function QuizCard({ quiz }: { quiz: QuizCardData }) {
 
 type ErrorWithNameAndMessage = { name?: string; message?: string };
 
-export default function QuizGridLoader({ apiUrl, title, seeAllHref, limit = 6, emptyMessage = "Nenhum quiz encontrado.", excludeId }: QuizGridLoaderProps) {
+export default function QuizGridLoader({ apiUrl, title, seeAllHref, limit = 6, emptyMessage = "Nenhum quiz encontrado.", excludeId, onLoaded }: QuizGridLoaderProps) {
   const [quizzes, setQuizzes] = useState<QuizCardData[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -159,9 +161,9 @@ export default function QuizGridLoader({ apiUrl, title, seeAllHref, limit = 6, e
         return;
       }
       setError(error.message || "Erro de conexão");
-    } finally {
-      setLoading(false);
     }
+    // Not in a `finally`: while a retry waits, the list is still loading, not empty.
+    setLoading(false);
 
     return () => controller.abort();
   }, [apiUrl, limit, apiBaseUrl, excludeId]);
@@ -169,6 +171,10 @@ export default function QuizGridLoader({ apiUrl, title, seeAllHref, limit = 6, e
   useEffect(() => {
     fetchQuizzes();
   }, [fetchQuizzes]);
+
+  useEffect(() => {
+    if (!loading) onLoaded?.();
+  }, [loading, onLoaded]);
 
   return (
     <section>

@@ -46,6 +46,8 @@ export default function QuizResultScreen({
     return () => clearTimeout(timer);
   }, []);
 
+  const [relatedLoaded, setRelatedLoaded] = useState(false);
+
   // "3/5" -> { correct: 3, total: 5, pct: 60 }
   const scoreMatch = isTriviaResult ? resultValue?.match(/^(\d+)\/(\d+)$/) : null;
   const correct = scoreMatch ? Number(scoreMatch[1]) : undefined;
@@ -176,15 +178,15 @@ export default function QuizResultScreen({
           limit={3}
           excludeId={quizId}
           emptyMessage="Nenhum quiz relacionado encontrado."
+          onLoaded={() => setRelatedLoaded(true)}
         />
       </div>
 
-      {adsEligible && (
+      {adsEligible && relatedLoaded && (
         // Google asks for 150 px between an ad and what people press, against accidental clicks. This margin plus the
         // padding of the block above keeps it, whether that block ends in a quiz, in "Tentar novamente" or in no quiz.
-        <div className="mt-32">
-          <AdSlot slot="quiz-result" />
-        </div>
+        // The ad waits for that block to load, or it would jump up when three placeholders give way to one line.
+        <AdSlot slot="quiz-result" className="mt-32" />
       )}
     </div>
   );
