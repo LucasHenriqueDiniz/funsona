@@ -166,6 +166,12 @@ export function publishProblems(quiz: {
   return problems;
 }
 
+/** The oldest personality quizzes: an option gives points to several results. The editor cannot show that, so it leaves
+ *  their questions and results alone. */
+export function hasPointOptions(type: QuizType, { questions }: StoredQuizContent) {
+  return type === "PERSONALITY" && (questions ?? []).some((question) => (question.options ?? question.answers ?? []).some((option) => option.outcomeWeights));
+}
+
 function isBlank(text: string | null | undefined) {
   return !text?.trim();
 }

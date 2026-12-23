@@ -122,10 +122,13 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
   const changes = Object.fromEntries(
     Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
   );
-  const missing = (CreateQuizSchema.safeParse(quizData).error?.issues ?? []).filter(
-    ({ path }) => !quiz || path[0] in changes
+  const invalid = CreateQuizSchema.safeParse(quizData).error?.issues ?? [];
+  const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);
+  // A quiz from before these rules opens with what to fix in it. That does not stop who only changes the rest.
+  const [openedBroken] = useState(quiz !== undefined && !contentLocked && invalid.some(({ path }) => path[0] === "content"));
+  const problems = invalid.filter(
+    (problem) => (openedBroken && problem.path[0] === "content") || (triedToPublish && missing.includes(problem))
   );
-  const problems = triedToPublish ? missing : [];
 
   function goToField(path: (string | number)[]) {
     const tab = path[1] === "outcomes" ? "results" : path[1] === "questions" ? "questions" : "basic";
@@ -193,7 +196,9 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
       {problems.length > 0 && (
         <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title"
           className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-[var(--color-text-primary)] outline-none">
-          <p id="quiz-problems-title" className="font-bold">{quiz ? "Antes de salvar:" : "Antes de publicar:"}</p>
+          <p id="quiz-problems-title" className="font-bold">
+            {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+          </p>
           <ul className="mt-1 text-sm font-medium">
             {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
               <li key={problem.message}>
@@ -341,7 +346,7 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
                   <span className="text-sm font-bold text-[var(--color-text-secondary)]">Opções de resposta</span>
                   {question.options.map((option, oIndex) => (
                     <div key={option.id} className="space-y-2">
-                      <div className="flex items-center gap-3 group">
+                      <div className="flex items-center gap-3">
                         {quizType === "TRIVIA" && (
                           <button id={fieldId("content", "questions", qIndex, "options", oIndex, "is_correct")} type="button" onClick={() => setCorrectOption(qIndex, oIndex)}
                             className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition ${
@@ -361,8 +366,8 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
                           className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
                           placeholder={`Opção ${oIndex + 1}`} />
                         {question.options.length > 2 && (
-                          <button type="button" onClick={() => removeOption(qIndex, oIndex)}
-                            className="text-[var(--color-text-muted)] hover:text-red-500 hover:bg-red-500/10 p-2 rounded-lg transition opacity-0 group-hover:opacity-100">
+                          <button type="button" onClick={() => removeOption(qIndex, oIndex)} aria-label={`Remover opção ${oIndex + 1}`}
+                            className="text-[var(--color-text-muted)] hover:text-red-500 hover:bg-red-500/10 p-2 rounded-lg transition">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
                           </button>
                         )}
