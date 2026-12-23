@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { RankingClimb } from "@funsona/shared";
 import { nameOf, RankRow } from "@/components/player/Player";
+import { missingXp } from "./RankingGlance";
 import Icon from "@/components/ui/Icon";
 
 const WINDOWS = { weekly: "da semana", monthly: "do mês", all_time: "geral" };
@@ -35,11 +36,11 @@ export function RankClimb({ climb, xpGained }: { climb: RankingClimb; xpGained: 
         <h2 id="subida" className="title scroll-mt-28 text-[clamp(2.6rem,7vw,4.2rem)]">{heading}</h2>
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">
           Ranking {WINDOWS[window]}, com os {xpGained} XP deste quiz.
-          {above && <> Faltam <strong className="text-[var(--color-text-primary)]">{(above.xp - around[mine].xp + 1).toLocaleString("pt-BR")} XP</strong> para passar {nameOf(above.player)}.</>}
+          {above && <> {missingXp(above.xp, around[mine].xp).verb} <strong className="text-[var(--color-text-primary)]">{missingXp(above.xp, around[mine].xp).amount}</strong> para passar {nameOf(above.player)}.</>}
         </p>
         <a href={`/leaderboard?window=${window}`} className="act -ml-3 mt-1">Ver o ranking completo<Icon name="next" className="h-4 w-4" /></a>
       </div>
-      <ol ref={list} className="grid gap-1.5">
+      <ol ref={list} className="grid grid-cols-1 gap-1.5">
         {around.map((entry, i) => (
           <li key={entry.player.handle} className={i === mine ? "climb-me" : i > mine ? "climb-passed" : ""}>
             <RankRow rank={entry.rank} xp={entry.xp} player={entry.player} mine={i === mine} />

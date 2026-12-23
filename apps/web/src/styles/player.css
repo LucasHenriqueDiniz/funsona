@@ -358,6 +358,16 @@ a.rank-row:hover {
 .dress-bar[data-open] {
   display: flex;
 }
+@media (width < 40rem) {
+  .dress .dress-slots {
+    width: 100%;
+  }
+  .dress .dress-slots > * {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+}
 /* A phone sees one place at a time, held under the header while the pieces roll below. */
 @media (width < 64rem) {
   .dress-mirror {
@@ -374,6 +384,7 @@ a.rank-row:hover {
   .dress-views > * {
     min-height: 2.75rem;
   }
+
   .dress-look {
     display: grid;
     height: 13rem;
@@ -417,7 +428,7 @@ a.rank-row:hover {
     position: sticky;
     top: 5rem;
   }
-  .dress-views {
+  .dress .dress-views {
     display: none;
   }
   .dress-look {
