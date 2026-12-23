@@ -122,10 +122,13 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
   const changes = Object.fromEntries(
     Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
   );
-  const missing = (CreateQuizSchema.safeParse(quizData).error?.issues ?? []).filter(
-    ({ path }) => !quiz || path[0] in changes
+  const invalid = CreateQuizSchema.safeParse(quizData).error?.issues ?? [];
+  const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);
+  // A quiz from before these rules opens with what to fix in it. That does not stop who only changes the rest.
+  const [openedBroken] = useState(quiz !== undefined && !contentLocked && invalid.some(({ path }) => path[0] === "content"));
+  const problems = invalid.filter(
+    (problem) => (openedBroken && problem.path[0] === "content") || (triedToPublish && missing.includes(problem))
   );
-  const problems = triedToPublish ? missing : [];
 
   function goToField(path: (string | number)[]) {
     const tab = path[1] === "outcomes" ? "results" : path[1] === "questions" ? "questions" : "basic";
@@ -193,7 +196,9 @@ export default function QuizEditor({ quiz, leavesListings = false }: QuizEditorP
       {problems.length > 0 && (
         <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title"
           className="p-4 sm:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-[var(--color-text-primary)] outline-none">
-          <p id="quiz-problems-title" className="font-bold">{quiz ? "Antes de salvar:" : "Antes de publicar:"}</p>
+          <p id="quiz-problems-title" className="font-bold">
+            {missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+          </p>
           <ul className="mt-1 text-sm font-medium">
             {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
               <li key={problem.message}>

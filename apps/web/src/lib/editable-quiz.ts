@@ -35,7 +35,7 @@ export function editableContent(
   type: QuizType,
   content: StoredQuizContent
 ): { questions: Question[]; outcomes: Outcome[] } | null {
-  if (type === "PERSONALITY" && hasPointOptions(content)) return null;
+  if (hasPointOptions(type, content)) return null;
 
   const { questions, outcomes } = content;
   const results = (outcomes ?? []).map(({ imageUrl, ...outcome }) => ({

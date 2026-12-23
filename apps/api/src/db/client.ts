@@ -885,17 +885,17 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", q.content"}
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all<{ type: QuizType; status: string; content?: string }>();
+    .all<{ type: QuizType; status: string; content?: string | null }>();
   if (publicView) return results;
 
   return results.map(({ content: stored, ...quiz }) => {
     const content = parseJson<StoredQuizContent>(stored, {});
     // The author cannot fix a question that the editor does not open.
-    const problems = hasPointOptions(content) ? [] : publishProblems({ ...quiz, content });
+    const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
     return { ...quiz, problems: problems.map(({ message }) => message) };
   });
 }

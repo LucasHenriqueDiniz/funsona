@@ -174,6 +174,8 @@ test("the author's own list says what to fix in a quiz published before this rul
     await old("TRIVIA", quiz("TRIVIA").content),
     // The editor does not open the questions of this one, so there is nothing to ask of the author.
     await old("PERSONALITY", points),
+    // A trivia quiz ignores those points, and the editor opens it.
+    await old("TRIVIA", points),
   ];
 
   type Created = { id: string; problems?: string[]; content?: unknown }[];
@@ -181,7 +183,13 @@ test("the author's own list says what to fix in a quiz published before this rul
     ((await (await api.request(path, { as })).json()) as { data: { created_quizzes: Created } }).data.created_quizzes;
 
   const own = await list("/api/users/me/activity", ana);
-  expect(ids.map((id) => own.find((q) => q.id === id)?.problems)).toEqual([["Pergunta 2: marque a resposta certa."], [], [], []]);
+  expect(ids.map((id) => own.find((q) => q.id === id)?.problems)).toEqual([
+    ["Pergunta 2: marque a resposta certa."],
+    [],
+    [],
+    [],
+    ["Pergunta 1: marque a resposta certa."],
+  ]);
   expect(own.every((q) => !("content" in q))).toBe(true);
   expect((await list(`/api/users/${ana.id}/activity`)).some((q) => "problems" in q || "content" in q)).toBe(false);
 });
