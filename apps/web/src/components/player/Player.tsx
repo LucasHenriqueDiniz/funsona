@@ -1,6 +1,6 @@
 import "@/styles/cosmetics.css";
 import "@/styles/player.css";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { COLOURS, colourOf, DEFAULT_OUTFIT, type CosmeticSlot, type PlayerLook } from "@funsona/shared";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
@@ -54,7 +54,8 @@ export function Banner({ id, image, mine }: { id: string; image?: string | null;
 }
 
 interface RankRowProps {
-  rank: ReactNode;
+  /** Null is the row shown for its looks, with a star in the place of the number. */
+  rank: number | string | null;
   xp?: number;
   player: PlayerLook;
   /** The row of who is looking. */
@@ -74,7 +75,7 @@ export function RankRow({ rank, xp, player, mine, tight, still, style }: RankRow
   return (
     <Tag href={href} className={`rank-row wakes ${banner === "cena" ? "" : "night"} ${mine ? "lively" : ""}`} data-tight={tight ? "" : undefined} data-mine={mine ? "" : undefined} data-place={typeof rank === "number" && rank <= 3 ? rank : undefined} style={style}>
       {banner !== "cena" && <Banner id={banner} mine={mineHue(player)} />}
-      <span className="rank-place title">{rank}</span>
+      <span className="rank-place title">{rank ?? <Icon name="star" className="mx-auto h-6 w-6" />}</span>
       <Face player={player} className="rank-face" />
       <span className="rank-who">
         <PlayerName player={player} />
