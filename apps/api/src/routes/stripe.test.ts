@@ -218,8 +218,8 @@ test("whoever already subscribes cannot open another checkout, even before the w
 test("a subscription under another customer of the same person counts too", async () => {
   subscription("canceled");
   await changed("deleted");
+  // From before this API kept the customer: only Stripe knows.
   stripe.subscriptions.push({ id: "sub_2", customer: "cus_other", status: "past_due", metadata: { user_id: ana.id } });
-  await changed("updated", "sub_2");
   expect((await checkout()).status).toBe(400);
 });
 

@@ -148,6 +148,7 @@ test("every subscription is cancelled, and a checkout left open is closed", asyn
 
 test("a subscription that only Stripe knows about is cancelled too", async () => {
   stripe.subscriptions.push({ id: "sub_old", customer: "cus_old", status: "active", metadata: { user_id: ana.id } });
+  await api.env.DB.prepare("UPDATE profiles SET stripe_customer_id = 'cus_new' WHERE id = ?").bind(ana.id).run();
   await subscribe(bia, "cus_3");
   expect((await remove(ana)).status).toBe(200);
   expect(stripe.subscriptions.map((s) => s.status)).toEqual(["canceled", "active"]);

@@ -1,29 +1,24 @@
 import type { Env } from "../index.js";
 import { deleteProfile, SEED_AUTHOR_ID, stripeCustomersOf } from "../db/client.js";
 import { deleteAuthorImages } from "./quiz-images.js";
-import { customerIdOf, getStripe, ifAtStripe, openSubscriptions } from "./subscriptions.js";
+import { customersOf, getStripe, ifAtStripe, openSubscriptions } from "./subscriptions.js";
 
 /** The seed account holds the editorial catalogue, and without an admin nobody moderates: neither is deleted. */
 export function canDeleteAccount(profile: { id: string; is_admin: boolean }) {
   return profile.id !== SEED_AUTHOR_ID && !profile.is_admin;
 }
 
-/** The customers of someone who subscribed before this API kept them: the checkout has always written the profile's id
- *  on the subscription. Nothing here says that this person pays, so when Stripe does not answer they can still leave. */
-async function customersOnlyAtStripe(env: Env["Bindings"], profileId: string): Promise<string[]> {
-  try {
-    const { data } = await getStripe(env).subscriptions.search({ query: `metadata['user_id']:'${profileId}'`, limit: 100 });
-    return data.map(customerIdOf);
-  } catch (err) {
-    console.error("account deletion: could not look for old subscriptions", err instanceof Error ? err.message : err);
-    return [];
-  }
-}
-
 /** Stops every charge of a person. */
 export async function cancelSubscriptions(env: Env["Bindings"], profileId: string) {
-  const known = await stripeCustomersOf(env, profileId);
-  const customers = known.length > 0 ? known : new Set(await customersOnlyAtStripe(env, profileId));
+  let customers: Set<string>;
+  try {
+    customers = await customersOf(env, getStripe(env), profileId);
+  } catch (err) {
+    if ((await stripeCustomersOf(env, profileId)).length > 0) throw err;
+    // Nothing here says that this person pays, so they can leave while Stripe does not answer.
+    console.error("account deletion: could not look for old subscriptions", err instanceof Error ? err.message : err);
+    return;
+  }
 
   for (const customer of customers) {
     const stripe = getStripe(env);

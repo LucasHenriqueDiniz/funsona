@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import type { Env } from "../index.js";
-import { saveSubscription } from "../db/client.js";
+import { saveSubscription, stripeCustomersOf } from "../db/client.js";
 import { secret } from "./env.js";
 
 export function getStripe(env: Env["Bindings"]) {
@@ -21,7 +21,7 @@ export async function ifAtStripe<T>(call: Promise<T>): Promise<T | null> {
   }
 }
 
-export const customerIdOf = ({ customer }: Stripe.Subscription) => (typeof customer === "string" ? customer : customer.id);
+const customerIdOf = ({ customer }: Stripe.Subscription) => (typeof customer === "string" ? customer : customer.id);
 
 const isoDate = (seconds: number | null) => (seconds ? new Date(seconds * 1000).toISOString() : null);
 
@@ -42,6 +42,14 @@ export async function syncSubscription(env: Env["Bindings"], stripe: Stripe, id:
     created_at: new Date(subscription.created * 1000).toISOString(),
     synced_at: syncedAt,
   });
+}
+
+/** Every Stripe customer a person has been. Asks Stripe too, for who subscribed before this API kept the customer: the
+ *  checkout has always written the profile's id on the subscription. */
+export async function customersOf(env: Env["Bindings"], stripe: Stripe, profileId: string): Promise<Set<string>> {
+  const known = await stripeCustomersOf(env, profileId);
+  const { data } = await stripe.subscriptions.search({ query: `metadata['user_id']:'${profileId}'`, limit: 100 });
+  return new Set([...known, ...data.map(customerIdOf)]);
 }
 
 /** The customer's subscriptions that still charge, or may start to. None when the customer was deleted at Stripe,

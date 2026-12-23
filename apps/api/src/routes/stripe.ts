@@ -3,8 +3,8 @@ import type Stripe from "stripe";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { secret, premiumOnSale } from "../lib/env.js";
-import { getStripe, ifAtStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
-import { getProfileById, stripeCustomersOf, updateProfile } from "../db/client.js";
+import { customersOf, getStripe, ifAtStripe, openSubscriptions, syncSubscription } from "../lib/subscriptions.js";
+import { getProfileById, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
 
@@ -75,7 +75,7 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
     // subscriptions: if it was just paid, the subscription it created is already on the list.
     const { data: [last] } = await stripe.checkout.sessions.list({ customer, limit: 1 });
     if (last?.status === "open") return c.json({ success: true, data: { url: last.url } });
-    for (const one of new Set([customer, ...(await stripeCustomersOf(c.env, userId))])) {
+    for (const one of await customersOf(c.env, stripe, userId)) {
       if ((await openSubscriptions(stripe, one)).length > 0) return alreadySubscribed();
     }
 
