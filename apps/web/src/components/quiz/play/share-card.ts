@@ -1,5 +1,5 @@
 import { coverHue, coverPicture, medalPicture } from "@/lib/picture";
-import { loadForCanvas, wrapText } from "@/lib/share-result";
+import { balanceText, loadForCanvas } from "@/lib/share-result";
 import type { QuizPayload, QuizResult } from "./quiz-content";
 
 /** The picture a friend gets: a film poster with the result in the title role. */
@@ -25,7 +25,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
 
     const emblem = await loadForCanvas(result.type === "outcome" && result.imageUrl ? medalPicture(result.imageUrl, 640) : null);
     if (emblem) {
-      const radius = 320;
+      const radius = 300;
       const [x, y] = [width / 2, margin + radius];
       canvas.save();
       canvas.beginPath();
@@ -44,13 +44,13 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     canvas.fillText("funsona.com", margin + 78, height - 76);
 
     const answer = (result.type === "score" ? `${result.value} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
-    let size = 270;
+    let size = 380;
     let lines: string[];
     do {
       size -= 10;
       canvas.font = `900 ${size}px "Sofia Sans Extra Condensed"`;
-      lines = wrapText(canvas, answer, width - margin * 2);
-    } while ((lines.length * size > 330 || lines.some((line) => canvas.measureText(line).width > width - margin * 2)) && size > 60);
+      lines = balanceText(canvas, answer, width - margin * 2);
+    } while ((lines.length * size > 370 || lines.some((line) => canvas.measureText(line).width > width - margin * 2)) && size > 60);
     canvas.fillStyle = "#ffffff";
     let baseline = height - 175 - (lines.length - 1) * size * 0.88;
     const top = baseline - size * 0.78;
@@ -61,7 +61,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
 
     canvas.font = '700 44px "Sofia Sans"';
     canvas.fillStyle = `oklch(0.88 0.12 ${hue})`;
-    const asked = wrapText(canvas, quiz.title, width - margin * 2).slice(0, 2);
+    const asked = balanceText(canvas, quiz.title, width - margin * 2).slice(0, 2);
     asked.forEach((line, i) => canvas.fillText(line, margin, top - 34 - (asked.length - 1 - i) * 52));
   };
 }

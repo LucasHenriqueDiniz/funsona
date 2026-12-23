@@ -44,6 +44,17 @@ export function wrapText(canvas: CanvasRenderingContext2D, text: string, width: 
   return line ? [...lines, line] : lines;
 }
 
+/** The same number of lines, as even as they can be: no word alone on the last one. */
+export function balanceText(canvas: CanvasRenderingContext2D, text: string, width: number): string[] {
+  let lines = wrapText(canvas, text, width);
+  for (let narrower = width - 20; narrower > width / 2; narrower -= 20) {
+    const next = wrapText(canvas, text, narrower);
+    if (next.length > lines.length || next.some((line) => canvas.measureText(line).width > narrower)) break;
+    lines = next;
+  }
+  return lines;
+}
+
 /** 1080 x 1350, the tallest picture Instagram and WhatsApp show whole in a chat or a feed. */
 export async function drawShareImage(
   draw: (canvas: CanvasRenderingContext2D, width: number, height: number) => Promise<void>,
