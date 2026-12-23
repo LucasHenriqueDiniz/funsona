@@ -157,7 +157,7 @@ const faqs = [
                   >
                     <!-- Background: cover image or gradient fallback -->
                     {quiz.cover_url ? (
-                      <img src={quiz.cover_url} alt={quiz.title} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} />
+                      <img src={quiz.cover_url} alt={quiz.title} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />
                     ) : (
                       <div class={`absolute inset-0 bg-gradient-to-br ${acc.gradient}`}></div>
                     )}

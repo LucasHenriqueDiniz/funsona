@@ -128,6 +128,7 @@ name them:
 | date | change |
 |---|---|
 | 2026-12-22 | `og:image` and the JSON-LD `image` point at the quiz's cover instead of a generated SVG that no network draws (#59). Head only: no visible text, title or layout |
+| 2026-12-23 | the Google Fonts stylesheet comes from a link in the head instead of an `@import` in the CSS (#87). Loads sooner; same fonts, no text or layout change |
 
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
