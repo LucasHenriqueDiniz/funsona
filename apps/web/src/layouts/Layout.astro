@@ -173,12 +173,15 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
 <style>
   .demo-link {
     position: fixed;
-    bottom: 0.5rem;
-    left: 0.5rem;
+    top: 50%;
+    right: 0;
     z-index: 60;
-    border-radius: 0.6rem;
+    border-radius: 0 0.5rem 0.5rem 0;
     background: #ffc24d;
-    padding: 0.35rem 0.7rem;
+    padding: 0.7rem 0.25rem;
+    rotate: 180deg;
+    translate: 0 -50%;
+    writing-mode: vertical-rl;
     color: #2a1a00;
     font-size: 0.85rem;
     font-weight: 700;

@@ -1,6 +1,6 @@
 import type { APIContext } from "astro";
 import { apiTransport } from "@/lib/api-transport";
-import { demoAnswer, demoPerson, demoUser } from "@/lib/demo";
+import { demoAnswer, demoPerson, demoUser, EXAMPLE_QUIZ } from "@/lib/demo";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
 
 // Server-side twin of lib/auth-fetch.ts, for .astro pages rendering on the
@@ -27,7 +27,7 @@ export async function apiFetchServer<T = unknown>(
     if (path === "/users/me/activity") {
       const { data } = await apiFetchServer<Record<string, unknown>[]>(context, "/quizzes?limit=8&sort=plays");
       const quizzes = (data ?? []).map((quiz) => ({ ...quiz, status: "PUBLISHED" }));
-      return { data: { created_quizzes: [{ ...quizzes[0], problems: ["A pergunta 3 precisa de uma resposta certa.", "Escreva o texto do resultado 2."] }, quizzes[1]], played_quizzes: quizzes.slice(2) } as T, error: null, meta: null, status: 200 };
+      return { data: { created_quizzes: [EXAMPLE_QUIZ, { ...quizzes[0], problems: ["A pergunta 3 precisa de uma resposta certa.", "Escreva o texto do resultado 2."] }], played_quizzes: quizzes.slice(1) } as T, error: null, meta: null, status: 200 };
     }
   }
   const base = path.startsWith("/media") ? PUBLIC_API_ORIGIN : PUBLIC_API_BASE_URL;

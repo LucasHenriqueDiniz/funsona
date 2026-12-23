@@ -38,7 +38,7 @@ export function demoUser(person: Person | null): UserProfile | null {
   if (!person || person === "fora") return null;
   const user = {
     entrou: BASE,
-    premium: { ...BASE, display_name: "Pessoa Premium", is_premium: true, xp: 740, level: 5 },
+    premium: { ...BASE, display_name: "Pessoa Premium", is_premium: true, xp: 980, level: 5 },
     nova: { ...BASE, display_name: "Conta Nova", bio: null, xp: 0, level: 1, is_admin: false },
   }[person];
   return user as unknown as UserProfile;
@@ -50,6 +50,40 @@ const ACHIEVEMENTS: [string, string, number, number | null][] = [
   ["first_quiz", "🎯", 10, 12], ["quizzes_10", "🔎", 50, 3], ["quizzes_50", "🎮", 200, null], ["quizzes_100", "👑", 500, null],
   ["xp_100", "⚡", 20, 6], ["xp_1000", "🚀", 100, null], ["streak_7", "🔥", 70, null],
 ];
+
+const options = (texts: [string, string][]) => texts.map(([text, outcome_key], i) => ({ id: `o${i}`, text, outcome_key }));
+/** A quiz in the format that the editor opens whole. The catalogue's own are older, and there it edits only the texts. */
+export const EXAMPLE_QUIZ = {
+  id: "quiz-exemplo",
+  slug: "quiz-de-exemplo",
+  author_id: BASE.id,
+  author: BASE,
+  ads_eligible: false,
+  status: "PUBLISHED",
+  language: "pt",
+  title: "Que hora do dia combina com você?",
+  description: "Um quiz inventado para mostrar a edição. Responda três perguntas e descubra a sua hora.",
+  cover_url: "https://api.funsona.com/media/quiz-images/editorial/qual-personagem-e-mais-parecido-com-voce/cover-c8591b82b9.webp",
+  type: "PERSONALITY",
+  tags: ["personality"],
+  intro_content: { context: "", what_youll_learn: "", how_scoring_works: "" },
+  likes_count: 3,
+  attempts_count: 12,
+  created_at: "2026-12-10T12:00:00.000Z",
+  updated_at: "2026-12-10T12:00:00.000Z",
+  content: {
+    questions: [
+      { id: "q1", text: "O despertador tocou. E agora?", options: options([["Já estava de pé", "manha"], ["Mais cinco minutos", "tarde"], ["Que despertador?", "noite"]]) },
+      { id: "q2", text: "Onde você rende mais?", options: options([["Na rua, com sol", "manha"], ["Numa mesa com café", "tarde"], ["No quarto, em silêncio", "noite"]]) },
+      { id: "q3", text: "Qual convite você aceita na hora?", options: options([["Café na padaria", "manha"], ["Cinema às quatro", "tarde"], ["Show que começa tarde", "noite"]]) },
+    ],
+    outcomes: [
+      { key: "manha", title: "Manhã", description: "Você resolve o dia antes do almoço e ainda sobra tempo." },
+      { key: "tarde", title: "Tarde", description: "Você engrena devagar e, quando engrena, ninguém para." },
+      { key: "noite", title: "Noite", description: "Suas melhores ideias chegam quando a casa já dormiu." },
+    ],
+  },
+};
 
 /** The made-up answer for a path, or undefined to ask the real API. */
 export function demoAnswer(path: string, person: Person | null): unknown {
@@ -66,6 +100,7 @@ export function demoAnswer(path: string, person: Person | null): unknown {
       earned: !empty && ago !== null, earned_at: empty || ago === null ? null : day(ago),
     }));
   }
+  if (path === "/quizzes/quiz-de-exemplo") return EXAMPLE_QUIZ;
   if (path === "/moderation/reports") {
     return [
       { id: "1", target_type: "comment", target_id: "c1", reason: "Ofensa", created_at: day(1), reporter: someone(1), target: { content: "Comentário de exemplo que alguém denunciou.", quiz_id: "q", hidden: false, deleted_at: null } },
