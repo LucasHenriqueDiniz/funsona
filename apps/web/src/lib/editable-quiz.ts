@@ -235,7 +235,8 @@ export function quizToSave(draft: Draft, quiz?: SavedQuiz): CreateQuiz {
     type: draft.type,
     status: "PUBLISHED",
     content: contentToSave(draft),
-    settings: { show_correct_answers: true, randomize_questions: false, ...(draft.theme && { theme: draft.theme }) },
+    // Null takes the look off. Without the key, the API leaves what the quiz has.
+    settings: { show_correct_answers: true, randomize_questions: false, theme: draft.theme },
     language: "pt",
     tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
   };

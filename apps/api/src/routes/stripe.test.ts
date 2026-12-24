@@ -511,7 +511,7 @@ test.each(["unpaid", "past_due"])("a subscription of the other business that is 
   expect(stripe.subscriptions[0].status).toBe(status);
 });
 
-test("the page and the card statement say FunSona, and the product is made only once", async () => {
+test("the page takes only cards, it and the card statement say FunSona, and the product is made only once", async () => {
   await checkout(ana, "month");
   await checkout(await api.createUser(), "year");
   expect(stripe.products).toEqual([expect.objectContaining({ id: "funsona_premium", statement_descriptor: "FUNSONA" })]);
@@ -519,6 +519,7 @@ test("the page and the card statement say FunSona, and the product is made only 
     expect(form).toMatchObject({
       "line_items[0][price_data][product]": "funsona_premium",
       "branding_settings[display_name]": "FunSona",
+      "payment_method_types[0]": "card",
       "subscription_data[billing_mode][type]": "classic",
     });
   }
@@ -526,7 +527,7 @@ test("the page and the card statement say FunSona, and the product is made only 
   subscription("active");
   await paid();
   await changeCard();
-  expect(stripe.sessions[0].form).toMatchObject({ mode: "setup", "branding_settings[display_name]": "FunSona" });
+  expect(stripe.sessions[0].form).toMatchObject({ mode: "setup", "branding_settings[display_name]": "FunSona", "payment_method_types[0]": "card" });
   expect(stripe.sessions[0].form).not.toHaveProperty("subscription_data[billing_mode][type]");
 });
 
