@@ -1,11 +1,11 @@
 ---
-status: blocked
+status: doing
 ---
 
 # Slice 01: publish the new visual, the ranking and the new kinds of quiz
 
-One merge, PR #91. **It waits for the owner's word on the day**: he approved the demonstration on 2026-12-23 and asked for
-this to be ready, not published. The Premium sale stays off (`PREMIUM_SALES = "off"`); opening it is
+One merge, PR #91. The owner approved the demonstration on 2026-12-23 and said to publish on 2026-12-24, as soon as the
+preparation passed. The Premium sale stays off (`PREMIUM_SALES = "off"`); opening it is
 [premium-launch.md](../../product/premium-launch.md).
 
 ## When
@@ -36,12 +36,13 @@ Compared on 2026-12-24, live against the preview, on the 84 addresses of the sit
 
 ## Before
 
-- [ ] The owner said yes, with the day.
-- [ ] `main` has nothing that the branch lacks, and CI is green on the merged head.
-- [ ] One commit with the day's date in `terms.astro`, `privacy.astro` and the pitch's table "Changes that reached every
+- [x] The owner said yes, with the day: 2026-12-24.
+- [x] `main` has nothing that the branch lacks, and CI is green on the merged head.
+- [x] One commit with the day's date in `terms.astro`, `privacy.astro` and the pitch's table "Changes that reached every
   quiz page after the write": *the whole visual (#91): layout, colours, type and header of every page; titles, headings,
   JSON-LD and quiz text unchanged*.
-- [ ] A new export and Time Travel bookmark, as the `d1-write` skill says. The ones of the rehearsal are old by then.
+- [x] A new export, restored and with the count of every table equal to production's, and a Time Travel bookmark
+  (`0000c0dc-00000000-0000514b-8d5329820e4a9f784f4a58067868816b`). 0008 and 0009 were applied to that copy too.
 
 ## In this order
 
