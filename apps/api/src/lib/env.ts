@@ -18,9 +18,11 @@ export function secret<K extends keyof Bindings>(env: Bindings, key: K): string 
 }
 
 /** Premium went off sale in December 2026: it charged R$ 19,90 a month for a profile badge, promised three
- *  things that do not exist, and could not be cancelled from the site. Turn `PREMIUM_SALES` on in
- *  wrangler.toml only when what the page promises is built and a subscriber can cancel alone. It opens the
- *  API only: /premium needs its price and button back, and section 6 of the terms its conditions. */
+ *  things that did not exist, and could not be cancelled from the site. `PREMIUM_SALES` in wrangler.toml puts it back on
+ *  sale, and only the owner turns it on. */
 export function premiumOnSale(env: Bindings): boolean {
   return env.PREMIUM_SALES === "on";
 }
+
+/** Whether the site shows the price and the button: it is on sale and there is a way to pay. */
+export const canBuyPremium = (env: Bindings) => premiumOnSale(env) && Boolean(secret(env, "STRIPE_SECRET_KEY"));

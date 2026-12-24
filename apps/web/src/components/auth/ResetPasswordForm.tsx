@@ -1,14 +1,7 @@
-import { useState, type ComponentProps } from "react";
+import { useState } from "react";
+import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
 import { afterLoginUrl } from "@/lib/after-login";
 import { clerkErrorCode, clerkErrorMessage, getClerk } from "@/lib/clerk-client";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
-
-const inputClass =
-  "w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15";
-const labelClass = "block text-sm font-semibold text-[var(--color-text-secondary)] mb-2";
-const buttonClass =
-  "w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50";
 
 /** "Esqueci minha senha", inside the login card: ask for the email, then take the code and the new password.
  *  It also gives a password to an account that came from Google and never had one. */
@@ -88,101 +81,39 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
     setLoading(false);
   }
 
-  const errorBox = error && (
-    <div role="alert" className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-      <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      {error}
-    </div>
-  );
-
-  const back = (
-    <p className="text-center text-sm">
-      <button type="button" onClick={onBack} className="font-bold text-brand-500 hover:text-brand-400 hover:underline">
-        Voltar para o login
-      </button>
-    </p>
-  );
+  const back = <button type="button" onClick={onBack} className="act -ml-3">Voltar para o login</button>;
 
   if (step === "email") {
     return (
-      <form onSubmit={handleEmail} className="space-y-5">
+      <form onSubmit={handleEmail} data-own-title className="auth-form">
         <div>
-          <h2 className="text-lg font-black text-[var(--color-text-primary)]">Trocar a senha</h2>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">Digite o email da sua conta e enviamos um código para criar uma senha nova.</p>
+          <h2 className="title text-[2.9rem]">Trocar a senha</h2>
+          <p className="mt-2 leading-snug text-[var(--color-text-secondary)]">Digite o email da sua conta e enviamos um código para criar uma senha nova.</p>
         </div>
-        <div>
-          <label htmlFor="reset-email" className={labelClass}>Email</label>
-          <input
-            id="reset-email"
-            type="email"
-            required
-            autoFocus
-            autoComplete="username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="seu@email.com"
-            className={inputClass}
-          />
-        </div>
-        {errorBox}
-        <button type="submit" disabled={loading} className={buttonClass}>
-          {loading ? "Enviando..." : "Enviar código"}
-        </button>
+        <Field id="reset-email" label="Email" type="email" required autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
+        <FormError>{error}</FormError>
+        <SubmitButton busy={loading} busyLabel="Enviando...">Enviar código</SubmitButton>
         {back}
       </form>
     );
   }
 
   return (
-    <form onSubmit={handleReset} className="space-y-5">
-      <div className="rounded-2xl border border-brand-500/25 bg-brand-500/10 px-4 py-3 text-sm text-[var(--color-text-secondary)]">
-        Se existe uma conta com o email <span className="font-bold text-[var(--color-text-primary)] [overflow-wrap:anywhere]">{email}</span>, o código chega em instantes.
+    <form onSubmit={handleReset} data-own-title className="auth-form">
+      <h2 className="title text-[2.9rem]">Trocar a senha</h2>
+      <FormNote><span>Se existe uma conta com o email <b className="[overflow-wrap:anywhere]">{email}</b>, o código chega em instantes.</span></FormNote>
+      <CodeField id="reset-code" label="Código de 6 dígitos" autoFocus minLength={6} value={code} onValue={setCode} />
+      <PasswordField id="reset-password" label="Senha nova" required autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mínimo 8 caracteres" />
+      <FormError>{error}</FormError>
+      <p role="status" className="text-center font-semibold empty:hidden">{notice}</p>
+      <SubmitButton busy={loading} busyLabel="Um instante...">Trocar a senha e entrar</SubmitButton>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        {back}
+        <span className="text-[var(--color-text-secondary)]">
+          Não chegou?{" "}
+          <button type="button" disabled={loading} onClick={sendCode} className="link min-h-11">Reenviar código</button>
+        </span>
       </div>
-      <div>
-        <label htmlFor="reset-code" className={labelClass}>Código de 6 dígitos</label>
-        <input
-          id="reset-code"
-          type="text"
-          required
-          autoFocus
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          minLength={6}
-          maxLength={6}
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          placeholder="000000"
-          className={`${inputClass} text-center text-2xl font-black tracking-[0.5em]`}
-        />
-      </div>
-      <div>
-        <label htmlFor="reset-password" className={labelClass}>Senha nova</label>
-        <input
-          id="reset-password"
-          type="password"
-          required
-          autoComplete="new-password"
-          minLength={8}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Mínimo 8 caracteres"
-          className={inputClass}
-        />
-      </div>
-      {errorBox}
-      <p role="status" className="text-center text-sm font-semibold text-[var(--color-text-secondary)] empty:hidden">{notice}</p>
-      <button type="submit" disabled={loading} className={buttonClass}>
-        {loading ? "Um instante..." : "Trocar a senha e entrar"}
-      </button>
-      <p className="text-center text-sm text-[var(--color-text-secondary)]">
-        Não chegou?{" "}
-        <button type="button" disabled={loading} onClick={sendCode} className="font-bold text-brand-500 hover:text-brand-400 hover:underline">
-          Reenviar código
-        </button>
-      </p>
-      {back}
     </form>
   );
 }

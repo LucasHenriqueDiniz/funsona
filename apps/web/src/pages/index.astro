@@ -1,50 +1,47 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import QuizCard from "@/components/QuizCard.astro";
+import Scene from "@/components/quiz/Scene.astro";
+import CategoryIcon from "@/components/ui/CategoryIcon";
+import Icon from "@/components/ui/Icon";
+import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
-import { publicCount } from "@/lib/public-count";
-import { getExploreCategory, quizMatchesCategory } from "@/lib/explore-categories";
+import { categoryIcon } from "@/lib/categories";
+import { coverHue, coverPicture } from "@/lib/picture";
+import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
+import { exploreCategories, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
-
-const allCategories = [
-  { name: "Personalidade", emoji: "✨", slug: "personality", ring: "ring-amber-300/40 dark:ring-amber-500/30", bg: "bg-amber-500/10 text-amber-700 dark:text-amber-300" },
-  { name: "Trivia", emoji: "🧠", slug: "trivia", ring: "ring-cyan-300/40 dark:ring-cyan-500/30", bg: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300" },
-  { name: "Amor", emoji: "💕", slug: "love", ring: "ring-rose-300/40 dark:ring-rose-500/30", bg: "bg-rose-500/10 text-rose-700 dark:text-rose-300" },
-  { name: "Games", emoji: "🎮", slug: "games", ring: "ring-emerald-300/40 dark:ring-emerald-500/30", bg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
-  { name: "Filmes", emoji: "🎬", slug: "movies", ring: "ring-sky-300/40 dark:ring-sky-500/30", bg: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
-  { name: "Musica", emoji: "🎵", slug: "music", ring: "ring-orange-300/40 dark:ring-orange-500/30", bg: "bg-orange-500/10 text-orange-700 dark:text-orange-300" },
-  { name: "TV", emoji: "📺", slug: "tv", ring: "ring-indigo-300/40 dark:ring-indigo-500/30", bg: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" },
-  { name: "Conhecimentos", emoji: "📚", slug: "knowledge", ring: "ring-lime-300/40 dark:ring-lime-500/30", bg: "bg-lime-500/10 text-lime-700 dark:text-lime-300" },
-];
 
 // All at once: the page waits for the slowest answer instead of for the sum of them.
 const [catalogue, { data: topQuizzes, meta: topMeta }, { data: trendingQuizzes }, { data: recentQuizzes }] = await Promise.all([
-  fetchAllPublishedQuizzes<any>(),
+  fetchAllPublishedQuizzes<ListedQuiz>(),
   apiFetch("/quizzes?limit=8&sort=likes"),
   apiFetch("/quizzes?limit=6&sort=plays&min_attempts=1"),
   apiFetch("/quizzes?limit=6"),
 ]);
 
-// Link only categories that hold a curated quiz: an empty one answers 404.
-const categories = allCategories.filter((cat) => {
-  const category = getExploreCategory(cat.slug);
-  return category && catalogue.some((quiz) => quizMatchesCategory(quiz, category));
-});
-
-// Accent colors per carousel slot — used for "Jogar" button + fallback gradient
-const CARD_ACCENTS = [
-  { bar: "bg-brand-500",   gradient: "from-brand-900 via-violet-900 to-slate-900",   emoji: "✨" },
-  { bar: "bg-sky-500",     gradient: "from-sky-900 via-cyan-900 to-slate-900",       emoji: "🧠" },
-  { bar: "bg-rose-500",    gradient: "from-rose-900 via-pink-900 to-slate-900",      emoji: "💫" },
-  { bar: "bg-emerald-500", gradient: "from-emerald-900 via-teal-900 to-slate-900",   emoji: "🎬" },
-  { bar: "bg-amber-500",   gradient: "from-amber-900 via-orange-900 to-slate-900",   emoji: "🎵" },
-];
+// Link only categories that hold a curated quiz: an empty one answers 404. Each one opens on the cover of a quiz of its
+// own that no other category shows, and the most specific categories choose first.
+const used = new Set<string>();
+const coverOf = new Map<string, string>();
+for (const category of [...exploreCategories].reverse()) {
+  const quizzes = catalogue.filter((quiz) => quizMatchesCategory(quiz, category));
+  const quiz = quizzes.find((candidate) => candidate.cover_url && !used.has(candidate.slug)) ?? quizzes[0];
+  if (!quiz?.cover_url) continue;
+  used.add(quiz.slug);
+  coverOf.set(category.slug, quiz.cover_url);
+}
+// Eight at most: the rest are one click away, in /explore.
+const categories = exploreCategories.filter(({ slug }) => coverOf.has(slug)).slice(0, 8);
 
 // No invented fallback: when the API fails, a section renders empty rather than
 // showing quizzes that do not exist (AGENTS.md rule 6).
-const heroQuizzes = (topQuizzes ?? []).slice(0, 5);
-const displayTrending = trendingQuizzes ?? [];
-const displayRecent = recentQuizzes ?? [];
+// The five with most likes. Likes are few and tie, so among the five the most played opens the page.
+const heroQuizzes: ListedQuiz[] = (topQuizzes ?? [])
+  .slice(0, 5)
+  .sort((a: ListedQuiz, b: ListedQuiz) => (b.attempts_count ?? 0) - (a.attempts_count ?? 0));
+const displayTrending: ListedQuiz[] = trendingQuizzes ?? [];
+const displayRecent: ListedQuiz[] = recentQuizzes ?? [];
 
 // Rounded down so the stat stays true as the catalog changes, and absent when
 // the API returned nothing. Never a hardcoded number: the old "+700" fallback
@@ -87,230 +84,115 @@ const faqs = [
 ];
 ---
 
-<Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais.">
-  <div class="relative isolate overflow-hidden pb-20">
-
-    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
-    <section class="mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-slate-900">
-        <!-- Vignette: indigo depth + a touch of the brand's cyan-accent glow -->
-        <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 90% 70% at 55% 0%,rgba(99,102,241,0.14) 0%,transparent 60%),radial-gradient(ellipse 55% 50% at 95% 100%,rgba(34,211,238,0.12) 0%,transparent 55%)"></div>
-
-        <div class="relative grid items-center gap-8 px-8 py-14 sm:px-12 sm:py-16 md:grid-cols-[1fr_1fr] md:gap-10">
-
-          <!-- Left: headline + CTAs -->
-          <div>
-            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
-              <div class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300"></div>
-              <span class="text-xs font-bold uppercase tracking-[0.18em] text-white/60">Plataforma de quizzes</span>
-            </div>
-
-            <h1 class="mb-5 font-black leading-[1.08] text-white" style="font-size:clamp(2.1rem,4vw,3rem)">
-              Quizzes para jogar,<br/>
-              <span class="bg-gradient-to-r from-cyan-300 via-brand-400 to-accent-400 bg-clip-text text-transparent">criar e compartilhar.</span>
-            </h1>
-
-            <p class="mb-8 max-w-sm text-base leading-relaxed text-slate-400">
-              Testes de personalidade sobre anime, games, filmes e o dia a dia. Rápidos, gratuitos e com resultado explicado.
-            </p>
-
-            <div class="flex flex-wrap gap-3">
-              <a href="/explore" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 via-brand-500 to-accent-500 px-6 py-3.5 font-extrabold text-white shadow-lg shadow-brand-500/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/40">
-                Explorar quizzes
-              </a>
-              <a href="/quiz/new" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-6 py-3.5 font-bold text-slate-200 backdrop-blur-sm transition hover:border-white/20 hover:bg-white/10">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                Criar quiz
-              </a>
-            </div>
-
-            <div class="mt-10 flex items-center gap-7 border-t border-slate-800 pt-8">
-              {quizzesStat && (
-                <>
-                  <div>
-                    <div class="text-xl font-black text-white">{quizzesStat}</div>
-                    <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Quizzes</div>
-                  </div>
-                  <div class="h-6 w-px bg-slate-800"></div>
-                </>
-              )}
-              <div>
-                <div class="text-xl font-black text-white">100%</div>
-                <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Grátis</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: carousel — cover image cards -->
-          <div id="hero-carousel" class="relative select-none">
-
-            <div class="relative overflow-hidden rounded-2xl shadow-2xl shadow-black/50" style="height:330px">
-              {heroQuizzes.map((quiz: any, i: number) => {
-                const acc = CARD_ACCENTS[i % CARD_ACCENTS.length];
-                const isHot = quiz.likes_count > 50 || quiz.attempts_count > 100;
-                return (
-                  <a
-                    href={`/quiz/${quiz.slug}`}
-                    class="carousel-slide group absolute inset-0 overflow-hidden transition-opacity duration-500 focus:outline-none"
-                    data-slide={i}
-                    style={i === 0 ? "opacity:1;z-index:1" : "opacity:0;z-index:0;pointer-events:none"}
-                    aria-hidden={i !== 0}
-                  >
-                    <!-- Background: cover image or gradient fallback -->
-                    {quiz.cover_url ? (
-                      <img src={quiz.cover_url} alt={quiz.title} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} />
-                    ) : (
-                      <div class={`absolute inset-0 bg-gradient-to-br ${acc.gradient}`}></div>
-                    )}
-
-                    <!-- Scrim: stronger at bottom for text readability -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"></div>
-
-                    <!-- Content -->
-                    <div class="relative flex h-full flex-col justify-between p-6">
-                      <!-- Top: type + HOT badges -->
-                      <div class="flex items-start justify-between gap-3">
-                        <div class="flex flex-wrap gap-2">
-                          <span class="rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-                            {quiz.type === "TRIVIA" ? "🧠 Trivia" : "✨ Personalidade"}
-                          </span>
-                          {isHot && (
-                            <span class="rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-black text-white shadow-md shadow-amber-500/40">🔥 HOT</span>
-                          )}
-                        </div>
-                        <span class="text-2xl leading-none drop-shadow-lg">{acc.emoji}</span>
-                      </div>
-
-                      <!-- Bottom: title + description + stats + CTA -->
-                      <div>
-                        <h2 class="mb-1.5 line-clamp-2 text-xl font-black leading-snug text-white drop-shadow">{quiz.title}</h2>
-                        {quiz.description && (
-                          <p class="mb-4 line-clamp-2 text-sm leading-relaxed text-white/65">{quiz.description}</p>
-                        )}
-                        <div class="flex items-center justify-between">
-                          <div class="flex items-center gap-3 text-xs font-semibold text-white/55">
-                            {publicCount(quiz.attempts_count) !== null && <span>▶ {quiz.attempts_count.toLocaleString("pt-BR")}</span>}
-                            {publicCount(quiz.likes_count) !== null && <span>♥ {quiz.likes_count.toLocaleString("pt-BR")}</span>}
-                          </div>
-                          <span class={`rounded-xl px-4 py-2 text-xs font-extrabold text-white shadow-lg transition-transform duration-300 group-hover:translate-x-1 ${acc.bar}`}>
-                            Jogar →
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-
-            <!-- Dots + arrows -->
-            <div class="mt-4 flex items-center justify-between px-1">
-              <button id="hero-prev" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-white/10 hover:text-white" aria-label="Anterior">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-
-              <div class="flex items-center gap-1.5" id="hero-dots">
-                {heroQuizzes.map((_: any, i: number) => (
-                  <button
-                    class={`carousel-dot h-2 rounded-full transition-all duration-300 ${i === 0 ? "w-6 bg-gradient-to-r from-cyan-300 to-accent-400" : "w-2 bg-white/25 hover:bg-white/40"}`}
-                    data-dot={i}
-                    aria-label={`Quiz ${i + 1}`}
-                  ></button>
-                ))}
-              </div>
-
-              <button id="hero-next" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-white/10 hover:text-white" aria-label="Próximo">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
+<Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene>
+  <!-- A quiz fills the screen. The others wait in the strip. -->
+  <section id="stage" class="night relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
+    {heroQuizzes.map((quiz, i) => (
+      <article class="stage-slide night tinted" data-slide={i} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
+        <Scene cover={quiz.cover_url} eager={i === 0} />
+        <div class="stage-slide-shade"></div>
+        <div class="stage-words">
+          <h2 class="title text-[clamp(3.1rem,min(15vw,9.6svh),4rem)] lg:text-[clamp(4.2rem,min(8vw,14svh),8rem)]">
+            <a href={`/quiz/${quiz.slug}`}>{quiz.title}</a>
+          </h2>
+          <p class="facts mt-3 font-semibold text-[var(--tint-strong)]">{[cardFacts(quiz).category.name, ...cardFacts(quiz).facts].map((fact) => <span>{fact}</span>)}</p>
+          {quiz.description && <p class="mt-2 line-clamp-2 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{quiz.description}</p>}
+          <a href={`/quiz/${quiz.slug}`} class="btn btn-play mt-5 px-8 text-xl max-sm:w-full"><Icon name="play" className="h-6 w-6" />Jogar</a>
         </div>
-      </div>
-    </section>
+      </article>
+    ))}
 
-    <!-- ══════════════════════════════ CATEGORIES ══════════════════════════════ -->
-    <section class="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 flex items-end justify-between">
-        <div>
-          <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)] sm:text-3xl">Escolha seu mood</h2>
-          <p class="mt-1 text-sm text-[var(--color-text-muted)]">Temos quizzes para todos os gostos</p>
-        </div>
-        <a href="/explore" class="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-brand-500 transition hover:bg-brand-500/10 hover:text-brand-600 sm:inline-flex">
-          Ver todas
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+    <div class="absolute inset-x-0 top-[4.75rem] z-10 px-4 sm:px-6 lg:top-24 lg:px-10">
+      <h1 class="max-w-[22rem] font-sans text-xl font-bold leading-tight lg:max-w-none lg:text-2xl" style="font-family:var(--font-sans)">Quizzes para jogar, criar e compartilhar.</h1>
+    </div>
+
+    {heroQuizzes.length > 1 && (
+      <div class="stage-strip no-bar">
+        <button id="hero-prev" type="button" class="stage-arrow" aria-label="Anterior"><Icon name="back" className="h-6 w-6" /></button>
+        {heroQuizzes.map((quiz, i) => (
+          <button type="button" class="stage-thumb" data-dot={i} aria-label={`Quiz ${i + 1}: ${quiz.title}`} aria-current={i === 0 ? "true" : undefined}>
+            {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" fetchpriority="low" loading="lazy" decoding="async" />}
+            <span></span>
+          </button>
+        ))}
+        <button id="hero-next" type="button" class="stage-arrow" aria-label="Próximo"><Icon name="next" className="h-6 w-6" /></button>
       </div>
-      <div class="grid grid-cols-4 gap-3 lg:grid-cols-8">
-        {categories.map((cat) => (
-          <a href={`/explore/${cat.slug}`} class={`group flex flex-col items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-4 ring-1 ${cat.ring} transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-lg`}>
-            <div class={`flex h-14 w-14 items-center justify-center rounded-2xl text-2xl transition-transform duration-300 group-hover:scale-110 ${cat.bg}`}>{cat.emoji}</div>
-            <span class="text-center text-xs font-bold leading-tight text-[var(--color-text-primary)]">{cat.name}</span>
+    )}
+  </section>
+
+  <section class="grid items-end gap-x-12 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-16">
+    <p class="max-w-3xl text-[1.35rem] font-medium leading-snug lg:text-[1.75rem]">
+      Testes de personalidade sobre anime, games, filmes e o dia a dia. Rápidos, gratuitos e com resultado explicado.
+      {quizzesStat && <span class="text-[var(--color-text-muted)]">{quizzesStat} quizzes, todos grátis.</span>}
+    </p>
+    <div class="grid grid-cols-2 gap-2.5 sm:flex">
+      <a href="/explore" class="btn btn-play px-3 sm:px-6">Explorar quizzes</a>
+      <a href="/quiz/new" class="btn btn-quiet px-3 sm:px-6"><Icon name="plus" className="h-5 w-5" />Criar quiz</a>
+    </div>
+  </section>
+
+  <div class="strip-room px-4 pt-6 sm:px-6"><RankingStrip client:media="(width < 75rem)" /></div>
+
+  <section class="mt-16 lg:mt-24">
+    <div class="section-head px-4 sm:px-6 lg:px-10">
+      <div><h2 class="title">Escolha seu mood</h2><p>Temos quizzes para todos os gostos</p></div>
+      <a href="/explore">Ver todas</a>
+    </div>
+    <ul class="moods no-bar">
+      {categories.map((category) => (
+        <li class="night tinted" style={`--hue:${coverHue(coverOf.get(category.slug))}`}>
+          <a href={`/explore/${category.slug}`}>
+            <img src={coverPicture(coverOf.get(category.slug)!, 640)} alt="" loading="lazy" decoding="async" />
+            <span class="mood-name"><CategoryIcon d={categoryIcon(category)} className="mood-icon" /><span class="title">{category.name}</span></span>
           </a>
-        ))}
-      </div>
-    </section>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <!-- ══════════════════════════════ TRENDING ══════════════════════════════ -->
-    <section class="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-7 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-red-500 text-xl shadow-lg shadow-orange-500/30">🔥</div>
-          <div>
-            <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">Em alta</h2>
-            <p class="text-xs font-medium text-[var(--color-text-muted)]">Os mais jogados agora</p>
+  <div class="beside">
+    <div class="min-w-0">
+      {displayTrending.length > 0 && (
+        <section class="mt-16 lg:mt-24">
+          <div class="section-head px-4 sm:px-6 lg:px-10">
+            <div><h2 class="title">Em alta</h2><p>Os mais jogados agora</p></div>
+            <a href="/explore?sort=plays">Ver todos</a>
           </div>
-        </div>
-        <a href="/explore?sort=plays" class="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-brand-500 transition hover:bg-brand-500/10 hover:text-brand-600 sm:inline-flex">
-          Ver todos
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {displayTrending.map((quiz: any) => <QuizCard {...quiz} />)}
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════ RECENT ══════════════════════════════ -->
-    <section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-7 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-xl shadow-lg shadow-brand-500/30">✨</div>
-          <div>
-            <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)]">Lançamentos</h2>
-            <p class="text-xs font-medium text-[var(--color-text-muted)]">Fresquinhos do forno</p>
+          <div class="shelf no-bar">
+            {displayTrending.map((quiz) => <QuizCard quiz={quiz} style="--shape:3/4.4" />)}
           </div>
-        </div>
-        <a href="/explore" class="hidden items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-brand-500 transition hover:bg-brand-500/10 hover:text-brand-600 sm:inline-flex">
-          Ver todos
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {displayRecent.map((quiz: any) => <QuizCard {...quiz} />)}
-      </div>
-    </section>
+        </section>
+      )}
 
-    <!-- ══════════════════════════════ FAQ ══════════════════════════════ -->
-    <section class="mx-auto mt-16 max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 text-center">
-        <h2 class="text-2xl font-extrabold text-[var(--color-text-primary)] sm:text-3xl">Perguntas frequentes</h2>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tudo o que você precisa saber sobre o FunSona</p>
-      </div>
-      <div class="space-y-3">
-        {faqs.map((faq) => (
-          <details class="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-5 open:pb-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[var(--color-text-primary)]">
-              {faq.question}
-              <svg class="h-5 w-5 flex-shrink-0 text-[var(--color-text-muted)] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
+      {displayRecent.length > 0 && (
+        <section class="mt-16 px-4 sm:px-6 lg:mt-24 lg:px-10">
+          <div class="section-head">
+            <div><h2 class="title">Lançamentos</h2><p>Fresquinhos do forno</p></div>
+            <a href="/explore">Ver todos</a>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11;--title-share:9" />)}
+          </div>
+        </section>
+      )}
+    </div>
+    <aside class="rail mt-16 lg:mt-24"><RankingRail client:media="(width >= 75rem)" /></aside>
+  </div>
+
+  <section class="mt-20 grid gap-x-16 gap-y-5 px-4 sm:px-6 lg:mt-28 lg:grid-cols-[1fr_1.6fr] lg:px-10">
+    <div>
+      <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">Perguntas frequentes</h2>
+      <p class="mt-2 text-lg text-[var(--color-text-muted)]">Tudo o que você precisa saber sobre o FunSona</p>
+    </div>
+    <div>
+      {faqs.map((faq) => (
+        <details class="fold">
+          <summary>{faq.question}<Icon name="down" className="h-5 w-5" /></summary>
+          <div class="fold-body"><p>{faq.answer}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -325,101 +207,326 @@ const faqs = [
       })),
     })} />
 
-    <!-- ══════════════════════════════ CTA ══════════════════════════════ -->
-    <section class="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-[#13112a] px-8 py-14 sm:px-12 sm:py-16">
-        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 70% at 90% 20%,rgba(168,85,247,0.22) 0%,transparent 55%),radial-gradient(ellipse 50% 60% at 5% 80%,rgba(34,211,238,0.12) 0%,transparent 55%)"></div>
-        <div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:40px 40px"></div>
-
-        <div class="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-xl">
-            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/8 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
-              <svg class="h-3.5 w-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              Publicação instantânea
-            </div>
-            <h2 class="mb-4 text-3xl font-black leading-tight text-white sm:text-4xl">Crie um quiz memorável<br/>ainda hoje.</h2>
-            <p class="text-base leading-relaxed text-white/60">Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.</p>
-            <div class="mt-6 flex flex-wrap gap-4">
-              {["Sem cadastro pra jogar", "Compartilhe em 1 clique", "Analytics grátis"].map((feat) => (
-                <div class="flex items-center gap-1.5 text-sm text-white/55">
-                  <svg class="h-4 w-4 flex-shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                  {feat}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div class="flex flex-col gap-3 sm:min-w-[230px]">
-            <a href="/quiz/new" class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-7 py-4 font-extrabold text-brand-800 shadow-xl shadow-white/10 transition hover:-translate-y-0.5 hover:bg-brand-50">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-              Criar quiz agora
-            </a>
-            <a href="/explore" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/18 bg-white/8 px-7 py-4 font-bold text-white backdrop-blur-sm transition hover:bg-white/15">
-              Ver quizzes em alta
-            </a>
-          </div>
-        </div>
+  <!-- The author's side: a stage with nobody on it yet. -->
+  <section class="px-4 pb-16 pt-20 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
+    <div class="grid items-end gap-x-12 gap-y-7 overflow-hidden rounded-[1.75rem] bg-[var(--tint)] p-6 text-[var(--tint-ink)] sm:p-10 lg:grid-cols-[1fr_auto] lg:p-14">
+      <div>
+        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">Crie um quiz memorável ainda hoje.</h2>
+        <p class="mt-5 max-w-xl text-lg font-medium leading-snug lg:text-xl">Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.</p>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 font-semibold">
+          {["Publicação instantânea", "Sem cadastro pra jogar", "Compartilhe em 1 clique", "Veja quantas pessoas jogaram"].map((feature) => (
+            <li class="flex items-center gap-2"><Icon name="check" className="h-5 w-5" />{feature}</li>
+          ))}
+        </ul>
       </div>
-    </section>
-
-  </div>
+      <div class="flex flex-col gap-2.5">
+        <a href="/quiz/new" class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="plus" className="h-5 w-5" />Criar quiz agora</a>
+        <a href="/explore" class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]">Ver quizzes em alta</a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
+<style>
+  .stage-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+  .stage-slide:not([data-on], [data-near]) {
+    display: none;
+  }
+  .stage-slide[data-on] {
+    z-index: 1;
+    opacity: 1;
+  }
+  .stage-slide-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.88) 34%, oklch(0.155 0.035 var(--hue) / 0.5) 62%, transparent 85%),
+      linear-gradient(to bottom, oklch(0.155 0.035 var(--hue) / 0.75), transparent 26%),
+      linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.6), transparent 60%);
+  }
+  .stage-words {
+    position: absolute;
+    inset: auto 0 6.75rem;
+    padding-inline: 1rem;
+  }
+  .stage-words h2 {
+    max-width: 14ch;
+  }
+  @media (width >= 40rem) {
+    .stage-words {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .stage-words {
+      right: 27rem;
+      bottom: 3rem;
+      padding-left: 2.5rem;
+    }
+    .stage-words h2 {
+      max-width: 18ch;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-slide .stage-words {
+      transform: translateY(1.5rem);
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .stage-slide[data-on] .stage-words {
+      transform: none;
+    }
+  }
+
+  .stage-strip {
+    position: absolute;
+    inset: auto 0 1.25rem;
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+  .stage-arrow {
+    display: grid;
+    width: 2.75rem;
+    place-items: center;
+    border-radius: 0.8rem;
+  }
+  .stage-arrow:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+  .stage-thumb {
+    position: relative;
+    height: 4.25rem;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    opacity: 0.6;
+    transition: opacity 0.2s, flex-grow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .stage-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stage-thumb:hover {
+    opacity: 1;
+  }
+  .stage-thumb[aria-current] {
+    flex-grow: 1.7;
+    opacity: 1;
+  }
+  .stage-thumb span {
+    position: absolute;
+    inset: auto 0.5rem 0.5rem;
+    height: 0.25rem;
+    border-radius: 1rem;
+    background: white;
+    opacity: 0;
+    transform-origin: left;
+  }
+  .stage-thumb[aria-current] span {
+    opacity: 1;
+  }
+  [data-playing] .stage-thumb[aria-current] span {
+    animation: strip-fill 7s linear both;
+  }
+  @keyframes strip-fill {
+    from {
+      scale: 0 1;
+    }
+  }
+  @media (width < 64rem) {
+    .stage-arrow {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .stage-strip {
+      left: auto;
+      right: 2.5rem;
+      bottom: 3rem;
+      width: 25rem;
+      padding: 0;
+    }
+  }
+
+  .moods {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+  }
+  .moods li {
+    flex: 0 0 9.5rem;
+    scroll-snap-align: start;
+  }
+  .moods a {
+    position: relative;
+    display: flex;
+    height: 14rem;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    padding: 0.9rem 1rem;
+    font-size: 2.3rem;
+    isolation: isolate;
+  }
+  .moods a::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 25%, oklch(0.15 0.05 var(--hue) / 0.92));
+    content: "";
+  }
+  .mood-name {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .moods :global(.mood-icon) {
+    width: 0.85em;
+    height: 0.85em;
+    color: var(--tint);
+  }
+  .moods img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (width >= 64rem) {
+    .moods {
+      padding-inline: 2.5rem;
+    }
+    .moods li {
+      flex: 1 0 10.5rem;
+      transition: flex-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .moods li:hover,
+    .moods li:focus-within {
+      flex-grow: 1.9;
+    }
+    .moods a {
+      height: 25rem;
+      padding: 1.4rem 1.6rem;
+      font-size: clamp(2.6rem, 4vw, 4rem);
+    }
+  }
+
+  .shelf {
+    display: grid;
+    grid-auto-columns: 62%;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+  }
+  .shelf > :global(*) {
+    scroll-snap-align: start;
+  }
+  @media (width >= 40rem) {
+    .shelf {
+      grid-auto-columns: 30%;
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .shelf {
+      grid-auto-columns: calc((100% - 4rem) / 4.6);
+      gap: 1rem;
+      padding-inline: 2.5rem;
+      scroll-padding-inline: 2.5rem;
+    }
+  }
+</style>
+
 <script>
-(function () {
-  const carousel = document.getElementById("hero-carousel");
-  if (!carousel) return;
+  // The same 7 s as strip-fill in the style.
+  const SHOW_MS = 7000;
 
-  const slides = Array.from(carousel.querySelectorAll<HTMLElement>(".carousel-slide"));
-  const dots = Array.from(carousel.querySelectorAll<HTMLElement>(".carousel-dot"));
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
+  document.addEventListener("astro:page-load", () => {
+    const stage = document.getElementById("stage");
+    if (!stage) return;
+    const slides = [...stage.querySelectorAll<HTMLElement>(".stage-slide")];
+    const thumbs = [...stage.querySelectorAll<HTMLElement>(".stage-thumb")];
+    if (slides.length < 2) return;
 
-  if (!slides.length) return;
+    let current = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-  let current = 0;
-  let timer: ReturnType<typeof setInterval>;
+    // The pictures of a slide load only when its turn is close: a hidden slide has no size, and a lazy picture without
+    // size does not load.
+    const near = (index: number) => slides[(index + slides.length) % slides.length].setAttribute("data-near", "");
+    let warm: ReturnType<typeof setTimeout> | undefined;
+    const warmNext = () => {
+      clearTimeout(warm);
+      warm = setTimeout(() => near(current + 1), 2500);
+    };
+    const show = (index: number) => {
+      near(current);
+      near(index);
+      current = (index + slides.length) % slides.length;
+      // It has to be on the page before it can fade in.
+      void slides[current].offsetWidth;
+      warmNext();
+      slides.forEach((slide, i) => {
+        slide.toggleAttribute("data-on", i === current);
+        slide.inert = i !== current;
+      });
+      thumbs.forEach((thumb, i) => (i === current ? thumb.setAttribute("aria-current", "true") : thumb.removeAttribute("aria-current")));
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      stage.removeAttribute("data-playing");
+    };
+    // It moves by itself until somebody chooses, and never for people who asked for less motion.
+    const wait = () => {
+      stop();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stage.setAttribute("data-playing", "");
+      timer = setTimeout(() => {
+        if (!stage.isConnected) return;
+        show(current + 1);
+        wait();
+      }, SHOW_MS);
+    };
+    let chosen = false;
+    const choose = (index: number) => {
+      chosen = true;
+      stop();
+      show(index);
+    };
+    const resume = () => {
+      if (!chosen) wait();
+    };
 
-  function goTo(index: number) {
-    const prev = current;
-    current = (index + slides.length) % slides.length;
+    thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => choose(i)));
+    document.getElementById("hero-prev")?.addEventListener("click", () => choose(current - 1));
+    document.getElementById("hero-next")?.addEventListener("click", () => choose(current + 1));
+    stage.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && stop());
+    stage.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && resume());
+    stage.addEventListener("focusin", stop);
+    stage.addEventListener("focusout", resume);
 
-    slides[prev].style.opacity = "0";
-    slides[prev].style.zIndex = "0";
-    slides[prev].style.pointerEvents = "none";
-    slides[prev].setAttribute("aria-hidden", "true");
-
-    slides[current].style.opacity = "1";
-    slides[current].style.zIndex = "1";
-    slides[current].style.pointerEvents = "auto";
-    slides[current].setAttribute("aria-hidden", "false");
-
-    dots.forEach((d, i) => {
-      if (i === current) {
-        d.classList.add("w-6", "bg-gradient-to-r", "from-cyan-300", "to-accent-400");
-        d.classList.remove("w-2", "bg-white/25", "hover:bg-white/40");
-      } else {
-        d.classList.remove("w-6", "bg-gradient-to-r", "from-cyan-300", "to-accent-400");
-        d.classList.add("w-2", "bg-white/25", "hover:bg-white/40");
-      }
+    // A swipe on a phone changes the quiz.
+    let from = 0;
+    stage.addEventListener("touchstart", (event) => (from = event.changedTouches[0].clientX), { passive: true });
+    stage.addEventListener("touchend", (event) => {
+      const moved = event.changedTouches[0].clientX - from;
+      if (Math.abs(moved) > 45) choose(current + (moved < 0 ? 1 : -1));
     });
-  }
-
-  function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => goTo(current + 1), 4500);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => { goTo(i); startTimer(); });
+    wait();
+    warmNext();
   });
-
-  prevBtn?.addEventListener("click", () => { goTo(current - 1); startTimer(); });
-  nextBtn?.addEventListener("click", () => { goTo(current + 1); startTimer(); });
-
-  // Pause on hover
-  carousel.addEventListener("mouseenter", () => clearInterval(timer));
-  carousel.addEventListener("mouseleave", startTimer);
-
-  startTimer();
-})();
 </script>

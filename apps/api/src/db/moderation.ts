@@ -1,0 +1,280 @@
+import type { ReportReason } from "@funsona/shared";
+import type { Env } from "../index.js";
+import { getDb } from "./client.js";
+
+// Reports, what moderation does about them, the keys of its agents and the messages of the contact form.
+
+type Bindings = Env["Bindings"];
+export type TargetType = "comment" | "quiz";
+export type ModerationAction = "hide" | "restore" | "dismiss";
+/** Who acts: an admin, or an agent with a key. */
+export type Moderator = { adminId: string } | { keyId: string };
+
+const now = () => new Date().toISOString();
+
+// ─── Reports ────────────────────────────────────────────────────────────────
+
+type Reporter = { profileId: string } | { visitorKey: string };
+
+/** One open report per person and content: a second one changes nothing. */
+export async function createReport(env: Bindings, target: { type: TargetType; id: string }, reporter: Reporter, reason: ReportReason | null, details: string | null) {
+  await getDb(env)
+    .prepare(
+      `INSERT INTO content_reports (id, target_type, target_id, reporter_id, visitor_key, reason, details, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING`
+    )
+    .bind(
+      crypto.randomUUID(), target.type, target.id,
+      "profileId" in reporter ? reporter.profileId : null,
+      "visitorKey" in reporter ? reporter.visitorKey : null,
+      reason, details, now()
+    )
+    .run();
+}
+
+/** Closes the reports of content that its owner, or an admin, deleted. */
+export async function closeReportsOfDeleted(env: Bindings, type: TargetType, id: string) {
+  await getDb(env)
+    .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = 'deleted', visitor_key = NULL WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
+    .bind(now(), type, id)
+    .run();
+}
+
+export type QueueItem = {
+  target_type: TargetType;
+  target_id: string;
+  /** The comment, or the title and the description of the quiz. Null when it is gone. */
+  content: string | null;
+  hidden: boolean;
+  /** A quiz of the catalogue, which only an admin takes down. */
+  catalogue: boolean;
+  quiz: { slug: string; title: string } | null;
+  reports: { id: string; reason: string | null; details: string | null; created_at: string; signed_in: boolean }[];
+};
+
+/** What waits for a decision, the most reported first. Nobody is named: not who reported, not who wrote. */
+export async function moderationQueue(env: Bindings, limit: number): Promise<QueueItem[]> {
+  const { results } = await getDb(env)
+    .prepare(
+      `SELECT r.target_type, r.target_id,
+              CASE r.target_type WHEN 'comment' THEN c.content ELSE q.title || COALESCE(char(10) || q.description, '') END AS content,
+              CASE r.target_type WHEN 'comment' THEN c.hidden ELSE q.status = 'ARCHIVED' END AS hidden,
+              r.target_type = 'quiz' AND COALESCE(q.ads_eligible, 0) AS catalogue,
+              q.slug, q.title,
+              json_group_array(json_object('id', r.id, 'reason', r.reason, 'details', r.details, 'created_at', r.created_at, 'signed_in', r.reporter_id IS NOT NULL)) AS reports
+       FROM content_reports r
+       LEFT JOIN quiz_comments c ON r.target_type = 'comment' AND c.id = r.target_id
+       LEFT JOIN quizzes q ON q.id = CASE r.target_type WHEN 'comment' THEN c.quiz_id ELSE r.target_id END
+       WHERE r.resolved_at IS NULL
+       GROUP BY r.target_type, r.target_id
+       ORDER BY count(*) DESC, min(r.created_at)
+       LIMIT ?`
+    )
+    .bind(limit)
+    .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; slug: string | null; title: string | null; reports: string }>();
+  return results.map(({ slug, title, reports, hidden, catalogue, ...item }) => ({
+    ...item,
+    hidden: Boolean(hidden),
+    catalogue: Boolean(catalogue),
+    quiz: slug && title ? { slug, title } : null,
+    reports: (JSON.parse(reports) as (Omit<QueueItem["reports"][number], "signed_in"> & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
+  }));
+}
+
+// ─── Actions ────────────────────────────────────────────────────────────────
+
+/** How the content is. A quiz its author took back is not hidden: they can publish it again. */
+const STATES = ["public", "hidden", "draft"] as const;
+type State = (typeof STATES)[number];
+const QUIZ_STATUS = { public: "PUBLISHED", hidden: "ARCHIVED", draft: "DRAFT" };
+type Target = { state: State; catalogue: boolean };
+
+export async function moderationTarget(env: Bindings, type: TargetType, id: string): Promise<Target | null> {
+  const row = await getDb(env)
+    .prepare(
+      type === "comment"
+        ? "SELECT CASE WHEN hidden THEN 'hidden' ELSE 'public' END AS state, 0 AS catalogue FROM quiz_comments WHERE id = ? AND deleted_at IS NULL"
+        : "SELECT CASE status WHEN 'PUBLISHED' THEN 'public' WHEN 'ARCHIVED' THEN 'hidden' ELSE 'draft' END AS state, ads_eligible AS catalogue FROM quizzes WHERE id = ?"
+    )
+    .bind(id)
+    .first<{ state: State; catalogue: number }>();
+  return row && { state: row.state, catalogue: Boolean(row.catalogue) };
+}
+
+/** Only what is hidden comes back: a draft is up to its author. */
+const setState = (db: D1Database, type: TargetType, id: string, state: State) =>
+  type === "comment"
+    ? db.prepare("UPDATE quiz_comments SET hidden = ? WHERE id = ?").bind(state === "hidden" ? 1 : 0, id)
+    : db.prepare("UPDATE quizzes SET status = ?1, updated_at = ?2 WHERE id = ?3 AND (?1 = 'ARCHIVED' OR status = 'ARCHIVED')").bind(QUIZ_STATUS[state], now(), id);
+
+interface Decision {
+  action: ModerationAction;
+  type: TargetType;
+  id: string;
+  note?: string | null;
+  /** The reports that were read. Hiding closes every open one; dismissing closes only these, so that one nobody has seen
+   *  stays in the queue. */
+  reportIds: string[];
+}
+
+/** Does it and writes it down, together. Returns the id that undoes it. */
+export async function moderate(env: Bindings, who: Moderator, before: Target, { action, type, id, note, reportIds }: Decision): Promise<string> {
+  const db = getDb(env);
+  const actionId = crypto.randomUUID();
+  const at = now();
+  const { results: open } = await db
+    .prepare("SELECT id FROM content_reports WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
+    .bind(type, id)
+    .all<{ id: string }>();
+  const closes = action === "restore" ? [] : open.map((report) => report.id).filter((one) => action === "hide" || reportIds.includes(one));
+
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO moderation_actions (id, key_id, admin_id, action, target_type, target_id, note, was_hidden, report_ids, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(actionId, "keyId" in who ? who.keyId : null, "adminId" in who ? who.adminId : null, action, type, id, note ?? null, STATES.indexOf(before.state), JSON.stringify(closes), at),
+    ...(action === "dismiss" ? [] : [setState(db, type, id, action === "hide" ? "hidden" : "public")]),
+    db
+      .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = ?, visitor_key = NULL WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NULL")
+      .bind(at, action === "hide" ? "hidden" : "dismissed", JSON.stringify(closes)),
+  ]);
+  return actionId;
+}
+
+export type LoggedAction = {
+  id: string;
+  /** The name of the agent's key, or null when an admin did it. */
+  agent: string | null;
+  action: ModerationAction;
+  target_type: TargetType;
+  target_id: string;
+  content: string | null;
+  note: string | null;
+  created_at: string;
+  undone_at: string | null;
+};
+
+export async function moderationLog(env: Bindings, limit: number, keyId?: string): Promise<LoggedAction[]> {
+  const { results } = await getDb(env)
+    .prepare(
+      `SELECT a.id, k.name AS agent, a.action, a.target_type, a.target_id, a.note, a.created_at, a.undone_at,
+              CASE a.target_type WHEN 'comment' THEN c.content ELSE q.title END AS content
+       FROM moderation_actions a
+       LEFT JOIN moderation_keys k ON k.id = a.key_id
+       LEFT JOIN quiz_comments c ON a.target_type = 'comment' AND c.id = a.target_id
+       LEFT JOIN quizzes q ON a.target_type = 'quiz' AND q.id = a.target_id
+       WHERE ?1 IS NULL OR a.key_id = ?1
+       ORDER BY a.created_at DESC LIMIT ?2`
+    )
+    .bind(keyId ?? null, limit)
+    .all<LoggedAction>();
+  return results;
+}
+
+/** Puts the content and its reports back as they were. An agent undoes only what its own key did, and what was decided later
+ *  about the same content stands: that is the one to undo first. */
+export async function undoModeration(env: Bindings, id: string, keyId?: string): Promise<"undone" | "missing" | "already" | "later"> {
+  const db = getDb(env);
+  const row = await db
+    .prepare(
+      `SELECT action, target_type, target_id, was_hidden, report_ids, undone_at,
+              EXISTS (SELECT 1 FROM moderation_actions l WHERE l.target_type = a.target_type AND l.target_id = a.target_id
+                      AND l.action <> 'dismiss' AND l.undone_at IS NULL AND l.rowid > a.rowid) AS later
+       FROM moderation_actions a WHERE id = ?1 AND (?2 IS NULL OR key_id = ?2)`
+    )
+    .bind(id, keyId ?? null)
+    .first<{ action: ModerationAction; target_type: TargetType; target_id: string; was_hidden: number; report_ids: string; undone_at: string | null; later: number }>();
+  if (!row) return "missing";
+  if (row.undone_at) return "already";
+  if (row.later && row.action !== "dismiss") return "later";
+  await db.batch([
+    db.prepare("UPDATE moderation_actions SET undone_at = ? WHERE id = ?").bind(now(), id),
+    ...(row.action === "dismiss" ? [] : [setState(db, row.target_type, row.target_id, STATES[row.was_hidden])]),
+    // OR IGNORE: the same person may have reported it again since, and has one open report already.
+    db
+      .prepare("UPDATE OR IGNORE content_reports SET resolved_at = NULL, resolved_action = NULL WHERE id IN (SELECT value FROM json_each(?))")
+      .bind(row.report_ids),
+  ]);
+  return "undone";
+}
+
+// ─── Keys ───────────────────────────────────────────────────────────────────
+
+const PREFIX = "fsmod_";
+
+async function sha256(text: string): Promise<string> {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** The only time the key exists outside the hands of whoever asked for it. */
+export async function createModerationKey(env: Bindings, adminId: string, name: string): Promise<{ id: string; key: string }> {
+  const random = crypto.getRandomValues(new Uint8Array(32));
+  const key = PREFIX + Array.from(random, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const id = crypto.randomUUID();
+  await getDb(env)
+    .prepare("INSERT INTO moderation_keys (id, name, hash, created_by, created_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(id, name, await sha256(key), adminId, now())
+    .run();
+  return { id, key };
+}
+
+export async function listModerationKeys(env: Bindings) {
+  const { results } = await getDb(env)
+    .prepare("SELECT id, name, created_at, last_used_at FROM moderation_keys WHERE revoked_at IS NULL ORDER BY created_at DESC")
+    .all<{ id: string; name: string; created_at: string; last_used_at: string | null }>();
+  return results;
+}
+
+export async function revokeModerationKey(env: Bindings, id: string): Promise<boolean> {
+  const { meta } = await getDb(env).prepare("UPDATE moderation_keys SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL").bind(now(), id).run();
+  return meta.changes > 0;
+}
+
+/** The id of a key that still works: not revoked, and created by somebody who is still an admin. */
+export async function findModerationKey(env: Bindings, key: string): Promise<string | null> {
+  if (!key.startsWith(PREFIX)) return null;
+  const row = await getDb(env)
+    .prepare(
+      `UPDATE moderation_keys SET last_used_at = ?1
+       WHERE hash = ?2 AND revoked_at IS NULL AND created_by IN (SELECT id FROM profiles WHERE is_admin = 1)
+       RETURNING id`
+    )
+    .bind(now(), await sha256(key))
+    .first<{ id: string }>();
+  return row?.id ?? null;
+}
+
+// ─── Messages ───────────────────────────────────────────────────────────────
+
+export async function saveMessage(env: Bindings, email: string, message: string) {
+  await getDb(env)
+    .prepare("INSERT INTO contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), email, message, now())
+    .run();
+}
+
+export async function listMessages(env: Bindings, limit: number) {
+  const { results } = await getDb(env)
+    .prepare("SELECT id, email, message, created_at FROM contact_messages WHERE handled_at IS NULL ORDER BY created_at LIMIT ?")
+    .bind(limit)
+    .all<{ id: string; email: string; message: string; created_at: string }>();
+  return results;
+}
+
+export async function markMessageHandled(env: Bindings, id: string): Promise<boolean> {
+  const { meta } = await getDb(env).prepare("UPDATE contact_messages SET handled_at = ? WHERE id = ? AND handled_at IS NULL").bind(now(), id).run();
+  return meta.changes > 0;
+}
+
+/** How many rows visitors left in the last day, for the ceiling that no single address reaches. */
+export async function visitorRowsToday(env: Bindings, what: "report" | "contact"): Promise<number> {
+  const since = new Date(Date.now() - 864e5).toISOString();
+  const row = await getDb(env)
+    .prepare(what === "contact" ? "SELECT count(*) AS n FROM contact_messages WHERE created_at > ?" : "SELECT count(*) AS n FROM content_reports WHERE created_at > ? AND reporter_id IS NULL")
+    .bind(since)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}

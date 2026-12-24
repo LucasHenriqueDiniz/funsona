@@ -1,5 +1,5 @@
+import { calculateLevel } from "@funsona/shared";
 import { beforeEach, describe, expect, test } from "vitest";
-import { calculateLevel } from "../db/client.js";
 import { useTestApi, type TestUser } from "../test/api.js";
 
 const api = useTestApi();
@@ -97,7 +97,7 @@ describe("XP of a play", () => {
   });
 
   test("a visitor's play counts and earns nothing", async () => {
-    expect(await xpOf(await play(quiz.id))).toBeUndefined();
+    expect(await xpOf(await play(quiz.id))).toBe(0);
     expect(await counters()).toEqual({ attempts_count: 1, completions_count: 0 });
   });
 });

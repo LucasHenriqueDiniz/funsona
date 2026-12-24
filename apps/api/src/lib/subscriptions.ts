@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { REFUND_DAYS, type SubscriptionState } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { saveSubscription, stripeCustomersOf } from "../db/client.js";
 import { secret } from "./env.js";
@@ -10,6 +11,10 @@ export function getStripe(env: Env["Bindings"]) {
     httpClient: Stripe.createFetchHttpClient(),
   });
 }
+
+/** Requests for the same thing at about the same time get one answer from Stripe. It repeats that answer for a day, an
+ *  error too, so the key only lasts a few minutes. */
+export const onceKey = (thing: string) => `${thing}:${Math.floor(Date.now() / 300_000)}`;
 
 /** Runs a Stripe call about one thing. Returns null when Stripe says that it does not exist. */
 export async function ifAtStripe<T>(call: Promise<T>): Promise<T | null> {
@@ -57,4 +62,46 @@ export async function customersOf(env: Env["Bindings"], stripe: Stripe, profileI
 export async function openSubscriptions(stripe: Stripe, customer: string): Promise<Stripe.Subscription[]> {
   const all = await ifAtStripe(stripe.subscriptions.list({ customer, limit: 100 }).autoPagingToArray({ limit: 1000 }));
   return (all ?? []).filter(({ status }) => status !== "canceled" && status !== "incomplete_expired");
+}
+
+/** The subscription a person has now, or null. The checkout keeps it to one. */
+export async function currentSubscription(env: Env["Bindings"], stripe: Stripe, profileId: string): Promise<Stripe.Subscription | null> {
+  for (const customer of await customersOf(env, stripe, profileId)) {
+    // "incomplete" is a first payment that never went through: there is nothing to cancel.
+    const paid = (await openSubscriptions(stripe, customer)).find(({ status }) => status !== "incomplete");
+    if (paid) return paid;
+  }
+  return null;
+}
+
+export function subscriptionState(subscription: Stripe.Subscription, now = Date.now()): SubscriptionState {
+  const price = subscription.items.data[0].price;
+  const refundUntil = subscription.created * 1000 + REFUND_DAYS * 864e5;
+  return {
+    plan: price.recurring?.interval === "year" ? "year" : "month",
+    amount: price.unit_amount ?? 0,
+    renews_at: isoDate(subscription.current_period_end)!,
+    ends_at: subscription.cancel_at_period_end ? isoDate(subscription.current_period_end) : null,
+    refund_until: refundUntil > now ? new Date(refundUntil).toISOString() : null,
+  };
+}
+
+/** Stops the renewal, or brings it back. */
+export const cancelAtPeriodEnd = (stripe: Stripe, { id }: Stripe.Subscription, cancel: boolean) =>
+  stripe.subscriptions.update(id, { cancel_at_period_end: cancel });
+
+/** Gives back what was paid and ends the subscription at once. The money goes first: if what comes after fails, the person can
+ *  press the button again, and Stripe does not refund the same payment twice. */
+export async function cancelWithRefund(stripe: Stripe, subscription: Stripe.Subscription): Promise<void> {
+  const { data: invoices } = await stripe.invoices.list({ subscription: subscription.id, status: "paid", limit: 100 });
+  for (const { id, payment_intent, amount_paid } of invoices) {
+    const payment = typeof payment_intent === "string" ? payment_intent : payment_intent?.id;
+    if (!payment || amount_paid === 0) continue;
+    try {
+      await stripe.refunds.create({ payment_intent: payment }, { idempotencyKey: onceKey(`refund:${id}`) });
+    } catch (err) {
+      if ((err as { code?: string }).code !== "charge_already_refunded") throw err;
+    }
+  }
+  await ifAtStripe(stripe.subscriptions.cancel(subscription.id));
 }

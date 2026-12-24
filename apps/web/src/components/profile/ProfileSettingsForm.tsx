@@ -1,7 +1,11 @@
-import { useMemo, useRef, useState, type ComponentProps } from "react";
+import { useRef, useState, type CSSProperties } from "react";
+import Avatar from "@/components/ui/Avatar";
+import { Field, FormError, FormNote, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import Icon from "@/components/ui/Icon";
 import { apiFetch, apiFetchRaw } from "@/lib/auth-fetch";
+import { coverHue, coverPicture } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
 
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
 type ErrorWithMessage = { message?: string };
 
 type Props = {
@@ -70,10 +74,6 @@ export default function ProfileSettingsForm({
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const bannerInputRef = useRef<HTMLInputElement>(null);
 
-  const initials = useMemo(
-    () => (displayName?.trim()?.charAt(0) || "?").toUpperCase(),
-    [displayName]
-  );
   const isBusy = saving || uploadingAvatar || uploadingBanner;
 
   async function onPickAvatar(file?: File | null) {
@@ -147,121 +147,41 @@ export default function ProfileSettingsForm({
   }
 
   return (
-    <form onSubmit={onSave} className="space-y-5">
-      <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]">
-        <div className="relative h-28 bg-[linear-gradient(120deg,#0f766e_0%,#2563eb_50%,#7c3aed_100%)]">
-          {bannerUrl ? <img src={bannerUrl} alt="Preview do banner" className="h-full w-full object-cover" /> : null}
-          <div className="pointer-events-none absolute inset-0 bg-black/20" />
-        </div>
-        <div className="relative -mt-8 px-4 pb-4">
-          <div className="flex items-end gap-3">
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="Preview do avatar" className="h-16 w-16 rounded-xl border-2 border-[var(--color-surface)] object-cover shadow-lg" />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-[var(--color-surface)] bg-[var(--color-surface-muted)] text-xl font-black text-[var(--color-text-muted)] shadow-lg">
-                {initials}
-              </div>
-            )}
-            <div className="pb-1">
-              <p className="text-sm font-black text-[var(--color-text-primary)]">{displayName || "Seu nome"}</p>
-              <p className="text-xs font-semibold text-[var(--color-text-muted)]">Preview do perfil</p>
-            </div>
+    <form onSubmit={onSave} className="space-y-6">
+      <div className="tinted relative isolate overflow-hidden rounded-[1.25rem]" style={{ "--hue": coverHue(bannerUrl || SCENES.village) } as CSSProperties}>
+        <img src={bannerUrl || coverPicture(SCENES.village, 1280)} alt="Preview do banner" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--ground)] to-transparent" />
+        <div className="flex min-h-[15rem] items-end gap-4 p-4 sm:gap-6 sm:p-6">
+          <Avatar name={displayName.trim()} url={avatarUrl} className="h-24 w-24 border-4 border-[var(--tint)] text-[3.6rem] sm:h-32 sm:w-32 sm:text-[5rem]" eager />
+          <div className="min-w-0 pb-1">
+            <p className="font-semibold text-[var(--color-text-secondary)]">Preview do perfil</p>
+            <p className="title text-[clamp(2.2rem,8vw,4rem)] [overflow-wrap:anywhere]">{displayName || "Seu nome"}</p>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label className="text-xs font-black uppercase tracking-[0.16em] text-[var(--color-text-muted)]">Nome publico</label>
-        <input
-          value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
-          maxLength={100}
-          required
-          className="h-12 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-sm font-semibold text-[var(--color-text-primary)] outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <label className="text-xs font-black uppercase tracking-[0.16em] text-[var(--color-text-muted)]">Bio</label>
-        <textarea
-          value={bio}
-          onChange={(e) => setBio(e.target.value)}
-          maxLength={500}
-          rows={4}
-          className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-text-primary)] outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-          placeholder="Fale um pouco sobre você"
-        />
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--color-text-muted)]">Avatar</p>
-          <div className="mt-3 flex items-center gap-3">
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="Avatar" className="h-16 w-16 rounded-xl object-cover" />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[var(--color-surface-muted)] text-xl font-black text-[var(--color-text-muted)]">
-                {initials}
-              </div>
-            )}
-            <div>
-              <button
-                type="button"
-                disabled={uploadingAvatar || saving}
-                onClick={() => avatarInputRef.current?.click()}
-                className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-3 py-2 text-xs font-black text-[var(--color-text-secondary)] transition hover:border-brand-300 hover:text-brand-600 disabled:opacity-60"
-              >
-                {uploadingAvatar ? "Enviando..." : "Trocar avatar"}
-              </button>
-              <p className="mt-1 text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, até 5MB</p>
-            </div>
-          </div>
-          <input
-            ref={avatarInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
-            className="hidden"
-            onChange={(e) => onPickAvatar(e.target.files?.[0])}
-          />
+      <div>
+        <div className="flex flex-wrap gap-2.5">
+          <button type="button" disabled={uploadingAvatar || saving} onClick={() => avatarInputRef.current?.click()} className="btn btn-quiet">
+            <Icon name="user" />{uploadingAvatar ? "Enviando..." : "Trocar avatar"}
+          </button>
+          <button type="button" disabled={uploadingBanner || saving} onClick={() => bannerInputRef.current?.click()} className="btn btn-quiet">
+            <Icon name="image" />{uploadingBanner ? "Enviando..." : "Trocar banner"}
+          </button>
         </div>
-
-        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--color-text-muted)]">Banner</p>
-          <div className="mt-3 space-y-2">
-            <div className="h-16 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]">
-              {bannerUrl ? (
-                <img src={bannerUrl} alt="Banner" className="h-full w-full object-cover" />
-              ) : null}
-            </div>
-            <button
-              type="button"
-              disabled={uploadingBanner || saving}
-              onClick={() => bannerInputRef.current?.click()}
-              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-3 py-2 text-xs font-black text-[var(--color-text-secondary)] transition hover:border-brand-300 hover:text-brand-600 disabled:opacity-60"
-            >
-              {uploadingBanner ? "Enviando..." : "Trocar banner"}
-            </button>
-            <p className="text-[11px] font-semibold text-[var(--color-text-muted)]">JPEG/PNG/WebP/AVIF, até 5MB</p>
-          </div>
-          <input
-            ref={bannerInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
-            className="hidden"
-            onChange={(e) => onPickBanner(e.target.files?.[0])}
-          />
-        </div>
+        <p className="field-hint">JPEG/PNG/WebP/AVIF, até 5MB</p>
+        <input ref={avatarInputRef} type="file" accept={ACCEPTED_TYPES.join(",")} aria-label="Avatar" className="hidden" onChange={(e) => onPickAvatar(e.target.files?.[0])} />
+        <input ref={bannerInputRef} type="file" accept={ACCEPTED_TYPES.join(",")} aria-label="Banner" className="hidden" onChange={(e) => onPickBanner(e.target.files?.[0])} />
       </div>
 
-      {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-500">{error}</p>}
-      {message && <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-600">{message}</p>}
+      <Field label="Nome público" value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={100} required />
+      <TextField label="Bio" aside={`${bio.length}/500`} value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} rows={4} placeholder="Fale um pouco sobre você" />
 
-      <button
-        type="submit"
-        disabled={isBusy}
-        className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-600 px-5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-brand-700 disabled:opacity-60"
-      >
-        {saving ? "Salvando..." : uploadingAvatar || uploadingBanner ? "Aguarde upload..." : "Salvar alteracoes"}
+      <FormError>{error}</FormError>
+      {message && <FormNote role="status"><Icon name="check" className="h-6 w-6 shrink-0" /><span>{message}</span></FormNote>}
+
+      <button type="submit" disabled={isBusy} className="btn btn-play max-sm:w-full">
+        {saving ? "Salvando..." : uploadingAvatar || uploadingBanner ? "Aguarde upload..." : "Salvar alterações"}
       </button>
     </form>
   );

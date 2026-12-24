@@ -1,34 +1,21 @@
 ---
+import "@/styles/premium.css";
+import PremiumOffer from "@/components/premium/PremiumOffer.astro";
+import PremiumOffSale from "@/components/premium/PremiumOffSale.astro";
+import PremiumThanks from "@/components/premium/PremiumThanks.astro";
 import Layout from "@/layouts/Layout.astro";
+import { getProfile } from "@/lib/api-server";
+import { money, PLANS } from "@funsona/shared";
+import { coverHue } from "@/lib/picture";
+import { premiumNow } from "@/lib/premium-now";
+import { SCENES } from "@/lib/scenes";
 
-// Off sale: the API refuses the checkout too (premiumOnSale() in apps/api/src/lib/env.ts). List a benefit here
-// only when it exists in the code.
+// The API says whether Premium is on sale (premiumOnSale() in apps/api/src/lib/env.ts), and refuses the checkout when it
+// is not. Without an answer it is off sale. List a benefit, on any of the pages, only when it exists in the code.
+const user = await getProfile(Astro);
+const { has, onSale } = await premiumNow(Astro, user);
 ---
 
-<Layout title="Premium | FunSona" description="O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos.">
-  <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
-    <h1 class="mb-4 text-4xl font-black text-[var(--color-text-primary)] sm:text-5xl">FunSona Premium</h1>
-    <p class="mb-10 text-lg text-[var(--color-text-secondary)]">Em breve</p>
-
-    <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-8">
-      <p class="mb-4 text-[var(--color-text-secondary)]">
-        O Premium não está à venda no momento. A assinatura só volta quando tudo o que ela oferecer estiver
-        pronto, e com cancelamento aqui mesmo, no site.
-      </p>
-      <p class="mb-8 text-[var(--color-text-secondary)]">
-        Até lá, todos os quizzes continuam gratuitos.
-      </p>
-      <a
-        href="/explore"
-        class="inline-block rounded-xl bg-brand-600 px-6 py-3 font-bold text-white transition hover:bg-brand-700"
-      >
-        Explorar quizzes
-      </a>
-    </div>
-
-    <p class="mt-8 text-sm text-[var(--color-text-secondary)]">
-      Já assinou e quer cancelar ou tirar uma dúvida? Escreva para
-      <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->.
-    </p>
-  </div>
+<Layout title="Premium | FunSona" description={onSale ? "Deixe seu perfil, seus comentários e seus quizzes com a sua cara. A partir de " + money(PLANS.month.cents) + " por mês, e você cancela no próprio site." : "O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos."} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
+  {has ? <PremiumThanks user={user!} /> : onSale ? <PremiumOffer user={user} /> : <PremiumOffSale />}
 </Layout>

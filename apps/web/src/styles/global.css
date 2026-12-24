@@ -1,42 +1,140 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* Direction B, "Cenário". Every quiz is a place: its cover fills the screen, its strongest colour dyes the page, and
+   people talk in it the way characters do in a visual novel, in boxes with the speaker's name on the edge.
 
-@theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-
-  --color-accent-400: #c084fc;
-  --color-accent-500: #a855f7;
-  --color-accent-600: #9333ea;
-
-  --color-surface: #ffffff;
-  --color-surface-elevated: #f8fafc;
-  --color-surface-muted: #f1f5f9;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
+   --hue is the cover's colour, set on the page or on a block; every tint below comes from it. Without a quiz it is
+   violet. A picture always reaches the edge of what holds it. Titles are tall and narrow, like a film's: a quiz title
+   has 50 letters on average, and this way it is large and still fits a phone. */
+/* What shows while the fonts travel: the device's own, squeezed to the width of ours, so no line breaks in another place
+   when they arrive. */
+@font-face {
+  font-family: "Title stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 900;
+  size-adjust: 63%;
+}
+@font-face {
+  font-family: "Title stand-in Android";
+  src: local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 69%;
+}
+@font-face {
+  font-family: "Text stand-in";
+  src: local("Arial"), local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 96%;
 }
 
-[data-theme="dark"] {
-  --color-surface: #0f172a;
-  --color-surface-elevated: #1e293b;
-  --color-surface-muted: #334155;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #64748b;
-  --color-border: #334155;
-  --color-border-subtle: #1e293b;
+@theme {
+  --font-sans: "Sofia Sans", "Text stand-in", sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Title stand-in", "Title stand-in Android", "Arial Narrow", sans-serif;
+
+  --color-brand-50: #f1eeff;
+  --color-brand-100: #e4deff;
+  --color-brand-200: #cdc2ff;
+  --color-brand-300: #b8a6ff;
+  --color-brand-400: #a08aff;
+  --color-brand-500: #7a5cff;
+  --color-brand-600: #6a48f5;
+  --color-brand-700: #5735d6;
+  --color-brand-800: #4229a3;
+  --color-brand-900: #2f1f73;
+
+  --color-accent-400: #7de9f6;
+  --color-accent-500: #5ce1f2;
+  --color-accent-600: #38c6da;
+
+  --color-like: #ff6b95;
+  --color-earned: #ffc24d;
+
+  --color-surface: var(--ground);
+  --color-surface-elevated: var(--box);
+  --color-surface-muted: var(--box-hover);
+  --color-border: var(--line);
+  /* Set below, with the palette. The names here make the utilities. */
+  --color-text-primary: #f7f7ff;
+  --color-text-secondary: #cfd2ea;
+  --color-text-muted: #9ca1c8;
+}
+
+/* Typed, so that it can move from one size to another instead of jumping. */
+@property --medal {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 80px;
+}
+/* The page is light or dark, as the device asks. What happens over a picture is always at night: "night" goes on every
+   block that has a place behind it. */
+html {
+  color-scheme: light dark;
+}
+.night,
+body[data-scene] #site-header:not([data-moved]) {
+  color-scheme: dark;
+  color: var(--color-text-primary);
+}
+:root {
+  --hue: 280;
+}
+/* A custom property is computed where it is declared, so each block that brings a hue or a night makes its own tints.
+   --page is the ground of the page itself, for a block with a hue of its own that has to melt into it. */
+:root,
+.tinted,
+.night,
+#site-header {
+  --tint: oklch(0.82 0.13 var(--hue));
+  --tint-strong: oklch(0.88 0.12 var(--hue));
+  --tint-ink: oklch(0.2 0.06 var(--hue));
+  --page: oklch(0.155 0.035 var(--page-hue, 280));
+  --ground: oklch(0.155 0.035 var(--hue));
+  --box: oklch(0.21 0.045 var(--hue));
+  --box-hover: oklch(0.28 0.06 var(--hue));
+  --line: oklch(0.36 0.06 var(--hue));
+  --line-hover: oklch(0.5 0.08 var(--hue));
+  --bad: oklch(0.72 0.17 15);
+  --bad-strong: oklch(0.79 0.14 15);
+  --bad-ink: oklch(0.2 0.06 15);
+  --bad-box: oklch(0.3 0.09 15);
+  --bad-text: oklch(0.94 0.04 15);
+  --warn-box: oklch(0.32 0.06 80);
+  --warn-text: oklch(0.94 0.05 85);
+  --earned-box: oklch(0.4 0.09 80);
+  --color-text-primary: #f7f7ff;
+  --color-text-secondary: #cfd2ea;
+  --color-text-muted: #9ca1c8;
+  --color-like: #ff6b95;
+  --color-earned: #ffc24d;
+}
+@media (prefers-color-scheme: light) {
+  :root,
+  .tinted:not(.night, .night *),
+  body:not([data-scene]) #site-header,
+  #site-header[data-moved] {
+    --tint: oklch(0.5 0.16 var(--hue));
+    --tint-strong: oklch(0.42 0.15 var(--hue));
+    --tint-ink: oklch(0.985 0.01 var(--hue));
+    --page: oklch(0.975 0.012 var(--page-hue, 280));
+    --ground: oklch(0.975 0.012 var(--hue));
+    --box: oklch(0.935 0.028 var(--hue));
+    --box-hover: oklch(0.885 0.045 var(--hue));
+    --line: oklch(0.81 0.05 var(--hue));
+    --line-hover: oklch(0.65 0.09 var(--hue));
+    --bad: oklch(0.52 0.19 15);
+    --bad-strong: oklch(0.45 0.17 15);
+    --bad-ink: white;
+    --bad-box: oklch(0.91 0.05 15);
+    --bad-text: oklch(0.38 0.14 15);
+    --warn-box: oklch(0.92 0.07 88);
+    --warn-text: oklch(0.36 0.07 70);
+    --earned-box: oklch(0.88 0.1 85);
+    --color-text-primary: #17152b;
+    --color-text-secondary: #3b3957;
+    --color-text-muted: #59577a;
+    --color-like: #c41f58;
+    --color-earned: #7a4e00;
+  }
 }
 
 /* ── View Transitions ───────────────────────────────────────────────────── */
@@ -66,44 +164,6 @@
   animation: none;
 }
 
-/* ── Legacy animations ──────────────────────────────────────────────────── */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.5s ease-out both;
-}
-
-@keyframes fadeInSoft {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-fadeInSoft {
-  animation: fadeInSoft 0.45s ease-out both;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--rotate, 0deg)); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
@@ -113,23 +173,31 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--line);
   border-radius: 4px;
 }
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--line-hover);
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+/* Focus is sent here so that a screen reader reads it. It is not a control, so it gets no ring. */
+:is(h1, h2, [role="group"])[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 body {
-  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
 }
 
 h1,
@@ -138,79 +206,1760 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Sora", "Outfit", "Segoe UI", sans-serif;
-  letter-spacing: -0.02em;
-}
-
-/* Gradient text utility */
-.text-gradient-brand {
-  background: linear-gradient(135deg, var(--color-brand-300), #c084fc, #f0abfc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Glass card utility */
-.glass {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-wrap: balance;
 }
 
 /* Selection color */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgb(122 92 255 / 0.5);
 }
 
-/* ── Guide articles ─────────────────────────────────────────────────────── */
-/* Guides are Markdown rendered into this container. They used to carry the
-   `prose` classes, but @tailwindcss/typography is not installed, so headings
-   rendered at body size with no spacing and tables had no borders. */
-.guide-body > * + * {
-  margin-top: 1.25rem;
+/* ── Long texts ─────────────────────────────────────────────────────────── */
+/* Guides, which are Markdown, and the terms and the privacy policy. */
+.article-text {
+  max-width: 46rem;
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
-.guide-body p,
-.guide-body li {
-  line-height: 1.75;
+.article-text > * + * {
+  margin-top: 1.15rem;
 }
-.guide-body h2 {
+.article-text h2 {
   margin-top: 2.75rem;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  font-weight: 800;
   color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-.guide-body strong,
-.guide-body th {
-  font-weight: 700;
+.article-text h3 {
+  margin-top: 1.9rem;
   color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 750;
 }
-.guide-body a {
-  color: var(--color-brand-600);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-[data-theme="dark"] .guide-body a {
-  color: var(--color-brand-300);
-}
-.guide-body ul {
+.article-text ul,
+.article-text ol {
+  padding-left: 1.4rem;
   list-style: disc;
-  padding-left: 1.5rem;
 }
-.guide-body li + li {
+.article-text ol {
+  list-style: decimal;
+}
+.article-text li + li {
   margin-top: 0.5rem;
 }
-.guide-body table {
+.article-text li::marker {
+  color: var(--tint);
+}
+.article-text strong,
+.article-text th {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+.article-text a {
+  color: var(--tint);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.article-text a:hover {
+  color: var(--tint-strong);
+}
+.article-text table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
-.guide-body th,
-.guide-body td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--color-border);
+.article-text th,
+.article-text td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.9rem 0.65rem 0;
   text-align: left;
   vertical-align: top;
+}
+
+/* ── Words ──────────────────────────────────────────────────────────────── */
+/* A film title. The text keeps its case in the HTML. */
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.reading {
+  max-width: 65ch;
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.9rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: background-color 0.16s, color 0.16s, transform 0.16s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn-play {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.btn-play:hover:not(:disabled) {
+  background: var(--tint-strong);
+}
+.btn-quiet {
+  background: var(--box-hover);
+  color: var(--color-text-primary);
+}
+.btn-quiet:hover:not(:disabled) {
+  background: var(--line);
+}
+/* For what cannot be undone. */
+.btn-bad {
+  background: var(--bad);
+  color: var(--bad-ink);
+}
+.btn-bad:hover:not(:disabled) {
+  background: var(--bad-strong);
+}
+.act {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.8rem;
+  padding-inline: 0.75rem;
+  font-weight: 650;
+  color: var(--color-text-secondary);
+  transition: background-color 0.16s, color 0.16s;
+}
+.act:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-text-primary) 10%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* ── The place ──────────────────────────────────────────────────────────── */
+/* The cover, larger than its frame, with a camera that drifts over it and dust in the light. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--box);
+}
+.scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene-dust {
+  position: absolute;
+  inset: -40rem 0 0;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(circle, var(--tint-strong) 1.4px, transparent 2px),
+    radial-gradient(circle, var(--tint) 1px, transparent 1.6px),
+    radial-gradient(circle, white 0.8px, transparent 1.3px),
+    radial-gradient(circle, var(--tint-strong) 2px, transparent 3px),
+    radial-gradient(circle, var(--tint) 1.2px, transparent 1.8px);
+  background-position: 3rem 5rem, 17rem 21rem, 29rem 11rem, 36rem 33rem, 9rem 36rem;
+  background-size: 40rem 40rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-drift > img {
+    animation: scene-drift 26s ease-in-out infinite alternate;
+  }
+  .scene-dust {
+    animation: scene-dust 48s linear infinite;
+  }
+}
+@keyframes scene-drift {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14) translate(-1.5%, -1.5%);
+  }
+}
+@keyframes scene-dust {
+  from {
+    transform: translate(0, 40rem);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+/* The top of a page: its name over a place. */
+.scene-head {
+  position: relative;
+  display: grid;
+  min-height: min(70svh, 34rem);
+  align-items: end;
+  padding: 7rem 1rem 0;
+  isolation: isolate;
+}
+.scene-head > .scene {
+  z-index: -2;
+}
+.scene-head::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--page), oklch(0.155 0.035 var(--hue) / 0.72) 40%, oklch(0.155 0.035 var(--hue) / 0.25) 75%, oklch(0.155 0.035 var(--hue) / 0.55));
+  content: "";
+}
+@media (width >= 40rem) {
+  .scene-head {
+    padding-inline: 1.5rem;
+  }
+}
+@media (width >= 64rem) {
+  .scene-head {
+    min-height: min(76svh, 42rem);
+    padding: 9rem 2.5rem 0;
+  }
+}
+
+/* ── Speech ─────────────────────────────────────────────────────────────── */
+/* A box somebody speaks from, with the name sitting on its upper edge. */
+.speech {
+  position: relative;
+  border-radius: 1.25rem;
+  background: var(--box);
+}
+.speech-name {
+  position: absolute;
+  left: 1.1rem;
+  top: 0;
+  display: inline-flex;
+  max-width: calc(100% - 2.2rem);
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--tint);
+  padding: 0.32rem 0.75rem;
+  color: var(--tint-ink);
+  font-weight: 750;
+  line-height: 1.2;
+  translate: 0 -50%;
+}
+/* As a link it is 38 px tall: this makes the part that takes a finger 46. */
+a.speech-name::after {
+  position: absolute;
+  inset: -0.25rem 0;
+  content: "";
+}
+
+/* The box where people write, and who is asking. Without an account it is loud: the whole box takes the light of the
+   quiz, the way the call to create a quiz does. */
+.ask {
+  --face: 5.5rem;
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  /* Half a medal stands above the box, and a chosen one grows and rises by a third: neither reaches the heading. */
+  margin-top: calc(var(--face) * 0.75 + 1.25rem);
+  border-radius: 1.5rem;
+  background: var(--box);
+  padding: 0 1rem 1rem;
+}
+.ask[data-loud] {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.ask-face,
+.ask-cast {
+  margin-top: calc(var(--face) * -0.5);
+}
+.ask-face {
+  width: calc(var(--face) * 1.35);
+  height: calc(var(--face) * 1.35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--ground);
+}
+/* The cast looks over the edge of the box. */
+.ask-cast {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row), minmax(0, var(--face)));
+  justify-content: center;
+  gap: 0.35rem 0;
+}
+.ask-cast button {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.ask-cast img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--ground);
+}
+.ask-cast [aria-pressed="true"] {
+  z-index: 1;
+  transform: translateY(-14%) scale(1.3);
+}
+.ask-cast [aria-pressed="true"] img {
+  box-shadow: 0 0 0 4px var(--color-text-primary);
+}
+@media (hover: hover) {
+  .ask-cast button:hover:not([aria-pressed="true"]) {
+    z-index: 1;
+    transform: translateY(-14%);
+  }
+}
+@media (width >= 40rem) {
+  .ask-cast {
+    grid-template-columns: repeat(var(--all), minmax(0, var(--face)));
+  }
+}
+.ask-words {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+.ask-words .title {
+  font-size: clamp(2.2rem, 8.6vw, 3.4rem);
+}
+.ask-name {
+  border-radius: 0.6rem;
+  background: var(--tint-ink);
+  padding: 0.3rem 0.75rem;
+  color: var(--tint-strong);
+  font-weight: 750;
+}
+.ask-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ask-replies button {
+  min-height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 1.4rem 1.4rem 1.4rem 0.3rem;
+  padding-inline: 1.1rem;
+  font-weight: 700;
+  transition: background-color 0.16s, color 0.16s;
+}
+.ask-replies button:hover {
+  background: var(--tint-ink);
+  color: var(--tint-strong);
+}
+.ask-field {
+  border-radius: 1.1rem;
+  background: var(--ground);
+  color: var(--color-text-primary);
+}
+.ask-field:focus-within {
+  box-shadow: 0 0 0 3px var(--color-text-primary);
+}
+.ask-field textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  background: none;
+  padding: 1rem 1.15rem 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  outline: none;
+  field-sizing: content;
+  min-height: 4rem;
+}
+.ask-field textarea::placeholder {
+  color: var(--color-text-muted);
+}
+.ask-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.6rem 0.6rem 1.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.ask-send .btn {
+  margin-left: auto;
+}
+@media (width >= 48rem) {
+  .ask {
+    --face: 7rem;
+    padding: 0 1.75rem 1.75rem;
+  }
+}
+
+/* ── People and tabs ────────────────────────────────────────────────────── */
+.avatar {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  background: var(--box-hover);
+}
+span.avatar {
+  display: grid;
+  place-content: center;
+  color: var(--tint);
+}
+/* The capitals of the title face sit high in their line. */
+span.avatar > span {
+  translate: 0 0.04em;
+}
+.tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-radius: 1.1rem;
+  background: var(--box);
+  padding: 0.3rem;
+  scrollbar-width: none;
+}
+.tabs > * {
+  display: inline-flex;
+  min-height: 2.9rem;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.85rem;
+  padding-inline: 1.1rem;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  transition: background-color 0.16s, color 0.16s;
+}
+.tabs > *:hover {
+  background: var(--box-hover);
+  color: var(--color-text-primary);
+}
+.tabs > [aria-current],
+.tabs > [aria-selected="true"] {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+
+/* An achievement. The medal is metal once it is earned. */
+.feat {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 1.25rem;
+  background: var(--box);
+  padding: 0.9rem;
+}
+.feat-medal {
+  display: grid;
+  aspect-ratio: 1;
+  place-content: center;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: var(--ground);
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: grayscale(1) brightness(0.75);
+}
+.feat-state[data-earned] .feat-medal {
+  border-color: var(--color-earned);
+  background: var(--earned-box);
+  filter: none;
+}
+.feat:not([data-earned]) .title {
+  color: var(--color-text-secondary);
+}
+.medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+@media (width >= 48rem) {
+  .medals {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+.medal {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  text-align: center;
+}
+.medal > :first-child {
+  width: min(100%, 6.5rem);
+  justify-self: center;
+}
+.medal .feat-medal {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+.medal-name {
+  font-weight: 650;
+  line-height: 1.2;
+}
+.medal:not([data-earned]) .medal-name {
+  color: var(--color-text-secondary);
+}
+
+/* The name of a part of the page, and what can be done with it at the far end. */
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-bottom: 1rem;
+}
+.part-head h2 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+}
+.part-head .act {
+  margin-left: auto;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.field-head label {
+  font-weight: 700;
+}
+.field-head span,
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.field-hint {
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--ground);
+  padding: 0.7rem 1rem;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.16s;
+}
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.85;
+}
+.input:hover:not(:disabled) {
+  border-color: var(--line-hover);
+}
+.input:focus {
+  border-color: var(--tint);
+}
+.input:disabled,
+fieldset:disabled .input {
+  opacity: 0.55;
+}
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8fb5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9.5 12 16l6.5-6.5'/%3E%3C/svg%3E");
+  background-position: right 0.8rem center;
+  background-repeat: no-repeat;
+  background-size: 1.3rem;
+  padding-right: 2.6rem;
+}
+/* A browser paints what it fills in with a colour of its own. */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 10rem var(--box-hover);
+}
+.input-code {
+  min-height: 4.75rem;
+  padding-left: 0.5em;
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding: 0.8rem 1rem;
+  line-height: 1.45;
+}
+.note-bad {
+  background: var(--bad-box);
+  color: var(--bad-text);
+}
+.note-warn {
+  background: var(--warn-box);
+  color: var(--warn-text);
+}
+.note a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link {
+  color: var(--tint);
+  font-weight: 700;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.16s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.spin {
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note {
+    animation: rise 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* ── Quiz editor ────────────────────────────────────────────────────────── */
+/* A question is written where it will be read: in the box, with the letters of the answers. */
+.input-title {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  field-sizing: content;
+  resize: none;
+  border-radius: 0.6rem;
+  background: none;
+  padding: 0.35rem 0;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  outline: none;
+}
+.input-title::placeholder,
+.slot input::placeholder {
+  color: var(--color-text-muted);
+}
+.input-title:focus {
+  box-shadow: 0 3px 0 var(--tint);
+  border-radius: 0;
+}
+.slot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding: 0.3rem;
+}
+.slot:focus-within {
+  border-color: var(--tint);
+}
+.slot > input {
+  min-width: 0;
+  min-height: 2.9rem;
+  background: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  outline: none;
+}
+.slot-letter {
+  display: grid;
+  width: 2.9rem;
+  height: 2.9rem;
+  place-content: center;
+  border-radius: 0.65rem;
+  background: var(--ground);
+  color: var(--tint);
+  font-size: 1.7rem;
+}
+button.slot-letter:hover,
+.slot[data-correct] .slot-letter {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.slot-leads {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  padding: 0 0.4rem 0.4rem 0;
+  color: var(--color-text-secondary);
+}
+.slot-leads .input {
+  width: auto;
+  min-width: 12rem;
+  min-height: 2.75rem;
+  flex: 1;
+  padding-block: 0.4rem;
+  font-size: 1.05rem;
+}
+.pick {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.pick:hover {
+  border-color: var(--line-hover);
+}
+.pick:has(:checked) {
+  border-color: var(--tint);
+  background: var(--box-hover);
+}
+.pick:has(:checked) .title {
+  color: var(--tint);
+}
+.pick:has(:focus-visible) {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.pick:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.editor-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(to top, var(--page) 60%, transparent);
+  padding: 2rem max(1rem, (100vw - 72rem) / 2 + 1.5rem) max(1rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.editor-bar .btn {
+  pointer-events: auto;
+}
+
+/* ── Posters ────────────────────────────────────────────────────────────── */
+.poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--box);
+  isolation: isolate;
+}
+.poster-link {
+  position: relative;
+  display: flex;
+  height: 100%;
+  aspect-ratio: var(--shape, 3 / 4);
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: inherit;
+  padding: clamp(0.8rem, 5cqw, 1.4rem);
+  container-type: inline-size;
+}
+.poster-link::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 20%, oklch(0.13 0.04 var(--hue) / 0.62) 55%, oklch(0.13 0.04 var(--hue) / 0.95));
+  content: "";
+}
+.poster-link > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* What the quiz is about, in the colour of the category: a label on the corner of the poster. */
+.poster-category {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0 0 0.9rem;
+  background: var(--tint);
+  padding: 0.42rem 0.8rem 0.42rem 0.7rem;
+  color: var(--tint-ink);
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.poster-title {
+  font-family: var(--font-display);
+  /* A wide poster asks for a smaller share, or the title covers the picture. */
+  font-size: clamp(1.5rem, calc(var(--title-share, 13.5) * 1cqw), 3.4rem);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Facts in a line, with a dot between two of them. The dot in front of the first fact of each line falls outside and is
+   cut. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.9em;
+  clip-path: inset(0 0 0 0.9em);
+}
+.facts > span::before {
+  display: inline-block;
+  width: 0.9em;
+  text-align: center;
+  content: "·" / "";
+}
+.poster-facts {
+  margin-top: 0.55rem;
+  color: var(--tint-strong);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+/* The description opens under the pointer. A phone reads it on the quiz's page. */
+.poster-about {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.poster-about > p {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.poster-hot {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  border-radius: 0.5rem;
+  background: #ffc24d;
+  padding: 0.2rem 0.55rem;
+  color: #2a1a00;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+@media (hover: hover) {
+  .poster:hover .poster-link > img {
+    transform: scale(1.07);
+  }
+  .poster-link:hover .poster-about,
+  .poster-link:focus-visible .poster-about {
+    grid-template-rows: 1fr;
+  }
+}
+@container (width < 16rem) {
+  .poster-about {
+    display: none;
+  }
+}
+
+/* ── Loading ────────────────────────────────────────────────────────────── */
+.bone {
+  border-radius: 0.75rem;
+  background: var(--box);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bone {
+    animation: bone 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes bone {
+  to {
+    background: var(--box-hover);
+  }
+}
+
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.section-head h2 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+}
+.section-head p {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+}
+.section-head a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  color: var(--tint);
+  font-weight: 700;
+}
+.section-head a:hover {
+  color: var(--tint-strong);
+}
+.fold {
+  border-top: 1px solid var(--line);
+}
+.fold:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.fold > summary {
+  display: flex;
+  min-height: 3.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary svg:last-child {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: transform 0.2s;
+}
+.fold[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.fold-body {
+  display: flow-root;
+  overflow: clip;
+}
+.fold-body > p {
+  max-width: 65ch;
+  padding-bottom: 1.4rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* What stays beside the page on a computer. It keeps its width while it loads and with nothing in it. */
+.rail {
+  display: none;
+}
+/* A phone gets a strip instead, with its height kept from the start. */
+.strip-room {
+  min-height: 4.25rem;
+  box-sizing: content-box;
+}
+@media (width >= 75rem) {
+  .strip-room {
+    display: none;
+  }
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+  }
+  .beside .shelf {
+    margin-right: 1.5rem;
+    padding-right: 0;
+  }
+  .rail {
+    display: block;
+    padding-right: 2.5rem;
+  }
+  /* Under the header, for as long as what it is beside is on the screen. */
+  .rail > * {
+    position: sticky;
+    top: 5rem;
+    display: block;
+  }
+}
+
+/* A dialog over the page: from the bottom on a phone, in the middle on a computer. */
+.sheet {
+  width: min(27rem, 100vw);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--box);
+  color: var(--color-text-primary);
+}
+.sheet::backdrop {
+  background: rgb(4 5 14 / 0.75);
+}
+@media (width >= 40rem) {
+  .sheet {
+    margin: auto;
+    border-radius: 1.5rem;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* 150 px of clear space around an ad that came. Without one there is no gap and no label. */
+.ad-space:not(:has(ins[data-ad-status="filled"])) {
+  position: absolute;
+  width: min(100% - 3rem, 45rem);
+  visibility: hidden;
+}
+.ad-space:has(ins[data-ad-status="filled"]) {
+  padding-block: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .like-pop {
+    animation: like-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+}
+@keyframes like-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* A result's picture is drawn on black. On a dark page, lightening lets the black take the page's colour, so the drawing
+   stands on it with no frame. On a light one it is a round medal. */
+.emblem {
+  border-radius: 50%;
+  mix-blend-mode: lighten;
+}
+@media (prefers-color-scheme: light) {
+  .emblem:not(.night *) {
+    mix-blend-mode: normal;
+  }
+}
+
+/* ── Playing ────────────────────────────────────────────────────────────── */
+/* The cover is wider and taller than the screen, and the camera crosses it from one side to the other during the quiz:
+   --at goes from 0 to 1, --up from 0 to 1 and back. */
+.stage {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  isolation: isolate;
+}
+.stage .scene {
+  z-index: -2;
+  container-type: size;
+}
+.stage .scene > img {
+  inset: 0 auto auto 0;
+  width: auto;
+  max-width: none;
+  height: 126%;
+  min-width: 118%;
+  transform: translate(
+      calc(var(--at, 0.5) * (100cqw - 100%) + var(--px, 0) * -0.6%),
+      calc(var(--up, 0.5) * (100cqh - 100%) + var(--py, 0) * -0.6%)
+    )
+    scale(1.02);
+}
+/* The light of the quiz, where the camera looks. It grows with every answer. */
+.scene-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 50% at calc(80% - 60% * var(--at)) 38%, oklch(0.8 0.15 var(--hue) / 0.55), transparent);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.25 + var(--lit) * 0.75);
+  transition: opacity 0.8s;
+}
+/* Nearer than everything: specks out of focus, that cross the screen faster than the place behind them. */
+.scene-near {
+  position: absolute;
+  inset: 0 -45%;
+  background-image:
+    radial-gradient(circle at 12% 30%, oklch(0.86 0.12 var(--hue) / 0.34) 0 1.1rem, transparent 1.5rem),
+    radial-gradient(circle at 27% 58%, oklch(0.86 0.12 var(--hue) / 0.22) 0 2.1rem, transparent 2.6rem),
+    radial-gradient(circle at 44% 22%, oklch(0.86 0.12 var(--hue) / 0.26) 0 0.7rem, transparent 1rem),
+    radial-gradient(circle at 58% 46%, oklch(0.86 0.12 var(--hue) / 0.2) 0 1.5rem, transparent 2rem),
+    radial-gradient(circle at 74% 18%, oklch(0.86 0.12 var(--hue) / 0.28) 0 1.9rem, transparent 2.4rem),
+    radial-gradient(circle at 88% 52%, oklch(0.86 0.12 var(--hue) / 0.3) 0 0.9rem, transparent 1.2rem);
+  opacity: calc(0.15 + var(--lit) * 0.7);
+  transform: translate(calc((0.5 - var(--at)) * 55cqw + var(--px, 0) * -1.6rem), calc(var(--py, 0) * -1rem));
+}
+.stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--ground) 8%, oklch(0.155 0.035 var(--hue) / 0.55) 55%, transparent 85%);
+}
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 4.5rem 0.75rem 0;
+}
+/* They lie on whatever the cover has there, a bright sky included. */
+.stage-top .act,
+.stage-title {
+  background: oklch(0.155 0.035 var(--hue) / 0.82);
+}
+/* A phone only reads it aloud. */
+@media (width >= 40rem) {
+  .stage-title {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.stage-flash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(45% 70% at calc(var(--from) * 100%) 90%, oklch(0.85 0.14 var(--hue) / 0.5), transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* ── The cast ───────────────────────────────────────────────────────────── */
+/* Everybody the person can turn out to be stands in an arch between the top of the scene and the question, in whatever
+   room there is. --t goes from -1 to 1 along the arch, --a is the place in the ring at the end. */
+.cast-room {
+  position: relative;
+  /* Not "flex: 1": a basis of 0% leaves cqh at zero inside. */
+  flex: 1 1 6.5rem;
+  min-height: 6.5rem;
+  container-type: size;
+  pointer-events: none;
+}
+.cast-member {
+  --m: clamp(2.5rem, min(56cqh, 88cqw / (var(--n) * 0.82)), 8.5rem);
+  --half: min((100cqw - var(--m)) / 2 - 1rem, var(--m) * 0.62 * (var(--n) - 1));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--m);
+  height: var(--m);
+  margin: calc(var(--m) / -2);
+  transform: translate(calc(var(--t) * var(--half) + var(--px, 0) * 0.5rem), calc((var(--t) * var(--t) - 0.45) * 24cqh + var(--py, 0) * 0.3rem));
+}
+/* Many people on a phone stand in two rows, like in a team photo: every other one behind and higher. */
+@container (width < 40rem) {
+  .cast-room[data-crowd]:not([data-ring]) .cast-member {
+    --m: clamp(2.75rem, min(50cqh, 93cqw / (var(--n) * 0.5 + 0.5)), 6.5rem);
+    --half: calc((100cqw - var(--m)) / 2 - 0.5rem);
+    z-index: var(--front);
+    transform: translate(calc(var(--t) * var(--half) + var(--px, 0) * 0.5rem), calc((var(--front) - 0.5) * 0.74 * var(--m)));
+  }
+}
+.cast-idle,
+.cast-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cast-face {
+  position: relative;
+}
+.cast-face img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px oklch(0.8 0.12 var(--hue) / 0.35), 0 0.5rem 1.2rem oklch(0.1 0.04 var(--hue) / 0.6);
+}
+/* The dark they come out of. */
+.cast-face::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: oklch(0.14 0.05 var(--hue));
+  content: "";
+  opacity: calc(0.48 - var(--lit) * 0.46);
+  transition: opacity 0.8s;
+}
+[data-ring] .cast-member {
+  --r: min(37cqw, 33cqh);
+  transform: translate(calc(cos(var(--a)) * var(--r)), calc(sin(var(--a)) * var(--r))) scale(var(--big, 1));
+}
+[data-ring] .cast-face::after {
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+[data-ring] [data-on] .cast-face::after {
+  opacity: 0;
+  transition-duration: 0.04s;
+}
+[data-ring] [data-on] .cast-face img {
+  box-shadow: 0 0 0 4px var(--tint), 0 0 2.5rem 0.4rem oklch(0.8 0.15 var(--hue) / 0.7);
+}
+/* The winner is drawn small and scaled up, its ring too. */
+[data-ring="won"] [data-on] .cast-face img {
+  box-shadow: 0 0 0 1.5px var(--tint), 0 0 1.2rem 0.2rem oklch(0.8 0.15 var(--hue) / 0.7);
+}
+[data-ring="turning"] [data-on] {
+  --big: 1.16;
+}
+[data-ring="won"] .cast-member:not([data-on]) {
+  opacity: 0;
+}
+[data-ring="won"] [data-on] {
+  --r: 0px;
+  --big: calc(min(62cqw, 46cqh, 20rem) / var(--m));
+  z-index: 1;
+}
+.stage[data-reveal] .stage-shade {
+  background: oklch(0.13 0.035 var(--hue) / 0.72);
+}
+.stage[data-reveal] .stage-top {
+  visibility: hidden;
+}
+.reveal-talk {
+  padding: 0 1rem 9svh;
+  text-align: center;
+  /* Brings the page to its top, wherever it was. */
+  scroll-margin-top: 100svh;
+}
+.reveal-talk h2 {
+  font-size: clamp(2.8rem, 9vw, 5rem);
+}
+@supports not (width: calc(1rem / 1px * 1px)) {
+  [data-ring="won"] [data-on] {
+    --big: 2.4;
+  }
+}
+
+.stage-talk {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 0.75rem 1rem;
+  scroll-margin-top: 4rem;
+}
+/* What the person answered before, on their side of the conversation. */
+.said {
+  display: flex;
+  width: fit-content;
+  max-width: 88%;
+  gap: 0.5rem;
+  margin: 0 0 1.2rem auto;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: oklch(0.24 0.05 var(--hue) / 0.92);
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.said b {
+  color: var(--tint);
+}
+.said > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A short screen keeps the room for the question. */
+@media (height < 46rem) and (width < 64rem) {
+  .cast-room {
+    min-height: 5.25rem;
+  }
+  .said {
+    display: none;
+  }
+}
+.stage-controls {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.stage-keys {
+  display: none;
+  color: var(--color-text-secondary);
+}
+.stage-keys kbd {
+  display: inline-grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  margin-right: 0.2rem;
+  border-radius: 0.4rem;
+  background: var(--box-hover);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) and (width >= 64rem) {
+  .stage-keys {
+    display: block;
+  }
+}
+.question {
+  padding: 1.75rem 1.25rem 1.35rem;
+}
+.question-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 9.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 0.98;
+  text-wrap: balance;
+  transition: opacity 0.16s;
+}
+.choice-label {
+  transition: opacity 0.16s;
+}
+/* What is there now and what comes later, one over the other: the place has the size of the largest of them. */
+.same-place {
+  display: grid;
+}
+.same-place > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.reserve {
+  visibility: hidden;
+}
+.question-steps {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.1rem;
+}
+.question-steps span {
+  height: 0.3rem;
+  flex: 1;
+  border-radius: 1rem;
+  background: var(--line);
+  transition: background-color 0.3s;
+}
+.question-steps [data-done] {
+  background: var(--tint);
+}
+.choices {
+  display: grid;
+  gap: 0.5rem;
+}
+.choices-pictures {
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+.choice {
+  position: relative;
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.9rem;
+  border-radius: 1rem;
+  background: oklch(0.21 0.045 var(--hue) / 0.94);
+  padding: 0.65rem 1.1rem;
+  text-align: left;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 0.14s, color 0.14s, opacity 0.16s, translate 0.2s;
+}
+.choice-letter {
+  flex: none;
+  width: 1.4rem;
+  color: var(--tint);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.choice[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.choice[aria-pressed="true"] .choice-letter {
+  color: inherit;
+}
+@media (hover: hover) {
+  .choice:hover:not([aria-pressed="true"]) {
+    background: var(--box-hover);
+  }
+}
+.choice-picture {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.choice-picture img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.choice-picture .choice-letter {
+  display: none;
+}
+.choice-picture .choice-label {
+  padding: 0.85rem 1rem;
+}
+/* The answer throws sparks up into the scene. */
+.sparks {
+  position: absolute;
+  left: 1.8rem;
+  top: 50%;
+}
+.sparks i {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tint-strong);
+  opacity: 0;
+}
+.stage-talk[data-leaving] h2,
+.stage-talk[data-leaving] .choice-label {
+  opacity: 0;
+}
+.play-ad {
+  display: flow-root;
+  max-width: 60rem;
+  margin: 9.5rem auto 4rem;
+  padding-inline: 1rem;
+}
+.play-ad:not(:has(ins[data-ad-status="filled"])) {
+  height: 0;
+  margin-block: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage .scene > img {
+    transition: transform 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .scene-near {
+    transition: transform 1.7s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.8s;
+  }
+  .cast-member {
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.35s;
+  }
+  [data-ring="turning"] .cast-member {
+    transition-duration: 0.55s;
+  }
+  [data-ring="turning"] .cast-member[data-on] {
+    transition-duration: 0.12s;
+  }
+  .cast-idle {
+    animation: cast-idle 4.6s calc(var(--i) * -0.83s) ease-in-out infinite alternate;
+  }
+  .stage-flash {
+    animation: stage-flash 0.7s ease-out;
+  }
+  .sparks i {
+    animation: spark 0.55s calc(var(--s) * 12ms) cubic-bezier(0.1, 0.8, 0.4, 1);
+  }
+  .said {
+    animation: said 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .reveal-talk h2 {
+    animation: rise 0.5s 0.4s backwards;
+  }
+  /* The question is said, word by word, in a third of a second; the answers come in where the others were. The first one
+     is there from the start: it is what the page waits for. */
+  [data-said] .question h2 > span {
+    animation: word 0.18s calc(var(--i) * 28ms) both;
+  }
+  [data-said] .choice-label {
+    animation: word 0.22s 0.1s both;
+  }
+}
+@keyframes cast-idle {
+  from {
+    transform: translateY(-4%) rotate(-2deg);
+  }
+  to {
+    transform: translateY(5%) rotate(2deg);
+  }
+}
+@keyframes stage-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc((var(--s) - 2) * 1.7rem), calc(-3.5rem - mod(var(--s) * 7, 5) * 0.9rem)) scale(0.3);
+  }
+}
+@keyframes said {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+@media (width >= 64rem) {
+  .stage-top {
+    padding: 4.75rem 2.5rem 0;
+  }
+  .stage-talk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1rem 1.25rem;
+    padding: 1.5rem 2.5rem 1.5rem;
+  }
+  .question {
+    padding: 2.4rem 2rem 1.9rem;
+  }
+  .question-text {
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+    line-height: 0.95;
+  }
+  .stage-controls {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Result ─────────────────────────────────────────────────────────────── */
+/* The lights go down on the last answer and come back on who they are. The words and buttons are on the page from the
+   start. */
+.result-stage {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4.5rem 1rem 1.5rem;
+  text-align: center;
+}
+.result-emblem {
+  width: min(74vw, 40svh, 24rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.result-score {
+  display: grid;
+  place-content: center;
+  background: var(--box);
+}
+.result-stage h1 {
+  font-size: clamp(3.4rem, min(19vw, 13svh), 6rem);
+  overflow-wrap: anywhere;
+}
+.result-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--tint);
+  padding: 0.35rem 0.8rem;
+  color: var(--tint-ink);
+  font-weight: 750;
+}
+.pull {
+  position: relative;
+  display: grid;
+  min-height: 4.25rem;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--box);
+  padding: 0.35rem 1.1rem 0.35rem 0.45rem;
+  isolation: isolate;
+}
+.pull::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: calc(var(--pull) * 100%);
+  background: var(--line);
+  content: "";
+  transform-origin: left;
+}
+.pull:first-child::before {
+  background: var(--tint);
+}
+.pull:first-child {
+  color: var(--tint-ink);
+}
+.pull img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+.pull .title {
+  font-size: 1.75rem;
+}
+.next-quiz {
+  --title-share: 9.5;
+  --shape: 16 / 10;
+}
+@media (width >= 40rem) {
+  .next-quiz {
+    --title-share: 12;
+    --shape: 3 / 3.7;
+  }
+}
+@media (width >= 64rem) {
+  .result-stage {
+    min-height: min(100svh, 58rem);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    justify-items: start;
+    gap: 4rem;
+    padding: 5rem 2.5rem 3rem 4rem;
+    text-align: left;
+  }
+  .result-emblem {
+    width: min(38vw, 66svh, 36rem);
+  }
+  .result-stage h1 {
+    font-size: clamp(4.6rem, min(10vw, 21svh), 11rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-stage .scene {
+    animation: lights 1.5s ease-in both;
+  }
+  .result-emblem {
+    animation: enter 0.9s 0.55s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  }
+  .result-stage .result-name {
+    animation: rise 0.4s 1.1s both;
+  }
+  .result-stage h1 {
+    animation: title-up 0.7s 1.15s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  }
+  .result-actions {
+    animation: rise 0.5s 1.6s both;
+  }
+}
+/* After the ring the person already knows who they are: everything is there, and only settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .result-stage[data-revealed] .scene {
+    animation: none;
+  }
+  .result-stage[data-revealed] .result-emblem {
+    animation: settle 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .result-stage[data-revealed] .result-name {
+    animation-delay: 0.1s;
+  }
+  .result-stage[data-revealed] h1 {
+    animation-delay: 0.15s;
+  }
+  .result-stage[data-revealed] .result-actions {
+    animation-delay: 0.5s;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.86);
+  }
+}
+@keyframes lights {
+  0%,
+  35% {
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-14deg);
+  }
+}
+@keyframes title-up {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(35%);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% -5%);
+  }
+}
+
+/* ── Reporting ──────────────────────────────────────────────────────────── */
+.reason {
+  display: flex;
+  min-height: 2.9rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 0.9rem;
+  background: var(--box-hover);
+  padding-inline: 0.95rem;
+  font-weight: 600;
+}
+.reason:has(:checked) {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.reason:has(:focus-visible) {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.reason input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  accent-color: var(--tint-ink);
 }

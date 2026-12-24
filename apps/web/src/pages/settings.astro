@@ -1,47 +1,138 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import { Face } from "@/components/player/Player";
 import DeleteAccount from "@/components/profile/DeleteAccount";
 import ProfileSettingsForm from "@/components/profile/ProfileSettingsForm";
-import { getProfile } from "@/lib/api-server";
+import Subscription from "@/components/profile/Subscription";
+import Icon, { type IconName } from "@/components/ui/Icon";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
 
 // clerkMiddleware already turns anonymous visitors away; reaching here without
 // a profile means the Clerk user has no local row yet.
-const user = await getProfile(Astro);
+const [user, { data: settings }] = await Promise.all([getProfile(Astro), apiFetchServer<{ stripe_enabled: boolean }>(Astro, "/settings/public")]);
 if (!user) return Astro.redirect("/login");
+
+const sections: { id: string; label: string; icon: IconName }[] = [
+  { id: "perfil", label: "Perfil", icon: "user" },
+  { id: "aparencia", label: "Aparência", icon: "brush" },
+  { id: "assinatura", label: "Assinatura", icon: "star" },
+  { id: "excluir", label: "Excluir conta", icon: "trash" },
+];
 ---
 
 <Layout title="Configurações | FunSona" description="Gerencie sua conta e preferências no FunSona.">
+  <div class="mx-auto max-w-[78rem] px-4 pb-24 pt-6 sm:px-6 lg:px-10 lg:pt-10">
+    <a href="/profile/me" class="act -ml-3"><Icon name="back" className="h-5 w-5" />Ver perfil</a>
+    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-10">Configurações</h1>
 
-  <!-- ══ HERO ══ -->
-  <div class="bg-slate-900 border-b border-slate-800">
-    <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-4">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-500/15 text-2xl">⚙️</div>
-        <div>
-          <p class="mb-0.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Conta</p>
-          <h1 class="text-2xl font-black leading-tight text-white sm:text-3xl">Configurações</h1>
-        </div>
-        <a href="/profile/me" class="ml-auto hidden items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-slate-600 hover:text-white sm:inline-flex">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-          Ver perfil
-        </a>
+    <div class="columns">
+      <nav aria-label="Seções das configurações" class="menu-side no-bar">
+        {sections.map(({ id, label, icon }, i) => (
+          <a href={`#${id}`} data-astro-reload aria-current={i === 0 ? "true" : undefined}><Icon name={icon} className="h-5 w-5 shrink-0" />{label}</a>
+        ))}
+      </nav>
+
+      <div class="min-w-0">
+        <section id="perfil" aria-labelledby="perfil-titulo">
+          <h2 id="perfil-titulo" class="title">Perfil</h2>
+          <ProfileSettingsForm
+            client:load
+            initialDisplayName={user.display_name || ""}
+            initialBio={user.bio || ""}
+            initialAvatarUrl={user.avatar_url || ""}
+            initialBannerUrl={user.banner_url || ""}
+          />
+        </section>
+
+        <section id="aparencia" aria-labelledby="aparencia-titulo">
+          <h2 id="aparencia-titulo" class="title">Aparência</h2>
+          <div class="lively flex flex-wrap items-center gap-x-8 gap-y-6">
+            <Face player={user} className="my-3 ml-3 h-20 w-20" />
+            <p class="max-w-md flex-1 basis-60 text-lg leading-snug text-[var(--color-text-secondary)]">Banner, moldura da foto, cor do nome e estilo dos seus comentários.</p>
+            <a href="/profile/customize" class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />Personalizar</a>
+          </div>
+        </section>
+
+        <section id="assinatura" aria-labelledby="assinatura-titulo">
+          <h2 id="assinatura-titulo" class="title">Assinatura</h2>
+          <Subscription client:idle onSale={Boolean(settings?.stripe_enabled)} />
+        </section>
+
+        <section id="excluir">
+          <DeleteAccount client:idle handle={user.handle} mayPay={Boolean(user.stripe_customer_id)} />
+        </section>
       </div>
     </div>
   </div>
-
-  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 shadow-lg sm:p-8">
-      <ProfileSettingsForm
-        client:load
-        initialDisplayName={user.display_name || ""}
-        initialBio={user.bio || ""}
-        initialAvatarUrl={user.avatar_url || ""}
-        initialBannerUrl={user.banner_url || ""}
-      />
-    </div>
-    <div class="mt-8 rounded-3xl border border-red-500/30 bg-[var(--color-surface-elevated)] p-6 shadow-lg sm:p-8">
-      <DeleteAccount client:load handle={user.handle} mayPay={Boolean(user.stripe_customer_id)} />
-    </div>
-  </div>
-
 </Layout>
+
+<style>
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+  section + section {
+    margin-top: 3.25rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  section > h2 {
+    margin-bottom: 1.25rem;
+    font-size: 2.4rem;
+  }
+  /* On a phone everything is one column, and the menu would only repeat it. */
+  .menu-side {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .columns {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 46rem);
+      gap: 5rem;
+    }
+    .menu-side {
+      position: sticky;
+      top: 6rem;
+      display: grid;
+      gap: 0.25rem;
+      align-self: start;
+    }
+    .menu-side a {
+      display: flex;
+      min-height: 3.1rem;
+      align-items: center;
+      gap: 0.85rem;
+      border-radius: 0.9rem;
+      padding-inline: 1rem;
+      color: var(--color-text-secondary);
+      font-size: 1.1rem;
+      font-weight: 650;
+      transition: background-color 0.16s, color 0.16s;
+    }
+    .menu-side a:hover {
+      color: var(--color-text-primary);
+    }
+    .menu-side a[aria-current] {
+      background: var(--box-hover);
+      color: var(--color-text-primary);
+    }
+  }
+</style>
+
+<script>
+  // The menu marks the section in sight: the last one whose top went past the first third of the screen. At the end of
+  // the page it is the last one, which may never get that high.
+  document.addEventListener("astro:page-load", () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".menu-side a")];
+    if (!links.length) return;
+    const parts = links.map((link) => document.querySelector(link.hash));
+    const mark = () => {
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const at = end ? links.length - 1 : Math.max(0, parts.findLastIndex((part) => (part?.getBoundingClientRect().top ?? Infinity) < window.innerHeight / 3));
+      links.forEach((link, i) => (i === at ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+    };
+    const stop = new AbortController();
+    window.addEventListener("scroll", mark, { passive: true, signal: stop.signal });
+    document.addEventListener("astro:before-swap", () => stop.abort(), { once: true });
+    mark();
+  });
+</script>

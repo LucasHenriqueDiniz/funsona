@@ -1,5 +1,5 @@
 import { $authStore } from "@clerk/astro/client";
-import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 import { CLERK_TIMEOUT_MS, getClerkIfLoaded } from "@/lib/clerk-client";
 
 // The single way the browser talks to the API.
@@ -38,6 +38,8 @@ const signedInUser = () => $authStore.get().userId;
 
 /** Resolves a fresh Clerk session token, or null when signed out / Clerk unavailable. */
 export async function getSessionToken(opts?: { skipCache?: boolean; required?: boolean }): Promise<string | null> {
+  // On a preview Clerk refuses the domain: there is nobody to wait for.
+  if (readsThroughOwnServer(window.location.hostname)) return null;
   // Clerk's script can be slow or blocked. Someone signed in waits for it, or they would be treated as a stranger. A
   // visitor without an account has no token to wait for, except that Back can bring a page from before the login: a
   // request that needs the account gives Clerk a moment to say so.

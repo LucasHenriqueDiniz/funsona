@@ -1,116 +1,120 @@
 ---
+import Reading from "@/components/Reading.astro";
 import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout title="Política de Privacidade | FunSona" description="Política de Privacidade do FunSona. Saiba como tratamos seus dados pessoais." canonical="/privacy">
-  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-    <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-8">Política de Privacidade</h1>
-    
-    <div class="max-w-none">
-      <p class="text-[var(--color-text-secondary)] mb-6">Última atualização: 18 de outubro de 2026</p>
+  <Reading title="Política de Privacidade">
+    <Fragment slot="date">Última atualização: 24 de dezembro de 2026</Fragment>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">1. Introdução</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        O FunSona (&quot;nós&quot;, &quot;nosso&quot; ou &quot;plataforma&quot;) está comprometido em proteger sua privacidade. 
-        Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos seus dados pessoais 
-        quando você usa nossa plataforma de quizzes.
-      </p>
+    <h2>1. Introdução</h2>
+    <p>
+      O FunSona (&quot;nós&quot;, &quot;nosso&quot; ou &quot;plataforma&quot;) está comprometido em proteger sua privacidade.
+      Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos seus dados pessoais
+      quando você usa nossa plataforma de quizzes.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">2. Dados que Coletamos</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Coletamos os seguintes tipos de dados:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li><strong>Dados de conta:</strong> nome de usuário (handle), nome de exibição, email, foto de perfil (opcional).</li>
-        <li><strong>Dados de uso:</strong> quizzes criados, quizzes jogados, pontuações, conquistas, streaks.</li>
-        <li><strong>Dados técnicos:</strong> endereço IP, tipo de navegador, cookies, identificadores de dispositivo.</li>
-        <li><strong>Dados de pagamento:</strong> processados exclusivamente pelo Stripe. Não armazenamos dados de cartão de crédito.</li>
-      </ul>
+    <h2>2. Dados que Coletamos</h2>
+    <p>Coletamos os seguintes tipos de dados:</p>
+    <ul>
+      <li><strong>Dados de conta:</strong> nome de usuário (handle), nome de exibição, email, foto de perfil (opcional).</li>
+      <li><strong>Dados de uso:</strong> quizzes criados, quizzes jogados, pontuações, conquistas, streaks.</li>
+      <li><strong>Jogadas sem conta:</strong> contamos quantas pessoas jogaram cada quiz, o que foi escolhido e em que pergunta pararam, sem saber quem jogou. O seu resultado fica guardado só no seu navegador, por até 7 dias, para valer se você criar uma conta.</li>
+      <li><strong>Mensagens e denúncias:</strong> o que você escreve no Contato, com o email informado, e o que escreve ao denunciar um quiz ou um comentário.</li>
+      <li><strong>Dados técnicos:</strong> endereço IP, tipo de navegador, cookies, identificadores de dispositivo.</li>
+      <li><strong>Dados de pagamento:</strong> processados exclusivamente pelo Stripe. Não armazenamos dados de cartão de crédito.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">3. Como Usamos seus Dados</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Usamos seus dados para:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>Fornecer e melhorar os serviços do FunSona.</li>
-        <li>Personalizar sua experiência (recomendações, leaderboard).</li>
-        <li>Processar pagamentos (via Stripe).</li>
-        <li>Exibir anúncios via Google AdSense.</li>
-        <li>Enviar comunicações importantes sobre sua conta.</li>
-        <li>Cumprir obrigações legais.</li>
-      </ul>
+    <h2>3. Como Usamos seus Dados</h2>
+    <p>Usamos seus dados para:</p>
+    <ul>
+      <li>Fornecer e melhorar os serviços do FunSona.</li>
+      <li>Personalizar sua experiência (recomendações, leaderboard).</li>
+      <li>Processar pagamentos (via Stripe).</li>
+      <li>Exibir anúncios via Google AdSense.</li>
+      <li>Enviar comunicações importantes sobre sua conta.</li>
+      <li>Cumprir obrigações legais.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">4. Cookies e Tecnologias Semelhantes</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Usamos cookies para: (a) manter sua sessão de login, (b) analisar tráfego (Google Analytics),
-        (c) exibir anúncios via Google AdSense. Para visitantes no Espaço Econômico Europeu e Reino Unido,
-        o consentimento para cookies de anúncios e analytics é solicitado e gerenciado através do sistema de
-        mensagens de privacidade do Google, que permite aceitar ou recusar cookies não essenciais antes que
-        sejam definidos. Você pode revisar e alterar sua escolha a qualquer momento através desse mesmo aviso.
-      </p>
+    <h2>4. Cookies e Tecnologias Semelhantes</h2>
+    <p>
+      Usamos cookies para: (a) manter sua sessão de login, (b) analisar tráfego (Google Analytics),
+      (c) exibir anúncios via Google AdSense. Para visitantes no Espaço Econômico Europeu e Reino Unido,
+      o consentimento para cookies de anúncios e analytics é solicitado e gerenciado através do sistema de
+      mensagens de privacidade do Google, que permite aceitar ou recusar cookies não essenciais antes que
+      sejam definidos. Você pode revisar e alterar sua escolha a qualquer momento através desse mesmo aviso.
+    </p>
 
-      <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mt-6 mb-3">Publicidade do Google</h3>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>
-          Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas
-          anteriores do usuário a este site ou a outros sites.
-        </li>
-        <li>
-          O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios para
-          você com base nas suas visitas a este site e/ou a outros sites na Internet.
-        </li>
-        <li>
-          Você pode desativar a publicidade personalizada nas
-          <a href="https://www.google.com/settings/ads" class="text-brand-600 hover:underline dark:text-brand-400" rel="noopener noreferrer" target="_blank">Configurações de anúncios do Google</a>.
-        </li>
-        <li>
-          Outros fornecedores e redes de anúncios também podem veicular anúncios neste site. Você pode desativar
-          os cookies de publicidade personalizada desses fornecedores em
-          <a href="https://www.aboutads.info/choices/" class="text-brand-600 hover:underline dark:text-brand-400" rel="noopener noreferrer" target="_blank">www.aboutads.info/choices</a>.
-        </li>
-      </ul>
+    <h3>Publicidade do Google</h3>
+    <ul>
+      <li>
+        Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas
+        anteriores do usuário a este site ou a outros sites.
+      </li>
+      <li>
+        O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios para
+        você com base nas suas visitas a este site e/ou a outros sites na Internet.
+      </li>
+      <li>
+        Você pode desativar a publicidade personalizada nas
+        <a href="https://www.google.com/settings/ads" rel="noopener noreferrer" target="_blank">Configurações de anúncios do Google</a>.
+      </li>
+      <li>
+        Outros fornecedores e redes de anúncios também podem veicular anúncios neste site. Você pode desativar
+        os cookies de publicidade personalizada desses fornecedores em
+        <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">www.aboutads.info/choices</a>.
+      </li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">5. Compartilhamento de Dados</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Compartilhamos dados apenas com:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li><strong>Stripe:</strong> para processamento de pagamentos.</li>
-        <li><strong>Google:</strong> para Analytics e AdSense (anonimizado quando possível).</li>
-        <li><strong>Cloudflare:</strong> para hospedagem, banco de dados e armazenamento de arquivos.</li>
-        <li><strong>Clerk:</strong> para autenticação e gerenciamento de contas.</li>
-      </ul>
-      <p class="text-[var(--color-text-secondary)] mb-4">Não vendemos seus dados pessoais a terceiros.</p>
+    <h2>5. Compartilhamento de Dados</h2>
+    <p>Compartilhamos dados apenas com:</p>
+    <ul>
+      <li><strong>Stripe:</strong> para processamento de pagamentos.</li>
+      <li><strong>Google:</strong> para Analytics e AdSense (anonimizado quando possível).</li>
+      <li><strong>Cloudflare:</strong> para hospedagem, banco de dados e armazenamento de arquivos.</li>
+      <li><strong>Clerk:</strong> para autenticação e gerenciamento de contas.</li>
+    </ul>
+    <p>Não vendemos seus dados pessoais a terceiros.</p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">6. Seus Direitos (LGPD/GDPR)</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Você tem os seguintes direitos:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>Acessar seus dados pessoais.</li>
-        <li>Corrigir dados incompletos ou desatualizados.</li>
-        <li>Solicitar exclusão dos seus dados (&quot;direito ao esquecimento&quot;).</li>
-        <li>Revogar consentimento de cookies a qualquer momento.</li>
-        <li>Solicitar portabilidade dos dados.</li>
-      </ul>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Para exercer seus direitos, entre em contato: <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->
-      </p>
+    <h2>6. Seus Direitos (LGPD/GDPR)</h2>
+    <p>Você tem os seguintes direitos:</p>
+    <ul>
+      <li>Acessar seus dados pessoais.</li>
+      <li>Corrigir dados incompletos ou desatualizados.</li>
+      <li>Solicitar exclusão dos seus dados (&quot;direito ao esquecimento&quot;).</li>
+      <li>Revogar consentimento de cookies a qualquer momento.</li>
+      <li>Solicitar portabilidade dos dados.</li>
+    </ul>
+    <p>
+      Para exercer seus direitos, entre em contato: <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">7. Segurança</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Adotamos medidas técnicas e organizacionais para proteger seus dados, incluindo criptografia em trânsito (TLS), 
-        autenticação gerenciada pelo Clerk e acesso ao banco de dados restrito ao servidor da aplicação.
-      </p>
+    <h2>7. Segurança</h2>
+    <p>
+      Adotamos medidas técnicas e organizacionais para proteger seus dados, incluindo criptografia em trânsito (TLS),
+      autenticação gerenciada pelo Clerk e acesso ao banco de dados restrito ao servidor da aplicação.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">8. Retenção de Dados</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Mantemos seus dados enquanto sua conta estiver ativa. Se você excluir sua conta, seus dados pessoais serão 
-        removidos em até 30 dias, exceto quando houver obrigação legal de retenção.
-      </p>
+    <h2>8. Retenção de Dados</h2>
+    <p>
+      Mantemos seus dados enquanto sua conta estiver ativa. Se você excluir sua conta, seus dados pessoais serão
+      removidos em até 30 dias, exceto quando houver obrigação legal de retenção.
+    </p>
+    <ul>
+      <li><strong>Mensagens do Contato:</strong> apagadas 180 dias depois do envio.</li>
+      <li><strong>Denúncias:</strong> o texto que você escreve é apagado 180 dias depois de a denúncia ser resolvida.</li>
+      <li><strong>Denúncias sem conta:</strong> guardamos só um código gerado a partir do seu endereço IP, para não repetir a mesma denúncia. Ele é apagado quando a denúncia é resolvida, ou em até 30 dias.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">9. Alterações nesta Política</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Podemos atualizar esta política periodicamente. Notificaremos você sobre mudanças significativas por email 
-        ou através da plataforma.
-      </p>
+    <h2>9. Alterações nesta Política</h2>
+    <p>
+      Podemos atualizar esta política periodicamente. Notificaremos você sobre mudanças significativas por email
+      ou através da plataforma.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">10. Contato</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Dúvidas sobre privacidade? Entre em contato: <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->
-      </p>
-    </div>
-  </div>
+    <h2>10. Contato</h2>
+    <p>
+      Dúvidas sobre privacidade? Entre em contato: <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
+    </p>
+  </Reading>
 </Layout>

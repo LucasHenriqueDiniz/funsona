@@ -1,0 +1,225 @@
+---
+import Icon from "@/components/ui/Icon";
+import { coverHue, coverPicture } from "@/lib/picture";
+
+// A page to read: the title, the date, an index of the text and one comfortable column. The legal pages and the guides
+// use it. The index is made from the text's own h2, so it cannot disagree with it.
+interface Props {
+  title: string;
+  lead?: string;
+  /** A picture between the title and the text. */
+  cover?: string;
+}
+
+const { title, lead, cover } = Astro.props;
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+const idOf = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const parts: { id: string; name: string }[] = [];
+const text = (await Astro.slots.render("default")).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_match, attributes: string, inner: string) => {
+  const id = attributes.match(/\bid="([^"]+)"/)?.[1] ?? idOf(plain(inner));
+  parts.push({ id, name: plain(inner) });
+  return `<h2${attributes.replace(/\s*\bid="[^"]+"/, "")} id="${id}">${inner}</h2>`;
+});
+---
+
+<article class:list={["reading-page", cover && "tinted"]} style={cover ? `--hue:${coverHue(cover)}` : undefined}>
+  <header>
+    <h1>{title}</h1>
+    {lead && <p class="reading-lead">{lead}</p>}
+    <p class="reading-date"><slot name="date" /></p>
+  </header>
+
+  {cover && <img class="reading-cover" src={coverPicture(cover, 1280)} srcset={`${coverPicture(cover, 640)} 640w, ${coverPicture(cover, 1280)} 1280w`} sizes="(width < 64rem) 100vw, 62rem" alt="" fetchpriority="high" decoding="async" />}
+
+  {parts.length > 2 && (
+    <details class="index">
+      <summary>Neste texto<Icon name="down" className="h-5 w-5" /></summary>
+      <ol>
+        {parts.map((part) => <li><a href={`#${part.id}`} set:html={part.name} /></li>)}
+      </ol>
+    </details>
+  )}
+
+  <div class="article-text" set:html={text} />
+</article>
+
+<style>
+  .reading-page {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem);
+    justify-content: center;
+    padding: 2.75rem 1.25rem 5rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 11vw, 5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .reading-lead {
+    margin-top: 1rem;
+    color: var(--color-text-secondary);
+    font-size: 1.3rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .reading-date {
+    margin-top: 1.1rem;
+    color: var(--color-text-muted);
+  }
+  .reading-cover {
+    width: 100%;
+    margin-top: 2rem;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.25rem;
+    object-fit: cover;
+  }
+
+  .index {
+    margin-top: 2rem;
+    border-block: 1px solid var(--line);
+  }
+  .index summary {
+    display: flex;
+    min-height: 3.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    list-style: none;
+  }
+  .index summary::-webkit-details-marker {
+    display: none;
+  }
+  .index summary :global(svg) {
+    color: var(--color-text-muted);
+    transition: transform 0.2s;
+  }
+  .index[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .index ol {
+    padding-bottom: 0.75rem;
+  }
+  .index a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+  }
+  .index a:hover {
+    color: var(--color-text-primary);
+  }
+
+  /* Reading text, not posters: the headings of the text keep their case and the letters are larger. */
+  .article-text {
+    max-width: none;
+    margin-top: 2.25rem;
+    font-size: 1.1875rem;
+    line-height: 1.75;
+  }
+  .article-text :global(h2) {
+    margin-top: 3.25rem;
+    scroll-margin-top: 6rem;
+    font-family: var(--font-sans);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-transform: none;
+  }
+  .article-text > :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  @media (width >= 64rem) {
+    /* The index stands beside the text and follows it. The column of the text stays in the middle of the page. */
+    .reading-page {
+      grid-template-columns: 14rem minmax(0, 42rem) 14rem;
+      column-gap: 3rem;
+      padding-block: 4.75rem 7rem;
+    }
+    header,
+    .article-text {
+      grid-column: 2;
+    }
+    .reading-cover {
+      grid-column: 1 / -1;
+      aspect-ratio: 21 / 9;
+      margin-top: 3rem;
+    }
+    .index {
+      position: sticky;
+      top: 6.5rem;
+      grid-column: 1;
+      align-self: start;
+      margin-top: 3rem;
+      border: 0;
+    }
+    .index summary {
+      min-height: 0;
+      margin-bottom: 0.6rem;
+      pointer-events: none;
+    }
+    .index summary :global(svg) {
+      display: none;
+    }
+    .index ol {
+      border-left: 2px solid var(--line);
+      padding-bottom: 0;
+    }
+    .index a {
+      min-height: 0;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
+      padding: 0.35rem 0 0.35rem 1rem;
+      font-size: 0.98rem;
+    }
+    .index a[aria-current] {
+      border-color: var(--tint);
+      color: var(--color-text-primary);
+      font-weight: 650;
+    }
+    .article-text {
+      grid-row: 3;
+      margin-top: 3rem;
+    }
+    .index {
+      grid-row: 3;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const index = document.querySelector<HTMLDetailsElement>(".index");
+    if (!index) return;
+    // Beside the text it is always open. On a phone it waits closed, or the text would start a screen lower.
+    const beside = matchMedia("(width >= 64rem)");
+    const fit = () => (index.open = beside.matches);
+    fit();
+    beside.addEventListener("change", fit);
+
+    // The part being read is the last one whose title went past the top third of the screen.
+    const links = [...index.querySelectorAll("a")];
+    const heads = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    const mark = () => {
+      const line = window.innerHeight / 3;
+      const current = heads.findLastIndex((head) => head && head.getBoundingClientRect().top < line);
+      links.forEach((link, i) => (i === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+    };
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+    document.addEventListener("astro:before-swap", () => window.removeEventListener("scroll", mark), { once: true });
+  });
+</script>

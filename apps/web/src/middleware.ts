@@ -1,7 +1,7 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
-import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
 // "Advanced Mode" — Cloudflare then ignores public/_headers entirely for any
@@ -85,8 +85,8 @@ const SECURITY_HEADERS: Record<string, string> = {
 // cross-origin round-trip on every render whose failure logged the user out.
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
-const PROTECTED_PATHS = ["/profile/me", "/quiz/new", "/settings"];
-const EDIT_QUIZ_PATH = /^\/quiz\/[^/]+\/edit\/?$/;
+const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/settings"];
+const OWN_QUIZ_PATH = /^\/quiz\/[^/]+\/(edit|numbers)\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the
 // values it hands the Worker. Clerk then holds a secret key that isn't a key,
@@ -111,7 +111,7 @@ const auth = defineMiddleware((context, next) => {
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
-      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || EDIT_QUIZ_PATH.test(path);
+      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
       if (isProtected && !authFn().userId) {
         return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
       }
@@ -164,8 +164,10 @@ const apiBinding = defineMiddleware((context, next) => {
   return next();
 });
 
-const securityHeaders = defineMiddleware(async (_context, next) => {
+const securityHeaders = defineMiddleware(async (context, next) => {
   const response = await next();
+  // A preview deploy is a whole copy of the site on another address. Cloudflare marks no page of it as noindex.
+  if (readsThroughOwnServer(context.url.hostname)) response.headers.set("X-Robots-Tag", "noindex");
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }

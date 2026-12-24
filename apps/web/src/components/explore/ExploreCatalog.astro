@@ -1,6 +1,10 @@
 ---
 import QuizCard from "@/components/QuizCard.astro";
+import CategoryIcon from "@/components/ui/CategoryIcon";
+import Icon from "@/components/ui/Icon";
+import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
+import { categoryHue, categoryIcon, EVERY_CATEGORY_ICON } from "@/lib/categories";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
 
@@ -21,7 +25,6 @@ const basePath = selectedCategory ? getExploreCategoryUrl(selectedCategory.slug)
 const categoryText = selectedCategory ? getCategoryText(selectedCategory, locale) : null;
 const headline = categoryText?.headline || "Explore quizzes para qualquer mood.";
 const description = categoryText?.description || "Busque por tema, filtre por categoria e encontre o próximo quiz para jogar ou compartilhar.";
-const eyebrow = categoryText ? `${selectedCategory?.emoji} ${categoryText.name}` : null;
 const limit = EXPLORE_PAGE_SIZE;
 const pageNum = Math.max(1, page || 1);
 
@@ -50,7 +53,9 @@ const { data: rawQuizzes, meta: apiMeta, error: apiError } = isCategoryMode
   : await apiFetch(`/quizzes?${params.toString()}`);
 const allQuizzes = rawQuizzes || [];
 // Tabs link only categories that have a curated quiz: an empty one answers 404.
-const populatedCategories = exploreCategories.filter((cat) => catalogue.some((quiz: any) => quizMatchesCategory(quiz, cat)));
+const populatedCategories = exploreCategories
+  .map((cat) => ({ cat, count: catalogue.filter((quiz: any) => quizMatchesCategory(quiz, cat)).length }))
+  .filter(({ count }) => count > 0);
 const filteredQuizzes = isCategoryMode
   ? allQuizzes.filter((quiz: any) => quizMatchesCategory(quiz, selectedCategory!)).filter((quiz: any) => !search || matchesSearch(search, [quiz.title, quiz.description, ...(quiz.tags || [])]))
   : allQuizzes;
@@ -59,11 +64,22 @@ const quizzes = isCategoryMode ? filteredQuizzes.slice(offset, offset + limit) :
 const total = isCategoryMode ? filteredQuizzes.length : Number(apiMeta?.total || quizzes.length || 0);
 const totalPages = Math.max(1, Math.ceil(total / limit));
 
-const currentSortLabel = sortOptions.find((o) => o.value === sort)?.label || "Mais recentes";
-
-// Hero collage: up to 3 covers of the quizzes listed here. It used to fill gaps with
-// images hotlinked from quizpanda.com, where the seed catalogue came from.
-const heroCovers = (isCategoryMode ? filteredQuizzes : allQuizzes).map((quiz: any) => quiz?.cover_url).filter(Boolean).slice(0, 3);
+// "Todos" and the categories. A phone shows two rows of three and opens the rest; the chosen one is always in sight.
+const PHONE_TILES = 6;
+const tiles = [
+  { name: "Todos", count: catalogue.length, icon: EVERY_CATEGORY_ICON, hue: undefined as number | undefined, href: withParams("/explore", { sort, search }), current: !selectedCategory },
+  ...populatedCategories.map(({ cat, count }) => ({
+    name: getCategoryText(cat, locale).name,
+    count,
+    icon: categoryIcon(cat),
+    hue: categoryHue(cat),
+    href: withParams(getExploreCategoryUrl(cat.slug), { sort, search }),
+    current: selectedCategory?.slug === cat.slug,
+  })),
+];
+const folded = tiles.length > PHONE_TILES;
+const inSight = tiles.findIndex((tile) => tile.current) >= PHONE_TILES - 1 ? PHONE_TILES - 2 : PHONE_TILES - 1;
+const chosen = tiles.find((tile) => tile.current) ?? tiles[0];
 
 const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   if (totalPages <= 7) return i + 1;
@@ -75,251 +91,367 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 });
 ---
 
-<!-- ══════════════════════════════ HERO BANNER ══════════════════════════════ -->
-<div class="bg-slate-900 overflow-hidden">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <div class="flex items-center gap-10 lg:gap-16">
-
-      <!-- Left: text + search -->
-      <div class="min-w-0 flex-1">
-        {eyebrow ? (
-          <div class="mb-4 flex items-center gap-2">
-            <span class="text-2xl">{selectedCategory?.emoji}</span>
-            <span class="text-sm font-bold uppercase tracking-[0.15em] text-brand-400">{categoryText?.name}</span>
-          </div>
-        ) : (
-          <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Catálogo</p>
-        )}
-        <h1 class="mb-3 font-black leading-tight text-white" style="font-size:clamp(1.6rem,3.5vw,2.5rem)">
-          {headline}
-        </h1>
-        <p class="text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>
-
-        <!-- Search bar -->
-        <form action={basePath} method="get" class="mt-7 flex gap-3">
-          {sort && <input type="hidden" name="sort" value={sort} />}
-          {tagParam && <input type="hidden" name="tag" value={tagParam} />}
-          <div class="relative flex-1">
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input
-              type="text"
-              name="search"
-              value={search}
-              placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
-              class="h-12 w-full rounded-xl border border-slate-700 bg-slate-800 pl-11 pr-4 text-sm font-medium text-white outline-none transition placeholder:text-slate-500 hover:border-slate-600 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20"
-            />
-          </div>
-          <button type="submit" class="h-12 rounded-xl bg-brand-500 px-6 font-bold text-white transition hover:bg-brand-600 whitespace-nowrap">
-            Buscar
-          </button>
-        </form>
-      </div>
-
-      <!-- Right: quiz cover collage (desktop only) -->
-      <!-- No overflow-hidden on outer container so rotated cards aren't clipped -->
-      <div class="relative hidden h-[300px] w-[280px] shrink-0 lg:block xl:w-[320px]">
-        <!-- ambient glow -->
-        <div class="absolute inset-0 rounded-full" style="background:radial-gradient(ellipse at center,rgba(99,102,241,0.14) 0%,transparent 70%);pointer-events:none"></div>
-
-        <!-- Card back-left -->
-        <div class="absolute" style="left:0px;top:36px;transform:rotate(-11deg);z-index:1">
-          <div class="h-[190px] w-[120px] overflow-hidden rounded-2xl border border-white/10 shadow-xl" style="opacity:0.72">
-            {heroCovers[1] && <img src={heroCovers[1]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
-          </div>
-        </div>
-
-        <!-- Card back-right -->
-        <div class="absolute" style="right:0px;top:28px;transform:rotate(10deg);z-index:1">
-          <div class="h-[190px] w-[120px] overflow-hidden rounded-2xl border border-white/10 shadow-xl" style="opacity:0.72">
-            {heroCovers[2] && <img src={heroCovers[2]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
-          </div>
-        </div>
-
-        <!-- Card front-center -->
-        <div class="absolute" style="left:50%;top:0;transform:translateX(-50%) rotate(-1.5deg);z-index:2">
-          <div class="relative h-[240px] w-[150px] overflow-hidden rounded-2xl border border-white/25 shadow-2xl shadow-black/60">
-            {heroCovers[0] && <img src={heroCovers[0]} alt="" class="h-full w-full object-cover" loading="lazy" />}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-            <div class="absolute bottom-3 left-3 right-3">
-              <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-white/55">Em alta</p>
-              <p class="mt-0.5 text-xs font-black leading-snug text-white">Descubra seu resultado</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
+<div class="px-4 pb-7 pt-7 sm:px-6 lg:px-10 lg:pb-10 lg:pt-14">
+  <h1 class="title max-w-[16ch] text-[clamp(3.4rem,16vw,4.6rem)] lg:max-w-none lg:text-[clamp(5rem,8.2vw,8.5rem)]">{headline}</h1>
+  <div class="mt-5 grid grid-cols-1 items-end gap-x-14 gap-y-6 lg:mt-7 lg:grid-cols-2">
+    <p class="max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{description}</p>
+    <form action={basePath} method="get" role="search" class="search">
+      {sort && <input type="hidden" name="sort" value={sort} />}
+      {tagParam && <input type="hidden" name="tag" value={tagParam} />}
+      <Icon name="search" className="h-7 w-7 shrink-0 text-[var(--tint)]" />
+      <input
+        type="search"
+        name="search"
+        value={search}
+        aria-label="Buscar quizzes"
+        placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
+      />
+      {search && <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined })} class="act !px-2.5" aria-label="Limpar a busca" title="Limpar a busca"><Icon name="close" className="h-6 w-6" /></a>}
+      <button type="submit" class="btn btn-play min-h-12">Buscar</button>
+    </form>
   </div>
 </div>
 
-<!-- ══════════════════════════════ FILTER BAR ══════════════════════════════ -->
-<div class="sticky top-[5.8rem] z-30 border-b border-[var(--color-border)] bg-[var(--color-surface)]/90 backdrop-blur-md">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-3 overflow-x-auto py-3" style="scrollbar-width:none;-webkit-overflow-scrolling:touch">
-      <!-- "Todos" ("All") pill -->
-      <a
-        href={withParams("/explore", { sort, search })}
-        data-astro-prefetch="viewport"
-        class={`flex-shrink-0 rounded-full px-4 py-2 text-sm font-bold transition whitespace-nowrap ${!selectedCategory ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-      >
-        Todos
-      </a>
+<div class="strip-room px-4 pb-4 sm:px-6"><RankingStrip client:media="(width < 75rem)" /></div>
 
-      <!-- Divider -->
-      <div class="h-5 w-px flex-shrink-0 bg-[var(--color-border)]"></div>
-
-      <!-- Category pills — prefetch on viewport entry so clicking is instant -->
-      {populatedCategories.map((cat) => {
-        const text = getCategoryText(cat, locale);
-        const active = selectedCategory?.slug === cat.slug;
-        return (
-          <a
-            href={withParams(getExploreCategoryUrl(cat.slug), { sort, search })}
-            data-astro-prefetch="viewport"
-            class={`flex-shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition whitespace-nowrap ${active ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-          >
-            <span class="text-base leading-none">{cat.emoji}</span>
-            {text.name}
-          </a>
-        );
-      })}
-
-      <!-- Right: clear filters -->
-      {(selectedCategory || search) && (
-        <>
-          <div class="h-5 w-px flex-shrink-0 bg-[var(--color-border)]"></div>
-          <a href="/explore" class="flex-shrink-0 flex items-center gap-1 rounded-full border border-[var(--color-border)] px-3 py-2 text-xs font-bold text-[var(--color-text-muted)] transition hover:border-red-400/50 hover:text-red-500 whitespace-nowrap">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-            Limpar
-          </a>
-        </>
-      )}
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════ MAIN CONTENT ══════════════════════════════ -->
-<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-
-  <!-- Results header: count + sort -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    {!apiError && (
-      <p class="text-sm font-medium text-[var(--color-text-muted)]">
-        <span class="font-extrabold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</span>
-        {total === 1 ? " quiz encontrado" : " quizzes encontrados"}
-        {search && <span class="ml-1 text-[var(--color-text-muted)]">para "<span class="text-[var(--color-text-primary)]">{search}</span>"</span>}
-      </p>
-    )}
-
-    <!-- Sort pills -->
-    <div class="flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-1">
-      {sortOptions.map((option) => (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })}
-          class={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${sort === option.value ? "bg-brand-500 text-white shadow-sm" : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)]"}`}
-        >
-          {option.label}
+<div class="beside">
+<div class="min-w-0">
+<nav id="categorias" aria-label="Categorias" class="scroll-mt-20 px-4 sm:px-6 lg:px-10">
+  <ul class="cats" data-folded={folded ? "" : undefined}>
+    {tiles.map((tile, i) => (
+      <li data-extra={folded && i >= inSight && !tile.current ? "" : undefined}>
+        {/* prefetch on viewport entry so clicking is instant */}
+        <a href={tile.href} data-astro-prefetch="viewport" class="cat tinted" style={tile.hue === undefined ? undefined : `--hue:${tile.hue}`} aria-current={tile.current ? "page" : undefined}>
+          <CategoryIcon d={tile.icon} className="cat-icon" />
+          <span class="cat-name">{tile.name}</span>
+          <span class="cat-count" aria-label={tile.count === 1 ? "1 quiz" : `${tile.count} quizzes`}>{tile.count}</span>
         </a>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+    {folded && (
+      <li class="cat-more">
+        <button type="button" class="cat" aria-expanded="false">
+          <Icon name="down" className="cat-icon" />
+          <span class="cat-name">Mais {tiles.length - PHONE_TILES + 1}</span>
+        </button>
+      </li>
+    )}
+  </ul>
+</nav>
 
-  <!-- Quiz grid -->
+<div class="bar">
+  {/* How many there are; and once the categories are out of sight, which one this is and the way back to them. */}
+  <p class="bar-count">
+    {!apiError && (
+      <>
+        <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
+        {total === 1 ? " quiz" : " quizzes"}<span class="max-sm:sr-only">{total === 1 ? " encontrado" : " encontrados"}{search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}</span>
+      </>
+    )}
+  </p>
+  <a href="#categorias" class="bar-back act -ml-3" aria-label={`Categoria: ${chosen.name}. Trocar`}>
+    <span class="tinted contents" style={chosen.hue === undefined ? undefined : `--hue:${chosen.hue}`}><CategoryIcon d={chosen.icon} className="h-6 w-6 shrink-0 text-[var(--tint)]" /></span>
+    <span class="font-bold text-[var(--color-text-primary)] max-sm:sr-only">{chosen.name}</span>
+    <Icon name="up" className="h-4 w-4 shrink-0" />
+  </a>
+  <ul class="-mr-3 flex" aria-label="Ordem">
+    {sortOptions.map((option) => (
+      <li>
+        <a href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })} aria-current={sort === option.value ? "true" : undefined} aria-label={option.label} class="sort"><span class="max-sm:hidden">Mais&nbsp;</span><span class="sort-word">{option.label.replace("Mais ", "")}</span></a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<div class="px-4 pb-20 sm:px-6 lg:px-10">
   {quizzes.length > 0 ? (
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {quizzes.map((quiz: any) => <QuizCard {...quiz} />)}
-    </div>
-  ) : apiError ? (
-    <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-6 py-20 text-center">
-      <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-3xl">🔌</div>
-      <p class="text-lg font-extrabold text-[var(--color-text-primary)]">Não conseguimos carregar os quizzes agora.</p>
-      <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tente de novo em alguns minutos.</p>
-      <a href={Astro.url.pathname + Astro.url.search} class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
-        Tentar de novo
-      </a>
+    <div class="wall">
+      {quizzes.map((quiz: any, i: number) => <QuizCard quiz={quiz} large={i % 13 === 0} />)}
     </div>
   ) : (
-    <div class="flex flex-col items-center rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] py-20 text-center">
-      <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-3xl">🔎</div>
-      <p class="text-lg font-extrabold text-[var(--color-text-primary)]">Nenhum quiz encontrado.</p>
-      <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tente outro termo ou limpe os filtros.</p>
-      <a href="/explore" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
-        Ver todos os quizzes
-      </a>
+    <div class="speech mx-auto mt-14 max-w-xl p-6 pt-9 text-center sm:p-9 sm:pt-11">
+      <span class="speech-name">FunSona</span>
+      <p class="title text-[clamp(2.4rem,9vw,3.4rem)]">{apiError ? "Não conseguimos carregar os quizzes agora." : "Nenhum quiz encontrado."}</p>
+      <p class="mt-3 text-lg text-[var(--color-text-secondary)]">{apiError ? "Tente de novo em alguns minutos." : "Tente outro termo ou limpe os filtros."}</p>
+      {apiError
+        ? <a href={Astro.url.pathname + Astro.url.search} class="btn btn-play mt-6">Tentar de novo</a>
+        : <a href="/explore" class="btn btn-play mt-6">Ver todos os quizzes</a>}
     </div>
   )}
 
-  <!-- Pagination -->
   {totalPages > 1 && (
-    <div class="flex items-center justify-center gap-2 pt-2">
-      {pageNum > 1 ? (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })}
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        </a>
-      ) : (
-        <div class="h-10 w-10"></div>
+    <nav aria-label="Páginas" class="mt-14 flex items-center justify-center gap-1">
+      {pageNum > 1 && (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })} class="page" aria-label="Página anterior"><Icon name="back" className="h-5 w-5" /></a>
       )}
-
-      <div class="flex items-center gap-1">
-        {pageNumbers.map((p) => {
-          const active = p === pageNum;
-          return (
-            <a
-              href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })}
-              class={`flex h-10 min-w-[2.5rem] items-center justify-center rounded-xl px-2 text-sm font-bold transition ${active ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-brand-400/50 hover:text-brand-500"}`}
-            >
-              {p}
-            </a>
-          );
-        })}
-      </div>
-
-      {pageNum < totalPages ? (
-        <a
-          href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })}
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-brand-400/50 hover:text-brand-500"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </a>
-      ) : (
-        <div class="h-10 w-10"></div>
+      {pageNumbers.map((p) => (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })} class="page" aria-label={`Página ${p}`} aria-current={p === pageNum ? "page" : undefined}>{p}</a>
+      ))}
+      {pageNum < totalPages && (
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })} class="page" aria-label="Próxima página"><Icon name="next" className="h-5 w-5" /></a>
       )}
-    </div>
+    </nav>
   )}
 
   <!-- Editorial content — below the fold, crawlable, non-intrusive -->
-  {categoryText?.longDescription ? (
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-      <h2 class="mb-3 text-lg font-extrabold text-[var(--color-text-primary)]">
-        Sobre os quizzes de {categoryText.name}
-      </h2>
-      <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        {categoryText.longDescription}
-      </p>
-    </div>
-  ) : (
-    <div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-      <h2 class="mb-3 text-lg font-extrabold text-[var(--color-text-primary)]">
-        Sobre o catálogo de quizzes do FunSona
-      </h2>
-      <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
-        próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
-        curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
-        descrição, o que ele mede, como a pontuação funciona e o link para jogar.
-      </p>
-    </div>
-  )}
-
-  <!-- The leaderboard rail is off while the ranking holds only test accounts
-       ("abc", "dasasdasd"): a reviewer reads that as an abandoned site. Restore the
-       ExploreEngagementRail island here once real players fill the ranking. -->
+  <div class="mt-20 max-w-3xl">
+    <h2 class="title text-[clamp(2.2rem,5vw,3.2rem)]">{categoryText?.longDescription ? `Sobre os quizzes de ${categoryText.name}` : "Sobre o catálogo de quizzes do FunSona"}</h2>
+    <p class="reading mt-4">
+      {categoryText?.longDescription || `Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
+      próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
+      curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
+      descrição, o que ele mede, como a pontuação funciona e o link para jogar.`}
+    </p>
+  </div>
 
 </div>
+</div>
+<aside class="rail"><RankingRail client:media="(width >= 75rem)" /></aside>
+</div>
+
+<style>
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 3px solid var(--line);
+    padding-bottom: 0.6rem;
+    transition: border-color 0.16s;
+  }
+  .search:focus-within {
+    border-color: var(--tint);
+  }
+  .search input[type="search"] {
+    min-width: 0;
+    height: 2.75rem;
+    flex: 1;
+    background: none;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    outline: none;
+  }
+  .search input::placeholder {
+    color: var(--color-text-muted);
+  }
+  /* Three to a row on a phone, as many as fit on a computer: twenty categories take four short rows there. */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .cat {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 5.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 1rem;
+    background: var(--box);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: background-color 0.16s, color 0.16s;
+  }
+  .cat :global(.cat-icon) {
+    width: 1.85rem;
+    height: 1.85rem;
+    flex: none;
+    color: var(--tint);
+  }
+  .cat-name {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .cat-count {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .cat:hover {
+    background: var(--box-hover);
+  }
+  .cat[aria-current] {
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+  .cat[aria-current] :global(.cat-icon),
+  .cat[aria-current] .cat-count {
+    color: inherit;
+  }
+  @media (width < 40rem) {
+    .cats[data-folded]:not([data-open]) [data-extra],
+    .cats[data-open] .cat-more {
+      display: none;
+    }
+  }
+  @media (width >= 40rem) {
+    .cats {
+      grid-template-columns: repeat(auto-fit, minmax(11.75rem, 1fr));
+    }
+    .cat-more {
+      display: none;
+    }
+    .cat {
+      height: 3.75rem;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      padding-inline: 0.95rem;
+      font-size: 1.05rem;
+    }
+    .cat :global(.cat-icon) {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+    .cat-count {
+      position: static;
+      margin-left: auto;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Stays under the header: the order, and the way back to the categories. */
+  .bar {
+    position: sticky;
+    top: 4rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    background: var(--ground);
+    padding: 0.4rem 1rem;
+  }
+  .bar-count {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar-back,
+  .bar[data-stuck] .bar-count {
+    display: none;
+  }
+  .bar[data-stuck] .bar-back {
+    display: inline-flex;
+  }
+  @media (width >= 40rem) {
+    .bar {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .bar {
+      padding-inline: 2.5rem;
+    }
+  }
+  .sort {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .sort-word {
+    display: inline-block;
+  }
+  @media (width < 40rem) {
+    .sort-word::first-letter {
+      text-transform: uppercase;
+    }
+  }
+  .sort:hover {
+    color: var(--color-text-primary);
+  }
+  .sort[aria-current] {
+    color: var(--tint);
+  }
+
+  /* A wall of posters. The 1st and the 14th are large, which leaves no hole in a page of 24 with two, three or five
+     columns. */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+  .wall > :global(*) {
+    --shape: 3 / 4.3;
+  }
+  .wall > :global(:nth-child(13n + 1)) {
+    --shape: 4 / 3.4;
+    --title-share: 11.5;
+    grid-column: span 2;
+  }
+  @media (width >= 48rem) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .wall > :global(:nth-child(13n + 1)) {
+      --shape: auto;
+      grid-row: span 2;
+    }
+  }
+  @media (width >= 75rem) {
+    .wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 105rem) {
+    .wall {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .page {
+    display: grid;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .page:hover {
+    background: var(--box-hover);
+    color: var(--color-text-primary);
+  }
+  .page[aria-current] {
+    background: var(--tint);
+    color: var(--tint-ink);
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const list = document.querySelector<HTMLElement>(".cats");
+    list?.querySelector(".cat-more button")?.addEventListener("click", () => {
+      list.setAttribute("data-open", "");
+      // The button leaves, so the focus goes to the first category it brought.
+      list.querySelector<HTMLElement>("[data-extra] a")?.focus();
+    });
+
+    const bar = document.querySelector(".bar");
+    if (!list || !bar) return;
+    const seen = new IntersectionObserver(([entry]) => bar.toggleAttribute("data-stuck", !entry.isIntersecting && entry.boundingClientRect.top < 0), { rootMargin: "-64px 0px 0px" });
+    seen.observe(list);
+    document.addEventListener("astro:before-swap", () => seen.disconnect(), { once: true });
+  });
+</script>

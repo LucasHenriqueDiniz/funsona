@@ -37,7 +37,7 @@ Goal: a playable platform, indexable by Google, with auth and basic gamification
 
 ## v2.1 — Social
 
-- [ ] Flat comments (not threads)
+- [x] Comments with likes and one level of answers
 - [ ] Following users
 - [ ] Basic notifications
 

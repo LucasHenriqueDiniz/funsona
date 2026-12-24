@@ -1,104 +1,103 @@
 ---
+import Reading from "@/components/Reading.astro";
 import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout title="Termos de Uso | FunSona" description="Termos de Uso do FunSona. Leia as regras e condições para usar nossa plataforma." canonical="/terms">
-  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-    <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-8">Termos de Uso</h1>
-    
-    <div class="max-w-none">
-      <p class="text-[var(--color-text-secondary)] mb-6">Última atualização: 22 de dezembro de 2026</p>
+  <Reading title="Termos de Uso">
+    <Fragment slot="date">Última atualização: 24 de dezembro de 2026</Fragment>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">1. Aceitação dos Termos</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Ao acessar e usar o FunSona, você concorda com estes Termos de Uso. Se não concordar com qualquer parte 
-        destes termos, não use a plataforma.
-      </p>
+    <h2>1. Aceitação dos Termos</h2>
+    <p>
+      Ao acessar e usar o FunSona, você concorda com estes Termos de Uso. Se não concordar com qualquer parte
+      destes termos, não use a plataforma.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">2. Descrição do Serviço</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        O FunSona é uma plataforma que permite aos usuários criar, jogar e compartilhar quizzes online. 
-        O uso é gratuito.
-      </p>
+    <h2>2. Descrição do Serviço</h2>
+    <p>
+      O FunSona é uma plataforma que permite aos usuários criar, jogar e compartilhar quizzes online.
+      O uso é gratuito.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">3. Cadastro e Conta</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Para usar certas funcionalidades, você precisa criar uma conta:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>Você deve ter pelo menos 13 anos de idade para criar uma conta. Usuários entre 13 e 18 anos devem ter permissão de um responsável legal.</li>
-        <li>Você deve fornecer informações verdadeiras e atualizadas.</li>
-        <li>Você é responsável por manter a segurança de sua senha.</li>
-        <li>Uma pessoa física pode ter apenas uma conta.</li>
-        <li>Não é permitido criar contas usando bots ou scripts automatizados.</li>
-      </ul>
+    <h2>3. Cadastro e Conta</h2>
+    <p>Para usar certas funcionalidades, você precisa criar uma conta:</p>
+    <ul>
+      <li>Você deve ter pelo menos 13 anos de idade para criar uma conta. Usuários entre 13 e 18 anos devem ter permissão de um responsável legal.</li>
+      <li>Você deve fornecer informações verdadeiras e atualizadas.</li>
+      <li>Você é responsável por manter a segurança de sua senha.</li>
+      <li>Uma pessoa física pode ter apenas uma conta.</li>
+      <li>Não é permitido criar contas usando bots ou scripts automatizados.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">4. Conteúdo do Usuário</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">Ao criar quizzes, você:</p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>Mantém os direitos autorais sobre seu conteúdo.</li>
-        <li>Concede ao FunSona uma licença não exclusiva para hospedar, exibir e distribuir seus quizzes.</li>
-        <li>Declara que possui direitos sobre todo o conteúdo publicado.</li>
-      </ul>
-      <p class="text-[var(--color-text-secondary)] mb-4"><strong>Proibido publicar:</strong></p>
-      <ul class="list-disc pl-6 text-[var(--color-text-secondary)] mb-4 space-y-2">
-        <li>Conteúdo ilegal, ofensivo, discriminatório ou de ódio.</li>
-        <li>Material pornográfico ou sexualmente explícito.</li>
-        <li>Spam, scams ou conteúdo enganoso.</li>
-        <li>Conteúdo que infrinja direitos autorais de terceiros.</li>
-        <li>Informações pessoais de terceiros sem consentimento.</li>
-      </ul>
+    <h2>4. Conteúdo do Usuário</h2>
+    <p>Ao criar quizzes, você:</p>
+    <ul>
+      <li>Mantém os direitos autorais sobre seu conteúdo.</li>
+      <li>Concede ao FunSona uma licença não exclusiva para hospedar, exibir e distribuir seus quizzes.</li>
+      <li>Declara que possui direitos sobre todo o conteúdo publicado.</li>
+    </ul>
+    <p><strong>Proibido publicar:</strong></p>
+    <ul>
+      <li>Conteúdo ilegal, ofensivo, discriminatório ou de ódio.</li>
+      <li>Material pornográfico ou sexualmente explícito.</li>
+      <li>Spam, scams ou conteúdo enganoso.</li>
+      <li>Conteúdo que infrinja direitos autorais de terceiros.</li>
+      <li>Informações pessoais de terceiros sem consentimento.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">5. Moderação</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Reservamo-nos o direito de remover qualquer conteúdo que viole estes termos, sem aviso prévio. 
-        Contas reincidentes podem ser suspensas ou banidas permanentemente.
-      </p>
+    <h2>5. Moderação</h2>
+    <p>
+      Reservamo-nos o direito de remover qualquer conteúdo que viole estes termos, sem aviso prévio.
+      Contas reincidentes podem ser suspensas ou banidas permanentemente.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">6. Assinatura Premium</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        O FunSona Premium não está à venda no momento, e nenhuma funcionalidade do site exige pagamento. 
-        Se a assinatura voltar a ser oferecida, as condições dela serão publicadas aqui antes.
-      </p>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Quem já tem uma assinatura pode cancelar a qualquer momento, escrevendo para 
-        <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->. 
-        O acesso continua até o fim do período pago, sem reembolso parcial pelo tempo não usado. 
-        Se o preço dela mudar, avisamos com 30 dias de antecedência.
-      </p>
+    <h2>6. Assinatura Premium</h2>
+    <p>
+      O FunSona Premium é uma assinatura opcional. Ela muda a aparência do seu perfil, dos seus comentários e dos seus
+      quizzes, e mostra os números dos quizzes que você criou. Nenhum quiz exige pagamento, e o Premium não dá XP nem
+      posição no ranking. A <a href="/premium">página do Premium</a> diz se a assinatura está à venda e por quanto.
+    </p>
+    <ul>
+      <li><strong>Cobrança:</strong> a assinatura é mensal ou anual e se renova sozinha no fim de cada período, até você cancelar. O pagamento é feito pela Stripe.</li>
+      <li><strong>Cancelamento:</strong> é feito a qualquer momento em Configurações. Você continua Premium até o fim do período já pago e não é cobrado de novo. O valor do período em andamento não é devolvido em parte.</li>
+      <li><strong>Arrependimento:</strong> em até 7 dias da contratação, você pode desistir em Configurações e receber de volta o valor inteiro. Nesse caso o Premium termina na hora.</li>
+      <li><strong>Reembolso depois dos 7 dias:</strong> só por pedido na página de <a href="/contact">Contato</a>. Cada caso é avaliado por nós, fora os direitos que a lei garante.</li>
+      <li><strong>Mudança de preço:</strong> avisamos com 30 dias de antecedência, e você pode cancelar antes de ela valer.</li>
+    </ul>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">7. Anúncios</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        O FunSona exibe anúncios via Google AdSense (Auto Ads). Ao usar a plataforma, você concorda com o uso de cookies 
-        para personalização de anúncios, conforme descrito em nossa <a href="/privacy" class="text-brand-600 hover:underline dark:text-brand-400">Política de Privacidade</a>.
-      </p>
+    <h2>7. Anúncios</h2>
+    <p>
+      O FunSona exibe anúncios via Google AdSense (Auto Ads). Ao usar a plataforma, você concorda com o uso de cookies
+      para personalização de anúncios, conforme descrito em nossa <a href="/privacy">Política de Privacidade</a>.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">8. Limitação de Responsabilidade</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        O FunSona é fornecido &quot;como está&quot;. Não garantimos disponibilidade ininterrupta ou livre de erros. 
-        Não nos responsabilizamos por danos indiretos, incidentais ou consequenciais.
-      </p>
+    <h2>8. Limitação de Responsabilidade</h2>
+    <p>
+      O FunSona é fornecido &quot;como está&quot;. Não garantimos disponibilidade ininterrupta ou livre de erros.
+      Não nos responsabilizamos por danos indiretos, incidentais ou consequenciais.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">9. Rescisão</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Você pode excluir sua conta a qualquer momento. Também podemos suspender ou encerrar sua conta 
-        se violar estes termos.
-      </p>
+    <h2>9. Rescisão</h2>
+    <p>
+      Você pode excluir sua conta a qualquer momento. Também podemos suspender ou encerrar sua conta
+      se violar estes termos.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">10. Alterações nos Termos</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Podemos atualizar estes termos periodicamente. Alterações significativas serão notificadas por email 
-        ou na plataforma. O uso continuado após alterações constitui aceitação.
-      </p>
+    <h2>10. Alterações nos Termos</h2>
+    <p>
+      Podemos atualizar estes termos periodicamente. Alterações significativas serão notificadas por email
+      ou na plataforma. O uso continuado após alterações constitui aceitação.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">11. Lei Aplicável</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Estes termos são regidos pelas leis do Brasil. Qualquer disputa será resolvida nos tribunais competentes 
-        de São Paulo, SP.
-      </p>
+    <h2>11. Lei Aplicável</h2>
+    <p>
+      Estes termos são regidos pelas leis do Brasil. Qualquer disputa será resolvida nos tribunais competentes
+      de São Paulo, SP.
+    </p>
 
-      <h2 class="text-xl font-semibold text-[var(--color-text-primary)] mt-8 mb-4">12. Contato</h2>
-      <p class="text-[var(--color-text-secondary)] mb-4">
-        Dúvidas sobre os termos? Entre em contato: <!--email_off--><a href="mailto:support@funsona.com" class="text-brand-600 hover:underline dark:text-brand-400">support@funsona.com</a><!--/email_off-->
-      </p>
-    </div>
-  </div>
+    <h2>12. Contato</h2>
+    <p>
+      Dúvidas sobre os termos? Entre em contato: <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
+    </p>
+  </Reading>
 </Layout>

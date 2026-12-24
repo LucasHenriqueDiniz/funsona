@@ -1,6 +1,9 @@
 ---
+import Reading from "@/components/Reading.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getEntry, render } from "astro:content";
+import { coverHue } from "@/lib/picture";
+import { guideScene } from "@/lib/scenes";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/share-image";
 
 const locale = (Astro.currentLocale || "pt") as "pt" | "en" | "es";
@@ -14,10 +17,12 @@ if (!entry) {
 
 const { Content } = await render(entry);
 const canonical = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
+const { publishedDate: published, updatedDate: updated } = entry.data;
+const longDate = (date: Date) => date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 ---
 
-<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads>
+<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads hue={coverHue(guideScene(slug))}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -32,17 +37,10 @@ const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
     },
   })} />
 
-  <main class="flex-1">
-    <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <header class="mb-10">
-        <h1 class="mb-4 text-3xl font-black text-[var(--color-text-primary)] sm:text-4xl">
-          {entry.data.title}
-        </h1>
-        <p class="text-lg text-[var(--color-text-secondary)]">{entry.data.description}</p>
-      </header>
-      <div class="guide-body text-[var(--color-text-secondary)]">
-        <Content />
-      </div>
-    </article>
-  </main>
+  <Reading title={entry.data.title} lead={entry.data.description} cover={guideScene(slug)}>
+    <Fragment slot="date">
+      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>{updated && <>, atualizado em <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
+    </Fragment>
+    <Content />
+  </Reading>
 </Layout>

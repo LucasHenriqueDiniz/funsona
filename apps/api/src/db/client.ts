@@ -1,10 +1,11 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
-import { dayInBrazil, rankingStart } from "../domain/brazil-day.js";
-import { nextStreak } from "../domain/streak.js";
+import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
+import { nextStreak, streakOn } from "../domain/streak.js";
+import { outfitOf } from "./player.js";
 
 export function getDb(env: Env["Bindings"]) {
   return env.DB;
@@ -50,12 +51,13 @@ export type ProfileRow = {
   is_premium: number;
   is_admin: number;
   stripe_customer_id: string | null;
+  outfit: string | null;
   created_at: string;
   updated_at: string;
 };
 
 export function serializeProfile(row: ProfileRow) {
-  return { ...row, is_premium: toBool(row.is_premium), is_admin: toBool(row.is_admin) };
+  return { ...row, is_premium: toBool(row.is_premium), is_admin: toBool(row.is_admin), outfit: outfitOf(row) };
 }
 
 export async function getProfileById(env: Env["Bindings"], id: string) {
@@ -66,7 +68,7 @@ export async function getProfileById(env: Env["Bindings"], id: string) {
 export async function getProfileByHandle(env: Env["Bindings"], handle: string) {
   const row = await getDb(env)
     .prepare(
-      "SELECT id, handle, display_name, avatar_url, banner_url, bio, level, xp, is_premium, created_at FROM profiles WHERE handle = ?"
+      "SELECT id, handle, display_name, avatar_url, banner_url, bio, level, xp, is_premium, outfit, created_at FROM profiles WHERE handle = ?"
     )
     .bind(handle)
     .first<ProfileRow>();
@@ -236,11 +238,13 @@ export async function deleteProfile(env: Env["Bindings"], id: string) {
     // Reports have no foreign key to what they are about: left open, they would stay in the queue about nothing.
     db
       .prepare(
-        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted'
+        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted', visitor_key = NULL
          WHERE resolved_at IS NULL AND (
            (target_type = 'quiz' AND target_id IN (SELECT id FROM quizzes WHERE author_id = ?1))
            OR (target_type = 'comment' AND target_id IN (
-             SELECT id FROM quiz_comments WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1))))`
+             SELECT id FROM quiz_comments
+             WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1)
+               OR parent_id IN (SELECT id FROM quiz_comments WHERE user_id = ?1))))`
       )
       .bind(id, nowIso()),
     db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
@@ -334,7 +338,8 @@ export type QuizRow = {
   title: string;
   description: string | null;
   cover_url: string | null;
-  type: "TRIVIA" | "PERSONALITY";
+  /** Any type, the newer ones too: a row comes out of readQuiz(). */
+  type: QuizType;
   status: string;
   content: string;
   intro_content: string | null;
@@ -350,6 +355,11 @@ export type QuizRow = {
   created_at: string;
   updated_at: string;
 };
+
+type StoredQuizRow = Omit<QuizRow, "type"> & StoredType;
+function readQuiz<Row extends StoredQuizRow>({ game, ...row }: Row) {
+  return { ...row, type: typeOf({ type: row.type, game }) };
+}
 
 type QuizAuthor = { handle: string; display_name: string; avatar_url: string | null };
 
@@ -372,12 +382,15 @@ export function serializeQuiz(row: QuizRow, author?: QuizAuthor | null) {
 const QUIZ_WITH_AUTHOR = `SELECT *, (
   SELECT json_object('handle', handle, 'display_name', display_name, 'avatar_url', avatar_url)
   FROM profiles WHERE profiles.id = quizzes.author_id
-) AS author FROM quizzes`;
+) AS author, (SELECT is_premium FROM profiles WHERE profiles.id = quizzes.author_id) AS author_premium FROM quizzes`;
 
-type QuizWithAuthorRow = QuizRow & { author: string | null };
+type QuizWithAuthorRow = StoredQuizRow & { author: string | null; author_premium: number | null };
 
-function serializeQuizWithAuthor({ author, ...row }: QuizWithAuthorRow) {
-  return serializeQuiz(row, parseJson<QuizAuthor | null>(author, null));
+/** A quiz as the site shows it. The author's own place and colour are Premium, and are kept but not shown without it. */
+function serializeQuizWithAuthor({ author, author_premium, ...row }: QuizWithAuthorRow) {
+  const { settings, ...quiz } = serializeQuiz(readQuiz(row), parseJson<QuizAuthor | null>(author, null));
+  const { theme, ...rest } = settings as { theme?: unknown };
+  return { ...quiz, settings: theme && author_premium ? { ...rest, theme } : rest };
 }
 
 export async function getQuizBySlug(env: Env["Bindings"], slug: string, statusFilter: string | null = "PUBLISHED") {
@@ -389,8 +402,8 @@ export async function getQuizBySlug(env: Env["Bindings"], slug: string, statusFi
 }
 
 export async function getQuizById(env: Env["Bindings"], id: string) {
-  const row = await getDb(env).prepare("SELECT * FROM quizzes WHERE id = ?").bind(id).first<QuizRow>();
-  return row;
+  const row = await getDb(env).prepare("SELECT * FROM quizzes WHERE id = ?").bind(id).first<StoredQuizRow>();
+  return row && readQuiz(row);
 }
 
 export type ListQuizzesFilters = {
@@ -465,7 +478,7 @@ export async function insertQuiz(
     title: string;
     description: string | null;
     cover_url: string | null;
-    type: "TRIVIA" | "PERSONALITY";
+    type: QuizType;
     status: string;
     content: unknown;
     intro_content: unknown;
@@ -476,10 +489,11 @@ export async function insertQuiz(
   }
 ) {
   const now = nowIso();
+  const { type, game } = storedType(quiz.type);
   await getDb(env)
     .prepare(
-      `INSERT INTO quizzes (id, slug, title, description, cover_url, type, status, content, intro_content, settings, author_id, language, tags, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO quizzes (id, slug, title, description, cover_url, type, game, status, content, intro_content, settings, author_id, language, tags, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .bind(
       quiz.id,
@@ -487,7 +501,8 @@ export async function insertQuiz(
       quiz.title,
       quiz.description ?? null,
       quiz.cover_url ?? null,
-      quiz.type,
+      type,
+      game,
       quiz.status ?? "DRAFT",
       JSON.stringify(quiz.content),
       quiz.intro_content ? JSON.stringify(quiz.intro_content) : null,
@@ -503,7 +518,8 @@ export async function insertQuiz(
   return getQuizById(env, quiz.id);
 }
 
-export async function updateQuiz(env: Env["Bindings"], id: string, updates: Record<string, unknown>) {
+export async function updateQuiz(env: Env["Bindings"], id: string, { type, ...changes }: Record<string, unknown> & { type?: QuizType }) {
+  const updates: Record<string, unknown> = type ? { ...changes, ...storedType(type) } : changes;
   const jsonCols = new Set(["content", "intro_content", "settings", "tags"]);
   const cols = Object.keys(updates);
   if (cols.length === 0) return getQuizById(env, id);
@@ -612,10 +628,6 @@ export async function hasLiked(env: Env["Bindings"], quizId: string, userId: str
 // Ported from handle_quiz_result() (003_functions.sql) and
 // check_user_achievements()/check_creator_achievements() (006_achievements.sql).
 
-export function calculateLevel(xp: number) {
-  return Math.max(1, Math.floor(Math.sqrt(xp / 50)) + 1);
-}
-
 /** Writes the level that goes with `xp`, only while the profile still has that much: of two awards landing
  *  together, the later one sets it. */
 async function setLevel(env: Env["Bindings"], userId: string, xp: number) {
@@ -624,8 +636,17 @@ async function setLevel(env: Env["Bindings"], userId: string, xp: number) {
 
 export async function insertQuizResult(
   env: Env["Bindings"],
-  input: { quizId: string; userId: string; quizType: "TRIVIA" | "PERSONALITY"; resultType: string; resultValue: string | null; xpGained: number }
+  input: {
+    quizId: string;
+    userId: string;
+    quizType: QuizType;
+    resultValue: string | null;
+    xpGained: number;
+    /** It was played with no account, and is in attempts_count since then. */
+    counted?: boolean;
+  }
 ) {
+  const resultType = storedType(input.quizType).type === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY";
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
@@ -642,10 +663,10 @@ export async function insertQuizResult(
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0 ELSE ?7 END, ?8)
          RETURNING xp_gained`
       )
-      .bind(id, input.quizId, input.userId, input.quizType, input.resultType, input.resultValue ?? "", input.xpGained, now),
+      .bind(id, input.quizId, input.userId, input.quizType, resultType, input.resultValue ?? "", input.xpGained, now),
     db
-      .prepare("UPDATE quizzes SET attempts_count = attempts_count + 1, completions_count = completions_count + 1 WHERE id = ?")
-      .bind(input.quizId),
+      .prepare("UPDATE quizzes SET attempts_count = attempts_count + ?, completions_count = completions_count + 1 WHERE id = ?")
+      .bind(input.counted ? 0 : 1, input.quizId),
     db
       .prepare(
         `UPDATE profiles SET xp = COALESCE(xp, 0) + (SELECT xp_gained FROM quiz_results WHERE id = ?), updated_at = ?
@@ -660,7 +681,8 @@ export async function insertQuizResult(
            xp_all_time = xp_all_time + excluded.xp_all_time,
            xp_weekly = xp_weekly + excluded.xp_weekly,
            xp_monthly = xp_monthly + excluded.xp_monthly,
-           updated_at = excluded.updated_at`
+           -- When they got to this XP, which is who is in front of two people with the same.
+           updated_at = CASE WHEN excluded.xp_all_time > 0 THEN excluded.updated_at ELSE updated_at END`
       )
       .bind(id),
   ]);
@@ -693,15 +715,20 @@ export async function insertQuizResult(
 
   await checkUserAchievements(env, input.userId);
 
-  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: input.resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now };
+  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now };
+}
+
+export async function hasPlayed(env: Env["Bindings"], userId: string, quizId: string) {
+  return Boolean(await getDb(env).prepare("SELECT 1 FROM quiz_results WHERE user_id = ? AND quiz_id = ? LIMIT 1").bind(userId, quizId).first());
 }
 
 type AchievementRow = { id: string; criteria_type: string; criteria_value: number; xp_reward: number };
 
-export async function checkUserAchievements(env: Env["Bindings"], userId: string) {
+/** How far a person is in everything an achievement asks for, by criteria_type. */
+async function achievementStats(env: Env["Bindings"], userId: string): Promise<Record<string, number>> {
   const db = getDb(env);
   const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(userId).first<{ xp: number }>();
-  const streak = await db.prepare("SELECT current_streak FROM user_streaks WHERE user_id = ?").bind(userId).first<{ current_streak: number }>();
+  const streak = await db.prepare("SELECT current_streak, last_activity_date FROM user_streaks WHERE user_id = ?").bind(userId).first<{ current_streak: number; last_activity_date: string | null }>();
   const quizCount = await db.prepare("SELECT count(*) as n FROM quiz_results WHERE user_id = ?").bind(userId).first<{ n: number }>();
   const quizCreated = await db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ?").bind(userId).first<{ n: number }>();
   const likesReceived = await db
@@ -709,13 +736,18 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
     .bind(userId)
     .first<{ n: number }>();
 
-  const stats: Record<string, number> = {
+  return {
     quiz_count: quizCount?.n ?? 0,
     xp: profile?.xp ?? 0,
-    streak: streak?.current_streak ?? 0,
+    streak: streak ? streakOn(streak.last_activity_date, streak.current_streak, dayInBrazil(new Date())) : 0,
     quiz_created: quizCreated?.n ?? 0,
     likes_received: likesReceived?.n ?? 0,
   };
+}
+
+export async function checkUserAchievements(env: Env["Bindings"], userId: string) {
+  const db = getDb(env);
+  const stats = await achievementStats(env, userId);
 
   const { results: achievements } = await db.prepare("SELECT id, criteria_type, criteria_value, xp_reward FROM achievements").all<AchievementRow>();
   const { results: earned } = await db.prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string }>();
@@ -746,216 +778,19 @@ export async function checkCreatorAchievements(env: Env["Bindings"], authorId: s
   await checkUserAchievements(env, authorId);
 }
 
-// ─── Leaderboard windows ────────────────────────────────────────────────────
-// Ported from get_leaderboard_window()/get_my_leaderboard_rank() (008_leaderboard_windows.sql).
-
-export type LeaderboardEntry = { user_id: string; xp: number; handle: string; display_name: string; avatar_url: string | null; level: number };
-
-export async function getLeaderboardWindow(env: Env["Bindings"], window: string, limit: number, offset: number): Promise<LeaderboardEntry[]> {
-  const db = getDb(env);
-  if (window === "weekly" || window === "monthly") {
-    const since = rankingStart(window, new Date());
-    const { results } = await db
-      .prepare(
-        `SELECT qr.user_id as user_id, SUM(qr.xp_gained) as xp, p.handle as handle, p.display_name as display_name, p.avatar_url as avatar_url, p.level as level
-         FROM quiz_results qr JOIN profiles p ON p.id = qr.user_id
-         WHERE qr.user_id IS NOT NULL AND qr.created_at >= ?
-         GROUP BY qr.user_id, p.handle, p.display_name, p.avatar_url, p.level
-         HAVING SUM(qr.xp_gained) > 0
-         ORDER BY xp DESC LIMIT ? OFFSET ?`
-      )
-      .bind(since, limit, offset)
-      .all<LeaderboardEntry>();
-    return results;
-  }
-  const { results } = await db
-    .prepare(
-      `SELECT l.user_id as user_id, l.xp_all_time as xp, p.handle as handle, p.display_name as display_name, p.avatar_url as avatar_url, p.level as level
-       FROM leaderboard l JOIN profiles p ON p.id = l.user_id
-       ORDER BY l.xp_all_time DESC LIMIT ? OFFSET ?`
-    )
-    .bind(limit, offset)
-    .all<LeaderboardEntry>();
-  return results;
-}
-
-// RANK() semantics (matches the ported Postgres RANK() OVER (ORDER BY xp DESC)):
-// one plus the number of users with more XP, so tied scores share a rank and
-// the next distinct score skips ahead.
-export async function getMyLeaderboardRank(env: Env["Bindings"], userId: string, window: string) {
-  const db = getDb(env);
-  const since = rankingStart(window, new Date());
-  const statement = since
-    ? db
-        .prepare(
-          `WITH totals AS (
-             SELECT user_id, SUM(xp_gained) AS xp FROM quiz_results
-             WHERE user_id IS NOT NULL AND created_at >= ? GROUP BY user_id HAVING SUM(xp_gained) > 0
-           )
-           SELECT me.xp AS xp, (SELECT count(*) FROM totals t WHERE t.xp > me.xp) + 1 AS rank
-           FROM totals me WHERE me.user_id = ?`
-        )
-        .bind(since, userId)
-    : db
-        .prepare(
-          `SELECT me.xp_all_time AS xp, (SELECT count(*) FROM leaderboard l WHERE l.xp_all_time > me.xp_all_time) + 1 AS rank
-           FROM leaderboard me WHERE me.user_id = ?`
-        )
-        .bind(userId);
-  const ranked = await statement.first<{ xp: number; rank: number }>();
-  if (!ranked) return null;
-  const profile = await getProfileById(env, userId);
-  return { rank: ranked.rank, xp: ranked.xp, handle: profile?.handle, display_name: profile?.display_name, avatar_url: profile?.avatar_url, level: profile?.level };
-}
-
-// ─── Comments ───────────────────────────────────────────────────────────────
-
-export async function listQuizComments(env: Env["Bindings"], quizId: string, limit: number, offset: number) {
-  const db = getDb(env);
-  const { results } = await db
-    .prepare(
-      `SELECT c.id, c.content, c.created_at, c.updated_at, p.id as user_id, p.handle, p.display_name, p.avatar_url
-       FROM quiz_comments c JOIN profiles p ON p.id = c.user_id
-       WHERE c.quiz_id = ? AND c.hidden = 0 AND c.deleted_at IS NULL
-       ORDER BY c.created_at DESC LIMIT ? OFFSET ?`
-    )
-    .bind(quizId, limit, offset)
-    .all<{ id: string; content: string; created_at: string; updated_at: string; user_id: string; handle: string; display_name: string; avatar_url: string | null }>();
-  const countRow = await db
-    .prepare("SELECT count(*) as n FROM quiz_comments WHERE quiz_id = ? AND hidden = 0 AND deleted_at IS NULL")
-    .bind(quizId)
-    .first<{ n: number }>();
-
-  const data = results.map((r) => ({
-    id: r.id,
-    content: r.content,
-    created_at: r.created_at,
-    updated_at: r.updated_at,
-    user: { id: r.user_id, handle: r.handle, display_name: r.display_name, avatar_url: r.avatar_url },
-  }));
-  return { data, total: countRow?.n ?? 0 };
-}
-
-export async function createQuizComment(env: Env["Bindings"], quizId: string, userId: string, content: string) {
-  const db = getDb(env);
-  const id = newId();
-  const now = nowIso();
-  await db
-    .prepare("INSERT INTO quiz_comments (id, quiz_id, user_id, content, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, quizId, userId, content, now, now)
-    .run();
-  const profile = await getProfileById(env, userId);
-  return {
-    id,
-    content,
-    created_at: now,
-    updated_at: now,
-    user: { id: userId, handle: profile?.handle, display_name: profile?.display_name, avatar_url: profile?.avatar_url },
-  };
-}
-
-export async function getCommentOwner(env: Env["Bindings"], commentId: string) {
-  const row = await getDb(env).prepare("SELECT user_id FROM quiz_comments WHERE id = ?").bind(commentId).first<{ user_id: string }>();
-  return row?.user_id ?? null;
-}
-
-export async function deleteComment(env: Env["Bindings"], commentId: string) {
-  await getDb(env).prepare("DELETE FROM quiz_comments WHERE id = ?").bind(commentId).run();
-  await resolveOpenReports(env, "comment", commentId, "deleted");
-}
-
-export async function hideComment(env: Env["Bindings"], commentId: string) {
-  await getDb(env).prepare("UPDATE quiz_comments SET hidden = 1 WHERE id = ?").bind(commentId).run();
-  await resolveOpenReports(env, "comment", commentId, "hidden");
-}
-
-// ─── Content reports ────────────────────────────────────────────────────────
-
-export async function createReport(env: Env["Bindings"], targetType: "comment" | "quiz", targetId: string, reporterId: string, reason: string | null) {
-  const db = getDb(env);
-  const existing = await db
-    .prepare("SELECT id FROM content_reports WHERE target_type = ? AND target_id = ? AND reporter_id = ? AND resolved_at IS NULL")
-    .bind(targetType, targetId, reporterId)
-    .first();
-  if (existing) return; // duplicate open report — treat as success
-  await db
-    .prepare("INSERT INTO content_reports (id, target_type, target_id, reporter_id, reason, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(newId(), targetType, targetId, reporterId, reason, nowIso())
-    .run();
-}
-
-export async function resolveOpenReports(env: Env["Bindings"], targetType: "comment" | "quiz", targetId: string, action: string) {
-  await getDb(env)
-    .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = ? WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
-    .bind(nowIso(), action, targetType, targetId)
-    .run();
-}
-
-export async function dismissReports(env: Env["Bindings"], ids: string[]) {
-  await getDb(env)
-    .prepare(
-      "UPDATE content_reports SET resolved_at = ?, resolved_action = 'dismissed' WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NULL"
-    )
-    .bind(nowIso(), JSON.stringify(ids))
-    .run();
-}
-
-export async function listUnresolvedReports(env: Env["Bindings"], limit: number) {
-  const db = getDb(env);
-  const { results: reports } = await db
-    .prepare(
-      `SELECT r.id, r.target_type, r.target_id, r.reason, r.created_at, p.handle, p.display_name
-       FROM content_reports r LEFT JOIN profiles p ON p.id = r.reporter_id
-       WHERE r.resolved_at IS NULL ORDER BY r.created_at DESC LIMIT ?`
-    )
-    .bind(limit)
-    .all<{ id: string; target_type: string; target_id: string; reason: string | null; created_at: string; handle: string | null; display_name: string | null }>();
-
-  const commentIds = reports.filter((r) => r.target_type === "comment").map((r) => r.target_id);
-  const quizIds = reports.filter((r) => r.target_type === "quiz").map((r) => r.target_id);
-
-  const commentsById = new Map<string, unknown>();
-  if (commentIds.length) {
-    const placeholders = commentIds.map(() => "?").join(", ");
-    const { results } = await db
-      .prepare(`SELECT id, content, quiz_id, hidden, deleted_at FROM quiz_comments WHERE id IN (${placeholders})`)
-      .bind(...commentIds)
-      .all<{ id: string }>();
-    for (const row of results) commentsById.set(row.id, row);
-  }
-
-  const quizzesById = new Map<string, unknown>();
-  if (quizIds.length) {
-    const placeholders = quizIds.map(() => "?").join(", ");
-    const { results } = await db
-      .prepare(`SELECT id, title, slug, status FROM quizzes WHERE id IN (${placeholders})`)
-      .bind(...quizIds)
-      .all<{ id: string }>();
-    for (const row of results) quizzesById.set(row.id, row);
-  }
-
-  return reports.map((r) => ({
-    id: r.id,
-    target_type: r.target_type,
-    target_id: r.target_id,
-    reason: r.reason,
-    created_at: r.created_at,
-    reporter: { handle: r.handle, display_name: r.display_name },
-    target: r.target_type === "comment" ? commentsById.get(r.target_id) ?? null : quizzesById.get(r.target_id) ?? null,
-  }));
-}
-
 // ─── Achievements (public listing) ─────────────────────────────────────────
 
-export async function getUserAchievements(env: Env["Bindings"], userId: string) {
+/** `own` adds how far the person is in each one: that is only for them to see. */
+export async function getUserAchievements(env: Env["Bindings"], userId: string, own = false) {
   const db = getDb(env);
   const { results: earned } = await db.prepare("SELECT achievement_id, earned_at FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string; earned_at: string }>();
   const { results: all } = await db
     .prepare("SELECT id, slug, icon, criteria_type, criteria_value, xp_reward, created_at FROM achievements ORDER BY criteria_type, criteria_value")
-    .all<{ id: string }>();
+    .all<{ id: string; slug: string; criteria_type: string }>();
+  const stats = own ? await achievementStats(env, userId) : null;
 
   const earnedMap = new Map(earned.map((e) => [e.achievement_id, e.earned_at]));
-  return all.map((a) => ({ ...a, earned: earnedMap.has(a.id), earned_at: earnedMap.get(a.id) ?? null }));
+  return all.map((a) => ({ ...a, earned: earnedMap.has(a.id), earned_at: earnedMap.get(a.id) ?? null, ...(stats && { current: stats[a.criteria_type] ?? 0 }) }));
 }
 
 // ─── User activity ──────────────────────────────────────────────────────────
@@ -970,14 +805,15 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, q.type, q.status, q.likes_count, q.attempts_count, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all<{ type: QuizType; status: string; content?: string | null }>();
-  if (publicView) return results;
+    .all<{ type: QuizType; status: string; tags: string; content?: string | null }>();
+  const quizzes = results.map((quiz) => ({ ...quiz, tags: parseJson<string[]>(quiz.tags, []) }));
+  if (publicView) return quizzes;
 
-  return results.map(({ content: stored, ...quiz }) => {
+  return quizzes.map(({ content: stored, ...quiz }) => {
     const content = parseJson<StoredQuizContent>(stored, {});
     // The author cannot fix a question that the editor does not open.
     const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
@@ -996,12 +832,12 @@ export async function getUserPlayedQuizzes(
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await db
     .prepare(
-      `SELECT qr.quiz_id, qr.created_at, q.id as q_id, q.slug, q.title, q.description, q.cover_url, q.type, q.likes_count, q.attempts_count
+      `SELECT qr.quiz_id, qr.created_at, q.id as q_id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.likes_count, q.attempts_count, q.tags
        FROM quiz_results qr JOIN quizzes q ON q.id = qr.quiz_id
        WHERE qr.user_id = ? ${visibility} ORDER BY qr.created_at DESC LIMIT ?`
     )
     .bind(userId, resultLimit)
-    .all<{ quiz_id: string; q_id: string; slug: string; title: string; description: string | null; cover_url: string | null; type: string; likes_count: number; attempts_count: number }>();
+    .all<{ quiz_id: string; q_id: string; slug: string; title: string; description: string | null; cover_url: string | null; type: string; likes_count: number; attempts_count: number; tags: string }>();
 
   const seen = new Set<string>();
   const played: unknown[] = [];
@@ -1017,6 +853,7 @@ export async function getUserPlayedQuizzes(
       type: row.type,
       likes_count: row.likes_count,
       attempts_count: row.attempts_count,
+      tags: parseJson<string[]>(row.tags, []),
     });
     if (played.length >= quizLimit) break;
   }

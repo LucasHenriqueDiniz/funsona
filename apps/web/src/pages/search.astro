@@ -1,9 +1,12 @@
 ---
+import QuizCard from "@/components/QuizCard.astro";
+import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetch } from "@/lib/api";
+import type { ListedQuiz } from "@/lib/quiz-card";
 
 const q = Astro.url.searchParams.get("q");
-let quizzes = [];
+let quizzes: ListedQuiz[] = [];
 let meta = null;
 let failed = false;
 
@@ -16,60 +19,29 @@ if (q) {
 ---
 
 <Layout title={`${q ? `"${q}"` : "Buscar"} | FunSona`} description="Busque quizzes por título, tema ou tag." noindex>
-  <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-8">Buscar Quizzes</h1>
+  <div class="px-4 pb-20 pt-24 sm:px-6 lg:px-10 lg:pt-32">
+    <h1 class="title text-[clamp(3.6rem,11vw,7rem)]">Buscar Quizzes</h1>
+    <form method="get" class="mt-6 flex max-w-2xl gap-2">
+      <input type="search" name="q" value={q || ""} placeholder="Busque por título, tema..." aria-label="Buscar quizzes" class="input min-w-0" />
+      <button type="submit" class="btn btn-play"><Icon name="search" className="h-5 w-5" /><span class="max-sm:sr-only">Buscar</span></button>
+    </form>
 
-  <form method="get" class="mb-8">
-    <div class="flex gap-2">
-      <input
-        type="search"
-        name="q"
-        value={q || ""}
-        placeholder="Busque por título, tema..."
-        class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
-      />
-      <button type="submit" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
-        Buscar
-      </button>
-    </div>
-  </form>
+    {q && failed && <p class="mt-10 text-lg text-[var(--color-text-secondary)]">Não conseguimos buscar agora. Tente de novo em alguns minutos.</p>}
 
-  {q && failed && (
-    <div class="text-center py-12 text-[var(--color-text-secondary)]">
-      <p>Não conseguimos buscar agora. Tente de novo em alguns minutos.</p>
-    </div>
-  )}
-
-  {q && !failed && (
-    <>
-      <p class="text-[var(--color-text-secondary)] mb-4">{meta?.total ?? 0} resultados para "{q}"</p>
-      {quizzes.length > 0 ? (
-        <>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {quizzes.map((quiz: any) => (
-            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-              <a href={`/quiz/${quiz.slug}`} class="block">
-                {quiz.cover_url && (
-                  <img src={quiz.cover_url} alt={quiz.title} class="w-full h-40 object-cover" loading="lazy" />
-                )}
-                <div class="p-4">
-                  <h3 class="font-semibold text-gray-900 text-sm mb-1">{quiz.title}</h3>
-                  <p class="text-xs text-gray-500">{quiz.attempts_count} plays</p>
-                </div>
-              </a>
-            </article>
-          ))}
-        </div>
-        {meta?.total > quizzes.length && (
-          <p class="mt-8 text-center">
-            <a href={`/explore?search=${encodeURIComponent(q)}`} class="font-semibold text-indigo-600 hover:underline">Ver todos os resultados</a>
-          </p>
+    {q && !failed && (
+      <>
+        <p class="mt-9 text-lg text-[var(--color-text-secondary)]">{meta?.total ?? 0} resultados para "{q}"</p>
+        {quizzes.length > 0 ? (
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+            {quizzes.map((quiz: ListedQuiz) => <QuizCard quiz={quiz} />)}
+          </div>
+        ) : (
+          <p class="title mt-4 text-[2.6rem]">Nenhum resultado encontrado.</p>
         )}
-        </>
-      ) : (
-        <div class="text-center py-12 text-[var(--color-text-secondary)]">
-          <p>Nenhum resultado encontrado.</p>
-        </div>
-      )}
-    </>
-  )}
+        {(meta?.total ?? 0) > quizzes.length && (
+          <p class="mt-8 text-center"><a href={`/explore?search=${encodeURIComponent(q)}`} class="btn btn-quiet">Ver todos os resultados</a></p>
+        )}
+      </>
+    )}
+  </div>
 </Layout>

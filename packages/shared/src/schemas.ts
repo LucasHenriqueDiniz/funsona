@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { FEWEST, MOST_ITEMS, QUIZ_TYPES, REVEALS, type QuizType } from "./quiz-types.js";
 
 // Enums
-export const QuizTypeSchema = z.enum(["TRIVIA", "PERSONALITY"]);
+export const QuizTypeSchema = z.enum(QUIZ_TYPES);
 export const QuizStatusSchema = z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]);
 export const QuizLanguageSchema = z.enum(["pt", "en", "es"]);
 
@@ -15,8 +16,9 @@ export const QuizQuestionSchema = z.object({
       id: z.string(),
       text: z.string(),
       image_url: z.string().url().nullable().optional(),
-      is_correct: z.boolean().optional(), // for TRIVIA
+      is_correct: z.boolean().optional(), // for TRIVIA and GUESS
       outcome_key: z.string().optional(), // for PERSONALITY
+      borrowed: z.boolean().optional(), // for GUESS: a wrong answer that is the right one of another picture
       points: z.number().int().optional(),
     })
   ).min(2),
@@ -31,15 +33,26 @@ export const QuizOutcomeSchema = z.object({
   max_score: z.number().int().optional(),
 });
 
+/** Something to put in a row of a tier list. */
+export const QuizItemSchema = z.object({
+  id: z.string(),
+  text: z.string().max(80),
+  image_url: z.string().url().nullable().optional(),
+});
+
 export const QuizContentSchema = z.object({
-  questions: z.array(QuizQuestionSchema).min(1),
+  // Every type but TIER. In a DUEL each question has two options and may have no text.
+  questions: z.array(QuizQuestionSchema),
   outcomes: z.array(QuizOutcomeSchema).optional(), // for PERSONALITY
+  items: z.array(QuizItemSchema).max(MOST_ITEMS).optional(), // for TIER
+  reveal: z.enum(REVEALS).optional(), // for GUESS
 });
 
 export const QuizSettingsSchema = z.object({
   show_correct_answers: z.boolean().default(true),
   randomize_questions: z.boolean().default(false),
   time_limit_seconds: z.number().int().nullable().optional(),
+  theme: z.object({ scene: z.string().max(40).nullable(), hue: z.number().min(0).max(360).nullable() }).nullable().optional(),
 });
 
 // Original editorial context shown on the quiz's indexable landing page
@@ -104,7 +117,14 @@ type StoredOutcome = {
   imageUrl?: string | null;
 };
 
-export type StoredQuizContent = { questions?: StoredQuestion[] | null; outcomes?: StoredOutcome[] | null };
+type StoredItem = { id?: string; text?: string | null; image_url?: string | null };
+
+export type StoredQuizContent = {
+  questions?: StoredQuestion[] | null;
+  outcomes?: StoredOutcome[] | null;
+  items?: StoredItem[] | null;
+  reveal?: string | null;
+};
 
 /** What is missing, in the words the author reads, and the field it is missing from. */
 export type QuizProblem = { path: (string | number)[]; message: string };
@@ -117,6 +137,9 @@ export function publishProblems(quiz: {
   content: StoredQuizContent;
 }): QuizProblem[] {
   if (quiz.status !== "PUBLISHED") return [];
+  if (quiz.type === "DUEL") return duelProblems(quiz.content);
+  if (quiz.type === "GUESS") return guessProblems(quiz.content);
+  if (quiz.type === "TIER") return tierProblems(quiz.content);
 
   const problems: QuizProblem[] = [];
   const questions = quiz.content.questions ?? [];
@@ -163,6 +186,48 @@ export function publishProblems(quiz: {
     }
   });
 
+  return problems;
+}
+
+function duelProblems({ questions }: StoredQuizContent): QuizProblem[] {
+  const duels = questions ?? [];
+  const problems: QuizProblem[] = [];
+  if (duels.length < FEWEST.DUEL) problems.push({ path: ["content", "questions"], message: `Crie pelo menos ${FEWEST.DUEL} duelos.` });
+  duels.forEach(({ options }, i) => {
+    const sides = options ?? [];
+    const blank = [0, 1].filter((side) => isBlank(sides[side]?.text));
+    if (blank.length > 0) {
+      problems.push({
+        path: ["content", "questions", i, "options", blank[0], "text"],
+        message: `Duelo ${i + 1}: escreva ${blank.length === 2 ? "os dois lados" : blank[0] === 0 ? "o primeiro lado" : "o segundo lado"}.`,
+      });
+    }
+  });
+  return problems;
+}
+
+function guessProblems({ questions }: StoredQuizContent): QuizProblem[] {
+  const pictures = questions ?? [];
+  const problems: QuizProblem[] = [];
+  if (pictures.length < FEWEST.GUESS) problems.push({ path: ["content", "questions"], message: `Adicione pelo menos ${FEWEST.GUESS} imagens.` });
+  pictures.forEach((picture, i) => {
+    const add = (message: string, field: string) => problems.push({ path: ["content", "questions", i, field], message: `Imagem ${i + 1}: ${message}` });
+    const options = picture.options ?? [];
+    const right = options.find((option) => option.is_correct);
+    if (isBlank(picture.image_url)) add("escolha o arquivo.", "image_url");
+    if (isBlank(right?.text)) add("escreva o que é.", "answer");
+    else if (!options.some((option) => option !== right && !isBlank(option.text))) add("escreva pelo menos uma resposta errada.", "wrong");
+  });
+  return problems;
+}
+
+function tierProblems({ items }: StoredQuizContent): QuizProblem[] {
+  const list = items ?? [];
+  const problems: QuizProblem[] = [];
+  if (list.length < FEWEST.TIER) problems.push({ path: ["content", "items"], message: `Crie pelo menos ${FEWEST.TIER} itens.` });
+  list.forEach((item, i) => {
+    if (isBlank(item.text)) problems.push({ path: ["content", "items", i, "text"], message: `Item ${i + 1}: escreva o nome.` });
+  });
   return problems;
 }
 
@@ -234,9 +299,13 @@ export const CreateQuizResultSchema = QuizResultSchema.omit({
   user_id: true,
   xp_gained: true, // worked out by the API, see apps/api/src/domain/quiz-xp.ts
   created_at: true,
+}).extend({
+  /** What was chosen, by question or item, for the types that show what everybody chose. */
+  answers: z.record(z.string().max(100), z.string().max(100)).optional(),
+  /** The question where this play had been counted as stopped, when the person left the page and came back. */
+  left_at: z.number().int().min(0).nullish(),
 });
 
-export type QuizType = z.infer<typeof QuizTypeSchema>;
 export type QuizStatus = z.infer<typeof QuizStatusSchema>;
 export type Quiz = z.infer<typeof QuizSchema>;
 export type QuizIntroContent = z.infer<typeof QuizIntroContentSchema>;
@@ -244,3 +313,43 @@ export type CreateQuiz = z.infer<typeof CreateQuizSchema>;
 export type UpdateQuiz = z.infer<typeof UpdateQuizSchema>;
 export type QuizResult = z.infer<typeof QuizResultSchema>;
 export type CreateQuizResult = z.infer<typeof CreateQuizResultSchema>;
+
+// ─── Reports and messages ───────────────────────────────────────────────────
+/** Why somebody reports a quiz or a comment. The id is what is stored. */
+export const REPORT_REASONS = [
+  { id: "offense", label: "Ofensa ou preconceito" },
+  { id: "adult", label: "Conteúdo sexual ou violento" },
+  { id: "false", label: "Informação errada ou enganosa" },
+  { id: "copy", label: "Cópia de conteúdo de outra pessoa" },
+  { id: "spam", label: "Spam ou propaganda" },
+  { id: "other", label: "Outro motivo" },
+] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
+
+/** What both forms send besides the text: a field that people do not see, and how long it took. A robot gives itself away in them. */
+const formSigns = { website: z.string().max(200).optional(), took_ms: z.number().nonnegative().optional() };
+
+export const ReportSchema = z.object({
+  reason: z.enum(REPORT_REASONS.map(({ id }) => id) as [ReportReason, ...ReportReason[]]).optional(),
+  details: z.string().trim().max(500).optional(),
+  ...formSigns,
+});
+
+export const ContactSchema = z.object({
+  email: z.string().trim().email().max(254),
+  message: z.string().trim().min(10).max(2000),
+  ...formSigns,
+});
+
+/** A decision about reported content, from the moderation screen or from an agent. */
+export const ModerationSchema = z
+  .object({
+    action: z.enum(["hide", "restore", "dismiss"]),
+    target_type: z.enum(["comment", "quiz"]),
+    target_id: z.string().min(1).max(100),
+    /** The reports that were read. Needed to dismiss. */
+    report_ids: z.array(z.string()).max(200).default([]),
+    /** Why, for whoever reads the log. */
+    note: z.string().trim().max(500).optional(),
+  })
+  .refine(({ action, report_ids }) => action !== "dismiss" || report_ids.length > 0, { message: "report_ids is required to dismiss", path: ["report_ids"] });
