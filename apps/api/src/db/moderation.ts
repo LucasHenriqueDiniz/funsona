@@ -110,18 +110,21 @@ export async function moderationQueue(env: Bindings, limit: number, reader: "adm
 const STATES = ["public", "hidden", "draft"] as const;
 type State = (typeof STATES)[number];
 const QUIZ_STATUS = { public: "PUBLISHED", hidden: "ARCHIVED", draft: "DRAFT" };
-type Target = { state: State; catalogue: boolean };
+/** `adminOnly`: a quiz of the catalogue, or one that came down because the owner of the rights asked. */
+type Target = { state: State; adminOnly: boolean };
 
 export async function moderationTarget(env: Bindings, type: TargetType, id: string): Promise<Target | null> {
   const row = await getDb(env)
     .prepare(
       type === "comment"
-        ? "SELECT CASE WHEN hidden THEN 'hidden' ELSE 'public' END AS state, 0 AS catalogue FROM quiz_comments WHERE id = ? AND deleted_at IS NULL"
-        : "SELECT CASE status WHEN 'PUBLISHED' THEN 'public' WHEN 'ARCHIVED' THEN 'hidden' ELSE 'draft' END AS state, ads_eligible AS catalogue FROM quizzes WHERE id = ?"
+        ? "SELECT CASE WHEN hidden THEN 'hidden' ELSE 'public' END AS state, 0 AS admin_only FROM quiz_comments WHERE id = ? AND deleted_at IS NULL"
+        : `SELECT CASE status WHEN 'PUBLISHED' THEN 'public' WHEN 'ARCHIVED' THEN 'hidden' ELSE 'draft' END AS state,
+                  ads_eligible OR EXISTS (SELECT 1 FROM content_reports WHERE target_type = 'quiz' AND target_id = quizzes.id AND reason = '${RIGHTS_REASON}' AND resolved_action = 'hidden') AS admin_only
+           FROM quizzes WHERE id = ?`
     )
     .bind(id)
-    .first<{ state: State; catalogue: number }>();
-  return row && { state: row.state, catalogue: Boolean(row.catalogue) };
+    .first<{ state: State; admin_only: number }>();
+  return row && { state: row.state, adminOnly: Boolean(row.admin_only) };
 }
 
 /** Only what is hidden comes back: a draft is up to its author. */

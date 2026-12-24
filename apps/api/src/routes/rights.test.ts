@@ -62,6 +62,10 @@ test("an agent does not see the request and does not close it", async () => {
   await call("/actions", { action: "dismiss", target_type: "quiz", target_id: quiz.id, report_ids: [requestId] });
   await call("/actions", { action: "hide", target_type: "quiz", target_id: quiz.id });
   expect((await queue())[0].reports.map(({ id }) => id)).toEqual([requestId]);
+
+  await decide({ action: "hide", target_type: "quiz", target_id: quiz.id });
+  expect(await queue()).toEqual([]);
+  expect((await call("/actions", { action: "restore", target_type: "quiz", target_id: quiz.id })).status).toBe(403);
 });
 
 test("the link can be of the page or of a picture in it, and only of a quiz that is up", async () => {
