@@ -127,6 +127,15 @@ describe("a play with no account", () => {
   });
 });
 
+test("a play that brings nothing does not move somebody behind who has the same XP", async () => {
+  const [ana, bia] = [await api.createUser(), await api.createUser()];
+  await play(ana);
+  await play(bia);
+  await play(ana);
+  const { data: all } = (await (await api.request("/api/leaderboard?window=all_time")).json()) as { data: { user_id: string }[] };
+  expect(all.map(({ user_id }) => user_id)).toEqual([ana.id, bia.id]);
+});
+
 describe("the ranking at a glance", () => {
   test("an empty week gives way to the month, and an empty month to all time", async () => {
     expect(await glance()).toMatchObject({ window: "all_time", top: [], me: null, offer: false });

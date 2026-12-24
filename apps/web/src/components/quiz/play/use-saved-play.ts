@@ -45,15 +45,21 @@ export function useSavedPlay(quizId: string, { at, nearEnd, rehearsal = false }:
   useEffect(() => {
     if (rehearsal) return;
     const opened = Date.now();
-    // The page may never come back from hidden, so it is counted then. If it does come back, the count moves with it.
-    function onHide() {
+    function onLeave() {
       const { sent, leftAt } = play.current;
-      if (document.visibilityState !== "hidden" || sent || leftAt === at || (at === 0 && Date.now() - opened < STARTED_MS)) return;
+      if (sent || leftAt === at || (at === 0 && Date.now() - opened < STARTED_MS)) return;
       play.current.leftAt = at;
       sendLeft(quizId, at, leftAt);
     }
+    // The page may never come back from hidden, so it is counted then. If it does come back, the count moves with it.
+    const onHide = () => document.visibilityState === "hidden" && onLeave();
     document.addEventListener("visibilitychange", onHide);
-    return () => document.removeEventListener("visibilitychange", onHide);
+    // A link of the site changes the page without hiding it.
+    document.addEventListener("astro:before-swap", onLeave);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      document.removeEventListener("astro:before-swap", onLeave);
+    };
   }, [quizId, at, rehearsal]);
 
   useEffect(() => {

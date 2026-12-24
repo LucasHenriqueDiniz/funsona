@@ -49,8 +49,9 @@ export function duelResult(votes: Vote[]): GameResult {
   };
 }
 
-function votesOf(duels: Question[], answers: Answers, tally: QuizTally | null): Vote[] {
-  return duels.map((duel) => ({ duel, mine: answers[duel.id], shares: shareOf(tally, duel.id, duel.options.map(({ id }) => id), answers[duel.id])?.shares ?? null }));
+/** `counted` says that the tally already has these answers. */
+function votesOf(duels: Question[], answers: Answers, tally: QuizTally | null, counted = false): Vote[] {
+  return duels.map((duel) => ({ duel, mine: answers[duel.id], shares: shareOf(tally, duel.id, duel.options.map(({ id }) => id), counted ? undefined : answers[duel.id])?.shares ?? null }));
 }
 
 /** Two things and one choice. The line between them moves to where everybody's votes are. */
@@ -61,11 +62,14 @@ export default function DuelPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [done, setDone] = useState(false);
+  // Back from the login: the votes were saved before this page asked for the tally.
+  const [counted, setCounted] = useState(false);
   const isLast = current === duels.length - 1;
   const { saved, save, again, alreadySaved } = useSavedPlay(quiz.id, { at: current, nearEnd: isLast, rehearsal });
   useComeBack<Answers>(quiz.slug, rehearsal, (kept) => {
     alreadySaved();
     setAnswers(kept);
+    setCounted(true);
     setDone(true);
   });
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -117,7 +121,7 @@ export default function DuelPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   if (!duel) return null;
 
   if (done) {
-    const all = votesOf(duels, answers, tally);
+    const all = votesOf(duels, answers, tally, counted);
     const result = duelResult(all);
     return (
       <QuizResultScreen
@@ -130,6 +134,7 @@ export default function DuelPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         onRestart={() => {
           again();
           setAnswers({});
+          setCounted(false);
           setCurrent(0);
           setDone(false);
         }}

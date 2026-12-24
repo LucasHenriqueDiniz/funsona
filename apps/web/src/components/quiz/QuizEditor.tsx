@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { CreateQuizSchema, type CreateQuiz, type QuizType } from "@funsona/shared";
 import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
-import { draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDraft, type Draft, type SavedQuiz } from "@/lib/editable-quiz";
+import { draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
 import { SCENES } from "@/lib/scenes";
 import BasicTab from "./editor/BasicTab";
 import DuelsTab from "./editor/DuelsTab";
@@ -54,30 +54,34 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
   const change = (part: Partial<Draft> | ((now: Draft) => Partial<Draft>)) => setDraft((now) => ({ ...now, ...(typeof part === "function" ? part(now) : part) }));
   const onUploading = (busy: boolean) => setUploads((n) => n + (busy ? 1 : -1));
 
-  // ── The draft in this browser ──
-  const [kept, setKept] = useState<Draft | null>(null);
+  // ── The drafts in this browser ──
+  const [kept, setKept] = useState<KeptDraft[]>([]);
+  const draftId = useRef(crypto.randomUUID() as string);
   const [keeping, setKeeping] = useState<"no" | "yes">("no");
   const published = useRef(false);
   useEffect(() => {
     if (quiz) return;
-    const found = readQuizDraft();
+    const drafts = readQuizDrafts();
     // A page that was loaded again goes on from where it was.
-    if (found && found.type === start) setDraft(found);
-    else setKept(found);
+    const last = drafts.find(({ draft }) => draft.type === start);
+    if (last) {
+      draftId.current = last.id;
+      setDraft(last.draft);
+    } else setKept(drafts);
   }, [quiz, start]);
   useEffect(() => {
     if (quiz || picking === "first" || !isWritten(draft)) return;
     const timer = setTimeout(() => {
-      if (!published.current && keepQuizDraft(draft)) setKeeping("yes");
+      if (!published.current && keepQuizDraft(draftId.current, draft)) setKeeping("yes");
     }, KEEP_MS);
     return () => clearTimeout(timer);
   }, [draft, quiz, picking]);
 
-  function open(next: Draft) {
+  function open(next: Draft, id: string = draftId.current) {
+    draftId.current = id;
     setDraft(next);
     setPicking(null);
     setActiveTab("basic");
-    setKept(null);
     if (!quiz) window.history.replaceState(null, "", `?tipo=${next.type.toLowerCase()}`);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -146,7 +150,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     }
     if (!quiz) {
       published.current = true;
-      keepQuizDraft(null);
+      keepQuizDraft(draftId.current, null);
     }
     window.location.href = `/quiz/${res.data.slug}`;
   }
@@ -155,12 +159,12 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     return (
       <TypePicker
         current={picking === "change" ? draft.type : undefined}
-        kept={picking === "first" ? kept : null}
+        kept={picking === "first" ? kept : []}
         onPick={(type) => open(picking === "change" ? { ...draft, type } : emptyDraft(type))}
-        onResume={() => kept && open(kept)}
-        onDiscard={() => {
-          keepQuizDraft(null);
-          setKept(null);
+        onResume={({ id, draft }) => open(draft, id)}
+        onDiscard={({ id }) => {
+          keepQuizDraft(id, null);
+          setKept(kept.filter((one) => one.id !== id));
         }}
         onBack={picking === "change" ? () => setPicking(null) : undefined}
       />

@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { coverPicture } from "@/lib/picture";
+import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
 import { wearable, type Wearer } from "@funsona/shared";
 
@@ -18,7 +19,7 @@ interface Achievement {
   /** How much of it the person has. */
   current?: number;
 }
-const { data: achievements } = await apiFetchServer<Achievement[]>(Astro, "/users/me/achievements");
+const [{ data: achievements }, { onSale }] = await Promise.all([apiFetchServer<Achievement[]>(Astro, "/users/me/achievements"), premiumNow(Astro, user)]);
 const goals = Object.fromEntries(
   (achievements ?? []).filter(({ current }) => current !== undefined).map(({ slug, criteria_type, criteria_value, current }) => [slug, { have: Math.min(current!, criteria_value), need: criteria_value, of: criteria_type }])
 );
@@ -40,6 +41,7 @@ const { handle, display_name, avatar_url, level, is_premium, xp } = user;
       fallback={coverPicture(SCENES.village, 640)}
       who={who}
       goals={goals}
+      onSale={onSale}
       outfit={wearable(user.outfit, who)}
     />
   </div>

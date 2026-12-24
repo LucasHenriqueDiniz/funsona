@@ -1,4 +1,6 @@
 import { shownOutfit, type Outfit, type PlayerLook } from "@funsona/shared";
+import type { Env } from "../index.js";
+import { getDb } from "./client.js";
 
 // A person as the ranking, the comments and the profile show them.
 
@@ -22,6 +24,15 @@ export function outfitOf({ outfit, is_premium }: Pick<PlayerRow, "outfit" | "is_
   } catch {
     return null;
   }
+}
+
+/** Keeps what the person chose now over what they had. The rest stays, what is Premium after the subscription ended too. */
+export async function saveOutfit(env: Env["Bindings"], userId: string, chosen: Partial<Outfit>): Promise<Partial<Outfit> | null> {
+  const row = await getDb(env)
+    .prepare("UPDATE profiles SET outfit = json_patch(COALESCE(outfit, '{}'), ?1), updated_at = ?2 WHERE id = ?3 RETURNING outfit, is_premium")
+    .bind(JSON.stringify(chosen), new Date().toISOString(), userId)
+    .first<Pick<PlayerRow, "outfit" | "is_premium">>();
+  return row && outfitOf(row);
 }
 
 export const playerLook = (row: PlayerRow): PlayerLook => ({

@@ -5,6 +5,7 @@ import QuizNumbers, { type QuizNumbersData } from "@/components/quiz/QuizNumbers
 import Icon from "@/components/ui/Icon";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { premiumNow } from "@/lib/premium-now";
 import { hueOf, placeOf } from "@/lib/quiz-look";
 import { SCENES } from "@/lib/scenes";
 import type { LandingQuiz } from "@/lib/quiz-landing";
@@ -15,9 +16,10 @@ const quiz = await apiFetchServer<LandingQuiz>(Astro, `/quizzes/${Astro.params.s
 if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
 const user = await getProfile(Astro);
 if (!user) return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
-if (quiz.data?.author_id !== user.id) return Astro.rewrite("/404");
+const premium = await premiumNow(Astro, user);
+if (quiz.data?.author_id !== user.id || !(premium.has || premium.onSale)) return Astro.rewrite("/404");
 
-const numbers = user.is_premium ? (await apiFetchServer<QuizNumbersData>(Astro, `/quizzes/${quiz.data.id}/numbers`)).data : null;
+const numbers = premium.has ? (await apiFetchServer<QuizNumbersData>(Astro, `/quizzes/${quiz.data.id}/numbers`)).data : null;
 const cover = placeOf(quiz.data) ?? SCENES.table;
 ---
 
@@ -36,7 +38,7 @@ const cover = placeOf(quiz.data) ?? SCENES.table;
           <p class="text-lg">Ninguém jogou este quiz desde que a contagem começou. Mande o link para alguém e volte aqui.</p>
         </div>
       )
-    ) : user.is_premium ? (
+    ) : premium.has ? (
       <p class="note max-w-xl">Não deu para carregar os números agora. Tente de novo em alguns minutos.</p>
     ) : (
       <div class="speech max-w-2xl p-6 pt-9">

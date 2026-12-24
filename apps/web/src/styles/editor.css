@@ -106,6 +106,9 @@
   background: var(--box);
   padding: 1rem 1.25rem;
 }
+.kept:has(+ .kept) {
+  margin-bottom: 0.6rem;
+}
 .kept .title {
   display: block;
   font-size: 1.9rem;

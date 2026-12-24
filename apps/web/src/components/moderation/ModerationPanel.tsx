@@ -80,7 +80,7 @@ function Log() {
   async function undo(id: string) {
     setFailed("");
     const res = await apiFetch(`/moderation/actions/${id}/undo`, { method: "POST", auth: "required" });
-    if (res.error) setFailed("Não deu para desfazer. Recarregue a página.");
+    if (res.error) setFailed("Não deu para desfazer. Se houve outra decisão depois desta, desfaça a mais nova primeiro.");
     else await load();
   }
   if (error) return <FormError>{error}</FormError>;

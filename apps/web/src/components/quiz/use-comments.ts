@@ -26,12 +26,15 @@ export function useComments(quizSlug: string) {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
+  /** The list did not come, and it can be asked for again. */
+  const [unread, setUnread] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
+    setUnread(false);
     const res = await apiFetch<Comment[]>(`/quizzes/${quizSlug}/comments`, { auth: "optional" });
     if (res.data) {
       const meta = res.meta as { total?: number; more?: boolean } | null;
@@ -41,6 +44,7 @@ export function useComments(quizSlug: string) {
       setMore(Boolean(meta?.more));
     } else {
       setError(res.error || "Erro ao carregar comentários");
+      setUnread(true);
     }
     setLoading(false);
   }, [quizSlug]);
@@ -104,7 +108,7 @@ export function useComments(quizSlug: string) {
     if (res.error) setComments((before) => before.map(flip));
   }
 
-  return { comments, total, more, loading, loadingMore, error, submitting, deletingId, load, loadMore, send, remove, like };
+  return { comments, total, more, loading, loadingMore, error, unread, submitting, deletingId, load, loadMore, send, remove, like };
 }
 
 /** The comments' own address on the page: after the login the person is back in front of the box. */

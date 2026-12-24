@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { type QuizType, TIERS } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
-import type { Draft } from "@/lib/editable-quiz";
+import type { KeptDraft } from "@/lib/editable-quiz";
 import { TYPE_NAMES } from "@/lib/quiz-look";
 import { TIER_HUES } from "../play/tier-list";
 import RevealDemo from "./RevealDemo";
@@ -59,27 +59,27 @@ interface TypePickerProps {
   /** The type the quiz has now, when this is a change of mind. */
   current?: QuizType;
   /** What was being written in this browser and was not published. */
-  kept?: Draft | null;
+  kept?: KeptDraft[];
   onPick: (type: QuizType) => void;
-  onResume?: () => void;
-  onDiscard?: () => void;
+  onResume?: (kept: KeptDraft) => void;
+  onDiscard?: (kept: KeptDraft) => void;
   onBack?: () => void;
 }
 
 /** The first thing the editor asks. */
-export default function TypePicker({ current, kept, onPick, onResume, onDiscard, onBack }: TypePickerProps) {
+export default function TypePicker({ current, kept = [], onPick, onResume, onDiscard, onBack }: TypePickerProps) {
   return (
     <div className="pb-16">
       {onBack && <button type="button" onClick={onBack} className="act -ml-3 mb-2"><Icon name="back" />Voltar a editar</button>}
-      {kept && (
-        <div className="kept">
-          <p><span className="title">{kept.title.trim() || "Quiz sem título"}</span><span className="text-[var(--color-text-secondary)]">{TYPE_NAMES[kept.type]}, ainda não publicado. Está guardado só neste aparelho.</span></p>
+      {kept.map((one) => (
+        <div key={one.id} className="kept">
+          <p><span className="title">{one.draft.title.trim() || "Quiz sem título"}</span><span className="text-[var(--color-text-secondary)]">{TYPE_NAMES[one.draft.type]}, ainda não publicado. Está guardado só neste aparelho.</span></p>
           <span className="flex flex-wrap gap-2">
-            <button type="button" onClick={onDiscard} className="act">Descartar</button>
-            <button type="button" onClick={onResume} className="btn btn-play">Continuar</button>
+            <button type="button" onClick={() => onDiscard?.(one)} className="act">Descartar</button>
+            <button type="button" onClick={() => onResume?.(one)} className="btn btn-play">Continuar</button>
           </span>
         </div>
-      )}
+      ))}
       <h2 className="title text-[clamp(2.4rem,7vw,3.4rem)]">{current ? "Trocar o tipo" : "Que tipo de quiz?"}</h2>
       {current && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">O título, a capa e o que você já escreveu ficam guardados.</p>}
       <ul className="types">

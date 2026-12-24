@@ -82,7 +82,8 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             <div className="grid gap-2.5 sm:grid-cols-2 lg:max-w-xl">
               {onLeave
                 ? <button type="button" onClick={onLeave} className="btn btn-play h-16 text-xl">Voltar a editar</button>
-                : <ShareResult {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(card ?? shareCard(quiz, result))} />}
+                : // The votes of a duel may arrive after the result, and change it: the picture is drawn again.
+                  <ShareResult key={`${result.title} ${score?.value}`} {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(card ?? shareCard(quiz, result))} />}
               <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />Jogar novamente</button>
             </div>
             {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />Voltar ao quiz</a>}

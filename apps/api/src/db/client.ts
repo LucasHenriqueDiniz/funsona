@@ -238,11 +238,13 @@ export async function deleteProfile(env: Env["Bindings"], id: string) {
     // Reports have no foreign key to what they are about: left open, they would stay in the queue about nothing.
     db
       .prepare(
-        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted'
+        `UPDATE content_reports SET resolved_at = ?2, resolved_action = 'deleted', visitor_key = NULL
          WHERE resolved_at IS NULL AND (
            (target_type = 'quiz' AND target_id IN (SELECT id FROM quizzes WHERE author_id = ?1))
            OR (target_type = 'comment' AND target_id IN (
-             SELECT id FROM quiz_comments WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1))))`
+             SELECT id FROM quiz_comments
+             WHERE user_id = ?1 OR quiz_id IN (SELECT id FROM quizzes WHERE author_id = ?1)
+               OR parent_id IN (SELECT id FROM quiz_comments WHERE user_id = ?1))))`
       )
       .bind(id, nowIso()),
     db.prepare("DELETE FROM profiles WHERE id = ?").bind(id),
@@ -679,7 +681,8 @@ export async function insertQuizResult(
            xp_all_time = xp_all_time + excluded.xp_all_time,
            xp_weekly = xp_weekly + excluded.xp_weekly,
            xp_monthly = xp_monthly + excluded.xp_monthly,
-           updated_at = excluded.updated_at`
+           -- When they got to this XP, which is who is in front of two people with the same.
+           updated_at = CASE WHEN excluded.xp_all_time > 0 THEN excluded.updated_at ELSE updated_at END`
       )
       .bind(id),
   ]);

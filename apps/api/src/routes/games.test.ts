@@ -1,6 +1,6 @@
 import type { QuizTally, QuizType } from "@funsona/shared";
 import { beforeEach, describe, expect, test } from "vitest";
-import { useTestApi, type TestUser } from "../test/api.js";
+import { quizBody, useTestApi, type TestUser } from "../test/api.js";
 
 const api = useTestApi();
 let ana: TestUser;
@@ -103,6 +103,27 @@ describe("the numbers of a quiz", () => {
     expect(seen.questions.map(({ reached }) => reached)).toEqual([5, 4, 4]);
     expect(seen.outcomes.map(({ title, count }) => [title, count])).toEqual([["Expresso", 1], ["Coado", 1]]);
     expect((await leave(id, 3)).status).toBe(400);
+  });
+
+  test("still say who finished after the author adds a question", async () => {
+    await premium();
+    const { id } = await api.createQuiz(ana, { questions: 5 });
+    const { content } = quizBody({ questions: 6 });
+    await finish(id, { result_type: "TRIVIA_SUM", result_value: "4/5" });
+    await api.request(`/api/quizzes/${id}`, { method: "PATCH", as: ana, json: { content } });
+    await finish(id, { result_type: "TRIVIA_SUM", result_value: "2/6" });
+
+    const seen = await data<{ finished: number; outcomes: unknown[]; questions: { reached: number }[] }>(await numbers(id, ana));
+    expect(seen.finished).toBe(2);
+    expect(seen.questions.map(({ reached }) => reached)).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(seen.outcomes).toEqual([{ title: "4 de 5", count: 1 }, { title: "2 de 6", count: 1 }]);
+  });
+
+  test("a place that is not in the quiz leaves no row", async () => {
+    const { id } = await api.createQuiz(ana);
+    await finish(id, { result_type: "TRIVIA_SUM", result_value: "3/5", left_at: 1_000_001 });
+    const { results } = await api.env.DB.prepare("SELECT kind, key FROM quiz_counts ORDER BY kind").all();
+    expect(results).toEqual([{ kind: "reached", key: "end" }, { kind: "result", key: "3/5" }]);
   });
 });
 

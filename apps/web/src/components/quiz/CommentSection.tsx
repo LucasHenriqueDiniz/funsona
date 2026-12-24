@@ -17,7 +17,7 @@ interface CommentSectionProps {
 }
 
 export default function CommentSection({ quizSlug, authorId, currentUserId, cast = [], result }: CommentSectionProps) {
-  const { comments, total, more, loading, loadingMore, error, submitting, deletingId, load, loadMore, send, remove, like } = useComments(quizSlug);
+  const { comments, total, more, loading, loadingMore, error, unread, submitting, deletingId, load, loadMore, send, remove, like } = useComments(quizSlug);
   const [answering, setAnswering] = useState<string | null>(null);
   const [reporting, setReporting] = useState<ReportTarget | null>(null);
   const goLogin = () => void (window.location.href = loginHereHref());
@@ -65,7 +65,7 @@ export default function CommentSection({ quizSlug, authorId, currentUserId, cast
       {error && (
         <p role="alert" className="mt-4 text-[var(--color-like)]">
           {error}{" "}
-          {comments.length === 0 && (
+          {unread && (
             <button type="button" onClick={() => void load()} className="font-bold underline underline-offset-4">Tentar de novo</button>
           )}
         </p>

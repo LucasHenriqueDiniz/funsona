@@ -77,6 +77,34 @@ test("a hidden comment comes back when the decision is undone, with its report",
   expect((await undo()).status).toBe(409);
 });
 
+test("an older decision is not undone over a newer one", async () => {
+  const act = async (action: string) => (await data<{ action_id: string }>(decide({ action, target_type: "quiz", target_id: quiz.id }, admin))).action_id;
+  const undo = async (id: string) => (await api.request(`/api/moderation/actions/${id}/undo`, { method: "POST", as: admin })).status;
+  const first = await act("hide");
+  const back = await act("restore");
+  const again = await act("hide");
+  expect(await undo(first)).toBe(409);
+  expect(await online()).toBe(false);
+
+  expect([await undo(again), await online()]).toEqual([200, true]);
+  expect([await undo(back), await online()]).toEqual([200, false]);
+  expect([await undo(first), await online()]).toEqual([200, true]);
+});
+
+test("a reported quiz that its author took back can still be hidden, and does not go online by undoing it", async () => {
+  const status = (value: string) => api.request(`/api/quizzes/${quiz.id}`, { method: "PATCH", as: author, json: { status: value } });
+  await report(bia);
+  await status("DRAFT");
+  const { action_id } = await data<{ action_id: string }>(decide({ action: "hide", target_type: "quiz", target_id: quiz.id }, admin));
+  expect(await queue()).toEqual([]);
+  expect((await status("PUBLISHED")).status).not.toBe(200);
+  expect(await online()).toBe(false);
+
+  await api.request(`/api/moderation/actions/${action_id}/undo`, { method: "POST", as: admin });
+  expect(await online()).toBe(false);
+  expect((await status("PUBLISHED")).status).toBe(200);
+});
+
 test("the reports of a deleted comment leave the queue", async () => {
   const id = await comment();
   await report(caio, { path: `${quiz.slug}/comments/${id}` });

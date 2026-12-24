@@ -30,6 +30,8 @@ interface CustomizeProps {
   outfit: Outfit;
   /** By the slug of the achievement. */
   goals: Goals;
+  /** Whether anybody can buy Premium today. If not, its pieces show only to who has it. */
+  onSale: boolean;
 }
 
 /** How far somebody is from an achievement. */
@@ -58,7 +60,7 @@ function missing({ name, unlock }: Cosmetic, goals: Goals): string {
   return `${name} abre com a conquista ${getAchievementText(unlock.slug, "pt").name}${left > 0 ? `. ${left === 1 ? "Falta" : "Faltam"} ${counted(left, goal.of)}` : ""}.`;
 }
 
-export default function Customize({ player, image, fallback, who, outfit, goals }: CustomizeProps) {
+export default function Customize({ player, image, fallback, who, outfit, goals, onSale }: CustomizeProps) {
   const [saved, setSaved] = useState(outfit);
   const [tried, setTried] = useState(outfit);
   const [slot, setSlot] = useState<CosmeticSlot>("banner");
@@ -88,7 +90,9 @@ export default function Customize({ player, image, fallback, who, outfit, goals 
 
   async function save() {
     setSending(true);
-    const { error } = await apiFetch("/users/me/outfit", { method: "PUT", auth: "required", body: JSON.stringify(tried) });
+    // Only what changed. What the person had and may not wear today, such as a Premium piece, stays kept for later.
+    const chosen = Object.fromEntries(Object.entries(tried).filter(([part, id]) => saved[part as keyof Outfit] !== id));
+    const { error } = await apiFetch("/users/me/outfit", { method: "PUT", auth: "required", body: JSON.stringify(chosen) });
     setSending(false);
     if (error) return setNote({ bad: true, text: error });
     setSaved(tried);
@@ -130,7 +134,7 @@ export default function Customize({ player, image, fallback, who, outfit, goals 
         <div id="pecas" role="tabpanel" aria-labelledby={`peca-${slot}`}>
           <Group title="De todo mundo" items={items.filter(({ unlock }) => unlock.by === "start")} {...group} />
           <Group title="Por conquista" note="Abrem sozinhas quando você chega lá." items={items.filter(({ unlock }) => unlock.by === "achievement")} {...group} />
-          <Group title="Premium" note={who.is_premium ? undefined : "Dá para experimentar todas."} items={items.filter(({ unlock }) => unlock.by === "premium")} {...group} />
+          {(who.is_premium || onSale) && <Group title="Premium" note={who.is_premium ? undefined : "Dá para experimentar todas."} items={items.filter(({ unlock }) => unlock.by === "premium")} {...group} />}
         </div>
       </div>
 

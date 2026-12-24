@@ -38,7 +38,7 @@ CREATE TABLE moderation_actions (
   target_type TEXT NOT NULL CHECK (target_type IN ('comment', 'quiz')),
   target_id TEXT NOT NULL,
   note TEXT,
-  was_hidden INTEGER NOT NULL,  -- how the content was before
+  was_hidden INTEGER NOT NULL,  -- how the content was before: 0 public, 1 hidden, 2 a quiz its author had taken back
   report_ids TEXT NOT NULL,     -- JSON: the reports it closed
   created_at TEXT NOT NULL,
   undone_at TEXT

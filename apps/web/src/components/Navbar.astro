@@ -162,30 +162,30 @@ const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug)
 </style>
 
 <script>
-  const menu = document.getElementById("menu") as HTMLDialogElement | null;
-  const lock = (locked: boolean) => (document.documentElement.style.overflow = locked ? "hidden" : "");
-
-  document.getElementById("menu-open")?.addEventListener("click", () => {
-    menu?.showModal();
-    lock(true);
-  });
-  document.getElementById("menu-close")?.addEventListener("click", () => menu?.close());
-  menu?.addEventListener("close", () => lock(false));
-  menu?.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement;
-    if (target === menu || target.closest("a")) menu.close();
-  });
-
-  const header = document.getElementById("site-header");
-  const mark = () => header?.toggleAttribute("data-moved", window.scrollY > 24);
-  window.addEventListener("scroll", mark, { passive: true });
-  document.addEventListener("astro:page-load", mark);
-
-  // The header stays on the page from one address to the next, so the current link is marked on every arrival.
+  // Each address brings a new header, so it is wired on every arrival.
   document.addEventListener("astro:page-load", () => {
+    const menu = document.getElementById("menu") as HTMLDialogElement | null;
+    const lock = (locked: boolean) => (document.documentElement.style.overflow = locked ? "hidden" : "");
+    document.getElementById("menu-open")?.addEventListener("click", () => {
+      menu?.showModal();
+      lock(true);
+    });
+    document.getElementById("menu-close")?.addEventListener("click", () => menu?.close());
+    menu?.addEventListener("close", () => lock(false));
+    menu?.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      if (target === menu || target.closest("a")) menu.close();
+    });
+
+    const header = document.getElementById("site-header");
+    const mark = () => header?.toggleAttribute("data-moved", window.scrollY > 24);
+    const left = new AbortController();
+    window.addEventListener("scroll", mark, { passive: true, signal: left.signal });
+    document.addEventListener("astro:before-swap", () => left.abort(), { once: true });
+    mark();
+
     document.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((link) => {
       if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
     });
   });
 </script>

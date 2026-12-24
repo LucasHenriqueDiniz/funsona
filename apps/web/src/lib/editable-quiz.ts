@@ -241,25 +241,31 @@ export function quizToSave(draft: Draft, quiz?: SavedQuiz): CreateQuiz {
   };
 }
 
-// ─── The draft kept in this browser ─────────────────────────────────────────
-// Only of a quiz that does not exist yet: one that is published is edited over what is on the site.
+// ─── The drafts kept in this browser ────────────────────────────────────────
+// Only of quizzes that do not exist yet: one that is published is edited over what is on the site.
 
-const DRAFT_KEY = "funsona:quiz-draft";
+const DRAFTS_KEY = "funsona:quiz-drafts";
 
-export function readQuizDraft(): Draft | null {
+export interface KeptDraft {
+  id: string;
+  draft: Draft;
+}
+
+/** The last one written comes first. */
+export function readQuizDrafts(): KeptDraft[] {
   try {
-    const kept = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
-    return kept && isWritten(kept) ? { ...emptyDraft(kept.type), ...kept } : null;
+    const kept = JSON.parse(localStorage.getItem(DRAFTS_KEY) ?? "[]") as KeptDraft[];
+    return kept.filter(({ draft }) => isWritten(draft)).map(({ id, draft }) => ({ id, draft: { ...emptyDraft(draft.type), ...draft } }));
   } catch {
-    return null;
+    return [];
   }
 }
 
-/** False when the browser refuses to keep it. */
-export function keepQuizDraft(draft: Draft | null): boolean {
+/** Null takes it out. False when the browser refuses to keep it. */
+export function keepQuizDraft(id: string, draft: Draft | null): boolean {
   try {
-    if (draft) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-    else localStorage.removeItem(DRAFT_KEY);
+    const others = readQuizDrafts().filter((kept) => kept.id !== id);
+    localStorage.setItem(DRAFTS_KEY, JSON.stringify(draft ? [{ id, draft }, ...others] : others));
     return true;
   } catch {
     return false;

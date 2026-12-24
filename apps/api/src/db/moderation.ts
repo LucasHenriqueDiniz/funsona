@@ -83,24 +83,29 @@ export async function moderationQueue(env: Bindings, limit: number): Promise<Que
 
 // ─── Actions ────────────────────────────────────────────────────────────────
 
-type Target = { hidden: boolean; catalogue: boolean };
+/** How the content is. A quiz its author took back is not hidden: they can publish it again. */
+const STATES = ["public", "hidden", "draft"] as const;
+type State = (typeof STATES)[number];
+const QUIZ_STATUS = { public: "PUBLISHED", hidden: "ARCHIVED", draft: "DRAFT" };
+type Target = { state: State; catalogue: boolean };
 
 export async function moderationTarget(env: Bindings, type: TargetType, id: string): Promise<Target | null> {
   const row = await getDb(env)
     .prepare(
       type === "comment"
-        ? "SELECT hidden, 0 AS catalogue FROM quiz_comments WHERE id = ? AND deleted_at IS NULL"
-        : "SELECT status = 'ARCHIVED' AS hidden, ads_eligible AS catalogue FROM quizzes WHERE id = ? AND status IN ('PUBLISHED', 'ARCHIVED')"
+        ? "SELECT CASE WHEN hidden THEN 'hidden' ELSE 'public' END AS state, 0 AS catalogue FROM quiz_comments WHERE id = ? AND deleted_at IS NULL"
+        : "SELECT CASE status WHEN 'PUBLISHED' THEN 'public' WHEN 'ARCHIVED' THEN 'hidden' ELSE 'draft' END AS state, ads_eligible AS catalogue FROM quizzes WHERE id = ?"
     )
     .bind(id)
-    .first<{ hidden: number; catalogue: number }>();
-  return row && { hidden: Boolean(row.hidden), catalogue: Boolean(row.catalogue) };
+    .first<{ state: State; catalogue: number }>();
+  return row && { state: row.state, catalogue: Boolean(row.catalogue) };
 }
 
-const setHidden = (db: D1Database, type: TargetType, id: string, hidden: boolean) =>
+/** Only what is hidden comes back: a draft is up to its author. */
+const setState = (db: D1Database, type: TargetType, id: string, state: State) =>
   type === "comment"
-    ? db.prepare("UPDATE quiz_comments SET hidden = ? WHERE id = ?").bind(hidden ? 1 : 0, id)
-    : db.prepare("UPDATE quizzes SET status = ?, updated_at = ? WHERE id = ? AND status IN ('PUBLISHED', 'ARCHIVED')").bind(hidden ? "ARCHIVED" : "PUBLISHED", now(), id);
+    ? db.prepare("UPDATE quiz_comments SET hidden = ? WHERE id = ?").bind(state === "hidden" ? 1 : 0, id)
+    : db.prepare("UPDATE quizzes SET status = ?1, updated_at = ?2 WHERE id = ?3 AND (?1 = 'ARCHIVED' OR status = 'ARCHIVED')").bind(QUIZ_STATUS[state], now(), id);
 
 interface Decision {
   action: ModerationAction;
@@ -129,8 +134,8 @@ export async function moderate(env: Bindings, who: Moderator, before: Target, { 
         `INSERT INTO moderation_actions (id, key_id, admin_id, action, target_type, target_id, note, was_hidden, report_ids, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-      .bind(actionId, "keyId" in who ? who.keyId : null, "adminId" in who ? who.adminId : null, action, type, id, note ?? null, before.hidden ? 1 : 0, JSON.stringify(closes), at),
-    ...(action === "dismiss" ? [] : [setHidden(db, type, id, action === "hide")]),
+      .bind(actionId, "keyId" in who ? who.keyId : null, "adminId" in who ? who.adminId : null, action, type, id, note ?? null, STATES.indexOf(before.state), JSON.stringify(closes), at),
+    ...(action === "dismiss" ? [] : [setState(db, type, id, action === "hide" ? "hidden" : "public")]),
     db
       .prepare("UPDATE content_reports SET resolved_at = ?, resolved_action = ?, visitor_key = NULL WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NULL")
       .bind(at, action === "hide" ? "hidden" : "dismissed", JSON.stringify(closes)),
@@ -168,18 +173,25 @@ export async function moderationLog(env: Bindings, limit: number, keyId?: string
   return results;
 }
 
-/** Puts the content and its reports back as they were. An agent undoes only what its own key did. */
-export async function undoModeration(env: Bindings, id: string, keyId?: string): Promise<"undone" | "missing" | "already"> {
+/** Puts the content and its reports back as they were. An agent undoes only what its own key did, and what was decided later
+ *  about the same content stands: that is the one to undo first. */
+export async function undoModeration(env: Bindings, id: string, keyId?: string): Promise<"undone" | "missing" | "already" | "later"> {
   const db = getDb(env);
   const row = await db
-    .prepare("SELECT action, target_type, target_id, was_hidden, report_ids, undone_at FROM moderation_actions WHERE id = ?1 AND (?2 IS NULL OR key_id = ?2)")
+    .prepare(
+      `SELECT action, target_type, target_id, was_hidden, report_ids, undone_at,
+              EXISTS (SELECT 1 FROM moderation_actions l WHERE l.target_type = a.target_type AND l.target_id = a.target_id
+                      AND l.action <> 'dismiss' AND l.undone_at IS NULL AND l.rowid > a.rowid) AS later
+       FROM moderation_actions a WHERE id = ?1 AND (?2 IS NULL OR key_id = ?2)`
+    )
     .bind(id, keyId ?? null)
-    .first<{ action: ModerationAction; target_type: TargetType; target_id: string; was_hidden: number; report_ids: string; undone_at: string | null }>();
+    .first<{ action: ModerationAction; target_type: TargetType; target_id: string; was_hidden: number; report_ids: string; undone_at: string | null; later: number }>();
   if (!row) return "missing";
   if (row.undone_at) return "already";
+  if (row.later && row.action !== "dismiss") return "later";
   await db.batch([
     db.prepare("UPDATE moderation_actions SET undone_at = ? WHERE id = ?").bind(now(), id),
-    ...(row.action === "dismiss" ? [] : [setHidden(db, row.target_type, row.target_id, Boolean(row.was_hidden))]),
+    ...(row.action === "dismiss" ? [] : [setState(db, row.target_type, row.target_id, STATES[row.was_hidden])]),
     // OR IGNORE: the same person may have reported it again since, and has one open report already.
     db
       .prepare("UPDATE OR IGNORE content_reports SET resolved_at = NULL, resolved_action = NULL WHERE id IN (SELECT value FROM json_each(?))")
