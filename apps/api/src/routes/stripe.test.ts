@@ -394,3 +394,22 @@ test("with a refused card, buying again points to Settings and opens nothing", a
   expect(((await res.json()) as { error: string }).error).toContain("Configurações");
   expect(stripe.sessions).toHaveLength(0);
 });
+
+test("the page and the card statement say FunSona, and the product is made only once", async () => {
+  await checkout(ana, "month");
+  await checkout(await api.createUser(), "year");
+  expect(stripe.products).toEqual([expect.objectContaining({ id: "funsona_premium", statement_descriptor: "FUNSONA" })]);
+  for (const { form } of stripe.sessions) {
+    expect(form).toMatchObject({
+      "line_items[0][price_data][product]": "funsona_premium",
+      "branding_settings[display_name]": "FunSona",
+      "subscription_data[billing_mode][type]": "classic",
+    });
+  }
+
+  subscription("active");
+  await paid();
+  await changeCard();
+  expect(stripe.sessions[0].form).toMatchObject({ mode: "setup", "branding_settings[display_name]": "FunSona" });
+  expect(stripe.sessions[0].form).not.toHaveProperty("subscription_data[billing_mode][type]");
+});
