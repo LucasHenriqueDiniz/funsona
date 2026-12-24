@@ -76,15 +76,17 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
   const above = around[at - 1];
   const behind = Math.floor(way * passed + 0.0001);
   const xp = Math.round(me.xp - xpGained * (1 - way));
-  // Between the rows drawn there may be more places than rows.
-  const rank = from === null ? to : Math.round(from - (from - to) * way);
+  // Between the rows drawn there may be more places than rows. Who had no XP comes in under the last one.
+  const last = from ?? to + passed;
+  const rank = Math.round(last - (last - to) * way);
   const done = way === 1 && !moving;
   const heading = invite ? `Você entraria em ${to}º` : from === null ? `Você entrou em ${to}º` : from > to ? `Você subiu ${places(from - to)}` : `Você segue em ${to}º`;
 
   return (
     <section aria-labelledby={CLIMB_ID} className="climb" data-done={done ? "" : undefined}>
-      <div>
+      <div className="relative">
         <p className="climb-xp" aria-hidden="true"><Icon name="star" className="h-6 w-6" />+{Math.round(xpGained * way)} XP</p>
+        {!done && <p className="climb-place title" aria-hidden="true">{rank}º</p>}
         <h2 id={CLIMB_ID} className="title mt-3 scroll-mt-28 text-[clamp(2.6rem,7vw,4.6rem)]">{heading}</h2>
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">
           {invite ? <>Este quiz valeu <strong className="text-[var(--color-text-primary)]">{xpGained} XP</strong> no ranking {WINDOWS[span]}. Crie uma conta e salve seu resultado: ele conta de verdade.</> : <>
