@@ -30,7 +30,13 @@ bucket_name = "funsona-profile-media"
 
 # Deletes old messages and reports once a day: src/lib/retention.ts.
 [triggers]
-crons = ["17 6 * * *"]
+crons = ["5 7 * * *"]
+
+# Keeps what the code writes in the log for some days, to be read in the Cloudflare dashboard. Without it, only who is listening
+# at that moment sees it. The requests themselves are not kept: they carry the address of who made them.
+[observability.logs]
+enabled = true
+invocation_logs = false
 
 [vars]
 ENVIRONMENT = "production"
