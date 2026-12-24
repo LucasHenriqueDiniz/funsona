@@ -12,6 +12,18 @@ export function getStripe(env: Env["Bindings"]) {
   });
 }
 
+/** Writes in the log of the day whether the key is a live one and how the id of its account ends, and nothing else about them. The
+ *  key only serves a sale, so without this nobody would hear that it stopped working. */
+export async function reportStripeKey(env: Env["Bindings"]): Promise<void> {
+  try {
+    const { id } = await getStripe(env).accounts.retrieve();
+    console.log("stripe key", { live: /^[sr]k_live_/.test(secret(env, "STRIPE_SECRET_KEY")), account: id.slice(-4) });
+  } catch (err) {
+    // Not the message: Stripe puts a part of the key in it.
+    console.error("stripe key refused", { type: (err as { type?: string }).type });
+  }
+}
+
 /** Requests for the same thing at about the same time get one answer from Stripe. It repeats that answer for a day, an
  *  error too, so the key only lasts a few minutes. */
 export const onceKey = (thing: string) => `${thing}:${Math.floor(Date.now() / 300_000)}`;
