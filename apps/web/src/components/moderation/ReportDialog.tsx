@@ -12,7 +12,8 @@ export interface ReportTarget {
   name: string;
 }
 
-/** The report, without leaving the page and without an account. */
+/** The report, without leaving the page and without an account. What it says is written only once it opens: it is on every
+ *  quiz page, and there it would be text for Google. */
 export default function ReportDialog({ target, onClose }: { target: ReportTarget | null; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
@@ -49,9 +50,9 @@ export default function ReportDialog({ target, onClose }: { target: ReportTarget
 
   return (
     <dialog ref={dialog} className="sheet" aria-labelledby={heading} onClose={onClose} onClick={(event) => event.target === dialog.current && dialog.current?.close()}>
-      <form onSubmit={submit} className="p-6 sm:p-7">
+      {target && <form onSubmit={submit} className="p-6 sm:p-7">
         <div className="flex items-start justify-between gap-3">
-          <h2 id={heading} className="title text-[2.6rem]">{state === "sent" ? "Recebemos" : target?.kind === "comment" ? "Denunciar comentário" : "Denunciar quiz"}</h2>
+          <h2 id={heading} className="title text-[2.6rem]">{state === "sent" ? "Recebemos" : target.kind === "comment" ? "Denunciar comentário" : "Denunciar quiz"}</h2>
           <button type="button" className="act -mr-2 -mt-1 !px-2.5" aria-label="Fechar" onClick={() => dialog.current?.close()}><Icon name="close" className="h-6 w-6" /></button>
         </div>
         {state === "sent" ? (
@@ -61,7 +62,7 @@ export default function ReportDialog({ target, onClose }: { target: ReportTarget
           </div>
         ) : (
           <>
-            <p className="mt-1.5 truncate text-[var(--color-text-secondary)]">{target?.name}</p>
+            <p className="mt-1.5 truncate text-[var(--color-text-secondary)]">{target.name}</p>
             <fieldset className="mt-4 grid gap-1.5">
               <legend className="mb-2 font-bold">O que há de errado?</legend>
               {REPORT_REASONS.map((one) => (
@@ -77,7 +78,7 @@ export default function ReportDialog({ target, onClose }: { target: ReportTarget
             <button type="submit" className="btn btn-play mt-4 w-full" disabled={state === "sending"}>{state === "sending" ? "Enviando…" : "Enviar denúncia"}</button>
           </>
         )}
-      </form>
+      </form>}
     </dialog>
   );
 }
