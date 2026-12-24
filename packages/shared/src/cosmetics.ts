@@ -38,7 +38,7 @@ export const COSMETICS: readonly Cosmetic[] = [
   { slot: "frame", id: "nenhuma", name: "Sem moldura", unlock: start },
   { slot: "frame", id: "aro", name: "Aro da sua cor", unlock: start },
   { slot: "frame", id: "fio", name: "Fio duplo", unlock: achievement("streak_3") },
-  { slot: "frame", id: "costura", name: "Costura", unlock: achievement("creator_first") },
+  { slot: "frame", id: "costura", name: "Costura", unlock: start },
   { slot: "frame", id: "louro", name: "Louros", unlock: achievement("quizzes_50") },
   { slot: "frame", id: "orbita", name: "Órbita", unlock: premium },
   { slot: "frame", id: "prisma", name: "Prisma", unlock: premium },
@@ -48,7 +48,7 @@ export const COSMETICS: readonly Cosmetic[] = [
 
   { slot: "name", id: "padrao", name: "Padrão", unlock: start },
   { slot: "name", id: "cor", name: "Sua cor", unlock: start },
-  { slot: "name", id: "menta", name: "Menta", unlock: achievement("quizzes_10") },
+  { slot: "name", id: "menta", name: "Menta", unlock: start },
   { slot: "name", id: "coral", name: "Coral", unlock: achievement("xp_500") },
   { slot: "name", id: "ceu", name: "Céu", unlock: achievement("liked_5") },
   { slot: "name", id: "ouro", name: "Ouro", unlock: premium },
@@ -57,7 +57,7 @@ export const COSMETICS: readonly Cosmetic[] = [
 
   { slot: "comment", id: "padrao", name: "Padrão", unlock: start },
   { slot: "comment", id: "cor", name: "Sua cor", unlock: start },
-  { slot: "comment", id: "bilhete", name: "Bilhete", unlock: achievement("first_quiz") },
+  { slot: "comment", id: "bilhete", name: "Bilhete", unlock: start },
   { slot: "comment", id: "costurado", name: "Costurado", unlock: achievement("creator_first") },
   { slot: "comment", id: "quadrinho", name: "Quadrinho", unlock: premium },
   { slot: "comment", id: "letreiro", name: "Letreiro", unlock: premium },
