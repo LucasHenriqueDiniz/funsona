@@ -550,6 +550,26 @@ a.rank-row:hover {
   height: 7.5rem;
   animation: piece-opens 0.8s 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
 }
+.opened-name {
+  font-size: 2rem;
+  line-height: 1;
+}
+/* On a phone it stays low enough for "Compartilhar" to be seen above it. */
+@media (width < 30rem) {
+  .opened-card {
+    gap: 0.85rem;
+    padding: 0.75rem 3rem 0.75rem 0.75rem;
+  }
+  .opened-piece {
+    width: 6rem;
+  }
+  .opened-piece .piece-show {
+    height: 6rem;
+  }
+  .opened-name {
+    font-size: 1.6rem;
+  }
+}
 .opened-lock {
   position: absolute;
   inset: 0;

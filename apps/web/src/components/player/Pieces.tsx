@@ -52,7 +52,7 @@ export function OpenedPieces({ fresh, look }: { fresh: string[]; look: PlayerLoo
           <div className="opened-piece"><Piece item={item} look={look} /><i className="opened-lock"><Icon name="lock" className="h-6 w-6" /></i></div>
           <div className="min-w-0 flex-1">
             <p className="font-semibold text-[var(--color-earned)]">{NEW_PIECE[item.slot]}{items.length > 1 && <span className="text-[var(--color-text-muted)]"> · {at + 1} de {items.length}</span>}</p>
-            <p className="title truncate text-[2rem] leading-none">{item.name}</p>
+            <p className="title opened-name">{item.name}</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {equip === "yes"
                 ? <a href="/profile/customize" className="btn btn-quiet h-11 px-4"><Icon name="check" className="h-5 w-5" />Equipado</a>
@@ -77,7 +77,7 @@ export function NextPieceTile({ next, look }: { next: NextPiece; look: PlayerLoo
       <span className="next-piece-show"><Piece item={item} look={look} /></span>
       <span className="grid min-w-0 flex-1 gap-1.5">
         <span className="font-semibold text-[var(--color-text-secondary)]">{left === 1 ? "No próximo quiz você abre" : `Faltam ${left} quizzes para abrir`}</span>
-        <span className="title truncate text-[1.9rem] leading-none">{item.name}</span>
+        <span className="title text-[1.9rem] leading-none">{item.name}</span>
         <Progress have={next.have} need={next.need} of="quiz_count" />
       </span>
     </a>
@@ -87,7 +87,7 @@ export function NextPieceTile({ next, look }: { next: NextPiece; look: PlayerLoo
 export function Progress({ have, need, of }: { have: number; need: number; of: Parameters<typeof counted>[1] }) {
   return (
     <span className="piece-goal">
-      <span>{Math.min(have, need).toLocaleString("pt-BR")} de {counted(need, of)}</span>
+      <span>{Math.min(have, need).toLocaleString("pt-BR")} de {of === "quiz_count" ? `${need} ${need === 1 ? "quiz" : "quizzes"}` : counted(need, of)}</span>
       <i style={{ "--part": Math.min(1, have / need) } as CSSProperties} />
     </span>
   );
