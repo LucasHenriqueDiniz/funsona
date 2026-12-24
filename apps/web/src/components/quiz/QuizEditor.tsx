@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CreateQuizSchema, type CreateQuiz, type QuizType } from "@funsona/shared";
+import { CreateQuizSchema, type CreateQuiz, type QuizProblem, type QuizType } from "@funsona/shared";
 import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 import { draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
@@ -93,8 +93,12 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
   const changes = Object.fromEntries(
     Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
   );
-  const invalid = [
-    ...(CreateQuizSchema.safeParse(quizData).error?.issues ?? []),
+  const issues: QuizProblem[] = CreateQuizSchema.safeParse(quizData).error?.issues ?? [];
+  const ofContent = ({ path }: QuizProblem) => path[0] === "content";
+  const invalid: QuizProblem[] = [
+    ...issues.filter((issue) => !ofContent(issue)),
+    ...(!quiz && draft.othersWork === null ? [{ path: ["others_work"], message: "Responda se o quiz é sobre uma obra ou marca que não é sua." }] : []),
+    ...issues.filter(ofContent),
     ...(draft.theme && !premium.has ? [{ path: ["settings", "theme"], message: "Este visual é do Premium. Volte ao padrão ou assine." }] : []),
   ];
   const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);

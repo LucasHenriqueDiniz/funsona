@@ -195,13 +195,14 @@ test("the author's own list says what to fix in a quiz published before this rul
 });
 
 test("whoever publishes says whether it is about somebody else's work, and can change the answer", async () => {
-  const unanswered = { ...quiz("TRIVIA"), others_work: undefined };
-  await expectRefusal(await create(unanswered), "Responda se o quiz é sobre uma obra ou marca que não é sua.");
-  expect((await create({ ...unanswered, status: "DRAFT" })).status).toBe(201);
-
+  const answer = async (id: string) => (await api.env.DB.prepare("SELECT others_work FROM quizzes WHERE id = ?").bind(id).first())!.others_work;
   const id = await created({ ...quiz("TRIVIA"), others_work: true });
-  const answer = async () => (await api.env.DB.prepare("SELECT others_work FROM quizzes WHERE id = ?").bind(id).first())!.others_work;
-  expect(await answer()).toBe(1);
+  expect(await answer(id)).toBe(1);
   expect((await patch(id, { others_work: false })).status).toBe(200);
-  expect(await answer()).toBe(0);
+  expect(await answer(id)).toBe(0);
+
+  // A page that was open since before the question sends no answer.
+  const response = await create({ ...quiz("TRIVIA"), others_work: undefined });
+  expect(response.status).toBe(201);
+  expect(await answer(((await response.json()) as { data: { id: string } }).data.id)).toBeNull();
 });
