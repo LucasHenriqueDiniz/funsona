@@ -12,7 +12,7 @@ import { newAccount, seed } from "./seed.js";
 
 const HOUR = 3600e3;
 const VISITOR_WRITES = 200;
-const VISITOR_RESETS = 10;
+const VISITOR_RESETS = 20;
 const WRITES_A_DAY = 5000;
 const FILES = 200;
 /** A row of D1 holds up to 2 MB. */
@@ -69,10 +69,14 @@ demo.post("/api/demo/new-account", async (c) => {
 
 demo.route("/api/stripe", payments);
 
-// A picture of the real catalogue is asked for here too, when the page gives its address without the host.
+// The pictures of the catalogue are public, and the pages ask for them here too. They go through, and not to their real
+// address: the picture to share is drawn from them, and a browser refuses to read one that came from another site.
 demo.get("/media/*", async (c, next) => {
   await next();
-  if (c.res.status === 404) c.res = c.redirect(`https://api.funsona.com${c.req.path}`);
+  if (c.res.status !== 404) return;
+  const picture = await fetch(`https://api.funsona.com${c.req.path}`, { cf: { cacheEverything: true } });
+  if (!picture.ok || !picture.headers.get("Content-Type")?.startsWith("image/")) return;
+  c.res = new Response(picture.body, { headers: { "Content-Type": picture.headers.get("Content-Type")!, "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*" } });
 });
 
 demo.route("/", app);
