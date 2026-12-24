@@ -1,0 +1,36 @@
+export const PICTURE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+/** What a person may choose. It leaves the browser much smaller. */
+const CHOSEN_MB = 25;
+/** What the API takes. */
+const SENT_MB = 5;
+
+/** Draws the picture again with at most `longest` pixels a side, in WebP. Safari does not write WebP, and gets a JPEG: a PNG stays a
+ *  PNG there, because it may have see-through parts. Drawing it again also leaves behind what a phone writes in a photo, such as
+ *  where it was taken. Throws, in the words that the person reads, when the picture cannot be sent. */
+export async function shrinkPicture(file: File, longest: number): Promise<File> {
+  if (!PICTURE_TYPES.includes(file.type)) throw new Error("Formato não suportado. Use JPEG, PNG, WebP ou AVIF.");
+  if (file.size > CHOSEN_MB * 1024 * 1024) throw new Error(`Arquivo muito grande. Máximo: ${CHOSEN_MB} MB.`);
+  const smaller = await redraw(file, longest).catch(() => null);
+  // A photo always goes redrawn. A drawing that was already small and light goes as it is.
+  const sent = smaller && (smaller.size < file.size || file.type === "image/jpeg") ? smaller : file;
+  if (sent.size > SENT_MB * 1024 * 1024) throw new Error("Não deu para reduzir esta imagem. Escolha uma menor.");
+  return sent;
+}
+
+async function redraw(file: File, longest: number): Promise<File | null> {
+  const picture = await createImageBitmap(file);
+  const scale = Math.min(1, longest / Math.max(picture.width, picture.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(picture.width * scale);
+  canvas.height = Math.round(picture.height * scale);
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.imageSmoothingQuality = "high";
+  context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+  picture.close();
+
+  const write = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.82));
+  let blob = await write("image/webp");
+  if (blob?.type !== "image/webp") blob = await write(file.type === "image/jpeg" ? "image/jpeg" : "image/png");
+  return blob && new File([blob], file.name, { type: blob.type });
+}
