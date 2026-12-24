@@ -390,7 +390,7 @@ test("cancelling with a refused card ends it now, so Stripe stops trying", async
 test("with a refused card, buying again points to Settings and opens nothing", async () => {
   await refused();
   const res = await checkout();
-  expect(res.status).toBe(409);
+  expect(res.status).toBe(400);
   expect(((await res.json()) as { error: string }).error).toContain("Configurações");
   expect(stripe.sessions).toHaveLength(0);
 });
