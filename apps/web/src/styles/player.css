@@ -288,6 +288,16 @@ a.rank-row:hover {
 }
 
 /* ── A comment ──────────────────────────────────────────────────────────── */
+/* A name is one line of text; a finger gets more than that. */
+.remark-who {
+  position: relative;
+  min-width: 0;
+}
+.remark-who::after {
+  position: absolute;
+  inset: -0.6rem -0.25rem;
+  content: "";
+}
 .remark {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

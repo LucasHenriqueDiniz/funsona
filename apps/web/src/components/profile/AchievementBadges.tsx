@@ -56,7 +56,7 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
 
   return (
     <section aria-labelledby="conquistas">
-      <div className="section-head">
+      <div className="part-head">
         <h2 id="conquistas" className="title">Conquistas</h2>
         {achievements.length > 0 && <p className="text-lg font-semibold tabular-nums text-[var(--color-text-secondary)]">{earnedCount} de {achievements.length}</p>}
         {achievements.length > SHOWN && <button type="button" className="act" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : "Ver todas"}</button>}
