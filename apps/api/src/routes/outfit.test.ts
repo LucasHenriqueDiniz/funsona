@@ -45,6 +45,26 @@ test("an achievement opens its item", async () => {
   expect((await wear({ banner: "poente" })).status).toBe(200);
 });
 
+test("what was done before achievements were given counts too, and is given once", async () => {
+  // Two plays, a quiz made and 70 XP, with no achievement: their rewards are what is missing for the 100 XP.
+  const quiz = await api.createQuiz(ana);
+  await api.env.DB.batch([
+    ...["r1", "r2"].map((id) =>
+      api.env.DB.prepare("INSERT INTO quiz_results (id, quiz_id, user_id, result_type, result_value) VALUES (?, ?, ?, 'TRIVIA_SUM', '1/5')").bind(id, quiz.id, ana.id)
+    ),
+    api.env.DB.prepare("UPDATE profiles SET xp = 70 WHERE id = ?").bind(ana.id),
+  ]);
+  const mine = async () => {
+    const { data } = (await (await api.request("/api/users/me/achievements", { as: ana })).json()) as { data: { slug: string; earned: boolean }[] };
+    return data.filter(({ earned }) => earned).map(({ slug }) => slug).sort();
+  };
+  expect(await mine()).toEqual(["creator_first", "first_quiz", "xp_100"]);
+  expect(await mine()).toHaveLength(3);
+  // 70, and the rewards of the first quiz played (10) and of the first one made (20).
+  expect(await api.env.DB.prepare("SELECT xp FROM profiles WHERE id = ?").bind(ana.id).first("xp")).toBe(100);
+  expect((await wear({ banner: "mata" })).status).toBe(200);
+});
+
 test("when Premium ends its items stop showing, and come back with it", async () => {
   await premium(true);
   expect((await wear({ banner: "aurora", name: "ouro", comment: "cor" })).status).toBe(200);

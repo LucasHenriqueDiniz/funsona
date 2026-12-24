@@ -77,7 +77,7 @@ export default function Customize({ player, image, fallback, who, outfit, goals,
   const colour = colourOf(look);
 
   const items = COSMETICS.filter((item) => item.slot === slot);
-  const group = { slot, tried, saved, who, goals, look, image: image || fallback, tryOn };
+  const group = { slot, tried, saved, who, goals, look, image: image || fallback, ownImage: Boolean(image), tryOn };
 
   function tryOn(item: Cosmetic) {
     setTried({ ...tried, [item.slot]: item.id });
@@ -167,10 +167,12 @@ interface GroupProps {
   goals: Goals;
   look: PlayerLook;
   image?: string | null;
+  /** Whether that is a picture that the person sent, and not the village. */
+  ownImage: boolean;
   tryOn: (item: Cosmetic) => void;
 }
 
-function Group({ title, note, items, slot, tried, saved, who, goals, look, image, tryOn }: GroupProps) {
+function Group({ title, note, items, slot, tried, saved, who, goals, look, image, ownImage, tryOn }: GroupProps) {
   if (!items.length) return null;
   return (
     <section className="mt-7">
@@ -180,7 +182,7 @@ function Group({ title, note, items, slot, tried, saved, who, goals, look, image
           <li key={item.id}>
             <button type="button" className="piece wakes" aria-pressed={tried[slot] === item.id} onClick={() => tryOn(item)}>
               <Piece item={item} look={look} image={image} />
-              <span className="piece-name">{item.name}</span>
+              <span className="piece-name">{ownImage && item.slot === "banner" && item.id === "cena" ? "Sua imagem" : item.name}</span>
               <Key item={item} open={canWear(item, who)} inUse={saved[slot] === item.id} goals={goals} />
             </button>
           </li>

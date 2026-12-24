@@ -762,13 +762,15 @@ async function achievementStats(env: Env["Bindings"], userId: string): Promise<R
   };
 }
 
-export async function checkUserAchievements(env: Env["Bindings"], userId: string) {
+/** Gives the person every achievement that they are due and do not have. */
+export async function checkUserAchievements(env: Env["Bindings"], userId: string): Promise<void> {
   const db = getDb(env);
   const stats = await achievementStats(env, userId);
 
   const { results: achievements } = await db.prepare("SELECT id, criteria_type, criteria_value, xp_reward FROM achievements").all<AchievementRow>();
   const { results: earned } = await db.prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string }>();
   const earnedIds = new Set(earned.map((e) => e.achievement_id));
+  let gotXp = false;
 
   for (const a of achievements) {
     if (earnedIds.has(a.id)) continue;
@@ -787,8 +789,11 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
         db.prepare("INSERT OR IGNORE INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, ?)").bind(userId, a.id, nowIso()),
       ]);
       if (rewarded.results.length > 0) await setLevel(env, userId, rewarded.results[0].xp);
+      gotXp ||= a.xp_reward > 0;
     }
   }
+  // What was missing for the next one may be the XP of this one.
+  if (gotXp) await checkUserAchievements(env, userId);
 }
 
 export async function checkCreatorAchievements(env: Env["Bindings"], authorId: string) {
@@ -797,8 +802,10 @@ export async function checkCreatorAchievements(env: Env["Bindings"], authorId: s
 
 // ─── Achievements (public listing) ─────────────────────────────────────────
 
-/** `own` adds how far the person is in each one: that is only for them to see. */
+/** `own` adds how far the person is in each one: that is only for them to see. It also gives what is due: a play and a new quiz
+ *  give theirs at once, but not what somebody else does, such as a like, nor what was done before achievements were given. */
 export async function getUserAchievements(env: Env["Bindings"], userId: string, own = false) {
+  if (own) await checkUserAchievements(env, userId);
   const db = getDb(env);
   const { results: earned } = await db.prepare("SELECT achievement_id, earned_at FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string; earned_at: string }>();
   const { results: all } = await db
