@@ -3,7 +3,7 @@
 
 export const createClerkClient = () => ({
   authenticateRequest(request: Request) {
-    const userId = /^Bearer demo:(\w+)$/.exec(request.headers.get("Authorization") ?? "")?.[1];
+    const userId = /^Bearer demo:(\w+)$/.exec(request.headers.get("Authorization") ?? "")?.[1].replace("fechada", "entrou");
     return Promise.resolve(userId ? { isSignedIn: true, toAuth: () => ({ userId }) } : { isSignedIn: false, reason: "no-person-chosen" });
   },
   users: {

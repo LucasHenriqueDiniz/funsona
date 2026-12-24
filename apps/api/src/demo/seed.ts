@@ -92,7 +92,7 @@ export async function seed(env: Bindings, now: Date) {
   // ── What was counted ──
   const count = (quiz_id: string, kind: string, counts: Record<string, number>) => Object.entries(counts).map(([key, n]) => ({ quiz_id, kind, key, n }));
   const counts = [
-    ...["quiz-de-exemplo", "quiz-premium-de-exemplo"].flatMap((id) => [...count(id, "reached", { 0: 73, 1: 149, 2: 35, 3: 1027 }), ...count(id, "result", { noite: 498, tarde: 334, manha: 195 })]),
+    ...["quiz-de-exemplo", "quiz-premium-de-exemplo"].flatMap((id) => [...count(id, "reached", { 0: 73, 1: 149, 2: 35, end: 1027 }), ...count(id, "result", { noite: 498, tarde: 334, manha: 195 })]),
     ...Object.entries(TALLIES).flatMap(([slug, tally]) => count(slug, "pick", Object.fromEntries(Object.entries(tally).flatMap(([part, votes]) => Object.entries(votes).map(([choice, n]) => [`${part}:${choice}`, n]))))),
   ];
 

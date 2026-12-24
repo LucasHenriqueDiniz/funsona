@@ -12,6 +12,7 @@ export const PEOPLE = {
   nova: "Quem acabou de criar a conta",
   veio: "Quem jogou sem conta e criou uma",
   fora: "Quem não entrou",
+  fechada: "Quem entrou, com a venda fechada",
 } as const;
 export type Person = keyof typeof PEOPLE;
 

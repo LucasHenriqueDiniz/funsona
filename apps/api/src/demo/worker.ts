@@ -82,5 +82,5 @@ demo.get("/media/*", async (c, next) => {
 demo.route("/", app);
 
 export default {
-  fetch: (request, env, ctx) => demo.fetch(request, { ...env, FUNSONA_CACHE: noCache, QUIZ_IMAGES: filesOf(env.DB, "quiz"), PROFILE_MEDIA: filesOf(env.DB, "profile") }, ctx),
+  fetch: (request, env, ctx) => demo.fetch(request, { ...env, ...(request.headers.get("Authorization")?.endsWith("demo:fechada") && { PREMIUM_SALES: "off" }), FUNSONA_CACHE: noCache, QUIZ_IMAGES: filesOf(env.DB, "quiz"), PROFILE_MEDIA: filesOf(env.DB, "profile") }, ctx),
 } satisfies ExportedHandler<Env["Bindings"]>;
