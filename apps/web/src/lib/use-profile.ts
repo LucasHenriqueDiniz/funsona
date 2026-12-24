@@ -57,8 +57,13 @@ export function resetProfileCache() {
 
 export function useProfile(): ProfileState {
   const clerk = useAuth();
-  const isLoaded = DEMO_ON || clerk.isLoaded;
-  const isSignedIn = DEMO_ON ? typeof document !== "undefined" && Boolean(demoToken(document.cookie)) : clerk.isSignedIn;
+  // The person of the demonstration is read once the page is up, or the first render would not match the server's.
+  const [person, setPerson] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (DEMO_ON) setPerson(demoToken(document.cookie));
+  }, []);
+  const isLoaded = DEMO_ON ? person !== undefined : clerk.isLoaded;
+  const isSignedIn = DEMO_ON ? Boolean(person) : clerk.isSignedIn;
   const [state, setState] = useState<{ profile: UserProfile | null; error: ProfileError | null }>({
     profile: null,
     error: null,
@@ -85,7 +90,7 @@ export function useProfile(): ProfileState {
 
   return {
     // Clerk only runs on funsona.com: on a preview the header would wait for it forever.
-    isLoaded: !!isLoaded || (typeof window !== "undefined" && readsThroughOwnServer(window.location.hostname)),
+    isLoaded: !!isLoaded || (!DEMO_ON && typeof window !== "undefined" && readsThroughOwnServer(window.location.hostname)),
     isSignedIn: !!isSignedIn,
     profile: state.profile,
     profileError: state.error,

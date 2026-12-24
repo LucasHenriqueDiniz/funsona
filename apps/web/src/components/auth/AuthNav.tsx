@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { DEMO_LEAVE, DEMO_ON } from "@/lib/demo";
 import { getClerk } from "@/lib/clerk-client";
 import { useProfile } from "@/lib/use-profile";
 import { claimGuestPlays } from "@/lib/guest-plays";
@@ -54,6 +55,10 @@ export default function AuthNav() {
   // The menu can open before Clerk's script arrives, and Clerk's own SignOutButton does nothing until then.
   async function handleSignOut() {
     setSignOut("leaving");
+    if (DEMO_ON) {
+      window.location.href = DEMO_LEAVE;
+      return;
+    }
     try {
       const clerk = await getClerk();
       await clerk.signOut({ redirectUrl: "/" });

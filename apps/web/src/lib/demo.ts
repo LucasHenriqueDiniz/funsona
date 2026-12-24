@@ -27,6 +27,9 @@ export function demoToken(cookies: string | null | undefined): string | null {
   return DEMO_ON && person !== "fora" ? `demo:${person}` : null;
 }
 
+/** Signing out: the site goes on as somebody without an account. */
+export const DEMO_LEAVE = "/demo?pessoa=fora&ir=/";
+
 /** The API of the demonstration, and nothing else: with no binding it is down, and never the real one. */
 export const demoApi = (binding: unknown) =>
   (binding as { fetch(input: string, init?: RequestInit): Promise<Response> } | undefined) ?? { fetch: () => Promise.resolve(Response.json({ success: false, error: "A demonstração está fora do ar." }, { status: 503 })) };

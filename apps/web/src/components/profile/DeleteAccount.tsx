@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { DEMO_LEAVE, DEMO_ON } from "@/lib/demo";
 import { Field, FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
@@ -22,7 +23,7 @@ export default function DeleteAccount({ handle, mayPay }: { handle: string; mayP
       // The user no longer exists at Clerk, so this may fail. Leaving the page does not depend on it, which is why
       // the callback takes the place of Clerk's own redirect.
       await window.Clerk?.signOut(() => {}).catch(() => null);
-      window.location.replace("/");
+      window.location.replace(DEMO_ON ? DEMO_LEAVE : "/");
       return;
     }
     // 403 and 502 come with the reason, written for this screen.
