@@ -42,7 +42,7 @@ Compared on 2026-12-24, live against the preview, on the 84 addresses of the sit
   quiz page after the write": *the whole visual (#91): layout, colours, type and header of every page; titles, headings,
   JSON-LD and quiz text unchanged*.
 - [x] A new export, restored and with the count of every table equal to production's, and a Time Travel bookmark
-  (`0000c0dc-00000000-0000514b-8d5329820e4a9f784f4a58067868816b`). 0008 and 0009 were applied to that copy too.
+  (`0000c0e7-00000000-0000514b-c283ecb4517f5e3a8cbf29023fda55b1`). 0008 and 0009 were applied to that copy too.
 
 ## In this order
 
@@ -66,8 +66,10 @@ On a copy of production, never on it.
 | export | 778 quizzes, 125 profiles, 40 plays, 134 likes, 0 comments, 0 subscriptions, nobody with Premium. Restored, and the 17 tables have production's counts |
 | 0008 and 0009 | applied in 2 seconds, `integrity_check` ok, no broken foreign key |
 | what changed | 5 new tables, 6 new indexes, the new columns. Every column of the 10 tables with data is equal, row by row |
-| live API over the new schema | REHEARSAL_OLD_API |
-| new API with today's site | REHEARSAL_BETWEEN |
+| live API over the new schema | its own 159 tests pass with 0008 and 0009 applied |
+| the minutes in the middle | on GitHub, over the public quizzes and made-up people: today's API and site before the migrations, the same after them, the new API with today's site, and both new. 12 pages and one play in each, all 200 and the play saved. Today's site shows the same text in the first three |
+| the sale closed | a signed-in person and a visitor, computer and phone: no price, no locked piece, no invitation. `/quiz/<slug>/numbers` is a 404 |
+| phone speed, today → new | the largest image or text of a quiz page appears after 4.7 s → 1.1 s; of `/explore`, 6.6 s → 1.6 s. The first question takes 0.3 s more, for the picture that it now has |
 
 ## Right after
 
