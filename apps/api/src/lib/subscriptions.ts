@@ -53,12 +53,15 @@ export async function premiumProduct(stripe: Stripe): Promise<string> {
   return (known ?? (await stripe.products.create(PRODUCT, { idempotencyKey: onceKey("product") }))).id;
 }
 
-/** Opens a Stripe page that says FunSona. */
+/** Opens a Stripe page that says FunSona and takes cards only, with Apple Pay and Google Pay, which are cards too. A boleto or a Pix turned
+ *  on for another product of the account stays out: Premium was not made to wait for a payment. */
 export function openPage(stripe: Stripe, page: Stripe.Checkout.SessionCreateParams, options?: Stripe.RequestOptions): Promise<Stripe.Checkout.Session> {
   const { subscription_data } = page;
   return stripe.checkout.sessions.create(
     {
       branding_settings: { display_name: "FunSona" },
+      // From version 2026-09-30.endive on, this is called allowed_payment_method_types.
+      payment_method_types: ["card"],
       ...page,
       // That version would sell subscriptions in the "flexible" mode, which the version of getStripe() cannot change later.
       ...(subscription_data && { subscription_data: { ...subscription_data, billing_mode: { type: "classic" } } }),

@@ -198,7 +198,6 @@ stripeApp.post("/card", authMiddleware, requireAuth, async (c) => {
   const session = await openPage(stripe, {
     mode: "setup",
     customer: typeof found.customer === "string" ? found.customer : found.customer.id,
-    payment_method_types: ["card"],
     metadata: { subscription_id: found.id },
     success_url: `${settings}?card={CHECKOUT_SESSION_ID}#assinatura`,
     cancel_url: `${settings}#assinatura`,

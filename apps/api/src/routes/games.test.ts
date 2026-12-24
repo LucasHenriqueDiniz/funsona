@@ -143,4 +143,14 @@ describe("the place and the colour of a quiz", () => {
     await premium();
     expect((await read(themed.slug)).settings.theme).toEqual(theme);
   });
+
+  test("come off when a Premium author asks, and not when an edit says nothing about them", async () => {
+    await premium();
+    const { id, slug } = await data<Saved>(await create("DUEL", { settings: { theme } }));
+    const edit = (json: unknown) => api.request(`/api/quizzes/${id}`, { method: "PATCH", as: ana, json });
+    expect((await edit({ settings: { show_correct_answers: true } })).status).toBe(200);
+    expect((await read(slug)).settings.theme).toEqual(theme);
+    expect((await edit({ settings: { theme: null } })).status).toBe(200);
+    expect((await read(slug)).settings.theme).toBeUndefined();
+  });
 });

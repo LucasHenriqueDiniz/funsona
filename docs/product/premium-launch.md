@@ -14,7 +14,7 @@ English ones.
 | products and prices | **none to create.** The first purchase makes the product `funsona_premium` at Stripe. The checkout sends price and interval with each purchase (`price_data` in `apps/api/src/routes/stripe.ts`), and the values live in `packages/shared/src/premium.ts` |
 | the account | active for payments and payouts, with nothing pending (looked at on 2026-12-24). **Another business of the owner uses it**, so its settings are not only FunSona's |
 | names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too. The code says FunSona by itself as well (see [Names](#names)), so the account can go back to a neutral name once the test proves it |
-| payment methods | on: card, Apple Pay, Google Pay and Link. Off until they are tested: Pix and Boleto |
+| payment methods | the code takes only cards, whatever is on in the dashboard: [`payment_method_types`](https://docs.stripe.com/payments/payment-methods/integration-options#restrict-payment-methods-in-code), the name of this in the version that the payment page uses. Apple Pay and Google Pay [come with cards](https://docs.stripe.com/payments/save-and-reuse). Boleto and Pix stay out: Premium was not made to wait for a payment |
 | the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
 | who pays the old R$ 19,90 | nobody: 0 at the site, and no subscription and no customer at Stripe either (looked at on 2026-12-24) |
 | cancel, take back and refund | done by the person in Settings. The refund is in full, within 7 days, and ends Premium at once |
@@ -107,8 +107,8 @@ Whether this account can use it is **unsettled**. Stripe's [Pix](https://docs.st
 with Brazil in the list of countries, and [a support page](https://support.stripe.com/questions/how-to-enable-pix-as-a-payment-method-in-brazil)
 says that accounts in Brazil only take single Pix payments. The owner sees which one holds in
 [Settings > Payment methods](https://dashboard.stripe.com/settings/payment_methods). If it is there, the agent tests it as one
-more row of the table below. The checkout names no payment method, so what is turned on there may show up by itself: **leave Pix and
-Boleto off until they are tested**.
+more row of the table below. The checkout only
+takes cards, so Pix needs a change in the code (`openPage` in `apps/api/src/lib/subscriptions.ts`), and it does not show up by being turned on there.
 
 ## The test, in test mode
 
