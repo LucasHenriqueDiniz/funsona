@@ -12,6 +12,10 @@ export function getStripe(env: Env["Bindings"]) {
   });
 }
 
+/** Requests for the same thing at about the same time get one answer from Stripe. It repeats that answer for a day, an
+ *  error too, so the key only lasts a few minutes. */
+export const onceKey = (thing: string) => `${thing}:${Math.floor(Date.now() / 300_000)}`;
+
 /** Runs a Stripe call about one thing. Returns null when Stripe says that it does not exist. */
 export async function ifAtStripe<T>(call: Promise<T>): Promise<T | null> {
   try {
@@ -94,7 +98,7 @@ export async function cancelWithRefund(stripe: Stripe, subscription: Stripe.Subs
     const payment = typeof payment_intent === "string" ? payment_intent : payment_intent?.id;
     if (!payment || amount_paid === 0) continue;
     try {
-      await stripe.refunds.create({ payment_intent: payment }, { idempotencyKey: `refund:${id}` });
+      await stripe.refunds.create({ payment_intent: payment }, { idempotencyKey: onceKey(`refund:${id}`) });
     } catch (err) {
       if ((err as { code?: string }).code !== "charge_already_refunded") throw err;
     }

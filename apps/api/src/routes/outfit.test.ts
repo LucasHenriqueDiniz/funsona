@@ -17,7 +17,7 @@ const seen = async () => {
 test("what is everybody's can be worn from the start, in the person's colour", async () => {
   expect(await seen()).toBeNull();
   expect((await wear({ banner: "cor", comment: "cor", colour: "verde" })).status).toBe(200);
-  expect(await seen()).toMatchObject({ banner: "cor", comment: "cor", frame: "nenhuma", colour: "verde" });
+  expect(await seen()).toEqual({ banner: "cor", comment: "cor", colour: "verde" });
 });
 
 test("an item that is not theirs is refused, and nothing changes", async () => {
@@ -46,6 +46,17 @@ test("when Premium ends its items stop showing, and come back with it", async ()
   expect(without.comment).toBe("cor");
   await premium(true);
   expect(await seen()).toMatchObject({ banner: "aurora" });
+});
+
+test("changing something else after Premium ends keeps what was Premium for later", async () => {
+  await premium(true);
+  await wear({ banner: "aurora", frame: "coroa" });
+  await premium(false);
+  expect((await wear({ colour: "rosa", comment: "cor" })).status).toBe(200);
+  expect(await seen()).toEqual({ colour: "rosa", comment: "cor" });
+
+  await premium(true);
+  expect(await seen()).toEqual({ banner: "aurora", frame: "coroa", colour: "rosa", comment: "cor" });
 });
 
 test("only the owner sees how far they are from each achievement", async () => {

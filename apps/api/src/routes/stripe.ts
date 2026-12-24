@@ -12,6 +12,7 @@ import {
   customersOf,
   getStripe,
   ifAtStripe,
+  onceKey,
   openSubscriptions,
   subscriptionState,
   syncSubscription,
@@ -26,10 +27,6 @@ function getErrorMessage(err: unknown) {
   if (err instanceof Error) return err.message;
   return "Unknown error";
 }
-
-/** Requests for the same thing at about the same time get one answer from Stripe. It repeats that answer for a day, an
- *  error too, so the key only lasts a few minutes. */
-const onceKey = (thing: string) => `${thing}:${Math.floor(Date.now() / 300_000)}`;
 
 /** The person's one Stripe customer, created the first time they open the checkout. */
 async function customerOf(env: Env["Bindings"], stripe: Stripe, profile: NonNullable<Awaited<ReturnType<typeof getProfileById>>>) {
@@ -123,13 +120,18 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       cancel_url: `${baseUrl}/profile/me?premium=cancel`,
       metadata: { user_id: userId, plan },
     }, {
-      // Two requests that saw the same last session get the same new one.
-      idempotencyKey: onceKey(`checkout:${plan}:${customer}:${last?.id ?? "first"}`),
+      // Two requests that saw the same last session get the same new one. If each asks for a plan, Stripe refuses the
+      // second: a key goes with one body.
+      idempotencyKey: onceKey(`checkout:${customer}:${last?.id ?? "first"}`),
     });
 
     return c.json({ success: true, data: { url: session.url } });
   } catch (err: unknown) {
-    return c.json({ success: false, error: getErrorMessage(err) }, 500);
+    if ((err as { type?: string }).type === "StripeIdempotencyError") {
+      return c.json({ success: false, error: "O pagamento já está abrindo em outra aba. Feche a outra e tente de novo." }, 409);
+    }
+    console.error("stripe checkout failed", { userId, plan, error: getErrorMessage(err) });
+    return c.json({ success: false, error: "Não deu para abrir o pagamento agora. Tente de novo em alguns minutos." }, 500);
   }
 });
 

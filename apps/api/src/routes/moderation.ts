@@ -34,7 +34,7 @@ async function decide(c: Context<Env>, who: Moderator) {
   if ("keyId" in who && target?.catalogue && action !== "dismiss") {
     return c.json({ success: false, error: "Only an admin hides or restores a quiz of the catalogue", code: "catalogue" }, 403);
   }
-  const actionId = await moderate(c.env, who, target ?? { hidden: false, catalogue: false }, { action, type, id, note, reportIds });
+  const actionId = await moderate(c.env, who, target ?? { state: "public", catalogue: false }, { action, type, id, note, reportIds });
   return c.json({ success: true, data: { action_id: actionId } });
 }
 
@@ -42,6 +42,7 @@ async function undo(c: Context<Env>, id: string, keyId?: string) {
   const outcome = await undoModeration(c.env, id, keyId);
   if (outcome === "missing") return c.json({ success: false, error: "Not found" }, 404);
   if (outcome === "already") return c.json({ success: false, error: "Already undone" }, 409);
+  if (outcome === "later") return c.json({ success: false, error: "Something was decided about this content after that. Undo the later one first", code: "later" }, 409);
   return c.json({ success: true });
 }
 

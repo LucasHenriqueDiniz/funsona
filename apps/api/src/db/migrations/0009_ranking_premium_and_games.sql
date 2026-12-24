@@ -25,7 +25,7 @@ CREATE INDEX idx_quiz_results_created_at ON quiz_results(created_at);
 -- What happened with each quiz, in counts and with nobody's name: visitors are in it too.
 CREATE TABLE quiz_counts (
   quiz_id TEXT NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
-  -- 'reached': how many plays stopped at each question, from 0; the number of questions is the end.
+  -- 'reached': how many plays stopped at each question, from 0, and how many got to the 'end'.
   -- 'result': how many plays got each result. 'pick': how many times each option was chosen, as '<question>:<option>'.
   kind TEXT NOT NULL CHECK (kind IN ('reached', 'result', 'pick')),
   key TEXT NOT NULL,

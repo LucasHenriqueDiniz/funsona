@@ -188,6 +188,14 @@ test("two tabs get the same checkout, at the same time or one after the other", 
   expect(stripe.sessions).toHaveLength(1);
 });
 
+test("two tabs that ask for different plans at the same time do not open two payments", async () => {
+  await checkoutUrl();
+  stripe.sessions[0].status = "expired";
+  const answers = await Promise.all([checkout(ana, "month"), checkout(ana, "year")]);
+  expect(answers.map(({ status }) => status).sort()).toEqual([200, 409]);
+  expect(stripe.sessions.filter(({ status }) => status === "open")).toHaveLength(1);
+});
+
 test("an expired checkout gives place to a new one, for the same customer", async () => {
   const first = await checkoutUrl();
   stripe.sessions[0].status = "expired";
@@ -271,6 +279,25 @@ test("in the first seven days the money comes back and Premium ends at once", as
   expect(stripe.refunds).toEqual(["pi_1"]);
   expect(await isPremium()).toBe(false);
   expect(await stateOf(await mine())).toBeNull();
+});
+
+test("a refund that Stripe refused can be asked for again", async () => {
+  subscription("active");
+  stripe.subscriptions[0].created = Math.floor(Date.now() / 1000) - 86_400;
+  stripe.invoices.push({ id: "in_1", subscription: "sub_1", payment_intent: "pi_1", amount_paid: 3900 });
+  await paid();
+  stripe.noBalance = true;
+  expect((await stop({ refund: true })).status).toBe(500);
+  expect(await isPremium()).toBe(true);
+
+  stripe.noBalance = false;
+  vi.useFakeTimers({ now: Date.now() + 600_000, toFake: ["Date"] });
+  try {
+    expect((await stop({ refund: true })).status).toBe(200);
+  } finally {
+    vi.useRealTimers();
+  }
+  expect(stripe.refunds).toEqual(["pi_1"]);
 });
 
 test("after seven days there is no refund, and nothing is cancelled by asking for one", async () => {

@@ -82,6 +82,20 @@ test("the account goes with its content, and what belongs to other people stays"
   expect(stripe.writes).toEqual([]);
 });
 
+test("the reports about the answers to a comment close with it, and forget who reported", async () => {
+  const quiz = await api.createQuiz(bia);
+  const say = async (as: TestUser, json: object) =>
+    ((await (await api.request(`/api/quizzes/${quiz.slug}/comments`, { method: "POST", as, json })).json()) as { data: { id: string } }).data.id;
+  const comment = await say(ana, { content: "Adorei" });
+  const answer = await say(bia, { content: "Eu também", parent_id: comment });
+  for (const id of [comment, answer]) {
+    await api.request(`/api/quizzes/${quiz.slug}/comments/${id}/report`, { method: "POST", json: {}, headers: { "CF-Connecting-IP": "1.1.1.1" } });
+  }
+  expect(await count("content_reports WHERE visitor_key IS NOT NULL")).toBe(2);
+  expect((await remove(ana)).status).toBe(200);
+  expect(await count("content_reports WHERE resolved_action = 'deleted' AND visitor_key IS NULL")).toBe(2);
+});
+
 test("every file of the person leaves both buckets, and nobody else's does", async () => {
   const { id } = await api.createQuiz(ana);
   const oldCover = `${id}/cover.png`;

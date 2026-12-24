@@ -26,7 +26,7 @@ export function fakeStripe() {
   const deletedCustomers = new Set<string>();
   /** Every request that changed something, in order: "DELETE /v1/subscriptions/sub_1". */
   const writes: string[] = [];
-  const answers = new Map<string, unknown>();
+  const answers = new Map<string, { request: string; status: number; body: unknown }>();
 
   const list = (data: unknown[]) => ({ object: "list", data, has_more: false });
 
@@ -87,6 +87,8 @@ export function fakeStripe() {
     writes,
     /** Every call fails while this is true. */
     down: false,
+    /** Stripe refuses refunds while this is true: there is no balance for them. */
+    noBalance: false,
 
     async fetch(input: string | URL | Request, init?: RequestInit): Promise<Response> {
       const request = new Request(input, init);
@@ -94,17 +96,20 @@ export function fakeStripe() {
       if (url.hostname !== "api.stripe.com") throw new Error(`Unexpected request to ${url.origin}`);
       if (this.down) return Response.json({ error: { type: "api_error", message: "Stripe is down" } }, { status: 500 });
 
-      // A repeated idempotency key gets the first answer again.
+      // A repeated idempotency key gets the first answer again, an error too, and only for the same request.
       const key = request.headers.get("Idempotency-Key") ?? crypto.randomUUID();
-      const form = new URLSearchParams(await request.text());
-      if (!answers.has(key)) {
-        if (request.method !== "GET") writes.push(`${request.method} ${url.pathname}`);
-        answers.set(key, answer(request.method, url, form));
-      }
-      const body = answers.get(key);
-      return body
-        ? Response.json(body)
-        : Response.json({ error: { type: "invalid_request_error", code: "resource_missing", message: "No such object" } }, { status: 404 });
+      const text = await request.text();
+      const known = answers.get(key);
+      if (known && known.request !== text) return Response.json({ error: { type: "idempotency_error", message: "Keys go with one request" } }, { status: 400 });
+      if (known) return Response.json(known.body, { status: known.status });
+      const keep = (body: unknown, status = 200) => {
+        answers.set(key, { request: text, status, body });
+        return Response.json(body, { status });
+      };
+      if (this.noBalance && url.pathname === "/v1/refunds") return keep({ error: { type: "invalid_request_error", code: "insufficient_funds", message: "Insufficient funds" } }, 400);
+      if (request.method !== "GET") writes.push(`${request.method} ${url.pathname}`);
+      const body = answer(request.method, url, new URLSearchParams(text));
+      return body ? keep(body) : keep({ error: { type: "invalid_request_error", code: "resource_missing", message: "No such object" } }, 404);
     },
   };
 }
