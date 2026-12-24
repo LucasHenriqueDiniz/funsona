@@ -1,9 +1,9 @@
 import type { QuizTally } from "@funsona/shared";
 
 // Made-up quizzes for the demonstration, one of each new kind. The pictures are the middle of result pictures of the
-// site's own catalogue.
+// site's own catalogue, in apps/web/public/demo; seed.ts puts the host in front of them.
 
-const picture = (name: string) => new URL(`/demo/${name}.webp`, import.meta.env.DEV ? "http://localhost:4324" : "https://visual-b-logado.funsona-web.pages.dev").href;
+const picture = (name: string) => `/demo/${name}.webp`;
 const cover = (slug: string, id: string) => `https://api.funsona.com/media/quiz-images/editorial/${slug}/cover-${id}.webp`;
 
 const duel = (id: string, text: string, a: [string, string?], b: [string, string?], votes: [number, number]) => ({
@@ -41,7 +41,7 @@ const FLAVOURS: [string, string | null, number[]][] = [
   ["Feijoada", null, [44, 80, 160, 260, 328]],
 ];
 
-const GAMES: Record<string, object> = {
+export const GAMES: Record<string, { type: "DUEL" | "GUESS" | "TIER"; title: string; description: string; cover_url: string; content: object }> = {
   "isso-ou-aquilo-de-exemplo": {
     type: "DUEL",
     title: "Isso ou aquilo: fim de semana",
@@ -73,26 +73,7 @@ const GAMES: Record<string, object> = {
   },
 };
 
-const TALLIES: Record<string, QuizTally> = {
+export const TALLIES: Record<string, QuizTally> = {
   "isso-ou-aquilo-de-exemplo": Object.fromEntries(DUELS.map(({ question, tally }) => [question.id, tally])),
   "tier-list-de-exemplo": Object.fromEntries(FLAVOURS.map(([, , votes], i) => [`sabor-${i}`, Object.fromEntries([..."SABCD"].map((tier, t) => [tier, votes[t]]))])),
 };
-
-export const gameQuiz = (slug: string, author: { id: string }) =>
-  GAMES[slug] && {
-    id: slug,
-    slug,
-    author_id: author.id,
-    author,
-    ads_eligible: false,
-    status: "PUBLISHED",
-    language: "pt",
-    tags: ["personality"],
-    intro_content: { context: "Um quiz inventado, só para mostrar este tipo." },
-    likes_count: 3,
-    attempts_count: 12,
-    created_at: "2026-12-10T12:00:00.000Z",
-    updated_at: "2026-12-10T12:00:00.000Z",
-    ...GAMES[slug],
-  };
-export const gameTally = (slug: string) => TALLIES[slug];

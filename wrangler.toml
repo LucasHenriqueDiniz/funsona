@@ -28,3 +28,11 @@ PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsuZnVuc29uYS5jb20k"
 [[services]]
 binding = "API"
 service = "funsona-api"
+
+# The previews of this branch have the API of the demonstration (apps/api/src/demo) and nothing of production.
+[env.preview.vars]
+PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsuZnVuc29uYS5jb20k"
+
+[[env.preview.services]]
+binding = "DEMO_API"
+service = "funsona-api-demo"

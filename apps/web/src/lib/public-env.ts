@@ -1,3 +1,5 @@
+import { DEMO_ON } from "@/lib/demo";
+
 const API_BASE_URL = (import.meta.env.PUBLIC_API_URL || "http://localhost:8787/api").replace(/\/$/, "");
 
 /**
@@ -8,6 +10,7 @@ const API_BASE_URL = (import.meta.env.PUBLIC_API_URL || "http://localhost:8787/a
  * passes reads along and refuses writes, so trying a preview never saves a play in the production database.
  */
 export function readsThroughOwnServer(hostname: string): boolean {
+  if (DEMO_ON) return true;
   const localApi = /\/\/(localhost|127\.0\.0\.1)[:/]/.test(API_BASE_URL);
   return !localApi && hostname !== "funsona.com" && !hostname.endsWith(".funsona.com");
 }

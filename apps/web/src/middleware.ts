@@ -1,7 +1,7 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
-import { DEMO_ON, personIn } from "@/lib/demo";
+import { DEMO_ON, demoApi, demoToken } from "@/lib/demo";
 import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
@@ -106,14 +106,23 @@ const clean = (value: unknown): string | undefined => {
   return trimmed || undefined;
 };
 
+const needsAccount = (path: string) => PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
+
 const auth = defineMiddleware((context, next) => {
+  if (DEMO_ON) {
+    // The person comes from a cookie, and the real Clerk is not asked.
+    const token = demoToken(context.request.headers.get("cookie"));
+    context.locals.authToken = token;
+    const path = context.url.pathname;
+    return !token && needsAccount(path) ? context.redirect(`/login?redirect=${encodeURIComponent(path)}`) : next();
+  }
   const runtimeEnv = (context.locals as { runtime?: { env?: Record<string, unknown> } }).runtime?.env ?? {};
 
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
-      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
-      if (isProtected && (DEMO_ON ? personIn(ctx.request.headers.get("cookie")) === "fora" : !authFn().userId)) {
+      const isProtected = needsAccount(path);
+      if (isProtected && !authFn().userId) {
         return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
       }
       return nextFn();
@@ -160,7 +169,7 @@ const canonicalQuizUrl = defineMiddleware((context, next) => {
 const apiBinding = defineMiddleware((context, next) => {
   if (import.meta.env.PROD) {
     const runtimeEnv = (context.locals as { runtime?: { env?: Record<string, unknown> } }).runtime?.env;
-    setApiBinding(runtimeEnv?.API as ApiBinding | undefined);
+    setApiBinding(DEMO_ON ? demoApi(runtimeEnv?.DEMO_API) : (runtimeEnv?.API as ApiBinding | undefined));
   }
   return next();
 });

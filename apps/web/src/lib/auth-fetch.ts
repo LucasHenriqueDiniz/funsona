@@ -1,6 +1,6 @@
 import { $authStore } from "@clerk/astro/client";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
-import { browserPerson, demoAnswer, demoWrite } from "@/lib/demo";
+import { DEMO_ON, demoToken } from "@/lib/demo";
 import { CLERK_TIMEOUT_MS, getClerkIfLoaded } from "@/lib/clerk-client";
 
 // The single way the browser talks to the API.
@@ -39,6 +39,7 @@ const signedInUser = () => $authStore.get().userId;
 
 /** Resolves a fresh Clerk session token, or null when signed out / Clerk unavailable. */
 export async function getSessionToken(opts?: { skipCache?: boolean; required?: boolean }): Promise<string | null> {
+  if (DEMO_ON) return demoToken(document.cookie);
   // On a preview Clerk refuses the domain: there is nobody to wait for.
   if (readsThroughOwnServer(window.location.hostname)) return null;
   // Clerk's script can be slow or blocked. Someone signed in waits for it, or they would be treated as a stranger. A
@@ -91,14 +92,6 @@ async function send(path: string, init: ApiFetchInit | undefined, json: boolean)
 }
 
 export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): Promise<ApiResult<T>> {
-  const person = browserPerson();
-  if (person && (init?.method ?? "GET") !== "GET") {
-    const made = demoWrite(path, init!.method!, init?.body, person);
-    if (made !== undefined) return { data: made as T, error: null, meta: null, status: 200, unauthenticated: false, authUnavailable: false };
-    return { data: null, error: "Esta é uma demonstração: nada é salvo aqui.", meta: null, status: 403, unauthenticated: false, authUnavailable: false };
-  }
-  const made = person ? demoAnswer(path, person) : undefined;
-  if (made) return { data: made as T, error: null, meta: { total: (made as unknown[]).length }, status: 200, unauthenticated: false, authUnavailable: false };
   let res: Response | null;
   try {
     res = await send(path, init, !(init?.body instanceof FormData) && init?.body !== undefined);
@@ -135,10 +128,5 @@ export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): 
 
 /** For requests whose body isn't JSON (file uploads) or whose response isn't. */
 export async function apiFetchRaw(path: string, init?: ApiFetchInit): Promise<Response | null> {
-  if (browserPerson()) {
-    // A picture chosen in the demonstration stays in the browser.
-    const file = init?.body instanceof FormData ? init.body.get("file") : null;
-    return Response.json(file instanceof Blob ? { success: true, data: { publicUrl: URL.createObjectURL(file) } } : { success: false, error: "Esta é uma demonstração: nada é salvo aqui." });
-  }
   return send(path, init, false);
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/astro/react";
 import { apiFetch } from "@/lib/auth-fetch";
-import { browserPerson, DEMO_ON, demoUser } from "@/lib/demo";
+import { DEMO_ON, demoToken } from "@/lib/demo";
 import { readsThroughOwnServer } from "@/lib/public-env";
 
 // Who is signed in is answered by Clerk's own client state, never by a network
@@ -56,7 +56,9 @@ export function resetProfileCache() {
 }
 
 export function useProfile(): ProfileState {
-  const { isLoaded, isSignedIn } = useAuth();
+  const clerk = useAuth();
+  const isLoaded = DEMO_ON || clerk.isLoaded;
+  const isSignedIn = DEMO_ON ? typeof document !== "undefined" && Boolean(demoToken(document.cookie)) : clerk.isSignedIn;
   const [state, setState] = useState<{ profile: UserProfile | null; error: ProfileError | null }>({
     profile: null,
     error: null,
@@ -83,9 +85,9 @@ export function useProfile(): ProfileState {
 
   return {
     // Clerk only runs on funsona.com: on a preview the header would wait for it forever.
-    isLoaded: DEMO_ON || !!isLoaded || (typeof window !== "undefined" && readsThroughOwnServer(window.location.hostname)),
-    isSignedIn: !!isSignedIn || Boolean(demoUser(browserPerson())),
-    profile: state.profile ?? demoUser(browserPerson()),
+    isLoaded: !!isLoaded || (typeof window !== "undefined" && readsThroughOwnServer(window.location.hostname)),
+    isSignedIn: !!isSignedIn,
+    profile: state.profile,
     profileError: state.error,
   };
 }

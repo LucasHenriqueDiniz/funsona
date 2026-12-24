@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { apiTransport } from "@/lib/api-transport";
 import { DEMO_ON, PEOPLE, personIn, type Person } from "@/lib/demo";
+import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
 
 // See lib/demo.ts. ?pessoa= chooses who the site thinks is looking, and ?ir= goes straight to a screen as that person.
 if (!DEMO_ON) return Astro.rewrite("/404");
@@ -8,6 +10,10 @@ if (!DEMO_ON) return Astro.rewrite("/404");
 const chosen = Astro.url.searchParams.get("pessoa");
 if (chosen && chosen in PEOPLE) {
   const to = Astro.url.searchParams.get("ir") ?? "";
+  // Whoever has just signed up has never played with an account.
+  if (chosen === "veio") {
+    await apiTransport(`${PUBLIC_API_ORIGIN}/api/demo/new-account`, { method: "POST", headers: { "CF-Connecting-IP": Astro.request.headers.get("CF-Connecting-IP") ?? "" } }).catch(() => null);
+  }
   Astro.cookies.set("demo", chosen, { path: "/", sameSite: "lax" });
   return Astro.redirect(/^\/(?![/\\])/.test(to) ? to : "/demo");
 }
@@ -21,7 +27,7 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Jogar e ver a subida", `${QUIZ}/play`, "No fim, sua linha passa as outras e o XP conta."],
     ["Ranking da semana", "/leaderboard?window=weekly", ""],
     ["Equipar", "/profile/customize", "O que você equipar aparece nas outras telas."],
-    ["Página Premium à venda", "/premium", ""],
+    ["Página Premium à venda", "/premium", "Assinar abre um pagamento de mentira."],
   ]],
   ["Novo: tipos de quiz", "entrou", [
     ["Criar quiz: escolher o tipo", "/quiz/new", "Cada tipo mostra um exemplo se mexendo. “Testar” joga o que você montou."],
@@ -34,11 +40,11 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Editar um quiz de personalidade", "/quiz/quiz-de-exemplo/edit", "Agora com imagem, ordem, teste e aviso de resultado que nunca sai."],
   ]],
   ["Novo: para quem cria, com Premium", "premium", [
-    ["Cor e cenário do quiz", "/quiz/quiz-de-exemplo/edit", "A aba Visual."],
-    ["Números do quiz", "/quiz/quiz-de-exemplo/numbers", "Quem jogou, o que mais sai e onde param."],
+    ["Cor e cenário do quiz", "/quiz/quiz-premium-de-exemplo/edit", "A aba Visual."],
+    ["Números do quiz", "/quiz/quiz-premium-de-exemplo/numbers", "Quem jogou, o que mais sai e onde param."],
   ]],
   ["Novo: conversa, denúncia e conta", "entrou", [
-    ["Comentários", `${QUIZ}#comentarios`, "Curtir, responder e denunciar funcionam aqui."],
+    ["Comentários", `${QUIZ}#comentarios`, "Curtir, responder e denunciar."],
     ["Denunciar um quiz", QUIZ, "O botão ao lado de Comentar abre uma janela."],
     ["Configurações em duas colunas", "/settings", ""],
     ["Contato", "/contact", "Envia direto, sem abrir o app de e-mail."],
@@ -47,11 +53,6 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Assinatura e cancelamento", "/settings#assinatura", ""],
     ["Perfil equipado", "/profile/me", ""],
     ["Equipar com tudo aberto", "/profile/customize", ""],
-  ]],
-  ["Novo: semana ainda vazia", "nova", [
-    ["Quiz ainda sem comentários", `${QUIZ}#comentarios`, ""],
-    ["Explorar", "/explore", "Mostra o mês e convida para a semana."],
-    ["Ranking da semana", "/leaderboard?window=weekly", "O pódio com lugares vagos."],
   ]],
   ["Novo: sem conta", "fora", [
     ["Comentários e denúncia", `${QUIZ}#comentarios`, ""],
@@ -64,7 +65,6 @@ const screens: [string, Person, [string, string, string][]][] = [
     ["Perfil visto por outra pessoa", "/profile/pessoa_exemplo", ""],
     ["Criar quiz", "/quiz/new", ""],
     ["Editar quiz", "/quiz/quiz-de-exemplo/edit", "Com perguntas e resultados."],
-    ["Editar um quiz que já está no ar", `${QUIZ}/edit`, "Neste só dá para mudar os textos."],
     ["Moderação", "/moderation", "Só você vê. Tem mensagens, histórico e a chave do agente."],
   ]],
   ["Quem é Premium", "premium", [
@@ -72,6 +72,7 @@ const screens: [string, Person, [string, string, string][]][] = [
   ]],
   ["Quem acabou de criar a conta", "nova", [
     ["Perfil vazio", "/profile/me", ""],
+    ["Quiz ainda sem comentários", "/quiz/qual-personagem-jojo-e-voce-descubra-com-nosso-quiz#comentarios", ""],
   ]],
   ["Quem não entrou", "fora", [
     ["Entrar, vindo de um quiz", `/login?redirect=${encodeURIComponent(QUIZ)}`, ""],
@@ -85,9 +86,12 @@ const screens: [string, Person, [string, string, string][]][] = [
   <div class="mx-auto max-w-[64rem] px-4 pb-24 pt-28 sm:px-6">
     <h1 class="title text-[clamp(3.4rem,10vw,6.5rem)]">Demonstração</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]">
-      As pessoas e os números são inventados, e nada é salvo. Cada link abre a tela já como a pessoa do grupo.
+      As pessoas e os números são inventados, mas tudo funciona de verdade, num banco só de teste, separado do site.
+      O que você fizer aqui fica salvo até a meia-noite. Cada link abre a tela já como a pessoa do grupo.
       Agora você está como: <strong class="text-[var(--color-text-primary)]">{PEOPLE[now]}</strong>.
     </p>
+    <button type="button" id="demo-reset" class="btn mt-6">Voltar tudo ao início</button>
+    <p id="demo-reset-said" role="status" class="mt-3 font-semibold"></p>
     {screens.map(([group, person, links]) => (
       <section class="mt-12">
         <h2 class="title text-[2.4rem]">{group}</h2>
@@ -105,3 +109,19 @@ const screens: [string, Person, [string, string, string][]][] = [
     ))}
   </div>
 </Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#demo-reset");
+  const said = document.querySelector<HTMLElement>("#demo-reset-said");
+  button?.addEventListener("click", async () => {
+    button.disabled = true;
+    said!.textContent = "Voltando…";
+    const answer = await fetch("/api/demo/reset", { method: "POST" }).then((res) => res.json()).catch(() => null);
+    if (answer?.success) {
+      localStorage.clear();
+      sessionStorage.clear();
+    }
+    said!.textContent = answer?.success ? "Pronto, está tudo como no começo." : (answer?.error ?? "Não deu para voltar agora. Tente de novo.");
+    button.disabled = false;
+  });
+</script>

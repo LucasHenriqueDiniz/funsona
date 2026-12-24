@@ -1,6 +1,5 @@
 import type { APIContext } from "astro";
 import { apiTransport } from "@/lib/api-transport";
-import { demoAnswer, demoPerson, demoUser, EXAMPLE_QUIZ } from "@/lib/demo";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
 
 // Server-side twin of lib/auth-fetch.ts, for .astro pages rendering on the
@@ -20,17 +19,6 @@ export async function apiFetchServer<T = unknown>(
   path: string,
   init?: RequestInit
 ): Promise<ServerResult<T>> {
-  const cookies = context.request.headers.get("cookie") ?? "";
-  const person = demoPerson(cookies);
-  if (person) {
-    const made = demoAnswer(path, person, cookies);
-    if (made) return { data: made as T, error: null, meta: null, status: 200 };
-    if (path === "/users/me/activity") {
-      const { data } = await apiFetchServer<Record<string, unknown>[]>(context, "/quizzes?limit=8&sort=plays");
-      const quizzes = (data ?? []).map((quiz) => ({ ...quiz, status: "PUBLISHED" }));
-      return { data: { created_quizzes: [EXAMPLE_QUIZ, { ...quizzes[0], problems: ["A pergunta 3 precisa de uma resposta certa.", "Escreva o texto do resultado 2."] }], played_quizzes: quizzes.slice(1) } as T, error: null, meta: null, status: 200 };
-    }
-  }
   const base = path.startsWith("/media") ? PUBLIC_API_ORIGIN : PUBLIC_API_BASE_URL;
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
@@ -63,9 +51,6 @@ export async function apiFetchServer<T = unknown>(
  */
 export async function getProfile(context: APIContext): Promise<UserProfile | null> {
   if (context.locals.user) return context.locals.user;
-  const cookies = context.request.headers.get("cookie") ?? "";
-  const person = demoPerson(cookies);
-  if (person) return (context.locals.user = demoUser(person, cookies) ?? undefined) ?? null;
   if (!context.locals.authToken) return null;
 
   const { data } = await apiFetchServer<UserProfile>(context, "/auth/me");

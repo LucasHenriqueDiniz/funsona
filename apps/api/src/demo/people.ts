@@ -45,11 +45,3 @@ export const CROWD: PlayerLook[] = [
   P("pedrohq", "Pedro Henrique", 4, null),
   P("ana_clara", "Ana Clara", 3, { bg: "#c9f0ff", skin: "#a86b45", hair: "#1f1511", shirt: "#ff9f43", cut: 2, glasses: true }),
 ];
-export const person = (handle: string) => CROWD.find((one) => one.handle === handle)!;
-
-/** The same people, all of them Premium: ten in a row, to see whether the list still reads. */
-const SETS: Partial<Outfit>[] = [
-  { banner: "aurora", frame: "prisma", name: "arcoiris" }, { banner: "neon", frame: "orbita", name: "ouro" }, { banner: "holo", frame: "pixel", name: "arcoiris" },
-  { banner: "lava", frame: "coroa", name: "fogo" }, { banner: "constelacao", frame: "orbita", name: "ouro" }, { banner: "petalas", frame: "pulso", name: "padrao" },
-];
-export const ALL_PREMIUM = CROWD.map((one, i) => ({ ...one, is_premium: true, outfit: SETS[i % SETS.length] }));

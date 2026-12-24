@@ -52,8 +52,9 @@ const adsenseClient = import.meta.env.PUBLIC_GOOGLE_ADSENSE_CLIENT;
 // build with the same ad client, and AdSense counted every page they served
 // as traffic from a host that is not the approved site.
 const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Astro.site?.hostname;
-// In the demonstration nobody can really sign up: a label does as if they had.
-const signUpTo = DEMO_ON && /^\/register\/?$/.test(Astro.url.pathname) ? Astro.url.searchParams.get("redirect") : null;
+// In the demonstration nobody can really sign up or sign in: a label does as if they had.
+const pretend = DEMO_ON ? ({ "/register": ["veio", "criei a conta"], "/login": ["entrou", "entrei"] } as const)[Astro.url.pathname.replace(/\/$/, "") as "/login"] : undefined;
+const pretendTo = Astro.url.searchParams.get("redirect") ?? "/profile/me";
 ---
 
 <!DOCTYPE html>
@@ -168,8 +169,8 @@ const signUpTo = DEMO_ON && /^\/register\/?$/.test(Astro.url.pathname) ? Astro.u
   <script>
     import "@/lib/folds";
   </script>
-  {DEMO_ON && (signUpTo
-    ? <a href={`/demo?pessoa=veio&ir=${encodeURIComponent(signUpTo)}`} class="demo-link">Demonstração: fingir que criei a conta</a>
+  {DEMO_ON && (pretend
+    ? <a href={`/demo?pessoa=${pretend[0]}&ir=${encodeURIComponent(pretendTo)}`} class="demo-link">Demonstração: fingir que {pretend[1]}</a>
     : <a href="/demo" class="demo-link">Demonstração: {PEOPLE[personIn(Astro.request.headers.get("cookie"))].toLowerCase()}</a>)}
 </body>
 </html>

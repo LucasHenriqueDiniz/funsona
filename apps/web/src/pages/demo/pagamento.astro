@@ -1,0 +1,39 @@
+---
+import { money, PLANS } from "@funsona/shared";
+import Layout from "@/layouts/Layout.astro";
+import { DEMO_ON } from "@/lib/demo";
+
+// Where Stripe's page would be. Nothing is charged and no card is asked for.
+if (!DEMO_ON) return Astro.rewrite("/404");
+const plan = Astro.url.searchParams.get("plano") === "year" ? "year" : "month";
+---
+
+<Layout title="Pagamento de mentira | FunSona" description="Demonstração do pagamento." noindex>
+  <div class="mx-auto max-w-[40rem] px-4 pb-24 pt-32 sm:px-6">
+    <h1 class="title text-[clamp(3rem,9vw,5rem)]">Pagamento de mentira</h1>
+    <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">
+      No site de verdade, aqui abre a página da Stripe para pagar {money(PLANS[plan].cents)} {PLANS[plan].every}.
+      Nesta demonstração nenhum cartão é pedido e nada é cobrado.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <button type="button" id="demo-pay" class="btn" data-plan={plan}>Fingir que paguei</button>
+      <a href="/profile/me?premium=cancel" class="act">Desistir</a>
+    </div>
+    <p id="demo-pay-said" role="alert" class="mt-3 font-semibold"></p>
+  </div>
+</Layout>
+
+<script>
+  import { apiFetch } from "@/lib/auth-fetch";
+
+  const button = document.querySelector<HTMLButtonElement>("#demo-pay");
+  button?.addEventListener("click", async () => {
+    button.disabled = true;
+    const { data, error } = await apiFetch<{ url: string }>("/stripe/pay", { method: "POST", auth: "required", body: JSON.stringify({ plan: button.dataset.plan }) });
+    if (data) window.location.href = data.url;
+    else {
+      document.querySelector("#demo-pay-said")!.textContent = error ?? "Não deu agora. Tente de novo.";
+      button.disabled = false;
+    }
+  });
+</script>
