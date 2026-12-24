@@ -15,7 +15,7 @@ English ones.
 | the account | active for payments and payouts, with nothing pending (looked at on 2026-12-24). **Another business of the owner uses it**, so its settings are not only FunSona's |
 | names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too. The code says FunSona by itself as well (see [Names](#names)), so the account can go back to a neutral name once the test proves it |
 | payment methods | the code takes only cards, whatever is on in the dashboard: [`payment_method_types`](https://docs.stripe.com/payments/payment-methods/integration-options#restrict-payment-methods-in-code), the name of this in the version that the payment page uses. Apple Pay and Google Pay [come with cards](https://docs.stripe.com/payments/save-and-reuse). Boleto and Pix stay out: Premium was not made to wait for a payment |
-| the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
+| the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. The key is live and of this account. Whether the webhook secret is the right one is the owner's 5 |
 | who pays the old R$ 19,90 | nobody: 0 at the site, and no subscription and no customer at Stripe either (looked at on 2026-12-24) |
 | cancel, take back and refund | done by the person in Settings. The refund is in full, within 7 days, and ends Premium at once |
 | card refused in a renewal | Premium stops and Settings says why. *Trocar cartão* opens a Stripe page that keeps the new card; the site puts it on the subscription and charges on it what was refused, and Premium comes back. It needs nothing turned on in the dashboard |
@@ -30,7 +30,7 @@ Stripe takes to review documents.
 | # | what | where |
 |---|---|---|
 | 1 | ~~See whether anybody ever paid~~ Done on 2026-12-24: nobody | |
-| 2 | See whether the key in use is the live one: the row of the `sk_live_` or `rk_live_` key says when it was last used. Opening Settings on funsona.com while signed in uses it | [Developers > API keys](https://dashboard.stripe.com/apikeys) |
+| 2 | ~~See whether the key in use is the live one~~ Proven on 2026-12-24: it is live and of this account. The Worker writes it in its log every day (`stripe key`, in Cloudflare > Workers > `funsona-api` > Observability) | |
 | 3 | ~~See whether the account may receive~~ Done on 2026-12-24: it may | |
 | 4 | ~~The events of the webhook~~ Done on 2026-12-24: `funsona-premium` sends the six below, with the same secret | |
 | 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat. There was none on 2026-12-24. To make one without selling anything: an invoice to the owner's own e-mail, [marked as paid outside of Stripe](https://docs.stripe.com/api/events/types#event_types-invoice.paid), sends `invoice.paid` and charges nobody | [Developers > Webhooks](https://dashboard.stripe.com/webhooks) |
@@ -133,7 +133,7 @@ mode either.
 
 | | half | what has to happen |
 |---|---|---|
-| buy by month, card `4242…` | pages | the page says FunSona, the statement descriptor is `FUNSONA`, Premium at once, the right price and date, and a renewal a month later |
+| buy by month, card `4242…` | pages | the page says FunSona and takes only cards, the statement descriptor is `FUNSONA`, Premium at once, the right price and date, and a renewal a month later |
 | buy by year, refused (`…0002`) and then paid | pages | no Premium at the refusal, and the second card works on the same page. Then a refund of the whole value |
 | buy with a bank confirmation, `…3220` | pages | Premium only after the confirmation. Then the account is deleted, and the subscription with it |
 | change a refused card | pages | Stripe's page keeps the card, what was refused is charged on it, and Premium comes back |

@@ -56,11 +56,16 @@ test("the pages of Stripe, filled in by a person", async () => {
   const steps: Step[] = [
     {
       title: "Comprar por mês",
-      todo: "Confira se a página diz FunSona e R$ 4,90 por mês. Depois pague.",
+      todo: "Confira se a página diz FunSona e R$ 4,90 por mês, e se só aceita cartão (Google Pay e Apple Pay podem aparecer; boleto e Pix, não). Depois pague.",
       cards: ["4242 4242 4242 4242"],
       url: month.url,
       done: month.done,
       async check() {
+        const { data: [session] } = await at.stripe.checkout.sessions.list({ customer: month.customer, limit: 1 });
+        expect(session.payment_method_types, "only cards").toEqual(["card"]);
+        const { data: [bought] } = await at.stripe.subscriptions.list({ customer: month.customer, limit: 1 });
+        // What the pages of the e-mails may offer later. Null means whatever is on in the dashboard.
+        console.log("The subscription takes", bought.payment_settings?.payment_method_types ?? null);
         const [charge] = await chargesOf(month.customer);
         expect(charge).toMatchObject({ amount: PLANS.month.cents, currency: "brl", calculated_statement_descriptor: "FUNSONA" });
         const before = (await at.ask(month.user, "/stripe/subscription")).data!;

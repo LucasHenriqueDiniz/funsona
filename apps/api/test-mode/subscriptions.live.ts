@@ -22,11 +22,11 @@ test("a renewal goes through, and Premium goes on with a new date", async () => 
   expect(charges.map((charge) => charge.calculated_statement_descriptor)).toEqual([STATEMENT, STATEMENT]);
 });
 
-test("the payment page says the name that the code gives it, and not the one of the account", async () => {
+test("the payment page says the name that the code gives it, and not the one of the account, and takes only cards", async () => {
   const { customer } = await at.person();
-  const page = { mode: "setup", customer, payment_method_types: ["card"], success_url: "http://localhost:4321/", branding_settings: { display_name: "FunSona Teste" } };
+  const page = { mode: "setup", customer, success_url: "http://localhost:4321/", branding_settings: { display_name: "FunSona Teste" } };
   const session = await openPage(at.stripe, page as Parameters<typeof openPage>[1]);
-  expect(session).toMatchObject({ branding_settings: { display_name: "FunSona Teste" } });
+  expect(session).toMatchObject({ branding_settings: { display_name: "FunSona Teste" }, payment_method_types: ["card"] });
   console.log(`LOOK: ${session.url}`);
 });
 
