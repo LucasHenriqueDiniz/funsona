@@ -37,7 +37,7 @@ Stripe takes to review documents.
 | 6 | ~~Name on the card statement~~ Done on 2026-12-24 | |
 | 7 | ~~Receipts by e-mail~~ Done on 2026-12-24: payments and refunds | |
 | 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a [Stripe page](https://docs.stripe.com/billing/revenue-recovery/customer-emails#link-to-a-stripe-hosted-page) that changes the card of that subscription and pays what is open. Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
-| 9 | When every new try of a refused card fails: *cancel the subscription* | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
+| 9 | When every new try of a refused card fails: *cancel the subscription* or *mark it as unpaid*, which the API turns into cancelled for FunSona's. Only *leave it past due* does not serve | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
 | 12 | Change the bank account that gets the payouts | [Settings > Payouts](https://dashboard.stripe.com/settings/payouts) |
@@ -100,6 +100,7 @@ in test mode: those are seen in the real purchase.
 | two tabs, one on each plan | both at the same time | one payment opens, the other says why not |
 | renewal | a customer on a [test clock](https://docs.stripe.com/billing/testing/test-clocks), one month ahead | Premium goes on, with a new date |
 | card refused in the renewal | buy with `4242…`, *Trocar cartão* to `4000 0000 0000 0341`, move the clock | Premium stops, Settings says why, and a new card brings it back |
+| the new card asks for a confirmation | *Trocar cartão* to `4000 0027 6000 3184`, which the bank confirms in every charge | Settings opens Stripe's page to confirm, and Premium comes back after it |
 | the new card is refused too | the same, with `4000 0000 0000 0341` again | Settings says so, and Premium stays off |
 | cancel with the card refused | in Settings | the subscription ends at once, and the refused charge is not tried again |
 | cancel | in Settings, then move the clock to the end | Premium until the day, then gone. What was equipped comes back on a new purchase |
