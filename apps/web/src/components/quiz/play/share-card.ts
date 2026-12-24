@@ -59,8 +59,8 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     // From the bottom up: the address, the result, the question.
     await drawAddress(canvas, hue, height);
 
-    const score = result.type === "score" ? result.value : result.type === "game" ? result.score?.value : undefined;
-    const answer = (score ? `${score} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
+    const answer = (result.type === "score" ? `${result.value} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
+    const score = result.type === "game" ? result.score : undefined;
     let size = 380;
     let lines: string[];
     do {
@@ -70,10 +70,20 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     } while ((lines.length * size > 370 || lines.some((line) => canvas.measureText(line).width > width - margin * 2)) && size > 60);
     canvas.fillStyle = "#ffffff";
     let baseline = height - 175 - (lines.length - 1) * size * 0.88;
-    const top = baseline - size * 0.78;
+    let top = baseline - size * 0.78;
     for (const line of lines) {
       canvas.fillText(line, margin, baseline);
       baseline += size * 0.88;
+    }
+
+    // A number means nothing without what it counts: "2/6 com a maioria".
+    if (score) {
+      canvas.font = '900 130px "Sofia Sans Extra Condensed"';
+      canvas.fillText(score.value, margin, top - 26);
+      const after = margin + canvas.measureText(score.value).width + 22;
+      canvas.font = '700 50px "Sofia Sans"';
+      canvas.fillText(score.label, after, top - 26);
+      top -= 130;
     }
 
     canvas.font = '700 44px "Sofia Sans"';
