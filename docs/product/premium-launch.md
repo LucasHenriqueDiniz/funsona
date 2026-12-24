@@ -15,6 +15,7 @@ English ones.
 | the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
 | who pays the old R$ 19,90 | nobody that the site knows: 0 rows in `subscriptions`, 0 profiles with Premium, 0 with a Stripe customer. **This does not prove that nobody paid**: until December 2026 every webhook was refused, so a payment would show only at Stripe. That is check 1 |
 | cancel, take back and refund | done by the person in Settings. The refund is in full, within 7 days, and ends Premium at once |
+| card refused in a renewal | Premium stops and Settings says why. *Trocar cartão* opens a Stripe page that keeps the new card; the site puts it on the subscription and charges on it what was refused, and Premium comes back. It needs nothing turned on in the dashboard |
 | fees, on a domestic card | 3,99% + R$ 0,39, plus 0,7% of Billing (the price page lists them apart and does not say that they add up; this assumes so). Of R$ 4,90 about R$ 4,28 is left; of R$ 39, about R$ 36,78. **A refund does not bring the fee back**, and a dispute costs R$ 55 |
 | when the money arrives | domestic cards: 30 days after the payment, then a daily automatic payout |
 
@@ -32,7 +33,7 @@ Stripe takes to review documents.
 | 5 | Give the agent the endpoint's secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
 | 6 | Name on the card statement: 5 to 22 characters, letters without accents. Suggestion: `FUNSONA` | [Settings > Business > Public details](https://dashboard.stripe.com/settings/public) |
 | 7 | Receipts by e-mail: *Successful payments* and *Refunds* | [Settings > Customer emails](https://dashboard.stripe.com/settings/emails) |
-| 8 | Notices of the subscription: *card payments fail*, *upcoming renewals*, *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
+| 8 | Notices of the subscription: *card payments fail*, *upcoming renewals*, *expiring cards*. Where it asks for the page the e-mail opens, choose your own page and give `https://funsona.com/settings#assinatura` | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
 | 9 | When every new try of a refused card fails: *cancel the subscription* | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
@@ -58,10 +59,10 @@ The agent does not know the answers, and none of them is a guess to make.
 
 | # | what | when |
 |---|---|---|
-| 1 | **A way to change the card.** Today, who has a card refused loses Premium, cannot buy again because the subscription still exists, and has only Stripe's e-mail to fix it. Settings needs the state "payment refused" and a button to Stripe's [customer portal](https://docs.stripe.com/customer-management/activate-no-code-customer-portal), which the owner turns on in [Settings > Billing > Customer portal](https://dashboard.stripe.com/settings/billing/portal) with only the payment method allowed | before the sale: it is the one gap in the code |
+| 1 | ~~A way to change the card~~ Done on 2026-12-24, with a [checkout that only keeps the card](https://docs.stripe.com/payments/checkout/subscriptions/update-payment-details). Not with Stripe's customer portal: the portal changes the card of the customer, and [the refused charge is tried on the one of the subscription](https://docs.stripe.com/billing/revenue-recovery/smart-retries) | |
 | 2 | The seller's name, document and address on the Premium page, the terms and the footer | after the owner's 11 |
 | 3 | Put the webhook secret in the Worker: `wrangler secret put STRIPE_WEBHOOK_SECRET` | after the owner's 5 |
-| 4 | The whole purchase in test mode, with the table below | after 1. It needs a test key of the account, by the private card |
+| 4 | The whole purchase in test mode, with the table below | it needs a test key of the account, by the private card |
 | 5 | The day: `PREMIUM_SALES = "on"` in a PR of its own, merged with the owner's yes | after everything |
 | 6 | Follow the first purchase and the first renewal in the logs | after 5 |
 
@@ -90,7 +91,9 @@ in test mode: those are seen in the real purchase.
 | card refused in the purchase | `4000 0000 0000 0002` | no Premium, and buying again works |
 | two tabs, one on each plan | both at the same time | one payment opens, the other says why not |
 | renewal | a customer on a [test clock](https://docs.stripe.com/billing/testing/test-clocks), one month ahead | Premium goes on, with a new date |
-| card refused in the renewal | buy with `4242…`, change the default card to `4000 0000 0000 0341`, move the clock | Premium stops, Settings says why, and a new card brings it back |
+| card refused in the renewal | buy with `4242…`, *Trocar cartão* to `4000 0000 0000 0341`, move the clock | Premium stops, Settings says why, and a new card brings it back |
+| the new card is refused too | the same, with `4000 0000 0000 0341` again | Settings says so, and Premium stays off |
+| cancel with the card refused | in Settings | the subscription ends at once, and the refused charge is not tried again |
 | cancel | in Settings, then move the clock to the end | Premium until the day, then gone. What was equipped comes back on a new purchase |
 | refund within 7 days | in Settings | the whole value back, Premium ends at once |
 | ask for a refund on day 8 | move the clock | refused, and nothing is cancelled |

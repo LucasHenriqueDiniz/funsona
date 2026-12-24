@@ -253,7 +253,7 @@ test("the checkout charges the plan that was chosen, and changing the plan close
 
 const mine = (as = ana) => api.request("/api/stripe/subscription", { as });
 const stop = (json: object = {}, as = ana) => api.request("/api/stripe/cancel", { method: "POST", as, json });
-const stateOf = async (response: Response) => ((await response.json()) as { data: { ends_at: string | null; refund_until: string | null; plan: string; amount: number } | null }).data;
+const stateOf = async (response: Response) => ((await response.json()) as { data: { ends_at: string | null; refund_until: string | null; plan: string; amount: number; refused: boolean } | null }).data;
 
 test("cancelling keeps Premium until the end of the paid time, and it can be taken back", async () => {
   subscription("active");
@@ -324,4 +324,73 @@ test("whoever already pays can cancel while Premium is off sale", async () => {
   await paid();
   api.env.PREMIUM_SALES = "off";
   expect((await stop()).status).toBe(200);
+});
+
+const changeCard = async () => ((await (await api.request("/api/stripe/card", { method: "POST", as: ana, json: {} })).json()) as { data: { url: string } }).data.url;
+const back = (session: string, as = ana) => api.request("/api/stripe/card/done", { method: "POST", as, json: { session } });
+
+/** Ana was Premium, and the card was refused in the renewal. */
+async function refused() {
+  subscription("active");
+  await paid();
+  subscription("past_due");
+  stripe.invoices.push({ id: "in_2", subscription: "sub_1", payment_intent: "pi_2", amount_paid: 0, status: "open" });
+  await receive("invoice.payment_failed", { id: "in_2", subscription: "sub_1" });
+}
+
+test("a new card pays what the old one refused, and Premium comes back", async () => {
+  await refused();
+  expect(await isPremium()).toBe(false);
+  expect(await stateOf(await mine())).toMatchObject({ refused: true });
+
+  expect(await changeCard()).toContain("checkout.stripe.com");
+  const { id } = stripe.keepCard("pm_new");
+  expect(await stateOf(await back(id))).toMatchObject({ refused: false });
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+  expect(await isPremium()).toBe(true);
+});
+
+test("the notice from Stripe changes the card too, for who closed the tab, and once is enough", async () => {
+  await refused();
+  await changeCard();
+  const session = stripe.keepCard("pm_new");
+  expect(await receive("checkout.session.completed", { ...session })).toBe(200);
+  expect(await isPremium()).toBe(true);
+  expect((await back(session.id)).status).toBe(200);
+  expect(stripe.writes.filter((write) => write.endsWith("/pay"))).toHaveLength(1);
+});
+
+test("a new card that is refused too is kept, and the person still hears that", async () => {
+  await refused();
+  await changeCard();
+  stripe.refusedCards.add("pm_bad");
+  expect(await stateOf(await back(stripe.keepCard("pm_bad").id))).toMatchObject({ refused: true });
+  expect(await isPremium()).toBe(false);
+});
+
+test("a page that nobody finished, or that is of somebody else, changes no card", async () => {
+  await refused();
+  await changeCard();
+  expect((await back(stripe.sessions[0].id)).status).toBe(409);
+  const { id } = stripe.keepCard("pm_new");
+  expect((await back(id, await api.createUser())).status).toBe(404);
+  expect(stripe.subscriptions[0].default_payment_method).toBeUndefined();
+});
+
+test("nobody without a subscription gets the page that changes the card", async () => {
+  expect((await api.request("/api/stripe/card", { method: "POST", as: ana, json: {} })).status).toBe(404);
+});
+
+test("cancelling with a refused card ends it now, so Stripe stops trying", async () => {
+  await refused();
+  expect(await stateOf(await stop())).toBeNull();
+  expect(stripe.subscriptions[0].status).toBe("canceled");
+});
+
+test("with a refused card, buying again points to Settings and opens nothing", async () => {
+  await refused();
+  const res = await checkout();
+  expect(res.status).toBe(400);
+  expect(((await res.json()) as { error: string }).error).toContain("Configurações");
+  expect(stripe.sessions).toHaveLength(0);
 });

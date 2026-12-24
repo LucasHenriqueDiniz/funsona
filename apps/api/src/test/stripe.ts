@@ -8,20 +8,25 @@ type Subscription = {
   /** Unix seconds, as in Stripe. An old one by default. */
   created?: number;
   cancel_at_period_end?: boolean;
+  default_payment_method?: string;
 };
-type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number };
-type Invoice = { id: string; subscription: string; payment_intent: string; amount_paid: number };
+type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number; mode?: string; setup_intent?: string };
+type Invoice = { id: string; subscription: string; payment_intent: string; amount_paid: number; status?: "paid" | "open" };
 
 /** Stripe in memory: the calls this API makes, answered the way api.stripe.com answers them. Give `fetch` to
  *  `vi.stubGlobal`, and change `subscriptions` and `sessions` to say what happened over there. */
 export function fakeStripe() {
   const subscriptions: Subscription[] = [];
-  /** Only the paid ones. */
+  /** Paid, unless they say something else. */
   const invoices: Invoice[] = [];
   const refunds: string[] = [];
   /** Newest first, as Stripe lists them. */
   const sessions: Session[] = [];
   const customers: { id: string; email: string | null }[] = [];
+  /** Cards that a "change card" page kept, by the setup intent that kept them. */
+  const cards = new Map<string, string>();
+  /** Cards that the bank refuses. */
+  const refusedCards = new Set<string>();
   /** Ids of customers deleted in Stripe's dashboard. */
   const deletedCustomers = new Set<string>();
   /** Every request that changed something, in order: "DELETE /v1/subscriptions/sub_1". */
@@ -50,10 +55,22 @@ export function fakeStripe() {
       if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled").map(whole));
       const found = subscriptions.find((s) => s.id === path[0]);
       if (found && method === "DELETE") found.status = "canceled";
-      if (found && method === "POST") found.cancel_at_period_end = form.get("cancel_at_period_end") === "true";
+      if (found?.status === "canceled" && method === "POST") return undefined;
+      if (found && method === "POST" && form.has("cancel_at_period_end")) found.cancel_at_period_end = form.get("cancel_at_period_end") === "true";
+      if (found && method === "POST" && form.has("default_payment_method")) found.default_payment_method = form.get("default_payment_method")!;
       return found && whole(found);
     }
-    if (resource === "invoices") return list(invoices.filter((invoice) => invoice.subscription === url.searchParams.get("subscription")));
+    if (resource === "invoices") {
+      const invoice = invoices.find(({ id }) => id === path[0]);
+      if (path[1] === "pay" && invoice) {
+        invoice.status = "paid";
+        for (const s of subscriptions) if (s.id === invoice.subscription) s.status = "active";
+      }
+      if (path[0]) return invoice;
+      const status = url.searchParams.get("status");
+      return list(invoices.filter((one) => one.subscription === url.searchParams.get("subscription") && (!status || (one.status ?? "paid") === status)));
+    }
+    if (resource === "setup_intents") return { id: path[0], payment_method: cards.get(path[0]) ?? null };
     if (resource === "refunds") {
       refunds.push(form.get("payment_intent") ?? "");
       return { id: `re_${refunds.length}`, status: "succeeded" };
@@ -65,12 +82,13 @@ export function fakeStripe() {
         if (session) session.status = "expired";
         return session;
       }
+      if (method === "GET" && id) return sessions.find((s) => s.id === id);
       if (method === "GET") {
         const status = url.searchParams.get("status");
         return list(sessions.filter((s) => s.customer === customer && (!status || s.status === status)));
       }
       const next = `cs_${sessions.length + 1}`;
-      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, metadata: { plan: form.get("metadata[plan]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
+      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, mode: form.get("mode") ?? "", metadata: { plan: form.get("metadata[plan]") ?? "", subscription_id: form.get("metadata[subscription_id]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
       return sessions[0];
     }
     return undefined;
@@ -84,7 +102,14 @@ export function fakeStripe() {
     sessions,
     customers,
     deletedCustomers,
+    refusedCards,
     writes,
+    /** The person typed a card in the last "change card" page. */
+    keepCard(card: string) {
+      Object.assign(sessions[0], { status: "complete", setup_intent: `seti_${sessions[0].id}` });
+      cards.set(`seti_${sessions[0].id}`, card);
+      return sessions[0];
+    },
     /** Every call fails while this is true. */
     down: false,
     /** Stripe refuses refunds while this is true: there is no balance for them. */
@@ -107,6 +132,8 @@ export function fakeStripe() {
         return Response.json(body, { status });
       };
       if (this.noBalance && url.pathname === "/v1/refunds") return keep({ error: { type: "invalid_request_error", code: "insufficient_funds", message: "Insufficient funds" } }, 400);
+      const card = new URLSearchParams(text).get("payment_method");
+      if (url.pathname.endsWith("/pay") && card && refusedCards.has(card)) return keep({ error: { type: "card_error", code: "card_declined", message: "Your card was declined." } }, 402);
       if (request.method !== "GET") writes.push(`${request.method} ${url.pathname}`);
       const body = answer(request.method, url, new URLSearchParams(text));
       return body ? keep(body) : keep({ error: { type: "invalid_request_error", code: "resource_missing", message: "No such object" } }, 404);

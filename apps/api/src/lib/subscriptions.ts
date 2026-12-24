@@ -74,6 +74,9 @@ export async function currentSubscription(env: Env["Bindings"], stripe: Stripe, 
   return null;
 }
 
+/** A renewal that was not paid. Stripe goes on trying the same card until its tries run out. */
+export const isRefused = ({ status }: Stripe.Subscription) => status === "past_due" || status === "unpaid";
+
 export function subscriptionState(subscription: Stripe.Subscription, now = Date.now()): SubscriptionState {
   const price = subscription.items.data[0].price;
   const refundUntil = subscription.created * 1000 + REFUND_DAYS * 864e5;
@@ -83,12 +86,42 @@ export function subscriptionState(subscription: Stripe.Subscription, now = Date.
     renews_at: isoDate(subscription.current_period_end)!,
     ends_at: subscription.cancel_at_period_end ? isoDate(subscription.current_period_end) : null,
     refund_until: refundUntil > now ? new Date(refundUntil).toISOString() : null,
+    refused: isRefused(subscription),
   };
 }
 
 /** Stops the renewal, or brings it back. */
 export const cancelAtPeriodEnd = (stripe: Stripe, { id }: Stripe.Subscription, cancel: boolean) =>
   stripe.subscriptions.update(id, { cancel_at_period_end: cancel });
+
+/** Ends the subscription now. Stripe stops trying to charge what is still open. */
+export const cancelNow = (stripe: Stripe, { id }: Stripe.Subscription) => ifAtStripe(stripe.subscriptions.cancel(id));
+
+/** Puts the card of a finished "change card" checkout on the subscription, and charges on it what the old one refused. Safe
+ *  to repeat: the webhook and the person coming back both ask for it. Returns the subscription's id, or null when the
+ *  checkout is not one of these or the subscription is over. */
+export async function useNewCard(stripe: Stripe, session: Stripe.Checkout.Session): Promise<string | null> {
+  const id = session.metadata?.subscription_id;
+  if (session.mode !== "setup" || session.status !== "complete" || !session.setup_intent || !id) return null;
+  const intent = typeof session.setup_intent === "string" ? await stripe.setupIntents.retrieve(session.setup_intent) : session.setup_intent;
+  const card = typeof intent.payment_method === "string" ? intent.payment_method : intent.payment_method?.id;
+  if (!card) return null;
+
+  // On the subscription, and not on the customer: the checkout that sold it put the first card there, and that one wins.
+  if (!(await ifAtStripe(stripe.subscriptions.update(id, { default_payment_method: card })))) return null;
+  const { data: open } = await stripe.invoices.list({ subscription: id, status: "open", limit: 100 });
+  for (const invoice of open) {
+    if (!invoice.id) continue;
+    try {
+      await stripe.invoices.pay(invoice.id, { payment_method: card }, { idempotencyKey: onceKey(`pay:${invoice.id}:${card}`) });
+    } catch (err) {
+      // Refused again: the subscription says so. Paid meanwhile by the other request: nothing to do.
+      const refusedAgain = (err as { type?: string }).type === "StripeCardError";
+      if (!refusedAgain && (await stripe.invoices.retrieve(invoice.id)).status !== "paid") throw err;
+    }
+  }
+  return id;
+}
 
 /** Gives back what was paid and ends the subscription at once. The money goes first: if what comes after fails, the person can
  *  press the button again, and Stripe does not refund the same payment twice. */
@@ -103,5 +136,5 @@ export async function cancelWithRefund(stripe: Stripe, subscription: Stripe.Subs
       if ((err as { code?: string }).code !== "charge_already_refunded") throw err;
     }
   }
-  await ifAtStripe(stripe.subscriptions.cancel(subscription.id));
+  await cancelNow(stripe, subscription);
 }

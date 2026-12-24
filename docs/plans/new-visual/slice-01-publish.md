@@ -1,11 +1,11 @@
 ---
-status: doing
+status: done
 ---
 
 # Slice 01: publish the new visual, the ranking and the new kinds of quiz
 
 One merge, PR #91. The owner approved the demonstration on 2026-12-23 and said to publish on 2026-12-24, as soon as the
-preparation passed. The Premium sale stays off (`PREMIUM_SALES = "off"`); opening it is
+preparation passed. **It went live that day at 01:16** (São Paulo), 80 seconds after the merge. The Premium sale stays off (`PREMIUM_SALES = "off"`); opening it is
 [premium-launch.md](../../product/premium-launch.md).
 
 ## When
@@ -73,13 +73,14 @@ On a copy of production, never on it.
 
 ## Right after
 
-- [ ] `/`, `/explore`, one quiz of each group, `/leaderboard`, `/profile/admin`, `/premium` and `/sitemap.xml` answer 200, and
-  the script of the comparison above gives the same result on funsona.com.
+- [x] `/`, `/explore`, one quiz of each group, `/leaderboard`, `/profile/admin`, `/premium` and `/sitemap.xml` answer 200, and
+  the script of the comparison above gives the same result on funsona.com. A visitor also played one quiz to the end on a
+  computer and on a phone, with no error on the page.
 - [ ] The owner signs in, plays one quiz to the end and sees the climb. The login does not work on previews, so this is
   the first time that it meets the new site.
 - [ ] The owner's profile becomes admin (`is_admin = 1`), with his yes: **no profile is admin today**, so nobody can open
   `/moderation`, where reports and messages of the contact form arrive.
-- [ ] `wrangler tail funsona-api` for 15 minutes: no 500.
+- [x] `wrangler tail funsona-api` for 15 minutes: no 500.
 - [ ] Delete the demonstration: `wrangler delete --name funsona-api-demo`, `wrangler d1 delete funsona-demo`, and the
   branches `visual/b-logado` and `visual/b-teste`.
 

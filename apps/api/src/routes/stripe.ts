@@ -7,21 +7,26 @@ import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.j
 import { secret, premiumOnSale } from "../lib/env.js";
 import {
   cancelAtPeriodEnd,
+  cancelNow,
   cancelWithRefund,
   currentSubscription,
   customersOf,
   getStripe,
   ifAtStripe,
+  isRefused,
   onceKey,
   openSubscriptions,
   subscriptionState,
   syncSubscription,
+  useNewCard,
 } from "../lib/subscriptions.js";
 import { getProfileById, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
 
 const CheckoutSchema = z.object({ plan: z.enum(["month", "year"]) });
+
+const siteOf = (env: Env["Bindings"]) => (env.ENVIRONMENT === "production" ? "https://funsona.com" : "http://localhost:4321");
 
 function getErrorMessage(err: unknown) {
   if (err instanceof Error) return err.message;
@@ -78,9 +83,7 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
   if (profile.is_premium) return alreadySubscribed();
 
   const stripe = getStripe(c.env);
-  const baseUrl = c.env.ENVIRONMENT === "production"
-    ? "https://funsona.com"
-    : "http://localhost:4321";
+  const baseUrl = siteOf(c.env);
 
   try {
     const customer = await customerOf(c.env, stripe, profile);
@@ -93,7 +96,9 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       await stripe.checkout.sessions.expire(last.id);
     }
     for (const one of await customersOf(c.env, stripe, userId)) {
-      if ((await openSubscriptions(stripe, one)).length > 0) return alreadySubscribed();
+      const open = await openSubscriptions(stripe, one);
+      if (open.some(isRefused)) return c.json({ success: false, error: "O cartão da sua assinatura foi recusado. Troque o cartão em Configurações, e o Premium volta." }, 400);
+      if (open.length > 0) return alreadySubscribed();
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -156,6 +161,12 @@ stripeApp.post("/cancel", authMiddleware, requireAuth, async (c) => {
     await syncSubscription(c.env, stripe, found.id);
     return c.json({ success: true, data: null });
   }
+  // Nobody paid for the time that is running, so there is no end to wait for. Left open, Stripe would go on charging.
+  if (isRefused(found)) {
+    await cancelNow(stripe, found);
+    await syncSubscription(c.env, stripe, found.id);
+    return c.json({ success: true, data: null });
+  }
   const changed = await cancelAtPeriodEnd(stripe, found, true);
   await syncSubscription(c.env, stripe, found.id);
   return c.json({ success: true, data: subscriptionState(changed) });
@@ -169,6 +180,38 @@ stripeApp.post("/resume", authMiddleware, requireAuth, async (c) => {
   const changed = await cancelAtPeriodEnd(stripe, found, false);
   await syncSubscription(c.env, stripe, found.id);
   return c.json({ success: true, data: subscriptionState(changed) });
+});
+
+// Changing the card: a Stripe page that charges nothing and keeps the new card. Open with Premium off sale too.
+stripeApp.post("/card", authMiddleware, requireAuth, async (c) => {
+  const stripe = getStripe(c.env);
+  const found = await currentSubscription(c.env, stripe, currentUserId(c));
+  if (!found) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
+  const settings = `${siteOf(c.env)}/settings`;
+  const session = await stripe.checkout.sessions.create({
+    mode: "setup",
+    customer: typeof found.customer === "string" ? found.customer : found.customer.id,
+    payment_method_types: ["card"],
+    metadata: { subscription_id: found.id },
+    success_url: `${settings}?card={CHECKOUT_SESSION_ID}#assinatura`,
+    cancel_url: `${settings}#assinatura`,
+  });
+  return c.json({ success: true, data: { url: session.url } });
+});
+
+const CardSchema = z.object({ session: z.string().regex(/^cs_\w+$/) });
+/** The person is back from that page. The webhook does the same, for who closes the tab before. */
+stripeApp.post("/card/done", authMiddleware, requireAuth, async (c) => {
+  const parsed = CardSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const stripe = getStripe(c.env);
+  const session = await ifAtStripe(stripe.checkout.sessions.retrieve(parsed.data.session));
+  const found = await currentSubscription(c.env, stripe, currentUserId(c));
+  if (!found || session?.metadata?.subscription_id !== found.id) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
+
+  if (!(await useNewCard(stripe, session))) return c.json({ success: false, error: "O cartão não foi trocado. Tente de novo." }, 409);
+  await syncSubscription(c.env, stripe, found.id);
+  return c.json({ success: true, data: subscriptionState(await stripe.subscriptions.retrieve(found.id)) });
 });
 
 // Webhook handler
@@ -190,10 +233,9 @@ stripeApp.post("/webhook", async (c) => {
     return c.json({ success: false, error: `Webhook error: ${getErrorMessage(err)}` }, 400);
   }
 
-  const subscriptionId = subscriptionIdOf(event);
-  if (!subscriptionId) return c.json({ success: true });
-
   try {
+    const subscriptionId = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? await useNewCard(stripe, event.data.object) : null);
+    if (!subscriptionId) return c.json({ success: true });
     if (!(await syncSubscription(c.env, stripe, subscriptionId))) {
       console.warn("stripe webhook: no such subscription, or it is of no profile here", { eventType: event.type, eventId: event.id });
     }
