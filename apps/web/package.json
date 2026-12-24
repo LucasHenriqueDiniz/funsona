@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "deploy": "wrangler pages deploy ./dist",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "typecheck": "astro check && tsc --noEmit"
+    "typecheck": "astro check && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.0.0",
@@ -30,6 +31,7 @@
     "tailwindcss": "^4.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.20.0",
+    "vitest": "^5.1.2",
     "wrangler": "^3.95.0"
   }
 }

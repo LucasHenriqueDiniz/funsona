@@ -35,7 +35,7 @@ pnpm build
 pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 ```
 
-- Tests are vitest, in `apps/api` only. `useTestApi()` in `apps/api/src/test/api.ts` gives a test the whole
+- Tests are vitest, almost all in `apps/api`; `apps/web` has a few for its plain functions. `useTestApi()` in `apps/api/src/test/api.ts` gives a test the whole
   API over an empty local D1, with a signed-in user when it needs one.
 - `pnpm --filter` with no match exits 0, so a wrong package name looks like success.
 - **A push to `main` deploys both apps to production** (`docs/architecture/deploy.md`). There is no

@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
+import { NextPieceTile, OpenedPieces } from "@/components/player/Pieces";
 import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
 import { Place } from "./QuizPlay";
@@ -50,6 +51,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
 
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
+  const look = climb?.around.find(({ mine }) => mine)?.player ?? { handle: "", display_name: "Você" };
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
@@ -120,6 +122,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           : saved?.guest
             ? <RankClimb climb={saved.guest.climb} xpGained={saved.guest.xp} invite={<SaveWithAccount slug={quiz.slug} />} />
             : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
+        {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={look} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {quiz.ads_eligible && relatedLoaded && (
@@ -128,6 +131,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>
         )}
       </div>}
+      {!!saved?.pieces?.fresh.length && <OpenedPieces fresh={saved.pieces.fresh} look={look} />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { reportStripeKey } from "../lib/subscriptions.js";
 import { useTestApi, type TestUser } from "../test/api.js";
 import { fakeStripe, stripeEvent } from "../test/stripe.js";
 
@@ -167,8 +168,8 @@ test("the checkout stays closed while Premium is off sale", async () => {
   expect(stripe.writes).toEqual([]);
 });
 
-test("two tabs get the same checkout, at the same time or one after the other", async () => {
-  // Both tabs hear that there is no session yet before either of them creates one.
+/** Two tabs at the same time: both hear which session is the last before either of them creates one. */
+function twoTabs() {
   let heard = 0;
   let release = () => {};
   const both = new Promise<void>((resolve) => (release = resolve));
@@ -180,7 +181,10 @@ test("two tabs get the same checkout, at the same time or one after the other", 
     }
     return response;
   });
+}
 
+test("two tabs get the same checkout, at the same time or one after the other", async () => {
+  twoTabs();
   const [first, second] = await Promise.all([checkoutUrl(), checkoutUrl()]);
   expect(second).toBe(first);
   expect(await checkoutUrl()).toBe(first);
@@ -191,6 +195,7 @@ test("two tabs get the same checkout, at the same time or one after the other", 
 test("two tabs that ask for different plans at the same time do not open two payments", async () => {
   await checkoutUrl();
   stripe.sessions[0].status = "expired";
+  twoTabs();
   const answers = await Promise.all([checkout(ana, "month"), checkout(ana, "year")]);
   expect(answers.map(({ status }) => status).sort()).toEqual([200, 409]);
   expect(stripe.sessions.filter(({ status }) => status === "open")).toHaveLength(1);
@@ -433,4 +438,105 @@ test("when every try on the card failed the subscription ends, and buying again 
   await changed("updated");
   expect(stripe.subscriptions[0].status).toBe("canceled");
   expect((await checkout()).status).toBe(200);
+});
+
+/** On a page of Stripe that is not ours, which keeps the card on the customer. */
+function keepOnCustomer(card: string) {
+  stripe.wallet.push(card);
+  stripe.customers.push({ id: "cus_ana", email: null, card });
+}
+
+test.each(["customer.updated", "invoice.payment_failed"])("a card kept on the customer reaches the subscription with %s, and pays once", async (type) => {
+  await refused();
+  stripe.wallet.push("pm_old");
+  stripe.subscriptions[0].default_payment_method = "pm_old";
+  keepOnCustomer("pm_new");
+
+  const notice = () => receive(type, type === "customer.updated" ? { id: "cus_ana" } : { id: "in_2", subscription: "sub_1" });
+  expect(await notice()).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+  expect(await isPremium()).toBe(true);
+  expect(await notice()).toBe(200);
+  expect(stripe.writes.filter((write) => write.endsWith("/pay"))).toHaveLength(1);
+});
+
+test("when Stripe fails in the middle of a change of card, the notice that it repeats finishes it", async () => {
+  await refused();
+  stripe.wallet.push("pm_old");
+  stripe.subscriptions[0].default_payment_method = "pm_old";
+  keepOnCustomer("pm_new");
+  vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+    stripe.down = input.endsWith("/pay");
+    return stripe.fetch(input, init);
+  });
+  expect(await receive("customer.updated", { id: "cus_ana" })).toBe(500);
+
+  stripe.down = false;
+  vi.stubGlobal("fetch", stripe.fetch.bind(stripe));
+  expect(await receive("customer.updated", { id: "cus_ana" })).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+  expect(await isPremium()).toBe(true);
+});
+
+test("an older card of the customer does not replace the one chosen after it", async () => {
+  await refused();
+  keepOnCustomer("pm_older");
+  await changeCard();
+  await back(stripe.keepCard("pm_new").id);
+  expect(await receive("customer.updated", { id: "cus_ana" })).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+});
+
+test("a late notice about a card changed here does not replace the one changed at Stripe", async () => {
+  await refused();
+  await changeCard();
+  const session = { ...stripe.keepCard("pm_here") };
+  await back(session.id);
+  stripe.wallet.push("pm_at_stripe");
+  stripe.subscriptions[0].default_payment_method = "pm_at_stripe";
+  expect(await receive("checkout.session.completed", session)).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_at_stripe");
+});
+
+test.each(["unpaid", "past_due"])("a subscription of the other business that is %s is neither cancelled nor charged", async (status) => {
+  stripe.subscriptions.push({ id: "sub_other", customer: "cus_other", status, metadata: {}, default_payment_method: "pm_1" });
+  stripe.wallet.push("pm_1", "pm_2");
+  stripe.customers.push({ id: "cus_other", email: null, card: "pm_2" });
+  stripe.invoices.push({ id: "in_other", subscription: "sub_other", payment_intent: "pi_other", amount_paid: 0, status: "open" });
+  expect(await changed("updated", "sub_other")).toBe(200);
+  expect(await receive("customer.updated", { id: "cus_other" })).toBe(200);
+  stripe.sessions.push({ id: "cs_other", customer: "cus_other", status: "open", url: "" });
+  expect(await receive("checkout.session.completed", { ...stripe.keepCard("pm_3"), mode: "setup", metadata: { subscription_id: "sub_other" } })).toBe(200);
+  expect(stripe.writes).toEqual([]);
+  expect(stripe.subscriptions[0].status).toBe(status);
+});
+
+test("the page takes only cards, it and the card statement say FunSona, and the product is made only once", async () => {
+  await checkout(ana, "month");
+  await checkout(await api.createUser(), "year");
+  expect(stripe.products).toEqual([expect.objectContaining({ id: "funsona_premium", statement_descriptor: "FUNSONA" })]);
+  for (const { form } of stripe.sessions) {
+    expect(form).toMatchObject({
+      "line_items[0][price_data][product]": "funsona_premium",
+      "branding_settings[display_name]": "FunSona",
+      "payment_method_types[0]": "card",
+      "subscription_data[billing_mode][type]": "classic",
+    });
+  }
+
+  subscription("active");
+  await paid();
+  await changeCard();
+  expect(stripe.sessions[0].form).toMatchObject({ mode: "setup", "branding_settings[display_name]": "FunSona", "payment_method_types[0]": "card" });
+  expect(stripe.sessions[0].form).not.toHaveProperty("subscription_data[billing_mode][type]");
+});
+
+test("the log of the day says whether the key works, and shows none of it", async () => {
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  await reportStripeKey(api.env);
+  expect(log.mock.calls).toEqual([["stripe key", { live: false, account: "abcd" }]]);
+  stripe.down = true;
+  await reportStripeKey(api.env);
+  expect(error.mock.calls).toEqual([["stripe key refused", { type: "StripeAPIError" }]]);
 });

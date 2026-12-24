@@ -6,27 +6,15 @@ import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { coverPicture } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
-import { wearable, type Wearer } from "@funsona/shared";
+import { wearable, type OpenedPieces, type Wearer } from "@funsona/shared";
 
 const user = await getProfile(Astro);
 if (!user) return Astro.redirect("/login?redirect=/profile/customize");
 
-interface Achievement {
-  slug: string;
-  earned: boolean;
-  criteria_type: string;
-  criteria_value: number;
-  /** How much of it the person has. */
-  current?: number;
-}
-const [{ data: achievements }, { onSale }] = await Promise.all([apiFetchServer<Achievement[]>(Astro, "/users/me/achievements"), premiumNow(Astro, user)]);
-const goals = Object.fromEntries(
-  (achievements ?? []).filter(({ current }) => current !== undefined).map(({ slug, criteria_type, criteria_value, current }) => [slug, { have: Math.min(current!, criteria_value), need: criteria_value, of: criteria_type }])
-);
-const who: Wearer = {
-  is_premium: user.is_premium,
-  achievements: (achievements ?? []).filter(({ earned }) => earned).map(({ slug }) => slug),
-};
+const [{ data: pieces }, { onSale }] = await Promise.all([apiFetchServer<OpenedPieces>(Astro, "/users/me/pieces"), premiumNow(Astro, user)]);
+// With no answer, only what is everybody's is open.
+const { opened, fresh, counts } = pieces ?? { opened: [], fresh: [], counts: { quiz_count: 0, xp: user.xp || 0, streak: 0, quiz_created: 0, likes_received: 0 } };
+const who: Wearer = { is_premium: user.is_premium, opened };
 const { handle, display_name, avatar_url, level, is_premium, xp } = user;
 ---
 
@@ -40,7 +28,8 @@ const { handle, display_name, avatar_url, level, is_premium, xp } = user;
       image={user.banner_url}
       fallback={coverPicture(SCENES.village, 640)}
       who={who}
-      goals={goals}
+      fresh={fresh}
+      counts={counts}
       onSale={onSale}
       outfit={wearable(user.outfit, who)}
     />

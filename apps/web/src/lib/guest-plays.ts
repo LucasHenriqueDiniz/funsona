@@ -1,5 +1,6 @@
 import type { RankingClimb } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
+import type { PlayedPieces } from "@/lib/pieces";
 import { refreshRanking } from "@/lib/use-ranking";
 
 // The plays of somebody with no account, waiting for one. The API gives a ticket for each, and whoever signs in on this
@@ -40,6 +41,7 @@ export const keepTicket = (claim: string) => write([...read(), { claim, at: Date
 export interface Claimed {
   xp_gained: number;
   climb?: RankingClimb | null;
+  pieces?: PlayedPieces | null;
 }
 
 let claiming: Promise<Claimed | null> | null = null;

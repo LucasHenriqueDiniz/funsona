@@ -9,6 +9,7 @@ import {
   getUserAchievements,
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
+  openPieces,
 } from "../db/client.js";
 import { saveOutfit } from "../db/player.js";
 import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
@@ -243,15 +244,18 @@ usersApp.get("/me/achievements", authMiddleware, requireAuth, async (c) => {
   return c.json({ success: true, data });
 });
 
+// What the person has already opened by playing. Whatever was due and was not opened yet opens here.
+usersApp.get("/me/pieces", authMiddleware, requireAuth, async (c) => c.json({ success: true, data: await openPieces(c.env, currentUserId(c)) }));
+
 // What to wear in the slots that were sent. An item the person may not wear is refused, so nothing is kept that others would see.
 usersApp.put("/me/outfit", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
   const parsed = OutfitSchema.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
 
-  const [profile, achievements] = await Promise.all([getProfileById(c.env, userId), getUserAchievements(c.env, userId)]);
+  const [profile, { opened }] = await Promise.all([getProfileById(c.env, userId), openPieces(c.env, userId)]);
   const chosen = parsed.data;
-  const outfit = wearable(chosen, { is_premium: Boolean(profile?.is_premium), achievements: achievements.filter(({ earned }) => earned).map(({ slug }) => slug) });
+  const outfit = wearable(chosen, { is_premium: Boolean(profile?.is_premium), opened });
   if (COSMETIC_SLOTS.some((slot) => chosen[slot] && outfit[slot] !== chosen[slot])) return c.json({ success: false, error: "Você ainda não tem essa peça." }, 403);
 
   const limited = await writeLimit(c, "outfit");

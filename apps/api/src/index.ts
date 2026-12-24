@@ -16,6 +16,7 @@ import { moderationApp } from "./routes/moderation.js";
 import { clerkWebhookApp } from "./routes/webhooks/clerk.js";
 import { mediaApp } from "./routes/media.js";
 import { deleteExpired } from "./lib/retention.js";
+import { reportStripeKey } from "./lib/subscriptions.js";
 import { deleteUnusedPictures } from "./lib/user-pictures.js";
 import { isAllowedOrigin } from "./lib/origins.js";
 import { secret } from "./lib/env.js";
@@ -151,5 +152,6 @@ export default {
   scheduled: (_event, env, ctx) => {
     ctx.waitUntil(deleteExpired(env));
     ctx.waitUntil(deleteUnusedPictures(env));
+    ctx.waitUntil(reportStripeKey(env));
   },
 } satisfies ExportedHandler<Env["Bindings"]>;
