@@ -1,6 +1,6 @@
-import { calculateLevel, dayInBrazil, rankingStart, type Outfit, type PlayerLook } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, rankingStart, SEED_AUTHOR_ID, type Outfit, type PlayerLook } from "@funsona/shared";
 import type { Env } from "../index.js";
-import { getDb, openPieces, SEED_AUTHOR_ID } from "../db/client.js";
+import { getDb, openPieces } from "../db/client.js";
 import { CONVERSATION, EXAMPLE_CONTENT, MESSAGE, REPORTS } from "./words.js";
 import { GAMES, TALLIES } from "./games.js";
 import { CROWD } from "./people.js";
