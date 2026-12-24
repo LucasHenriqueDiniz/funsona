@@ -42,7 +42,7 @@ function gives({ type, content }: Counted, result: string): boolean {
   const [right, total] = result.split("/");
   return hasScore(type) && result === `${Number(right)}/${Number(total)}` && Number(total) === partsOf(type, content) && Number(right) <= Number(total);
 }
-const keyOf = ({ key, title }: { key?: string; title?: string }) => key ?? title ?? "";
+const keyOf = ({ key, title }: { key?: string | null; title?: string | null }) => key ?? title ?? "";
 
 /** The results that came out, with how many times. A score out of another number of questions is from before the author
  *  changed the quiz. */

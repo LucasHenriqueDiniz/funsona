@@ -10,6 +10,7 @@ import {
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
 } from "../db/client.js";
+import { saveOutfit } from "../db/player.js";
 import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
 import { streakOn } from "../domain/streak.js";
 import { clerkClient, ifUserExists } from "../lib/clerk.js";
