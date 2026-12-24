@@ -3,8 +3,8 @@ export type Step = {
   todo: string;
   /** In the order in which they are typed. */
   cards: string[];
-  /** The page of Stripe. */
-  url: string;
+  /** The page of Stripe. Without it, the person gets there by themselves. */
+  url?: string;
   /** Whether the person got to the end of it. Asked over and over. */
   done: () => Promise<boolean>;
   /** What has to be true after that. Throws when it is not. */
@@ -40,7 +40,7 @@ ${steps
   <h2>${i + 1}. ${title}</h2>
   <p>${todo}</p>
   ${cards.map((card) => `<button type="button" data-card="${card}">Copiar ${card}</button>`).join("")}
-  <a href="${url}" target="_blank" rel="noopener">Abrir a página</a>
+  ${url ? `<a href="${url}" target="_blank" rel="noopener">Abrir a página</a>` : ""}
   <div><output></output></div>
 </li>`
   )

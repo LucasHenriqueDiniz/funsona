@@ -10,6 +10,9 @@ const at = usePremiumAtStripe();
 /** Where the API sends somebody who comes back from Stripe, outside production. */
 const PORT = 4321;
 
+/** Stripe only writes to somebody of its account in test mode, so this one is of the owner. */
+const EMAIL = process.env.STRIPE_TEST_EMAIL?.trim() ?? "";
+
 const chargesOf = async (customer: string) => (await at.stripe.charges.list({ customer, limit: 100 })).data.reverse();
 
 /** Buys on Stripe's page. Premium must not come before the payment is done. */
@@ -42,13 +45,13 @@ const paidAgain = async (user: TestUser) => (await at.isPremium(user)) && !(awai
 /** The pages of Stripe, which are made to refuse a robot: a person fills them in, with the cards of the test mode, and this checks what
  *  each one did. It serves the list of steps, and gives Stripe an address to come back to. */
 test("the pages of Stripe, filled in by a person", async () => {
-  const [month, year, bank, [good, confirm, invoice]] = await Promise.all([
+  expect(EMAIL, "STRIPE_TEST_EMAIL").toContain("@");
+  const [month, year, bank, [good, confirm, mailed]] = await Promise.all([
     purchase("month", 0),
     purchase("year"),
     purchase("month"),
-    Promise.all([at.refused(), at.refused(), at.refused()]),
+    Promise.all([at.refused(), at.refused(), at.refused(EMAIL)]),
   ]);
-  const { data: [open] } = await at.stripe.invoices.list({ subscription: invoice.subscription, status: "open" });
 
   const steps: Step[] = [
     {
@@ -111,11 +114,20 @@ test("the pages of Stripe, filled in by a person", async () => {
       done: () => paidAgain(confirm.user),
     },
     {
-      title: "Pagar pela página que vai no e-mail da Stripe",
-      todo: "É a conta que ficou aberta quando o cartão foi recusado. Pague com um cartão novo.",
+      title: "Trocar o cartão pelo e-mail da Stripe",
+      todo: `A Stripe mandou um e-mail de pagamento recusado para ${EMAIL}. Abra o e-mail, aperte o botão dele e troque o cartão na página que abrir. Se o e-mail não chegar, pule este.`,
       cards: ["4242 4242 4242 4242"],
-      url: open.hosted_invoice_url!,
-      done: () => paidAgain(invoice.user),
+      done: () => paidAgain(mailed.user),
+      async check() {
+        const { default_payment_method: own } = await at.stripe.subscriptions.retrieve(mailed.subscription);
+        const customer = await at.stripe.customers.retrieve(mailed.customer);
+        const theirs = customer.deleted ? null : customer.invoice_settings.default_payment_method;
+        console.log(`The page of the e-mail kept the card ${theirs && theirs === own ? "on the customer" : "on the subscription"}`);
+        const paid = (await chargesOf(mailed.customer)).filter(({ status }) => status === "succeeded");
+        expect(paid, "the first month and the renewal, once each").toHaveLength(2);
+        await at.pass(mailed.clock, 32 * DAY);
+        expect(await at.isPremium(mailed.user), "Premium after the next renewal").toBe(true);
+      },
     },
   ];
 

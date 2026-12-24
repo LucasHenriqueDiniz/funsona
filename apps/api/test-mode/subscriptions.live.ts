@@ -35,6 +35,16 @@ test("a refused renewal stops Premium, another refused card changes nothing, and
   expect(await at.isPremium(who.user)).toBe(true);
 });
 
+test("a card that a page of Stripe keeps on the customer reaches the subscription, and pays once", async () => {
+  const { user, customer } = await at.refused();
+  await at.stripe.customers.update(customer, { invoice_settings: { default_payment_method: await at.keep(customer, "pm_card_visa") } });
+  await at.deliver();
+  expect(await at.isPremium(user)).toBe(true);
+  // What the subscription cost at first, and the renewal.
+  const { data: charges } = await at.stripe.charges.list({ customer, limit: 100 });
+  expect(charges.filter(({ status }) => status === "succeeded")).toHaveLength(2);
+});
+
 test("a new card whose bank wants a confirmation gives the page to confirm", async () => {
   const who = await at.refused();
   const used = await at.changeCard(who, "pm_card_authenticationRequired");

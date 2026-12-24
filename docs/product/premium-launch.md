@@ -113,7 +113,7 @@ takes cards, so Pix needs a change in the code (`openPage` in `apps/api/src/lib/
 ## The test, in test mode
 
 ```bash
-STRIPE_TEST_KEY=sk_test_… pnpm --filter @funsona/api test:stripe
+STRIPE_TEST_KEY=sk_test_… STRIPE_TEST_EMAIL=… pnpm --filter @funsona/api test:stripe
 ```
 
 The API runs over an empty local database and talks to Stripe with a test key, so nothing here reaches production or charges
@@ -123,7 +123,9 @@ anybody. `apps/api/test-mode/` has two halves, and `test:stripe pages` or `test:
   [test clocks](https://docs.stripe.com/billing/testing/test-clocks) forward to see renewals.
 - **pages** needs the owner for about six minutes, at the computer where it runs. Stripe's pages are
   [made to refuse a robot](https://docs.stripe.com/automated-testing), so it prints `READY` and serves a list at
-  `http://localhost:4321` with the six pages to open, the card to use in each, and whether it worked.
+  `http://localhost:4321` with the six pages to open, the card to use in each, and whether it worked. The last one comes by e-mail:
+  [in test mode](https://docs.stripe.com/billing/revenue-recovery/customer-emails#test-your-configuration) Stripe only writes to the
+  confirmed address of somebody of the account, so `STRIPE_TEST_EMAIL` is the owner's.
 
 No notice of Stripe reaches a local machine: the test reads the events, signs them and posts them to the webhook. So this does not
 prove the secret of the production webhook (the owner's 5), and the real purchase does. Stripe sends no receipt by e-mail in test
@@ -136,7 +138,8 @@ mode either.
 | buy with a bank confirmation, `…3220` | pages | Premium only after the confirmation. Then the account is deleted, and the subscription with it |
 | change a refused card | pages | Stripe's page keeps the card, what was refused is charged on it, and Premium comes back |
 | the new card asks for a confirmation, `…3184` | pages | the API gives the page to confirm, and Premium comes back after it |
-| pay on the page that Stripe's e-mail opens | pages | Premium comes back with nobody opening the site |
+| change the card by the e-mail of Stripe | pages | Premium comes back with nobody opening the site, the renewal is paid once, and the next one too. It prints where that page keeps the card |
+| a card that a page of Stripe keeps on the customer | subscriptions | it reaches the subscription, and the renewal is paid once |
 | renewal | subscriptions | Premium goes on, with a new date |
 | card refused in the renewal | subscriptions | Premium stops. Buying again is refused, another refused card changes nothing, a good one brings Premium back and pays the next month |
 | cancel with the card refused | subscriptions | it ends at once, and nothing is charged later |

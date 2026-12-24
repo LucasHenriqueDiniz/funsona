@@ -4,7 +4,7 @@ import { PLANS, type Plan, type SubscriptionState } from "@funsona/shared";
 import { getStripe, useNewCard } from "../src/lib/subscriptions.js";
 import { useTestApi, type TestUser } from "../src/test/api.js";
 
-/** The events that the endpoint of production sends. */
+/** The events that the endpoint of production sends, and `customer.updated`, which is still to be turned on there. */
 const EVENTS = [
   "checkout.session.completed",
   "customer.subscription.created",
@@ -12,6 +12,7 @@ const EVENTS = [
   "customer.subscription.deleted",
   "invoice.paid",
   "invoice.payment_failed",
+  "customer.updated",
 ];
 
 export const DAY = 86_400;
@@ -66,14 +67,14 @@ export function usePremiumAtStripe() {
     },
 
     /** Somebody signed in, already known to Stripe. With `daysAgo`, on a clock that starts then. */
-    async person(daysAgo?: number) {
+    async person(daysAgo?: number, email?: string) {
       const user = await api.createUser();
       let clock: string | undefined;
       if (daysAgo !== undefined) {
         clock = (await stripe.testHelpers.testClocks.create({ frozen_time: now() - daysAgo * DAY, name: run })).id;
         clocks.push(clock);
       }
-      const email = `${user.id.slice(0, 8)}@example.com`;
+      email ??= `${user.id.slice(0, 8)}@example.com`;
       const customer = (await stripe.customers.create({ email, test_clock: clock, metadata: { user_id: user.id, run } })).id;
       await api.env.DB.prepare("UPDATE profiles SET email = ?, stripe_customer_id = ? WHERE id = ?").bind(email, customer, user.id).run();
       people.set(customer, user);
@@ -84,8 +85,8 @@ export function usePremiumAtStripe() {
     keep: async (customer: string, card: string) => (await stripe.paymentMethods.attach(card, { customer })).id,
 
     /** Somebody who pays since `daysAgo`, as the checkout leaves them: the card is on the subscription. */
-    async subscriber({ daysAgo = 0, plan = "month" }: { daysAgo?: number; plan?: Plan } = {}): Promise<Subscriber> {
-      const { user, customer, clock } = await self.person(daysAgo);
+    async subscriber({ daysAgo = 0, plan = "month", email }: { daysAgo?: number; plan?: Plan; email?: string } = {}): Promise<Subscriber> {
+      const { user, customer, clock } = await self.person(daysAgo, email);
       const subscription = await stripe.subscriptions.create({
         customer,
         default_payment_method: await self.keep(customer, "pm_card_visa"),
@@ -98,8 +99,8 @@ export function usePremiumAtStripe() {
     },
 
     /** Somebody whose renewal was refused. */
-    async refused(): Promise<Subscriber> {
-      const who = await self.subscriber();
+    async refused(email?: string): Promise<Subscriber> {
+      const who = await self.subscriber({ email });
       await stripe.subscriptions.update(who.subscription, { default_payment_method: await self.keep(who.customer, "pm_card_chargeCustomerFail") });
       await self.pass(who.clock, MONTH);
       expect(await self.isPremium(who.user), "a refused renewal takes Premium away").toBe(false);
@@ -109,13 +110,8 @@ export function usePremiumAtStripe() {
 
     /** What the API does when somebody comes back from the page that changes the card, without the page. */
     async changeCard({ customer, subscription }: Subscriber, card: string) {
-      const session = {
-        mode: "setup",
-        status: "complete",
-        created: now(),
-        setup_intent: { payment_method: await self.keep(customer, card) },
-        metadata: { subscription_id: subscription },
-      } as unknown as Stripe.Checkout.Session;
+      const intent = await stripe.setupIntents.create({ customer, payment_method: await self.keep(customer, card), payment_method_types: ["card"] });
+      const session = { mode: "setup", status: "complete", setup_intent: intent.id, metadata: { subscription_id: subscription } } as unknown as Stripe.Checkout.Session;
       const used = await useNewCard(stripe, session);
       await self.deliver();
       return used;
@@ -141,7 +137,7 @@ export function usePremiumAtStripe() {
       await new Promise((resolve) => setTimeout(resolve, 2500));
       const events = await stripe.events.list({ types: EVENTS, limit: 100 }).autoPagingToArray({ limit: 300 });
       for (const event of events.reverse()) {
-        const { customer } = event.data.object as { customer?: string };
+        const { id, customer = id } = event.data.object as { id?: string; customer?: string };
         if (seen.has(event.id) || !customer || !people.has(customer)) continue;
         seen.add(event.id);
         const body = JSON.stringify(event);
