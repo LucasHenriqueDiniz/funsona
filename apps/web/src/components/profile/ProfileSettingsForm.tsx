@@ -5,6 +5,7 @@ import Icon from "@/components/ui/Icon";
 import { apiFetch, apiFetchRaw } from "@/lib/auth-fetch";
 import { coverHue, coverPicture } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { PICTURE_TYPES, shrinkPicture } from "@/lib/shrink-picture";
 
 type ErrorWithMessage = { message?: string };
 
@@ -15,32 +16,13 @@ type Props = {
   initialBannerUrl: string;
 };
 
-const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-const MAX_MB = 5;
-
-function getExt(file: File) {
-  const byName = file.name.split(".").pop()?.toLowerCase();
-  if (byName) return byName;
-  if (file.type === "image/png") return "png";
-  if (file.type === "image/webp") return "webp";
-  if (file.type === "image/avif") return "avif";
-  return "jpg";
-}
+/** The longest side that each one is shown with, on a sharp screen. */
+const LONGEST = { avatar: 512, banner: 1600 };
 
 async function uploadProfileMedia(folder: "avatar" | "banner", file: File) {
-  if (!ACCEPTED_TYPES.includes(file.type)) {
-    throw new Error("Formato não suportado. Use JPEG, PNG, WebP ou AVIF.");
-  }
-
-  if (file.size > MAX_MB * 1024 * 1024) {
-    throw new Error(`Arquivo muito grande. Máximo ${MAX_MB}MB.`);
-  }
-
-  const ext = getExt(file);
-  const renamed = new File([file], `${folder}.${ext}`, { type: file.type });
   const form = new FormData();
   form.append("kind", folder);
-  form.append("file", renamed);
+  form.append("file", await shrinkPicture(file, LONGEST[folder]));
 
   // apiFetchRaw, not apiFetch: FormData has to set its own multipart boundary,
   // so no Content-Type of ours may be attached.
@@ -169,9 +151,9 @@ export default function ProfileSettingsForm({
             <Icon name="image" />{uploadingBanner ? "Enviando..." : "Trocar banner"}
           </button>
         </div>
-        <p className="field-hint">JPEG/PNG/WebP/AVIF, até 5MB</p>
-        <input ref={avatarInputRef} type="file" accept={ACCEPTED_TYPES.join(",")} aria-label="Avatar" className="hidden" onChange={(e) => onPickAvatar(e.target.files?.[0])} />
-        <input ref={bannerInputRef} type="file" accept={ACCEPTED_TYPES.join(",")} aria-label="Banner" className="hidden" onChange={(e) => onPickBanner(e.target.files?.[0])} />
+        <p className="field-hint">JPEG, PNG, WebP ou AVIF, até 25 MB</p>
+        <input ref={avatarInputRef} type="file" accept={PICTURE_TYPES.join(",")} aria-label="Avatar" className="hidden" onChange={(e) => onPickAvatar(e.target.files?.[0])} />
+        <input ref={bannerInputRef} type="file" accept={PICTURE_TYPES.join(",")} aria-label="Banner" className="hidden" onChange={(e) => onPickBanner(e.target.files?.[0])} />
       </div>
 
       <Field label="Nome público" value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={100} required />

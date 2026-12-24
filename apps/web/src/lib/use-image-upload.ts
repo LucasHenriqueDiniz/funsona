@@ -1,15 +1,15 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { apiFetchRaw } from "@/lib/auth-fetch";
+import { PICTURE_TYPES, shrinkPicture } from "@/lib/shrink-picture";
 
-export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-const MAX_SIZE_MB = 5;
+export const IMAGE_TYPES = PICTURE_TYPES;
+/** A cover fills the screen of a computer. */
+const LONGEST = 1600;
 
 /** Sends one picture and answers its address. The error is in the words the person reads. */
 export async function uploadImage(file: File): Promise<string> {
-  if (!IMAGE_TYPES.includes(file.type)) throw new Error("Formato não suportado. Aceitos: JPEG, PNG, WebP, AVIF");
-  if (file.size > MAX_SIZE_MB * 1024 * 1024) throw new Error(`Arquivo muito grande. Máximo: ${MAX_SIZE_MB}MB`);
   const body = new FormData();
-  body.append("file", file);
+  body.append("file", await shrinkPicture(file, LONGEST));
   // apiFetchRaw so FormData keeps its own multipart boundary.
   const answer = await apiFetchRaw("/media/quiz-images/upload", { method: "POST", auth: "required", body });
   if (!answer) throw new Error("Sua sessão expirou. Entre novamente.");
