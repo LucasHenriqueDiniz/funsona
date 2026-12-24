@@ -127,11 +127,8 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   }, [quiz, questions, rehearsal, alreadySaved]);
 
   useLayoutEffect(() => {
-    // The page opens where the browser puts it.
-    if (!opened.current) {
-      opened.current = true;
-      return;
-    }
+    const opening = !opened.current;
+    opened.current = true;
     if (returning.current) {
       returning.current = false;
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
@@ -139,11 +136,20 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
     }
     const card = cardRef.current;
     if (!card) return;
-    const { top, bottom } = card.getBoundingClientRect();
+    const { top, height } = card.getBoundingClientRect();
     const header = parseFloat(getComputedStyle(card).scrollMarginTop);
-    if (top < header || bottom > window.innerHeight) card.scrollIntoView({ behavior: "instant" });
-    titleRef.current?.focus({ preventScroll: true });
+    // The answers do not move from one question to the next, so the page does not either, while the question and all of them
+    // can be seen. On a short screen it opens already there.
+    const end = [...card.querySelectorAll("[data-option]")].at(-1) ?? card;
+    const cut = top < header || end.getBoundingClientRect().bottom > window.innerHeight;
+    if (cut && (!opening || (window.scrollY === 0 && height <= window.innerHeight - header))) card.scrollIntoView({ behavior: "instant" });
+    if (!opening) titleRef.current?.focus({ preventScroll: true });
   }, [current, result, revealing]);
+
+  // The button of the result may be under the edge of a short screen.
+  useEffect(() => {
+    if (isLast && picked && !result) cardRef.current?.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [isLast, picked, result]);
 
   function finish() {
     if (!picked) return;
