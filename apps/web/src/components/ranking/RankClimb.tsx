@@ -13,6 +13,9 @@ const LOOK_MS = 700;
 /** From the first row passed to the last one, however many they are. */
 const CLIMB_MS = 2600;
 const MOST_PER_ROW_MS = 620;
+/** The header of the site and some air under it: what a screen has besides the list. */
+const TAKEN_PX = 90;
+const FEWEST_ROWS = 4;
 
 interface RankClimbProps {
   climb: RankingClimb;
@@ -24,14 +27,27 @@ interface RankClimbProps {
 /** What a play did in the ranking. The person starts where they were, their XP counts up, and with it they pass one row
  *  after the other. */
 export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
-  const { from, to, around, window: span } = climb;
-  const at = around.findIndex((entry) => entry.mine);
-  const passed = around.length - 1 - at;
+  const { from, to, window: span } = climb;
+  const at = climb.around.findIndex((entry) => entry.mine);
+  const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLOListElement>(null);
+  // As many rows as the screen can show at once: the person climbs from the bottom of it, and has to be in sight.
+  const [most, setMost] = useState(climb.around.length);
+  const around = climb.around.slice(0, Math.max(most, at + 1));
+  const passed = around.length - 1 - at;
   // How much of the way is behind, from 0 to 1. The page comes with the end of it, for who sees no motion.
   const [way, setWay] = useState(1);
   const [moving, setMoving] = useState(false);
   const frame = useRef(0);
+
+  useLayoutEffect(() => {
+    if (!root.current || !list.current) return;
+    const [box, rows] = [root.current.getBoundingClientRect(), list.current.getBoundingClientRect()];
+    // Beside the text, the list has the whole height; under it, what is left.
+    const text = rows.left > box.left + 1 ? 0 : rows.top - box.top;
+    const row = rows.height / list.current.children.length;
+    setMost(Math.max(FEWEST_ROWS, Math.floor((window.innerHeight - TAKEN_PX - text) / row)));
+  }, [climb]);
 
   const start = useCallback(() => {
     cancelAnimationFrame(frame.current);
@@ -49,7 +65,7 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
     });
   }, [passed]);
 
-  // It climbs when the whole list can be seen, or as much of it as fits.
+  // It climbs when most of the list can be seen.
   useLayoutEffect(() => {
     const element = list.current;
     if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -58,7 +74,7 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
       if (!entry.isIntersecting) return;
       seen.disconnect();
       start();
-    }, { threshold: Math.min(0.85, (window.innerHeight * 0.7) / element.offsetHeight) });
+    }, { threshold: Math.min(0.75, (window.innerHeight * 0.5) / element.offsetHeight) });
     seen.observe(element);
     return () => {
       seen.disconnect();
@@ -68,7 +84,7 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
 
   // Back from the sign-up: the address asks for this place, and it only exists now.
   useEffect(() => {
-    if (window.location.hash === `#${CLIMB_ID}`) document.getElementById(CLIMB_ID)?.scrollIntoView({ block: "center", behavior: "instant" });
+    if (window.location.hash === `#${CLIMB_ID}`) root.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, []);
 
   if (at < 0) return null;
@@ -77,13 +93,13 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
   const behind = Math.floor(way * passed + 0.0001);
   const xp = Math.round(me.xp - xpGained * (1 - way));
   // Between the rows drawn there may be more places than rows. Who had no XP comes in under the last one.
-  const last = from ?? to + passed;
+  const last = from ?? to + climb.around.length - 1 - at;
   const rank = Math.round(last - (last - to) * way);
   const done = way === 1 && !moving;
   const heading = invite ? `Você entraria em ${to}º` : from === null ? `Você entrou em ${to}º` : from > to ? `Você subiu ${places(from - to)}` : `Você segue em ${to}º`;
 
   return (
-    <section aria-labelledby={CLIMB_ID} className="climb" data-done={done ? "" : undefined}>
+    <section ref={root} aria-labelledby={CLIMB_ID} className="climb scroll-mt-20" data-done={done ? "" : undefined}>
       <div className="relative">
         <p className="climb-xp" aria-hidden="true"><Icon name="star" className="h-6 w-6" />+{Math.round(xpGained * way)} XP</p>
         {!done && <p className="climb-place title" aria-hidden="true">{rank}º</p>}
