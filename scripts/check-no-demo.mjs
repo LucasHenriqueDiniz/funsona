@@ -16,11 +16,11 @@ try {
   // The same bundle that `wrangler deploy` sends, without sending it.
   execFileSync("pnpm", ["--filter", "@funsona/api", "exec", "wrangler", "deploy", "--dry-run", "--outdir", api], { stdio: ["ignore", "ignore", "inherit"] });
   for (const [name, folder] of [["API", api], ["site", "apps/web/dist"]]) {
-    const built = existsSync(folder) ? readdirSync(folder, { recursive: true }).filter((file) => /\.(m?js|html)$/.test(file)) : [];
+    const built = existsSync(folder) ? readdirSync(folder, { recursive: true, withFileTypes: true }).filter((file) => file.isFile() && /\.(m?js|html)$/.test(file.name)) : [];
     if (!built.length) throw new Error(`The ${name} is not built: ${folder} has no code.`);
     for (const file of built) {
-      const sign = readFileSync(join(folder, file), "utf8").match(SIGNS);
-      if (sign) found.push(`${name}: ${file} has ${sign[0]}`);
+      const sign = readFileSync(join(file.parentPath, file.name), "utf8").match(SIGNS);
+      if (sign) found.push(`${name}: ${file.name} has ${sign[0]}`);
     }
     console.log(`${name}: ${built.length} files read`);
   }

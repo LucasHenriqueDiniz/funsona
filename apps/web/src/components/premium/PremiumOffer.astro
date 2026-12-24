@@ -126,7 +126,7 @@ const questions = [
         {["Ajuda o FunSona a continuar no ar, de graça para todo mundo.", "Cancele quando quiser, em Configurações. Você continua Premium até o fim do que já pagou.", "XP e ranking iguais para todo mundo."].map((line) => <li class="flex gap-3"><Icon name="check" className="mt-0.5 h-6 w-6 shrink-0" />{line}</li>)}
       </ul>
     </div>
-    <PremiumCheckout client:visible signedIn={Boolean(user)} />
+    <PremiumCheckout client:idle signedIn={Boolean(user)} />
   </div>
 </section>
 
