@@ -93,7 +93,7 @@ The agent does not know the answers, and none of them is a guess to make.
 | 1 | ~~A way to change the card~~ Done on 2026-12-24, with a [checkout that only keeps the card](https://docs.stripe.com/payments/checkout/subscriptions/update-payment-details). Not with Stripe's customer portal: the portal changes the card of the customer, and [the refused charge is tried on the one of the subscription](https://docs.stripe.com/billing/revenue-recovery/smart-retries) | |
 | 2 | The seller's name, document and address on the Premium page, the terms and the footer | after the owner's 11 |
 | 3 | Put the webhook secret in the Worker: `wrangler secret put STRIPE_WEBHOOK_SECRET` | after the owner's 5 |
-| 4 | The whole purchase in test mode, with the table below | it needs a test key of the account, by the private card |
+| 4 | The whole purchase in test mode, with `test:stripe` below. Written, not run yet | it needs a test key of the account, by the private card, and the owner for six minutes |
 | 5 | The day: `PREMIUM_SALES = "on"` in a PR of its own, merged with the owner's yes | after everything |
 | 6 | Follow the first purchase and the first renewal in the logs | after 5 |
 
@@ -112,29 +112,39 @@ takes cards, so Pix needs a change in the code (`openPage` in `apps/api/src/lib/
 
 ## The test, in test mode
 
-On a copy of the API with test keys and a database of its own, never on production. Stripe sends no receipt by e-mail
-in test mode: those are seen in the real purchase.
+```bash
+STRIPE_TEST_KEY=sk_test_… pnpm --filter @funsona/api test:stripe
+```
 
-| | how | what has to happen |
+The API runs over an empty local database and talks to Stripe with a test key, so nothing here reaches production or charges
+anybody. `apps/api/test-mode/` has two halves, and `test:stripe pages` or `test:stripe subscriptions` runs one of them.
+
+- **subscriptions** needs nobody, and takes some minutes. It moves
+  [test clocks](https://docs.stripe.com/billing/testing/test-clocks) forward to see renewals.
+- **pages** needs the owner for about six minutes, at the computer where it runs. Stripe's pages are
+  [made to refuse a robot](https://docs.stripe.com/automated-testing), so it prints `READY` and serves a list at
+  `http://localhost:4321` with the six pages to open, the card to use in each, and whether it worked.
+
+No notice of Stripe reaches a local machine: the test reads the events, signs them and posts them to the webhook. So this does not
+prove the secret of the production webhook (the owner's 5), and the real purchase does. Stripe sends no receipt by e-mail in test
+mode either.
+
+| | half | what has to happen |
 |---|---|---|
-| buy by month and by year | card `4242 4242 4242 4242` | the page says FunSona. Premium at once, the pieces open, the right price and date in Settings |
-| the name on the statement | the payment of that purchase, in the dashboard | its statement descriptor is `FUNSONA` |
-| card refused in the renewal, fixed by Stripe's e-mail | the row below, but with the link of the e-mail. The customer needs the confirmed address of somebody of the account | Premium comes back with nobody opening the site |
-| buy with a bank confirmation | `4000 0000 0000 3220` | Premium only after the confirmation |
-| card refused in the purchase | `4000 0000 0000 0002` | no Premium, and buying again works |
-| two tabs, one on each plan | both at the same time | one payment opens, the other says why not |
-| renewal | a customer on a [test clock](https://docs.stripe.com/billing/testing/test-clocks), one month ahead | Premium goes on, with a new date |
-| card refused in the renewal | buy with `4242…`, *Trocar cartão* to `4000 0000 0000 0341`, move the clock | Premium stops, Settings says why, and a new card brings it back |
-| the new card asks for a confirmation | *Trocar cartão* to `4000 0027 6000 3184`, which the bank confirms in every charge | Settings opens Stripe's page to confirm, and Premium comes back after it |
-| the new card is refused too | the same, with `4000 0000 0000 0341` again | Settings says so, and Premium stays off |
-| cancel with the card refused | in Settings | the subscription ends at once, and the refused charge is not tried again |
-| cancel | in Settings, then move the clock to the end | Premium until the day, then gone. What was equipped comes back on a new purchase |
-| refund within 7 days | in Settings | the whole value back, Premium ends at once |
-| ask for a refund on day 8 | move the clock | refused, and nothing is cancelled |
-| delete the account while paying | in Settings | the subscription is cancelled too |
-
-The guides on test clocks do not say whether the checkout page accepts a customer that is on one. If it does not, the
-subscription of those rows is created by the API, with the same metadata.
+| buy by month, card `4242…` | pages | the page says FunSona, the statement descriptor is `FUNSONA`, Premium at once, the right price and date, and a renewal a month later |
+| buy by year, refused (`…0002`) and then paid | pages | no Premium at the refusal, and the second card works on the same page. Then a refund of the whole value |
+| buy with a bank confirmation, `…3220` | pages | Premium only after the confirmation. Then the account is deleted, and the subscription with it |
+| change a refused card | pages | Stripe's page keeps the card, what was refused is charged on it, and Premium comes back |
+| the new card asks for a confirmation, `…3184` | pages | the API gives the page to confirm, and Premium comes back after it |
+| pay on the page that Stripe's e-mail opens | pages | Premium comes back with nobody opening the site |
+| renewal | subscriptions | Premium goes on, with a new date |
+| card refused in the renewal | subscriptions | Premium stops. Buying again is refused, another refused card changes nothing, a good one brings Premium back and pays the next month |
+| cancel with the card refused | subscriptions | it ends at once, and nothing is charged later |
+| nobody changes the refused card | subscriptions | it ends when the tries run out (the owner's 9), and buying again works |
+| cancel | subscriptions | Premium until the day, then gone. What was equipped comes back on a new purchase |
+| refund within 7 days, and on day 8 | subscriptions | the whole value back and Premium off; on day 8 it is denied and nothing is cancelled |
+| delete the account while paying | subscriptions | the subscription is cancelled too |
+| two tabs, one on each plan | subscriptions | one payment stays open |
 
 ## The real purchase, on the day
 

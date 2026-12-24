@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:stripe": "vitest run --config test-mode/vitest.config.ts",
     "lint": "eslint src"
   },
   "dependencies": {
