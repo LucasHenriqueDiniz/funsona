@@ -154,13 +154,13 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   )}
 </head>
 <body data-scene={scene ? "" : undefined} class="tinted flex min-h-screen flex-col bg-[var(--ground)] text-[var(--color-text-primary)]">
-  {!hideNav && <Navbar transition:persist />}
+  {!hideNav && <Navbar />}
 
   <main class:list={["flex-1", !scene && !hideNav && "pt-16"]}>
     <slot />
   </main>
 
-  {!hideFooter && <Footer transition:persist />}
+  {!hideFooter && <Footer />}
 
   <script>
     import "@/lib/folds";

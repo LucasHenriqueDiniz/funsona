@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { money, PLANS, REFUND_DAYS, type Plan } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 
@@ -9,6 +9,12 @@ const price = (cents: number) => money(cents).replace(/,00$/, "");
 export default function PremiumCheckout({ signedIn }: { signedIn: boolean }) {
   const [leaving, setLeaving] = useState<Plan | null>(null);
   const [error, setError] = useState("");
+  // Back from Stripe with the browser's own button, the page may return as it was left.
+  useEffect(() => {
+    const back = (event: PageTransitionEvent) => event.persisted && setLeaving(null);
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
 
   async function buy(plan: Plan) {
     if (!signedIn) {

@@ -7,7 +7,7 @@ import { hasShareSheet, openShareSheet, whatsappLink, type SharedResult } from "
 export default function ShareResult({ text, url, makeImage }: Pick<SharedResult, "text" | "url"> & { makeImage: () => Promise<File | null> }) {
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string>();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"yes" | "refused" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   // Drawn before anybody asks: a share sheet only opens straight from the tap, with the picture already there.
@@ -40,9 +40,14 @@ export default function ShareResult({ text, url, makeImage }: Pick<SharedResult,
   }
 
   async function copy() {
-    await navigator.clipboard.writeText(`${text}\n${url}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setCopied("yes");
+      setTimeout(() => setCopied(null), 2500);
+    } catch {
+      // The browser inside another app may not let a page copy.
+      setCopied("refused");
+    }
   }
 
   return (
@@ -59,10 +64,13 @@ export default function ShareResult({ text, url, makeImage }: Pick<SharedResult,
           <div className="mt-5 grid gap-2">
             <a href={whatsappLink({ text, url })} target="_blank" rel="noopener noreferrer" className="btn btn-play"><Icon name="whatsapp" className="h-6 w-6" />Mandar no WhatsApp</a>
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => void copy()} className="btn btn-quiet px-3"><Icon name={copied ? "check" : "link"} />{copied ? "Copiado" : "Copiar link"}</button>
+              <button type="button" onClick={() => void copy()} className="btn btn-quiet px-3"><Icon name={copied === "yes" ? "check" : "link"} />{copied === "yes" ? "Copiado" : "Copiar link"}</button>
               {preview && <a href={preview} download="meu-resultado-funsona.jpg" className="btn btn-quiet px-3"><Icon name="download" />Baixar imagem</a>}
             </div>
-            <span role="status" className="sr-only">{copied ? "Link copiado para a área de transferência!" : ""}</span>
+            <p role="status" className={copied === "refused" ? "mt-2 leading-snug" : "sr-only"}>
+              {copied === "yes" && "Link copiado para a área de transferência!"}
+              {copied === "refused" && <>Este navegador não deixou copiar. O link é <span className="select-all break-all font-semibold">{url}</span></>}
+            </p>
           </div>
         </div>
       </dialog>
