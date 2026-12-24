@@ -161,6 +161,9 @@ only a new or renamed outcome needs one.
   outcomes look like a set.
 - **Review.** Look at a local contact sheet per batch before the upload, and redo any image that
   breaks the rules here. It does not wait for the owner. Save a copy of any R2 object you overwrite.
+- **Smaller copies.** The site asks for a small copy of every editorial picture (`apps/web/src/lib/picture.ts`), and
+  a picture without copies shows broken. Right after `upload-covers` or `upload-outcomes`, run
+  `node scripts/media/make-variants.mjs <folder> --upload`, and commit the `cover-hues.json` that it changes.
 - **Hosting.** R2 bucket `funsona-quiz-images`, referenced as
   `https://api.funsona.com/media/quiz-images/<path>`. Never store a fal URL in D1.
 

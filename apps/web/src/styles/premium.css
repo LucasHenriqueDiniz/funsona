@@ -134,6 +134,14 @@
 .offer-banners .banner {
   z-index: -1;
 }
+/* Under the name, over the banner: the palest one is almost white. */
+.offer-banners li::after {
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(5 6 18 / 0.66), transparent);
+  content: "";
+}
 .offer-banners .title {
   text-shadow: 0 2px 8px rgb(0 0 0 / 0.75), 0 0 2px rgb(0 0 0 / 0.8);
 }
