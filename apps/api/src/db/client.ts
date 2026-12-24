@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, pieceKey, piecesFor, publishProblems, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
 import { nextStreak, streakOn } from "../domain/streak.js";
@@ -741,31 +741,40 @@ export async function hasPlayed(env: Env["Bindings"], userId: string, quizId: st
 
 type AchievementRow = { id: string; criteria_type: string; criteria_value: number; xp_reward: number };
 
-/** How far a person is in everything an achievement asks for, by criteria_type. */
-async function achievementStats(env: Env["Bindings"], userId: string): Promise<Record<string, number>> {
-  const db = getDb(env);
-  const profile = await db.prepare("SELECT xp FROM profiles WHERE id = ?").bind(userId).first<{ xp: number }>();
-  const streak = await db.prepare("SELECT current_streak, last_activity_date FROM user_streaks WHERE user_id = ?").bind(userId).first<{ current_streak: number; last_activity_date: string | null }>();
-  const quizCount = await db.prepare("SELECT count(*) as n FROM quiz_results WHERE user_id = ?").bind(userId).first<{ n: number }>();
-  const quizCreated = await db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ?").bind(userId).first<{ n: number }>();
-  const likesReceived = await db
-    .prepare("SELECT COALESCE(SUM(likes_count), 0) as n FROM quizzes WHERE author_id = ?")
+/** How far a person is in everything that an achievement or a piece asks for. A quiz played twice is one quiz. */
+async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
+  const row = await getDb(env)
+    .prepare(
+      `SELECT
+         COALESCE((SELECT xp FROM profiles WHERE id = ?1), 0) AS xp,
+         (SELECT COUNT(DISTINCT quiz_id) FROM quiz_results WHERE user_id = ?1) AS quiz_count,
+         (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1) AS quiz_created,
+         (SELECT COALESCE(SUM(likes_count), 0) FROM quizzes WHERE author_id = ?1) AS likes_received,
+         COALESCE((SELECT current_streak FROM user_streaks WHERE user_id = ?1), 0) AS streak,
+         (SELECT last_activity_date FROM user_streaks WHERE user_id = ?1) AS last_day`
+    )
     .bind(userId)
-    .first<{ n: number }>();
+    .first<Counts & { last_day: string | null }>();
+  const { last_day, ...counts } = row!;
+  return { ...counts, streak: streakOn(last_day, counts.streak, dayInBrazil(new Date())) };
+}
 
-  return {
-    quiz_count: quizCount?.n ?? 0,
-    xp: profile?.xp ?? 0,
-    streak: streak ? streakOn(streak.last_activity_date, streak.current_streak, dayInBrazil(new Date())) : 0,
-    quiz_created: quizCreated?.n ?? 0,
-    likes_received: likesReceived?.n ?? 0,
-  };
+/** Opens every piece that the person has already played for, and says which ones opened just now. */
+export async function openPieces(env: Env["Bindings"], userId: string): Promise<OpenedPieces> {
+  const db = getDb(env);
+  const counts = await countsOf(env, userId);
+  const { results } = await db.prepare("SELECT piece FROM opened_pieces WHERE user_id = ?").bind(userId).all<{ piece: string }>();
+  const before = results.map(({ piece }) => piece);
+  const due = piecesFor(counts).map(pieceKey).filter((piece) => !before.includes(piece));
+  // Two answers at the same time: only the one that wrote the row says that it opened.
+  const added = due.length === 0 ? [] : await db.batch<{ piece: string }>(due.map((piece) => db.prepare("INSERT OR IGNORE INTO opened_pieces (user_id, piece) VALUES (?, ?) RETURNING piece").bind(userId, piece)));
+  return { opened: [...before, ...due], fresh: added.flatMap(({ results }) => results.map(({ piece }) => piece)), counts };
 }
 
 /** Gives the person every achievement that they are due and do not have. */
 export async function checkUserAchievements(env: Env["Bindings"], userId: string): Promise<void> {
   const db = getDb(env);
-  const stats = await achievementStats(env, userId);
+  const counts: Record<string, number> = await countsOf(env, userId);
 
   const { results: achievements } = await db.prepare("SELECT id, criteria_type, criteria_value, xp_reward FROM achievements").all<AchievementRow>();
   const { results: earned } = await db.prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string }>();
@@ -774,7 +783,7 @@ export async function checkUserAchievements(env: Env["Bindings"], userId: string
 
   for (const a of achievements) {
     if (earnedIds.has(a.id)) continue;
-    const current = stats[a.criteria_type];
+    const current = counts[a.criteria_type];
     if (current !== undefined && current >= a.criteria_value) {
       // One batch, for the reason insertQuizResult() has one. The reward goes first and only to who does not
       // have the achievement yet: a check running at the same time may have just given it.
@@ -811,10 +820,10 @@ export async function getUserAchievements(env: Env["Bindings"], userId: string, 
   const { results: all } = await db
     .prepare("SELECT id, slug, icon, criteria_type, criteria_value, xp_reward, created_at FROM achievements ORDER BY criteria_type, criteria_value")
     .all<{ id: string; slug: string; criteria_type: string }>();
-  const stats = own ? await achievementStats(env, userId) : null;
+  const counts: Record<string, number> | null = own ? await countsOf(env, userId) : null;
 
   const earnedMap = new Map(earned.map((e) => [e.achievement_id, e.earned_at]));
-  return all.map((a) => ({ ...a, earned: earnedMap.has(a.id), earned_at: earnedMap.get(a.id) ?? null, ...(stats && { current: stats[a.criteria_type] ?? 0 }) }));
+  return all.map((a) => ({ ...a, earned: earnedMap.has(a.id), earned_at: earnedMap.get(a.id) ?? null, ...(counts && { current: counts[a.criteria_type] ?? 0 }) }));
 }
 
 // ─── User activity ──────────────────────────────────────────────────────────

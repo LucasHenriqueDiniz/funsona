@@ -4,6 +4,7 @@ import {
   CreateQuizSchema,
   UpdateQuizSchema,
   CreateQuizResultSchema,
+  nextPiece,
   publishProblems,
   type PlayerLook,
   type QuizTheme,
@@ -34,6 +35,7 @@ import {
   hasLiked,
   insertQuizResult,
   hasPlayed,
+  openPieces,
   getProfileById,
   isAdmin,
   parseJson,
@@ -71,6 +73,13 @@ async function climbOf(env: Env["Bindings"], userId: string, plays: { id: string
     return weeklyClimb(env, { handle, display_name, avatar_url, level, is_premium, outfit }, gained, { userId, playIds: plays.map(({ id }) => id) });
   });
 }
+
+/** The pieces that plays opened, and the next one. */
+const piecesAfter = (env: Env["Bindings"], userId: string) =>
+  extra("pieces", async () => {
+    const { opened, fresh, counts } = await openPieces(env, userId);
+    return { fresh, next: nextPiece(counts, opened) };
+  });
 
 /** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
  *  shows again if they come back. */
@@ -450,7 +459,7 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
 
   const saved = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp });
   await count();
-  return c.json({ success: true, data: { ...saved, climb: await climbOf(c.env, userId, [saved]) } }, 201);
+  return c.json({ success: true, data: { ...saved, climb: await climbOf(c.env, userId, [saved]), pieces: await piecesAfter(c.env, userId) } }, 201);
 });
 
 // The plays from before the account, by the tickets that the browser kept. A quiz that the person has played since then, or
@@ -470,7 +479,7 @@ quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
     saved.push(await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue: play.resultValue, xpGained: play.xp, counted: true }));
   }
   const xp_gained = saved.reduce((sum, play) => sum + play.xp_gained, 0);
-  return c.json({ success: true, data: { xp_gained, climb: await climbOf(c.env, userId, saved) } }, 201);
+  return c.json({ success: true, data: { xp_gained, climb: await climbOf(c.env, userId, saved), pieces: await piecesAfter(c.env, userId) } }, 201);
 });
 
 // Somebody closed the page in the middle of a quiz. It is only a count: which question, not who.

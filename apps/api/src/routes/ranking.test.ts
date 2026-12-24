@@ -102,7 +102,7 @@ describe("a play with no account", () => {
     expect(claimed.climb).toMatchObject({ from: null, to: guest!.climb.to });
     expect((await glance(me)).me).toMatchObject({ rank: 2, xp: 60 });
 
-    expect(await data<Played>(await claim(me, guest!.claim))).toEqual({ xp_gained: 0, climb: null });
+    expect(await data<Played>(await claim(me, guest!.claim))).toMatchObject({ xp_gained: 0, climb: null, pieces: { fresh: [] } });
     // One play: it was counted when it happened.
     expect(await api.env.DB.prepare("SELECT attempts_count FROM quizzes WHERE id = ?").bind(quiz.id).first("attempts_count")).toBe(1);
   });
@@ -121,7 +121,7 @@ describe("a play with no account", () => {
     for (const ticket of [richer, "", ".", "x.y", guest!.claim.slice(1)]) {
       const response = await claim(me, ticket);
       expect(response.status).toBe(201);
-      expect(await data<Played>(response)).toEqual({ xp_gained: 0, climb: null });
+      expect(await data<Played>(response)).toMatchObject({ xp_gained: 0, climb: null, pieces: { fresh: [] } });
     }
     expect((await claim(me)).status).toBe(400);
   });
