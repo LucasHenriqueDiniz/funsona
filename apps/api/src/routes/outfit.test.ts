@@ -1,3 +1,4 @@
+import { COSMETIC_SLOTS, COSMETICS } from "@funsona/shared";
 import { beforeEach, expect, test } from "vitest";
 import { useTestApi, type TestUser } from "../test/api.js";
 
@@ -18,6 +19,14 @@ test("what is everybody's can be worn from the start, in the person's colour", a
   expect(await seen()).toBeNull();
   expect((await wear({ banner: "cor", comment: "cor", colour: "verde" })).status).toBe(200);
   expect(await seen()).toEqual({ banner: "cor", comment: "cor", colour: "verde" });
+});
+
+test("a new account has something to choose in every slot, without paying and without levelling up", async () => {
+  for (const slot of COSMETIC_SLOTS) {
+    const free = COSMETICS.filter((item) => item.slot === slot && item.unlock.by === "start");
+    expect(free.length).toBeGreaterThanOrEqual(3);
+    for (const { id } of free) expect((await wear({ [slot]: id })).status).toBe(200);
+  }
 });
 
 test("an item that is not theirs is refused, and nothing changes", async () => {
