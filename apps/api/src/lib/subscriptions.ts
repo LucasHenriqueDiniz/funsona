@@ -137,22 +137,23 @@ const withCard = (stripe: Stripe, id: string) => ifAtStripe(stripe.subscriptions
  *  may have changed it again since. Returns the page where the bank wants the person to confirm the charge, if it does. */
 async function putCard(stripe: Stripe, { id, default_payment_method: own }: Stripe.Subscription, card: Stripe.PaymentMethod): Promise<string | null> {
   if (own && typeof own !== "string" && own.created > card.created) return null;
-  // On the subscription, and not on the customer: the checkout that sold it put the first card there, and that one wins.
-  await stripe.subscriptions.update(id, { default_payment_method: card.id });
+  // The charge goes first: if it breaks halfway, the subscription still has the old card, and the next notice does all of this again.
   let confirm: string | null = null;
   const { data: open } = await stripe.invoices.list({ subscription: id, status: "open", limit: 100 });
   for (const invoice of open) if (invoice.id) confirm = (await charge(stripe, invoice.id, card.id)) ?? confirm;
+  // On the subscription, and not on the customer: the checkout that sold it put the first card there, and that one wins.
+  await stripe.subscriptions.update(id, { default_payment_method: card.id });
   return confirm;
 }
 
 /** Puts the card of a finished "change card" checkout on the subscription, and charges on it what the old one refused. Safe
  *  to repeat: the webhook and the person coming back both ask for it. Returns null when the checkout is not one of these, or
- *  the subscription is over. `confirm` is the page where the bank wants the person to confirm the charge. */
-export async function useNewCard(stripe: Stripe, session: Stripe.Checkout.Session): Promise<{ id: string; confirm: string | null } | null> {
+ *  the subscription is over or of nobody here. `confirm` is the page where the bank wants the person to confirm the charge. */
+export async function useNewCard(env: Env["Bindings"], stripe: Stripe, session: Stripe.Checkout.Session): Promise<{ id: string; confirm: string | null } | null> {
   const id = session.metadata?.subscription_id;
   if (session.mode !== "setup" || session.status !== "complete" || !session.setup_intent || !id) return null;
   const subscription = await withCard(stripe, id);
-  if (!subscription || !stillCharges(subscription)) return null;
+  if (!subscription || !stillCharges(subscription) || !(await subscriberOf(env, id, subscription.metadata.user_id))) return null;
 
   const intent = typeof session.setup_intent === "string" ? session.setup_intent : session.setup_intent.id;
   const { payment_method: card } = await stripe.setupIntents.retrieve(intent, { expand: ["payment_method"] });

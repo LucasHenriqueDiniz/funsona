@@ -459,6 +459,24 @@ test.each(["customer.updated", "invoice.payment_failed"])("a card kept on the cu
   expect(stripe.writes.filter((write) => write.endsWith("/pay"))).toHaveLength(1);
 });
 
+test("when Stripe fails in the middle of a change of card, the notice that it repeats finishes it", async () => {
+  await refused();
+  stripe.wallet.push("pm_old");
+  stripe.subscriptions[0].default_payment_method = "pm_old";
+  keepOnCustomer("pm_new");
+  vi.stubGlobal("fetch", async (input: string, init?: RequestInit) => {
+    stripe.down = input.endsWith("/pay");
+    return stripe.fetch(input, init);
+  });
+  expect(await receive("customer.updated", { id: "cus_ana" })).toBe(500);
+
+  stripe.down = false;
+  vi.stubGlobal("fetch", stripe.fetch.bind(stripe));
+  expect(await receive("customer.updated", { id: "cus_ana" })).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+  expect(await isPremium()).toBe(true);
+});
+
 test("an older card of the customer does not replace the one chosen after it", async () => {
   await refused();
   keepOnCustomer("pm_older");
@@ -486,6 +504,8 @@ test.each(["unpaid", "past_due"])("a subscription of the other business that is 
   stripe.invoices.push({ id: "in_other", subscription: "sub_other", payment_intent: "pi_other", amount_paid: 0, status: "open" });
   expect(await changed("updated", "sub_other")).toBe(200);
   expect(await receive("customer.updated", { id: "cus_other" })).toBe(200);
+  stripe.sessions.push({ id: "cs_other", customer: "cus_other", status: "open", url: "" });
+  expect(await receive("checkout.session.completed", { ...stripe.keepCard("pm_3"), mode: "setup", metadata: { subscription_id: "sub_other" } })).toBe(200);
   expect(stripe.writes).toEqual([]);
   expect(stripe.subscriptions[0].status).toBe(status);
 });

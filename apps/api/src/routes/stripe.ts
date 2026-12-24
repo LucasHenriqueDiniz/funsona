@@ -64,7 +64,7 @@ function subscriptionIdOf(event: Stripe.Event): string | null {
 async function subscriptionsOf(env: Env["Bindings"], stripe: Stripe, event: Stripe.Event): Promise<string[]> {
   // The other business of the Stripe account has customers too, and theirs are in no table here.
   if (event.type === "customer.updated") return openSubscriptionsOf(env, event.data.object.id);
-  const id = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? (await useNewCard(stripe, event.data.object))?.id : null);
+  const id = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? (await useNewCard(env, stripe, event.data.object))?.id : null);
   return id ? [id] : [];
 }
 
@@ -217,7 +217,7 @@ stripeApp.post("/card/done", authMiddleware, requireAuth, async (c) => {
   const found = await currentSubscription(c.env, stripe, currentUserId(c));
   if (!found || session?.metadata?.subscription_id !== found.id) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
 
-  const used = await useNewCard(stripe, session);
+  const used = await useNewCard(c.env, stripe, session);
   if (!used) return c.json({ success: false, error: "O cartão não foi trocado. Tente de novo." }, 409);
   await syncSubscription(c.env, stripe, found.id);
   const state = subscriptionState(await stripe.subscriptions.retrieve(found.id));
