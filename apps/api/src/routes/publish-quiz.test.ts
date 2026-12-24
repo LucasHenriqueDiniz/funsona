@@ -195,7 +195,7 @@ test("the author's own list says what to fix in a quiz published before this rul
 });
 
 test("whoever publishes says whether it is about somebody else's work, and can change the answer", async () => {
-  const { others_work: _, ...unanswered } = quiz("TRIVIA");
+  const unanswered = { ...quiz("TRIVIA"), others_work: undefined };
   await expectRefusal(await create(unanswered), "Responda se o quiz é sobre uma obra ou marca que não é sua.");
   expect((await create({ ...unanswered, status: "DRAFT" })).status).toBe(201);
 
