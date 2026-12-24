@@ -97,7 +97,7 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
     }
     for (const one of await customersOf(c.env, stripe, userId)) {
       const open = await openSubscriptions(stripe, one);
-      if (open.some(isRefused)) return c.json({ success: false, error: "O cartão da sua assinatura foi recusado. Troque o cartão em Configurações, e o Premium volta." }, 409);
+      if (open.some(isRefused)) return c.json({ success: false, error: "O cartão da sua assinatura foi recusado. Troque o cartão em Configurações, e o Premium volta." }, 400);
       if (open.length > 0) return alreadySubscribed();
     }
 
