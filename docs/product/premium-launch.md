@@ -36,7 +36,7 @@ Stripe takes to review documents.
 | 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
 | 6 | ~~Name on the card statement~~ Done on 2026-12-24 | |
 | 7 | ~~Receipts by e-mail~~ Done on 2026-12-24: payments and refunds | |
-| 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a [Stripe page](https://docs.stripe.com/billing/revenue-recovery/customer-emails#link-to-a-stripe-hosted-page) that changes the card of that subscription and pays what is open. Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
+| 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a page of Stripe that changes the card (see below). Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
 | 9 | When every new try of a refused card fails: *cancel the subscription* or *mark it as unpaid*, which the API turns into cancelled for FunSona's. Only *leave it past due* does not serve | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
@@ -46,8 +46,18 @@ Stripe takes to review documents.
 
 **The six events:** `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
 `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`. The first, the third and the fourth are the ones that
-the API needs. The others do no harm: it never believes what an event says, and asks Stripe how the subscription is. Steps 6 to 9 are
-of the whole account, so they reach the other business too.
+the API needs. The others do no harm: it never believes what an event says, and asks Stripe how the subscription is.
+
+**A seventh, to turn on:** `customer.updated`, for the card changed on a page of Stripe.
+[Stripe says](https://docs.stripe.com/billing/revenue-recovery/customer-emails#link-to-a-stripe-hosted-page) that the page of the
+e-mail updates the payment method "for the relevant subscription" and pays what is open, but it does not name the field, and calls the
+page a customer portal. The [portal](https://docs.stripe.com/customer-management/portal-deep-links) keeps the card on the customer,
+and then [the refused charge goes on being tried on the one of the subscription](https://docs.stripe.com/billing/revenue-recovery/smart-retries).
+The API covers both: whenever it looks at a subscription, a newer card of the customer goes to it and pays what is open. Without this
+event it only looks when Stripe tries the old card again, which can take days.
+
+Steps 6 to 9 are of the whole account, so they reach the other business too. Its events reach this API, which changes nothing about a
+subscription of nobody here.
 
 ### Questions for the accountant
 

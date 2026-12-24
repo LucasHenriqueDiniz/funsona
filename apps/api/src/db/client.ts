@@ -330,6 +330,23 @@ export async function stripeCustomersOf(env: Env["Bindings"], profileId: string)
   return results.map((row) => row.customer_id);
 }
 
+/** The profile that a subscription is of: the one stored with it, or the one that the checkout wrote on it. Null when it is of nobody here. */
+export async function subscriberOf(env: Env["Bindings"], subscriptionId: string, profileId?: string): Promise<string | null> {
+  return getDb(env)
+    .prepare("SELECT id FROM profiles WHERE id = COALESCE((SELECT profile_id FROM subscriptions WHERE id = ?1), ?2)")
+    .bind(subscriptionId, profileId ?? null)
+    .first<string>("id");
+}
+
+/** The subscriptions of a Stripe customer that are not over. */
+export async function openSubscriptionsOf(env: Env["Bindings"], customerId: string): Promise<string[]> {
+  const { results } = await getDb(env)
+    .prepare("SELECT id FROM subscriptions WHERE customer_id = ? AND status NOT IN ('canceled', 'incomplete_expired')")
+    .bind(customerId)
+    .all<{ id: string }>();
+  return results.map(({ id }) => id);
+}
+
 // ─── Quizzes ────────────────────────────────────────────────────────────────
 
 export type QuizRow = {

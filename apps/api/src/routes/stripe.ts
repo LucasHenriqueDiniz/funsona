@@ -20,7 +20,7 @@ import {
   syncSubscription,
   useNewCard,
 } from "../lib/subscriptions.js";
-import { getProfileById, updateProfile } from "../db/client.js";
+import { getProfileById, openSubscriptionsOf, updateProfile } from "../db/client.js";
 
 const stripeApp = new Hono<Env>();
 
@@ -58,6 +58,14 @@ function subscriptionIdOf(event: Stripe.Event): string | null {
   };
   const found = subscription ?? parent?.subscription_details?.subscription ?? null;
   return typeof found === "string" ? found : (found?.id ?? null);
+}
+
+/** The subscriptions that an event may have changed. */
+async function subscriptionsOf(env: Env["Bindings"], stripe: Stripe, event: Stripe.Event): Promise<string[]> {
+  // The other business of the Stripe account has customers too, and theirs are in no table here.
+  if (event.type === "customer.updated") return openSubscriptionsOf(env, event.data.object.id);
+  const id = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? (await useNewCard(env, stripe, event.data.object))?.id : null);
+  return id ? [id] : [];
 }
 
 // Off sale, this answers before it looks at who is asking and before it reaches
@@ -209,7 +217,7 @@ stripeApp.post("/card/done", authMiddleware, requireAuth, async (c) => {
   const found = await currentSubscription(c.env, stripe, currentUserId(c));
   if (!found || session?.metadata?.subscription_id !== found.id) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
 
-  const used = await useNewCard(stripe, session);
+  const used = await useNewCard(c.env, stripe, session);
   if (!used) return c.json({ success: false, error: "O cartão não foi trocado. Tente de novo." }, 409);
   await syncSubscription(c.env, stripe, found.id);
   const state = subscriptionState(await stripe.subscriptions.retrieve(found.id));
@@ -236,10 +244,10 @@ stripeApp.post("/webhook", async (c) => {
   }
 
   try {
-    const subscriptionId = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? (await useNewCard(stripe, event.data.object))?.id : null);
-    if (!subscriptionId) return c.json({ success: true });
-    if (!(await syncSubscription(c.env, stripe, subscriptionId))) {
-      console.warn("stripe webhook: no such subscription, or it is of no profile here", { eventType: event.type, eventId: event.id });
+    for (const id of await subscriptionsOf(c.env, stripe, event)) {
+      if (!(await syncSubscription(c.env, stripe, id))) {
+        console.warn("stripe webhook: no such subscription, or it is of no profile here", { eventType: event.type, eventId: event.id });
+      }
     }
   } catch (err) {
     // Stripe sends the event again when it gets a 5xx.
