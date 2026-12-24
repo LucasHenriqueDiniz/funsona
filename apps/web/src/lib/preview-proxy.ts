@@ -17,7 +17,9 @@ export const readThroughOwnServer: APIRoute = async ({ request, url }) => {
     const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer();
     // The host is the page's, so that the address of a picture that is sent comes back as one of this site.
     const origin = import.meta.env.PROD ? url.origin : PUBLIC_API_ORIGIN;
-    return apiTransport(`${origin}${url.pathname}${url.search}`, { method: request.method, headers, body, redirect: "manual" });
+    const answer = await apiTransport(`${origin}${url.pathname}${url.search}`, { method: request.method, headers, body, redirect: "manual" });
+    // A new one, because the middleware adds headers and the ones of an answer from outside cannot be changed.
+    return new Response(answer.body, answer);
   }
   if (request.method !== "GET") {
     return Response.json({ success: false, error: "Esta é uma prévia: nada é salvo aqui." }, { status: 403 });
