@@ -1,0 +1,28 @@
+---
+import RightsForm from "@/components/contact/RightsForm";
+import Layout from "@/layouts/Layout.astro";
+
+// The report window of a quiz sends its slug, so nobody has to copy the address.
+const slug = Astro.url.searchParams.get("quiz");
+const link = slug && /^[\w-]+$/.test(slug) ? `https://funsona.com/quiz/${slug}` : undefined;
+---
+
+{/* Out of the index and of the sitemap while the recovery experiment is measured. Whoever needs it comes from /terms, /about
+    or the report window. */}
+<Layout title="Pedido de remoção | FunSona" description="Para quem é dono de uma obra, marca ou imagem usada num quiz do FunSona sem autorização." canonical="/rights" noindex>
+  <div class="mx-auto max-w-2xl px-4 pb-20 pt-10 sm:px-6 lg:pt-16">
+    <h1 class="title text-[clamp(3.6rem,11vw,6.5rem)]">Pedido de remoção</h1>
+    <p class="mt-4 text-xl leading-snug text-[var(--color-text-secondary)]">
+      Um quiz usa uma obra, uma marca ou uma imagem sua sem autorização? Conte aqui. Não precisa de conta.
+    </p>
+
+    <div class="mt-9"><RightsForm link={link} client:load /></div>
+
+    <h2 class="mt-14 text-2xl font-extrabold">O que acontece depois</h2>
+    <ul class="mt-3 grid list-disc gap-2 pl-5 text-lg leading-snug text-[var(--color-text-secondary)]">
+      <li>Quem mantém o site lê o pedido e, se for o caso, tira o quiz do ar.</li>
+      <li>Seu nome e seu e-mail não aparecem no site. Eles são apagados 180 dias depois da decisão, como diz a <a href="/privacy" class="link">Política de Privacidade</a>.</li>
+      <li>Para outro tipo de problema, use o botão Denunciar, na página do quiz.</li>
+    </ul>
+  </div>
+</Layout>

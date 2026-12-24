@@ -1,4 +1,5 @@
 ---
+import { isListed, showsAds } from "@funsona/shared";
 import Layout from "@/layouts/Layout.astro";
 import QuizHero from "@/components/quiz/landing/QuizHero.astro";
 import QuizAbout from "@/components/quiz/landing/QuizAbout.astro";
@@ -59,13 +60,12 @@ const outcomes = landingOutcomes(quiz.content);
 // still get the full page.
 const currentUserId = (await getProfile(Astro))?.id ?? null;
 
-// One flag decides whether Google sees this quiz at all: a curated quiz is
-// indexed and carries ad code; any other quiz is noindex and carries none.
-// It stays playable by direct link. See docs/research/2026-10-18-adsense-noindex-review.
-const curated = Boolean(quiz.ads_eligible);
+// A quiz an admin approved is indexed and carries ad code; any other is noindex and carries none, and stays playable by
+// direct link (docs/research/2026-10-18-adsense-noindex-review). One about somebody else's work never carries ads.
+const ads = showsAds(quiz);
 ---
 
-<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!curated} ads={curated} scene hue={hueOf(quiz)}>
+<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!isListed(quiz)} ads={ads} scene hue={hueOf(quiz)}>
   <script is:inline type="application/ld+json" set:html={jsonForScript({
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -86,7 +86,7 @@ const curated = Boolean(quiz.ads_eligible);
     <QuizAbout intro={quiz.intro_content} class="lg:col-start-1" />
     <QuizOutcomes outcomes={outcomes} class="lg:col-start-1" />
 
-    {curated && (
+    {ads && (
       // Google asks for 150 px between an ad and what people press: the results above, the comment form below.
       <div class="ad-space lg:col-start-1">
         <AdSlot slot="quiz-landing" client:visible />

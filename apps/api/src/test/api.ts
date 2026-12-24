@@ -37,6 +37,7 @@ export function quizBody({ type = "TRIVIA", questions = 5 }: { type?: "TRIVIA" |
     cover_url: null,
     type,
     status: "PUBLISHED",
+    others_work: false,
     content: {
       questions: Array.from({ length: questions }, (_, i) => ({
         id: `q${i}`,

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { REPORT_REASONS } from "@funsona/shared";
+import { REPORT_REASONS, RIGHTS_REASON } from "@funsona/shared";
 import { FormError } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
-type Report = { id: string; reason: string | null; details: string | null; created_at: string; signed_in: boolean };
+type Report = { id: string; reason: string | null; details: string | null; created_at: string; signed_in: boolean; owner: { link: string; who: string; email: string | null } | null };
 type Item = {
   target_type: "comment" | "quiz";
   target_id: string;
@@ -15,7 +15,7 @@ type Item = {
 };
 
 // Older reports hold what was typed instead of the id of a reason.
-const reasonOf = (reason: string | null) => REPORT_REASONS.find(({ id }) => id === reason)?.label ?? reason ?? "Sem motivo";
+const reasonOf = (reason: string | null) => reason === RIGHTS_REASON ? "Pedido do dono dos direitos" : REPORT_REASONS.find(({ id }) => id === reason)?.label ?? reason ?? "Sem motivo";
 const when = (value: string) => new Date(value).toLocaleDateString("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 /** What waits for a decision. Each content is one card, with everything that was said about it. */
@@ -76,7 +76,14 @@ export default function ModerationQueue() {
             {item.reports.map((report) => (
               <li key={report.id} className="leading-snug">
                 <strong>{reasonOf(report.reason)}</strong>{report.details && `: ${report.details}`}{" "}
-                <span className="text-[var(--color-text-muted)]">{when(report.created_at)}{report.signed_in ? "" : ", sem conta"}</span>
+                <span className="text-[var(--color-text-muted)]">{when(report.created_at)}{report.signed_in || report.owner ? "" : ", sem conta"}</span>
+                {report.owner && (
+                  <span className="block break-words text-[var(--color-text-secondary)]">
+                    {report.owner.who}
+                    {report.owner.email && <>, <a href={`mailto:${report.owner.email}?subject=${encodeURIComponent("Seu pedido ao FunSona")}`} className="link inline-flex min-h-11 items-center">{report.owner.email}</a></>}
+                    {". Link enviado: "}{report.owner.link}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

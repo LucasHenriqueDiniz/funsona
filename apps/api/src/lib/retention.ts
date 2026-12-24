@@ -8,9 +8,10 @@ export async function deleteExpired(env: Env["Bindings"]) {
   const db = getDb(env);
   await db.batch([
     db.prepare("DELETE FROM contact_messages WHERE created_at < ?").bind(daysAgo(180)),
-    // What somebody wrote in a report goes 180 days after it is closed. The address of a visitor, even as a hash, goes
+    // What somebody wrote in a report goes 180 days after it is closed, and so does who the owner of the rights is. The address of a visitor, even as a hash, goes
     // after 30 days in any case.
     db.prepare("UPDATE content_reports SET details = NULL WHERE details IS NOT NULL AND resolved_at < ?").bind(daysAgo(180)),
+    db.prepare("DELETE FROM rights_requests WHERE report_id IN (SELECT id FROM content_reports WHERE resolved_at < ?)").bind(daysAgo(180)),
     db.prepare("UPDATE content_reports SET visitor_key = NULL WHERE visitor_key IS NOT NULL AND created_at < ?").bind(daysAgo(30)),
   ]);
 }

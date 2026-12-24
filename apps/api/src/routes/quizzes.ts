@@ -18,6 +18,7 @@ import { deleteQuizImages } from "../lib/quiz-images.js";
 import { pageNumber } from "../lib/page.js";
 import { writeLimit } from "../lib/write-limit.js";
 import {
+  LISTED,
   getDb,
   newId,
   getQuizBySlug,
@@ -275,14 +276,14 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
     // instr(), not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a tag has no length limit.
     const tagClauses = preferredTags.map(() => "instr(lower(tags), ?) > 0").join(" OR ");
     const { results } = await db
-      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
+      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
       .bind(...preferredTags.map((t) => JSON.stringify(t)))
       .all<QuizSummary & { tags: string }>();
     personalized = results.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
   }
 
   const { results: popularData } = await db
-    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 ORDER BY attempts_count DESC LIMIT 80`)
+    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} ORDER BY attempts_count DESC LIMIT 80`)
     .all<QuizSummary & { tags: string }>();
   const popular = popularData.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
 
@@ -340,6 +341,7 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     author_id: userId,
     language: parsed.data.language ?? "pt",
     tags: normalizedTags,
+    others_work: parsed.data.others_work,
   });
 
   await syncQuizTags(c.env, id, normalizedTags);
@@ -559,6 +561,7 @@ quizzesApp.post("/:id/report", authMiddleware, async (c) => {
 // Community quizzes publish instantly with no review (see POST "/" above),
 // so ads are gated separately: a quiz only shows AdSlot once an admin has
 // looked at it and flipped this flag. See migration 0004_ads_eligible.sql.
+// One about somebody else's work never shows them: packages/shared/src/listing.ts.
 quizzesApp.post("/:id/approve-ads", authMiddleware, requireAdmin, async (c) => {
   const quizId = c.req.param("id");
   const updated = await updateQuiz(c.env, quizId, { ads_eligible: 1 });

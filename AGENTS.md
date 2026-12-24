@@ -73,7 +73,8 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 ## Things that have bitten
 
 - **`quizzes.ads_eligible` is one switch for three things:** whether a quiz is indexable, carries ad
-  code, and appears in listings and the sitemap.
+  code, and appears in listings and the sitemap. `others_work = 1` narrows it: no ads ever, and no listing or indexing
+  while `ADSENSE_ACCEPTED` is false (`packages/shared/src/listing.ts`). Null, as in the whole catalogue, changes nothing.
 - **A recovery experiment is under way** (`docs/pitches/recovery-after-10-03.md`): half of the curated
   quizzes were rewritten on 2026-12-12, half are the control, and none of the 66 changes until the read. Read
   its scope before changing a published quiz or anything that alters public pages. A change to a control quiz

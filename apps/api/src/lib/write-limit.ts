@@ -21,6 +21,7 @@ const LIMITS = {
   agent: { max: 120, seconds: HOUR, message: "Limite de ações por hora." },
   // Without an account these are the only thing between a robot and the database, so they are closed when they cannot count.
   visitorReport: { max: 10, seconds: DAY, message: "Você já enviou 10 denúncias hoje.", closed: true },
+  rights: { max: 10, seconds: DAY, message: "Você já enviou 10 pedidos hoje.", closed: true },
   contact: { max: 3, seconds: DAY, message: "Você já enviou 3 mensagens hoje.", closed: true },
 } as const satisfies Record<string, { max: number; seconds: number; message: string; closed?: boolean }>;
 

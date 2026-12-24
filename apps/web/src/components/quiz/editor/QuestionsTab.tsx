@@ -1,5 +1,6 @@
 import Icon from "@/components/ui/Icon";
 import { newOption, newQuestion, type Option } from "@/lib/editable-quiz";
+import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { AddButton, changed, changedById, fieldId, MoveButtons, Part, RemoveButton, swapped, without, type TabProps } from "./parts";
 
@@ -14,6 +15,7 @@ export default function QuestionsTab({ draft, change, onUploading, toResults }: 
     <div className="mt-7">
       <h2 className="title text-[2.6rem]">Perguntas</h2>
       {trivia && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">Toque na letra da resposta certa.</p>}
+      <PictureRights />
 
       {!trivia && outcomes.length === 0 && (
         <div className="note mt-4 flex-wrap items-center justify-between">

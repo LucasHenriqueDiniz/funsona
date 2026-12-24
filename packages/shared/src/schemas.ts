@@ -270,9 +270,14 @@ const QuizInputSchema = QuizSchema.omit({
   // Accepted permissively here and normalized in the create route — see
   // normalizeRequestedSlug() in apps/api/src/routes/quizzes.ts.
   slug: z.string().min(1).max(200).optional(),
+  /** Whether it is about a work or a brand that is not the author's. What that changes is in listing.ts. */
+  others_work: z.boolean().optional(),
 });
 
 export const CreateQuizSchema = QuizInputSchema.superRefine((quiz, ctx) => {
+  if (quiz.status === "PUBLISHED" && quiz.others_work === undefined) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["others_work"], message: "Responda se o quiz é sobre uma obra ou marca que não é sua." });
+  }
   for (const problem of publishProblems(quiz)) ctx.addIssue({ code: z.ZodIssueCode.custom, ...problem });
 });
 
@@ -325,8 +330,10 @@ export const REPORT_REASONS = [
   { id: "other", label: "Outro motivo" },
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
+/** The reason of a report that came from /rights. Nobody picks it in the report window. */
+export const RIGHTS_REASON = "rights";
 
-/** What both forms send besides the text: a field that people do not see, and how long it took. A robot gives itself away in them. */
+/** What the forms send besides the text: a field that people do not see, and how long it took. A robot gives itself away in them. */
 const formSigns = { website: z.string().max(200).optional(), took_ms: z.number().nonnegative().optional() };
 
 export const ReportSchema = z.object({
@@ -338,6 +345,17 @@ export const ReportSchema = z.object({
 export const ContactSchema = z.object({
   email: z.string().trim().email().max(254),
   message: z.string().trim().min(10).max(2000),
+  ...formSigns,
+});
+
+/** The owner of a work, a brand or a picture asks for a quiz to be taken down. */
+export const RightsRequestSchema = z.object({
+  /** The page of the quiz, or the address of one of its pictures. */
+  link: z.string().trim().min(1).max(500),
+  who: z.string().trim().min(2).max(200),
+  /** Only for who wants an answer. */
+  email: z.union([z.literal(""), z.string().trim().email().max(254)]).optional(),
+  why: z.string().trim().min(10).max(1000),
   ...formSigns,
 });
 

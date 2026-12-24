@@ -54,7 +54,7 @@ curl -s https://api.funsona.com/api/moderation/agent/queue -H "Authorization: Be
       "catalogue": false,
       "quiz": { "slug": "que-cafe-e-voce", "title": "Que café é você?" },
       "reports": [
-        { "id": "91ab…", "reason": "spam", "details": null, "created_at": "2026-12-23T12:00:00.000Z", "signed_in": true }
+        { "id": "91ab…", "reason": "spam", "details": null, "created_at": "2026-12-23T12:00:00.000Z", "signed_in": true, "owner": null }
       ]
     }
   ]
@@ -62,7 +62,9 @@ curl -s https://api.funsona.com/api/moderation/agent/queue -H "Authorization: Be
 ```
 
 The most reported comes first. `reason` is one of `offense`, `adult`, `false`, `copy`, `spam` and `other`,
-or null. `content` is null when what was reported no longer exists: dismiss it.
+or null. `owner` is always null here: the requests that come from `/rights`, where the owner of a work asks for
+a quiz to be taken down, name a person and wait for the admin, so they are not in this queue and nothing an
+agent does closes them. `content` is null when what was reported no longer exists: dismiss it.
 
 ## Deciding
 
