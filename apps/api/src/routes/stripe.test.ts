@@ -394,3 +394,43 @@ test("with a refused card, buying again points to Settings and opens nothing", a
   expect(((await res.json()) as { error: string }).error).toContain("Configurações");
   expect(stripe.sessions).toHaveLength(0);
 });
+
+test("a bank that wants a confirmation gets the person to Stripe's page, and paying there brings Premium back", async () => {
+  await refused();
+  await changeCard();
+  stripe.askingCards.add("pm_asks");
+  const session = stripe.keepCard("pm_asks");
+  expect(await (await back(session.id)).json()).toMatchObject({ data: { refused: true, confirm: "https://invoice.stripe.com/in_2" } });
+  expect(await receive("checkout.session.completed", { ...session })).toBe(200);
+
+  subscription("active");
+  await receive("invoice.paid", { id: "in_2", subscription: "sub_1" });
+  expect(await isPremium()).toBe(true);
+});
+
+test("a late notice about an old card does not bring it back", async () => {
+  await refused();
+  await changeCard();
+  const old = { ...stripe.keepCard("pm_old") };
+  await changeCard();
+  await back(stripe.keepCard("pm_new").id);
+  expect(await receive("checkout.session.completed", old)).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBe("pm_new");
+});
+
+test("a card that arrives after the subscription ended is left alone, and Stripe is not asked to repeat the notice", async () => {
+  await refused();
+  await changeCard();
+  const session = stripe.keepCard("pm_new");
+  await stop();
+  expect(await receive("checkout.session.completed", { ...session })).toBe(200);
+  expect(stripe.subscriptions[0].default_payment_method).toBeUndefined();
+});
+
+test("when every try on the card failed the subscription ends, and buying again works", async () => {
+  await refused();
+  subscription("unpaid");
+  await changed("updated");
+  expect(stripe.subscriptions[0].status).toBe("canceled");
+  expect((await checkout()).status).toBe(200);
+});

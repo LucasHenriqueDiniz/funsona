@@ -23,3 +23,6 @@ export interface SubscriptionState {
   /** The last renewal was not paid: Premium is off until a card goes through. */
   refused: boolean;
 }
+
+/** After a change of card. `confirm` is the page where the bank wants the person to confirm the charge. */
+export type CardChanged = SubscriptionState & { confirm: string | null };

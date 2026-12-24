@@ -209,9 +209,11 @@ stripeApp.post("/card/done", authMiddleware, requireAuth, async (c) => {
   const found = await currentSubscription(c.env, stripe, currentUserId(c));
   if (!found || session?.metadata?.subscription_id !== found.id) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
 
-  if (!(await useNewCard(stripe, session))) return c.json({ success: false, error: "O cartão não foi trocado. Tente de novo." }, 409);
+  const used = await useNewCard(stripe, session);
+  if (!used) return c.json({ success: false, error: "O cartão não foi trocado. Tente de novo." }, 409);
   await syncSubscription(c.env, stripe, found.id);
-  return c.json({ success: true, data: subscriptionState(await stripe.subscriptions.retrieve(found.id)) });
+  const state = subscriptionState(await stripe.subscriptions.retrieve(found.id));
+  return c.json({ success: true, data: { ...state, confirm: state.refused ? used.confirm : null } });
 });
 
 // Webhook handler
@@ -234,7 +236,7 @@ stripeApp.post("/webhook", async (c) => {
   }
 
   try {
-    const subscriptionId = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? await useNewCard(stripe, event.data.object) : null);
+    const subscriptionId = subscriptionIdOf(event) ?? (event.type === "checkout.session.completed" ? (await useNewCard(stripe, event.data.object))?.id : null);
     if (!subscriptionId) return c.json({ success: true });
     if (!(await syncSubscription(c.env, stripe, subscriptionId))) {
       console.warn("stripe webhook: no such subscription, or it is of no profile here", { eventType: event.type, eventId: event.id });

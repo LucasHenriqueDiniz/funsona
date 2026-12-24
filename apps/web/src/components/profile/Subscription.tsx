@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { money, type SubscriptionState } from "@funsona/shared";
+import { money, type CardChanged, type SubscriptionState } from "@funsona/shared";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
@@ -13,6 +13,7 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
   const [busy, setBusy] = useState<"cancel" | "refund" | "resume" | "card" | null>(null);
   const [error, setError] = useState("");
   const [news, setNews] = useState("");
+  const [confirm, setConfirm] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -28,10 +29,12 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
     const session = new URLSearchParams(location.search).get("card");
     if (session) {
       history.replaceState(history.state, "", location.pathname + location.hash);
-      const res = await apiFetch<SubscriptionState>("/stripe/card/done", { method: "POST", auth: "required", body: JSON.stringify({ session }) });
+      const res = await apiFetch<CardChanged>("/stripe/card/done", { method: "POST", auth: "required", body: JSON.stringify({ session }) });
       if (res.data) {
         setState(res.data);
-        if (res.data.refused) setError("O cartão novo também foi recusado. Tente outro, ou fale com o seu banco.");
+        setConfirm(res.data.confirm);
+        if (res.data.confirm) setNews("Seu banco pede que você confirme a cobrança.");
+        else if (res.data.refused) setError("O cartão novo também foi recusado. Tente outro, ou fale com o seu banco.");
         else setNews("Cartão trocado. Seu Premium está em dia.");
         return;
       }
@@ -45,6 +48,7 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
   async function changeCard() {
     setBusy("card");
     setError("");
+    setNews("");
     const res = await apiFetch<{ url: string }>("/stripe/card", { method: "POST", auth: "required" });
     if (res.data?.url) return location.assign(res.data.url);
     setBusy(null);
@@ -80,21 +84,23 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[1.25rem] bg-[var(--box)] p-5">
         <Icon name="star" className={`h-9 w-9 shrink-0 ${refused ? "text-[var(--color-text-secondary)]" : "text-[var(--color-earned)]"}`} />
         <div className="min-w-0 flex-1 basis-48">
-          <p className="text-xl font-bold">{refused ? "Pagamento recusado" : `Premium ${plan === "year" ? "anual" : "mensal"}`}</p>
+          <p className="text-xl font-bold">{refused ? (confirm ? "Falta confirmar" : "Pagamento recusado") : `Premium ${plan === "year" ? "anual" : "mensal"}`}</p>
           <p className="text-[var(--color-text-secondary)]">
             {refused
-              ? `A cobrança de ${money(amount)} não passou, e o Premium parou. Com outro cartão, ele volta na hora.`
+              ? confirm ? `A cobrança de ${money(amount)} espera a sua confirmação. Depois dela, o Premium volta.` : `A cobrança de ${money(amount)} não passou, e o Premium parou. Com outro cartão, ele volta na hora.`
               : ends_at ? `Cancelado. Continua até ${day(ends_at)}, sem nova cobrança.` : `Renova em ${day(renews_at)} por ${money(amount)}.`}
           </p>
         </div>
-        {refused
+        {confirm
+          ? <a href={confirm} className="btn btn-play max-sm:w-full">Confirmar pagamento</a>
+          : refused
           ? <button type="button" className="btn btn-play max-sm:w-full" disabled={busy !== null} onClick={() => void changeCard()}>{busy === "card" ? "Abrindo…" : "Trocar cartão"}</button>
           : ends_at && <button type="button" className="btn btn-play" disabled={busy !== null} onClick={() => void change("resume")}>{busy === "resume" ? "Voltando…" : "Continuar assinando"}</button>}
       </div>
       <p className="mt-3 font-semibold empty:hidden" role="status">{news}</p>
-      {!ends_at && (
+      {(refused || !ends_at) && (
         <div className="mt-3 flex flex-wrap gap-2.5">
-          {!refused && <button type="button" className="btn btn-quiet max-sm:w-full" disabled={busy !== null} onClick={() => void changeCard()}>{busy === "card" ? "Abrindo…" : "Trocar cartão"}</button>}
+          {(!refused || confirm) && <button type="button" className="btn btn-quiet max-sm:w-full" disabled={busy !== null} onClick={() => void changeCard()}>{busy === "card" ? "Abrindo…" : "Trocar cartão"}</button>}
           <button type="button" className="btn btn-quiet max-sm:w-full" onClick={() => dialog.current?.showModal()}>Cancelar assinatura</button>
         </div>
       )}
