@@ -29,13 +29,15 @@ jobs:
 
       # Typecheck builds packages/shared first, because apps/api imports its
       # dist and not its source — without that a clean clone fails with TS2307.
-      # It covers the WHOLE workspace (`pnpm -r typecheck`), which is why there
-      # is no build step here: `pnpm -r build` runs `tsc --noEmit` in apps/api
-      # (already done by this step), `tsc` in packages/shared (same, in the
-      # first half) and `astro build` in apps/web — which Cloudflare Pages
-      # builds and publishes on every push, reporting back as a commit check.
+      # It covers the WHOLE workspace (`pnpm -r typecheck`), which does what
+      # `pnpm -r build` would in apps/api and packages/shared.
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Test
         run: pnpm test
+
+      # Cloudflare Pages builds the site again on every push; this build is only
+      # to look inside it.
+      - name: No demonstration in the production build
+        run: pnpm --filter @funsona/web build && node scripts/check-no-demo.mjs
