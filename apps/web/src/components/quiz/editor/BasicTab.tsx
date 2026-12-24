@@ -59,7 +59,7 @@ export default function BasicTab({ draft, change, onUploading, uploading, conten
             ))}
           </div>
           <p id="others-work-hint" className="field-hint">Um jogo, um filme, uma série, uma banda, um time ou uma empresa, por exemplo.</p>
-          <p role="status" className="note mt-3 empty:hidden">{othersWork && "A página deste quiz nunca terá anúncio e, por enquanto, fica fora do Google e das listas do site."}</p>
+          <div role="status">{othersWork && <p className="note mt-3">A página deste quiz nunca terá anúncio e, por enquanto, fica fora do Google e do Explorar.</p>}</div>
         </fieldset>
 
         <p className="text-[var(--color-text-muted)]">

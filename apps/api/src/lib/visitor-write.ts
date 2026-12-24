@@ -15,7 +15,7 @@ export const looksAutomated = ({ website, took_ms }: FormSigns) => Boolean(websi
 
 /** Rows a day from everybody without an account together. Far above what the site gets: it is for a flood that comes from many
  *  addresses. */
-const CEILING = { report: 300, contact: 100, rights: 50 };
+const CEILING = { report: 300, contact: 100, rights: 100 };
 
 /** The limits of a write that needs no account. Returns the answer to send when there is no room, or null to go on. */
 export async function visitorWriteLimit(c: Context<Env>, what: keyof typeof CEILING): Promise<Response | null> {

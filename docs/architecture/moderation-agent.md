@@ -34,7 +34,8 @@ At most 120 decisions an hour. Past that the answer is 429, with `Retry-After` i
 
 It cannot delete anything, see who wrote or who reported, read the messages of the contact form, create
 keys, or hide a quiz of the catalogue (`catalogue: true`): those are the pages that Google sends people
-to, and only an admin takes one down. It can dismiss reports about them.
+to, and only an admin takes one down. It can dismiss reports about them. It cannot restore a quiz that came
+down because the owner of the rights asked. In both cases the answer is 403, with the code `admin_only`.
 
 ## Reading the queue
 

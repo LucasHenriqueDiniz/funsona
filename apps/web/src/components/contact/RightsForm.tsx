@@ -31,6 +31,7 @@ export default function RightsForm({ link: given = "" }: { link?: string }) {
     if (!res.error) return setState("sent");
     setState("writing");
     if (res.status === 404) setError(`Não achamos um quiz no ar com esse link. Copie o endereço da página do quiz, ou escreva para ${CONTACT_EMAIL}.`);
+    else if (res.status === 400) setError("Confira os dados, principalmente o e-mail.");
     else if (res.status === 429) setError("Você já enviou vários pedidos hoje. Tente de novo amanhã.");
     else setError(`Não deu para enviar agora. Tente de novo ou escreva para ${CONTACT_EMAIL}.`);
   }
@@ -46,7 +47,8 @@ export default function RightsForm({ link: given = "" }: { link?: string }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    // method: pressed before the script arrives, the browser would put what was written in the address.
+    <form method="post" onSubmit={submit} noValidate className="space-y-5">
       <Field label="Link do quiz ou da imagem" type="url" inputMode="url" name="link" autoComplete="off" value={link} onChange={(event) => setLink(event.target.value)} placeholder="https://funsona.com/quiz/..." maxLength={500} />
       <Field label="Quem é você" type="text" name="name" autoComplete="name" value={who} onChange={(event) => setWho(event.target.value)} hint="Seu nome. Se for por uma empresa, o nome dela também." maxLength={200} />
       <TextField label="Por que é seu" name="why" value={why} onChange={(event) => setWhy(event.target.value)} rows={5} maxLength={MAX_WHY} hint="O que foi usado e onde está o original. Se for só uma imagem, diga qual." aside={why.length > MAX_WHY - 200 ? `${why.length}/${MAX_WHY}` : undefined} />
