@@ -28,13 +28,13 @@ const plays = (need: number) => goal("quiz_count", need);
 // further apart later, and the other goals come in between.
 export const COSMETICS: readonly Cosmetic[] = [
   { slot: "banner", id: "cena", name: "Vila", unlock: start },
-  { slot: "banner", id: "noite", name: "Noite", unlock: plays(5) },
-  { slot: "banner", id: "cor", name: "Sua cor", unlock: plays(30) },
   { slot: "banner", id: "poente", name: "Pôr do sol", unlock: plays(2) },
-  { slot: "banner", id: "mata", name: "Mata", unlock: goal("xp", 250) },
+  { slot: "banner", id: "noite", name: "Noite", unlock: plays(5) },
   { slot: "banner", id: "mar", name: "Maré", unlock: plays(10) },
-  { slot: "banner", id: "gibi", name: "Gibi", unlock: goal("xp", 500) },
+  { slot: "banner", id: "mata", name: "Mata", unlock: goal("xp", 250) },
   { slot: "banner", id: "brasa", name: "Brasa", unlock: goal("streak", 7) },
+  { slot: "banner", id: "cor", name: "Sua cor", unlock: plays(30) },
+  { slot: "banner", id: "gibi", name: "Gibi", unlock: goal("xp", 500) },
   { slot: "banner", id: "aurora", name: "Aurora", unlock: premium },
   { slot: "banner", id: "constelacao", name: "Constelação", unlock: premium },
   { slot: "banner", id: "neon", name: "Estrada neon", unlock: premium },
