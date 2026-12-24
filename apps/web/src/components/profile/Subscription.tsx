@@ -32,7 +32,7 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
       if (res.data) {
         setState(res.data);
         if (res.data.refused) setError("O cartão novo também foi recusado. Tente outro, ou fale com o seu banco.");
-        else setNews("Cartão trocado. As próximas cobranças vão para ele.");
+        else setNews("Cartão trocado. Seu Premium está em dia.");
         return;
       }
       setError(res.error ?? "O cartão não foi trocado. Tente de novo.");
@@ -110,11 +110,13 @@ export default function Subscription({ onSale }: { onSale: boolean }) {
             {refundable && <button type="button" className="btn btn-quiet" disabled={busy !== null} onClick={() => void change("refund")}>{busy === "refund" ? "Devolvendo…" : `Cancelar e receber ${money(amount)} de volta`}</button>}
             <button type="button" className="act justify-center" onClick={() => dialog.current?.close()}>{refused ? "Voltar" : "Continuar Premium"}</button>
           </div>
-          <p className="mt-4 leading-snug text-[var(--color-text-secondary)]">
-            {refundable
-              ? <>O dinheiro de volta vale até {day(refund_until!)}. Com ele, o Premium termina na hora.</>
-              : <>Precisa de um reembolso? Escreva pelo <a href="/contact" className="link">Contato</a>. A gente avalia caso a caso.</>}
-          </p>
+          {!refused && (
+            <p className="mt-4 leading-snug text-[var(--color-text-secondary)]">
+              {refundable
+                ? <>O dinheiro de volta vale até {day(refund_until!)}. Com ele, o Premium termina na hora.</>
+                : <>Precisa de um reembolso? Escreva pelo <a href="/contact" className="link">Contato</a>. A gente avalia caso a caso.</>}
+            </p>
+          )}
           <div className="mt-3"><FormError>{error}</FormError></div>
         </div>
       </dialog>
