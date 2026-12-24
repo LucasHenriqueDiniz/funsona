@@ -5,11 +5,21 @@ import { DEMO_ON } from "@/lib/demo";
 
 // Where Stripe's page would be. Nothing is charged and no card is asked for.
 if (!DEMO_ON) return Astro.rewrite("/404");
+const card = Astro.url.searchParams.has("cartao");
 const plan = Astro.url.searchParams.get("plano") === "year" ? "year" : "month";
 ---
 
 <Layout title="Pagamento de mentira | FunSona" description="Demonstração do pagamento." noindex>
   <div class="mx-auto max-w-[40rem] px-4 pb-24 pt-32 sm:px-6">
+    {card ? (<Fragment>
+      <h1 class="title text-[clamp(3rem,9vw,5rem)]">Cartão de mentira</h1>
+      <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">No site de verdade, aqui abre a página da Stripe que guarda o cartão novo. Nesta demonstração nenhum cartão é pedido.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="/settings?card=cs_demo_good#assinatura" class="btn btn-play">Fingir um cartão bom</a>
+        <a href="/settings?card=cs_demo_bad#assinatura" class="btn btn-quiet">Fingir outro recusado</a>
+        <a href="/settings#assinatura" class="act">Desistir</a>
+      </div>
+    </Fragment>) : (<Fragment>
     <h1 class="title text-[clamp(3rem,9vw,5rem)]">Pagamento de mentira</h1>
     <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">
       No site de verdade, aqui abre a página da Stripe para pagar {money(PLANS[plan].cents)} {PLANS[plan].every}.
@@ -20,6 +30,7 @@ const plan = Astro.url.searchParams.get("plano") === "year" ? "year" : "month";
       <a href="/profile/me?premium=cancel" class="act">Desistir</a>
     </div>
     <p id="demo-pay-said" role="alert" class="mt-3 font-semibold"></p>
+    </Fragment>)}
   </div>
 </Layout>
 

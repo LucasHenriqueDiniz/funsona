@@ -13,6 +13,7 @@ export const PEOPLE = {
   veio: "Quem jogou sem conta e criou uma",
   fora: "Quem não entrou",
   fechada: "Quem entrou, com a venda fechada",
+  recusado: "Quem é Premium e teve o cartão recusado",
 } as const;
 export type Person = keyof typeof PEOPLE;
 

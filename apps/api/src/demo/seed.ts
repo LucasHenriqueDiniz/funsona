@@ -16,6 +16,7 @@ const DAY = 24 * HOUR;
 const PERSONAS = [
   { id: "entrou", handle: "pessoa_exemplo", display_name: "Pessoa de Exemplo", bio: "Perfil inventado para ver as telas. Gosto de quiz de anime e erro todas de futebol.", is_admin: 1, week: 46, before: 214, plays: 11 },
   { id: "premium", handle: "pessoa_premium", display_name: "Pessoa Premium", bio: "Perfil inventado, com tudo do Premium.", is_admin: 0, week: 335, before: 645, plays: 14, outfit: { banner: "constelacao", frame: "orbita", name: "ouro", comment: "vidro" } },
+  { id: "recusado", handle: "pessoa_recusada", display_name: "Pessoa com Cartão Recusado", bio: null, is_admin: 0, week: 0, before: 120, plays: 4, outfit: { banner: "aurora", frame: "coroa", name: "ouro", comment: "vidro" } },
   { id: "nova", handle: "conta_nova", display_name: "Conta Nova", bio: null, is_admin: 0, week: 0, before: 0, plays: 0 },
 ];
 const ARRIVED = { id: "veio", clerk_user_id: "veio", handle: "recem_chegada", display_name: "Recém-chegada" };
@@ -127,7 +128,7 @@ export async function seed(env: Bindings, now: Date) {
     insert(db, "quiz_counts", counts),
     insert(db, "quiz_comments", comments),
     insert(db, "comment_likes", likes),
-    insert(db, "subscriptions", [{ id: "demo_year_premium", customer_id: "demo", profile_id: "premium", status: "active", current_period_end: new Date(now.getTime() + 362 * DAY).toISOString(), created_at: ago(3 * DAY), synced_at: ago(3 * DAY) }]),
+    insert(db, "subscriptions", [{ id: "demo_year_premium", customer_id: "demo", profile_id: "premium", status: "active", current_period_end: new Date(now.getTime() + 362 * DAY).toISOString(), created_at: ago(3 * DAY), synced_at: ago(3 * DAY) }, { id: "demo_month_recusado", customer_id: "demo", profile_id: "recusado", status: "past_due", current_period_end: new Date(now.getTime() + 29 * DAY).toISOString(), created_at: ago(32 * DAY), synced_at: ago(DAY) }]),
     insert(db, "content_reports", REPORTS.map(({ hours, ...report }) => ({ ...report, created_at: ago(hours * HOUR) }))),
     insert(db, "contact_messages", [{ ...MESSAGE, created_at: ago(DAY) }]),
     db.prepare("INSERT INTO demo_state (key, value) VALUES ('seeded_on', ?)").bind(dayInBrazil(now)),

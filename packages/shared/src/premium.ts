@@ -20,4 +20,6 @@ export interface SubscriptionState {
   ends_at: string | null;
   /** Until when the money comes back in full. Null once those days are over. */
   refund_until: string | null;
+  /** The last renewal was not paid: Premium is off until a card goes through. */
+  refused: boolean;
 }

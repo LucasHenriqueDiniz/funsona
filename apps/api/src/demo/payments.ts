@@ -12,7 +12,7 @@ payments.use(authMiddleware, requireAuth);
 
 type Row = { id: string; customer_id: string; status: string; current_period_end: string; canceled_at: string | null; created_at: string };
 const current = (env: Env["Bindings"], userId: string) =>
-  getDb(env).prepare("SELECT * FROM subscriptions WHERE profile_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 1").bind(userId).first<Row>();
+  getDb(env).prepare("SELECT * FROM subscriptions WHERE profile_id = ? AND status IN ('active', 'past_due') ORDER BY created_at DESC LIMIT 1").bind(userId).first<Row>();
 
 /** The plan is written in the id: 'demo_year_...'. */
 const planOf = ({ id }: Row): Plan => (id.startsWith("demo_year") ? "year" : "month");
@@ -25,6 +25,7 @@ function stateOf(row: Row): SubscriptionState {
     renews_at: row.current_period_end,
     ends_at: row.canceled_at && row.current_period_end,
     refund_until: refund > Date.now() ? new Date(refund).toISOString() : null,
+    refused: row.status === "past_due",
   };
 }
 const save = (env: Env["Bindings"], userId: string, row: Row) => saveSubscription(env, { ...row, profile_id: userId, synced_at: nowIso() });
@@ -62,9 +63,10 @@ payments.post("/cancel", async (c) => {
   const found = await current(c.env, userId);
   if (!found) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
   if (refund && !stateOf(found).refund_until) return c.json({ success: false, error: "O prazo de 7 dias para receber o dinheiro de volta já passou." }, 409);
-  const changed = { ...found, canceled_at: nowIso(), status: refund ? "canceled" : found.status };
+  const over = refund || found.status === "past_due";
+  const changed = { ...found, canceled_at: nowIso(), status: over ? "canceled" : found.status };
   await save(c.env, userId, changed);
-  return c.json({ success: true, data: refund ? null : stateOf(changed) });
+  return c.json({ success: true, data: over ? null : stateOf(changed) });
 });
 
 payments.post("/resume", async (c) => {
@@ -72,6 +74,17 @@ payments.post("/resume", async (c) => {
   const found = await current(c.env, userId);
   if (!found) return c.json({ success: false, error: "Você não tem uma assinatura para continuar." }, 404);
   const changed = { ...found, canceled_at: null };
+  await save(c.env, userId, changed);
+  return c.json({ success: true, data: stateOf(changed) });
+});
+
+payments.post("/card", (c) => c.json({ success: true, data: { url: "/demo/pagamento?cartao=1" } }));
+payments.post("/card/done", async (c) => {
+  const { session } = (await c.req.json().catch(() => ({}))) as { session?: string };
+  const userId = currentUserId(c);
+  const found = await current(c.env, userId);
+  if (!found) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
+  const changed = session === "cs_demo_good" ? { ...found, status: "active" } : found;
   await save(c.env, userId, changed);
   return c.json({ success: true, data: stateOf(changed) });
 });
