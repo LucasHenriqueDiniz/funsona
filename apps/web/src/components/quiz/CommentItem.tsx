@@ -30,7 +30,7 @@ export default function CommentItem({ comment, authorId, currentUserId, deleting
       <a href={profileHref(user)} className="h-fit rounded-full" tabIndex={-1} aria-hidden="true"><Face player={user} className="remark-face" /></a>
       <div className="min-w-0">
         <p className="remark-head">
-          <a href={profileHref(user)} className="min-w-0"><PlayerName player={user} /></a>
+          <a href={profileHref(user)} className="remark-who"><PlayerName player={user} /></a>
           {user.handle && <span className="remark-handle">@{user.handle}</span>}
           {authorId === user.id && <span className="remark-author">Fez este quiz</span>}
           <time dateTime={comment.created_at} title={fullDate(comment.created_at)}>{commentDate(comment.created_at)}</time>

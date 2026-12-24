@@ -60,7 +60,7 @@ function Quizzes({ anchor, title, quizzes, own = false, numbers = false, childre
   const id = useId();
   return (
     <section id={anchor} className="scroll-mt-24" aria-labelledby={id}>
-      <div className="section-head">
+      <div className="part-head">
         <h2 id={id} className="title">{title}</h2>
         {quizzes.length > ON_PHONE && (
           <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:!hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : `Ver todos os ${quizzes.length}`}</button>

@@ -726,17 +726,17 @@ span.avatar > span {
 }
 
 /* The name of a part of the page, and what can be done with it at the far end. */
-.section-head {
+.part-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.75rem;
   margin-bottom: 1rem;
 }
-.section-head h2 {
+.part-head h2 {
   font-size: clamp(2.6rem, 6vw, 4rem);
 }
-.section-head .act {
+.part-head .act {
   margin-left: auto;
 }
 
@@ -1122,6 +1122,31 @@ button.slot-letter:hover,
 }
 
 /* ── Sections ───────────────────────────────────────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.section-head h2 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+}
+.section-head p {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+}
+.section-head a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  color: var(--tint);
+  font-weight: 700;
+}
+.section-head a:hover {
+  color: var(--tint-strong);
+}
 .fold {
   border-top: 1px solid var(--line);
 }
