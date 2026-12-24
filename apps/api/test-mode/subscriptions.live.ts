@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { PLANS } from "@funsona/shared";
-import { DAY, usePremiumAtStripe } from "./stripe.js";
+import { openPage } from "../src/lib/subscriptions.js";
+import { DAY, STATEMENT, usePremiumAtStripe } from "./stripe.js";
 
 const at = usePremiumAtStripe();
 
@@ -8,7 +9,7 @@ const statusOf = async (id: string) => (await at.stripe.subscriptions.retrieve(i
 const outfitOf = async (user: Parameters<typeof at.ask>[0]) => (await at.ask<{ outfit: { banner?: string } }>(user, "/auth/me")).data?.outfit;
 
 test("a renewal goes through, and Premium goes on with a new date", async () => {
-  const { user, clock } = await at.subscriber();
+  const { user, customer, clock } = await at.subscriber();
   const before = (await at.ask(user, "/stripe/subscription")).data!;
   expect(before).toMatchObject({ plan: "month", amount: PLANS.month.cents, refused: false, ends_at: null });
 
@@ -16,6 +17,17 @@ test("a renewal goes through, and Premium goes on with a new date", async () => 
   expect(await at.isPremium(user)).toBe(true);
   const after = (await at.ask(user, "/stripe/subscription")).data!;
   expect(Date.parse(after.renews_at) - Date.parse(before.renews_at)).toBeGreaterThan(27 * DAY * 1000);
+
+  const { data: charges } = await at.stripe.charges.list({ customer });
+  expect(charges.map((charge) => charge.calculated_statement_descriptor)).toEqual([STATEMENT, STATEMENT]);
+});
+
+test("the payment page says the name that the code gives it, and not the one of the account", async () => {
+  const { customer } = await at.person();
+  const page = { mode: "setup", customer, payment_method_types: ["card"], success_url: "http://localhost:4321/", branding_settings: { display_name: "FunSona Teste" } };
+  const session = await openPage(at.stripe, page as Parameters<typeof openPage>[1]);
+  expect(session).toMatchObject({ branding_settings: { display_name: "FunSona Teste" } });
+  console.log(`LOOK: ${session.url}`);
 });
 
 test("a refused renewal stops Premium, another refused card changes nothing, and a good one brings it back", async () => {

@@ -15,6 +15,9 @@ const EVENTS = [
   "customer.updated",
 ];
 
+/** Not the name of the account, so that a charge shows which of the two won. */
+export const STATEMENT = "FUNSONA TESTE";
+
 export const DAY = 86_400;
 const MONTH = 32 * DAY;
 export const now = () => Math.floor(Date.now() / 1000);
@@ -39,7 +42,7 @@ export function usePremiumAtStripe() {
     api.env.STRIPE_SECRET_KEY = key;
     api.env.PREMIUM_SALES = "on";
     stripe = getStripe(api.env);
-    product = (await stripe.products.create({ name: "FunSona Premium", metadata: { run } })).id;
+    product = (await stripe.products.create({ name: "FunSona Premium", statement_descriptor: STATEMENT, metadata: { run } })).id;
   });
 
   afterAll(async () => {
@@ -112,7 +115,7 @@ export function usePremiumAtStripe() {
     async changeCard({ customer, subscription }: Subscriber, card: string) {
       const intent = await stripe.setupIntents.create({ customer, payment_method: await self.keep(customer, card), payment_method_types: ["card"] });
       const session = { mode: "setup", status: "complete", setup_intent: intent.id, metadata: { subscription_id: subscription } } as unknown as Stripe.Checkout.Session;
-      const used = await useNewCard(stripe, session);
+      const used = await useNewCard(api.env, stripe, session);
       await self.deliver();
       return used;
     },
