@@ -51,6 +51,7 @@ export function fakeStripe() {
     const customer = url.searchParams.get("customer");
     if (customer && deletedCustomers.has(customer)) return undefined;
 
+    if (resource === "account") return { id: "acct_1234abcd" };
     if (resource === "customers") {
       if (method === "GET") {
         if (deletedCustomers.has(path[0])) return { id: path[0], deleted: true };

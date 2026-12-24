@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { reportStripeKey } from "../lib/subscriptions.js";
 import { useTestApi, type TestUser } from "../test/api.js";
 import { fakeStripe, stripeEvent } from "../test/stripe.js";
 
@@ -508,4 +509,14 @@ test.each(["unpaid", "past_due"])("a subscription of the other business that is 
   expect(await receive("checkout.session.completed", { ...stripe.keepCard("pm_3"), mode: "setup", metadata: { subscription_id: "sub_other" } })).toBe(200);
   expect(stripe.writes).toEqual([]);
   expect(stripe.subscriptions[0].status).toBe(status);
+});
+
+test("the log of the day says whether the key works, and shows none of it", async () => {
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  await reportStripeKey(api.env);
+  expect(log.mock.calls).toEqual([["stripe key", { live: false, account: "abcd" }]]);
+  stripe.down = true;
+  await reportStripeKey(api.env);
+  expect(error.mock.calls).toEqual([["stripe key refused", { type: "StripeAPIError" }]]);
 });
