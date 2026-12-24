@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import { Field, FormError, FormSent, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
 const CONTACT_EMAIL = "support@funsona.com";
@@ -38,11 +38,10 @@ export default function RightsForm({ link: given = "" }: { link?: string }) {
 
   if (state === "sent") {
     return (
-      <div role="status">
-        <p className="title text-[2.4rem]">Pedido enviado</p>
+      <FormSent title="Pedido enviado">
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Quem mantém o site vai ler e, se for o caso, tirar do ar.{email.trim() && ` Se precisar, a resposta vai para ${email.trim()}.`}</p>
         <button type="button" className="btn btn-quiet mt-5" onClick={() => { setLink(""); setWhy(""); setState("writing"); }}>Fazer outro pedido</button>
-      </div>
+      </FormSent>
     );
   }
 

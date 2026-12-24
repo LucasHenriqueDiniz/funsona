@@ -79,9 +79,9 @@ export default function ModerationQueue() {
                 <span className="text-[var(--color-text-muted)]">{when(report.created_at)}{report.signed_in || report.owner ? "" : ", sem conta"}</span>
                 {report.owner && (
                   <span className="block break-words text-[var(--color-text-secondary)]">
-                    {report.owner.who}
-                    {report.owner.email && <>, <a href={`mailto:${report.owner.email}?subject=${encodeURIComponent("Seu pedido ao FunSona")}`} className="link inline-flex min-h-11 items-center">{report.owner.email}</a></>}
-                    {". Link enviado: "}{report.owner.link}
+                    Quem pediu: {report.owner.who}<br />
+                    Link enviado: {report.owner.link}<br />
+                    {report.owner.email && <a href={`mailto:${report.owner.email}?subject=${encodeURIComponent("Seu pedido ao FunSona")}`} className="link inline-flex min-h-11 items-center">{report.owner.email}</a>}
                   </span>
                 )}
               </li>

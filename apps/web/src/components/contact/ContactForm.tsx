@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import { Field, FormError, FormSent, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
 const CONTACT_EMAIL = "support@funsona.com";
@@ -30,11 +30,10 @@ export default function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div role="status">
-        <p className="title text-[2.4rem]">Mensagem enviada</p>
+      <FormSent title="Mensagem enviada">
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">A resposta vai para {email.trim()}. Quem responde é a pessoa que mantém o site.</p>
         <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>Escrever outra</button>
-      </div>
+      </FormSent>
     );
   }
 

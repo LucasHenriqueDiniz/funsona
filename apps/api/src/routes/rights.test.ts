@@ -70,7 +70,7 @@ test("an agent does not see the request and does not close it", async () => {
 
 test("the link can be of the page or of a picture in it, and only of a quiz that is up", async () => {
   await api.env.DB.prepare("UPDATE quizzes SET cover_url = ? WHERE id = ?").bind(PICTURE, quiz.id).run();
-  await api.env.DB.prepare("INSERT INTO quiz_slug_redirects (old_slug, new_slug) VALUES ('antigo', ?)").bind(quiz.slug).run();
+  await api.env.DB.prepare("INSERT INTO quiz_slug_redirects (old_slug, new_slug, quiz_id) VALUES ('antigo', ?, ?)").bind(quiz.slug, quiz.id).run();
   for (const link of [`funsona.com/quiz/${quiz.slug}/play?x=1`, "https://funsona.com/quiz/antigo", PICTURE, PICTURE.replace(".webp", ".w640.webp")]) {
     expect([link, (await ask({ link })).status]).toEqual([link, 201]);
   }
