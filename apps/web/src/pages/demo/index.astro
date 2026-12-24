@@ -21,6 +21,12 @@ const now = personIn(Astro.request.headers.get("cookie"));
 
 const QUIZ = "/quiz/qual-personagem-overwatch-e-voce";
 const screens: [string, Person, [string, string, string][]][] = [
+  ["Novo: três quizzes refeitos, com desenho nosso", "entrou", [
+    ["Rick and Morty: jogar", "/quiz/qual-personagem-de-rick-e-morty-voce-e-descubra-com-este-quiz/play", "O mesmo quiz, com sete pessoas desenhadas por nós no lugar dos objetos."],
+    ["Overwatch: jogar", "/quiz/qual-personagem-overwatch-e-voce/play", "O mesmo quiz, com oito heróis nossos."],
+    ["O mesmo elenco num tema livre: jogar", "/quiz/que-heroi-voce-seria-numa-equipe/play", "Sem marca de ninguém: nomes, textos e desenhos nossos."],
+    ["Carros: jogar", "/quiz/que-carro-devo-comprar-baseado-na-minha-personalidade-descubra-aqui/play", "Agora o Fusca é um Fusca."],
+  ]],
   ["Novo: a escada de peças, com conta zerada", "veio", [
     ["Jogar o primeiro quiz", `${QUIZ}/play`, "No fim abre a primeira moldura. Jogue outro quiz em seguida e abre um banner."],
     ["Personalizar sem ter jogado nada", "/profile/customize", "Uma peça de cada, o que falta para as outras, e o Premium só para ver."],
