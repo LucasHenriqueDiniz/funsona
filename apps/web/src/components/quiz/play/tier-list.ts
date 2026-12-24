@@ -112,7 +112,7 @@ export function boardCard(quiz: QuizPayload, items: Item[], board: Board) {
         const [x, itemY] = [margin + label + gap + (i % perLine) * side, y + Math.floor(i / perLine) * side];
         const inner = side - gap;
         const picture = pictures.get(id);
-        canvas.fillStyle = `oklch(0.4 0.1 ${(hue + i * 47) % 360})`;
+        canvas.fillStyle = `oklch(0.42 0.12 ${hue})`;
         canvas.fillRect(x, itemY + gap / 2, inner, inner);
         if (picture) drawCover(canvas, picture, x, itemY + gap / 2, inner, inner);
         if (picture && lineCount > 1) return;

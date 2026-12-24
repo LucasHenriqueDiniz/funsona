@@ -192,7 +192,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         }}
       >
         {byDistance.length > 0 && (
-          <section aria-labelledby="todos">
+          <section aria-labelledby="todos" className="lg:col-span-2">
             <h2 id="todos" className="title text-[clamp(2.4rem,7vw,3.4rem)]">Você e todo mundo</h2>
             <ol className="tier-crowd">
               {byDistance.map(({ item, mine, crowd }) => (

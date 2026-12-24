@@ -42,12 +42,14 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
   const faces = cast.filter((member) => member.imageUrl);
   const canGuess = !mine && faces.length > 1;
 
-  const question = mine
+  // Only a character or a kind of person can match somebody: a score, a vote or a list cannot.
+  const matches = mine && cast.some(({ title }) => title === mine.title);
+  const question = matches
     ? `Você tirou ${mine.title}. Combina com você?`
     : canGuess
       ? "Qual resultado você acha que vai tirar?"
       : "O que você achou deste quiz?";
-  const replies = mine
+  const replies = matches
     ? [
         { label: "Acertou em cheio", text: `Tirei ${mine.title}. Acertou em cheio!` },
         { label: "Passou longe", text: `Tirei ${mine.title}, mas passou longe.` },
