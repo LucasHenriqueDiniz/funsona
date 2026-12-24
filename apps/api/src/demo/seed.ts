@@ -1,6 +1,6 @@
 import { calculateLevel, dayInBrazil, rankingStart, type Outfit, type PlayerLook } from "@funsona/shared";
 import type { Env } from "../index.js";
-import { getDb, SEED_AUTHOR_ID } from "../db/client.js";
+import { getDb, openPieces, SEED_AUTHOR_ID } from "../db/client.js";
 import { CONVERSATION, EXAMPLE_CONTENT, MESSAGE, REPORTS } from "./words.js";
 import { GAMES, TALLIES } from "./games.js";
 import { CROWD } from "./people.js";
@@ -133,6 +133,8 @@ export async function seed(env: Bindings, now: Date) {
     insert(db, "contact_messages", [{ ...MESSAGE, created_at: ago(DAY) }]),
     db.prepare("INSERT INTO demo_state (key, value) VALUES ('seeded_on', ?)").bind(dayInBrazil(now)),
   ]);
+  // What they played for is already open, so nobody is told about it on the first visit.
+  for (const { id } of PERSONAS) await openPieces(env, id);
   await newAccount(env, now);
 }
 
