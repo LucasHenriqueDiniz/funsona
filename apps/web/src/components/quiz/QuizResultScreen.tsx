@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
+import { useProfile } from "@/lib/use-profile";
 import { NextPieceTile, OpenedPieces } from "@/components/player/Pieces";
 import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
@@ -49,9 +50,10 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const [relatedLoaded, setRelatedLoaded] = useState(false);
   const showAd = useCallback(() => setRelatedLoaded(true), []);
 
+  const { profile } = useProfile();
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
-  const look = climb?.around.find(({ mine }) => mine)?.player ?? { handle: "", display_name: "Você" };
+  const look = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;

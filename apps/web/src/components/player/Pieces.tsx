@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { DEFAULT_OUTFIT, colourOf, pieceOf, type Cosmetic, type NextPiece, type PlayerLook } from "@funsona/shared";
+import { DEFAULT_OUTFIT, colourOf, pieceKey, pieceOf, type Cosmetic, type NextPiece, type PlayerLook } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
 import { counted, NEW_PIECE, newPiece } from "@/lib/pieces";
@@ -21,48 +21,74 @@ export function Piece({ item: { slot, id }, look, image }: { item: Cosmetic; loo
 
 /** The result comes first: the prize waits for it to be on the screen. */
 const WAIT_MS = 1400;
+/** A piece opens once. Another result on the same page must not say it again. */
+const told = new Set<string>();
 
 /** The pieces that this play opened, one at a time, over the bottom of the result. */
 export function OpenedPieces({ fresh, look }: { fresh: string[]; look: PlayerLook }) {
-  const items = fresh.map(pieceOf).filter((item) => item !== undefined);
+  const [items] = useState(() => fresh.filter((key) => !told.has(key)).map(pieceOf).filter((item) => item !== undefined));
   const [at, setAt] = useState(-1);
-  const [equip, setEquip] = useState<"no" | "sending" | "yes" | "failed">("no");
   const item = items[at];
 
   useEffect(() => {
     const timer = setTimeout(() => setAt(0), WAIT_MS);
     return () => clearTimeout(timer);
   }, []);
+  useEffect(() => {
+    if (item) told.add(pieceKey(item));
+  }, [item]);
 
-  async function wear({ slot, id }: Cosmetic) {
-    setEquip("sending");
-    const { error } = await apiFetch("/users/me/outfit", { method: "PUT", auth: "required", body: JSON.stringify({ [slot]: id }) });
-    setEquip(error ? "failed" : "yes");
-  }
-  function show(next: number) {
-    setEquip("no");
-    setAt(next);
+  function close() {
+    setAt(items.length);
+    // The button that had the focus is gone: back to the title of the result.
+    document.querySelector<HTMLElement>(".result-stage h1")?.focus({ preventScroll: true });
   }
 
   return (
-    <div className="opened" data-open={item ? "" : undefined}>
+    <div className="opened">
       <p role="status" className="sr-only">{item && `${newPiece(item)}. Você já pode equipar.`}</p>
-      {item && (
-        <div key={item.id + item.slot} className="opened-card night lively">
-          <div className="opened-piece"><Piece item={item} look={look} /><i className="opened-lock"><Icon name="lock" className="h-6 w-6" /></i></div>
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold text-[var(--color-earned)]">{NEW_PIECE[item.slot]}{items.length > 1 && <span className="text-[var(--color-text-muted)]"> · {at + 1} de {items.length}</span>}</p>
-            <p className="title opened-name">{item.name}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {equip === "yes"
-                ? <a href="/profile/customize" className="btn btn-quiet h-11 px-4"><Icon name="check" className="h-5 w-5" />Equipado</a>
-                : <button type="button" className="btn btn-play h-11 px-5" disabled={equip === "sending"} onClick={() => void wear(item)}>{equip === "sending" ? "Equipando…" : equip === "failed" ? "Tentar de novo" : "Equipar"}</button>}
-              {at + 1 < items.length && <button type="button" className="act" onClick={() => show(at + 1)}>Ver a próxima<Icon name="next" className="h-4 w-4" /></button>}
-            </div>
-          </div>
-          <button type="button" className="opened-close" aria-label="Fechar" onClick={() => setAt(items.length)}><Icon name="close" className="h-5 w-5" /></button>
+      {item && <OpenedCard key={pieceKey(item)} item={item} look={look} place={items.length > 1 ? `${at + 1} de ${items.length}` : undefined} focused={at > 0} onNext={at + 1 < items.length ? () => setAt(at + 1) : undefined} onClose={close} />}
+    </div>
+  );
+}
+
+interface OpenedCardProps {
+  item: Cosmetic;
+  look: PlayerLook;
+  /** "1 de 3", when this play opened more than one. */
+  place?: string;
+  /** Whether it came by the button of the one before, which had the focus. */
+  focused: boolean;
+  onNext?: () => void;
+  onClose: () => void;
+}
+
+function OpenedCard({ item, look, place, focused, onNext, onClose }: OpenedCardProps) {
+  const [equip, setEquip] = useState<"no" | "sending" | "yes" | "failed">("no");
+
+  async function wear() {
+    if (equip === "sending" || equip === "yes") return;
+    setEquip("sending");
+    const { error } = await apiFetch("/users/me/outfit", { method: "PUT", auth: "required", body: JSON.stringify({ [item.slot]: item.id }) });
+    setEquip(error ? "failed" : "yes");
+  }
+
+  return (
+    <div className="opened-card night lively">
+      <div className="opened-piece"><Piece item={item} look={look} /><i className="opened-lock"><Icon name="lock" className="h-6 w-6" /></i></div>
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold text-[var(--color-earned)]">{NEW_PIECE[item.slot]}{place && <span className="text-[var(--color-text-muted)]"> · {place}</span>}</p>
+        <p className="title opened-name">{item.name}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {/* The same button all the way, so that whoever pressed it with the keyboard stays on it. */}
+          <button type="button" autoFocus={focused} aria-disabled={equip === "sending" || equip === "yes" || undefined} className={`btn h-11 ${equip === "yes" ? "btn-quiet px-4" : "btn-play px-5"}`} onClick={() => void wear()}>
+            {equip === "yes" ? <><Icon name="check" className="h-5 w-5" />Equipado</> : equip === "sending" ? "Equipando…" : equip === "failed" ? "Tentar de novo" : "Equipar"}
+          </button>
+          {onNext && <button type="button" className="act" onClick={onNext}>Ver a próxima<Icon name="next" className="h-4 w-4" /></button>}
         </div>
-      )}
+        {equip === "failed" && <p role="alert" className="sr-only">Não deu para equipar.</p>}
+      </div>
+      <button type="button" className="opened-close" aria-label="Fechar" onClick={onClose}><Icon name="close" className="h-5 w-5" /></button>
     </div>
   );
 }

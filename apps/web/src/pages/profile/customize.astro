@@ -3,6 +3,7 @@ import Customize from "@/components/player/Customize";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { apiUnavailableResponse } from "@/lib/api-unavailable";
 import { coverPicture } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
@@ -11,9 +12,10 @@ import { wearable, type OpenedPieces, type Wearer } from "@funsona/shared";
 const user = await getProfile(Astro);
 if (!user) return Astro.redirect("/login?redirect=/profile/customize");
 
-const [{ data: pieces }, { onSale }] = await Promise.all([apiFetchServer<OpenedPieces>(Astro, "/users/me/pieces"), premiumNow(Astro, user)]);
-// With no answer, only what is everybody's is open.
-const { opened, fresh, counts } = pieces ?? { opened: [], fresh: [], counts: { quiz_count: 0, xp: user.xp || 0, streak: 0, quiz_created: 0, likes_received: 0 } };
+const [pieces, { onSale }] = await Promise.all([apiFetchServer<OpenedPieces>(Astro, "/users/me/pieces"), premiumNow(Astro, user)]);
+// With no answer the person would seem to have lost what they opened.
+if (!pieces.data) return apiUnavailableResponse(Astro.url.pathname, pieces);
+const { opened, fresh, counts } = pieces.data;
 const who: Wearer = { is_premium: user.is_premium, opened };
 const { handle, display_name, avatar_url, level, is_premium, xp } = user;
 ---

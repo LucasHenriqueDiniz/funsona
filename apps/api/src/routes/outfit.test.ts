@@ -1,5 +1,5 @@
-import { COSMETIC_SLOTS, COSMETICS, DEFAULT_OUTFIT, type OpenedPieces } from "@funsona/shared";
-import { beforeEach, expect, test } from "vitest";
+import { COSMETIC_SLOTS, COSMETICS, DEFAULT_OUTFIT, pieceOf, type OpenedPieces } from "@funsona/shared";
+import { beforeEach, expect, inject, test } from "vitest";
 import { useTestApi, type TestUser } from "../test/api.js";
 
 const api = useTestApi();
@@ -74,6 +74,19 @@ test("a piece stays open when what opened it is gone", async () => {
   await api.env.DB.prepare("DELETE FROM quiz_results WHERE quiz_id = ?").bind(id).run();
   expect(await pieces()).toMatchObject({ opened: ["frame:aro"], counts: { quiz_count: 0 } });
   expect((await wear({ frame: "aro" })).status).toBe(200);
+});
+
+test("who wore a piece, or had earned it with an achievement, still has it on the day the ladder arrives", async () => {
+  await api.env.DB.batch([
+    api.env.DB.prepare("UPDATE profiles SET outfit = ? WHERE id = ?").bind(JSON.stringify({ colour: "azul", banner: "noite", frame: "costura" }), ana.id),
+    ...["ach_streak_7", "ach_xp_500", "ach_xp_1000"].map((id) => api.env.DB.prepare("INSERT INTO user_achievements (user_id, achievement_id, earned_at) VALUES (?, ?, '2026-12-01')").bind(ana.id, id)),
+  ]);
+  const inserts = inject("migrations").filter((sql) => sql.includes("INTO opened_pieces"));
+  expect(inserts).toHaveLength(2);
+  await api.env.DB.batch(inserts.map((sql) => api.env.DB.prepare(sql)));
+  const { opened } = await pieces();
+  expect(opened.sort()).toEqual(["banner:brasa", "banner:gibi", "banner:noite", "frame:costura", "name:coral"]);
+  expect(opened.map(pieceOf)).not.toContain(undefined);
 });
 
 test("an item that is not theirs is refused, and nothing changes", async () => {
