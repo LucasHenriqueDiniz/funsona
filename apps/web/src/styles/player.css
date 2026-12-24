@@ -217,7 +217,7 @@ a.rank-row:hover {
 }
 /* Every row the same height, so that one step is one row and its gap. */
 .climb .rank-row {
-  height: 5.5rem;
+  height: 4.6rem;
 }
 .climb-me {
   position: relative;
@@ -238,6 +238,15 @@ a.rank-row:hover {
   color: #2a1a00;
   font-size: 1.25rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+/* The place, counting down where the words will be. */
+.climb-place {
+  position: absolute;
+  top: 2.6rem;
+  left: 0;
+  font-size: clamp(5rem, 13vw, 8.5rem);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .climb:not([data-done]) :is(h2, h2 + p, .climb-again) {
