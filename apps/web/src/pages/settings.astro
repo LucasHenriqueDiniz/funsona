@@ -55,11 +55,11 @@ const sections: { id: string; label: string; icon: IconName }[] = [
 
         <section id="assinatura" aria-labelledby="assinatura-titulo">
           <h2 id="assinatura-titulo" class="title">Assinatura</h2>
-          <Subscription client:visible onSale={Boolean(settings?.stripe_enabled)} />
+          <Subscription client:idle onSale={Boolean(settings?.stripe_enabled)} />
         </section>
 
         <section id="excluir">
-          <DeleteAccount client:visible handle={user.handle} mayPay={Boolean(user.stripe_customer_id)} />
+          <DeleteAccount client:idle handle={user.handle} mayPay={Boolean(user.stripe_customer_id)} />
         </section>
       </div>
     </div>
