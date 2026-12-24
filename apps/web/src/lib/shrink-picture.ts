@@ -11,8 +11,9 @@ export async function shrinkPicture(file: File, longest: number): Promise<File> 
   if (!PICTURE_TYPES.includes(file.type)) throw new Error("Formato não suportado. Use JPEG, PNG, WebP ou AVIF.");
   if (file.size > CHOSEN_MB * 1024 * 1024) throw new Error(`Arquivo muito grande. Máximo: ${CHOSEN_MB} MB.`);
   const smaller = await redraw(file, longest).catch(() => null);
+  if (!smaller) throw new Error("Não deu para abrir esta imagem. Tente outra.");
   // A photo always goes redrawn. A drawing that was already small and light goes as it is.
-  const sent = smaller && (smaller.size < file.size || file.type === "image/jpeg") ? smaller : file;
+  const sent = smaller.size < file.size || file.type === "image/jpeg" ? smaller : file;
   if (sent.size > SENT_MB * 1024 * 1024) throw new Error("Não deu para reduzir esta imagem. Escolha uma menor.");
   return sent;
 }
