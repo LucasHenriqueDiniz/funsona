@@ -42,7 +42,7 @@ export function RankSpecimen({ player, xp = 540, style }: { player: PlayerLook; 
     <div className="grid gap-1.5" style={style}>
       <div className="opacity-60"><RankRow rank={11} xp={xp + 22} player={neighbour("Quem está na frente", 5)} tight still /></div>
       <RankRow rank={12} xp={xp} player={player} tight still mine />
-      <div className="opacity-60"><RankRow rank={13} xp={xp - 35} player={neighbour("Quem vem atrás", 4)} tight still /></div>
+      <div className="opacity-60"><RankRow rank={13} xp={Math.max(0, xp - 35)} player={neighbour("Quem vem atrás", 4)} tight still /></div>
     </div>
   );
 }

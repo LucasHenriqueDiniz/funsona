@@ -4,6 +4,7 @@ import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
 import { claimGuestPlays, CLIMB_ID, keepTicket } from "@/lib/guest-plays";
 import { readPlay } from "@/lib/last-play";
+import type { PlayedPieces } from "@/lib/pieces";
 import { refreshRanking } from "@/lib/use-ranking";
 import { COMMENTS_ID } from "../use-comments";
 import type { Answers } from "./quiz-content";
@@ -12,6 +13,7 @@ import type { Answers } from "./quiz-content";
 export interface SavedPlay {
   xp_gained: number;
   climb?: RankingClimb | null;
+  pieces?: PlayedPieces | null;
   /** For a visitor: what this play would be worth with an account, and the ticket that makes it count later. */
   guest?: { xp: number; claim: string; climb: RankingClimb } | null;
 }

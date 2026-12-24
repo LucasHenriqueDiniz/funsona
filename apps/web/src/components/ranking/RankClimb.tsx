@@ -105,7 +105,7 @@ export function RankClimb({ climb, xpGained, invite }: RankClimbProps) {
         {!done && <p className="climb-place title" aria-hidden="true">{rank}º</p>}
         <h2 id={CLIMB_ID} className="title mt-3 scroll-mt-28 text-[clamp(2.6rem,7vw,4.6rem)]">{heading}</h2>
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">
-          {invite ? <>Este quiz valeu <strong className="text-[var(--color-text-primary)]">{xpGained} XP</strong> no ranking {WINDOWS[span]}. Crie uma conta e salve seu resultado: ele conta de verdade.</> : <>
+          {invite ? <>Este quiz valeu <strong className="text-[var(--color-text-primary)]">{xpGained} XP</strong> no ranking {WINDOWS[span]}. Crie uma conta e salve seu resultado: ele conta de verdade e já abre sua primeira moldura.</> : <>
             Ranking {WINDOWS[span]}, com os {xpGained} XP deste quiz.
             {above && <> {missingXp(above.xp, me.xp).verb} <strong className="text-[var(--color-text-primary)]">{missingXp(above.xp, me.xp).amount}</strong> para passar {nameOf(above.player)}.</>}
           </>}
