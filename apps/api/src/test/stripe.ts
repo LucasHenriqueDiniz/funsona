@@ -10,7 +10,7 @@ type Subscription = {
   cancel_at_period_end?: boolean;
   default_payment_method?: string;
 };
-type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number; mode?: string; setup_intent?: string };
+type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number; mode?: string; setup_intent?: string; created?: number };
 type Invoice = { id: string; subscription: string; payment_intent: string; amount_paid: number; status?: "paid" | "open" };
 
 /** Stripe in memory: the calls this API makes, answered the way api.stripe.com answers them. Give `fetch` to
@@ -27,6 +27,8 @@ export function fakeStripe() {
   const cards = new Map<string, string>();
   /** Cards that the bank refuses. */
   const refusedCards = new Set<string>();
+  /** Cards whose bank wants the person to confirm each charge. */
+  const askingCards = new Set<string>();
   /** Ids of customers deleted in Stripe's dashboard. */
   const deletedCustomers = new Set<string>();
   /** Every request that changed something, in order: "DELETE /v1/subscriptions/sub_1". */
@@ -55,9 +57,8 @@ export function fakeStripe() {
       if (path.length === 0) return list(subscriptions.filter((s) => s.customer === customer && s.status !== "canceled").map(whole));
       const found = subscriptions.find((s) => s.id === path[0]);
       if (found && method === "DELETE") found.status = "canceled";
-      if (found?.status === "canceled" && method === "POST") return undefined;
       if (found && method === "POST" && form.has("cancel_at_period_end")) found.cancel_at_period_end = form.get("cancel_at_period_end") === "true";
-      if (found && method === "POST" && form.has("default_payment_method")) found.default_payment_method = form.get("default_payment_method")!;
+      if (found && method === "POST" && form.has("default_payment_method")) Object.assign(found, { default_payment_method: form.get("default_payment_method"), metadata: { ...found.metadata, card_chosen_at: form.get("metadata[card_chosen_at]") ?? "" } });
       return found && whole(found);
     }
     if (resource === "invoices") {
@@ -66,7 +67,7 @@ export function fakeStripe() {
         invoice.status = "paid";
         for (const s of subscriptions) if (s.id === invoice.subscription) s.status = "active";
       }
-      if (path[0]) return invoice;
+      if (path[0]) return invoice && { hosted_invoice_url: `https://invoice.stripe.com/${invoice.id}`, ...invoice };
       const status = url.searchParams.get("status");
       return list(invoices.filter((one) => one.subscription === url.searchParams.get("subscription") && (!status || (one.status ?? "paid") === status)));
     }
@@ -88,7 +89,7 @@ export function fakeStripe() {
         return list(sessions.filter((s) => s.customer === customer && (!status || s.status === status)));
       }
       const next = `cs_${sessions.length + 1}`;
-      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, mode: form.get("mode") ?? "", metadata: { plan: form.get("metadata[plan]") ?? "", subscription_id: form.get("metadata[subscription_id]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
+      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, created: 1766000000 + sessions.length, mode: form.get("mode") ?? "", metadata: { plan: form.get("metadata[plan]") ?? "", subscription_id: form.get("metadata[subscription_id]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
       return sessions[0];
     }
     return undefined;
@@ -103,6 +104,7 @@ export function fakeStripe() {
     customers,
     deletedCustomers,
     refusedCards,
+    askingCards,
     writes,
     /** The person typed a card in the last "change card" page. */
     keepCard(card: string) {
@@ -134,6 +136,9 @@ export function fakeStripe() {
       if (this.noBalance && url.pathname === "/v1/refunds") return keep({ error: { type: "invalid_request_error", code: "insufficient_funds", message: "Insufficient funds" } }, 400);
       const card = new URLSearchParams(text).get("payment_method");
       if (url.pathname.endsWith("/pay") && card && refusedCards.has(card)) return keep({ error: { type: "card_error", code: "card_declined", message: "Your card was declined." } }, 402);
+      if (url.pathname.endsWith("/pay") && card && askingCards.has(card)) return keep({ error: { type: "invalid_request_error", code: "invoice_payment_intent_requires_action", message: "This payment requires additional user action." } }, 400);
+      const over = request.method === "POST" && subscriptions.some(({ id, status }) => status === "canceled" && url.pathname === `/v1/subscriptions/${id}`);
+      if (over) return keep({ error: { type: "invalid_request_error", message: "A canceled subscription can only update its cancellation_details and metadata." } }, 400);
       if (request.method !== "GET") writes.push(`${request.method} ${url.pathname}`);
       const body = answer(request.method, url, new URLSearchParams(text));
       return body ? keep(body) : keep({ error: { type: "invalid_request_error", code: "resource_missing", message: "No such object" } }, 404);

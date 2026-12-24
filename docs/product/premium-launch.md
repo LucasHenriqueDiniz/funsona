@@ -12,8 +12,11 @@ English ones.
 | | |
 |---|---|
 | products and prices | **none to create.** The checkout sends name, price and interval with each purchase (`price_data` in `apps/api/src/routes/stripe.ts`), and the values live in `packages/shared/src/premium.ts` |
+| the account | active for payments and payouts, with nothing pending (looked at on 2026-12-24). **Another business of the owner uses it**, so its settings are not only FunSona's |
+| names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too |
+| payment methods | on: card, Apple Pay, Google Pay and Link. Off until they are tested: Pix and Boleto |
 | the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
-| who pays the old R$ 19,90 | nobody that the site knows: 0 rows in `subscriptions`, 0 profiles with Premium, 0 with a Stripe customer. **This does not prove that nobody paid**: until December 2026 every webhook was refused, so a payment would show only at Stripe. That is check 1 |
+| who pays the old R$ 19,90 | nobody: 0 at the site, and no subscription and no customer at Stripe either (looked at on 2026-12-24) |
 | cancel, take back and refund | done by the person in Settings. The refund is in full, within 7 days, and ends Premium at once |
 | card refused in a renewal | Premium stops and Settings says why. *Trocar cartão* opens a Stripe page that keeps the new card; the site puts it on the subscription and charges on it what was refused, and Premium comes back. It needs nothing turned on in the dashboard |
 | fees, on a domestic card | 3,99% + R$ 0,39, plus 0,7% of Billing (the price page lists them apart and does not say that they add up; this assumes so). Of R$ 4,90 about R$ 4,28 is left; of R$ 39, about R$ 36,78. **A refund does not bring the fee back**, and a dispute costs R$ 55 |
@@ -26,22 +29,25 @@ Stripe takes to review documents.
 
 | # | what | where |
 |---|---|---|
-| 1 | See whether anybody ever paid. If there is a name on either list, stop and tell the agent | [Payments](https://dashboard.stripe.com/payments) and [Billing > Subscriptions](https://dashboard.stripe.com/subscriptions) |
+| 1 | ~~See whether anybody ever paid~~ Done on 2026-12-24: nobody | |
 | 2 | See whether the key in use is the live one: the row of the `sk_live_` or `rk_live_` key says when it was last used. Opening Settings on funsona.com while signed in uses it | [Developers > API keys](https://dashboard.stripe.com/apikeys) |
-| 3 | See whether the account may receive: no red banner at the top, and nothing pending in verification. For Brazil Stripe asks for CPF or CNPJ, a document, an address and a Brazilian bank account in reais | [Settings > Account status](https://dashboard.stripe.com/account/status), [Verifications](https://dashboard.stripe.com/account/verifications) |
-| 4 | Create the webhook: *Create an event destination*, address `https://api.funsona.com/api/stripe/webhook`, with the six events below. If one already exists with this address, only fix its events | [Workbench > Webhooks](https://dashboard.stripe.com/webhooks) |
-| 5 | Give the agent the endpoint's secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
-| 6 | Name on the card statement: 5 to 22 characters, letters without accents. Suggestion: `FUNSONA` | [Settings > Business > Public details](https://dashboard.stripe.com/settings/public) |
-| 7 | Receipts by e-mail: *Successful payments* and *Refunds* | [Settings > Customer emails](https://dashboard.stripe.com/settings/emails) |
-| 8 | Notices of the subscription: *card payments fail*, *upcoming renewals*, *expiring cards*. Where it asks for the page the e-mail opens, choose your own page and give `https://funsona.com/settings#assinatura` | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
-| 9 | When every new try of a refused card fails: *cancel the subscription* | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
+| 3 | ~~See whether the account may receive~~ Done on 2026-12-24: it may | |
+| 4 | ~~The events of the webhook~~ Done on 2026-12-24: `funsona-premium` sends the six below, with the same secret | |
+| 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
+| 6 | ~~Name on the card statement~~ Done on 2026-12-24 | |
+| 7 | ~~Receipts by e-mail~~ Done on 2026-12-24: payments and refunds | |
+| 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a [Stripe page](https://docs.stripe.com/billing/revenue-recovery/customer-emails#link-to-a-stripe-hosted-page) that changes the card of that subscription and pays what is open. Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
+| 9 | When every new try of a refused card fails: *cancel the subscription* or *mark it as unpaid*, which the API turns into cancelled for FunSona's. Only *leave it past due* does not serve | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
-| 12 | Say yes, with the day | |
+| 12 | Change the bank account that gets the payouts | [Settings > Payouts](https://dashboard.stripe.com/settings/payouts) |
+| 13 | See whether support@funsona.com reaches somebody: a rule for the address that is active, and its destination *Verified*. The site, the receipts and the payment page give this address, and only the MX records were confirmed. Then send a message to it from another address | Cloudflare dashboard > funsona.com > Email > Email Routing > Routing rules |
+| 14 | Say yes, with the day | |
 
 **The six events:** `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
-`customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. The API ignores any other. It never believes what an
-event says: it asks Stripe how the subscription is.
+`customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`. The first, the third and the fourth are the ones that
+the API needs. The others do no harm: it never believes what an event says, and asks Stripe how the subscription is. Steps 6 to 9 are
+of the whole account, so they reach the other business too.
 
 ### Questions for the accountant
 
@@ -86,12 +92,15 @@ in test mode: those are seen in the real purchase.
 
 | | how | what has to happen |
 |---|---|---|
-| buy by month and by year | card `4242 4242 4242 4242` | Premium at once, the pieces open, the right price and date in Settings |
+| buy by month and by year | card `4242 4242 4242 4242` | the page says FunSona. Premium at once, the pieces open, the right price and date in Settings |
+| the name on the statement | the payment of that purchase, in the dashboard | its statement descriptor is `FUNSONA` |
+| card refused in the renewal, fixed by Stripe's e-mail | the row below, but with the link of the e-mail. The customer needs the confirmed address of somebody of the account | Premium comes back with nobody opening the site |
 | buy with a bank confirmation | `4000 0000 0000 3220` | Premium only after the confirmation |
 | card refused in the purchase | `4000 0000 0000 0002` | no Premium, and buying again works |
 | two tabs, one on each plan | both at the same time | one payment opens, the other says why not |
 | renewal | a customer on a [test clock](https://docs.stripe.com/billing/testing/test-clocks), one month ahead | Premium goes on, with a new date |
 | card refused in the renewal | buy with `4242…`, *Trocar cartão* to `4000 0000 0000 0341`, move the clock | Premium stops, Settings says why, and a new card brings it back |
+| the new card asks for a confirmation | *Trocar cartão* to `4000 0027 6000 3184`, which the bank confirms in every charge | Settings opens Stripe's page to confirm, and Premium comes back after it |
 | the new card is refused too | the same, with `4000 0000 0000 0341` again | Settings says so, and Premium stays off |
 | cancel with the card refused | in Settings | the subscription ends at once, and the refused charge is not tried again |
 | cancel | in Settings, then move the clock to the end | Premium until the day, then gone. What was equipped comes back on a new purchase |
