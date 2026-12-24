@@ -38,6 +38,36 @@ export async function ifAtStripe<T>(call: Promise<T>): Promise<T | null> {
   }
 }
 
+// Another business of the owner uses the same Stripe account, with a name and a statement line of its own. FunSona says who
+// it is on the product and on the page, and leaves the account alone.
+const PRODUCT: Stripe.ProductCreateParams = {
+  id: "funsona_premium",
+  name: "FunSona Premium",
+  description: "Banner, moldura, nome e comentários com estilo, e mais controle sobre os seus quizzes",
+  statement_descriptor: "FUNSONA",
+};
+
+/** The product that the subscriptions are of, made the first time somebody buys. Changing PRODUCT does not change it at Stripe. */
+export async function premiumProduct(stripe: Stripe): Promise<string> {
+  const known = await ifAtStripe(stripe.products.retrieve(PRODUCT.id!));
+  return (known ?? (await stripe.products.create(PRODUCT, { idempotencyKey: onceKey("product") }))).id;
+}
+
+/** Opens a Stripe page that says FunSona. */
+export function openPage(stripe: Stripe, page: Stripe.Checkout.SessionCreateParams, options?: Stripe.RequestOptions): Promise<Stripe.Checkout.Session> {
+  const { subscription_data } = page;
+  return stripe.checkout.sessions.create(
+    {
+      branding_settings: { display_name: "FunSona" },
+      ...page,
+      // That version would sell subscriptions in the "flexible" mode, which the version of getStripe() cannot change later.
+      ...(subscription_data && { subscription_data: { ...subscription_data, billing_mode: { type: "classic" } } }),
+    } as Stripe.Checkout.SessionCreateParams,
+    // The first version that takes a name for the page.
+    { ...options, apiVersion: "2025-09-30.clover" }
+  );
+}
+
 const customerIdOf = ({ customer }: Stripe.Subscription) => (typeof customer === "string" ? customer : customer.id);
 
 /** A subscription that still charges, or that will as soon as a card goes through. */

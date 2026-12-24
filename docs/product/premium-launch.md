@@ -11,9 +11,9 @@ English ones.
 
 | | |
 |---|---|
-| products and prices | **none to create.** The checkout sends name, price and interval with each purchase (`price_data` in `apps/api/src/routes/stripe.ts`), and the values live in `packages/shared/src/premium.ts` |
+| products and prices | **none to create.** The first purchase makes the product `funsona_premium` at Stripe. The checkout sends price and interval with each purchase (`price_data` in `apps/api/src/routes/stripe.ts`), and the values live in `packages/shared/src/premium.ts` |
 | the account | active for payments and payouts, with nothing pending (looked at on 2026-12-24). **Another business of the owner uses it**, so its settings are not only FunSona's |
-| names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too |
+| names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too. The code says FunSona by itself as well (see [Names](#names)), so the account can go back to a neutral name once the test proves it |
 | payment methods | on: card, Apple Pay, Google Pay and Link. Off until they are tested: Pix and Boleto |
 | the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
 | who pays the old R$ 19,90 | nobody: 0 at the site, and no subscription and no customer at Stripe either (looked at on 2026-12-24) |
@@ -33,11 +33,11 @@ Stripe takes to review documents.
 | 2 | See whether the key in use is the live one: the row of the `sk_live_` or `rk_live_` key says when it was last used. Opening Settings on funsona.com while signed in uses it | [Developers > API keys](https://dashboard.stripe.com/apikeys) |
 | 3 | ~~See whether the account may receive~~ Done on 2026-12-24: it may | |
 | 4 | ~~The events of the webhook~~ Done on 2026-12-24: `funsona-premium` sends the six below, with the same secret | |
-| 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
+| 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat. There was none on 2026-12-24. To make one without selling anything: an invoice to the owner's own e-mail, [marked as paid outside of Stripe](https://docs.stripe.com/api/events/types#event_types-invoice.paid), sends `invoice.paid` and charges nobody | [Developers > Webhooks](https://dashboard.stripe.com/webhooks) |
 | 6 | ~~Name on the card statement~~ Done on 2026-12-24 | |
 | 7 | ~~Receipts by e-mail~~ Done on 2026-12-24: payments and refunds | |
 | 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a page of Stripe that changes the card (see below). Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
-| 9 | When every new try of a refused card fails: *cancel the subscription* or *mark it as unpaid*, which the API turns into cancelled for FunSona's. Only *leave it past due* does not serve | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
+| 9 | ~~What happens when every new try of a refused card fails~~ Looked at on 2026-12-24: the subscription is cancelled, and it stays past due until then, which is what the API expects | |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
 | 12 | Change the bank account that gets the payouts | [Settings > Payouts](https://dashboard.stripe.com/settings/payouts) |
@@ -58,6 +58,21 @@ event it only looks when Stripe tries the old card again, which can take days.
 
 Steps 6 to 9 are of the whole account, so they reach the other business too. Its events reach this API, which changes nothing about a
 subscription of nobody here.
+
+### Names
+
+What says FunSona with any name on the account, and what does not:
+
+| | who says it |
+|---|---|
+| the payment page, and the page that changes the card | the code: [`branding_settings`](https://docs.stripe.com/payments/checkout/customization/appearance#branding), in each checkout. It exists [from version `2025-09-30.clover`](https://docs.stripe.com/changelog/clover/2025-09-30/checkout-sessions-branding-settings) of the API, so only this request asks for that version |
+| the card statement, in the purchase and in the renewals | the code: the [statement descriptor of the product](https://docs.stripe.com/get-started/account/statement-descriptors#subscriptions-and-invoices), which comes before the one of the account |
+| receipts, the notices by e-mail, and the pages that they open | **the account only.** [They use its branding](https://docs.stripe.com/billing/revenue-recovery/customer-emails#configure-emails) |
+
+So a neutral name on the account shows up in the receipt of who bought FunSona. The way out of that is an account for each business: Stripe
+[asks for it](https://docs.stripe.com/get-started/account/multiple-accounts) ("you must use separate Stripe accounts for projects,
+websites, or businesses that operate independently"), and it can be the same login, document and bank account. While nobody pays yet, the
+change is a new key and a new webhook secret in the Worker. After the first subscription it means moving who already pays.
 
 ### Questions for the accountant
 
