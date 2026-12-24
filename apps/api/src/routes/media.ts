@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
+import { hasRoomFor } from "../lib/user-pictures.js";
 import { writeLimit } from "../lib/write-limit.js";
 
 const mediaApp = new Hono<Env>();
@@ -82,6 +83,9 @@ mediaApp.post("/quiz-images/upload", authMiddleware, requireAuth, async (c) => {
 
   const limited = await writeLimit(c, "image");
   if (limited) return limited;
+  if (!(await hasRoomFor(c.env, userId, fileRaw.size))) {
+    return c.json({ success: false, error: "Suas imagens já ocupam os 200 MB de cada conta. Apague um quiz antigo para abrir espaço." }, 409);
+  }
 
   const objectPath = `${userId}/${Date.now()}-${crypto.randomUUID()}.${extFor(fileRaw.type)}`;
   const fileBuffer = await fileRaw.arrayBuffer();

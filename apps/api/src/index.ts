@@ -16,6 +16,7 @@ import { moderationApp } from "./routes/moderation.js";
 import { clerkWebhookApp } from "./routes/webhooks/clerk.js";
 import { mediaApp } from "./routes/media.js";
 import { deleteExpired } from "./lib/retention.js";
+import { deleteUnusedPictures } from "./lib/user-pictures.js";
 import { isAllowedOrigin } from "./lib/origins.js";
 import { secret } from "./lib/env.js";
 import type { AuthState } from "./middleware/auth.js";
@@ -147,5 +148,8 @@ export { app };
 export default {
   fetch: app.fetch,
   /** Once a day: see [triggers] in wrangler.toml. */
-  scheduled: (_event, env, ctx) => ctx.waitUntil(deleteExpired(env)),
+  scheduled: (_event, env, ctx) => {
+    ctx.waitUntil(deleteExpired(env));
+    ctx.waitUntil(deleteUnusedPictures(env));
+  },
 } satisfies ExportedHandler<Env["Bindings"]>;
