@@ -10,7 +10,7 @@ type Subscription = {
   cancel_at_period_end?: boolean;
   default_payment_method?: string;
 };
-type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number; mode?: string; setup_intent?: string; created?: number };
+type Session = { id: string; customer: string; status: "open" | "complete" | "expired"; url: string; metadata?: Record<string, string>; amount?: number; mode?: string; setup_intent?: string; form?: Record<string, string> };
 type Invoice = { id: string; subscription: string; payment_intent: string; amount_paid: number; status?: "paid" | "open" };
 
 /** Stripe in memory: the calls this API makes, answered the way api.stripe.com answers them. Give `fetch` to
@@ -25,6 +25,8 @@ export function fakeStripe() {
   const customers: { id: string; email: string | null; card?: string }[] = [];
   /** Every card, oldest first. */
   const wallet: string[] = [];
+  /** What was sent to create each one. */
+  const products: Record<string, string>[] = [];
   /** Cards that a "change card" page kept, by the setup intent that kept them. */
   const cards = new Map<string, string>();
   /** Cards that the bank refuses. */
@@ -85,6 +87,10 @@ export function fakeStripe() {
       const status = url.searchParams.get("status");
       return list(invoices.filter((one) => one.subscription === url.searchParams.get("subscription") && (!status || (one.status ?? "paid") === status)));
     }
+    if (resource === "products") {
+      if (method === "POST") products.push(Object.fromEntries(form));
+      return products.find(({ id }) => id === (path[0] ?? form.get("id")));
+    }
     if (resource === "setup_intents") return { id: path[0], payment_method: cardFor(url, "payment_method", cards.get(path[0])) };
     if (resource === "refunds") {
       refunds.push(form.get("payment_intent") ?? "");
@@ -103,7 +109,7 @@ export function fakeStripe() {
         return list(sessions.filter((s) => s.customer === customer && (!status || s.status === status)));
       }
       const next = `cs_${sessions.length + 1}`;
-      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, created: 1766000000 + sessions.length, mode: form.get("mode") ?? "", metadata: { plan: form.get("metadata[plan]") ?? "", subscription_id: form.get("metadata[subscription_id]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")) });
+      sessions.unshift({ id: next, customer: form.get("customer") ?? "", status: "open", url: `https://checkout.stripe.com/${next}`, mode: form.get("mode") ?? "", metadata: { plan: form.get("metadata[plan]") ?? "", subscription_id: form.get("metadata[subscription_id]") ?? "" }, amount: Number(form.get("line_items[0][price_data][unit_amount]")), form: Object.fromEntries(form) });
       return sessions[0];
     }
     return undefined;
@@ -116,6 +122,7 @@ export function fakeStripe() {
     /** The payments given back. */
     refunds,
     sessions,
+    products,
     customers,
     deletedCustomers,
     refusedCards,

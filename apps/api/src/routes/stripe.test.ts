@@ -511,6 +511,25 @@ test.each(["unpaid", "past_due"])("a subscription of the other business that is 
   expect(stripe.subscriptions[0].status).toBe(status);
 });
 
+test("the page and the card statement say FunSona, and the product is made only once", async () => {
+  await checkout(ana, "month");
+  await checkout(await api.createUser(), "year");
+  expect(stripe.products).toEqual([expect.objectContaining({ id: "funsona_premium", statement_descriptor: "FUNSONA" })]);
+  for (const { form } of stripe.sessions) {
+    expect(form).toMatchObject({
+      "line_items[0][price_data][product]": "funsona_premium",
+      "branding_settings[display_name]": "FunSona",
+      "subscription_data[billing_mode][type]": "classic",
+    });
+  }
+
+  subscription("active");
+  await paid();
+  await changeCard();
+  expect(stripe.sessions[0].form).toMatchObject({ mode: "setup", "branding_settings[display_name]": "FunSona" });
+  expect(stripe.sessions[0].form).not.toHaveProperty("subscription_data[billing_mode][type]");
+});
+
 test("the log of the day says whether the key works, and shows none of it", async () => {
   const log = vi.spyOn(console, "log").mockImplementation(() => {});
   const error = vi.spyOn(console, "error").mockImplementation(() => {});
