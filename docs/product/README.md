@@ -50,7 +50,8 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)
 - Premium through Stripe: the animated styles, the badge, a place and a colour for the person's own quizzes, and their
-  numbers. It never changes XP or position. Off sale until the owner opens it (`PREMIUM_SALES`)
+  numbers. It never changes XP or position. Off sale until the owner opens it (`PREMIUM_SALES`). What is missing to open it is in
+  [premium-launch.md](premium-launch.md)
 
 ## Out of Scope for v2.0
 

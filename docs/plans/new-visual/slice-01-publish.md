@@ -62,7 +62,7 @@ On a copy of production, never on it.
 
 | | |
 |---|---|
-| export | 778 quizzes, 125 profiles, 40 plays, 134 likes, 0 comments, 0 subscriptions. Restored, and the 17 tables have production's counts |
+| export | 778 quizzes, 125 profiles, 40 plays, 134 likes, 0 comments, 0 subscriptions, nobody with Premium. Restored, and the 17 tables have production's counts |
 | 0008 and 0009 | applied in 2 seconds, `integrity_check` ok, no broken foreign key |
 | what changed | 5 new tables, 6 new indexes, the new columns. Every column of the 10 tables with data is equal, row by row |
 | live API over the new schema | REHEARSAL_OLD_API |
