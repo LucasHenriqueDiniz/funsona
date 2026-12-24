@@ -1,5 +1,5 @@
--- Whether a quiz is about somebody else's work or brand, as its author answered. Null when nobody asked: the catalogue, and
--- what was published before the question. packages/shared/src/listing.ts says what the answer changes.
+-- Whether a quiz is about somebody else's work or brand, as its author answered. Null while nobody answered: the catalogue,
+-- and what was published before the question. packages/shared/src/listing.ts says what each one means.
 ALTER TABLE quizzes ADD COLUMN others_work INTEGER;
 
 -- Who asked for something of theirs to be taken down. The request itself is a report, with the reason 'rights', so it waits in

@@ -3,7 +3,7 @@ import { Webhook } from "svix";
 import { useTestApi, type TestUser } from "../test/api.js";
 import { fakeClerk } from "../test/clerk.js";
 import { fakeStripe } from "../test/stripe.js";
-import { SEED_AUTHOR_ID } from "../db/client.js";
+import { SEED_AUTHOR_ID } from "@funsona/shared";
 import { uploadsPrefix } from "../lib/delete-account.js";
 
 const api = useTestApi();

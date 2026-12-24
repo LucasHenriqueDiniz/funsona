@@ -1,5 +1,6 @@
 import type { Env } from "../index.js";
-import { deleteProfile, SEED_AUTHOR_ID, stripeCustomersOf } from "../db/client.js";
+import { SEED_AUTHOR_ID } from "@funsona/shared";
+import { deleteProfile, stripeCustomersOf } from "../db/client.js";
 import { deleteAuthorImages } from "./quiz-images.js";
 import { customersOf, getStripe, ifAtStripe, openSubscriptions } from "./subscriptions.js";
 

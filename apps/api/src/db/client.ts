@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { ADSENSE_ACCEPTED, calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, pieceKey, piecesFor, publishProblems, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
 import { nextStreak, streakOn } from "../domain/streak.js";
@@ -369,7 +369,7 @@ export type QuizRow = {
   attempts_count: number;
   completions_count: number;
   ads_eligible: number;
-  /** Null when nobody asked the author. */
+  /** Null while the author did not answer. */
   others_work: number | null;
   created_at: string;
   updated_at: string;
@@ -435,11 +435,8 @@ export type ListQuizzesFilters = {
   minAttempts: number;
 };
 
-/** The seed account that authored the editorial catalogue (see 0004 and 0005). */
-export const SEED_AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
-
-/** Which quizzes the public lists have: isListed(), of @funsona/shared, in SQL. */
-export const LISTED = `status = 'PUBLISHED' AND ads_eligible = 1${ADSENSE_ACCEPTED ? "" : " AND others_work IS NOT 1"}`;
+/** Which quizzes the public lists have. */
+export const LISTED = `status = 'PUBLISHED' AND ${LISTED_SQL}`;
 
 /** Ids of the listed quizzes whose title, description or tags match `search`.
  *  Compared here because SQLite's LIKE does not fold accents and D1 refuses a pattern over 50 bytes. Nothing

@@ -235,7 +235,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
         ))}
       </div>
 
-      {activeTab === "basic" && <BasicTab {...tab} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} />}
+      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} />}
       {activeTab === "results" && type === "PERSONALITY" && <ResultsTab {...tab} />}
       {activeTab === "content" && (
         type === "DUEL" ? <DuelsTab {...tab} />

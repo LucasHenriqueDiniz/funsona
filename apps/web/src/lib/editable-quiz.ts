@@ -61,7 +61,7 @@ export interface Draft {
   coverUrl: string;
   tags: string;
   theme: QuizTheme | null;
-  /** Whether it is about a work or a brand of somebody else. Null until the author answers. */
+  /** Whether it is about a work or a brand of somebody else. Null until the author answers, and it counts as a yes. */
   othersWork: boolean | null;
   /** TRIVIA and PERSONALITY. */
   questions: Question[];
