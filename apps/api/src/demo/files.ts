@@ -16,8 +16,8 @@ export function filesOf(db: D1Database, folder: string): R2Bucket {
       await db.prepare("DELETE FROM demo_files WHERE key IN (SELECT value FROM json_each(?))").bind(JSON.stringify([keys].flat().map(at))).run();
     },
     async list({ prefix = "" }: R2ListOptions = {}) {
-      const { results } = await db.prepare("SELECT key FROM demo_files WHERE substr(key, 1, ?) = ?").bind(at(prefix).length, at(prefix)).all<{ key: string }>();
-      return { objects: results.map(({ key }) => ({ key: key.slice(folder.length + 1) })), truncated: false };
+      const { results } = await db.prepare("SELECT key, length(body) AS size FROM demo_files WHERE substr(key, 1, ?) = ?").bind(at(prefix).length, at(prefix)).all<{ key: string; size: number }>();
+      return { objects: results.map(({ key, size }) => ({ size, key: key.slice(folder.length + 1) })), truncated: false };
     },
   };
   return files as unknown as R2Bucket;
