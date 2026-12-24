@@ -16,7 +16,7 @@ const plan = Astro.url.searchParams.get("plano") === "year" ? "year" : "month";
       Nesta demonstração nenhum cartão é pedido e nada é cobrado.
     </p>
     <div class="mt-8 flex flex-wrap items-center gap-3">
-      <button type="button" id="demo-pay" class="btn" data-plan={plan}>Fingir que paguei</button>
+      <button type="button" id="demo-pay" class="btn btn-play" data-plan={plan}>Fingir que paguei</button>
       <a href="/profile/me?premium=cancel" class="act">Desistir</a>
     </div>
     <p id="demo-pay-said" role="alert" class="mt-3 font-semibold"></p>
