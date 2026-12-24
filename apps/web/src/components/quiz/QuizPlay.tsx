@@ -1,4 +1,5 @@
 import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
+import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { coverPicture } from "@/lib/picture";
@@ -168,7 +169,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         )}
       </div>
 
-      {quiz.ads_eligible && !onLeave && (
+      {showsAds(quiz) && !onLeave && (
         // Under the scene, at least 150 px below the last button: the 2026-10-22 audit measured 41 px, an
         // accidental-click placement.
         <aside className="play-ad"><AdSlot slot="quiz-play-interval" /></aside>

@@ -1,4 +1,4 @@
-import type { ReportReason } from "@funsona/shared";
+import { RIGHTS_REASON, type ReportReason } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { getDb } from "./client.js";
 
@@ -32,6 +32,18 @@ export async function createReport(env: Bindings, target: { type: TargetType; id
     .run();
 }
 
+/** What the owner of a work, a brand or a picture asked at /rights. It never merges with another report, and who asks is only
+ *  what they typed: no account and no address. */
+export async function saveRightsRequest(env: Bindings, quizId: string, { link, who, email, why }: { link: string; who: string; email: string | null; why: string }) {
+  const db = getDb(env);
+  const id = crypto.randomUUID();
+  const at = now();
+  await db.batch([
+    db.prepare("INSERT INTO content_reports (id, target_type, target_id, reason, details, created_at) VALUES (?, 'quiz', ?, ?, ?, ?)").bind(id, quizId, RIGHTS_REASON, why, at),
+    db.prepare("INSERT INTO rights_requests (report_id, link, who, email, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, link, who, email, at),
+  ]);
+}
+
 /** Closes the reports of content that its owner, or an admin, deleted. */
 export async function closeReportsOfDeleted(env: Bindings, type: TargetType, id: string) {
   await getDb(env)
@@ -49,11 +61,20 @@ export type QueueItem = {
   /** A quiz of the catalogue, which only an admin takes down. */
   catalogue: boolean;
   quiz: { slug: string; title: string } | null;
-  reports: { id: string; reason: string | null; details: string | null; created_at: string; signed_in: boolean }[];
+  reports: {
+    id: string;
+    reason: string | null;
+    details: string | null;
+    created_at: string;
+    signed_in: boolean;
+    /** Who asked, in a request from the owner of the rights. */
+    owner: { link: string; who: string; email: string | null } | null;
+  }[];
 };
 
-/** What waits for a decision, the most reported first. Nobody is named: not who reported, not who wrote. */
-export async function moderationQueue(env: Bindings, limit: number): Promise<QueueItem[]> {
+/** What waits for a decision: the requests of owners of rights, and then the most reported. Nobody who reported or wrote is
+ *  named. An owner is, and that is why an agent never gets their requests. */
+export async function moderationQueue(env: Bindings, limit: number, reader: "admin" | "agent"): Promise<QueueItem[]> {
   const { results } = await getDb(env)
     .prepare(
       `SELECT r.target_type, r.target_id,
@@ -61,16 +82,18 @@ export async function moderationQueue(env: Bindings, limit: number): Promise<Que
               CASE r.target_type WHEN 'comment' THEN c.hidden ELSE q.status = 'ARCHIVED' END AS hidden,
               r.target_type = 'quiz' AND COALESCE(q.ads_eligible, 0) AS catalogue,
               q.slug, q.title,
-              json_group_array(json_object('id', r.id, 'reason', r.reason, 'details', r.details, 'created_at', r.created_at, 'signed_in', r.reporter_id IS NOT NULL)) AS reports
+              json_group_array(json_object('id', r.id, 'reason', r.reason, 'details', r.details, 'created_at', r.created_at, 'signed_in', r.reporter_id IS NOT NULL,
+                'owner', CASE WHEN o.report_id IS NOT NULL THEN json_object('link', o.link, 'who', o.who, 'email', o.email) END)) AS reports
        FROM content_reports r
+       LEFT JOIN rights_requests o ON o.report_id = r.id
        LEFT JOIN quiz_comments c ON r.target_type = 'comment' AND c.id = r.target_id
        LEFT JOIN quizzes q ON q.id = CASE r.target_type WHEN 'comment' THEN c.quiz_id ELSE r.target_id END
-       WHERE r.resolved_at IS NULL
+       WHERE r.resolved_at IS NULL AND (?1 = 'admin' OR r.reason IS NOT '${RIGHTS_REASON}')
        GROUP BY r.target_type, r.target_id
-       ORDER BY count(*) DESC, min(r.created_at)
-       LIMIT ?`
+       ORDER BY max(r.reason IS '${RIGHTS_REASON}') DESC, count(*) DESC, min(r.created_at)
+       LIMIT ?2`
     )
-    .bind(limit)
+    .bind(reader, limit)
     .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; slug: string | null; title: string | null; reports: string }>();
   return results.map(({ slug, title, reports, hidden, catalogue, ...item }) => ({
     ...item,
@@ -123,7 +146,8 @@ export async function moderate(env: Bindings, who: Moderator, before: Target, { 
   const actionId = crypto.randomUUID();
   const at = now();
   const { results: open } = await db
-    .prepare("SELECT id FROM content_reports WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL")
+    // Only an admin closes the request of an owner of rights: an agent does not see it.
+    .prepare(`SELECT id FROM content_reports WHERE target_type = ? AND target_id = ? AND resolved_at IS NULL${"keyId" in who ? ` AND reason IS NOT '${RIGHTS_REASON}'` : ""}`)
     .bind(type, id)
     .all<{ id: string }>();
   const closes = action === "restore" ? [] : open.map((report) => report.id).filter((one) => action === "hide" || reportIds.includes(one));
@@ -269,11 +293,17 @@ export async function markMessageHandled(env: Bindings, id: string): Promise<boo
   return meta.changes > 0;
 }
 
+const FROM_VISITORS = {
+  contact: "contact_messages WHERE",
+  report: `content_reports WHERE reporter_id IS NULL AND reason IS NOT '${RIGHTS_REASON}' AND`,
+  rights: "rights_requests WHERE",
+};
+
 /** How many rows visitors left in the last day, for the ceiling that no single address reaches. */
-export async function visitorRowsToday(env: Bindings, what: "report" | "contact"): Promise<number> {
+export async function visitorRowsToday(env: Bindings, what: keyof typeof FROM_VISITORS): Promise<number> {
   const since = new Date(Date.now() - 864e5).toISOString();
   const row = await getDb(env)
-    .prepare(what === "contact" ? "SELECT count(*) AS n FROM contact_messages WHERE created_at > ?" : "SELECT count(*) AS n FROM content_reports WHERE created_at > ? AND reporter_id IS NULL")
+    .prepare(`SELECT count(*) AS n FROM ${FROM_VISITORS[what]} created_at > ?`)
     .bind(since)
     .first<{ n: number }>();
   return row?.n ?? 0;

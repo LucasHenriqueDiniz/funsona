@@ -12,6 +12,7 @@ import { usersApp } from "./routes/users.js";
 import { settingsApp } from "./routes/settings.js";
 import { profilesApp } from "./routes/profiles.js";
 import { contactApp } from "./routes/contact.js";
+import { rightsApp } from "./routes/rights.js";
 import { moderationApp } from "./routes/moderation.js";
 import { clerkWebhookApp } from "./routes/webhooks/clerk.js";
 import { mediaApp } from "./routes/media.js";
@@ -135,6 +136,7 @@ app.route("/api/settings", settingsApp);
 app.route("/api/stripe", stripeApp);
 app.route("/api/moderation", moderationApp);
 app.route("/api/contact", contactApp);
+app.route("/api/rights", rightsApp);
 app.route("/api/webhooks/clerk", clerkWebhookApp);
 app.route("/media", mediaApp);
 

@@ -12,6 +12,7 @@ export type SavedQuiz = {
   tags: string[];
   content: StoredQuizContent;
   settings?: { theme?: QuizTheme | null } | null;
+  others_work?: boolean | null;
 };
 
 export interface Option {
@@ -60,6 +61,8 @@ export interface Draft {
   coverUrl: string;
   tags: string;
   theme: QuizTheme | null;
+  /** Whether it is about a work or a brand of somebody else. Null until the author answers. */
+  othersWork: boolean | null;
   /** TRIVIA and PERSONALITY. */
   questions: Question[];
   outcomes: Outcome[];
@@ -86,7 +89,7 @@ export const isEmptyItem = ({ text, image_url }: { text: string; image_url?: str
 const many = <T,>(n: number, make: () => T) => Array.from({ length: n }, make);
 
 export const emptyDraft = (type: QuizType): Draft => ({
-  type, title: "", description: "", context: "", coverUrl: "", tags: "", theme: null,
+  type, title: "", description: "", context: "", coverUrl: "", tags: "", theme: null, othersWork: null,
   questions: [newQuestion()], outcomes: [],
   duels: many(3, newQuestion),
   ask: "", pictures: many(4, newPicture), reveal: "tiles",
@@ -165,6 +168,7 @@ export function draftOf(quiz: SavedQuiz): { draft: Draft; contentLocked: boolean
       coverUrl: quiz.cover_url ?? "",
       tags: quiz.tags.join(", "),
       theme: quiz.settings?.theme ?? null,
+      othersWork: quiz.others_work ?? null,
       ...content,
     },
   };
@@ -239,6 +243,7 @@ export function quizToSave(draft: Draft, quiz?: SavedQuiz): CreateQuiz {
     settings: { show_correct_answers: true, randomize_questions: false, theme: draft.theme },
     language: "pt",
     tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
+    others_work: draft.othersWork ?? undefined,
   };
 }
 

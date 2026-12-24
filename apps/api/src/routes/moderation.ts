@@ -52,7 +52,7 @@ async function undo(c: Context<Env>, id: string, keyId?: string) {
 
 const agentApp = new Hono<Env>();
 agentApp.use("*", requireModerationKey);
-agentApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 50) }));
+agentApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 50, "agent") }));
 agentApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 100, currentKeyId(c)) }));
 agentApp.post("/actions", (c) => decide(c, { keyId: currentKeyId(c) }));
 agentApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id"), currentKeyId(c)));
@@ -62,7 +62,7 @@ moderationApp.route("/agent", agentApp);
 
 const adminApp = new Hono<Env>();
 adminApp.use("*", authMiddleware, requireAdmin);
-adminApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 100) }));
+adminApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 100, "admin") }));
 adminApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 50) }));
 adminApp.post("/actions", (c) => decide(c, { adminId: currentUserId(c) }));
 adminApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id")));

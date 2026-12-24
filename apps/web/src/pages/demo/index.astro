@@ -21,6 +21,10 @@ const now = personIn(Astro.request.headers.get("cookie"));
 
 const QUIZ = "/quiz/qual-personagem-overwatch-e-voce";
 const screens: [string, Person, [string, string, string][]][] = [
+  ["Novo: obra de outra pessoa", "entrou", [
+    ["Pedido de remoção", "/rights", "Para o dono de uma obra, marca ou imagem, sem conta. Cai na fila das denúncias."],
+    ["Criar um quiz", "/quiz/new?tipo=personality", "A pergunta “É sobre uma obra ou marca que não é sua?” fica no fim da aba Básico."],
+  ]],
   ["Novo: a escada de peças, com conta zerada", "veio", [
     ["Jogar o primeiro quiz", `${QUIZ}/play`, "No fim abre a primeira moldura. Jogue outro quiz em seguida e abre um banner."],
     ["Personalizar sem ter jogado nada", "/profile/customize", "Uma peça de cada, o que falta para as outras, e o Premium só para ver."],

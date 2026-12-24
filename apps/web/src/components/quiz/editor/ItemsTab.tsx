@@ -4,6 +4,7 @@ import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { isEmptyItem, newItem, type TierItem } from "@/lib/editable-quiz";
 import { IMAGE_TYPES, uploadImage } from "@/lib/use-image-upload";
+import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { changed, changedById, fieldId, without, type TabProps } from "./parts";
 
@@ -70,6 +71,7 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
           }}
         />
       </div>
+      <PictureRights />
       {listing && (
         <div className="mt-3 max-w-xl">
           <textarea aria-label="Um item por linha" rows={6} value={list} onChange={(e) => setList(e.target.value)} className="input" placeholder={"Um item por linha\nSal e vinagre\nChurrasco"} />

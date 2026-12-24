@@ -1,4 +1,5 @@
 import { newQuestion } from "@/lib/editable-quiz";
+import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { AddButton, changed, changedById, fieldId, MoveButtons, Part, RemoveButton, swapped, without, type TabProps } from "./parts";
 
@@ -9,6 +10,7 @@ export default function DuelsTab({ draft, change, onUploading }: TabProps) {
     <div className="mt-7">
       <h2 className="title text-[2.6rem]">Duelos</h2>
       <p className="mt-1 text-lg text-[var(--color-text-secondary)]">Dois lados por duelo. Com imagem nos dois, fica bem melhor.</p>
+      <PictureRights />
 
       <ol className="mt-9 space-y-10">
         {duels.map((duel, i) => (
