@@ -270,14 +270,12 @@ const QuizInputSchema = QuizSchema.omit({
   // Accepted permissively here and normalized in the create route — see
   // normalizeRequestedSlug() in apps/api/src/routes/quizzes.ts.
   slug: z.string().min(1).max(200).optional(),
-  /** Whether it is about a work or a brand that is not the author's. What that changes is in listing.ts. */
+  /** Whether it is about a work or a brand that is not the author's. The editor asks it. Without an answer, the safe side
+   *  holds (listing.ts), so a page that was open since before the question still publishes. */
   others_work: z.boolean().optional(),
 });
 
 export const CreateQuizSchema = QuizInputSchema.superRefine((quiz, ctx) => {
-  if (quiz.status === "PUBLISHED" && quiz.others_work === undefined) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["others_work"], message: "Responda se o quiz é sobre uma obra ou marca que não é sua." });
-  }
   for (const problem of publishProblems(quiz)) ctx.addIssue({ code: z.ZodIssueCode.custom, ...problem });
 });
 
