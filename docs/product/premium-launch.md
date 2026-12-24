@@ -11,9 +11,10 @@ English ones.
 
 | | |
 |---|---|
-| products and prices | **none to create.** The API makes the product `funsona_premium` in the first purchase and sends price and interval with each one. The values live in `packages/shared/src/premium.ts` |
+| products and prices | **none to create.** The checkout sends name, price and interval with each purchase (`price_data` in `apps/api/src/routes/stripe.ts`), and the values live in `packages/shared/src/premium.ts` |
 | the account | active for payments and payouts, with nothing pending (looked at on 2026-12-24). **Another business of the owner uses it**, so its settings are not only FunSona's |
-| names | the account's are of the other business and stay. FunSona's come from the code: `FUNSONA` on the card statement, by the product, and "FunSona" on the payment page (`openPage()`) |
+| names | the account says "FunSona" on the payment page, `FUNSONA` on the card statement and support@funsona.com for support, since 2026-12-24. The other business shows them too |
+| payment methods | on: card, Apple Pay, Google Pay and Link. Off until they are tested: Pix and Boleto |
 | the Worker's secrets | `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` exist. Their names are all that was read: whether they are live, and of this account, is the owner's check 2 |
 | who pays the old R$ 19,90 | nobody: 0 at the site, and no subscription and no customer at Stripe either (looked at on 2026-12-24) |
 | cancel, take back and refund | done by the person in Settings. The refund is in full, within 7 days, and ends Premium at once |
@@ -31,19 +32,22 @@ Stripe takes to review documents.
 | 1 | ~~See whether anybody ever paid~~ Done on 2026-12-24: nobody | |
 | 2 | See whether the key in use is the live one: the row of the `sk_live_` or `rk_live_` key says when it was last used. Opening Settings on funsona.com while signed in uses it | [Developers > API keys](https://dashboard.stripe.com/apikeys) |
 | 3 | ~~See whether the account may receive~~ Done on 2026-12-24: it may | |
-| 4 | Turn on `customer.subscription.updated` in the webhook that exists, `funsona-premium`. It has the other two of the three events below. Keep its address, secret and version | [Workbench > Webhooks](https://dashboard.stripe.com/webhooks) |
+| 4 | ~~The events of the webhook~~ Done on 2026-12-24: `funsona-premium` sends the six below, with the same secret | |
 | 5 | See whether the Worker has the secret of this webhook: a delivery answered 200 since December 2026 proves it. If they are 400, give the agent the secret (*Reveal secret*, `whsec_…`) in the private card it opens, never in the chat | the same page |
-| 6 | ~~Name on the card statement~~ Not here: it would change the other business too. The code says it | |
-| 7 | Receipts by e-mail: *Successful payments* and *Refunds* | [Settings > Customer emails](https://dashboard.stripe.com/settings/emails) |
-| 8 | Notices of the subscription: *card payments fail*, *upcoming renewals*, *expiring cards*. Where it asks for the page the e-mail opens, choose your own page and give `https://funsona.com/settings#assinatura` | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
+| 6 | ~~Name on the card statement~~ Done on 2026-12-24 | |
+| 7 | ~~Receipts by e-mail~~ Done on 2026-12-24: payments and refunds | |
+| 8 | Notices of the subscription. *Card payments fail* is on since 2026-12-24, and its e-mail opens a [Stripe page](https://docs.stripe.com/billing/revenue-recovery/customer-emails#link-to-a-stripe-hosted-page) that changes the card of that subscription and pays what is open. Missing: *upcoming renewals*, which matters for the yearly plan, and *expiring cards* | [Settings > Billing > Automatic](https://dashboard.stripe.com/settings/billing/automatic) |
 | 9 | When every new try of a refused card fails: *cancel the subscription* | [Settings > Billing > Subscriptions](https://dashboard.stripe.com/settings/billing/subscriptions) |
 | 10 | Talk to an accountant, with the questions below | |
 | 11 | Decide which name, CPF or CNPJ and address the site shows. The [e-commerce decree](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), article 2, asks who sells to show them in plain sight, and today the site shows none | |
-| 12 | Say yes, with the day | |
+| 12 | Change the bank account that gets the payouts | [Settings > Payouts](https://dashboard.stripe.com/settings/payouts) |
+| 13 | See whether support@funsona.com reaches somebody: a rule for the address that is active, and its destination *Verified*. The site, the receipts and the payment page give this address, and only the MX records were confirmed. Then send a message to it from another address | Cloudflare dashboard > funsona.com > Email > Email Routing > Routing rules |
+| 14 | Say yes, with the day | |
 
-**The three events:** `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`. The API
-never believes what an event says: it asks Stripe how the subscription is. That is why the `invoice.*` ones are not needed: paid
-or refused, a renewal also changes the subscription. Steps 7 to 9 are of the whole account, so they reach the other business too.
+**The six events:** `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
+`customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`. The first, the third and the fourth are the ones that
+the API needs. The others do no harm: it never believes what an event says, and asks Stripe how the subscription is. Steps 6 to 9 are
+of the whole account, so they reach the other business too.
 
 ### Questions for the accountant
 
@@ -90,6 +94,7 @@ in test mode: those are seen in the real purchase.
 |---|---|---|
 | buy by month and by year | card `4242 4242 4242 4242` | the page says FunSona. Premium at once, the pieces open, the right price and date in Settings |
 | the name on the statement | the payment of that purchase, in the dashboard | its statement descriptor is `FUNSONA` |
+| card refused in the renewal, fixed by Stripe's e-mail | the row below, but with the link of the e-mail. The customer needs the confirmed address of somebody of the account | Premium comes back with nobody opening the site |
 | buy with a bank confirmation | `4000 0000 0000 3220` | Premium only after the confirmation |
 | card refused in the purchase | `4000 0000 0000 0002` | no Premium, and buying again works |
 | two tabs, one on each plan | both at the same time | one payment opens, the other says why not |

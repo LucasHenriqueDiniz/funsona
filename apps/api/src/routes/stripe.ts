@@ -15,9 +15,7 @@ import {
   ifAtStripe,
   isRefused,
   onceKey,
-  openPage,
   openSubscriptions,
-  premiumProduct,
   subscriptionState,
   syncSubscription,
   useNewCard,
@@ -103,13 +101,16 @@ stripeApp.post("/checkout", authMiddleware, requireAuth, async (c) => {
       if (open.length > 0) return alreadySubscribed();
     }
 
-    const session = await openPage(stripe, {
+    const session = await stripe.checkout.sessions.create({
       customer,
       line_items: [
         {
           price_data: {
             currency: "brl",
-            product: await premiumProduct(stripe),
+            product_data: {
+              name: "FunSona Premium",
+              description: "Banner, moldura, nome e comentários com estilo, e mais controle sobre os seus quizzes",
+            },
             unit_amount: PLANS[plan].cents,
             recurring: { interval: PLANS[plan].interval },
           },
@@ -187,7 +188,7 @@ stripeApp.post("/card", authMiddleware, requireAuth, async (c) => {
   const found = await currentSubscription(c.env, stripe, currentUserId(c));
   if (!found) return c.json({ success: false, error: "Você não tem uma assinatura ativa." }, 404);
   const settings = `${siteOf(c.env)}/settings`;
-  const session = await openPage(stripe, {
+  const session = await stripe.checkout.sessions.create({
     mode: "setup",
     customer: typeof found.customer === "string" ? found.customer : found.customer.id,
     payment_method_types: ["card"],
