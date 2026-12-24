@@ -79,3 +79,24 @@ test("a comment that is hidden or deleted takes its answers with it, and their r
   expect(await api.env.DB.prepare("SELECT count(*) AS n FROM quiz_comments").first("n")).toBe(0);
   expect(await api.env.DB.prepare("SELECT resolved_action FROM content_reports").first("resolved_action")).toBe("deleted");
 });
+
+test("an admin deletes only their own comments, and hides the ones of others, which come back", async () => {
+  await api.env.DB.prepare("UPDATE profiles SET is_admin = 1 WHERE id = ?").bind(ana.id).run();
+  const { comment: theirs } = await say(bia, "da bia");
+  const { comment: own } = await say(ana, "da ana");
+  const remove = async (id: string, as: TestUser) => (await api.request(at(`/${id}`), { method: "DELETE", as })).status;
+  const shown = async () => (await list()).comments.map(({ content }) => content).sort();
+
+  expect(await remove(theirs.id, ana)).toBe(403);
+  expect(await shown()).toEqual(["da ana", "da bia"]);
+  expect(await remove(own.id, ana)).toBe(200);
+  expect(await shown()).toEqual(["da bia"]);
+
+  const hidden = await api.request("/api/moderation/actions", { method: "POST", as: ana, json: { action: "hide", target_type: "comment", target_id: theirs.id } });
+  const { action_id } = ((await hidden.json()) as { data: { action_id: string } }).data;
+  expect(await shown()).toEqual([]);
+  await api.request(`/api/moderation/actions/${action_id}/undo`, { method: "POST", as: ana });
+  expect(await shown()).toEqual(["da bia"]);
+  expect(await remove(theirs.id, bia)).toBe(200);
+  expect(await shown()).toEqual([]);
+});
