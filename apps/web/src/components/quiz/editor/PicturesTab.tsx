@@ -2,6 +2,7 @@ import { FEWEST, GUESS, REVEALS, type Reveal } from "@funsona/shared";
 import { Field } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { newPicture } from "@/lib/editable-quiz";
+import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import RevealDemo from "./RevealDemo";
 import { SAMPLES } from "./samples";
@@ -21,6 +22,7 @@ export default function PicturesTab({ draft, change, onUploading }: TabProps) {
       <p className="mt-1 max-w-2xl text-lg text-[var(--color-text-secondary)]">
         Cada uma leva {GUESS.seconds} segundos para aparecer inteira. Responder antes vale mais pontos.
       </p>
+      <PictureRights />
 
       <div className="mt-7 grid gap-x-10 gap-y-7 lg:grid-cols-2">
         <Field label="A pergunta" type="text" maxLength={120} value={ask} onChange={(e) => change({ ask: e.target.value })} placeholder="Ex.: Que cidade é essa?" hint="Vale para todas as imagens. Sem ela, aparece “O que é isto?”." />

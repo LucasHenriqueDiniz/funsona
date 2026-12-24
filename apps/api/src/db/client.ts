@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, dayInBrazil, hasPointOptions, matchesSearch, pieceKey, piecesFor, publishProblems, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
 import { nextStreak, streakOn } from "../domain/streak.js";
@@ -369,6 +369,8 @@ export type QuizRow = {
   attempts_count: number;
   completions_count: number;
   ads_eligible: number;
+  /** Null while the author did not answer. */
+  others_work: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -388,6 +390,7 @@ export function serializeQuiz(row: QuizRow, author?: QuizAuthor | null) {
     settings: parseJson(row.settings, {}),
     tags: parseJson(row.tags, [] as string[]),
     ads_eligible: toBool(row.ads_eligible),
+    others_work: row.others_work === null ? null : toBool(row.others_work),
     author: author ?? undefined,
   };
 }
@@ -432,15 +435,15 @@ export type ListQuizzesFilters = {
   minAttempts: number;
 };
 
-/** The seed account that authored the editorial catalogue (see 0004 and 0005). */
-export const SEED_AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
+/** Which quizzes the public lists have. */
+export const LISTED = `status = 'PUBLISHED' AND ${LISTED_SQL}`;
 
 /** Ids of the listed quizzes whose title, description or tags match `search`.
  *  Compared here because SQLite's LIKE does not fold accents and D1 refuses a pattern over 50 bytes. Nothing
  *  is stored for it on purpose: the editorial scripts write titles straight to D1, and a copy would go stale. */
 async function searchQuizIds(env: Env["Bindings"], search: string): Promise<string[]> {
   const { results } = await getDb(env)
-    .prepare("SELECT id, title, description, tags FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1")
+    .prepare(`SELECT id, title, description, tags FROM quizzes WHERE ${LISTED}`)
     .all<{ id: string; title: string; description: string | null; tags: string | null }>();
   return results
     .filter((quiz) => matchesSearch(search, [quiz.title, quiz.description, ...(JSON.parse(quiz.tags || "[]") as string[])]))
@@ -449,12 +452,12 @@ async function searchQuizIds(env: Env["Bindings"], search: string): Promise<stri
 
 /** Every public listing goes through here — home, explore, search, related,
  *  the result screen and the sitemap — so this is where curation applies:
- *  only quizzes with ads_eligible = 1 are listed. A non-curated quiz is still
+ *  only what LISTED lets in. A non-curated quiz is still
  *  served by slug, it just is not linked from anywhere a crawler or an AdSense
  *  reviewer browses. See docs/plans/adsense-low-value-content/slice-02. */
 export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilters) {
   const offset = (filters.page - 1) * filters.limit;
-  const where: string[] = ["status = 'PUBLISHED'", "ads_eligible = 1"];
+  const where: string[] = [LISTED];
   const params: unknown[] = [];
 
   if (filters.tag) {
@@ -503,14 +506,15 @@ export async function insertQuiz(
     author_id: string;
     language: string;
     tags: string[];
+    others_work?: boolean;
   }
 ) {
   const now = nowIso();
   const { type, game } = storedType(quiz.type);
   await getDb(env)
     .prepare(
-      `INSERT INTO quizzes (id, slug, title, description, cover_url, type, game, status, content, intro_content, settings, author_id, language, tags, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO quizzes (id, slug, title, description, cover_url, type, game, status, content, intro_content, settings, author_id, language, tags, others_work, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .bind(
       quiz.id,
@@ -527,6 +531,7 @@ export async function insertQuiz(
       quiz.author_id,
       quiz.language ?? "pt",
       JSON.stringify(quiz.tags ?? []),
+      quiz.others_work ?? null,
       now,
       now
     )
@@ -564,6 +569,20 @@ export async function getSlugRedirect(env: Env["Bindings"], oldSlug: string) {
     .bind(oldSlug)
     .first<{ new_slug: string }>();
   return row?.new_slug ?? null;
+}
+
+/** The id of the published quiz that an address is of: its page, or a picture in it, in any of the sizes the site makes. */
+export async function publishedQuizAt(env: Env["Bindings"], link: string): Promise<string | null> {
+  const db = getDb(env);
+  const slug = link.match(/\/quiz\/([\w-]+)/)?.[1];
+  if (slug) {
+    const row = await db.prepare("SELECT id FROM quizzes WHERE slug = ? AND status = 'PUBLISHED'").bind((await getSlugRedirect(env, slug)) ?? slug).first<{ id: string }>();
+    return row?.id ?? null;
+  }
+  const picture = link.match(/\/media\/quiz-images\/[\w./-]+/)?.[0].replace(/(\.[wm]\d+)?\.\w+$/, ".");
+  if (!picture?.endsWith(".")) return null;
+  const row = await db.prepare("SELECT id FROM quizzes WHERE status = 'PUBLISHED' AND (instr(cover_url, ?1) > 0 OR instr(content, ?1) > 0) LIMIT 1").bind(picture).first<{ id: string }>();
+  return row?.id ?? null;
 }
 
 export async function incrementQuizAttempts(env: Env["Bindings"], quizId: string) {

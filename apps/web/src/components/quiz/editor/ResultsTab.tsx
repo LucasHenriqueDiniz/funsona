@@ -1,4 +1,5 @@
 import { newOutcome } from "@/lib/editable-quiz";
+import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { AddButton, changed, fieldId, Part, RemoveButton, without, type TabProps } from "./parts";
 
@@ -26,6 +27,8 @@ export default function ResultsTab({ draft, change, onUploading }: TabProps) {
           <p>Crie pelo menos 2. Depois você escolhe a qual deles cada opção leva.</p>
         </div>
       )}
+
+      {outcomes.length > 0 && <PictureRights />}
 
       <ol className="mt-9 space-y-10 empty:hidden">
         {outcomes.map((outcome, i) => (

@@ -1,5 +1,6 @@
 import type { Env } from "../index.js";
-import { getDb, SEED_AUTHOR_ID } from "../db/client.js";
+import { SEED_AUTHOR_ID } from "@funsona/shared";
+import { getDb } from "../db/client.js";
 
 // What people upload for their quizzes goes to `<profile id>/` in the bucket of the quiz pictures, before any quiz has it.
 // `editorial/` and the folder of the account that owns the catalogue are the site's own: the cleaning never looks at them.

@@ -37,6 +37,7 @@ export function quizBody({ type = "TRIVIA", questions = 5 }: { type?: "TRIVIA" |
     cover_url: null,
     type,
     status: "PUBLISHED",
+    others_work: false,
     content: {
       questions: Array.from({ length: questions }, (_, i) => ({
         id: `q${i}`,
@@ -129,7 +130,7 @@ export function useTestApi() {
     async createQuiz(author: TestUser, options?: Parameters<typeof quizBody>[0]) {
       const id = crypto.randomUUID();
       const quiz = quizBody(options);
-      await env.DB.prepare("INSERT INTO quizzes (id, slug, title, type, status, content, author_id) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      await env.DB.prepare("INSERT INTO quizzes (id, slug, title, type, status, content, others_work, author_id) VALUES (?, ?, ?, ?, ?, ?, 0, ?)")
         .bind(id, `quiz-${id}`, quiz.title, quiz.type, quiz.status, JSON.stringify(quiz.content), author.id)
         .run();
       return { id, slug: `quiz-${id}` };

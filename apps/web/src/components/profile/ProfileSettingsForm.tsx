@@ -2,6 +2,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import Avatar from "@/components/ui/Avatar";
 import { Field, FormError, FormNote, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
+import PictureRights from "@/components/ui/PictureRights";
 import { apiFetch, apiFetchRaw } from "@/lib/auth-fetch";
 import { coverHue, coverPicture } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
@@ -152,6 +153,7 @@ export default function ProfileSettingsForm({
           </button>
         </div>
         <p className="field-hint">JPEG, PNG, WebP ou AVIF, até 25 MB</p>
+        <PictureRights className="!mt-0" />
         <input ref={avatarInputRef} type="file" accept={PICTURE_TYPES.join(",")} aria-label="Avatar" className="hidden" onChange={(e) => onPickAvatar(e.target.files?.[0])} />
         <input ref={bannerInputRef} type="file" accept={PICTURE_TYPES.join(",")} aria-label="Banner" className="hidden" onChange={(e) => onPickBanner(e.target.files?.[0])} />
       </div>

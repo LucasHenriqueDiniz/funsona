@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Field, FormError, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import { Field, FormError, FormSent, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
 const CONTACT_EMAIL = "support@funsona.com";
@@ -30,16 +30,16 @@ export default function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div role="status">
-        <p className="title text-[2.4rem]">Mensagem enviada</p>
+      <FormSent title="Mensagem enviada">
         <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">A resposta vai para {email.trim()}. Quem responde é a pessoa que mantém o site.</p>
         <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>Escrever outra</button>
-      </div>
+      </FormSent>
     );
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4">
+    // method: as in RightsForm.
+    <form method="post" onSubmit={submit} noValidate className="space-y-4">
       <Field label="Seu e-mail" type="email" name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@email.com" hint="Só para responder. A mensagem é apagada depois de 6 meses." />
       <TextField label="Mensagem" name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={6} maxLength={MAX_MESSAGE} aside={message.length > MAX_MESSAGE - 300 ? `${message.length}/${MAX_MESSAGE}` : undefined} />
       <input type="text" name="website" value={trap} onChange={(event) => setTrap(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />

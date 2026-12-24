@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
+import PictureRights from "@/components/ui/PictureRights";
 import { IMAGE_TYPES, useImageUpload } from "@/lib/use-image-upload";
 
 interface ImageUploadProps {
@@ -26,6 +27,7 @@ export default function ImageUpload({ onUpload, onUploading, disabled = false, c
         </button>
         <input ref={input} type="file" accept={IMAGE_TYPES.join(",")} onChange={onChange} aria-label={label} className="hidden" />
       </div>
+      <PictureRights />
       {error && <div className="mt-3"><FormError>{error}</FormError></div>}
     </div>
   );

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
@@ -127,7 +128,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
         {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={look} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
-        {quiz.ads_eligible && relatedLoaded && (
+        {showsAds(quiz) && relatedLoaded && (
           // Google asks for 150 px between an ad and what people press, against accidental clicks. The ad waits for the
           // quizzes above to load, or it would jump up when three placeholders give way to one line.
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>

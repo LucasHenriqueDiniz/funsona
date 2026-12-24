@@ -12,10 +12,12 @@ interface BasicTabProps extends TabProps {
   content: QuizPayload["content"];
   /** Null when the questions cannot be edited here, and the type goes with them. */
   onChangeType: (() => void) | null;
+  /** The quiz is on the site already. One from before the question about somebody else's work has no answer to it. */
+  published: boolean;
 }
 
-export default function BasicTab({ draft, change, onUploading, uploading, content, onChangeType }: BasicTabProps) {
-  const { title, description, context, coverUrl, tags, type } = draft;
+export default function BasicTab({ draft, change, onUploading, uploading, content, onChangeType, published }: BasicTabProps) {
+  const { title, description, context, coverUrl, tags, type, othersWork } = draft;
   return (
     <div className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="space-y-6">
@@ -47,6 +49,23 @@ export default function BasicTab({ draft, change, onUploading, uploading, conten
         <ImageUpload label="Imagem de capa" onUpload={(url) => change({ coverUrl: url })} onUploading={onUploading} disabled={uploading} currentUrl={coverUrl} />
 
         <Field label="Tags" type="text" value={tags} onChange={(e) => change({ tags: e.target.value })} placeholder="tv, series, got (separadas por vírgula)" />
+
+        <fieldset>
+          <legend className="mb-1.5 font-bold">É sobre uma obra ou marca que não é sua? *</legend>
+          <div className="grid max-w-sm grid-cols-2 gap-2.5">
+            {[true, false].map((answer) => (
+              <label key={String(answer)} className="pick text-center">
+                <input id={answer ? fieldId("others_work") : undefined} type="radio" name="others-work" checked={othersWork === answer} onChange={() => change({ othersWork: answer })} aria-describedby="others-work-hint" className="sr-only" />
+                <span className="font-bold text-[var(--color-text-primary)]">{answer ? "Sim" : "Não"}</span>
+              </label>
+            ))}
+          </div>
+          <p id="others-work-hint" className="field-hint">Um jogo, um filme, uma série, uma banda, um time ou uma empresa, por exemplo.</p>
+          <div role="status">
+            {othersWork && <p className="note mt-3">A página deste quiz nunca terá anúncio e, por enquanto, fica fora do Google e do Explorar.</p>}
+            {published && othersWork === null && <p className="note mt-3">Enquanto você não responder, a página fica sem anúncio e fora do Google e do Explorar.</p>}
+          </div>
+        </fieldset>
 
         <p className="text-[var(--color-text-muted)]">
           Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.

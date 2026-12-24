@@ -19,7 +19,7 @@ type Game = keyof typeof CONTENT;
 type Saved = { id: string; slug: string; type: QuizType; game?: unknown; settings: { theme?: unknown }; content: unknown };
 
 const create = (type: Game, more: object = {}, as = ana) =>
-  api.request("/api/quizzes", { method: "POST", as, json: { title: `Um ${type}`, description: null, cover_url: null, type, status: "PUBLISHED", content: CONTENT[type], ...more } });
+  api.request("/api/quizzes", { method: "POST", as, json: { title: `Um ${type}`, description: null, cover_url: null, type, status: "PUBLISHED", others_work: false, content: CONTENT[type], ...more } });
 const read = async (slug: string) => data<Saved>(await api.request(`/api/quizzes/${slug}`));
 const finish = async (quizId: string, body: object, as?: TestUser) =>
   data<{ xp_gained: number; guest?: { xp: number } }>(await api.request(`/api/quizzes/${quizId}/results`, { method: "POST", as, json: { result_type: "PERSONALITY_TALLY", result_value: "", ...body } }));

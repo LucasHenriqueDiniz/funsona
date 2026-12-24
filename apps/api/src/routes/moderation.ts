@@ -21,8 +21,8 @@ import { currentKeyId, requireModerationKey } from "../middleware/moderation-key
 
 const moderationApp = new Hono<Env>();
 
-/** The same decision for an admin and for an agent. An agent does not take down a quiz of the catalogue: those are the pages
- *  that Google sends people to. */
+/** The same decision for an admin and for an agent. An agent does not take down a quiz of the catalogue, because those are the
+ *  pages that Google sends people to, and does not bring back one that came down for the owner of the rights. */
 async function decide(c: Context<Env>, who: Moderator) {
   const parsed = ModerationSchema.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" }, 400);
@@ -31,10 +31,10 @@ async function decide(c: Context<Env>, who: Moderator) {
   const target = await moderationTarget(c.env, type, id);
   // The reports of something that is gone can still be dismissed.
   if (!target && action !== "dismiss") return c.json({ success: false, error: "Not found" }, 404);
-  if ("keyId" in who && target?.catalogue && action !== "dismiss") {
-    return c.json({ success: false, error: "Only an admin hides or restores a quiz of the catalogue", code: "catalogue" }, 403);
+  if ("keyId" in who && target?.adminOnly && action !== "dismiss") {
+    return c.json({ success: false, error: "Only an admin hides or restores this quiz", code: "admin_only" }, 403);
   }
-  const actionId = await moderate(c.env, who, target ?? { state: "public", catalogue: false }, { action, type, id, note, reportIds });
+  const actionId = await moderate(c.env, who, target ?? { state: "public", adminOnly: false }, { action, type, id, note, reportIds });
   return c.json({ success: true, data: { action_id: actionId } });
 }
 
@@ -52,7 +52,7 @@ async function undo(c: Context<Env>, id: string, keyId?: string) {
 
 const agentApp = new Hono<Env>();
 agentApp.use("*", requireModerationKey);
-agentApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 50) }));
+agentApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 50, "agent") }));
 agentApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 100, currentKeyId(c)) }));
 agentApp.post("/actions", (c) => decide(c, { keyId: currentKeyId(c) }));
 agentApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id"), currentKeyId(c)));
@@ -62,7 +62,7 @@ moderationApp.route("/agent", agentApp);
 
 const adminApp = new Hono<Env>();
 adminApp.use("*", authMiddleware, requireAdmin);
-adminApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 100) }));
+adminApp.get("/queue", async (c) => c.json({ success: true, data: await moderationQueue(c.env, 100, "admin") }));
 adminApp.get("/actions", async (c) => c.json({ success: true, data: await moderationLog(c.env, 50) }));
 adminApp.post("/actions", (c) => decide(c, { adminId: currentUserId(c) }));
 adminApp.post("/actions/:id/undo", (c) => undo(c, c.req.param("id")));

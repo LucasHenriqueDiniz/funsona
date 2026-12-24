@@ -1,4 +1,4 @@
-import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Icon from "./Icon";
 
 // The pieces every form of the site is made of. The styles are in global.css, under "Forms".
@@ -85,6 +85,22 @@ export function FormError({ children }: { children: ReactNode }) {
 
 export function FormNote({ children, ...rest }: { children: ReactNode; role?: "status" }) {
   return <p className="note" {...rest}>{children}</p>;
+}
+
+/** What stands in the place of a form that was sent. It is shorter than the form, so on a phone the page would stay below
+ *  it: it comes into view and takes the focus that was on the button. */
+export function FormSent({ title, children }: { title: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    box.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <div ref={box} tabIndex={-1} role="status" className="outline-none">
+      <p className="title text-[2.4rem]">{title}</p>
+      {children}
+    </div>
+  );
 }
 
 /** The button that sends the form. While it waits, it says so and turns. */

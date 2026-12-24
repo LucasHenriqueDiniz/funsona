@@ -54,6 +54,7 @@ export interface QuizPayload {
   // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
   // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.
   ads_eligible?: boolean;
+  others_work?: boolean | null;
 }
 
 export interface Option {

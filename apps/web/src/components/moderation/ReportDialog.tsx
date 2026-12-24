@@ -76,6 +76,7 @@ export default function ReportDialog({ target, onClose }: { target: ReportTarget
             <input type="text" name="website" value={trap} onChange={(event) => setTrap(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
             <div className="mt-4"><FormError>{error}</FormError></div>
             <button type="submit" className="btn btn-play mt-4 w-full" disabled={state === "sending"}>{state === "sending" ? "Enviando…" : "Enviar denúncia"}</button>
+            {target.kind === "quiz" && <p className="mt-2 text-center text-[var(--color-text-secondary)]">O que usaram é seu? <a href={`/rights?quiz=${location.pathname.split("/")[2]}`} className="link inline-flex min-h-11 items-center">Peça a remoção</a></p>}
           </>
         )}
       </form>}
