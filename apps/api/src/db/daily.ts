@@ -1,0 +1,46 @@
+import { DAILY, dayInBrazil } from "@funsona/shared";
+import type { Env } from "../index.js";
+import { getDb, LISTED } from "./client.js";
+
+// Which quiz is the challenge of a day. Nobody chooses: it is the one that was not the challenge for the longest time.
+
+/** What the public lists show. A quiz that leaves them during its day gives the place to another. */
+const OPEN = `${LISTED} AND audience IS NULL`;
+/** A poll is out: people vote in it once, and it has no result to compare. A report keeps a quiz from being chosen, and does not take
+ *  the challenge down in the middle of the day, or one person could change it for everybody. */
+const MAY_BE = `${OPEN} AND game IS NOT 'DUEL' AND NOT EXISTS (SELECT 1 FROM content_reports r WHERE r.target_type = 'quiz' AND r.target_id = quizzes.id AND r.resolved_at IS NULL)`;
+
+/** The same order for everybody who asks at the same time, and another one each day. */
+const lot = (text: string) => [...text].reduce((hash, letter) => Math.imul(hash ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261);
+
+/** The quiz of `today`, chosen now if this is the first visit of the day. Null when no quiz can be one. */
+export async function dailyQuizId(env: Env["Bindings"], today: string): Promise<string | null> {
+  const db = getDb(env);
+  const kept = await db.prepare(`SELECT id FROM quizzes WHERE id = (SELECT quiz_id FROM daily_quizzes WHERE day = ?) AND ${OPEN}`).bind(today).first<{ id: string }>();
+  if (kept) return kept.id;
+
+  const { results } = await db
+    .prepare(`SELECT id, (SELECT MAX(day) FROM daily_quizzes d WHERE d.quiz_id = quizzes.id) AS last FROM quizzes WHERE ${MAY_BE}`)
+    .all<{ id: string; last: string | null }>();
+  const [chosen] = results
+    .map(({ id, last }) => ({ id, last: last ?? "", lot: lot(today + id) }))
+    .sort((a, b) => a.last.localeCompare(b.last) || a.lot - b.lot);
+  if (!chosen) return null;
+  await db.prepare("INSERT INTO daily_quizzes (day, quiz_id) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET quiz_id = excluded.quiz_id").bind(today, chosen.id).run();
+  return chosen.id;
+}
+
+/** The day whose challenge a play that ends `now` belongs to, or null. */
+export async function challengeDay(env: Env["Bindings"], quizId: string, now: Date): Promise<string | null> {
+  const today = dayInBrazil(now);
+  if ((await dailyQuizId(env, today)) === quizId) return today;
+  const before = dayInBrazil(new Date(now.getTime() - DAILY.graceMinutes * 60e3));
+  if (before === today) return null;
+  const late = await getDb(env).prepare("SELECT 1 FROM daily_quizzes WHERE day = ? AND quiz_id = ?").bind(before, quizId).first();
+  return late ? before : null;
+}
+
+/** Whether the person already had the double XP of a day. */
+export async function hadDaily(env: Env["Bindings"], userId: string, day: string): Promise<boolean> {
+  return Boolean(await getDb(env).prepare("SELECT 1 FROM quiz_results WHERE user_id = ? AND daily = ? LIMIT 1").bind(userId, day).first());
+}

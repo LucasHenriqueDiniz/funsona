@@ -1,12 +1,12 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, DAILY, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { friendsOn } from "../lib/env.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
-import { nextStreak, streakOn } from "../domain/streak.js";
 import { outfitOf } from "./player.js";
+import { readStreak, saveStreak } from "./streak.js";
 
 export function getDb(env: Env["Bindings"]) {
   return env.DB;
@@ -683,7 +683,9 @@ export async function insertQuizResult(
     quizType: QuizType;
     resultValue: string | null;
     xpGained: number;
-    /** It was played with no account, and is in attempts_count since then. */
+    /** The day whose challenge this play is. */
+    daily?: string | null;
+    /** It was played with no account, and is in attempts_count since then. Its day is already in the streak. */
     counted?: boolean;
   }
 ) {
@@ -691,20 +693,25 @@ export async function insertQuizResult(
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
-  const today = dayInBrazil(new Date(now));
+  const daily = input.daily ?? null;
 
   // One batch, which is one transaction: the saved play is what says the XP was paid, so if the profile did
   // not get it, the play must not stay. The statements after the first read the XP it saved.
-  const [saved, , profile] = await db.batch<{ xp_gained: number; xp: number }>([
+  const [saved, , profile] = await db.batch<{ xp_gained: number; daily: string | null; xp: number }>([
     // Only the first play of each quiz earns XP. The INSERT itself decides, so of two plays arriving together
     // one is the first. A unique index cannot do it: repeated plays are kept, and there are many already.
+    // The first play of the challenge of the day earns the double, for who had played that quiz before too.
     db
       .prepare(
-        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, xp_gained, created_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, CASE WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0 ELSE ?7 END, ?8)
-         RETURNING xp_gained`
+        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, created_at, daily, xp_gained)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?8, taken, CASE
+           WHEN taken IS NOT NULL THEN ?7 * ${DAILY.times}
+           WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0
+           ELSE ?7 END
+         FROM (SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND daily = ?9) THEN ?9 END AS taken)
+         RETURNING xp_gained, daily`
       )
-      .bind(id, input.quizId, input.userId, input.quizType, resultType, input.resultValue ?? "", input.xpGained, now),
+      .bind(id, input.quizId, input.userId, input.quizType, resultType, input.resultValue ?? "", input.xpGained, now, daily),
     db
       .prepare("UPDATE quizzes SET attempts_count = attempts_count + ?, completions_count = completions_count + 1 WHERE id = ?")
       .bind(input.counted ? 0 : 1, input.quizId),
@@ -730,33 +737,13 @@ export async function insertQuizResult(
   const xpGained = saved.results[0].xp_gained;
   if (xpGained > 0) await setLevel(env, input.userId, profile.results[0].xp);
 
-  const streak = await db
-    .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
-    .bind(input.userId)
-    .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
-
-  if (!streak) {
-    // DO NOTHING: a play landing at the same time may have just created the row, for the same day.
-    await db
-      .prepare(
-        "INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, updated_at) VALUES (?, 1, 1, ?, ?) ON CONFLICT(user_id) DO NOTHING"
-      )
-      .bind(input.userId, today, now)
-      .run();
-  } else if ((streak.last_activity_date ?? "") < today) {
-    // `<`, not `!==`: rows written when the day was still UTC's can be one day ahead.
-    const next = nextStreak(streak.last_activity_date, streak.current_streak, today);
-    await db
-      .prepare(
-        "UPDATE user_streaks SET current_streak = ?, longest_streak = MAX(longest_streak, ?), last_activity_date = ?, updated_at = ? WHERE user_id = ?"
-      )
-      .bind(next, next, today, now, input.userId)
-      .run();
-  }
+  const before = await readStreak(env, input.userId);
+  const streak = input.counted ? before : playOn(before, daily ?? dayInBrazil(new Date(now)));
+  if (streak !== before) await saveStreak(env, input.userId, streak);
 
   await checkUserAchievements(env, input.userId);
 
-  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now };
+  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now, doubled: saved.results[0].daily !== null, streak, grew: streak !== before };
 }
 
 export async function hasPlayed(env: Env["Bindings"], userId: string, quizId: string) {
@@ -784,14 +771,11 @@ async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
          COALESCE((SELECT xp FROM profiles WHERE id = ?1), 0) AS xp,
          (SELECT COUNT(DISTINCT quiz_id) FROM quiz_results WHERE user_id = ?1) AS quiz_count,
          (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1 AND ${FOR_EVERYBODY}) AS quiz_created,
-         (SELECT COALESCE(SUM(likes_count), 0) FROM quizzes WHERE author_id = ?1) AS likes_received,
-         COALESCE((SELECT current_streak FROM user_streaks WHERE user_id = ?1), 0) AS streak,
-         (SELECT last_activity_date FROM user_streaks WHERE user_id = ?1) AS last_day`
+         (SELECT COALESCE(SUM(likes_count), 0) FROM quizzes WHERE author_id = ?1) AS likes_received`
     )
     .bind(userId)
-    .first<Counts & { last_day: string | null }>();
-  const { last_day, ...counts } = row!;
-  return { ...counts, streak: streakOn(last_day, counts.streak, dayInBrazil(new Date())) };
+    .first<Omit<Counts, "streak">>();
+  return { ...row!, streak: streakOn(await readStreak(env, userId), dayInBrazil(new Date())).days };
 }
 
 /** Opens every piece that the person has already played for, and says which ones opened just now. */
