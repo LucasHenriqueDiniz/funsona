@@ -1,6 +1,7 @@
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import AchievementBadges from "@/components/profile/AchievementBadges";
 import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
+import PollOffer from "@/components/profile/PollOffer";
 import Poster from "@/components/quiz/Poster";
 import Icon from "@/components/ui/Icon";
 
@@ -16,6 +17,9 @@ export type ProfileQuiz = {
   attempts_count: number;
   /** What keeps a published quiz from playing right. Only the author's own list has it. */
   problems?: string[];
+  /** The type that would suit it better. Only the author's own list has it, and whether it is in the lists of the site. */
+  suggests?: "DUEL" | null;
+  ads_eligible?: number;
 };
 
 type Props = {
@@ -80,11 +84,37 @@ function Quizzes({ anchor, title, quizzes, own = false, numbers = false, childre
   );
 }
 
+/** The quizzes whose author said to leave as they are, in this browser. */
+const KEEPS_KEY = "funsona:keeps-type";
+function readKeeps(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEEPS_KEY) ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}
+
 function OwnQuiz({ quiz, numbers }: { quiz: ProfileQuiz; numbers: boolean }) {
   const problems = quiz.problems ?? [];
+  // Null until the browser says whether the author already answered.
+  const [offers, setOffers] = useState<boolean | null>(quiz.suggests ? null : false);
+  useEffect(() => {
+    if (quiz.suggests) setOffers(!readKeeps().includes(quiz.id));
+  }, [quiz]);
+  function dismiss() {
+    setOffers(false);
+    try {
+      localStorage.setItem(KEEPS_KEY, JSON.stringify([...readKeeps(), quiz.id].slice(-100)));
+    } catch {
+      // Without storage it is offered again on the next visit.
+    }
+  }
+  const votes = quiz.type === "DUEL";
   return (
     <>
-      {problems.length > 0 && (
+      {/* What is wrong with it as a quiz stops being wrong in a poll, so one of the two shows. */}
+      {offers && <PollOffer quiz={quiz} onDismiss={dismiss} />}
+      {offers === false && problems.length > 0 && (
         <div className="note mt-2 !block">
           <p className="font-bold text-[var(--color-earned)]">Precisa de correção</p>
           <ul className="text-[var(--color-text-secondary)]">
@@ -97,8 +127,8 @@ function OwnQuiz({ quiz, numbers }: { quiz: ProfileQuiz; numbers: boolean }) {
         {quiz.status === "PUBLISHED" && (
           <a href={`/quiz/${quiz.slug}/edit`} aria-label={`Editar o quiz ${quiz.title}`} className="act"><Icon name="edit" />Editar</a>
         )}
-        {numbers && quiz.status === "PUBLISHED" && (
-          <a href={`/quiz/${quiz.slug}/numbers`} aria-label={`Números do quiz ${quiz.title}`} className="act"><Icon name="ranking" />Números</a>
+        {(numbers || votes) && quiz.status === "PUBLISHED" && (
+          <a href={`/quiz/${quiz.slug}/numbers`} aria-label={`${votes ? "Votos da enquete" : "Números do quiz"} ${quiz.title}`} className="act"><Icon name="ranking" />{votes ? "Votos" : "Números"}</a>
         )}
         <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
       </div>

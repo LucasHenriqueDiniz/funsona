@@ -5,7 +5,7 @@ import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.j
 import { pageNumber } from "../lib/page.js";
 import { takeReport } from "../lib/report.js";
 import { writeLimit } from "../lib/write-limit.js";
-import { getQuizBySlug, isAdmin } from "../db/client.js";
+import { getQuizBySlug } from "../db/client.js";
 import { createQuizComment, deleteComment, getCommentOwner, likeComment, listQuizComments, threadOf, unlikeComment } from "../db/comments.js";
 
 const commentsApp = new Hono<Env>();
@@ -66,7 +66,8 @@ commentsApp.post("/", authMiddleware, requireAuth, async (c) => {
   return c.json({ success: true, data }, 201);
 });
 
-// Delete comment (auth required)
+// Delete one's own comment, for good. An admin has no way to do it to somebody else's: hiding it, in routes/moderation.ts, can
+// be undone.
 commentsApp.delete("/:commentId", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
@@ -77,7 +78,7 @@ commentsApp.delete("/:commentId", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "Comment not found" }, 404);
   }
 
-  if (ownerId !== userId && !(await isAdmin(c.env, userId))) {
+  if (ownerId !== userId) {
     return c.json({ success: false, error: "Forbidden" }, 403);
   }
 

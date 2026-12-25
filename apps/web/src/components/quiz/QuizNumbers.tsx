@@ -28,7 +28,8 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
         <div><dt>Foram até o fim</dt><dd className="title">{percent(finished, started)}%</dd></div>
       </dl>
 
-      <section>
+      {/* A poll and a tier list have no result to come out. */}
+      {ranked.length > 0 && <section>
         <Heading className="title text-[1.9rem]">O resultado que mais sai</Heading>
         <ol className="mt-3 grid gap-2.5">
           {ranked.map((outcome) => (
@@ -41,7 +42,7 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
             </li>
           ))}
         </ol>
-      </section>
+      </section>}
 
       <section>
         <Heading className="title text-[1.9rem]">Onde as pessoas param</Heading>

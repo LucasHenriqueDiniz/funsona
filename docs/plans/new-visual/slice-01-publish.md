@@ -78,8 +78,9 @@ On a copy of production, never on it.
   computer and on a phone, with no error on the page.
 - [ ] The owner signs in, plays one quiz to the end and sees the climb. The login does not work on previews, so this is
   the first time that it meets the new site.
-- [ ] The owner's profile becomes admin (`is_admin = 1`), with his yes: **no profile is admin today**, so nobody can open
-  `/moderation`, where reports and messages of the contact form arrive.
+- [x] The owner's profile becomes admin (`is_admin = 1`), with his yes of 2026-12-24, so that somebody can open `/moderation`,
+  where reports, requests from `/rights` and messages of the contact form arrive. Going back is `is_admin = 0` in the same
+  row. The account of an admin cannot be deleted on the site; without the role it can be again.
 - [x] `wrangler tail funsona-api` for 15 minutes: no 500.
 - [ ] Delete the demonstration: `wrangler delete --name funsona-api-demo`, `wrangler d1 delete funsona-demo`, and the
   branches `visual/b-logado` and `visual/b-teste`.

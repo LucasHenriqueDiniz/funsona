@@ -25,6 +25,7 @@ interface QuizResultScreenProps {
   saved: SavedPlay | null;
   titleRef: Ref<HTMLHeadingElement>;
   currentUserId?: string | null;
+  /** A poll has no other try: it shows the button only to the author trying it. */
   onRestart: () => void;
   /** The author trying the quiz: nothing was saved, so there is nothing to share, to climb or to comment. */
   onLeave?: () => void;
@@ -35,7 +36,11 @@ interface QuizResultScreenProps {
   card?: (canvas: CanvasRenderingContext2D, width: number, height: number) => Promise<void>;
 }
 
-const LABELS = { score: "Quiz concluído", outcome: "Seu resultado" };
+const nameOf = (result: QuizResult) => (result.type === "score" ? "Quiz concluído" : result.type === "outcome" ? "Seu resultado" : result.name);
+const messageOf = (quiz: QuizPayload, result: QuizResult) => ({
+  ...resultMessage(quiz, result.title),
+  ...(result.type === "poll" ? { text: `Veja o que a galera escolheu em “${quiz.title}” e vote também:` } : {}),
+});
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
@@ -57,11 +62,12 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const look = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
+  const poll = result.type === "poll";
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
 
   return (
     <div className={tappable ? "" : "pointer-events-none"}>
-      <div className="stage result-stage night tinted" data-revealed={revealed ? "" : undefined}>
+      <div className="stage result-stage night tinted" data-revealed={revealed ? "" : undefined} data-poll={poll ? "" : undefined}>
         <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={1} />
         <div className="stage-shade" />
 
@@ -76,22 +82,25 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
 
         <div className="w-full min-w-0">
           <p className="flex flex-wrap items-center gap-2 max-lg:justify-center" role="status">
-            <span className="result-name">{result.type === "game" ? result.name : LABELS[result.type]}</span>
+            <span className="result-name">{nameOf(result)}</span>
             {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP</span>}
             {climb && (climb.from === null || climb.from > climb.to) && (
               <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
             )}
           </p>
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
+          {poll && <p className="result-lead">{result.lead}</p>}
           <div className="result-actions mt-5 lg:mt-8">
             <div className="grid gap-2.5 sm:grid-cols-2 lg:max-w-xl">
               {onLeave
                 ? <button type="button" onClick={onLeave} className="btn btn-play h-16 text-xl">Voltar a editar</button>
-                : // The votes of a duel may arrive after the result, and change it: the picture is drawn again.
-                  <ShareResult key={`${result.title} ${score?.value}`} {...resultMessage(quiz, result.title)} makeImage={() => drawShareImage(card ?? shareCard(quiz, result))} />}
-              <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />Jogar novamente</button>
+                : // The votes of a poll may arrive after the result, and change it: the picture is drawn again.
+                  <ShareResult key={poll ? result.name + result.lead : `${result.title} ${score?.value}`} {...messageOf(quiz, result)} makeImage={() => drawShareImage(card ?? shareCard(quiz, result))} />}
+              {poll && !onLeave
+                ? <a href="/quiz/new?tipo=duel" className="btn btn-quiet h-16 text-xl"><Icon name="plus" className="h-6 w-6" />Fazer a minha</a>
+                : <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />{poll ? "Votar de novo" : "Jogar novamente"}</button>}
             </div>
-            {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />Voltar ao quiz</a>}
+            {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />{poll ? "Voltar à enquete" : "Voltar ao quiz"}</a>}
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
-/** What a quiz can be. The catalogue has only the first two; the others came with the new editor. */
+/** What a quiz can be. The catalogue has only the first two; the others came with the new editor. DUEL is the poll: it had two
+ *  sides at first, and it still splits the screen when a question has two options. */
 export const QUIZ_TYPES = ["TRIVIA", "PERSONALITY", "DUEL", "GUESS", "TIER"] as const;
 export type QuizType = (typeof QUIZ_TYPES)[number];
 
@@ -31,6 +32,8 @@ export interface QuizTheme {
 }
 
 /** The fewest parts each type needs to be worth playing. */
-export const FEWEST = { DUEL: 3, GUESS: 3, TIER: 5 } as const;
+export const FEWEST = { DUEL: 1, GUESS: 3, TIER: 5 } as const;
+/** The most options in a question of a poll: more do not fit a phone together with their votes. */
+export const MOST_CHOICES = 6;
 /** The most items a tier list takes: more than this do not fit a phone or a shared picture. */
 export const MOST_ITEMS = 40;

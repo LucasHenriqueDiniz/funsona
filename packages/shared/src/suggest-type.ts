@@ -1,0 +1,40 @@
+import { MOST_CHOICES, type QuizType } from "./quiz-types.js";
+import type { CreateQuiz, StoredQuizContent } from "./schemas.js";
+
+// People make a poll with the type they find first. These say when a quiz looks like one, for the site to offer the change.
+// Nobody is stopped, and only the author changes the type.
+
+const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+const POLL_WORDS = /\b(enquete|votacao|preferem|voces escolhem|mais votad[oa]s?)\b/;
+/** "Praia ou serra?": two short sides and nothing else. */
+const TWO_SIDES = /^[^\s?]+( [^\s?]+)? ou [^\s?]+( [^\s?]+)? ?\?+$/;
+/** "Verdadeiro ou falso?" has a right answer, and "Você é herói ou vilão?" is about who the person is. */
+const NOT_SIDES = /^(voce|vc|sou|eu|qual|quem|verdadeiro|falso|verdade|mentira|fato|mito|real|certo|errado)\b/;
+
+/** The type that a title asks for, when it asks for one. */
+export function typeByTitle(title: string): "DUEL" | null {
+  const text = plain(title);
+  return POLL_WORDS.test(text) || (TWO_SIDES.test(text) && !NOT_SIDES.test(text)) ? "DUEL" : null;
+}
+
+const right = ({ is_correct, isCorrect }: { is_correct?: boolean | null; isCorrect?: boolean | null }) => is_correct ?? isCorrect ?? false;
+
+/** The same questions as a poll. Null when something would be lost: a result, a picture of a question or an option too many. */
+export function pollFrom({ questions, outcomes }: StoredQuizContent): CreateQuiz["content"] | null {
+  if (!questions?.length || outcomes?.length) return null;
+  const asked = questions.map((question) => {
+    const text = (question.title || question.text)?.trim();
+    const options = (question.options ?? question.answers ?? []).map((option) => ({ id: option.id, text: (option.label || option.text)?.trim(), image_url: option.imageUrl || option.image_url || null }));
+    const whole = question.id && text && !question.imageUrl && !question.image_url && options.length >= 2 && options.length <= MOST_CHOICES && options.every(({ id, text }) => id && text);
+    return whole ? { id: question.id!, text, image_url: null, options: options as { id: string; text: string; image_url: string | null }[] } : null;
+  });
+  return asked.every((question) => question !== null) ? { questions: asked } : null;
+}
+
+/** The type that a quiz should have been, when one tap of its author is enough to change it. */
+export function suggestedType({ type, title, content }: { type: QuizType; title: string; content: StoredQuizContent }): "DUEL" | null {
+  if ((type !== "TRIVIA" && type !== "PERSONALITY") || !pollFrom(content)) return null;
+  const marked = content.questions!.some((question) => (question.options ?? question.answers ?? []).some(right));
+  return !marked || typeByTitle(title) === "DUEL" ? "DUEL" : null;
+}

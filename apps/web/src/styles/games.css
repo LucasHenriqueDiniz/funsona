@@ -1,4 +1,4 @@
-/* The three newer games: this or that, hidden pictures and tier lists. They stand on the stage of global.css. */
+/* The newer games: polls, hidden pictures and tier lists. They stand on the stage of global.css. */
 
 /* The next one comes by itself, and the button shows when. */
 .duel-go {
@@ -24,7 +24,7 @@
   }
 }
 
-/* ── This or that ───────────────────────────────────────────────────────── */
+/* ── Poll with two options: they split the screen ───────────────────────── */
 .duel {
   height: 100svh;
   min-height: 34rem;
@@ -189,77 +189,230 @@
   }
 }
 
-/* After the end: every duel, with both sides over the line that splits them. */
-.duel-row {
-  border-radius: 1.1rem;
-  background: var(--box);
-  padding: 0.9rem;
+/* ── Poll ───────────────────────────────────────────────────────────────── */
+.ballot {
+  margin-top: auto;
+  padding-top: 1.75rem;
 }
-.duel-row-ask {
-  margin-bottom: 0.6rem;
-  color: var(--color-text-secondary);
-  font-weight: 600;
+.ballot-foot {
+  grid-column: 1 / -1;
 }
-.duel-row-sides {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+/* The bar grows inside the option, under its words. */
+.vote {
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
 }
-.duel-row-sides > div {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.75rem;
-}
-.duel-row-sides > div:not(:has(img)) {
-  grid-template-columns: minmax(0, 1fr);
-}
-.duel-row-sides img {
+.vote > img {
   width: 3.75rem;
   height: 3.75rem;
-  border-radius: 0.7rem;
+  flex: none;
+  align-self: stretch;
   object-fit: cover;
 }
-.duel-row-sides p {
+.vote-words {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.1rem 0.6rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
 }
-.duel-row-sides .title {
-  width: 100%;
-  font-size: 1.5rem;
+.vote .choice-label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
 }
-.duel-row-sides b {
-  font-size: 1.15rem;
+.vote-share {
+  min-width: 3.6rem;
+  flex: none;
+  font-size: 2rem;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
-.duel-row-mine {
+.vote-mine {
+  flex: none;
+}
+.vote:not([data-shown]) .vote-share,
+.vote:not([aria-pressed="true"]) .vote-mine {
+  visibility: hidden;
+}
+.vote-bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: oklch(0.36 0.07 var(--hue));
+  scale: calc(var(--share) / 100) 1;
+  transform-origin: left;
+}
+.choice.vote[aria-pressed="true"] {
+  background: oklch(0.3 0.07 var(--hue));
+  box-shadow: inset 0 0 0 3px var(--tint);
+  color: white;
+}
+.vote[aria-pressed="true"] .vote-bar {
+  z-index: -2;
+  background: oklch(0.48 0.12 var(--hue));
+}
+.choice.vote[aria-disabled]:not([aria-pressed="true"]) {
+  background: oklch(0.21 0.045 var(--hue) / 0.94);
+  cursor: default;
+}
+.vote.choice-picture > img {
+  width: 100%;
+  height: auto;
+}
+.vote.choice-picture .choice-label {
+  padding: 0;
+}
+.vote.choice-picture .vote-words {
+  min-height: 3.4rem;
+  gap: 0.3rem;
+  padding: 0.35rem 0.8rem;
+}
+.vote.choice-picture .vote-share {
+  min-width: 2.9rem;
+  font-size: 1.75rem;
+}
+.vote.choice-picture .vote-mine {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.ballot .choices-pictures {
+  grid-template-columns: 1fr 1fr;
+}
+/* On a short phone the four pictures and the button fit the same screen. */
+@media (height < 46rem) and (width < 64rem) {
+  .vote.choice-picture > img {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (width >= 64rem) {
+  .vote.choice-picture > img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The end of a poll: the title is a question of any length, and the totals come right under it. */
+.result-stage[data-poll] {
+  min-height: min(82svh, 40rem);
+}
+.result-stage[data-poll] h1 {
+  font-size: clamp(2.9rem, min(13vw, 10svh), 4.6rem);
+}
+.result-lead {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.totals {
+  display: grid;
+  gap: 0.9rem;
+}
+.total {
+  border-radius: 1.25rem;
+  background: var(--box);
+  padding: 1.1rem 1rem 1.2rem;
+}
+.total h2 {
+  font-size: 1.9rem;
+}
+.total ol {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.total li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+.total li:has(img) {
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+}
+.total li img {
+  grid-row: 1 / 3;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 0.65rem;
+  object-fit: cover;
+}
+.total-name {
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.total-name em {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
+  margin-left: 0.5rem;
   color: var(--tint);
-  font-weight: 700;
+  font-style: normal;
+  font-weight: 750;
 }
-.duel-row-bar {
-  display: flex;
-  height: 0.7rem;
-  gap: 3px;
-  margin-top: 0.8rem;
+.total-share {
+  font-size: 1.1rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
-.duel-row-bar i {
-  flex-basis: 0;
-  border-radius: 0.2rem;
-  background: var(--line);
+.total-share small {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
-.duel-row-bar i:first-child {
-  border-radius: 1rem 0.2rem 0.2rem 1rem;
+.total-bar {
+  height: 0.65rem;
+  grid-column: -3 / -1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--ground);
 }
-.duel-row-bar i:last-child {
-  border-radius: 0.2rem 1rem 1rem 0.2rem;
+.total-bar i {
+  display: block;
+  width: calc(var(--share) * 1%);
+  height: 100%;
+  border-radius: 1rem;
+  background: var(--line-hover);
 }
-.duel-row-bar [data-mine] {
+.total [data-mine] .total-bar i {
   background: var(--tint);
+}
+@media (width >= 64rem) {
+  .result-stage[data-poll] {
+    min-height: min(74svh, 40rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+  }
+  .result-stage[data-poll] h1 {
+    max-width: 20ch;
+    font-size: clamp(4rem, min(7vw, 15svh), 7rem);
+  }
+  .totals {
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .totals[data-many] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .totals:not([data-many]) {
+    max-width: 48rem;
+  }
+  .total {
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
 }
 
 /* ── Hidden pictures ────────────────────────────────────────────────────── */
@@ -774,6 +927,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .vote-bar {
+    transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .result-lead {
+    animation: rise 0.4s 1.4s both;
+  }
   .duel-side {
     transition: flex-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }

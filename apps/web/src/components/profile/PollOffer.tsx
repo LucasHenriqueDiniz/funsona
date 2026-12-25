@@ -1,0 +1,68 @@
+import { useEffect, useRef, useState } from "react";
+import type { ProfileQuiz } from "./ProfileSections";
+
+type State = { at: "offered" | "busy" | "undone" } | { at: "done"; undo: (() => Promise<string | null>) | null };
+
+/** Offers to turn a quiz into the poll that it looks like. The site only suggests: who changes it is the author. */
+export default function PollOffer({ quiz, onDismiss }: { quiz: ProfileQuiz; onDismiss: () => void }) {
+  const [state, setState] = useState<State>({ at: "offered" });
+  const [error, setError] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  // The button that was pressed is gone, and the keyboard goes on from what took its place.
+  const moved = state.at === "done" || state.at === "undone";
+  useEffect(() => {
+    if (moved) box.current?.focus({ preventScroll: true });
+  }, [moved]);
+
+  async function change() {
+    setState({ at: "busy" });
+    setError("");
+    const { toPoll } = await import("@/lib/to-poll");
+    const changed = await toPoll(quiz.slug);
+    if (changed.error === null) return setState({ at: "done", undo: changed.undo });
+    setError(changed.error);
+    setState({ at: "offered" });
+  }
+  async function undo(back: () => Promise<string | null>) {
+    setState({ at: "busy" });
+    const failed = await back();
+    setError(failed ?? "");
+    setState(failed ? { at: "done", undo: back } : { at: "undone" });
+  }
+
+  return (
+    <div ref={box} tabIndex={-1} role="group" aria-label={`Sugestão para o quiz ${quiz.title}`} className="note mt-2 !block !p-3 outline-none">
+      <div role="status">
+        {state.at === "done" ? (
+          <p><strong>Pronto, agora é uma enquete.</strong> O link é o mesmo.</p>
+        ) : state.at === "undone" ? (
+          <p>O quiz voltou a ser como era.</p>
+        ) : (
+          <>
+            <p className="font-bold">Parece uma enquete</p>
+            <p className="text-[var(--color-text-secondary)]">
+              Quem vota vê a porcentagem de cada opção. As perguntas, as imagens e o link ficam iguais.
+              {quiz.ads_eligible ? " O quiz sai das listas do site até a gente ler de novo." : ""}
+            </p>
+          </>
+        )}
+        {error && <p className="mt-1 font-semibold text-[var(--bad-text)]">{error}</p>}
+      </div>
+      {state.at !== "undone" && (
+        <div className="mt-2.5 grid gap-1.5">
+          {state.at === "done" ? (
+            <>
+              <a href={`/quiz/${quiz.slug}`} className="btn btn-play !px-3 !no-underline">Ver a enquete</a>
+              {state.undo && <button type="button" onClick={() => void undo(state.undo!)} className="act justify-center">Desfazer</button>}
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={() => void change()} disabled={state.at === "busy"} className="btn btn-play !px-3">{state.at === "busy" ? "Mudando…" : "Virar enquete"}</button>
+              <button type="button" onClick={onDismiss} disabled={state.at === "busy"} className="act justify-center">Deixar como está</button>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

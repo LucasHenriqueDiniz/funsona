@@ -1,23 +1,29 @@
+import { MOST_CHOICES } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
-import { newOption, newQuestion, type Option } from "@/lib/editable-quiz";
+import { newOption, newQuestion, type Draft, type Option, type Question } from "@/lib/editable-quiz";
 import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { AddButton, changed, changedById, fieldId, MoveButtons, Part, RemoveButton, swapped, without, type TabProps } from "./parts";
 
-/** The questions of a trivia or of a personality quiz. */
+/** The questions of a trivia, of a personality quiz or of a poll. */
 export default function QuestionsTab({ draft, change, onUploading, toResults }: TabProps & { toResults: () => void }) {
-  const { questions, outcomes } = draft;
+  const { outcomes } = draft;
   const trivia = draft.type === "TRIVIA";
-  const setQuestion = (at: number, part: Partial<(typeof questions)[number]>) => change({ questions: changed(questions, at, part) });
+  const poll = draft.type === "DUEL";
+  const list = poll ? "duels" : "questions";
+  const questions = draft[list];
+  const set = (next: Question[]): Partial<Draft> => ({ [list]: next });
+  const setQuestion = (at: number, part: Partial<Question>) => change(set(changed(questions, at, part)));
   const setOption = (at: number, option: number, part: Partial<Option>) => setQuestion(at, { options: changed(questions[at].options, option, part) });
 
   return (
     <div className="mt-7">
       <h2 className="title text-[2.6rem]">Perguntas</h2>
       {trivia && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">Toque na letra da resposta certa.</p>}
+      {poll && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">De 2 a {MOST_CHOICES} opções, sem certo nem errado. Com 2, elas dividem a tela.</p>}
       <PictureRights />
 
-      {!trivia && outcomes.length === 0 && (
+      {draft.type === "PERSONALITY" && outcomes.length === 0 && (
         <div className="note mt-4 flex-wrap items-center justify-between">
           <p>Comece pelos resultados. Depois, escolha aqui a qual deles cada opção leva.</p>
           <button type="button" onClick={toResults} className="link min-h-11">Criar resultados</button>
@@ -28,19 +34,20 @@ export default function QuestionsTab({ draft, change, onUploading, toResults }: 
         {questions.map((question, q) => (
           <Part key={question.id} name={`Pergunta ${q + 1}`}>
             <div className="flex items-start gap-3">
-              <PictureField className="picture-small mt-1" label={`imagem da pergunta ${q + 1}`} url={question.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => ({ questions: changedById(now.questions, question.id, { image_url }) }))} />
+              {!poll && <PictureField className="picture-small mt-1" label={`imagem da pergunta ${q + 1}`} url={question.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => set(changedById(now[list], question.id, { image_url })))} />}
               <textarea
                 id={fieldId("content", "questions", q, "text")}
                 data-line
-                required
+                required={!poll || question.options.length > 2}
                 rows={1}
+                maxLength={poll ? 120 : undefined}
                 aria-label={`Pergunta ${q + 1}`}
                 value={question.text}
                 onChange={(e) => setQuestion(q, { text: e.target.value.replace(/\n/g, " ") })}
                 className="input-title title"
-                placeholder="Digite a pergunta..."
+                placeholder={poll && question.options.length === 2 ? "Pergunta (opcional)" : "Digite a pergunta..."}
               />
-              {questions.length > 1 && <RemoveButton label={`Remover pergunta ${q + 1}`} onClick={() => change({ questions: without(questions, q) })} />}
+              {questions.length > 1 && <RemoveButton label={`Remover pergunta ${q + 1}`} onClick={() => change(set(without(questions, q)))} />}
             </div>
 
             <p className="mb-2 mt-4 text-[var(--color-text-muted)]">Opções de resposta</p>
@@ -68,18 +75,19 @@ export default function QuestionsTab({ draft, change, onUploading, toResults }: 
                       id={fieldId("content", "questions", q, "options", o, "text")}
                       type="text"
                       required
+                      maxLength={poll ? 60 : undefined}
                       aria-label={`Pergunta ${q + 1}, opção ${o + 1}`}
                       value={option.text}
                       onChange={(e) => setOption(q, o, { text: e.target.value })}
                       placeholder={`Opção ${o + 1}`}
                     />
                     <span className="flex items-center">
-                      <PictureField className="picture-tiny" label={`imagem da opção ${o + 1}`} url={option.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => ({ questions: now.questions.map((one) => (one.id === question.id ? { ...one, options: changedById(one.options, option.id, { image_url }) } : one)) }))} />
+                      <PictureField className="picture-tiny" label={`imagem da opção ${o + 1}`} url={option.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => set(now[list].map((one) => (one.id === question.id ? { ...one, options: changedById(one.options, option.id, { image_url }) } : one))))} />
                       {question.options.length > 2 && (
                         <button type="button" onClick={() => setQuestion(q, { options: without(question.options, o) })} aria-label={`Remover opção ${o + 1}`} className="act !px-3"><Icon name="close" /></button>
                       )}
                     </span>
-                    {!trivia && outcomes.length > 0 && (
+                    {draft.type === "PERSONALITY" && outcomes.length > 0 && (
                       <label className="slot-leads">
                         <span>Leva ao resultado</span>
                         <select
@@ -102,14 +110,16 @@ export default function QuestionsTab({ draft, change, onUploading, toResults }: 
               })}
             </ul>
             <div className="-mx-3 mt-2 flex justify-between">
-              <button type="button" onClick={() => setQuestion(q, { options: [...question.options, newOption()] })} className="act"><Icon name="plus" />Adicionar opção</button>
-              <MoveButtons what={`a pergunta ${q + 1}`} at={q} count={questions.length} onMove={(by) => change({ questions: swapped(questions, q, by) })} />
+              {!poll || question.options.length < MOST_CHOICES
+                ? <button type="button" onClick={() => setQuestion(q, { options: [...question.options, newOption()] })} className="act"><Icon name="plus" />Adicionar opção{poll && <span className="font-medium text-[var(--color-text-secondary)]">{question.options.length} de {MOST_CHOICES}</span>}</button>
+                : <span className="flex min-h-11 items-center px-3 text-[var(--color-text-secondary)]">{question.options.length} de {MOST_CHOICES} opções</span>}
+              <MoveButtons what={`a pergunta ${q + 1}`} at={q} count={questions.length} onMove={(by) => change(set(swapped(questions, q, by)))} />
             </div>
           </Part>
         ))}
       </ol>
 
-      <AddButton id={fieldId("content", "questions")} onClick={() => change({ questions: [...questions, newQuestion()] })}>Adicionar pergunta</AddButton>
+      <AddButton id={fieldId("content", "questions")} onClick={() => change(set([...questions, newQuestion()]))}>Adicionar pergunta</AddButton>
     </div>
   );
 }

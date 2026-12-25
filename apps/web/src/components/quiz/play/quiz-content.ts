@@ -104,19 +104,32 @@ export interface PersonalityResult {
   affinities: Affinity[];
 }
 
-/** The end of a duel, of hidden pictures or of a tier list. Each game says it in its own words. */
+/** The end of a poll: the title is the one of the quiz, because the result is everybody's. */
+export interface PollResult {
+  type: "poll";
+  /** What is stored: in how many questions the person voted like most people, out of the ones with other votes. */
+  value: string;
+  /** The words over the title, such as "12 pessoas votaram". */
+  name: string;
+  title: string;
+  description: string;
+  /** What the votes say about the person. */
+  lead: string;
+}
+
+/** The end of hidden pictures or of a tier list. Each game says it in its own words. */
 export interface GameResult {
   type: "game";
   /** What is stored. */
   value: string;
-  /** The words over the title, such as "Seus votos". */
+  /** The words over the title, such as "Sua tier list". */
   name: string;
   title: string;
   description: string;
   score?: { value: string; label: string };
 }
 
-export type QuizResult = TriviaResult | PersonalityResult | GameResult;
+export type QuizResult = TriviaResult | PersonalityResult | GameResult | PollResult;
 
 /** Question id to option id. */
 export type Answers = Record<string, string>;
@@ -140,7 +153,7 @@ export function questionsOf(quiz: QuizPayload): Question[] {
 
 /** How many parts a quiz has, in the words of its type. */
 export function partsOf(quiz: { type: QuizType; content?: QuizPayload["content"] | null }): { count: number; name: string } {
-  const [one, many] = { DUEL: ["duelo", "duelos"], GUESS: ["imagem", "imagens"], TIER: ["item", "itens"], TRIVIA: ["pergunta", "perguntas"], PERSONALITY: ["pergunta", "perguntas"] }[quiz.type] ?? ["pergunta", "perguntas"];
+  const [one, many] = { DUEL: ["pergunta", "perguntas"], GUESS: ["imagem", "imagens"], TIER: ["item", "itens"], TRIVIA: ["pergunta", "perguntas"], PERSONALITY: ["pergunta", "perguntas"] }[quiz.type] ?? ["pergunta", "perguntas"];
   const count = (quiz.type === "TIER" ? quiz.content?.items : quiz.content?.questions)?.length ?? 0;
   return { count, name: count === 1 ? one : many };
 }

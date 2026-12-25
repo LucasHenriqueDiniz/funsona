@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { draftOf, quizToSave, type SavedQuiz } from "./editable-quiz";
+import { asType, draftOf, emptyDraft, quizToSave, type SavedQuiz } from "./editable-quiz";
 
 const theme = { scene: "ship", hue: 200 };
 const quiz: SavedQuiz = {
@@ -26,4 +26,15 @@ test("the answer about somebody else's work goes to the API once there is one", 
   expect(quizToSave(draft, quiz).others_work).toBeUndefined();
   expect(quizToSave({ ...draft, othersWork: false }, quiz).others_work).toBe(false);
   expect(draftOf({ ...quiz, others_work: true }).draft.othersWork).toBe(true);
+});
+
+test("questions go along to a poll and back, and never over what is there", () => {
+  const trivia = { ...emptyDraft("TRIVIA"), questions: [{ id: "q1", text: "Praia ou serra?", image_url: "foto", options: [{ id: "a", text: "Praia", is_correct: true }, { id: "b", text: "Serra" }] }] };
+  const poll = asType(trivia, "DUEL");
+  expect(poll.duels).toEqual([{ id: "q1", text: "Praia ou serra?", options: [{ id: "a", text: "Praia" }, { id: "b", text: "Serra" }] }]);
+  expect(quizToSave(poll).content.questions[0]).toMatchObject({ id: "q1", options: [{ id: "a" }, { id: "b" }] });
+  // The quiz still has what it had, right answer included.
+  expect(asType({ ...poll, duels: [] }, "TRIVIA").questions).toEqual(trivia.questions);
+  expect(asType({ ...emptyDraft("DUEL"), duels: poll.duels }, "PERSONALITY").questions[0].text).toBe("Praia ou serra?");
+  expect(asType({ ...emptyDraft("DUEL"), duels: poll.duels }, "TIER").questions[0].text).toBe("");
 });

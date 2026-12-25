@@ -232,7 +232,7 @@ test("a user deleted at Clerk takes everything too, and the notice may come agai
   expect(await hasProfile(bia)).toBe(true);
 });
 
-test("neither an admin nor the seed account can be deleted", async () => {
+test("neither an admin nor the seed account can be deleted, and without the role the account can again", async () => {
   await api.env.DB.prepare("UPDATE profiles SET is_admin = 1 WHERE id = ?").bind(ana.id).run();
   await api.env.DB.prepare("UPDATE profiles SET id = ? WHERE id = ?").bind(SEED_AUTHOR_ID, bia.id).run();
   bia.id = SEED_AUTHOR_ID;
@@ -242,6 +242,9 @@ test("neither an admin nor the seed account can be deleted", async () => {
     expect(await userDeleted(user.token)).toBe(200);
     expect(await hasProfile(user)).toBe(true);
   }
+  await api.env.DB.prepare("UPDATE profiles SET is_admin = 0 WHERE id = ?").bind(ana.id).run();
+  expect((await remove(ana)).status).toBe(200);
+  expect(await hasProfile(ana)).toBe(false);
 });
 
 test("the session of a deleted account is nobody's", async () => {
