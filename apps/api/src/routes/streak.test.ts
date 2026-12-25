@@ -51,19 +51,28 @@ describe("days in a row", () => {
     expect(await stats()).toMatchObject({ current_streak: 1 });
   });
 
-  test("a missed day shows 0 and keeps the record", async () => {
+  test("the shield holds one missed day, and the second one ends the streak and keeps the record", async () => {
     await playAt("2026-12-21T20:00");
     await playAt("2026-12-22T20:00");
 
-    vi.setSystemTime("2026-12-23T23:00-03:00");
+    vi.setSystemTime("2026-12-24T23:00-03:00");
     expect(await stats()).toMatchObject({ current_streak: 2, longest_streak: 2 });
 
-    vi.setSystemTime("2026-12-24T00:30-03:00");
+    vi.setSystemTime("2026-12-25T00:30-03:00");
     expect(await stats()).toMatchObject({ current_streak: 0, longest_streak: 2 });
     expect(await get("/api/users/me/streak")).toMatchObject({ current_streak: 0, longest_streak: 2 });
 
-    await playAt("2026-12-24T01:00");
+    await playAt("2026-12-25T01:00");
     expect(await stats()).toMatchObject({ current_streak: 1, longest_streak: 2 });
+  });
+
+  test("a play on the day after the missed one goes on from there", async () => {
+    await playAt("2026-12-21T20:00");
+    await playAt("2026-12-23T20:00");
+    expect(await stats()).toMatchObject({ current_streak: 2 });
+    // The shield of this week is spent.
+    vi.setSystemTime("2026-12-25T10:00-03:00");
+    expect(await stats()).toMatchObject({ current_streak: 0 });
   });
 
   // Rows written when the day was still UTC's: a play at 22h was filed under the next day.

@@ -3,6 +3,7 @@ import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
+import { DAILY_PATH, type DailyLook } from "@/lib/daily";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
@@ -30,6 +31,8 @@ export interface PlayProps {
   currentUserId?: string | null;
   /** The author trying the quiz before it is published: what to do to leave. Nothing is saved, and there is no ad. */
   onLeave?: () => void;
+  /** It was opened as the challenge of the day. The API knows by itself which quiz that is: this is only what the screen says. */
+  daily?: DailyLook;
 }
 
 /** A quiz whose answers go somewhere else: nothing is saved as a play of the site, and the end is another screen. */
@@ -41,13 +44,13 @@ export interface SentAnswers {
   error: string;
 }
 
-export default function QuizPlay({ quiz, currentUserId, onLeave, sent }: PlayProps & { sent?: SentAnswers }) {
+export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: PlayProps & { sent?: SentAnswers }) {
   const play = useQuizPlay(quiz, Boolean(onLeave || sent));
   const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
   const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
   const pictured = questions.some(({ options }) => options.some(({ imageUrl }) => imageUrl));
   const stage = useRef<HTMLDivElement>(null);
-  const quizUrl = sent?.exit ?? `/quiz/${quiz.slug}`;
+  const quizUrl = sent?.exit ?? (daily ? DAILY_PATH : `/quiz/${quiz.slug}`);
   const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
   const light = useReveal(revealing, pictures.length, winner, play.endReveal);
 
@@ -70,6 +73,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent }: PlayPro
           currentUserId={currentUserId}
           onRestart={play.restart}
           onLeave={onLeave}
+          look={daily}
         />
       </div>
     );
@@ -107,7 +111,8 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent }: PlayPro
         <div className="stage-top" inert={revealing}>
           <ExitDialog href={quizUrl} answered={play.answered} onLeave={onLeave} />
           {/* The page's own title: on screen the question is what matters. */}
-          <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
+          <h1 className={daily ? "sr-only" : "stage-title max-sm:sr-only"}>{quiz.title}</h1>
+          {daily && <p className="daily-mark"><Icon name="star" className="h-5 w-5" />Desafio do dia</p>}
         </div>
 
         <Cast pictures={pictures} answer={given} lit={lit} ring={revealing ? light : null} />

@@ -19,9 +19,12 @@ export function daysBefore(day: string, count: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** The Monday of the week of a day. */
+export const mondayOf = (day: string) => daysBefore(day, (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7);
+
 /** The instant a Brazilian day begins. The offset is read, not written as -03:00, because summer time has
  *  come and gone in Brazil before. */
-function startOfDay(day: string): string {
+export function startOfDay(day: string): string {
   const offset = part(offsetParts, "timeZoneName", new Date(`${day}T12:00:00Z`)).replace("GMT", "");
   return new Date(`${day}T00:00:00${offset}`).toISOString();
 }
@@ -29,10 +32,7 @@ function startOfDay(day: string): string {
 /** When the current week (from Monday) or month began. Null for a ranking with no start, the all-time one. */
 export function rankingStart(window: string, now: Date): string | null {
   const today = dayInBrazil(now);
-  if (window === "weekly") {
-    const daysSinceMonday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
-    return startOfDay(daysBefore(today, daysSinceMonday));
-  }
+  if (window === "weekly") return startOfDay(mondayOf(today));
   if (window === "monthly") return startOfDay(`${today.slice(0, 8)}01`);
   return null;
 }
@@ -40,10 +40,7 @@ export function rankingStart(window: string, now: Date): string | null {
 /** When the current week or month gives way to the next one. Null for the all-time ranking. */
 export function rankingEnd(window: string, now: Date): string | null {
   const today = dayInBrazil(now);
-  if (window === "weekly") {
-    const daysSinceMonday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
-    return startOfDay(daysBefore(today, daysSinceMonday - 7));
-  }
+  if (window === "weekly") return startOfDay(daysBefore(mondayOf(today), -7));
   if (window === "monthly") {
     const [year, month] = today.split("-").map(Number);
     return startOfDay(new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10));

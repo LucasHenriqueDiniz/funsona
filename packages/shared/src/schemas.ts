@@ -306,6 +306,8 @@ export const CreateQuizResultSchema = QuizResultSchema.omit({
   answers: z.record(z.string().max(100), z.string().max(100)).optional(),
   /** The question where this play had been counted as stopped, when the person left the page and came back. */
   left_at: z.number().int().min(0).nullish(),
+  /** The streak of who has no account, as the API signed it after the play before this one. */
+  days: z.string().max(600).nullish(),
 });
 
 export type QuizStatus = z.infer<typeof QuizStatusSchema>;
