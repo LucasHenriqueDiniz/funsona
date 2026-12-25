@@ -46,7 +46,7 @@ export default function DailyEnd({ played, quiz, look, xp }: { played: PlayedDay
   const lit = week.filter(({ state }) => state === "played" || state === "shield").length;
 
   return (
-    <section ref={root} id={STREAK_ID} aria-labelledby="titulo-da-sequencia" className={`daily daily-${look} daily-end tinted ${look === "lights" ? "night" : ""}`} style={{ "--lit": lit / 7 } as CSSProperties}>
+    <section ref={root} id={STREAK_ID} aria-labelledby="titulo-da-sequencia" className={`daily daily-${look} daily-end tinted night`} style={{ "--lit": lit / 7 } as CSSProperties}>
       {look === "lights" ? (
         <>
           <div className="scene" aria-hidden="true">{cover && <img src={coverPicture(cover, 1280)} alt="" loading="lazy" decoding="async" />}</div>
