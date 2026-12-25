@@ -339,11 +339,12 @@ describe("a play that waited for a connection", () => {
   });
 
   test("cannot go to a day before it started, nor a long time after", async () => {
-    const { id, waited_ms: _, ...sent } = await waited();
+    const { id, ...sent } = await waited();
     const [bia, caio] = [await api.createUser(), await api.createUser()];
-    expect((await play(id, { as: ana, ...sent, waited_ms: 40 * HOUR })).day.streak.last).toBe("2026-12-22");
-    expect((await play(id, { as: bia, ...sent, waited_ms: 9.5 * HOUR })).day.streak.last).toBe("2026-12-22");
-    expect((await play(id, { as: caio, ...sent, waited_ms: 10.5 * HOUR })).day.streak.last).toBe("2026-12-21");
+    const lastDay = async (as: TestUser, waited_ms: number) => (await play(id, { as, ...sent, waited_ms })).day.streak.last;
+    expect(await lastDay(ana, 40 * HOUR)).toBe("2026-12-22");
+    expect(await lastDay(bia, 9.5 * HOUR)).toBe("2026-12-22");
+    expect(await lastDay(caio, 10.5 * HOUR)).toBe("2026-12-21");
   });
 
   test("after a week, counts on the day that it is sent", async () => {
