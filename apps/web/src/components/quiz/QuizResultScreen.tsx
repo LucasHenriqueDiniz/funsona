@@ -3,10 +3,11 @@ import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
+import { NEW_PIECE } from "@/lib/pieces";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
 import { useProfile } from "@/lib/use-profile";
-import { NextPieceTile, OpenedPieces } from "@/components/player/Pieces";
+import { NextPieceTile, OpenedPieces, PIECES_ID, useOpened } from "@/components/player/Pieces";
 import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
 import { Place } from "./play/Place";
@@ -60,6 +61,8 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
   const look = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
+  const pieces = useOpened(saved?.pieces?.fresh);
+  const next = saved?.pieces?.next;
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
   const poll = result.type === "poll";
@@ -87,6 +90,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             {climb && (climb.from === null || climb.from > climb.to) && (
               <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
             )}
+            {pieces.length > 0 && <a href={`#${PIECES_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{NEW_PIECE[pieces[0].slot]}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
           </p>
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           {poll && <p className="result-lead">{result.lead}</p>}
@@ -104,6 +108,14 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           </div>
         </div>
       </div>
+
+      {pieces.length > 0 && (
+        <div className="grid items-stretch gap-4 px-4 pt-6 sm:px-6 lg:grid-flow-col lg:auto-cols-fr lg:px-10">
+          <OpenedPieces items={pieces} look={look} />
+          {/* On a phone the words of the result come first. */}
+          {next && <div className="grid max-lg:hidden"><NextPieceTile next={next} look={look} /></div>}
+        </div>
+      )}
 
       <div className="grid items-start gap-x-20 gap-y-12 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:px-10 lg:pb-24 lg:pt-14">
         {result.description && (
@@ -134,7 +146,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           : saved?.guest
             ? <RankClimb climb={saved.guest.climb} xpGained={saved.guest.xp} invite={<SaveWithAccount slug={quiz.slug} />} />
             : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
-        {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={look} />}
+        {next && <div className={pieces.length > 0 ? "lg:hidden" : "max-w-[34rem]"}><NextPieceTile next={next} look={look} /></div>}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {showsAds(quiz) && relatedLoaded && (
@@ -143,7 +155,6 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>
         )}
       </div>}
-      {!!saved?.pieces?.fresh.length && <OpenedPieces fresh={saved.pieces.fresh} look={look} />}
     </div>
   );
 }
