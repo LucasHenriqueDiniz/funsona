@@ -122,6 +122,8 @@ test("an answer from Stripe that arrives late does not undo a newer one", async 
   });
   const late = changed("updated");
   await asked;
+  // The order is by the millisecond when each one asked, and a fast machine does both in the same.
+  await new Promise((resolve) => setTimeout(resolve, 5));
 
   vi.stubGlobal("fetch", stripe.fetch.bind(stripe));
   subscription("canceled");
