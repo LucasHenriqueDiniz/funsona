@@ -173,7 +173,8 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
         <div className="p-6 sm:p-8">
           <h2 id="mudar-tudo" className="title text-[2.6rem]">Apagar as respostas?</h2>
           <p className="mb-6 mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
-Já tem amigo que respondeu às perguntas de antes. Para mudar, os apelidos e as respostas de todos são apagados. Não dá para desfazer.
+            Já tem amigo que respondeu às perguntas de antes. Para mudar, os apelidos e as respostas de todos são apagados. Não
+            dá para desfazer.
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             <button type="button" autoFocus onClick={() => clearing.current?.close()} className="btn btn-quiet">Voltar</button>
