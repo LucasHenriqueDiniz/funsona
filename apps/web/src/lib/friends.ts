@@ -1,4 +1,5 @@
 import { FRIENDS, friendsFrom, type FriendsQuestion, type StoredQuizContent } from "@funsona/shared";
+import { apiFetch } from "@/lib/auth-fetch";
 import { DEFAULT_TITLE, readyQuestions } from "@/lib/friends-ready";
 
 // What this browser keeps about the quizzes for friends: who it is, what it answered and what its owner is still writing.
@@ -28,10 +29,12 @@ function write(key: string, value: unknown) {
 export function browserCode(): string {
   const kept = read<string>(BROWSER);
   if (typeof kept === "string") return kept;
-  const code = crypto.randomUUID();
-  write(BROWSER, code);
-  return code;
+  // Without storage the page keeps it, or nobody could delete what they have just sent.
+  inPage ??= crypto.randomUUID();
+  write(BROWSER, inPage);
+  return inPage;
 }
+let inPage: string | undefined;
 
 /** What this browser answered in a quiz. */
 export interface MyPlay {
@@ -48,6 +51,16 @@ export function keepMyPlay(code: string, play: MyPlay | null) {
   else delete kept[code];
   write(PLAYS, kept);
 }
+
+/** Deletes what this browser answered in a quiz. Says what went wrong, or null. */
+export async function deleteMyPlay(code: string, id: string): Promise<string | null> {
+  const res = await apiFetch(`/friends/${code}/plays/${id}`, { method: "DELETE", auth: "none", body: JSON.stringify({ browser: browserCode() }) });
+  // 404: the author or the 90 days got there first.
+  if (res.error && res.status !== 404) return NOT_NOW;
+  keepMyPlay(code, null);
+  return null;
+}
+export const NOT_NOW = "Não deu certo agora. Veja a sua conexão e tente de novo.";
 
 /** Questions about the author, written and not published. `right` is empty until the author answers. */
 export interface FriendsDraft {
@@ -66,7 +79,9 @@ export function goToFriends({ title, content }: { title: string; content: Stored
   const written = (content.questions ?? []).flatMap((question) => friendsFrom({ questions: [{ ...question, options: question.options?.filter(({ text }) => text?.trim()) }] }) ?? []);
   if (written.length > 0 || title.trim()) {
     const kept = friendsDraft();
-    keepFriendsDraft({ title: title.trim().slice(0, FRIENDS.title) || kept?.title || DEFAULT_TITLE, questions: [...written, ...(kept?.questions ?? readyQuestions())] });
+    // Who came this way before has the same questions there already.
+    const others = (kept?.questions ?? readyQuestions()).filter(({ id }) => !written.some((question) => question.id === id));
+    keepFriendsDraft({ title: title.trim().slice(0, FRIENDS.title) || kept?.title || DEFAULT_TITLE, questions: [...written, ...others] });
   }
   window.location.href = "/amigos/novo";
 }

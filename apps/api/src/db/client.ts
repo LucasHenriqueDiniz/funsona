@@ -783,7 +783,7 @@ async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
       `SELECT
          COALESCE((SELECT xp FROM profiles WHERE id = ?1), 0) AS xp,
          (SELECT COUNT(DISTINCT quiz_id) FROM quiz_results WHERE user_id = ?1) AS quiz_count,
-         (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1) AS quiz_created,
+         (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1 AND ${FOR_EVERYBODY}) AS quiz_created,
          (SELECT COALESCE(SUM(likes_count), 0) FROM quizzes WHERE author_id = ?1) AS likes_received,
          COALESCE((SELECT current_streak FROM user_streaks WHERE user_id = ?1), 0) AS streak,
          (SELECT last_activity_date FROM user_streaks WHERE user_id = ?1) AS last_day`

@@ -8,7 +8,7 @@ import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable"
 
 const quiz = await apiFetchServer<FriendsPage>(Astro, `/friends/${encodeURIComponent(Astro.params.code!)}`);
 if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
-if (!quiz.data?.mine) return Astro.rewrite("/404");
+if (!quiz.data?.mine) return Astro.redirect(`/amigos/${encodeURIComponent(Astro.params.code!)}`);
 const { code, title, questions } = quiz.data;
 ---
 

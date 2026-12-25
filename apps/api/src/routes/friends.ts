@@ -9,7 +9,7 @@ import { friendsOn } from "../lib/env.js";
 import { freeNickname, nicknameRefusal } from "../lib/nickname.js";
 import { takeReport } from "../lib/report.js";
 import { sign } from "../lib/sign.js";
-import { writeLimit } from "../lib/write-limit.js";
+import { visitorKey, writeLimit } from "../lib/write-limit.js";
 import { authMiddleware, currentUserId, requireAuth } from "../middleware/auth.js";
 
 // The quizzes that a person makes about themselves for friends to guess: packages/shared/src/friends.ts. Who has the link sees the
@@ -117,7 +117,7 @@ friendsApp.post("/:code/plays", async (c) => {
   const given = quiz.questions.map(({ id, options }) => [id, options.find((option) => option.id === answers[id])?.id] as const);
   // The author changed the quiz while this page was open.
   if (given.some(([, option]) => !option)) return refuse(c, "O quiz mudou. Recarregue a página.", 409, "changed");
-  const limited = await writeLimit(c, "friend");
+  const limited = (await writeLimit(c, "friend", await visitorKey(c))) ?? (await writeLimit(c, "friendQuiz", `${quiz.id}:${await visitorKey(c)}`));
   if (limited) return limited;
 
   const wrongIn = (said: Record<string, string>) => quiz.questions.filter(({ id, right }) => said[id] !== right).map(({ id }) => id);
@@ -135,7 +135,8 @@ const BrowserSchema = FriendPlaySchema.pick({ browser: true });
 
 /** A friend deletes their own, from the browser that sent it. The author deletes any. */
 friendsApp.delete("/:code/plays/:id", authMiddleware, async (c) => {
-  const quiz = await getFriendsQuiz(c.env, c.req.param("code"));
+  // Also in a quiz that moderation took down.
+  const quiz = await getFriendsQuiz(c.env, c.req.param("code"), true);
   if (!quiz) return missing(c);
   const byAuthor = quiz.author_id === c.get("userId");
   const parsed = BrowserSchema.safeParse(await c.req.json().catch(() => null));

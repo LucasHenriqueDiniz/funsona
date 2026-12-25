@@ -14,6 +14,8 @@ const LIMITS = {
   vote: { max: 60, seconds: DAY, message: "Muitos votos seguidos." },
   // By connection, over every quiz for friends. A class answers together. Each browser answers a quiz once: db/friends.ts.
   friend: { max: 40, seconds: HOUR, message: "Muitas respostas seguidas." },
+  // The same connection in one quiz, or a single person with many browsers could fill the board.
+  friendQuiz: { max: 60, seconds: DAY, message: "Muitas respostas a este quiz hoje." },
   comment: { max: 5, seconds: MINUTE, message: "Muitos comentários seguidos." },
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
   left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },

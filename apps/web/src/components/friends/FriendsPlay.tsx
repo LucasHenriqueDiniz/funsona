@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { cleanNickname, FRIENDS, howWellKnown, nicknameProblem, type FriendScore, type FriendsPage } from "@funsona/shared";
 import ReportDialog, { type ReportTarget } from "@/components/moderation/ReportDialog";
 import type { FormSubmitEvent } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
-import { browserCode, keepMyPlay, myPlay, type MyPlay } from "@/lib/friends";
+import { browserCode, deleteMyPlay, keepMyPlay, myPlay, NOT_NOW, type MyPlay } from "@/lib/friends";
 import { drawShareImage } from "@/lib/share-result";
 import QuizPlay from "../quiz/QuizPlay";
 import { Place } from "../quiz/play/Place";
@@ -14,7 +15,6 @@ import ShareResult from "../quiz/play/ShareResult";
 import { asPayload, Board, FRIENDS_PLACE, Sure } from "./pieces";
 import "@/styles/friends.css";
 
-const NOT_NOW = "Não deu certo agora. Veja a sua conexão e tente de novo.";
 /** What the API says is written for the person when it is about what they sent, and in English when something broke. */
 const reasonOf = ({ status, error }: { status: number; error: string | null }) => ([400, 409, 429].includes(status) && error) || NOT_NOW;
 
@@ -28,14 +28,16 @@ export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [reporting, setReporting] = useState<ReportTarget | null>(null);
+  const invited = useRef<HTMLHeadingElement>(null);
   const payload = useMemo(() => asPayload(quiz), [quiz]);
 
-  useEffect(() => {
+  // The page hides the invitation from who has a play here until this runs: pages/amigos/[code].astro.
+  useLayoutEffect(() => {
     const kept = myPlay(code);
-    if (!kept) return;
     // The author deleted it, or its 90 days are over.
-    if (quiz.plays.some(({ id }) => id === kept.id)) setMine(kept);
-    else keepMyPlay(code, null);
+    if (kept && !quiz.plays.some(({ id }) => id === kept.id)) keepMyPlay(code, null);
+    else if (kept) setMine(kept);
+    delete document.documentElement.dataset.played;
   }, [code, quiz.plays]);
 
   async function send(answers: Answers) {
@@ -51,14 +53,15 @@ export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
   }
 
   async function forget() {
-    const res = await apiFetch(`/friends/${code}/plays/${mine!.id}`, { method: "DELETE", auth: "none", body: JSON.stringify({ browser: browserCode() }) });
-    // 404: it is already gone.
-    if (res.error && res.status !== 404) return NOT_NOW;
-    keepMyPlay(code, null);
-    setPlays(plays.filter(({ id }) => id !== mine!.id));
-    setName(null);
-    setMine(null);
+    const failed = await deleteMyPlay(code, mine!.id);
+    if (failed) return failed;
+    flushSync(() => {
+      setPlays(plays.filter(({ id }) => id !== mine!.id));
+      setName(null);
+      setMine(null);
+    });
     window.scrollTo({ top: 0, behavior: "instant" });
+    invited.current?.focus({ preventScroll: true });
     return null;
   }
 
@@ -77,19 +80,19 @@ export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
       {quiz.closed ? (
         <div className="speech">
           <p className="speech-name">{author}</p>
-          <h1 className="title">Este quiz já fechou</h1>
+          <h1 ref={invited} tabIndex={-1} className="title">Este quiz já fechou</h1>
           <p className="mt-2 text-lg">{author} não está mais recebendo respostas.</p>
           <a href="/amigos/novo" data-astro-reload className="btn btn-play mt-5 w-full">Fazer o meu</a>
         </div>
       ) : (
-        <Invite code={code} title={quiz.title} author={author} count={questions.length} played={plays.length} onReady={setName} report={report} />
+        <Invite code={code} title={quiz.title} author={author} count={questions.length} played={plays.length} heading={invited} onReady={setName} report={report} />
       )}
       {dialog}
     </div>
   );
 }
 
-function Invite({ code, title, author, count, played, onReady, report }: { code: string; title: string; author: string; count: number; played: number; onReady: (name: string) => void; report: ReactNode }) {
+function Invite({ code, title, author, count, played, heading, onReady, report }: { code: string; title: string; author: string; count: number; played: number; heading: RefObject<HTMLHeadingElement | null>; onReady: (name: string) => void; report: ReactNode }) {
   const [name, setName] = useState("");
   const [said, setSaid] = useState<{ bad: boolean; text: string } | null>(null);
   const [checking, setChecking] = useState(false);
@@ -119,7 +122,7 @@ function Invite({ code, title, author, count, played, onReady, report }: { code:
   return (
     <form onSubmit={submit} noValidate className="speech">
       <p className="speech-name">{author} pergunta</p>
-      <h1 className="title">{title}</h1>
+      <h1 ref={heading} tabIndex={-1} className="title">{title}</h1>
       <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{count} perguntas, sem criar conta.{played > 0 && ` ${played} ${played === 1 ? "amigo já jogou" : "amigos já jogaram"}.`}</p>
       <div className="mt-5">
         <div className="field-head"><label htmlFor="apelido">Seu apelido</label></div>

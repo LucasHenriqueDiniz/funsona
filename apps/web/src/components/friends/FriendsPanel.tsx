@@ -49,7 +49,7 @@ export default function FriendsPanel({ quiz, url, fresh }: { quiz: FriendsPage; 
       {(fresh || plays.length === 0) && (
         <ul className="friends-facts">
           <li><Icon name="lock" /><span>Só abre pelo link. Fica fora do Google, do Explorar e do seu perfil público. Quem recebe o link pode passar adiante.</span></li>
-          <li><Icon name="user" /><span>Seus amigos jogam só com um apelido, sem conta. Eles sabem antes que você vai ver as respostas.</span></li>
+          <li><Icon name="user" /><span>Seus amigos veem o seu nome do perfil, {quiz.author}, e jogam só com um apelido, sem conta. Eles sabem antes que você vai ver as respostas.</span></li>
           <li><Icon name="trash" /><span>Cada resposta some sozinha depois de {FRIENDS.days} dias. Você também pode apagar quando quiser.</span></li>
         </ul>
       )}

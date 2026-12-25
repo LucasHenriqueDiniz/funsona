@@ -50,7 +50,7 @@ function isAboutAuthor({ questions }: StoredQuizContent): boolean {
 export function suggestedType({ type, title, content }: { type: QuizType; title: string; content: StoredQuizContent }, friends: boolean): BetterType | null {
   if (type !== "TRIVIA" && type !== "PERSONALITY") return null;
   const asked = typeByTitle(title, friends);
-  if (asked === "FRIENDS" || (friends && isAboutAuthor(content))) return type === "TRIVIA" && friendsFrom(content) ? "FRIENDS" : null;
+  if ((asked === "FRIENDS" || (friends && isAboutAuthor(content))) && type === "TRIVIA" && friendsFrom(content)) return "FRIENDS";
   if (!pollFrom(content)) return null;
   const marked = content.questions!.some((question) => (question.options ?? question.answers ?? []).some(right));
   return !marked || asked === "DUEL" ? "DUEL" : null;
