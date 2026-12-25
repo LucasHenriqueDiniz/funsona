@@ -30,7 +30,7 @@ const stats = [
   { label: "XP Total", value: profile.xp || 0 },
   { label: "Dias seguidos", value: totals?.current_streak || 0 },
   { label: "Quizzes jogados", value: totals?.quizzes_played || 0 },
-  { label: "Quizzes criados", value: totals?.quizzes_created || createdQuizzes.length },
+  { label: "Quizzes criados", value: totals?.quizzes_created || createdQuizzes.filter(({ audience }) => !audience).length },
 ];
 ---
 

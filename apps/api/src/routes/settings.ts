@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { Env } from "../index.js";
-import { canBuyPremium } from "../lib/env.js";
+import { canBuyPremium, friendsOn } from "../lib/env.js";
 
 const settingsApp = new Hono<Env>();
 
@@ -10,6 +10,7 @@ settingsApp.get("/public", (c) => {
     success: true,
     data: {
       stripe_enabled: canBuyPremium(c.env),
+      friends_enabled: friendsOn(c.env),
     },
   });
 });

@@ -42,6 +42,9 @@ invocation_logs = false
 ENVIRONMENT = "production"
 # "on" opens the Premium checkout. See premiumOnSale() in src/lib/env.ts before turning it on.
 PREMIUM_SALES = "off"
+# "on" opens "Quanto meus amigos me conhecem". Turning it off closes the links and the offers, and deletes nothing: friendsOn()
+# in src/lib/env.ts.
+FRIENDS_MODE = "on"
 
 # Local dev vars
 [env.dev]

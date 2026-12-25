@@ -225,8 +225,9 @@
   flex: 1;
   overflow-wrap: anywhere;
 }
+/* As wide as "100%" from the start, or the name of the option would move when it comes. */
 .vote-share {
-  min-width: 3.6rem;
+  min-width: 4.3rem;
   flex: none;
   font-size: 2rem;
   font-variant-numeric: tabular-nums;
@@ -273,7 +274,7 @@
   padding: 0.35rem 0.8rem;
 }
 .vote.choice-picture .vote-share {
-  min-width: 2.9rem;
+  min-width: 3.75rem;
   font-size: 1.75rem;
 }
 .vote.choice-picture .vote-mine {

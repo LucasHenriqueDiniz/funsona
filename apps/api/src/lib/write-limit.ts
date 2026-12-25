@@ -12,6 +12,8 @@ const LIMITS = {
   play: { max: 20, seconds: MINUTE, message: "Muitas jogadas seguidas." },
   // By quiz. A family, a class or the customers of a mobile operator share one connection.
   vote: { max: 60, seconds: DAY, message: "Muitos votos seguidos." },
+  // By connection, over every quiz for friends. A class answers together. Each browser answers a quiz once: db/friends.ts.
+  friend: { max: 40, seconds: HOUR, message: "Muitas respostas seguidas." },
   comment: { max: 5, seconds: MINUTE, message: "Muitos comentários seguidos." },
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
   left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },

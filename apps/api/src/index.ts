@@ -9,6 +9,7 @@ import { commentsApp } from "./routes/comments.js";
 import { leaderboardApp } from "./routes/leaderboard.js";
 import { stripeApp } from "./routes/stripe.js";
 import { usersApp } from "./routes/users.js";
+import { friendsApp } from "./routes/friends.js";
 import { settingsApp } from "./routes/settings.js";
 import { profilesApp } from "./routes/profiles.js";
 import { contactApp } from "./routes/contact.js";
@@ -37,6 +38,8 @@ export type Env = {
     ENVIRONMENT: string;
     /** "on" opens the Premium checkout. Anything else, or nothing, keeps it closed. */
     PREMIUM_SALES?: string;
+    /** "on" opens the quizzes that a person makes for friends. Anything else, or nothing, closes them. */
+    FRIENDS_MODE?: string;
   };
   Variables: {
     userId?: string;
@@ -129,6 +132,7 @@ app.get("/health/auth", (c) => {
 app.route("/api/auth", authApp);
 app.route("/api/quizzes", quizzesApp);
 app.route("/api/quizzes/:slug/comments", commentsApp);
+app.route("/api/friends", friendsApp);
 app.route("/api/leaderboard", leaderboardApp);
 app.route("/api/users", usersApp);
 app.route("/api/profiles", profilesApp);

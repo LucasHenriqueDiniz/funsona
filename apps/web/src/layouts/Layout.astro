@@ -21,6 +21,10 @@ export interface Props {
    *  links. Used for interactive shells (e.g. quiz play) whose content is
    *  client-rendered and already published as static HTML on a canonical page. */
   noindex?: boolean;
+  /** The page has a secret in its address, and only who got the link may know it: no search engine, no Google Analytics, which would
+   *  write the address down, and no router, which would bring the visitor back to a page that counts with that address in it.
+   *  middleware.ts sends the headers that go with this. */
+  closed?: boolean;
   /** Declares the page's actual content language. Quiz pages pass the quiz's own
    *  `language` so a Spanish quiz is not labelled lang="pt". */
   lang?: string;
@@ -32,7 +36,7 @@ export interface Props {
   ads?: boolean;
 }
 
-const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, scene = false, hue, hideNav = false, hideFooter = false, noindex = false, lang, ads = false } = Astro.props;
+const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, scene = false, hue, hideNav = false, hideFooter = false, noindex = false, closed = false, lang, ads = false } = Astro.props;
 const siteUrl = Astro.site || new URL(Astro.url.origin);
 const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
 // A page that names no canonical gets its own path on the production host,
@@ -45,7 +49,7 @@ const ownPath = Astro.url.pathname.replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1
 const url = toAbsoluteUrl(canonical || ownPath);
 const imageUrl = toAbsoluteUrl(image);
 
-const gaId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
+const gaId = closed ? undefined : import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
 const adsenseClient = import.meta.env.PUBLIC_GOOGLE_ADSENSE_CLIENT;
 // The loader runs on the production host only. Preview deploys
 // (<hash>.funsona-web.pages.dev) and `astro dev --mode production` on localhost
@@ -76,7 +80,7 @@ const pretendTo = Astro.url.searchParams.get("redirect") ?? "/profile/me";
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex, follow" />}
+  {(noindex || closed) && <meta name="robots" content={closed ? "noindex, nofollow" : "noindex, follow"} />}
   <link rel="canonical" href={url} />
   {/* No hreflang cluster: Astro's `i18n` config does not generate /en/* or /es/*
       routes on its own and no such pages exist, so every alternate this used to
@@ -104,7 +108,10 @@ const pretendTo = Astro.url.searchParams.get("redirect") ?? "/profile/me";
   <meta name="twitter:image" content={imageUrl} />
 
   <!-- View Transitions: client-side navigation with smooth page transitions -->
-  <ViewTransitions fallback="animate" />
+  {closed ? (
+    // The header and the pages wire themselves on the event that the router sends when it is there.
+    <script is:inline>document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new Event("astro:page-load")));</script>
+  ) : <ViewTransitions fallback="animate" />}
 
   <!-- Prefetch key pages -->
   <link rel="prefetch" href="/explore" />
@@ -122,7 +129,7 @@ const pretendTo = Astro.url.searchParams.get("redirect") ?? "/profile/me";
        Denied by default for EEA/UK visitors until they interact with the
        AdSense Privacy & Messaging (Funding Choices) banner, which updates
        these values automatically once enabled in the AdSense dashboard. -->
-  {(gaId || adsenseClient) && (
+  {!closed && (gaId || adsenseClient) && (
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}

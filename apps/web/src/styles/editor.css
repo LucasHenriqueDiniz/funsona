@@ -19,6 +19,7 @@
 }
 .type[data-type="PERSONALITY"] { --hue: 320; }
 .type[data-type="TRIVIA"] { --hue: 150; }
+.type[data-type="FRIENDS"] { --hue: 280; }
 .type[data-type="DUEL"] { --hue: 25; }
 .type[data-type="GUESS"] { --hue: 235; }
 .type[data-type="TIER"] { --hue: 75; }
@@ -76,7 +77,8 @@
   .types li {
     grid-column: span 2;
   }
-  .types li:nth-child(-n + 2) {
+  /* Five leave a hole in the second row, and six do not. */
+  .types:not(:has(:nth-child(6))) li:nth-child(-n + 2) {
     grid-column: span 3;
   }
   .type {
@@ -193,6 +195,40 @@
   scale: calc(var(--share) / 100) 1;
   transform-origin: left;
 }
+.mini-friends {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.mini-friends .title:first-child {
+  font-size: 1.15rem;
+}
+.mini-friends p:not(.title) {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 1rem;
+  background: oklch(0.21 0.045 var(--hue));
+  padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+}
+.mini-friends .title + p {
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.mini-friends i {
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-content: center;
+  border-radius: 50%;
+  background: oklch(0.8 0.13 var(--c));
+  color: oklch(0.2 0.05 var(--c));
+  font-size: 1.05rem;
+}
 .mini-tier {
   display: grid;
   align-content: center;
@@ -250,6 +286,14 @@
   }
   .mini-poll p {
     padding: 0.5rem 0.9rem;
+  }
+  .mini-friends {
+    gap: 0.6rem;
+    padding: 1.2rem 1.6rem;
+    font-size: 1.05rem;
+  }
+  .mini-friends .title:first-child {
+    font-size: 1.8rem;
   }
   .mini-tier {
     gap: 0.35rem;
@@ -571,6 +615,15 @@
   }
   .mini-poll b {
     animation: mini-share 4.5s infinite;
+  }
+  .mini-friends p:not(.title) {
+    animation: mini-drop 5.5s calc(var(--i, 0) * 0.28s) infinite backwards;
+  }
+  .mini-friends p:nth-child(3) {
+    --i: 1;
+  }
+  .mini-friends p:nth-child(4) {
+    --i: 2;
   }
   .mini-tier img {
     animation: mini-drop 5.5s calc(var(--i) * 0.28s) infinite backwards;
