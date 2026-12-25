@@ -78,6 +78,8 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const { title: said, imageUrl: picture } = inShort(result);
   const pieces = useOpened(saved?.pieces?.fresh);
   const next = saved?.pieces?.next;
+  // With no connection the picture does not come either. It is asked for again when the play is saved.
+  const [lost, setLost] = useState(false);
   const shared = challenge && streak ? dailyMessage(challenge, streak.days, said) : messageOf(quiz, result);
   const drawing = card ?? (challenge && streak ? dailyCard({ quiz, day: challenge, week: streak.week, days: streak.days, look, title: said, imageUrl: picture }) : shareCard(quiz, result));
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
@@ -93,8 +95,8 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             <span className="title text-[clamp(5rem,22vw,10rem)]">{score.value}</span>
             <span className="text-lg font-semibold text-[var(--color-text-secondary)]">{score.label}</span>
           </div>
-        ) : result.type === "outcome" && result.imageUrl ? (
-          <img src={medalPicture(result.imageUrl, 640)} alt="" className="result-emblem" />
+        ) : result.type === "outcome" && result.imageUrl && (!lost || saved) ? (
+          <img key={lost ? "again" : "first"} src={medalPicture(result.imageUrl, 640)} alt="" className="result-emblem" onError={() => setLost(true)} />
         ) : null)}
 
         <div className="w-full min-w-0">
