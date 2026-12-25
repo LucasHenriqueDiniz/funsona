@@ -1,4 +1,4 @@
-import { type Cosmetic, type CosmeticSlot, type Counted, type NextPiece } from "@funsona/shared";
+import { type CosmeticSlot, type Counted, type NextPiece } from "@funsona/shared";
 
 /** What a saved play brought to the wardrobe. */
 export interface PlayedPieces {
