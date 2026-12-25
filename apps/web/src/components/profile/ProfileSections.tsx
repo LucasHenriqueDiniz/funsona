@@ -88,7 +88,8 @@ function Quizzes({ anchor, title, quizzes, own = false, numbers = false, childre
 const KEEPS_KEY = "funsona:keeps-type";
 function readKeeps(): string[] {
   try {
-    return JSON.parse(localStorage.getItem(KEEPS_KEY) ?? "[]") as string[];
+    const kept: unknown = JSON.parse(localStorage.getItem(KEEPS_KEY) ?? "[]");
+    return Array.isArray(kept) ? (kept as string[]) : [];
   } catch {
     return [];
   }

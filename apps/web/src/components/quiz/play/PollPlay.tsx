@@ -72,8 +72,9 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const question = questions[current];
   const mine = question && answers[question.id];
 
-  function pick(id: string) {
+  function pick(id: string, byKeyboard: boolean) {
     if (mine) return;
+    setHurries(!byKeyboard);
     const all = { ...answers, [question.id]: id };
     setAnswers(all);
     if (!isLast) return;
@@ -86,15 +87,17 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   }
   const next = useCallback(() => setCurrent(following), [following]);
 
-  // With motion allowed, the next question comes by itself. The last one waits: the totals are asked for.
+  // After a tap, and with motion allowed, the next question comes by itself. Who votes by the keyboard may be listening to the
+  // votes, and the last question waits: the totals are asked for.
+  const [hurries, setHurries] = useState(false);
   const [waits, setWaits] = useState(false);
   const wait = SHOW_VOTES_MS + SHOW_OPTION_MS * Math.max(0, (question?.options.length ?? 2) - 2);
   useEffect(() => {
-    if (!mine || isLast || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setWaits(false);
+    if (!mine || !hurries || isLast || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setWaits(false);
     setWaits(true);
     const timer = setTimeout(next, wait);
     return () => clearTimeout(timer);
-  }, [mine, isLast, next, wait]);
+  }, [mine, hurries, isLast, next, wait]);
 
   const shown = useRef(0);
   useEffect(() => {
@@ -113,7 +116,7 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
       const chosen = options[arrow ?? "123456".indexOf(event.key)];
       if (!chosen) return;
       event.preventDefault();
-      pick(chosen.id);
+      pick(chosen.id, true);
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -211,7 +214,7 @@ interface AskedProps {
   question: Question;
   voted: Voted;
   mine: string | undefined;
-  onPick: (id: string) => void;
+  onPick: (id: string, byKeyboard: boolean) => void;
 }
 
 /** Two options and the whole screen. The line between them moves to where everybody's votes are. */
@@ -227,7 +230,7 @@ function Sides({ question: { options }, voted: { count }, mine, onPick }: AskedP
           data-plain={side.imageUrl ? undefined : ""}
           aria-pressed={mine === side.id}
           aria-disabled={mine ? true : undefined}
-          onClick={() => onPick(side.id)}
+          onClick={({ detail }) => onPick(side.id, detail === 0)}
           style={{ "--share": shares ? roomOf(shares[side.id]) : 50, "--turn": i } as CSSProperties}
         >
           {side.imageUrl && <img src={side.imageUrl} alt="" />}
@@ -257,7 +260,7 @@ function Ballot({ question: { options }, voted: { count }, mine, onPick }: Asked
           aria-pressed={mine === option.id}
           aria-disabled={mine ? true : undefined}
           data-shown={shares ? "" : undefined}
-          onClick={() => onPick(option.id)}
+          onClick={({ detail }) => onPick(option.id, detail === 0)}
           style={{ "--share": shares?.[option.id] ?? 0 } as CSSProperties}
         >
           {option.imageUrl && <img src={option.imageUrl} alt="" />}

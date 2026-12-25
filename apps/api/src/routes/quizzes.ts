@@ -66,8 +66,9 @@ async function extra<T>(what: string, run: () => Promise<T>): Promise<T | null> 
   }
 }
 
-/** Whether the votes of a play of a poll count. An account votes once: whoever comes back sends only the questions that the author
- *  added since then. A connection has a limit, with or without an account. The play itself is saved either way. */
+/** Whether the votes of a play of a poll count. An account that voted already sends only the questions that the author added since
+ *  then, so all of them again is a second vote. A connection has a limit, with or without an account: that is what holds whoever
+ *  insists. The play itself is saved either way. */
 async function votesCount(c: Context<Env>, quizId: string, { questions }: StoredQuizContent, answers: Record<string, string>): Promise<boolean> {
   const userId = c.get("userId");
   if (userId && (questions ?? []).every(({ id }) => id && id in answers) && (await hasVoted(c.env, userId, quizId))) return false;
