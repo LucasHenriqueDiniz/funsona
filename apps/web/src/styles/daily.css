@@ -50,8 +50,8 @@
   font-size: clamp(2.6rem, 12vw, 3.8rem);
 }
 .daily-title[data-size="long"] {
-  max-width: 21ch;
-  font-size: clamp(2.2rem, 10vw, 3.4rem);
+  max-width: 19ch;
+  font-size: clamp(2.2rem, 11.2vw, 3.6rem);
 }
 .daily-facts {
   margin-top: 0.7rem;
@@ -182,7 +182,7 @@
 }
 .lights-cord path {
   fill: none;
-  stroke: #0b0a14;
+  stroke: oklch(0.34 0.03 280);
   stroke-width: 5px;
 }
 .light {
@@ -218,7 +218,7 @@
   opacity: 0.3;
 }
 .light-socket {
-  fill: #0b0a14;
+  fill: oklch(0.34 0.03 280);
 }
 .light-mark {
   position: absolute;
@@ -333,6 +333,10 @@ svg.light-mark {
 /* What is written goes in the same rows as the leaf, so the title can lie on it. */
 .daily-leaf .daily-words {
   display: contents;
+}
+.daily-leaf > *,
+.daily-leaf .daily-words > * {
+  grid-column: 1;
 }
 .daily-leaf .daily-name {
   justify-content: space-between;
@@ -480,11 +484,11 @@ svg.light-mark {
     radial-gradient(circle, oklch(0.75 0.03 var(--hue)) 0 0.24rem, transparent 0.27rem) 0 50% / 1.6rem 1.35rem,
     oklch(0.24 0.06 var(--hue));
 }
-.daily-leaf .btn-play {
+.daily-leaf .daily-actions > .btn-play {
   background: var(--tint-ink);
   color: var(--tint-strong);
 }
-.daily-leaf .btn-quiet {
+.daily-leaf .daily-actions > .btn-quiet {
   background: oklch(1 0 0 / 0.5);
   color: var(--tint-ink);
 }
@@ -561,23 +565,23 @@ svg.light-mark {
 @media (width >= 64rem) {
   .daily-lights,
   .daily-room-lights {
-    min-height: 37rem;
+    min-height: 40rem;
   }
   .daily-leaf,
   .daily-room-leaf {
-    min-height: 39rem;
+    min-height: 44rem;
   }
   .daily-title {
-    max-width: 16ch;
+    max-width: 20ch;
     font-size: clamp(4.4rem, 6.6vw, 7rem);
   }
   .daily-title[data-size="medium"] {
-    max-width: 20ch;
-    font-size: clamp(3.8rem, 5.2vw, 5.6rem);
+    max-width: 24ch;
+    font-size: clamp(3.4rem, 5vw, 5rem);
   }
   .daily-title[data-size="long"] {
-    max-width: 24ch;
-    font-size: clamp(3.2rem, 4.3vw, 4.8rem);
+    max-width: 28ch;
+    font-size: clamp(3rem, 4.3vw, 4.8rem);
   }
   .daily-result {
     gap: 1.5rem;
@@ -639,7 +643,8 @@ svg.light-mark {
     column-gap: 3.5rem;
     padding: 2.5rem 3rem;
   }
-  .daily-leaf > :not(.leaf),
+  .daily-leaf > .daily-run,
+  .daily-leaf > .daily-gains,
   .daily-leaf .daily-words > :not(.leaf) {
     grid-column: 2;
   }
@@ -669,6 +674,7 @@ svg.light-mark {
   }
   .daily-leaf .daily-title {
     width: auto;
+    max-width: 20ch;
     justify-self: start;
     margin-top: 0.9rem;
     padding: 0;
@@ -676,8 +682,11 @@ svg.light-mark {
     rotate: none;
     text-wrap: balance;
   }
-  .daily-leaf .daily-title[data-size] {
+  .daily-leaf .daily-title[data-size="medium"] {
     max-width: 24ch;
+  }
+  .daily-leaf .daily-title[data-size="long"] {
+    max-width: 28ch;
   }
   .daily-leaf .daily-facts {
     margin-top: 0.8rem;
@@ -962,10 +971,10 @@ svg.light-mark {
   .daily-shade {
     transition: opacity 0.6s;
   }
-  .daily-leaf:not([data-done]) .leaf-page:not([data-next]) {
+  .daily-leaf:not([data-done], .daily-end) .leaf-page:not([data-next]) {
     animation: leaf-peel 3.4s ease-in-out infinite alternate;
   }
-  .daily-leaf .leaf-page.leaf-torn {
+  .leaf-torn {
     z-index: 5;
     animation: leaf-torn 1.25s cubic-bezier(0.5, 0, 0.8, 0.5) both;
   }

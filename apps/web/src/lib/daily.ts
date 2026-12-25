@@ -74,8 +74,8 @@ export function streakWords({ days, best, today, held }: StreakView): { title: s
       : { title: "Sua sequência começa hoje", text: "Um quiz por dia, e ela cresce." };
   }
   const title = days === 1 ? "dia de sequência" : "dias seguidos";
-  if (today) return { title, text: `Amanhã tem outro, e você chega a ${days + 1}.` };
-  return { title, text: held ? `O escudo segurou o dia de ontem. Jogue hoje e chegue a ${days + 1}.` : `Jogue hoje e chegue a ${days + 1}.` };
+  if (today) return { title, text: `Amanhã tem outro, e você chega a\u00a0${days + 1}.` };
+  return { title, text: held ? `O escudo segurou o dia de ontem. Jogue hoje e chegue a\u00a0${days + 1}.` : `Jogue hoje e chegue a\u00a0${days + 1}.` };
 }
 
 export const shieldWords = ({ shield, held }: StreakView) =>
