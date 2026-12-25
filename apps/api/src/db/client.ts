@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
 import { nextStreak, streakOn } from "../domain/streak.js";
@@ -376,8 +376,8 @@ export type QuizRow = {
 };
 
 type StoredQuizRow = Omit<QuizRow, "type"> & StoredType;
-function readQuiz<Row extends StoredQuizRow>({ game, ...row }: Row) {
-  return { ...row, type: typeOf({ type: row.type, game }) };
+function readQuiz<Row extends StoredQuizRow>({ type, game, ...row }: Row) {
+  return { ...row, type: typeOf({ type, game }) };
 }
 
 type QuizAuthor = { handle: string; display_name: string; avatar_url: string | null };
@@ -758,6 +758,17 @@ export async function hasPlayed(env: Env["Bindings"], userId: string, quizId: st
   return Boolean(await getDb(env).prepare("SELECT 1 FROM quiz_results WHERE user_id = ? AND quiz_id = ? LIMIT 1").bind(userId, quizId).first());
 }
 
+/** Whether the person already voted in a quiz that is a poll now. A poll saves "votes with most people/votes", and what the
+ *  quiz was before saves the right answers of a trivia or the key of a result. */
+export async function hasVoted(env: Env["Bindings"], userId: string, quizId: string) {
+  return Boolean(
+    await getDb(env)
+      .prepare("SELECT 1 FROM quiz_results WHERE user_id = ? AND quiz_id = ? AND result_type = 'PERSONALITY_TALLY' AND result_value GLOB '[0-9]*/[0-9]*' LIMIT 1")
+      .bind(userId, quizId)
+      .first()
+  );
+}
+
 type AchievementRow = { id: string; criteria_type: string; criteria_value: number; xp_reward: number };
 
 /** How far a person is in everything that an achievement or a piece asks for. A quiz played twice is one quiz. */
@@ -850,18 +861,19 @@ export async function getUserAchievements(env: Env["Bindings"], userId: string, 
 /** On a public profile only published quizzes show, and the seed account shows
  *  only its curated ones — its profile is linked from every seed quiz page, so
  *  it would otherwise lead straight into the non-curated catalogue. A user's own
- *  view (publicView = false) keeps drafts and everything else, and says what to fix in each published quiz. */
+ *  view (publicView = false) keeps drafts and everything else, and says what to fix in each published quiz and which type
+ *  would suit it better. */
 const PUBLIC_QUIZ_FILTER = `q.status = 'PUBLISHED' AND (q.ads_eligible = 1 OR q.author_id != '${SEED_AUTHOR_ID}')`;
 
 export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string, limit: number, publicView: boolean) {
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", q.ads_eligible, CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all<{ type: QuizType; status: string; tags: string; content?: string | null }>();
+    .all<{ title: string; type: QuizType; status: string; tags: string; content?: string | null }>();
   const quizzes = results.map((quiz) => ({ ...quiz, tags: parseJson<string[]>(quiz.tags, []) }));
   if (publicView) return quizzes;
 
@@ -869,7 +881,7 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
     const content = parseJson<StoredQuizContent>(stored, {});
     // The author cannot fix a question that the editor does not open.
     const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
-    return { ...quiz, problems: problems.map(({ message }) => message) };
+    return { ...quiz, problems: problems.map(({ message }) => message), suggests: suggestedType({ ...quiz, content }) };
   });
 }
 

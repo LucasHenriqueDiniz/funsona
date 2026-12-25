@@ -93,7 +93,7 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
       ) : null}
 
       <div className="ask-words">
-        {speaker && <p className="ask-name">{speaker.title}</p>}
+        {speaker?.title && <p className="ask-name">{speaker.title}</p>}
         <p id="ask-question" className="title">{question}</p>
         {replies.length > 0 && (
           <div className="ask-replies">

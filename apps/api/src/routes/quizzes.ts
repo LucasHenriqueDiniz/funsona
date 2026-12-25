@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
 import {
   CreateQuizSchema,
@@ -16,7 +16,7 @@ import { requireAdmin } from "../middleware/admin.js";
 import { partsOf, quizXp } from "../domain/quiz-xp.js";
 import { deleteQuizImages } from "../lib/quiz-images.js";
 import { pageNumber } from "../lib/page.js";
-import { writeLimit } from "../lib/write-limit.js";
+import { withinLimit, writeLimit } from "../lib/write-limit.js";
 import {
   LISTED,
   getDb,
@@ -36,6 +36,7 @@ import {
   hasLiked,
   insertQuizResult,
   hasPlayed,
+  hasVoted,
   openPieces,
   getProfileById,
   isAdmin,
@@ -63,6 +64,15 @@ async function extra<T>(what: string, run: () => Promise<T>): Promise<T | null> 
     console.error(`[PLAY] ${what}`, error instanceof Error ? error.message : error);
     return null;
   }
+}
+
+/** Whether the votes of a play of a poll count. An account that voted already sends only the questions that the author added since
+ *  then, so all of them again is a second vote. A connection has a limit, with or without an account: that is what holds whoever
+ *  insists. The play itself is saved either way. */
+async function votesCount(c: Context<Env>, quizId: string, { questions }: StoredQuizContent, answers: Record<string, string>): Promise<boolean> {
+  const userId = c.get("userId");
+  if (userId && (questions ?? []).every(({ id }) => id && id in answers) && (await hasVoted(c.env, userId, quizId))) return false;
+  return withinLimit(c, "vote", quizId);
 }
 
 /** What saved plays did to the person's place in the week. Null when they brought no XP. */
@@ -448,8 +458,10 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const resultValue = parsed.data.result_value ?? null;
   const content = parseJson<StoredQuizContent>(quiz.content, {});
   const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
+  const { answers, left_at } = parsed.data;
+  const votes = answers && quiz.type === "DUEL" ? await votesCount(c, quizId, content, answers) : true;
   const count = () =>
-    extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: parsed.data.answers, leftAt: parsed.data.left_at }));
+    extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: votes ? answers : undefined, leftAt: left_at }));
 
   if (!userId) {
     await incrementQuizAttempts(c.env, quizId);

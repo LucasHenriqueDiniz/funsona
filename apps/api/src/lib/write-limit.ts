@@ -10,6 +10,8 @@ const DAY = 24 * HOUR;
 /** `message` is what the visitor reads, followed by how long to wait. */
 const LIMITS = {
   play: { max: 20, seconds: MINUTE, message: "Muitas jogadas seguidas." },
+  // By quiz. A family, a class or the customers of a mobile operator share one connection.
+  vote: { max: 60, seconds: DAY, message: "Muitos votos seguidos." },
   comment: { max: 5, seconds: MINUTE, message: "Muitos comentários seguidos." },
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
   left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },
@@ -34,12 +36,25 @@ const LIMITS = {
  *  and each Cloudflare location counts on its own. */
 export async function writeLimit(c: Context<Env>, name: keyof typeof LIMITS, who = c.get("userId")): Promise<Response | null> {
   const { max, seconds, message, closed } = { closed: false, ...LIMITS[name] };
-  const now = Date.now();
+  const wait = await countWrite(c, name, `${name}:${who ?? (await visitorKey(c))}`, max, seconds);
+  if (wait === null) return null;
+  if (wait === "uncounted") return closed ? c.json({ success: false, error: "Não deu para enviar agora. Tente de novo mais tarde." }, 503) : null;
+  c.header("Retry-After", String(wait));
+  return c.json({ success: false, error: `${message} Tente de novo em ${waitText(wait)}.` }, 429);
+}
 
-  let expiresAt: number;
+/** The same count for one thing, such as a quiz, where going over the limit is not an error to tell. */
+export async function withinLimit(c: Context<Env>, name: keyof typeof LIMITS, thing: string): Promise<boolean> {
+  const { max, seconds } = LIMITS[name];
+  return typeof (await countWrite(c, name, `${name}:${thing}:${await visitorKey(c)}`, max, seconds)) !== "number";
+}
+
+/** Null when there was room, or the seconds to wait. The limit protects the write, it is not part of it: without the table,
+ *  people still play. */
+async function countWrite(c: Context<Env>, name: string, key: string, max: number, seconds: number): Promise<number | null | "uncounted"> {
+  const now = Date.now();
   try {
     const db = getDb(c.env);
-    const key = `${name}:${who ?? (await visitorKey(c))}`;
     // A batch is one transaction. At the limit the upsert changes nothing, so it returns no row.
     const [, counted, current] = await db.batch<{ expires_at: number }>([
       db.prepare("DELETE FROM write_limits WHERE expires_at <= ?").bind(now),
@@ -53,16 +68,11 @@ export async function writeLimit(c: Context<Env>, name: keyof typeof LIMITS, who
       db.prepare("SELECT expires_at FROM write_limits WHERE key = ?").bind(key),
     ]);
     if (counted.results.length > 0) return null;
-    expiresAt = current.results[0].expires_at;
+    return Math.max(1, Math.ceil((current.results[0].expires_at - now) / 1000));
   } catch (err) {
-    // The limit protects the write, it is not part of it: without the table, people still play.
     console.error("[WRITE LIMIT]", name, err instanceof Error ? err.message : err);
-    return closed ? c.json({ success: false, error: "Não deu para enviar agora. Tente de novo mais tarde." }, 503) : null;
+    return "uncounted";
   }
-
-  const wait = Math.max(1, Math.ceil((expiresAt - now) / 1000));
-  c.header("Retry-After", String(wait));
-  return c.json({ success: false, error: `${message} Tente de novo em ${waitText(wait)}.` }, 429);
 }
 
 /** Who a visitor without an account is: a keyed hash of the address, so the address itself is never stored. */

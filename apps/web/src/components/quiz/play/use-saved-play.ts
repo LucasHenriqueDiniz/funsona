@@ -106,7 +106,12 @@ export function useSavedPlay(quizId: string, { at, nearEnd, rehearsal = false }:
     void claimGuestPlays().then((claimed) => claimed && setSaved(claimed));
   }, []);
 
-  return { saved, save, again, alreadySaved };
+  /** The person had already played, on another day: there is only something to look at. */
+  const nothingToSave = useCallback(() => {
+    play.current.sent = true;
+  }, []);
+
+  return { saved, save, again, alreadySaved, nothingToSave };
 }
 
 /** Somebody who left the result to log in comes back to it, in front of the comments. It was saved when it first showed. */

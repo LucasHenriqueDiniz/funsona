@@ -66,7 +66,7 @@ export interface Draft {
   /** TRIVIA and PERSONALITY. */
   questions: Question[];
   outcomes: Outcome[];
-  /** DUEL: always two options. */
+  /** DUEL, the poll. A question of it has no right answer, no result and no picture of its own. */
   duels: Question[];
   /** GUESS. */
   ask: string;
@@ -83,7 +83,7 @@ export const newOutcome = (): Outcome => ({ key: newId(), title: "", description
 export const newPicture = (): Picture => ({ id: newId(), image_url: null, answer: "", wrong: null });
 export const newItem = (): TierItem => ({ id: newId(), text: "" });
 
-/** An item, or a side of a duel, that nobody wrote yet. */
+/** An item, or an option of a poll, that nobody wrote yet. */
 export const isEmptyItem = ({ text, image_url }: { text: string; image_url?: string | null }) => !text.trim() && !image_url;
 
 const many = <T,>(n: number, make: () => T) => Array.from({ length: n }, make);
@@ -91,15 +91,31 @@ const many = <T,>(n: number, make: () => T) => Array.from({ length: n }, make);
 export const emptyDraft = (type: QuizType): Draft => ({
   type, title: "", description: "", context: "", coverUrl: "", tags: "", theme: null, othersWork: null,
   questions: [newQuestion()], outcomes: [],
-  duels: many(3, newQuestion),
+  duels: [newQuestion()],
   ask: "", pictures: many(4, newPicture), reveal: "tiles",
   items: many(6, newItem),
 });
 
+const isBlank = (question: Question) => isEmptyItem(question) && question.options.every(isEmptyItem);
+
+/** The draft with another type. What was written stays where it was, and questions go along: from a quiz to a poll and back, while
+ *  the other side has none of its own. */
+export function asType(draft: Draft, type: QuizType): Draft {
+  const [from, to] = draft.type === "DUEL" ? (["duels", "questions"] as const) : (["questions", "duels"] as const);
+  const written = draft[from].filter((question) => !isBlank(question));
+  const goAlong = (type === "DUEL" || draft.type === "DUEL") && isAsked(type) && isAsked(draft.type) && written.length > 0 && draft[to].every(isBlank);
+  return {
+    ...draft,
+    type,
+    ...(goAlong ? { [to]: written.map(({ id, text, options }) => ({ id, text, options: options.map(({ id, text, image_url }) => ({ id, text, image_url })) })) } : {}),
+  };
+}
+const isAsked = (type: QuizType) => type === "TRIVIA" || type === "PERSONALITY" || type === "DUEL";
+
 /** Whether somebody already wrote something worth keeping. */
 export const isWritten = (draft: Draft) =>
   Boolean(draft.title.trim() || draft.description.trim() || draft.context.trim() || draft.coverUrl) ||
-  [...draft.questions, ...draft.duels].some(({ text, image_url, options }) => text.trim() || image_url || options.some((option) => option.text.trim() || option.image_url)) ||
+  [...draft.questions, ...draft.duels].some((question) => !isBlank(question)) ||
   draft.pictures.some(({ answer, image_url }) => answer.trim() || image_url) ||
   draft.items.some(({ text, image_url }) => text.trim() || image_url);
 
@@ -210,7 +226,10 @@ function contentToSave(draft: Draft): CreateQuiz["content"] {
     };
   }
   if (type === "DUEL") {
-    return { questions: upToLast(draft.duels, ({ text, options }) => !text.trim() && options.every(isEmptyItem)).map((duel) => ({ id: duel.id, text: duel.text, image_url: null, options: duel.options.map(({ id, text, image_url }) => ({ id, text, image_url: image_url || null })) })) };
+    // The first one stays even when it is blank: that is where the list of problems takes the author.
+    const [first, ...others] = draft.duels;
+    const asked = first ? [first, ...upToLast(others, isBlank)] : [];
+    return { questions: asked.map((question) => ({ id: question.id, text: question.text, image_url: null, options: question.options.map(({ id, text, image_url }) => ({ id, text, image_url: image_url || null })) })) };
   }
   return {
     questions: draft.questions.map((question) => ({

@@ -2,18 +2,12 @@ import type { CSSProperties } from "react";
 import { type QuizType, TIERS } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
 import type { KeptDraft } from "@/lib/editable-quiz";
-import { TYPE_NAMES } from "@/lib/quiz-look";
+import { TYPE_ASKS, TYPE_NAMES } from "@/lib/quiz-look";
 import { TIER_HUES } from "../play/tier-list";
 import RevealDemo from "./RevealDemo";
 import { SAMPLES } from "./samples";
 
-const TYPES: { type: QuizType; text: string; example: string }[] = [
-  { type: "PERSONALITY", text: "Cada resposta puxa para um dos resultados que você escreve.", example: "Qual viagem combina com você?" },
-  { type: "TRIVIA", text: "Perguntas com uma resposta certa. No fim, a pessoa vê quantas acertou.", example: "Quanto você sabe de capitais?" },
-  { type: "DUEL", text: "Dois lados e um voto. Depois de votar, aparece o que todo mundo escolheu.", example: "Praia ou serra?" },
-  { type: "GUESS", text: "A imagem aparece aos poucos, e responder antes vale mais.", example: "Que cidade é essa?" },
-  { type: "TIER", text: "Itens para arrumar de S a D e uma imagem para mandar aos amigos.", example: "O melhor sabor de batata" },
-];
+const TYPES: QuizType[] = ["PERSONALITY", "TRIVIA", "DUEL", "GUESS", "TIER"];
 
 /** Each type playing by itself, small. */
 function Example({ type }: { type: QuizType }) {
@@ -34,9 +28,8 @@ function Example({ type }: { type: QuizType }) {
       );
     case "DUEL":
       return (
-        <div className="mini-duel">
-          <span><img src={SAMPLES.praia} alt="" /><b className="title">62%</b></span>
-          <span><img src={SAMPLES.serra} alt="" /><b className="title">38%</b></span>
+        <div className="mini-poll">
+          {[["Praia", 48], ["Serra", 31], ["Cidade", 21]].map(([text, share]) => <p key={text} style={{ "--share": share } as CSSProperties}>{text}<b>{share}%</b></p>)}
         </div>
       );
     case "GUESS":
@@ -80,17 +73,17 @@ export default function TypePicker({ current, kept = [], onPick, onResume, onDis
           </span>
         </div>
       ))}
-      <h2 className="title text-[clamp(2.4rem,7vw,3.4rem)]">{current ? "Trocar o tipo" : "Que tipo de quiz?"}</h2>
+      <h2 className="title text-[clamp(2.4rem,7vw,3.4rem)]">O que você quer descobrir?</h2>
       {current && <p className="mt-1 text-lg text-[var(--color-text-secondary)]">O título, a capa e o que você já escreveu ficam guardados.</p>}
       <ul className="types">
-        {TYPES.map(({ type, text, example }) => (
+        {TYPES.map((type) => (
           <li key={type}>
             <button type="button" onClick={() => onPick(type)} aria-current={current === type ? "true" : undefined} className="type night tinted" data-type={type}>
               <span className="type-show" aria-hidden="true"><Example type={type} /></span>
               <span className="type-words">
-                <span className="title type-name">{TYPE_NAMES[type]}</span>
-                <span className="type-text">{text}</span>
-                <span className="type-example">Ex.: {example}</span>
+                <span className="title type-name">{TYPE_ASKS[type].name}</span>
+                <span className="type-text">{TYPE_ASKS[type].text}</span>
+                <span className="type-example">Ex.: {TYPE_ASKS[type].example}</span>
               </span>
             </button>
           </li>

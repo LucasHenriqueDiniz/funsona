@@ -22,8 +22,11 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 ### Create a Quiz
 - Quiz editor: title, description, cover (uploaded to R2 through the API), tags
 - Question and answer editor
-- Five types: personality, trivia, "isso ou aquilo" (two choices and what everybody chose), "adivinhe a imagem"
-  (a picture that shows itself) and tier list
+- Five types: personality, trivia, poll (two to six options and what everybody chose), "adivinhe a imagem"
+  (a picture that shows itself) and tier list. The editor asks "O que você quer descobrir?" and offers what each one finds out,
+  not its name
+- A quiz whose title or questions look like a poll gets an offer to become one, in the editor and on the author's profile. Only
+  the author changes it, and the link stays
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
 - Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown

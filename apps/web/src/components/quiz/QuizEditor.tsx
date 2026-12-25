@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CreateQuizSchema, type CreateQuiz, type QuizProblem, type QuizType } from "@funsona/shared";
+import { CreateQuizSchema, typeByTitle, type CreateQuiz, type QuizProblem, type QuizType } from "@funsona/shared";
 import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
-import { draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
+import { asType, draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
 import { SCENES } from "@/lib/scenes";
 import BasicTab from "./editor/BasicTab";
-import DuelsTab from "./editor/DuelsTab";
 import ItemsTab from "./editor/ItemsTab";
 import LookTab from "./editor/LookTab";
 import PicturesTab from "./editor/PicturesTab";
@@ -47,6 +46,8 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("basic");
   const [testing, setTesting] = useState(false);
+  // The author said that it is not what the title makes it look like.
+  const [keepsType, setKeepsType] = useState(false);
   // From the first press of "Publicar" on, the page lists what is missing and the list shrinks as it is filled in.
   const [triedToPublish, setTriedToPublish] = useState(false);
   const problemsRef = useRef<HTMLDivElement>(null);
@@ -77,12 +78,15 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     return () => clearTimeout(timer);
   }, [draft, quiz, picking]);
 
+  function write(next: Draft) {
+    setDraft(next);
+    if (!quiz) window.history.replaceState(null, "", `?tipo=${next.type.toLowerCase()}`);
+  }
   function open(next: Draft, id: string = draftId.current) {
     draftId.current = id;
-    setDraft(next);
+    write(next);
     setPicking(null);
     setActiveTab("basic");
-    if (!quiz) window.history.replaceState(null, "", `?tipo=${next.type.toLowerCase()}`);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -164,7 +168,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
       <TypePicker
         current={picking === "change" ? draft.type : undefined}
         kept={picking === "first" ? kept : []}
-        onPick={(type) => open(picking === "change" ? { ...draft, type } : emptyDraft(type))}
+        onPick={(type) => open(picking === "change" ? asType(draft, type) : emptyDraft(type))}
         onResume={({ id, draft }) => open(draft, id)}
         onDiscard={({ id }) => {
           keepQuizDraft(id, null);
@@ -182,10 +186,11 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     { id: "basic" as const, label: "Básico", count: null },
     // Before the questions, because each option leads to one of them.
     ...(type === "PERSONALITY" && !contentLocked ? [{ id: "results" as const, label: "Resultados", count: draft.outcomes.length }] : []),
-    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: "Perguntas", PERSONALITY: "Perguntas", DUEL: "Duelos", GUESS: "Imagens", TIER: "Itens" }[type], count }]),
+    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: "Perguntas", PERSONALITY: "Perguntas", DUEL: "Perguntas", GUESS: "Imagens", TIER: "Itens" }[type], count }]),
     ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: "Visual", count: null }] : []),
   ];
   const tab = { draft, change, onUploading };
+  const better = contentLocked || keepsType || (type !== "TRIVIA" && type !== "PERSONALITY") ? null : typeByTitle(draft.title);
 
   return (
     // noValidate: the browser only checks the fields of the open tab. The list below covers all of them.
@@ -239,13 +244,12 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
         ))}
       </div>
 
-      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} />}
+      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} suggestion={better && { accept: () => write(asType(draft, better)), ignore: () => setKeepsType(true) }} />}
       {activeTab === "results" && type === "PERSONALITY" && <ResultsTab {...tab} />}
       {activeTab === "content" && (
-        type === "DUEL" ? <DuelsTab {...tab} />
-          : type === "GUESS" ? <PicturesTab {...tab} />
-            : type === "TIER" ? <ItemsTab {...tab} />
-              : <QuestionsTab {...tab} toResults={() => setActiveTab("results")} />
+        type === "GUESS" ? <PicturesTab {...tab} />
+          : type === "TIER" ? <ItemsTab {...tab} />
+            : <QuestionsTab {...tab} toResults={() => setActiveTab("results")} />
       )}
       {activeTab === "look" && <LookTab {...tab} premium={premium.has} />}
 

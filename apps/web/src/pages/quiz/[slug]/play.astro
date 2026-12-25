@@ -1,8 +1,8 @@
 ---
 import { showsAds } from "@funsona/shared";
 import Layout from "@/layouts/Layout.astro";
-import DuelPlay from "@/components/quiz/play/DuelPlay";
 import GuessPlay from "@/components/quiz/play/GuessPlay";
+import PollPlay from "@/components/quiz/play/PollPlay";
 import TierPlay from "@/components/quiz/play/TierPlay";
 import QuizPlay from "@/components/quiz/QuizPlay";
 import { apiFetch } from "@/lib/api";
@@ -44,7 +44,7 @@ const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
     index with noindex,follow. */}
 <Layout title={title} description={description} image={quizShareImage(quiz.cover_url)} canonical={`/quiz/${slug}/play`} noindex lang={quiz.language || "pt"} hideFooter ads={showsAds(quiz)} scene hue={hueOf(quiz)}>
   {/* Each game is an island of its own, so nobody downloads the ones they are not playing. */}
-  {quiz.type === "DUEL" ? <DuelPlay quiz={quiz} currentUserId={currentUserId} client:load />
+  {quiz.type === "DUEL" ? <PollPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : quiz.type === "GUESS" ? <GuessPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : quiz.type === "TIER" ? <TierPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : <QuizPlay quiz={quiz} currentUserId={currentUserId} client:load />}
