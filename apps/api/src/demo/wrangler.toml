@@ -23,6 +23,7 @@ migrations_dir = "../db/migrations"
 [vars]
 ENVIRONMENT = "demo"
 PREMIUM_SALES = "off"
+FRIENDS_MODE = "on"
 SITE = "https://visual-b-logado.funsona-web.pages.dev"
 # Not keys. The API refuses to start without the first two and hides the price without the third.
 CLERK_PUBLISHABLE_KEY = "demo"
