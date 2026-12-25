@@ -249,13 +249,8 @@
   background: oklch(0.95 0.03 var(--hue));
   transform: rotate(1.3deg);
 }
-@property --peel {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 40px;
-}
 .leaf-page {
-  --peel: 2.6rem;
+  --peel: 2.5rem;
   background: oklch(0.97 0.02 var(--hue));
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%);
   transform: rotate(-1.6deg);
@@ -736,7 +731,7 @@
 
 /* ── Movement ───────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
-  .daily:not([data-done], .daily-end) .leaf-page:not([data-next]) {
+  .daily:not([data-done], .daily-end) .leaf-page:not([data-next]) .leaf-corner {
     animation: leaf-peel 3.4s ease-in-out infinite alternate;
   }
   .leaf-torn {
@@ -758,12 +753,11 @@
     display: none;
   }
 }
+/* The corner gets shorter towards its fold, the diagonal, as paper that lifts. Only a transform: cutting the leaf anew at each frame, with
+   its picture, took the page of a phone without a good graphics chip from 60 frames a second to 15. */
 @keyframes leaf-peel {
   from {
-    --peel: 1.8rem;
-  }
-  to {
-    --peel: 2.5rem;
+    transform: matrix(0.78, -0.22, -0.22, 0.78, 0, 0);
   }
 }
 @keyframes leaf-torn {
