@@ -1,6 +1,5 @@
 ---
 import type { DailyChallenge } from "@funsona/shared";
-import { DAILY } from "@funsona/shared";
 import Layout from "@/layouts/Layout.astro";
 import DailyCard from "@/components/daily/DailyCard";
 import Icon from "@/components/ui/Icon";
@@ -20,7 +19,7 @@ const { quiz } = challenge;
 
 const how = [
   { hue: 285, icon: "user", title: "O mesmo para todos", text: "Todo mundo joga este quiz hoje. À meia-noite de Brasília entra outro." },
-  { hue: 60, icon: "star", title: "XP em dobro", text: `A primeira vez do dia vale ${DAILY.times} vezes mais no ranking, mesmo que você já tenha jogado este quiz antes.` },
+  { hue: 60, icon: "star", title: "XP em dobro", text: "A primeira vez do dia vale o dobro no ranking, até para quem já tinha jogado este quiz antes." },
   { hue: 235, icon: "shield", title: "Um escudo por semana", text: "Qualquer quiz mantém a sua sequência. Se você passar um dia sem jogar, o escudo segura." },
 ] as const;
 ---
