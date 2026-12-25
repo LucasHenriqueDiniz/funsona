@@ -42,6 +42,7 @@ export default function DailyEnd({ played, quiz, look, xp }: { played: PlayedDay
   const days = counted ? after.days : after.days - 1;
   const fresh = grew && counted;
   const cover = placeOf(quiz);
+  const left = <Countdown words="Próximo desafio em" ends={ends} left={0} />;
   const lit = week.filter(({ state }) => state === "played" || state === "shield").length;
 
   return (
@@ -52,7 +53,7 @@ export default function DailyEnd({ played, quiz, look, xp }: { played: PlayedDay
           <div className="daily-shade" />
           <Lights week={week} fresh={fresh} />
         </>
-      ) : <Leaf day={counted ? daysBefore(today, -1) : today} cover={cover} tomorrow={counted} tearing={fresh ? today : undefined} />}
+      ) : <Leaf day={counted ? daysBefore(today, -1) : today} cover={cover} tomorrow={counted} tearing={fresh ? today : undefined}>{left}</Leaf>}
 
       <div className="daily-run">
         <h2 id="titulo-da-sequencia" className="daily-count">
@@ -70,7 +71,7 @@ export default function DailyEnd({ played, quiz, look, xp }: { played: PlayedDay
       <ul className="daily-gains">
         {daily?.doubled && xp > 0 && <li data-gold=""><Icon name="star" className="h-6 w-6" /><span><strong>{xp} XP</strong> Pagou {DAILY.times === 2 ? "em dobro" : `${DAILY.times} vezes`} por ser o desafio.</span></li>}
         <li><Icon name="shield" className="h-6 w-6" /><span>{shieldWords(after)}</span></li>
-        <li><Countdown words="Próximo desafio em" ends={ends} left={0} /></li>
+        {look === "lights" && <li>{left}</li>}
       </ul>
     </section>
   );

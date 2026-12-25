@@ -39,9 +39,7 @@ export function Leaves({ week, fresh = false }: { week: StreakDay[]; fresh?: boo
       {week.map(({ day, state }, i) => (
         <li key={day} className="mini-leaf" data-state={state} data-today={state === "now" || (state === "played" && week[i + 1]?.state === "next") ? "" : undefined} style={{ "--i": i } as CSSProperties}>
           <span aria-hidden="true">{LETTERS[weekdayIndex(day)]}</span>
-          <b className="title" aria-hidden="true">{dayNumber(day)}</b>
-          {state === "played" && <Icon name="star" className="mini-leaf-stamp" />}
-          {state === "shield" && <Icon name="shield" className="mini-leaf-stamp" />}
+          {state === "played" || state === "shield" ? <Icon name={state === "played" ? "star" : "shield"} className="mini-leaf-stamp" /> : <b className="title" aria-hidden="true">{dayNumber(day)}</b>}
           <span className="sr-only">{weekdayOf(day)}: {SAYS[state]}</span>
         </li>
       ))}

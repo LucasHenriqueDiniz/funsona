@@ -3,11 +3,12 @@ import { MARGIN, poster, type Pictured } from "@/components/quiz/play/share-card
 import { DAILY_PATH, dayNumber, inDays, longDay, monthOf, weekdayIndex, type DailyLook } from "@/lib/daily";
 import { BULB_HUES } from "./Week";
 
-/** The words that go with the picture. The link is the one of the challenge, which tomorrow is another quiz. */
+/** The words that go with the picture. The link is the one of the challenge, which tomorrow is another quiz. The server writes them too,
+ *  so the address does not come from the window. */
 export function dailyMessage(day: string, days: number, result?: string): { text: string; url: string } {
   const [, month, date] = day.split("-");
   const streak = days > 1 ? ` Já são ${inDays(days)} seguidos.` : "";
-  return { text: `Desafio do dia do FunSona, ${date}/${month}: ${result ? `deu ${result}` : "já joguei"}.${streak} E você?`, url: `${window.location.origin}${DAILY_PATH}` };
+  return { text: `Desafio do dia do FunSona, ${date}/${month}: ${result ? `deu ${result}` : "já joguei"}.${streak} E você?`, url: new URL(DAILY_PATH, import.meta.env.SITE).href };
 }
 
 interface DailyPicture {
