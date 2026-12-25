@@ -6,7 +6,7 @@ import type { QuizPayload } from "../play/quiz-content";
 const GAMES = {
   TRIVIA: lazy(() => import("../QuizPlay")),
   PERSONALITY: lazy(() => import("../QuizPlay")),
-  DUEL: lazy(() => import("../play/DuelPlay")),
+  DUEL: lazy(() => import("../play/PollPlay")),
   GUESS: lazy(() => import("../play/GuessPlay")),
   TIER: lazy(() => import("../play/TierPlay")),
 };

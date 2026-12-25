@@ -2,6 +2,9 @@
 import Layout from "@/layouts/Layout.astro";
 import EditorHead from "@/components/quiz/EditorHead.astro";
 import QuizNumbers, { type QuizNumbersData } from "@/components/quiz/QuizNumbers";
+import { votedOnAll, voters, votersOf } from "@/components/quiz/play/poll";
+import PollTotals from "@/components/quiz/play/PollTotals";
+import { questionsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
 import Icon from "@/components/ui/Icon";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
@@ -9,28 +12,41 @@ import { premiumNow } from "@/lib/premium-now";
 import { hueOf, placeOf } from "@/lib/quiz-look";
 import { SCENES } from "@/lib/scenes";
 import type { LandingQuiz } from "@/lib/quiz-landing";
+import type { QuizTally } from "@funsona/shared";
 import "@/styles/premium.css";
 
-// What happened with a quiz, for whoever wrote it.
+// What happened with a quiz, for whoever wrote it. The totals of a poll are for everybody who votes, so its author needs no Premium.
 const quiz = await apiFetchServer<LandingQuiz>(Astro, `/quizzes/${Astro.params.slug}`);
 if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
 const user = await getProfile(Astro);
 if (!user) return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
 const premium = await premiumNow(Astro, user);
-if (quiz.data?.author_id !== user.id || !(premium.has || premium.onSale)) return Astro.rewrite("/404");
+const poll = quiz.data?.type === "DUEL";
+if (quiz.data?.author_id !== user.id || !(poll || premium.has || premium.onSale)) return Astro.rewrite("/404");
 
 const numbers = premium.has ? (await apiFetchServer<QuizNumbersData>(Astro, `/quizzes/${quiz.data.id}/numbers`)).data : null;
+const tally = poll ? (await apiFetchServer<QuizTally>(Astro, `/quizzes/${quiz.data.slug}/tally`)).data : null;
+const totals = poll ? votedOnAll(questionsOf(quiz.data as QuizPayload), tally) : [];
+const people = votersOf(totals);
 const cover = placeOf(quiz.data) ?? SCENES.table;
 ---
 
-<Layout title="Números do quiz | FunSona" description="O que aconteceu com o seu quiz no FunSona." noindex scene hue={hueOf(quiz.data)}>
-  <EditorHead cover={cover} label="Números" title={quiz.data.title} />
+<Layout title={poll ? "Votos da enquete | FunSona" : "Números do quiz | FunSona"} description="O que aconteceu com o seu quiz no FunSona." noindex scene hue={hueOf(quiz.data)}>
+  <EditorHead cover={cover} label={poll ? "Votos" : "Números"} title={quiz.data.title} />
   <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
     <div class="-mx-3 mb-6 flex flex-wrap">
       <a href="/profile/me" class="act"><Icon name="back" className="h-5 w-5" />Seus quizzes</a>
-      <a href={`/quiz/${quiz.data.slug}`} class="act">Ver o quiz</a>
+      <a href={`/quiz/${quiz.data.slug}`} class="act">{poll ? "Ver a enquete" : "Ver o quiz"}</a>
       <a href={`/quiz/${quiz.data.slug}/edit`} class="act"><Icon name="edit" className="h-5 w-5" />Editar</a>
     </div>
+    {poll && (
+      <section class="mb-14" aria-label="Votos">
+        {!tally ? <p class="note max-w-xl">Não deu para carregar os votos agora. Tente de novo em alguns minutos.</p>
+          : people === 0 ? <p class="mb-5 text-lg">Ninguém votou ainda. Mande o link para alguém e volte aqui.</p>
+          : <p class="mb-5 text-lg"><strong>{voters(people)}</strong> {people === 1 ? "votou" : "votaram"}. Os votos não têm nome.</p>}
+        {tally && <PollTotals all={totals} />}
+      </section>
+    )}
     {numbers ? (
       numbers.started > 0 ? <QuizNumbers data={numbers} className="numbers-wide" /> : (
         <div class="speech max-w-xl p-6 pt-9">
@@ -38,7 +54,7 @@ const cover = placeOf(quiz.data) ?? SCENES.table;
           <p class="text-lg">Ninguém jogou este quiz desde que a contagem começou. Mande o link para alguém e volte aqui.</p>
         </div>
       )
-    ) : premium.has ? (
+    ) : poll && !premium.onSale && !premium.has ? null : premium.has ? (
       <p class="note max-w-xl">Não deu para carregar os números agora. Tente de novo em alguns minutos.</p>
     ) : (
       <div class="speech max-w-2xl p-6 pt-9">

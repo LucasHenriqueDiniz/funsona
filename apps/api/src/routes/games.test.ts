@@ -1,4 +1,4 @@
-import type { QuizTally, QuizType } from "@funsona/shared";
+import { pollFrom, type QuizTally, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import { beforeEach, describe, expect, test } from "vitest";
 import { quizBody, useTestApi, type TestUser } from "../test/api.js";
 
@@ -71,6 +71,83 @@ describe("what everybody chose", () => {
     const { id, slug } = await data<Saved>(await create("TIER"));
     await finish(id, { answers: { i1: "S", i2: "Z" } });
     expect(await data<QuizTally>(await api.request(`/api/quizzes/${slug}/tally`))).toEqual({ i1: { S: 1 } });
+  });
+});
+
+describe("a poll", () => {
+  const option = (id: string, more: object = {}) => ({ id, text: `Opção ${id}`, ...more });
+  const ask = (id: string, options: object[], text = "Para onde a gente vai?") => ({ id, text, options });
+  const poll = (...questions: object[]) => create("DUEL", { content: { questions } });
+  const refusal = async (response: Response) => ({ status: response.status, error: ((await response.json()) as { error?: string }).error });
+  const tally = async (slug: string) => data<QuizTally>(await api.request(`/api/quizzes/${slug}/tally`));
+  const edit = (id: string, json: object, as = ana) => api.request(`/api/quizzes/${id}`, { method: "PATCH", as, json });
+  const six = ["a", "b", "c", "d", "e", "f"].map((id) => option(id));
+
+  test("has one question or more, with two to six options", async () => {
+    expect((await poll(ask("q1", six.slice(0, 2), ""))).status).toBe(201);
+    expect((await poll(ask("q1", six))).status).toBe(201);
+    expect(await refusal(await poll())).toEqual({ status: 400, error: expect.stringContaining("uma pergunta") });
+    expect(await refusal(await poll(ask("q1", six.slice(0, 1))))).toEqual({ status: 400, error: expect.stringContaining("pelo menos 2") });
+    expect(await refusal(await poll(ask("q1", [...six, option("g")])))).toEqual({ status: 400, error: expect.stringContaining("no máximo 6") });
+    expect(await refusal(await poll(ask("q1", six.slice(0, 3), " ")))).toEqual({ status: 400, error: expect.stringContaining("escreva a pergunta") });
+    expect(await refusal(await poll(ask("q1", [option("a"), option("b", { text: " " })])))).toEqual({ status: 400, error: expect.stringContaining("a opção 2") });
+  });
+
+  test("keeps the votes when the author adds options and questions", async () => {
+    const { id, slug } = await data<Saved>(await poll(ask("q1", six.slice(0, 2))));
+    await finish(id, { answers: { q1: "a" } });
+    expect((await edit(id, { content: { questions: [ask("q1", six.slice(0, 4)), ask("q2", six.slice(0, 3))] } })).status).toBe(200);
+    await finish(id, { answers: { q1: "d", q2: "c" } });
+    expect(await tally(slug)).toEqual({ q1: { a: 1, d: 1 }, q2: { c: 1 } });
+  });
+
+  test("counts an account once, and later only what the author added", async () => {
+    const { id, slug } = await data<Saved>(await poll(ask("q1", six.slice(0, 2))));
+    const bia = await api.createUser();
+    await finish(id, { result_value: "0/0", answers: { q1: "a" } }, bia);
+    await finish(id, { result_value: "1/1", answers: { q1: "b" } }, bia);
+    expect(await tally(slug)).toEqual({ q1: { a: 1 } });
+    await edit(id, { content: { questions: [ask("q1", six.slice(0, 2)), ask("q2", six.slice(0, 2))] } });
+    await finish(id, { result_value: "1/1", answers: { q2: "b" } }, bia);
+    expect(await tally(slug)).toEqual({ q1: { a: 1 }, q2: { b: 1 } });
+  });
+
+  test("a connection has a limit of votes, and the play is saved past it", async () => {
+    const { id, slug } = await data<Saved>(await poll(ask("q1", six.slice(0, 2))));
+    await finish(id, { answers: { q1: "a" } });
+    await api.env.DB.prepare("UPDATE write_limits SET count = 60 WHERE key LIKE 'vote:%'").run();
+    const { guest } = await finish(id, { answers: { q1: "a" } });
+    expect(guest?.xp).toBe(5);
+    expect(await tally(slug)).toEqual({ q1: { a: 1 } });
+    const other = await data<Saved>(await poll(ask("q1", six.slice(0, 2))));
+    await finish(other.id, { answers: { q1: "b" } });
+    expect(await tally(other.slug)).toEqual({ q1: { b: 1 } });
+  });
+
+  test("a quiz that looks like one says so to its author, who changes it and whose players may vote", async () => {
+    const mistaken = { questions: [ask("q1", six.slice(0, 4))] };
+    const { id, slug } = await data<Saved>(await create("DUEL", { status: "DRAFT", type: "TRIVIA", content: mistaken }));
+    // It was published before the rule that asks for the right answer.
+    await api.env.DB.prepare("UPDATE quizzes SET status = 'PUBLISHED' WHERE id = ?").bind(id).run();
+    const bia = await api.createUser();
+    await finish(id, { result_type: "TRIVIA_SUM", result_value: "0/1" }, bia);
+    const own = async () => (await data<{ created_quizzes: { suggests: string | null; problems: string[] }[] }>(await api.request("/api/users/me/activity", { as: ana }))).created_quizzes[0];
+    expect(await own()).toMatchObject({ suggests: "DUEL", problems: [expect.any(String)] });
+
+    const { content } = (await read(slug)) as { content: StoredQuizContent };
+    expect((await edit(id, { type: "DUEL", content: pollFrom(content) }, bia)).status).toBe(403);
+    expect((await edit(id, { type: "DUEL", content: pollFrom(content) })).status).toBe(200);
+    expect(await own()).toMatchObject({ suggests: null, problems: [] });
+    expect((await read(slug)).content).toMatchObject(mistaken);
+    await finish(id, { answers: { q1: "c" } }, bia);
+    expect(await tally(slug)).toEqual({ q1: { c: 1 } });
+  });
+
+  test("nobody but the author hears about the change", async () => {
+    await data<Saved>(await create("DUEL", { title: "Praia ou serra?", type: "TRIVIA", content: { questions: [ask("q1", [option("a", { is_correct: true }), option("b")])] } }));
+    const { created_quizzes } = await data<{ created_quizzes: object[] }>(await api.request(`/api/users/${ana.id}/activity`));
+    expect(created_quizzes[0]).not.toHaveProperty("suggests");
+    expect(created_quizzes[0]).not.toHaveProperty("ads_eligible");
   });
 });
 

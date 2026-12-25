@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FEWEST, MOST_ITEMS, QUIZ_TYPES, REVEALS, type QuizType } from "./quiz-types.js";
+import { FEWEST, MOST_CHOICES, MOST_ITEMS, QUIZ_TYPES, REVEALS, type QuizType } from "./quiz-types.js";
 
 // Enums
 export const QuizTypeSchema = z.enum(QUIZ_TYPES);
@@ -41,7 +41,7 @@ export const QuizItemSchema = z.object({
 });
 
 export const QuizContentSchema = z.object({
-  // Every type but TIER. In a DUEL each question has two options and may have no text.
+  // Every type but TIER. In a DUEL a question with two options may have no text: they say it by themselves.
   questions: z.array(QuizQuestionSchema),
   outcomes: z.array(QuizOutcomeSchema).optional(), // for PERSONALITY
   items: z.array(QuizItemSchema).max(MOST_ITEMS).optional(), // for TIER
@@ -137,7 +137,7 @@ export function publishProblems(quiz: {
   content: StoredQuizContent;
 }): QuizProblem[] {
   if (quiz.status !== "PUBLISHED") return [];
-  if (quiz.type === "DUEL") return duelProblems(quiz.content);
+  if (quiz.type === "DUEL") return pollProblems(quiz.content);
   if (quiz.type === "GUESS") return guessProblems(quiz.content);
   if (quiz.type === "TIER") return tierProblems(quiz.content);
 
@@ -189,19 +189,18 @@ export function publishProblems(quiz: {
   return problems;
 }
 
-function duelProblems({ questions }: StoredQuizContent): QuizProblem[] {
-  const duels = questions ?? [];
+function pollProblems({ questions }: StoredQuizContent): QuizProblem[] {
+  const asked = questions ?? [];
   const problems: QuizProblem[] = [];
-  if (duels.length < FEWEST.DUEL) problems.push({ path: ["content", "questions"], message: `Crie pelo menos ${FEWEST.DUEL} duelos.` });
-  duels.forEach(({ options }, i) => {
-    const sides = options ?? [];
-    const blank = [0, 1].filter((side) => isBlank(sides[side]?.text));
-    if (blank.length > 0) {
-      problems.push({
-        path: ["content", "questions", i, "options", blank[0], "text"],
-        message: `Duelo ${i + 1}: escreva ${blank.length === 2 ? "os dois lados" : blank[0] === 0 ? "o primeiro lado" : "o segundo lado"}.`,
-      });
-    }
+  if (asked.length < FEWEST.DUEL) problems.push({ path: ["content", "questions"], message: "Crie pelo menos uma pergunta." });
+  asked.forEach(({ text, options }, i) => {
+    const choices = options ?? [];
+    const add = (message: string, ...field: (string | number)[]) => problems.push({ path: ["content", "questions", i, ...field], message: `Pergunta ${i + 1}: ${message}` });
+    if (choices.length > 2 && isBlank(text)) add("escreva a pergunta.", "text");
+    if (choices.length < 2) add("crie pelo menos 2 opções.", "options");
+    if (choices.length > MOST_CHOICES) add(`deixe no máximo ${MOST_CHOICES} opções.`, "options");
+    const blank = indexesOf(choices, (option) => isBlank(option.text));
+    if (blank.length > 0) add(`escreva ${optionList("a", blank)}.`, "options", blank[0], "text");
   });
   return problems;
 }

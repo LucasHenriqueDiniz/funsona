@@ -1,7 +1,8 @@
+import { useRef } from "react";
 import { Field, TextField } from "@/components/ui/Form";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { SCENES } from "@/lib/scenes";
-import { TYPE_NAMES } from "@/lib/quiz-look";
+import { TYPE_ASKS } from "@/lib/quiz-look";
 import type { QuizPayload } from "../play/quiz-content";
 import Poster from "../Poster";
 import { fieldId, type TabProps } from "./parts";
@@ -12,12 +13,20 @@ interface BasicTabProps extends TabProps {
   content: QuizPayload["content"];
   /** Null when the questions cannot be edited here, and the type goes with them. */
   onChangeType: (() => void) | null;
+  /** The title looks like the one of a poll, and the quiz is something else. Null when it does not, or when the author said no. */
+  suggestion: { accept: () => void; ignore: () => void } | null;
   /** The quiz is on the site already. One from before the question about somebody else's work has no answer to it. */
   published: boolean;
 }
 
-export default function BasicTab({ draft, change, onUploading, uploading, content, onChangeType, published }: BasicTabProps) {
+export default function BasicTab({ draft, change, onUploading, uploading, content, onChangeType, suggestion, published }: BasicTabProps) {
   const { title, description, context, coverUrl, tags, type, othersWork } = draft;
+  // The suggestion goes away with the button that was pressed, and the keyboard goes on from the type.
+  const typeButton = useRef<HTMLButtonElement>(null);
+  function leave(answer: () => void) {
+    answer();
+    typeButton.current?.focus({ preventScroll: true });
+  }
   return (
     <div className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="space-y-6">
@@ -26,10 +35,24 @@ export default function BasicTab({ draft, change, onUploading, uploading, conten
         <Field id={fieldId("title")} label="Título *" type="text" required maxLength={200} value={title} onChange={(e) => change({ title: e.target.value })} placeholder="Ex: Quem você seria em Game of Thrones?" />
 
         <div>
-          <p className="mb-1.5 font-bold">Tipo de Quiz</p>
+          <p className="mb-1.5 font-bold">O que você quer descobrir</p>
           <div className="flex min-h-14 items-center justify-between gap-3 rounded-[0.9rem] bg-[var(--box)] py-1 pl-4 pr-1">
-            <span className="title text-[1.9rem]">{TYPE_NAMES[type]}</span>
-            {onChangeType && <button type="button" onClick={onChangeType} className="act">Trocar tipo</button>}
+            <span className="title text-[1.9rem]">{TYPE_ASKS[type].name}</span>
+            {onChangeType && <button ref={typeButton} type="button" onClick={onChangeType} className="act shrink-0">Trocar</button>}
+          </div>
+          <div role="status">
+            {suggestion && (
+              <div className="note mt-3 !grid !gap-3 !p-4">
+                <div>
+                  <p className="title text-[1.7rem]">É uma enquete?</p>
+                  <p>Na enquete não existe resposta certa, e quem vota vê a porcentagem de cada opção.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => leave(suggestion.accept)} className="btn btn-play">Usar a enquete</button>
+                  <button type="button" onClick={() => leave(suggestion.ignore)} className="btn btn-quiet !bg-[var(--box)]">Continuar assim</button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
