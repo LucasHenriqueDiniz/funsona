@@ -26,7 +26,7 @@ export function dailyCard({ quiz, day, week, days, look, title, imageUrl }: Dail
   return poster(quiz, {
     answer: title ?? "Já joguei o de hoje",
     emblem: imageUrl,
-    at: look === "lights" ? { x: 540, y: 520, radius: 195 } : { x: 730, y: 340, radius: 250 },
+    at: look === "lights" ? { x: 540, y: 565, radius: 235 } : { x: 730, y: 340, radius: 250 },
     over(canvas, hue) {
       if (look === "lights") drawLights(canvas, week, day);
       else drawLeaf(canvas, day, hue);
@@ -53,7 +53,7 @@ function drawStreak(canvas: CanvasRenderingContext2D, text: string, hue: number)
 function drawLights(canvas: CanvasRenderingContext2D, week: StreakDay[], day: string) {
   const { width } = canvas.canvas;
   const [top, sag] = [34, 78];
-  canvas.strokeStyle = "#0b0a14";
+  canvas.strokeStyle = "#373546";
   canvas.lineWidth = 7;
   canvas.beginPath();
   canvas.moveTo(0, top);
@@ -75,7 +75,7 @@ function drawLights(canvas: CanvasRenderingContext2D, week: StreakDay[], day: st
     canvas.beginPath();
     canvas.ellipse(x, y + 74, 40, 48, 0, 0, Math.PI * 2);
     canvas.fill();
-    canvas.fillStyle = "#0b0a14";
+    canvas.fillStyle = "#373546";
     canvas.beginPath();
     canvas.roundRect(x - 19, y - 4, 38, 38, 9);
     canvas.fill();
