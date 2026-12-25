@@ -221,6 +221,19 @@
     display: none;
   }
 }
+/* The narrowest phones break the words into one line more, and the card still has to fit in its place. */
+@media (width < 22rem) {
+  .daily-name :is(h1, h2) {
+    white-space: nowrap;
+  }
+  .leaf {
+    height: 21.2rem;
+    margin-block: 1.5rem 1.1rem;
+  }
+  [data-done]:not(.daily-page) .leaf {
+    height: 13.6rem;
+  }
+}
 .leaf-under,
 .leaf-page {
   position: absolute;
