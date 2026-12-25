@@ -9,7 +9,7 @@ const LETTERS = "DSTQQSS";
 /** Each day of the week has its own colour, so the same light has it all week. */
 export const BULB_HUES = [25, 60, 95, 150, 215, 290, 345];
 
-const SAYS: Record<StreakDay["state"], string> = { played: "jogado", shield: "o escudo segurou", now: "hoje, falta jogar", next: "ainda vem" };
+const SAYS: Record<StreakDay["state"], string> = { played: "jogado", shield: "o escudo segurou", now: "hoje", next: "ainda vem" };
 
 export function Lights({ week, fresh = false }: { week: StreakDay[]; fresh?: boolean }) {
   return (
