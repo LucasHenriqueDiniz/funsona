@@ -56,12 +56,13 @@ export async function getSessionToken(opts?: { skipCache?: boolean; required?: b
 }
 
 /** Who the page is for. Undefined while nobody knows. */
-export const viewerId = (): string | null | undefined => (window.Clerk?.loaded ? (window.Clerk.user?.id ?? null) : signedInUser());
+export const viewerId = (): string | null | undefined => DEMO_ON ? demoToken(document.cookie) : (window.Clerk?.loaded ? (window.Clerk.user?.id ?? null) : signedInUser());
 
 let clerkGaveUp = false;
 /** Who is playing, for what is saved even when the login cannot be confirmed: `provable` is false when Clerk did not load, and then no
  *  request can say who it is from. */
 export async function viewer(): Promise<{ id: string | null; provable: boolean }> {
+  if (DEMO_ON) return { id: demoToken(document.cookie), provable: true };
   if (readsThroughOwnServer(window.location.hostname)) return { id: null, provable: false };
   const id = viewerId();
   const clerk = await getClerkIfLoaded(id === null || clerkGaveUp ? 0 : id ? CLERK_TIMEOUT_MS : 3000);
