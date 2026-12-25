@@ -18,12 +18,16 @@ interface Answer {
 }
 // The card and the label over the first picture ask for the same thing on the same page.
 let asked: Promise<Answer | null> | null = null;
+/** Something happened after the server wrote the page, so what came with it is not to be trusted. The plays of a visitor may enter the
+ *  account before the card is there to hear of it. */
+let changed = false;
 const listeners = new Set<() => void>();
 const ask = () => (asked ??= apiFetch<DailyChallenge>("/daily", { auth: "optional" }).then(({ data }) => data && { challenge: data, ends: Date.now() + data.left_ms }));
 
 /** After a play, and when a day gives way to the next. */
 export function refreshDaily() {
   asked = null;
+  changed = true;
   listeners.forEach((listener) => listener());
 }
 
@@ -44,7 +48,7 @@ export function useDaily(initial?: DailyChallenge): Daily | null | undefined {
   useEffect(() => {
     let active = true;
     const read = () => void ask().then((answer) => active && setDaily(answer && standing(answer)));
-    if (initial && !asked) asked = Promise.resolve({ challenge: initial, ends: Date.now() + initial.left_ms });
+    if (initial && !asked && !changed) asked = Promise.resolve({ challenge: initial, ends: Date.now() + initial.left_ms });
     read();
     listeners.add(read);
     return () => {
