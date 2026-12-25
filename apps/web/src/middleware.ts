@@ -85,8 +85,8 @@ const SECURITY_HEADERS: Record<string, string> = {
 // cross-origin round-trip on every render whose failure logged the user out.
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
-const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/settings"];
-const OWN_QUIZ_PATH = /^\/quiz\/[^/]+\/(edit|numbers)\/?$/;
+const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/amigos/novo", "/settings"];
+const OWN_QUIZ_PATH = /^\/(quiz\/[^/]+\/(edit|numbers)|amigos\/[^/]+\/edit)\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the
 // values it hands the Worker. Clerk then holds a secret key that isn't a key,
@@ -113,7 +113,9 @@ const auth = defineMiddleware((context, next) => {
       const path = ctx.url.pathname;
       const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
       if (isProtected && !authFn().userId) {
-        return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
+        // The login page is counted with its address, and the one of a quiz for friends is a secret.
+        const back = path.startsWith("/amigos/") && path !== "/amigos/novo" ? "/profile/me" : path;
+        return ctx.redirect(`/login?redirect=${encodeURIComponent(back)}`);
       }
       return nextFn();
     },
@@ -164,6 +166,14 @@ const apiBinding = defineMiddleware((context, next) => {
   return next();
 });
 
+// The address of a quiz for friends is a secret between who has it: components/friends. No cache keeps the page, no search engine takes
+// it, and no page that somebody goes to from there is told where they came from.
+const CLOSED_HEADERS = {
+  "Cache-Control": "private, no-store",
+  "X-Robots-Tag": "noindex, nofollow",
+  "Referrer-Policy": "no-referrer",
+};
+
 const securityHeaders = defineMiddleware(async (context, next) => {
   const response = await next();
   // A preview deploy is a whole copy of the site on another address. Cloudflare marks no page of it as noindex.
@@ -171,6 +181,7 @@ const securityHeaders = defineMiddleware(async (context, next) => {
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }
+  if (context.url.pathname.startsWith("/amigos/")) for (const [name, value] of Object.entries(CLOSED_HEADERS)) response.headers.set(name, value);
   return response;
 });
 

@@ -27,7 +27,7 @@ const call = (method: string, path = "", json?: unknown, as?: TestUser) => api.r
 const create = async (as = ana, more: object = {}) => (await data<{ code: string }>(await call("POST", "", { title: "Quanto você me conhece?", questions, ...more }, as))).code;
 const open = async (code: string, as?: TestUser) => data<FriendsPage>(await call("GET", `/${code}`, undefined, as));
 const play = (code: string, name: string, picked = answers(), browser: string = crypto.randomUUID()) => call("POST", `/${code}/plays`, { name, answers: picked, browser });
-type Played = { id: string; wrong: string[]; plays: FriendScore[] };
+type Played = { id: string; answers: Record<string, string>; wrong: string[]; plays: FriendScore[] };
 
 describe("a quiz for friends", () => {
   test("has an address that says nothing about it, and never tells the right answers to a friend", async () => {
@@ -90,8 +90,9 @@ describe("a friend", () => {
   test("plays once in each browser", async () => {
     const code = await create();
     const browser = crypto.randomUUID();
-    await play(code, "Bia", answers(), browser);
-    expect(await refusal(await play(code, "Caio", answers(), browser))).toMatchObject({ status: 409, code: "played" });
+    const { id } = await data<Played>(await play(code, "Bia", answers("b"), browser));
+    // The answer to the first may have been lost: whoever sends again gets what was kept, and changes nothing.
+    expect(await data<Played>(await play(code, "Caio", answers(), browser))).toMatchObject({ id, answers: answers("b"), wrong: ["q1"], plays: [{ id, name: "Bia", score: 4 }] });
     // The same code in another quiz is another person, for all that anybody can tell.
     expect((await play(await create(), "Bia", answers(), browser)).status).toBe(201);
     const { results } = await api.env.DB.prepare("SELECT browser_key FROM friend_plays").all<{ browser_key: string }>();

@@ -91,9 +91,11 @@ export async function friendPlays(env: Bindings, quizId: string): Promise<Friend
   return results.map((play) => ({ ...play, answers: parseJson<Record<string, string>>(play.answers, {}) }));
 }
 
-/** The id, or why not: this browser has a play there, or the quiz is full. One statement, so that two at the same time cannot both
- *  take the last place. */
-export async function addFriendPlay(env: Bindings, quizId: string, play: { name: string; answers: Record<string, string>; score: number; browserKey: string }): Promise<string | "played" | "full"> {
+type SentPlay = Pick<FriendPlay, "id" | "answers">;
+
+/** The play as it was kept. A browser has one in each quiz, and one that sends again gets the one it has: the answer to the first may
+ *  have been lost on the way. Null when the quiz is full. One statement, so that two at the same time cannot both take the last place. */
+export async function addFriendPlay(env: Bindings, quizId: string, play: { name: string; answers: Record<string, string>; score: number; browserKey: string }): Promise<SentPlay | null> {
   const db = getDb(env);
   const id = newId();
   const { meta } = await db
@@ -104,8 +106,13 @@ export async function addFriendPlay(env: Bindings, quizId: string, play: { name:
     )
     .bind(id, quizId, play.name, JSON.stringify(play.answers), play.score, play.browserKey, nowIso(), FRIENDS.plays)
     .run();
-  if (meta.changes > 0) return id;
-  return (await db.prepare("SELECT 1 FROM friend_plays WHERE quiz_id = ? AND browser_key = ?").bind(quizId, play.browserKey).first()) ? "played" : "full";
+  return meta.changes > 0 ? { id, answers: play.answers } : playOfBrowser(env, quizId, play.browserKey);
+}
+
+/** What this browser answered before. */
+async function playOfBrowser(env: Bindings, quizId: string, browserKey: string): Promise<SentPlay | null> {
+  const kept = await getDb(env).prepare("SELECT id, answers FROM friend_plays WHERE quiz_id = ? AND browser_key = ?").bind(quizId, browserKey).first<{ id: string; answers: string }>();
+  return kept && { id: kept.id, answers: parseJson<Record<string, string>>(kept.answers, {}) };
 }
 
 /** Deletes a play for its author, or for the browser that sent it. */

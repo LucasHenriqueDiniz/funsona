@@ -4,6 +4,7 @@ import { CreateQuizSchema, typeByTitle, type CreateQuiz, type QuizProblem, type 
 import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 import { asType, draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
+import { goToFriends } from "@/lib/friends";
 import { SCENES } from "@/lib/scenes";
 import BasicTab from "./editor/BasicTab";
 import ItemsTab from "./editor/ItemsTab";
@@ -33,9 +34,11 @@ interface QuizEditorProps {
   start?: QuizType | null;
   /** Whether the author may publish with a look of their own, and whether anybody can buy it today. */
   premium: { has: boolean; onSale: boolean };
+  /** Whether the quizzes for friends are open. An edit does not offer them: such a quiz has another address. */
+  friends?: boolean;
 }
 
-export default function QuizEditor({ quiz, leavesListings = false, start = null, premium }: QuizEditorProps) {
+export default function QuizEditor({ quiz, leavesListings = false, start = null, premium, friends = false }: QuizEditorProps) {
   const [opened] = useState(() => (quiz ? draftOf(quiz) : { draft: emptyDraft(start ?? "PERSONALITY"), contentLocked: false }));
   const { contentLocked } = opened;
   const [draft, setDraft] = useState<Draft>(opened.draft);
@@ -163,11 +166,14 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     window.location.href = `/quiz/${res.data.slug}`;
   }
 
+  const toFriends = () => goToFriends({ title: draft.title, content: quizData.content });
+
   if (picking) {
     return (
       <TypePicker
         current={picking === "change" ? draft.type : undefined}
         kept={picking === "first" ? kept : []}
+        onFriends={friends ? toFriends : undefined}
         onPick={(type) => open(picking === "change" ? asType(draft, type) : emptyDraft(type))}
         onResume={({ id, draft }) => open(draft, id)}
         onDiscard={({ id }) => {
@@ -190,7 +196,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
     ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: "Visual", count: null }] : []),
   ];
   const tab = { draft, change, onUploading };
-  const better = contentLocked || keepsType || (type !== "TRIVIA" && type !== "PERSONALITY") ? null : typeByTitle(draft.title);
+  const better = contentLocked || keepsType || (type !== "TRIVIA" && type !== "PERSONALITY") ? null : typeByTitle(draft.title, friends);
 
   return (
     // noValidate: the browser only checks the fields of the open tab. The list below covers all of them.
@@ -244,7 +250,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
         ))}
       </div>
 
-      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} suggestion={better && { accept: () => write(asType(draft, better)), ignore: () => setKeepsType(true) }} />}
+      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} suggestion={better && { type: better, accept: () => (better === "FRIENDS" ? toFriends() : write(asType(draft, better))), ignore: () => setKeepsType(true) }} />}
       {activeTab === "results" && type === "PERSONALITY" && <ResultsTab {...tab} />}
       {activeTab === "content" && (
         type === "GUESS" ? <PicturesTab {...tab} />

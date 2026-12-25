@@ -1,6 +1,8 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
+import type { BetterType } from "@funsona/shared";
 import AchievementBadges from "@/components/profile/AchievementBadges";
 import DeleteQuizButton from "@/components/profile/DeleteQuizButton";
+import FriendsOffer from "@/components/profile/FriendsOffer";
 import PollOffer from "@/components/profile/PollOffer";
 import Poster from "@/components/quiz/Poster";
 import Icon from "@/components/ui/Icon";
@@ -18,8 +20,11 @@ export type ProfileQuiz = {
   /** What keeps a published quiz from playing right. Only the author's own list has it. */
   problems?: string[];
   /** The type that would suit it better. Only the author's own list has it, and whether it is in the lists of the site. */
-  suggests?: "DUEL" | null;
+  suggests?: BetterType | null;
   ads_eligible?: number;
+  /** It only opens by its link, and `friends` played it. Only the author's own list has these. */
+  audience?: "friends" | null;
+  friends?: number;
 };
 
 type Props = {
@@ -33,16 +38,41 @@ type Props = {
 
 /** What a person did here, one thing under the other: achievements, quizzes made, quizzes played. */
 export default function ProfileSections({ userId, createdQuizzes, playedQuizzes, isOwnProfile = false, numbers = false }: Props) {
+  const forFriends = createdQuizzes.filter(({ audience }) => audience === "friends");
+  const forAll = createdQuizzes.filter(({ audience }) => !audience);
   return (
     <div className="grid gap-16 px-4 pb-20 pt-12 sm:px-6 lg:gap-20 lg:px-10">
       <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
-      <Quizzes anchor="criados" title="Quizzes criados" quizzes={createdQuizzes} own={isOwnProfile} numbers={numbers}>
+      <Quizzes anchor="criados" title="Quizzes criados" quizzes={forAll} own={isOwnProfile} numbers={numbers}>
         <Empty text="Nenhum quiz criado ainda." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
       </Quizzes>
+      {forFriends.length > 0 && <ForFriends quizzes={forFriends} />}
       <Quizzes anchor="jogados" title="Quizzes jogados" quizzes={playedQuizzes}>
         <Empty text="Nenhum quiz jogado ainda." href={isOwnProfile ? "/explore" : undefined} action="Explorar quizzes" />
       </Quizzes>
     </div>
+  );
+}
+
+/** They are not posters: nobody else sees them here, and what matters is who played. */
+function ForFriends({ quizzes }: { quizzes: ProfileQuiz[] }) {
+  return (
+    <section id="amigos" className="scroll-mt-24" aria-labelledby="amigos-titulo">
+      <div className="part-head"><h2 id="amigos-titulo" className="title">Para os amigos</h2></div>
+      <p className="-mt-3 mb-5 text-[var(--color-text-secondary)]">Só você vê esta parte. Estes quizzes só abrem pelo link.</p>
+      <ul className="grid gap-3 lg:grid-cols-2">
+        {quizzes.map(({ id, slug, title, status, friends = 0 }) => (
+          <li key={id} className="rounded-[1.25rem] bg-[var(--box)] p-4">
+            <p className="title break-words text-[1.9rem]">{title}</p>
+            <p className="mb-2 mt-1 text-[var(--color-text-secondary)]">{status === "PUBLISHED" ? (friends === 0 ? "Ninguém jogou ainda." : `${friends} ${friends === 1 ? "amigo jogou" : "amigos jogaram"}.`) : "Fora do ar pela moderação."}</p>
+            <div className="flex flex-wrap items-center gap-x-2">
+              {status === "PUBLISHED" && <a href={`/amigos/${slug}`} data-astro-reload aria-label={`Ver quem jogou ${title}`} className="btn btn-quiet"><Icon name="ranking" />Ver quem jogou</a>}
+              <DeleteQuizButton friends={slug} title={title} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -114,7 +144,7 @@ function OwnQuiz({ quiz, numbers }: { quiz: ProfileQuiz; numbers: boolean }) {
   return (
     <>
       {/* What is wrong with it as a quiz stops being wrong in a poll, so one of the two shows. */}
-      {offers && <PollOffer quiz={quiz} onDismiss={dismiss} />}
+      {offers && (quiz.suggests === "FRIENDS" ? <FriendsOffer quiz={quiz} onDismiss={dismiss} /> : <PollOffer quiz={quiz} onDismiss={dismiss} />)}
       {offers === false && problems.length > 0 && (
         <div className="note mt-2 !block">
           <p className="font-bold text-[var(--color-earned)]">Precisa de correção</p>

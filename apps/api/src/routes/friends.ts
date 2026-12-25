@@ -1,5 +1,5 @@
 import { Hono, type Context } from "hono";
-import { FriendPlaySchema, FriendsQuizSchema, type FriendsPage, type FriendsQuestion } from "@funsona/shared";
+import { FRIENDS, FriendPlaySchema, FriendsQuizSchema, type FriendsPage, type FriendsQuestion } from "@funsona/shared";
 import { z } from "zod";
 import type { Env } from "../index.js";
 import { deleteQuiz } from "../db/client.js";
@@ -120,16 +120,15 @@ friendsApp.post("/:code/plays", async (c) => {
   const limited = await writeLimit(c, "friend");
   if (limited) return limited;
 
-  const wrong = quiz.questions.filter(({ id, right }) => answers[id] !== right).map(({ id }) => id);
-  const added = await addFriendPlay(c.env, quiz.id, {
+  const wrongIn = (said: Record<string, string>) => quiz.questions.filter(({ id, right }) => said[id] !== right).map(({ id }) => id);
+  const kept = await addFriendPlay(c.env, quiz.id, {
     name: freeNickname(name, (await friendPlays(c.env, quiz.id)).map((play) => play.name)),
     answers: Object.fromEntries(given) as Record<string, string>,
-    score: quiz.questions.length - wrong.length,
+    score: quiz.questions.length - wrongIn(answers).length,
     browserKey: await browserKey(c, browser),
   });
-  if (added === "played") return refuse(c, "Você já respondeu neste aparelho.", 409, "played");
-  if (added === "full") return refuse(c, "Este quiz já tem 200 respostas, o máximo.", 409, "full");
-  return c.json({ success: true, data: { id: added, wrong, plays: (await friendPlays(c.env, quiz.id)).map(({ id, name, score }) => ({ id, name, score })) } }, 201);
+  if (!kept) return refuse(c, `Este quiz já tem ${FRIENDS.plays} respostas, o máximo.`, 409, "full");
+  return c.json({ success: true, data: { ...kept, wrong: wrongIn(kept.answers), plays: (await friendPlays(c.env, quiz.id)).map(({ id, name, score }) => ({ id, name, score })) } }, 201);
 });
 
 const BrowserSchema = FriendPlaySchema.pick({ browser: true });

@@ -1,0 +1,41 @@
+---
+import type { FriendsPage } from "@funsona/shared";
+import FriendsPanel from "@/components/friends/FriendsPanel";
+import FriendsPlay from "@/components/friends/FriendsPlay";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetchServer } from "@/lib/api-server";
+import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+import { siteSettings } from "@/lib/site-settings";
+
+// One address for the two sides: its author sees who played, and everybody else plays.
+const result = await apiFetchServer<FriendsPage>(Astro, `/friends/${encodeURIComponent(Astro.params.code!)}`);
+if (isApiUnavailable(result)) return apiUnavailableResponse(Astro.url.pathname, result);
+const quiz = result.data;
+const paused = !quiz && !(await siteSettings(Astro)).friends;
+if (!quiz && !paused) return Astro.rewrite("/404");
+if (paused) Astro.response.status = 404;
+
+const plays = quiz !== null && !quiz.mine;
+const url = `${Astro.url.origin}/amigos/${quiz?.code}`;
+---
+
+<Layout
+  title={quiz ? `${quiz.title} | FunSona` : "Em pausa | FunSona"}
+  description={quiz ? `${quiz.author} quer saber quem acerta. São ${quiz.questions.length} perguntas, sem criar conta.` : "Os quizzes entre amigos estão em pausa."}
+  closed
+  scene={plays}
+  hideFooter={plays}
+  hue={plays ? coverHue(SCENES.room) : undefined}
+>
+  {!quiz ? (
+    <div class="friends-page">
+      <h1 class="title text-[clamp(2.9rem,13vw,4.4rem)]">Em pausa</h1>
+      <p class="mt-3 text-lg">Os quizzes entre amigos não estão abrindo agora. Tente de novo mais tarde.</p>
+      <a href="/explore" class="btn btn-play mt-6">Explorar quizzes</a>
+    </div>
+  ) : quiz.mine
+    ? <FriendsPanel client:load quiz={quiz} url={url} fresh={Astro.url.searchParams.has("novo")} />
+    : <FriendsPlay client:load quiz={quiz} />}
+</Layout>

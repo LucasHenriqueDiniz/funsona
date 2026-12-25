@@ -9,7 +9,7 @@ import { useProfile } from "@/lib/use-profile";
 import { NextPieceTile, OpenedPieces } from "@/components/player/Pieces";
 import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
-import { Place } from "./QuizPlay";
+import { Place } from "./play/Place";
 import RelatedQuizzes from "./RelatedQuizzes";
 import ShareResult from "./play/ShareResult";
 import { castOf, type QuizPayload, type QuizResult } from "./play/quiz-content";
