@@ -48,7 +48,7 @@ function Card({ daily, look, page }: { daily: Daily; look: DailyLook; page: bool
 
   return (
     <section
-      className={`daily daily-${look} tinted ${lights ? "night" : ""} ${page ? "daily-page" : ""}`}
+      className={`daily daily-${look} tinted night ${page ? "daily-page" : ""}`}
       data-done={done ? "" : undefined}
       aria-labelledby={id}
       style={{ "--hue": hueOf(quiz), "--lit": lit / 7 } as CSSProperties}

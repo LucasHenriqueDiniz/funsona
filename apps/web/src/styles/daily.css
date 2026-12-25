@@ -8,7 +8,7 @@
 }
 .daily-leaf,
 .daily-room-leaf {
-  min-height: 49rem;
+  min-height: 50rem;
 }
 .daily-room {
   display: grid;
@@ -294,7 +294,14 @@ svg.light-mark {
   inset: 0 0 auto;
 }
 .daily-lights .daily-words {
-  padding: 8.5rem 1.1rem 0;
+  --above: 8.5rem;
+  padding: var(--above) 1.1rem 0;
+}
+/* Behind the words the place is always dark, however bright it is and however long the title. */
+@media (width < 64rem) {
+  .daily-lights .daily-words {
+    background: linear-gradient(to top, oklch(0.155 0.035 var(--hue) / 0.72) calc(100% - var(--above) - 1rem), transparent calc(100% - var(--above) + 3rem));
+  }
 }
 .daily-lights .daily-facts {
   color: var(--tint-strong);
@@ -326,8 +333,10 @@ svg.light-mark {
     radial-gradient(70% 50% at 0% 100%, oklch(0.74 0.15 calc(var(--hue) - 35)), transparent),
     var(--tint);
   padding: 1.1rem;
+}
+/* Ink on a bright wall, by day and by night. */
+.daily.daily-leaf {
   color: var(--tint-ink);
-  /* Ink on a bright wall, by day and by night. */
   color-scheme: light;
 }
 /* What is written goes in the same rows as the leaf, so the title can lie on it. */
@@ -339,15 +348,24 @@ svg.light-mark {
   grid-column: 1;
 }
 .daily-leaf .daily-name {
+  flex-wrap: nowrap;
   justify-content: space-between;
   grid-row: 1;
+}
+@media (width < 24rem) {
+  .daily-leaf .daily-name svg {
+    display: none;
+  }
 }
 .leaf {
   position: relative;
   width: min(100%, 34rem);
-  height: 20.5rem;
+  height: 22rem;
   margin: 1.7rem auto 1.3rem;
   grid-row: 2;
+}
+[data-done]:not(.daily-page) .leaf {
+  height: 15.5rem;
 }
 .daily-leaf .daily-title {
   z-index: 4;
@@ -356,11 +374,20 @@ svg.light-mark {
   align-self: end;
   justify-self: center;
   margin: 0;
-  padding: 0 1.1rem 3.1rem 1.15rem;
+  padding: 0 1.1rem 2.7rem 1.15rem;
   grid-row: 2;
   color: white;
+  font-size: clamp(2.8rem, 12.5vw, 3.2rem);
   rotate: -1.6deg;
   text-wrap: wrap;
+}
+.daily-leaf .daily-title[data-size="medium"] {
+  max-width: none;
+  font-size: clamp(2.5rem, 11.5vw, 3.1rem);
+}
+.daily-leaf .daily-title[data-size="long"] {
+  max-width: none;
+  font-size: clamp(2.1rem, 9.8vw, 2.9rem);
 }
 .daily-leaf :is(.daily-facts, .daily-result) {
   margin-top: 0;
@@ -430,10 +457,10 @@ svg.light-mark {
 .leaf-number {
   position: absolute;
   left: 1.1rem;
-  top: 4rem;
+  top: 3.8rem;
   z-index: 1;
   color: white;
-  font-size: 7.5rem;
+  font-size: 5.6rem;
   line-height: 0.74;
 }
 /* On the leaf of tomorrow: how long it takes to come. */
@@ -471,6 +498,10 @@ svg.light-mark {
   scale: 1.2;
 }
 .leaf-page[data-next] > .leaf-number {
+  font-size: 7.5rem;
+}
+/* With no title on it, the number has the leaf. */
+.daily-end .leaf-page > .leaf-number {
   font-size: 9.5rem;
 }
 /* What holds the leaves. */
@@ -514,7 +545,8 @@ svg.light-mark {
   display: grid;
   grid-template-rows: auto 1fr;
   aspect-ratio: 1 / 1.25;
-  max-height: 6rem;
+  min-height: 3.3rem;
+  max-height: 4.4rem;
   width: 100%;
   justify-items: center;
   overflow: hidden;
@@ -532,7 +564,7 @@ svg.light-mark {
 }
 .mini-leaf > b {
   align-self: center;
-  font-size: 1.9rem;
+  font-size: clamp(1.6rem, 6.6vw, 1.9rem);
 }
 .mini-leaf-stamp {
   width: 62%;
@@ -552,7 +584,7 @@ svg.light-mark {
 }
 .mini-leaf[data-state="now"] {
   background: white;
-  color: var(--tint-ink);
+  color: oklch(0.2 0.06 var(--hue));
   outline: 3px solid var(--pop);
   outline-offset: -3px;
 }
@@ -570,6 +602,12 @@ svg.light-mark {
   .daily-leaf,
   .daily-room-leaf {
     min-height: 44rem;
+  }
+  [data-done]:not(.daily-page) .leaf {
+    height: 28rem;
+  }
+  .mini-leaf {
+    max-height: 6rem;
   }
   .daily-title {
     max-width: 20ch;
@@ -675,6 +713,7 @@ svg.light-mark {
   .daily-leaf .daily-title {
     width: auto;
     max-width: 20ch;
+    font-size: clamp(4.4rem, 6.6vw, 7rem);
     justify-self: start;
     margin-top: 0.9rem;
     padding: 0;
@@ -684,9 +723,11 @@ svg.light-mark {
   }
   .daily-leaf .daily-title[data-size="medium"] {
     max-width: 24ch;
+    font-size: clamp(3.4rem, 5vw, 5rem);
   }
   .daily-leaf .daily-title[data-size="long"] {
     max-width: 28ch;
+    font-size: clamp(3rem, 4.3vw, 4.8rem);
   }
   .daily-leaf .daily-facts {
     margin-top: 0.8rem;
@@ -727,7 +768,7 @@ svg.light-mark {
   top: 4rem;
 }
 .daily-lights.daily-page .daily-words {
-  padding-top: 12.5rem;
+  --above: 12.5rem;
 }
 .daily-leaf.daily-page {
   padding-top: 5.4rem;
@@ -1047,6 +1088,9 @@ svg.light-mark {
 @keyframes leaf-torn {
   12% {
     transform: rotate(-4deg) translateY(0.4rem);
+  }
+  70% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
