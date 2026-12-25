@@ -61,7 +61,7 @@ const quizzesApp = new Hono<Env>();
 
 /** A visitor in the ranking of the week, where nobody is saved. */
 const VISITOR: PlayerLook = { handle: "", display_name: "Você", level: 1 };
-const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).max(20), days: z.string().max(600).nullish() });
+const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).max(20), days: z.string().max(600).nullish() }).refine(({ claims, days }) => claims.length > 0 || days);
 const LeftSchema = z.object({ at: z.number().int().min(0), before: z.number().int().min(0).nullish() });
 
 /** Something that goes along with a play and is not worth losing it. */
