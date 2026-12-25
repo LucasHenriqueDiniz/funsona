@@ -1796,6 +1796,7 @@ button.slot-letter:hover,
   display: grid;
   place-content: center;
   background: var(--box);
+  justify-items: center;
 }
 .result-stage h1 {
   font-size: clamp(3.4rem, min(19vw, 13svh), 6rem);
