@@ -61,6 +61,9 @@ export type QueueItem = {
   /** A quiz of the catalogue, which only an admin takes down. */
   catalogue: boolean;
   quiz: { slug: string; title: string } | null;
+  /** Why something hidden came down. `by` is null when it was not a decision of this screen, such as a script, and then `at` is
+   *  the last change of the quiz. Only for an admin: a note may name an owner of rights. */
+  down: { by: "admin" | "agent" | null; agent: string | null; note: string | null; reasons: string[]; at: string | null } | null;
   reports: {
     id: string;
     reason: string | null;
@@ -82,6 +85,13 @@ export async function moderationQueue(env: Bindings, limit: number, reader: "adm
               CASE r.target_type WHEN 'comment' THEN c.hidden ELSE q.status = 'ARCHIVED' END AS hidden,
               r.target_type = 'quiz' AND COALESCE(q.ads_eligible, 0) AS catalogue,
               q.slug, q.title,
+              CASE WHEN ?1 = 'admin' THEN (
+                SELECT CASE a.action WHEN 'hide' THEN json_object('by', CASE WHEN a.admin_id IS NULL THEN 'agent' ELSE 'admin' END, 'agent', k.name, 'note', a.note, 'at', a.created_at,
+                  'reasons', (SELECT json_group_array(DISTINCT x.reason) FROM content_reports x WHERE x.reason IS NOT NULL AND x.id IN (SELECT value FROM json_each(a.report_ids)))) END
+                FROM moderation_actions a LEFT JOIN moderation_keys k ON k.id = a.key_id
+                WHERE a.target_type = r.target_type AND a.target_id = r.target_id AND a.action <> 'dismiss' AND a.undone_at IS NULL
+                ORDER BY a.rowid DESC LIMIT 1) END AS decision,
+              CASE r.target_type WHEN 'quiz' THEN q.updated_at END AS changed_at,
               json_group_array(json_object('id', r.id, 'reason', r.reason, 'details', r.details, 'created_at', r.created_at, 'signed_in', r.reporter_id IS NOT NULL,
                 'owner', CASE WHEN o.report_id IS NOT NULL THEN json_object('link', o.link, 'who', o.who, 'email', o.email) END)) AS reports
        FROM content_reports r
@@ -94,12 +104,13 @@ export async function moderationQueue(env: Bindings, limit: number, reader: "adm
        LIMIT ?2`
     )
     .bind(reader, limit)
-    .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; slug: string | null; title: string | null; reports: string }>();
-  return results.map(({ slug, title, reports, hidden, catalogue, ...item }) => ({
+    .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; slug: string | null; title: string | null; decision: string | null; changed_at: string | null; reports: string }>();
+  return results.map(({ slug, title, reports, hidden, catalogue, decision, changed_at, ...item }) => ({
     ...item,
     hidden: Boolean(hidden),
     catalogue: Boolean(catalogue),
     quiz: slug && title ? { slug, title } : null,
+    down: !hidden || reader === "agent" ? null : decision ? JSON.parse(decision) as QueueItem["down"] : { by: null, agent: null, note: null, reasons: [], at: changed_at },
     reports: (JSON.parse(reports) as (Omit<QueueItem["reports"][number], "signed_in"> & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
   }));
 }
