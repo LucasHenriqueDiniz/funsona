@@ -3,8 +3,6 @@
 // Cloudflare builds that branch: in any other build every use of it is dead code. Everything else is the real site, over
 // an API and a database of its own: apps/api/src/demo.
 
-import { DAILY_LOOK, type DailyLook } from "@/lib/daily";
-
 declare const __DEMO__: boolean;
 export const DEMO_ON = __DEMO__;
 
@@ -27,8 +25,6 @@ export function personIn(cookies: string | null | undefined): Person {
   return chosen in PEOPLE ? (chosen as Person) : "entrou";
 }
 
-/** The face of the challenge of the day that is being looked at: /demo?cara= writes it. */
-export const lookIn = (cookies: string | null | undefined): DailyLook => (DEMO_ON && /(?:^|;\s*)cara=folhinha/.test(cookies ?? "") ? "leaf" : DAILY_LOOK);
 
 /** What stands for a session, or null for who did not sign in. */
 export function demoToken(cookies: string | null | undefined): string | null {

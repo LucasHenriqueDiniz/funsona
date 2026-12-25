@@ -1,60 +1,86 @@
-/* The challenge of the day, in its two faces: "leaf", a leaf of a wall calendar on a wall of the colour of the quiz, and "lights",
-   a string of lights over the place of the quiz. What both have comes first. */
+/* The challenge of the day: a leaf of a wall calendar, on a wall of the colour of the quiz. */
 
 /* The card takes its place on the home page before it comes: nothing under it moves, whatever the title and the day are. */
-.daily-lights,
-.daily-room-lights {
-  min-height: 44rem;
-}
-.daily-leaf,
-.daily-room-leaf {
+.daily,
+.daily-room {
   min-height: 51rem;
 }
 .daily-room {
   display: grid;
 }
 .daily {
+  --pop: oklch(0.5 0.19 calc(var(--hue) + 150));
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   overflow: hidden;
   border-radius: 1.75rem;
+  background:
+    radial-gradient(60% 45% at 85% 4%, oklch(0.93 0.08 calc(var(--hue) + 40)), transparent),
+    radial-gradient(70% 50% at 0% 100%, oklch(0.74 0.15 calc(var(--hue) - 35)), transparent),
+    var(--tint);
+  padding: 1.1rem;
   isolation: isolate;
+}
+/* Ink on a bright wall, by day and by night. */
+.daily.night {
+  color: var(--tint-ink);
+  color-scheme: light;
+}
+/* What is written goes in the same rows as the leaf, so the title can lie on it. */
+.daily-words {
+  display: contents;
+}
+.daily > *,
+.daily .daily-words > * {
+  grid-column: 1;
 }
 .daily-name {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.35rem 0.75rem;
   font-weight: 700;
+  grid-row: 1;
 }
 .daily-name :is(h1, h2) {
   border-radius: 0.6rem;
-  background: var(--color-earned);
+  background: var(--pop);
   padding: 0.35rem 0.8rem;
-  color: #2a1a00;
+  color: white;
   font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 800;
 }
+@media (width < 24rem) {
+  .daily-name svg {
+    display: none;
+  }
+}
 .daily-words .title {
   overflow-wrap: anywhere;
-  text-wrap: balance;
 }
-.daily-title {
-  max-width: 14ch;
-  margin-top: 0.8rem;
-  font-size: clamp(3rem, 14vw, 4.2rem);
+.daily .daily-title {
+  z-index: 4;
+  width: min(100%, 34rem);
+  align-self: end;
+  justify-self: center;
+  padding: 0 1.1rem 3rem 1.15rem;
+  grid-row: 2;
+  color: white;
+  font-size: clamp(2.8rem, 12.5vw, 3.2rem);
+  rotate: -1.6deg;
+  text-wrap: wrap;
 }
-.daily-title[data-size="medium"] {
-  max-width: 17ch;
-  font-size: clamp(2.6rem, 12vw, 3.8rem);
+.daily .daily-title[data-size="medium"] {
+  font-size: clamp(2.2rem, 10.6vw, 3.1rem);
 }
-.daily-title[data-size="long"] {
-  max-width: 19ch;
-  font-size: clamp(2.2rem, 11.2vw, 3.6rem);
+.daily .daily-title[data-size="long"] {
+  font-size: clamp(2.1rem, 9.8vw, 2.9rem);
 }
 .daily-facts {
-  margin-top: 0.7rem;
+  grid-row: 3;
   font-size: 1.1rem;
   font-weight: 650;
 }
@@ -63,7 +89,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: 0.8rem;
+  grid-row: 4;
 }
 .daily-go,
 .daily-actions > .btn {
@@ -90,8 +117,8 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 1rem;
   line-height: 1.25;
+  grid-row: 3;
 }
 .daily-result > :is(img, i) {
   display: grid;
@@ -117,6 +144,13 @@
 }
 .daily-result .title[data-size="long"] {
   font-size: 1.8rem;
+}
+.daily .daily-run {
+  margin-top: 1.1rem;
+  border-radius: 1.35rem;
+  background: oklch(1 0 0 / 0.42);
+  padding: 1.05rem 1rem;
+  grid-row: 5;
 }
 .daily-count {
   display: flex;
@@ -165,198 +199,7 @@
   font-size: 2.3rem;
 }
 
-/* ── The string of lights ───────────────────────────────────────────────── */
-.lights {
-  --sag: 2.6rem;
-  --size: clamp(2.35rem, 11.4cqw, 4.5rem);
-  position: relative;
-  height: calc(var(--sag) + var(--size) * 1.65);
-  container-type: inline-size;
-}
-.lights-cord {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: var(--sag);
-  overflow: visible;
-}
-.lights-cord path {
-  fill: none;
-  stroke: oklch(0.34 0.03 280);
-  stroke-width: 5px;
-}
-.light {
-  --y: calc(var(--sag) * 4 * var(--x) * (1 - var(--x)));
-  position: absolute;
-  top: 0;
-  left: calc(var(--x) * 100%);
-  width: var(--size);
-  transform: translate(-50%, var(--y));
-}
-.light-swing {
-  position: relative;
-  display: block;
-  transform-origin: 50% 0;
-}
-.light-swing > svg:not(.light-mark) {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: -0.2rem;
-  overflow: visible;
-}
-.light-glass {
-  fill: oklch(0.36 0.07 var(--bulb) / 0.92);
-  transition: fill 0.5s;
-}
-.light-shine {
-  fill: none;
-  stroke: white;
-  stroke-linecap: round;
-  stroke-width: 2.6;
-  opacity: 0.3;
-}
-.light-socket {
-  fill: oklch(0.34 0.03 280);
-}
-.light-mark {
-  position: absolute;
-  left: 0;
-  top: 57%;
-  width: 100%;
-  color: oklch(0.93 0.05 var(--bulb));
-  font-size: calc(var(--size) * 0.42);
-  font-weight: 850;
-  line-height: 1;
-  text-align: center;
-  translate: 0 -50%;
-}
-svg.light-mark {
-  left: 25%;
-  width: 50%;
-  height: auto;
-  stroke-width: 2.6;
-}
-/* A circle of light, and not a blur: a phone draws seven of them at no cost. */
-.light-glow {
-  position: absolute;
-  left: 50%;
-  top: 55%;
-  width: calc(var(--size) * 4.2);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, oklch(0.86 0.17 var(--bulb) / 0.7), oklch(0.8 0.17 var(--bulb) / 0.22) 38%, transparent 68%);
-  opacity: 0;
-  translate: -50% -50%;
-  transition: opacity 0.6s;
-}
-.light[data-state="shield"] {
-  --bulb: 235;
-}
-:is([data-state="played"], [data-state="shield"]) .light-glass {
-  fill: oklch(0.87 0.15 var(--bulb));
-}
-:is([data-state="played"], [data-state="shield"]) .light-glow {
-  opacity: 1;
-}
-:is([data-state="played"], [data-state="shield"]) .light-shine {
-  opacity: 0.9;
-}
-:is([data-state="played"], [data-state="shield"]) .light-mark {
-  color: oklch(0.24 0.08 var(--bulb));
-}
-/* Today waits for its light, and says so. */
-.light[data-state="now"] .light-glass {
-  stroke: white;
-  stroke-width: 2.6;
-}
-.light[data-state="now"] .light-mark {
-  color: white;
-}
-
-.daily-lights {
-  align-content: end;
-  background: var(--ground);
-}
-.daily-lights > .scene {
-  z-index: -2;
-}
-/* Each light that is on shows a little more of the place. */
-.daily-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, var(--ground) 24%, oklch(0.155 0.035 var(--hue) / 0.86) 48%, oklch(0.155 0.035 var(--hue) / calc(0.62 - 0.45 * var(--lit))) 76%, oklch(0.155 0.035 var(--hue) / 0.4));
-}
-.daily-lights > .lights {
-  position: absolute;
-  inset: 0 0 auto;
-}
-.daily-lights .daily-words {
-  --above: 8.5rem;
-  padding: var(--above) 1.1rem 0;
-}
-/* Behind the words the place is always dark, however bright it is and however long the title. */
-@media (width < 64rem) {
-  .daily-lights .daily-words {
-    background: linear-gradient(to top, oklch(0.155 0.035 var(--hue) / 0.72) calc(100% - var(--above) - 1rem), transparent calc(100% - var(--above) + 3rem));
-  }
-}
-.daily-lights .daily-facts {
-  color: var(--tint-strong);
-}
-.daily-lights .daily-run {
-  margin: 1.2rem 0.6rem 0.6rem;
-  border-radius: 1.35rem;
-  background: oklch(0.24 0.055 var(--hue) / 0.9);
-  padding: 1.05rem 1.1rem;
-}
-.daily-lights .daily-count > b,
-.daily-lights .daily-roll {
-  color: var(--color-earned);
-}
-.daily-lights .daily-shield {
-  color: var(--color-text-secondary);
-}
-.daily-lights .daily-shield svg {
-  color: oklch(0.82 0.11 235);
-}
-
 /* ── The leaf of the calendar ───────────────────────────────────────────── */
-.daily-leaf {
-  --pop: oklch(0.5 0.19 calc(var(--hue) + 150));
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  background:
-    radial-gradient(60% 45% at 85% 4%, oklch(0.93 0.08 calc(var(--hue) + 40)), transparent),
-    radial-gradient(70% 50% at 0% 100%, oklch(0.74 0.15 calc(var(--hue) - 35)), transparent),
-    var(--tint);
-  padding: 1.1rem;
-}
-/* Ink on a bright wall, by day and by night. */
-.daily.daily-leaf {
-  color: var(--tint-ink);
-  color-scheme: light;
-}
-/* What is written goes in the same rows as the leaf, so the title can lie on it. */
-.daily-leaf .daily-words {
-  display: contents;
-}
-.daily-leaf > *,
-.daily-leaf .daily-words > * {
-  grid-column: 1;
-}
-.daily-leaf .daily-name {
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  grid-row: 1;
-}
-@media (width < 24rem) {
-  .daily-leaf .daily-name svg {
-    display: none;
-  }
-}
 .leaf {
   position: relative;
   width: min(100%, 34rem);
@@ -371,46 +214,12 @@ svg.light-mark {
   [data-done]:not(.daily-page) .leaf .leaf-number {
     font-size: 6rem;
   }
-  .daily-leaf:not(.daily-page) .daily-result .title[data-size="medium"] {
+  .daily:not(.daily-page) .daily-result .title[data-size="medium"] {
     font-size: 1.9rem;
   }
-  .daily-leaf:not(.daily-page) .daily-result .title + span {
+  .daily:not(.daily-page) .daily-result .title + span {
     display: none;
   }
-}
-.daily-leaf .daily-title {
-  z-index: 4;
-  width: min(100%, 34rem);
-  max-width: none;
-  align-self: end;
-  justify-self: center;
-  margin: 0;
-  padding: 0 1.1rem 3rem 1.15rem;
-  grid-row: 2;
-  color: white;
-  font-size: clamp(2.8rem, 12.5vw, 3.2rem);
-  rotate: -1.6deg;
-  text-wrap: wrap;
-}
-.daily-leaf .daily-title[data-size="medium"] {
-  max-width: none;
-  font-size: clamp(2.2rem, 10.6vw, 3.1rem);
-}
-.daily-leaf .daily-title[data-size="long"] {
-  max-width: none;
-  font-size: clamp(2.1rem, 9.8vw, 2.9rem);
-}
-.daily-leaf :is(.daily-facts, .daily-result) {
-  margin-top: 0;
-  grid-row: 3;
-}
-.daily-leaf .daily-actions {
-  margin-top: 0.8rem;
-  grid-row: 4;
-}
-.daily-leaf .daily-run {
-  margin-top: 1.1rem;
-  grid-row: 5;
 }
 .leaf-under,
 .leaf-page {
@@ -526,25 +335,16 @@ svg.light-mark {
     radial-gradient(circle, oklch(0.75 0.03 var(--hue)) 0 0.24rem, transparent 0.27rem) 0 50% / 1.6rem 1.35rem,
     oklch(0.24 0.06 var(--hue));
 }
-.daily-leaf .daily-actions > .btn-play {
+.daily .daily-actions > .btn-play {
   background: var(--tint-ink);
   color: var(--tint-strong);
 }
-.daily-leaf .daily-actions > .btn-quiet {
+.daily .daily-actions > .btn-quiet {
   background: oklch(1 0 0 / 0.5);
   color: var(--tint-ink);
 }
-.daily-leaf .daily-name :is(h1, h2) {
-  background: var(--pop);
-  color: white;
-}
-.daily-leaf :is(.sheet, .sheet *) {
+.daily :is(.sheet, .sheet *) {
   color-scheme: dark;
-}
-.daily-leaf .daily-run {
-  border-radius: 1.35rem;
-  background: oklch(1 0 0 / 0.42);
-  padding: 1.05rem 1rem;
 }
 .leaves {
   display: grid;
@@ -606,28 +406,12 @@ svg.light-mark {
 
 /* ── A computer ─────────────────────────────────────────────────────────── */
 @media (width >= 64rem) {
-  .daily-lights,
-  .daily-room-lights {
-    min-height: 40rem;
-  }
-  .daily-leaf,
-  .daily-room-leaf {
+  .daily,
+  .daily-room {
     min-height: 46rem;
   }
   .mini-leaf {
     max-height: 6rem;
-  }
-  .daily-title {
-    max-width: 20ch;
-    font-size: clamp(4.4rem, 6.6vw, 7rem);
-  }
-  .daily-title[data-size="medium"] {
-    max-width: 24ch;
-    font-size: clamp(3.4rem, 5vw, 5rem);
-  }
-  .daily-title[data-size="long"] {
-    max-width: 28ch;
-    font-size: clamp(3rem, 4.3vw, 4.8rem);
   }
   .daily-result {
     gap: 1.5rem;
@@ -650,48 +434,16 @@ svg.light-mark {
     flex: 0 0 auto;
     padding-inline: 2.2rem;
   }
-  .daily-lights {
-    grid-template-columns: minmax(0, 1fr) 24rem;
-    align-items: end;
-    gap: 3rem;
-  }
-  .daily-lights .lights {
-    --sag: 4.5rem;
-    --size: 4.4rem;
-  }
-  .daily-lights .daily-words {
-    padding: 13rem 0 2.75rem 3rem;
-  }
-  .daily-lights .daily-run {
-    margin: 0 1.5rem 1.5rem 0;
-    padding: 1.6rem;
-  }
-  .daily .daily-count > b,
-  .daily .daily-roll {
-    font-size: 8rem;
-  }
-  .daily .daily-count > strong:not(:first-child) {
-    max-width: 11ch;
-    font-size: 2.8rem;
-  }
-  .daily-lights:not(.daily-page) .daily-shield {
-    display: flex;
-  }
-  .daily-shade {
-    background:
-      linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.9), oklch(0.155 0.035 var(--hue) / 0.2) 75%),
-      linear-gradient(to top, oklch(0.155 0.035 var(--hue) / 0.95), oklch(0.155 0.035 var(--hue) / calc(0.55 - 0.45 * var(--lit))) 70%);
-  }
-  .daily-leaf {
+  .daily {
     grid-template-columns: clamp(22rem, 30vw, 28rem) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto auto auto 1fr;
     align-content: stretch;
     column-gap: 3.5rem;
     padding: 2.5rem 3rem;
   }
-  .daily-leaf > .daily-run,
-  .daily-leaf > .daily-gains,
-  .daily-leaf .daily-words > :not(.leaf) {
+  .daily > .daily-run,
+  .daily > .daily-gains,
+  .daily .daily-words > :not(.leaf) {
     grid-column: 2;
   }
   .leaf {
@@ -714,11 +466,11 @@ svg.light-mark {
     bottom: auto;
     font-size: 13rem;
   }
-  .daily-leaf .daily-name {
+  .daily .daily-name {
     align-self: end;
     justify-content: start;
   }
-  .daily-leaf .daily-title {
+  .daily .daily-title {
     width: auto;
     max-width: 20ch;
     font-size: clamp(4.4rem, 6.6vw, 7rem);
@@ -729,24 +481,24 @@ svg.light-mark {
     rotate: none;
     text-wrap: balance;
   }
-  .daily-leaf .daily-title[data-size="medium"] {
+  .daily .daily-title[data-size="medium"] {
     max-width: 24ch;
     font-size: clamp(3.4rem, 5vw, 5rem);
   }
-  .daily-leaf .daily-title[data-size="long"] {
+  .daily .daily-title[data-size="long"] {
     max-width: 28ch;
     font-size: clamp(3rem, 4.3vw, 4.8rem);
   }
-  .daily-leaf .daily-facts {
+  .daily .daily-facts {
     margin-top: 0.8rem;
   }
-  .daily-leaf .daily-result {
+  .daily .daily-result {
     margin-top: 1rem;
   }
-  .daily-leaf .daily-actions {
+  .daily .daily-actions {
     margin-top: 1.1rem;
   }
-  .daily-leaf .daily-run {
+  .daily .daily-run {
     display: grid;
     grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
     align-items: center;
@@ -755,27 +507,27 @@ svg.light-mark {
     margin-top: 1.6rem;
     padding: 1.3rem 1.6rem;
   }
-  .daily-leaf .daily-run .leaves {
+  .daily .daily-run .leaves {
     grid-area: 1 / 2 / 4 / 3;
     margin: 0;
   }
-  .daily-leaf .daily-count > b {
+  .daily .daily-count > b {
     font-size: 6rem;
   }
-  .daily-leaf .daily-text {
+  .daily .daily-text {
     text-wrap: balance;
   }
-  .daily-leaf .daily-count > strong:not(:first-child) {
+  .daily .daily-count > strong:not(:first-child) {
+    max-width: 11ch;
     font-size: 2.3rem;
   }
 }
 
 @media (64rem <= width < 80rem) {
-  .daily-leaf .daily-run,
-  .daily-leaf.daily-end .daily-run {
+  .daily .daily-run {
     display: block;
   }
-  .daily-leaf .daily-run .leaves {
+  .daily .daily-run .leaves {
     margin-top: 0.9rem;
   }
 }
@@ -784,27 +536,11 @@ svg.light-mark {
 .daily-page {
   min-height: 100svh;
   border-radius: 0;
-}
-.daily-lights.daily-page > .lights {
-  top: 4rem;
-}
-.daily-lights.daily-page .daily-words {
-  --above: 12.5rem;
-}
-.daily-leaf.daily-page {
   padding-top: 5.4rem;
 }
 @media (width >= 64rem) {
   .daily-page {
     min-height: min(100svh, 62rem);
-  }
-  .daily-lights.daily-page .daily-words {
-    padding: 17rem 0 3.5rem 2.5rem;
-  }
-  .daily-lights.daily-page .daily-run {
-    margin: 0 2.5rem 2.5rem 0;
-  }
-  .daily-leaf.daily-page {
     padding: 6.5rem 5rem 2.5rem;
   }
 }
@@ -812,24 +548,19 @@ svg.light-mark {
 /* ── Under the result ───────────────────────────────────────────────────── */
 .daily-end {
   min-height: 0;
-  scroll-margin-top: 5rem;
-}
-.daily-lights.daily-end {
-  padding: 10.5rem 1.1rem 1.1rem;
-}
-.daily-leaf.daily-end {
   align-content: start;
   gap: 1.1rem;
+  scroll-margin-top: 5rem;
 }
 .daily-end .leaf {
   margin-block: 0.7rem 0;
   grid-row: auto;
 }
-.daily-end .daily-run,
-.daily-lights.daily-end .daily-run {
+.daily-end .daily-run {
   margin: 0;
   background: none;
   padding: 0;
+  grid-row: auto;
 }
 /* The number of yesterday goes up, and the one of today comes from under it. */
 .daily-roll {
@@ -843,14 +574,13 @@ svg.light-mark {
 .daily-gains {
   display: grid;
   gap: 0.5rem;
-  margin-top: 1.3rem;
 }
 .daily-gains > li {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   border-radius: 1rem;
-  background: oklch(0.24 0.055 var(--hue) / 0.9);
+  background: oklch(1 0 0 / 0.42);
   padding: 0.85rem 1rem;
   line-height: 1.3;
 }
@@ -858,35 +588,16 @@ svg.light-mark {
   flex: none;
 }
 .daily-gains > li[data-gold] {
-  background: var(--color-earned);
-  color: #2a1a00;
+  background: var(--tint-ink);
+  color: #ffc24d;
 }
 .daily-gains strong {
   display: block;
   font-size: 1.35rem;
   font-weight: 850;
 }
-.daily-leaf .daily-gains {
-  margin-top: 0;
-}
-.daily-leaf.daily-end .daily-run {
-  margin-top: 0;
-  grid-row: auto;
-}
-.daily-leaf .daily-gains > li {
-  background: oklch(1 0 0 / 0.42);
-}
-.daily-leaf .daily-gains > li[data-gold] {
-  background: var(--tint-ink);
-  color: #ffc24d;
-}
 @media (width >= 64rem) {
-  .daily-lights.daily-end {
-    grid-template-columns: minmax(0, 1fr) 27rem;
-    align-items: end;
-    padding: 14rem 2rem 2rem 3rem;
-  }
-  .daily-leaf.daily-end {
+  .daily-end {
     grid-template-columns: 21rem minmax(0, 1fr);
     grid-template-rows: auto;
     align-content: center;
@@ -902,16 +613,13 @@ svg.light-mark {
   .daily-end .leaf .leaf-number {
     font-size: 11rem;
   }
-  .daily-leaf.daily-end .daily-run {
+  .daily-end .daily-run {
     grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
     align-self: end;
   }
-  .daily-leaf.daily-end .daily-gains {
+  .daily-end .daily-gains {
     align-self: start;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-  .daily-lights .daily-gains {
-    margin-top: 0;
   }
   .daily-end .daily-text {
     max-width: 34rem;
@@ -1015,25 +723,7 @@ svg.light-mark {
 
 /* ── Movement ───────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
-  .light-swing {
-    animation: light-swing 4.6s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
-  }
-  .light[data-state="now"] .light-glow {
-    animation: light-waits 1.7s ease-in-out infinite alternate;
-  }
-  .light[data-state="now"] .light-glass {
-    animation: glass-waits 1.7s ease-in-out infinite alternate;
-  }
-  [data-fresh] > .light[data-today] .light-glow {
-    animation: light-comes 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  [data-fresh] > .light[data-today] .light-glass {
-    animation: glass-comes 0.7s steps(1);
-  }
-  .daily-shade {
-    transition: opacity 0.6s;
-  }
-  .daily-leaf:not([data-done], .daily-end) .leaf-page:not([data-next]) {
+  .daily:not([data-done], .daily-end) .leaf-page:not([data-next]) {
     animation: leaf-peel 3.4s ease-in-out infinite alternate;
   }
   .leaf-torn {
@@ -1053,49 +743,6 @@ svg.light-mark {
 @media (prefers-reduced-motion: reduce) {
   .leaf-torn {
     display: none;
-  }
-}
-@keyframes light-swing {
-  from {
-    rotate: -3.5deg;
-  }
-  to {
-    rotate: 3.5deg;
-  }
-}
-@keyframes light-waits {
-  to {
-    opacity: 0.75;
-  }
-}
-@keyframes glass-waits {
-  to {
-    fill: oklch(0.62 0.13 var(--bulb));
-  }
-}
-/* It flickers, and it stays. */
-@keyframes light-comes {
-  0%, 18% {
-    opacity: 0;
-  }
-  8%, 26% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-    scale: 2.1;
-  }
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-@keyframes glass-comes {
-  0%, 35% {
-    fill: oklch(0.36 0.07 var(--bulb) / 0.92);
-  }
-  15%, 50% {
-    fill: oklch(0.87 0.15 var(--bulb));
   }
 }
 @keyframes leaf-peel {

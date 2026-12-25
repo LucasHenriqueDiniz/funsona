@@ -9,7 +9,6 @@ import Icon from "@/components/ui/Icon";
 import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
 import { categoryIcon } from "@/lib/categories";
-import { lookIn } from "@/lib/demo";
 import { coverHue, coverPicture } from "@/lib/picture";
 import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 import { exploreCategories, quizMatchesCategory } from "@/lib/explore-categories";
@@ -85,7 +84,6 @@ const faqs = [
       "Com certeza. Use nossa página de Contato para enviar sugestões, relatar bugs ou reportar um quiz que viole nossas diretrizes. Quem lê e responde é a pessoa que mantém o site.",
   },
 ];
-const look = lookIn(Astro.request.headers.get("cookie"));
 ---
 
 <Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene>
@@ -128,7 +126,7 @@ const look = lookIn(Astro.request.headers.get("cookie"));
   {/* The challenge changes every day, and with it the HTML would change the links and the words of this page for Google. It is drawn in
       the browser, and what the page sends is only its place. */}
   <div class="daily-place px-3 pt-3 sm:px-6 lg:px-10 lg:pt-8">
-    <DailyCard look={look} client:only="react"><div slot="fallback" class={`daily-room daily-room-${look} bone !rounded-[1.75rem]`}></div></DailyCard>
+    <DailyCard client:only="react"><div slot="fallback" class="daily-room bone !rounded-[1.75rem]"></div></DailyCard>
   </div>
 
   <section class="grid items-end gap-x-12 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-16">

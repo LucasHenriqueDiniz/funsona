@@ -8,7 +8,6 @@ import { apiFetch } from "@/lib/api";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import { DAILY_PATH } from "@/lib/daily";
-import { lookIn } from "@/lib/demo";
 import { hueOf, placeOf } from "@/lib/quiz-look";
 import { quizShareImage } from "@/lib/share-image";
 
@@ -20,7 +19,7 @@ if (!answer.data) {
 // The page has no ad code, so the screens leave no room for one.
 const quiz = { ...answer.data, ads_eligible: false };
 const currentUserId = (await getProfile(Astro))?.id ?? null;
-const play = { quiz, currentUserId, daily: lookIn(Astro.request.headers.get("cookie")) };
+const play = { quiz, currentUserId, daily: true };
 ---
 
 <Layout title={`Desafio do dia: ${quiz.title}`} description="O mesmo quiz para todo mundo, até a meia-noite. Com XP em dobro." image={quizShareImage(placeOf(quiz))} canonical={DAILY_PATH} noindex lang={quiz.language || "pt"} hideFooter scene hue={hueOf(quiz)}>
