@@ -1,7 +1,5 @@
-import type { StreakDay } from "@funsona/shared";
 import { MARGIN, poster, type Pictured } from "@/components/quiz/play/share-card";
-import { DAILY_PATH, dayNumber, inDays, longDay, monthOf, weekdayIndex, type DailyLook } from "@/lib/daily";
-import { BULB_HUES } from "./Week";
+import { DAILY_PATH, dayNumber, inDays, monthOf } from "@/lib/daily";
 
 /** The words that go with the picture. The link is the one of the challenge, which tomorrow is another quiz. The server writes them too,
  *  so the address does not come from the window. */
@@ -14,22 +12,19 @@ export function dailyMessage(day: string, days: number, result?: string): { text
 interface DailyPicture {
   quiz: Pictured;
   day: string;
-  week: StreakDay[];
   days: number;
-  look: DailyLook;
   title?: string;
   imageUrl?: string;
 }
 
 /** The poster of a result, with the day and the streak on it. */
-export function dailyCard({ quiz, day, week, days, look, title, imageUrl }: DailyPicture) {
+export function dailyCard({ quiz, day, days, title, imageUrl }: DailyPicture) {
   return poster(quiz, {
     answer: title ?? "Já joguei o de hoje",
     emblem: imageUrl,
-    at: look === "lights" ? { x: 540, y: 565, radius: 235 } : { x: 730, y: 340, radius: 250 },
+    at: { x: 730, y: 340, radius: 250 },
     over(canvas, hue) {
-      if (look === "lights") drawLights(canvas, week, day);
-      else drawLeaf(canvas, day, hue);
+      drawLeaf(canvas, day, hue);
       drawStreak(canvas, inDays(days), hue);
     },
   });
@@ -48,44 +43,6 @@ function drawStreak(canvas: CanvasRenderingContext2D, text: string, hue: number)
   canvas.fillStyle = `oklch(0.2 0.06 ${hue})`;
   canvas.textBaseline = "alphabetic";
   canvas.fillText(label, right - width + 28, canvas.canvas.height - 69);
-}
-
-function drawLights(canvas: CanvasRenderingContext2D, week: StreakDay[], day: string) {
-  const { width } = canvas.canvas;
-  const [top, sag] = [34, 78];
-  canvas.strokeStyle = "#373546";
-  canvas.lineWidth = 7;
-  canvas.beginPath();
-  canvas.moveTo(0, top);
-  canvas.quadraticCurveTo(width / 2, top + sag * 2, width, top);
-  canvas.stroke();
-  week.forEach(({ day: date, state }, i) => {
-    const part = (i + 0.5) / week.length;
-    const [x, y] = [part * width, top + sag * 4 * part * (1 - part)];
-    const hue = state === "shield" ? 235 : BULB_HUES[weekdayIndex(date)];
-    const on = state === "played" || state === "shield";
-    if (on) {
-      const glow = canvas.createRadialGradient(x, y + 72, 10, x, y + 72, 150);
-      glow.addColorStop(0, `oklch(0.85 0.17 ${hue} / 0.75)`);
-      glow.addColorStop(1, `oklch(0.85 0.17 ${hue} / 0)`);
-      canvas.fillStyle = glow;
-      canvas.fillRect(x - 150, y - 78, 300, 300);
-    }
-    canvas.fillStyle = on ? `oklch(0.86 0.16 ${hue})` : `oklch(0.42 0.07 ${hue} / 0.85)`;
-    canvas.beginPath();
-    canvas.ellipse(x, y + 74, 40, 48, 0, 0, Math.PI * 2);
-    canvas.fill();
-    canvas.fillStyle = "#373546";
-    canvas.beginPath();
-    canvas.roundRect(x - 19, y - 4, 38, 38, 9);
-    canvas.fill();
-  });
-  canvas.font = '750 46px "Sofia Sans"';
-  canvas.fillStyle = "#ffffff";
-  canvas.textAlign = "center";
-  canvas.textBaseline = "alphabetic";
-  canvas.fillText(`Desafio do dia, ${longDay(day)}`, width / 2, 290);
-  canvas.textAlign = "left";
 }
 
 function drawLeaf(canvas: CanvasRenderingContext2D, day: string, hue: number) {

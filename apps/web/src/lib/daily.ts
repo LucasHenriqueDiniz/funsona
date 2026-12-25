@@ -2,10 +2,6 @@ import type { PlayedDay, StreakState, StreakView } from "@funsona/shared";
 
 // The challenge of the day on this device: the streak of who has no account, and what today's result was.
 
-/** The two faces of the challenge: a leaf of a wall calendar, or a string of lights over the place of the quiz. */
-export type DailyLook = "leaf" | "lights";
-export const DAILY_LOOK: DailyLook = "lights";
-
 export const DAILY_PATH = "/desafio";
 export const DAILY_PLAY = "/desafio/jogar";
 /** The place of the result page where the streak is. */

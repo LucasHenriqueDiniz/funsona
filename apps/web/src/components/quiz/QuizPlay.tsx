@@ -3,7 +3,7 @@ import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
-import { DAILY_PATH, type DailyLook } from "@/lib/daily";
+import { DAILY_PATH } from "@/lib/daily";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
@@ -32,7 +32,7 @@ export interface PlayProps {
   /** The author trying the quiz before it is published: what to do to leave. Nothing is saved, and there is no ad. */
   onLeave?: () => void;
   /** It was opened as the challenge of the day. The API knows by itself which quiz that is: this is only what the screen says. */
-  daily?: DailyLook;
+  daily?: boolean;
 }
 
 /** A quiz whose answers go somewhere else: nothing is saved as a play of the site, and the end is another screen. */
@@ -73,7 +73,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
           currentUserId={currentUserId}
           onRestart={play.restart}
           onLeave={onLeave}
-          look={daily}
+          daily={daily}
         />
       </div>
     );

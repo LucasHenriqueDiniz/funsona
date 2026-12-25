@@ -4,7 +4,7 @@ import AdSlot from "@/components/ads/AdSlot";
 import DailyEnd from "@/components/daily/DailyEnd";
 import { dailyCard, dailyMessage } from "@/components/daily/daily-image";
 import Icon from "@/components/ui/Icon";
-import { DAILY_LOOK, inDays, STREAK_ID, type DailyLook } from "@/lib/daily";
+import { inDays, STREAK_ID } from "@/lib/daily";
 import { NEW_PIECE } from "@/lib/pieces";
 import { medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
@@ -40,7 +40,7 @@ interface QuizResultScreenProps {
   /** The picture to share, when the game draws its own. */
   card?: (canvas: CanvasRenderingContext2D, width: number, height: number) => Promise<void>;
   /** It was opened as the challenge of the day. */
-  look?: DailyLook;
+  daily?: boolean;
 }
 
 const nameOf = (result: QuizResult) => (result.type === "score" ? "Quiz concluído" : result.type === "outcome" ? "Seu resultado" : result.name);
@@ -51,7 +51,7 @@ const messageOf = (quiz: QuizPayload, result: QuizResult) => ({
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
-export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart, onLeave, emblem, children, card, look: opened }: QuizResultScreenProps) {
+export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart, onLeave, emblem, children, card, daily }: QuizResultScreenProps) {
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
   // whatever is there now.
   const [tappable, setTappable] = useState(false);
@@ -63,7 +63,6 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const [relatedLoaded, setRelatedLoaded] = useState(false);
   const showAd = useCallback(() => setRelatedLoaded(true), []);
 
-  const look = opened ?? DAILY_LOOK;
   const { profile } = useProfile();
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
@@ -81,7 +80,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   // With no connection the picture does not come either. It is asked for again when the play is saved.
   const [lost, setLost] = useState(false);
   const shared = challenge && streak ? dailyMessage(challenge, streak.days, said) : messageOf(quiz, result);
-  const drawing = card ?? (challenge && streak ? dailyCard({ quiz, day: challenge, week: streak.week, days: streak.days, look, title: said, imageUrl: picture }) : shareCard(quiz, result));
+  const drawing = card ?? (challenge && streak ? dailyCard({ quiz, day: challenge, days: streak.days, title: said, imageUrl: picture }) : shareCard(quiz, result));
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
 
   return (
@@ -109,7 +108,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             )}
             {pieces.length > 0 && <a href={`#${PIECES_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{NEW_PIECE[pieces[0].slot]}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
           </p>
-          {!onLeave && <Unsaved quizId={quiz.id} what={opened ? "day" : poll ? "vote" : "play"} />}
+          {!onLeave && <Unsaved quizId={quiz.id} what={daily ? "day" : poll ? "vote" : "play"} />}
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           {poll && <p className="result-lead">{result.lead}</p>}
           <div className="result-actions mt-5 lg:mt-8">
@@ -127,7 +126,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
         </div>
       </div>
 
-      {day && !onLeave && <div className="px-4 pt-6 sm:px-6 lg:px-10"><DailyEnd played={day} quiz={quiz} look={look} xp={xpGained || (saved?.guest?.xp ?? 0)} /></div>}
+      {day && !onLeave && <div className="px-4 pt-6 sm:px-6 lg:px-10"><DailyEnd played={day} quiz={quiz} xp={xpGained || (saved?.guest?.xp ?? 0)} /></div>}
       {pieces.length > 0 && (
         <div className="grid items-stretch gap-4 px-4 pt-6 sm:px-6 lg:grid-flow-col lg:auto-cols-fr lg:px-10">
           <OpenedPieces items={pieces} look={me} />

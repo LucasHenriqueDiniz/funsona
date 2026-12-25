@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { TIERS, type Tier } from "@funsona/shared";
+import { DAILY_PATH } from "@/lib/daily";
 import { savePlay } from "@/lib/last-play";
 import { placeOf } from "@/lib/quiz-look";
 import { toTop } from "@/lib/scroll";
@@ -43,7 +44,7 @@ export function TierBoard({ items, board, className = "" }: { items: Item[]; boa
 }
 
 /** Rows from S to D and things to put in them: by dragging, by a tap on a letter, or with the keyboard. */
-export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
+export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayProps) {
   const rehearsal = Boolean(onLeave);
   const items = quiz.content.items ?? [];
   const tally = useTally(quiz.slug, rehearsal);
@@ -183,6 +184,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         titleRef={titleRef}
         currentUserId={currentUserId}
         onLeave={onLeave}
+        daily={daily}
         emblem={<TierBoard items={items} board={board} className="tier-emblem" />}
         card={boardCard(quiz, items, board)}
         onRestart={() => {
@@ -225,7 +227,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
       <Place cover={placeOf(quiz)} at={0.5} up={0.4} lit={placed / (items.length || 1)} />
       <div className="stage-shade tier-shade" />
       <div className="stage-top">
-        <ExitDialog href={`/quiz/${quiz.slug}`} answered={placed} onLeave={onLeave} />
+        <ExitDialog href={daily ? DAILY_PATH : `/quiz/${quiz.slug}`} answered={placed} onLeave={onLeave} />
       </div>
 
       <div className="tier-play">
