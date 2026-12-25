@@ -8,7 +8,7 @@ import { keepVotes, votesIn } from "@/lib/votes";
 import type { PlayProps } from "../QuizPlay";
 import QuizResultScreen from "../QuizResultScreen";
 import ExitDialog, { isAsking } from "./ExitDialog";
-import { Place } from "./Place";
+import { bareStage, Place } from "./Place";
 import { askOf, pollResult, votedOn, votedOnAll, voters, type Voted } from "./poll";
 import { pollCard } from "./poll-card";
 import PollTotals from "./PollTotals";
@@ -194,7 +194,7 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   }
 
   return (
-    <div className="stage night tinted">
+    <div className="stage night tinted" {...bareStage(placeOf(quiz), questions.map(askOf))}>
       <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={0.7} />
       <div className="stage-shade" />
       <div className="stage-top">{top}</div>

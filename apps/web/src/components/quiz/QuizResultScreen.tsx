@@ -67,7 +67,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
 
   return (
     <div className={tappable ? "" : "pointer-events-none"}>
-      <div className="stage result-stage night tinted" data-revealed={revealed ? "" : undefined} data-poll={poll ? "" : undefined}>
+      <div className="stage result-stage night tinted" data-revealed={revealed ? "" : undefined} data-poll={poll ? "" : undefined} data-bare={placeOf(quiz) ? undefined : ""}>
         <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={1} />
         <div className="stage-shade" />
 

@@ -312,6 +312,11 @@
 .result-stage[data-poll] {
   min-height: min(82svh, 40rem);
 }
+/* With no picture to see, the totals come up. */
+.result-stage[data-poll][data-bare] {
+  min-height: 0;
+  padding-top: 7.5rem;
+}
 .result-stage[data-poll] h1 {
   font-size: clamp(2.9rem, min(13vw, 10svh), 4.6rem);
 }
