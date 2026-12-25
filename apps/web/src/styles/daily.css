@@ -8,7 +8,7 @@
 }
 .daily-leaf,
 .daily-room-leaf {
-  min-height: 50rem;
+  min-height: 51rem;
 }
 .daily-room {
   display: grid;
@@ -364,8 +364,19 @@ svg.light-mark {
   margin: 1.7rem auto 1.3rem;
   grid-row: 2;
 }
-[data-done]:not(.daily-page) .leaf {
-  height: 15.5rem;
+@media (width < 64rem) {
+  [data-done]:not(.daily-page) .leaf {
+    height: 14.5rem;
+  }
+  [data-done]:not(.daily-page) .leaf .leaf-number {
+    font-size: 6rem;
+  }
+  .daily-leaf:not(.daily-page) .daily-result .title[data-size="medium"] {
+    font-size: 1.9rem;
+  }
+  .daily-leaf:not(.daily-page) .daily-result .title + span {
+    display: none;
+  }
 }
 .daily-leaf .daily-title {
   z-index: 4;
@@ -383,7 +394,7 @@ svg.light-mark {
 }
 .daily-leaf .daily-title[data-size="medium"] {
   max-width: none;
-  font-size: clamp(2.5rem, 11.5vw, 3.1rem);
+  font-size: clamp(2.2rem, 10.6vw, 3.1rem);
 }
 .daily-leaf .daily-title[data-size="long"] {
   max-width: none;
@@ -603,9 +614,6 @@ svg.light-mark {
   .daily-room-leaf {
     min-height: 44rem;
   }
-  [data-done]:not(.daily-page) .leaf {
-    height: 28rem;
-  }
   .mini-leaf {
     max-height: 6rem;
   }
@@ -675,7 +683,7 @@ svg.light-mark {
       linear-gradient(to top, oklch(0.155 0.035 var(--hue) / 0.95), oklch(0.155 0.035 var(--hue) / calc(0.55 - 0.45 * var(--lit))) 70%);
   }
   .daily-leaf {
-    grid-template-columns: 25rem minmax(0, 1fr);
+    grid-template-columns: clamp(22rem, 30vw, 28rem) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto auto auto 1fr;
     align-content: stretch;
     column-gap: 3.5rem;
@@ -688,7 +696,7 @@ svg.light-mark {
   }
   .leaf {
     width: 100%;
-    height: 28rem;
+    height: 34rem;
     align-self: center;
     margin: 0.8rem 0 0;
     grid-area: 1 / 1 / -1 / 2;
@@ -699,7 +707,7 @@ svg.light-mark {
   .leaf-number {
     top: auto;
     bottom: 1.1rem;
-    font-size: 13rem;
+    font-size: 15rem;
   }
   .leaf-page[data-next] > .leaf-number {
     top: 4.6rem;
@@ -754,8 +762,21 @@ svg.light-mark {
   .daily-leaf .daily-count > b {
     font-size: 6rem;
   }
+  .daily-leaf .daily-text {
+    text-wrap: balance;
+  }
   .daily-leaf .daily-count > strong:not(:first-child) {
     font-size: 2.3rem;
+  }
+}
+
+@media (64rem <= width < 80rem) {
+  .daily-leaf .daily-run,
+  .daily-leaf.daily-end .daily-run {
+    display: block;
+  }
+  .daily-leaf .daily-run .leaves {
+    margin-top: 0.9rem;
   }
 }
 
@@ -1082,7 +1103,7 @@ svg.light-mark {
     --peel: 1.8rem;
   }
   to {
-    --peel: 3.2rem;
+    --peel: 2.8rem;
   }
 }
 @keyframes leaf-torn {
