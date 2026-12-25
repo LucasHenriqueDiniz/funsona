@@ -24,5 +24,9 @@ export function premiumOnSale(env: Bindings): boolean {
   return env.PREMIUM_SALES === "on";
 }
 
+/** "Quanto meus amigos me conhecem". `FRIENDS_MODE` in wrangler.toml turns it all off: the links stop opening, the site stops
+ *  offering it, and nothing is deleted. */
+export const friendsOn = (env: Bindings) => env.FRIENDS_MODE === "on";
+
 /** Whether the site shows the price and the button: it is on sale and there is a way to pay. */
 export const canBuyPremium = (env: Bindings) => premiumOnSale(env) && Boolean(secret(env, "STRIPE_SECRET_KEY"));

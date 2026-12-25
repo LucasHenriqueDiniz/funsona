@@ -174,7 +174,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
 
   const before = questions[current - 1];
   return {
-    questions, question, current, isLast, picked, leaving, result, saved, given, fresh, revealing,
+    questions, question, current, answers, isLast, picked, leaving, result, saved, given, fresh, revealing,
     endReveal: () => setRevealing(false),
     /** What the person answered to the question before this one. */
     said: before?.options.find((option) => option.id === answers[before.id])?.label,

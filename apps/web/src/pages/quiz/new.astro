@@ -6,6 +6,7 @@ import { getProfile } from "@/lib/api-server";
 import { coverHue } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
+import { siteSettings } from "@/lib/site-settings";
 import { QuizTypeSchema } from "@funsona/shared";
 
 // clerkMiddleware already turns anonymous visitors away; reaching here without
@@ -15,10 +16,10 @@ if (!user) {
   return Astro.redirect("/login");
 }
 const asked = QuizTypeSchema.safeParse(Astro.url.searchParams.get("tipo")?.toUpperCase());
-const premium = await premiumNow(Astro, user);
+const [premium, { friends }] = await Promise.all([premiumNow(Astro, user), siteSettings(Astro)]);
 ---
 
 <Layout title="Criar Quiz | FunSona" description="Crie seu próprio quiz no FunSona." scene hue={coverHue(SCENES.table)}>
   <EditorHead cover={SCENES.table} label="Criação" title="Novo quiz" />
-  <div class="mx-auto max-w-6xl px-4 sm:px-6"><QuizEditor client:load start={asked.data ?? null} premium={premium} /></div>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6"><QuizEditor client:load start={asked.data ?? null} premium={premium} friends={friends} /></div>
 </Layout>

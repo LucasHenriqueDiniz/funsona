@@ -3,6 +3,7 @@
 // drizzle wiring while the rest of the migration is still moving.
 import { calculateLevel, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, publishProblems, SEED_AUTHOR_ID, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
+import { friendsOn } from "../lib/env.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
 import { nextStreak, streakOn } from "../domain/streak.js";
 import { outfitOf } from "./player.js";
@@ -399,6 +400,10 @@ export function serializeQuiz(row: QuizRow, author?: QuizAuthor | null) {
  * A quiz's columns and its author in one query, so that a list costs one trip to the database: a
  * page is made of several lists, and each trip is felt when the database is far from the visitor.
  */
+/** Leaves out the quizzes that only open by their link, which carry their answers: db/friends.ts reads those. What finds a quiz by its
+ *  address or its id goes through here, so nothing else has to know about them. */
+const FOR_EVERYBODY = "audience IS NULL";
+
 const QUIZ_WITH_AUTHOR = `SELECT *, (
   SELECT json_object('handle', handle, 'display_name', display_name, 'avatar_url', avatar_url)
   FROM profiles WHERE profiles.id = quizzes.author_id
@@ -415,14 +420,14 @@ function serializeQuizWithAuthor({ author, author_premium, ...row }: QuizWithAut
 
 export async function getQuizBySlug(env: Env["Bindings"], slug: string, statusFilter: string | null = "PUBLISHED") {
   const query = statusFilter
-    ? getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ? AND status = ?`).bind(slug, statusFilter)
-    : getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ?`).bind(slug);
+    ? getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ? AND ${FOR_EVERYBODY} AND status = ?`).bind(slug, statusFilter)
+    : getDb(env).prepare(`${QUIZ_WITH_AUTHOR} WHERE slug = ? AND ${FOR_EVERYBODY}`).bind(slug);
   const row = await query.first<QuizWithAuthorRow>();
   return row ? serializeQuizWithAuthor(row) : null;
 }
 
 export async function getQuizById(env: Env["Bindings"], id: string) {
-  const row = await getDb(env).prepare("SELECT * FROM quizzes WHERE id = ?").bind(id).first<StoredQuizRow>();
+  const row = await getDb(env).prepare(`SELECT * FROM quizzes WHERE id = ? AND ${FOR_EVERYBODY}`).bind(id).first<StoredQuizRow>();
   return row && readQuiz(row);
 }
 
@@ -778,7 +783,7 @@ async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
       `SELECT
          COALESCE((SELECT xp FROM profiles WHERE id = ?1), 0) AS xp,
          (SELECT COUNT(DISTINCT quiz_id) FROM quiz_results WHERE user_id = ?1) AS quiz_count,
-         (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1) AS quiz_created,
+         (SELECT COUNT(*) FROM quizzes WHERE author_id = ?1 AND ${FOR_EVERYBODY}) AS quiz_created,
          (SELECT COALESCE(SUM(likes_count), 0) FROM quizzes WHERE author_id = ?1) AS likes_received,
          COALESCE((SELECT current_streak FROM user_streaks WHERE user_id = ?1), 0) AS streak,
          (SELECT last_activity_date FROM user_streaks WHERE user_id = ?1) AS last_day`
@@ -863,25 +868,26 @@ export async function getUserAchievements(env: Env["Bindings"], userId: string, 
  *  it would otherwise lead straight into the non-curated catalogue. A user's own
  *  view (publicView = false) keeps drafts and everything else, and says what to fix in each published quiz and which type
  *  would suit it better. */
-const PUBLIC_QUIZ_FILTER = `q.status = 'PUBLISHED' AND (q.ads_eligible = 1 OR q.author_id != '${SEED_AUTHOR_ID}')`;
+const PUBLIC_QUIZ_FILTER = `q.status = 'PUBLISHED' AND q.audience IS NULL AND (q.ads_eligible = 1 OR q.author_id != '${SEED_AUTHOR_ID}')`;
 
 export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string, limit: number, publicView: boolean) {
   const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
   const { results } = await getDb(env)
     .prepare(
-      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", q.ads_eligible, CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
+      `SELECT q.id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.status, q.likes_count, q.attempts_count, q.tags, q.created_at${publicView ? "" : ", q.ads_eligible, q.audience, (SELECT count(*) FROM friend_plays f WHERE f.quiz_id = q.id) AS friends, CASE q.status WHEN 'PUBLISHED' THEN q.content END AS content"}
        FROM quizzes q WHERE q.author_id = ? ${visibility} ORDER BY q.created_at DESC LIMIT ?`
     )
     .bind(userId, limit)
-    .all<{ title: string; type: QuizType; status: string; tags: string; content?: string | null }>();
+    .all<{ title: string; type: QuizType; status: string; tags: string; audience?: string | null; content?: string | null }>();
   const quizzes = results.map((quiz) => ({ ...quiz, tags: parseJson<string[]>(quiz.tags, []) }));
   if (publicView) return quizzes;
 
   return quizzes.map(({ content: stored, ...quiz }) => {
+    if (quiz.audience) return { ...quiz, problems: [], suggests: null };
     const content = parseJson<StoredQuizContent>(stored, {});
     // The author cannot fix a question that the editor does not open.
     const problems = hasPointOptions(quiz.type, content) ? [] : publishProblems({ ...quiz, content });
-    return { ...quiz, problems: problems.map(({ message }) => message), suggests: suggestedType({ ...quiz, content }) };
+    return { ...quiz, problems: problems.map(({ message }) => message), suggests: suggestedType({ ...quiz, content }, friendsOn(env)) };
   });
 }
 

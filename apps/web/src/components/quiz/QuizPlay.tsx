@@ -1,31 +1,18 @@
 import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
 import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
+import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
-import { coverPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
-import { outcomePictures, type Option, type QuizPayload } from "./play/quiz-content";
+import { bareStage, Place } from "./play/Place";
+import { outcomePictures, type Answers, type Option, type QuizPayload } from "./play/quiz-content";
 import { useQuizPlay } from "./play/use-quiz-play";
 import { useReveal } from "./play/use-reveal";
 import QuizResultScreen from "./QuizResultScreen";
 
 const LETTERS = "ABCDEFGH";
-
-/** The place the quiz happens in, in three depths: the cover, the light of the quiz over it and, nearer than everything,
- *  specks out of focus. `at` and `up` say where the camera looks and `lit` how bright it is, from 0 to 1. The picture
- *  gives way to the words, which are what people wait for. */
-export function Place({ cover, at, up, lit = 0.6 }: { cover: string | null | undefined; at: number; up: number; lit?: number }) {
-  return (
-    <div className="scene" style={{ "--at": at, "--up": up, "--lit": lit } as CSSProperties} aria-hidden="true">
-      {cover && <img src={coverPicture(cover, 1280)} alt="" fetchPriority="low" />}
-      <div className="scene-light" />
-      <div className="scene-dust" />
-      <div className="scene-near" />
-    </div>
-  );
-}
 
 function Choice({ option, asked, index, picked, fresh, onPick }: { option: Option; asked: string; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
   return (
@@ -45,13 +32,22 @@ export interface PlayProps {
   onLeave?: () => void;
 }
 
-export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
-  const play = useQuizPlay(quiz, Boolean(onLeave));
+/** A quiz whose answers go somewhere else: nothing is saved as a play of the site, and the end is another screen. */
+export interface SentAnswers {
+  /** Where "Sair do quiz" goes. */
+  exit: string;
+  send: (answers: Answers) => void;
+  sending: boolean;
+  error: string;
+}
+
+export default function QuizPlay({ quiz, currentUserId, onLeave, sent }: PlayProps & { sent?: SentAnswers }) {
+  const play = useQuizPlay(quiz, Boolean(onLeave || sent));
   const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
   const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
   const pictured = questions.some(({ options }) => options.some(({ imageUrl }) => imageUrl));
   const stage = useRef<HTMLDivElement>(null);
-  const quizUrl = `/quiz/${quiz.slug}`;
+  const quizUrl = sent?.exit ?? `/quiz/${quiz.slug}`;
   const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
   const light = useReveal(revealing, pictures.length, winner, play.endReveal);
 
@@ -102,7 +98,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
 
   return (
     <>
-      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
+      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} {...bareStage(placeOf(quiz) ?? pictures[0], questions.map(({ title }) => title))} onPointerMove={look}>
         <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={lit} />
         <div className="stage-shade" />
         {/* The light passes over the scene from the side of the answer. */}
@@ -160,11 +156,12 @@ export default function QuizPlay({ quiz, currentUserId, onLeave }: PlayProps) {
                 {question.options.map((option, i) => <kbd key={option.id}>{LETTERS[i] ?? i + 1}</kbd>)} respondem pelo teclado
               </p>
               {isLast ? (
-                <button type="button" onClick={play.finish} disabled={!picked} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">Ver resultado</button>
+                <button type="button" onClick={sent ? () => sent.send(play.answers) : play.finish} disabled={!picked || sent?.sending} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">{sent?.sending ? "Enviando…" : "Ver resultado"}</button>
               ) : picked && !leaving ? (
                 <button type="button" onClick={play.next} className="act -mr-1 text-white">Próxima<Icon name="next" /></button>
               ) : <span />}
             </div>
+            {sent && <div className="lg:col-span-2"><FormError>{sent.error}</FormError></div>}
           </section>
         )}
       </div>

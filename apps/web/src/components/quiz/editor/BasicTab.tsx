@@ -2,10 +2,16 @@ import { useRef } from "react";
 import { Field, TextField } from "@/components/ui/Form";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { SCENES } from "@/lib/scenes";
+import type { BetterType } from "@funsona/shared";
 import { TYPE_ASKS } from "@/lib/quiz-look";
 import type { QuizPayload } from "../play/quiz-content";
 import Poster from "../Poster";
 import { fieldId, type TabProps } from "./parts";
+
+const SUGGESTIONS: Record<BetterType, { ask: string; why: string; yes: string }> = {
+  DUEL: { ask: "É uma enquete?", why: "Na enquete não existe resposta certa, e quem vota vê a porcentagem de cada opção.", yes: "Usar a enquete" },
+  FRIENDS: { ask: "É um quiz sobre você?", why: "No modo dos amigos, cada um joga com um apelido, e você vê quem acertou o quê. As perguntas que você já escreveu vão junto.", yes: "Usar o modo dos amigos" },
+};
 
 interface BasicTabProps extends TabProps {
   uploading: boolean;
@@ -13,8 +19,8 @@ interface BasicTabProps extends TabProps {
   content: QuizPayload["content"];
   /** Null when the questions cannot be edited here, and the type goes with them. */
   onChangeType: (() => void) | null;
-  /** The title looks like the one of a poll, and the quiz is something else. Null when it does not, or when the author said no. */
-  suggestion: { accept: () => void; ignore: () => void } | null;
+  /** What the title makes the quiz look like, when it is something else. Null when it does not, or when the author said no. */
+  suggestion: { type: BetterType; accept: () => void; ignore: () => void } | null;
   /** The quiz is on the site already. One from before the question about somebody else's work has no answer to it. */
   published: boolean;
 }
@@ -44,11 +50,11 @@ export default function BasicTab({ draft, change, onUploading, uploading, conten
             {suggestion && (
               <div className="note mt-3 !grid !gap-3 !p-4">
                 <div>
-                  <p className="title text-[1.7rem]">É uma enquete?</p>
-                  <p>Na enquete não existe resposta certa, e quem vota vê a porcentagem de cada opção.</p>
+                  <p className="title text-[1.7rem]">{SUGGESTIONS[suggestion.type].ask}</p>
+                  <p>{SUGGESTIONS[suggestion.type].why}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => leave(suggestion.accept)} className="btn btn-play">Usar a enquete</button>
+                  <button type="button" onClick={() => leave(suggestion.accept)} className="btn btn-play">{SUGGESTIONS[suggestion.type].yes}</button>
                   <button type="button" onClick={() => leave(suggestion.ignore)} className="btn btn-quiet !bg-[var(--box)]">Continuar assim</button>
                 </div>
               </div>

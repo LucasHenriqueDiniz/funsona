@@ -25,6 +25,9 @@ export const SCENES = {
   table: cover("que-arma-voce-tem-descubra-sua-arma-interior", "b93299dbce"),
 } as const;
 
+/** Where the quizzes for friends happen. */
+export const FRIENDS_PLACE = SCENES.village;
+
 const GUIDE_SCENES: Record<string, string> = {
   "como-funciona-a-pontuacao-dos-quizzes": SCENES.table,
   "as-contas-por-tras-de-um-resultado": SCENES.castle,

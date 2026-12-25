@@ -57,6 +57,9 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 - **Newer quiz types**: `quizzes.type` has a `CHECK` with two values, and SQLite changes a `CHECK` only by making the table
   again. A newer type is in `quizzes.game`, with the old type that counts points like it in `type`. `readQuiz()` in
   `apps/api/src/db/client.ts` puts them together, so everything above the database sees one `type`.
+- **Quizzes for friends** (`apps/api/src/routes/friends.ts`): rows of `quizzes` with `audience = 'friends'` and a random code as the
+  slug. What serves everybody asks for `audience IS NULL`, so a new query over `quizzes` needs that too. The answers are in
+  `friend_plays`, with a nickname and a hash of a random code that the browser keeps. The daily cron deletes them after 90 days.
 - **Counts of a quiz** (`quiz_counts`): where plays stop, what they get and what they choose, with nobody's name.
 - **Write limits**: `writeLimit()` in `apps/api/src/lib/write-limit.ts` caps plays, images, quizzes, comments, reports and likes, by profile, or by connection for a visitor. Past the cap the route answers 429 with `Retry-After` and a message the screen can show. The counts are in D1 (`write_limits`) because the Workers rate limit binding has no hour or day window and counts per location. If the count fails, the write goes through.
 - **Secrets**: `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` never reach the browser. They are Worker secrets (`wrangler secret put`, `.dev.vars` locally), read through `secret()` in `apps/api/src/lib/env.ts`, which strips the BOM Cloudflare prepends.

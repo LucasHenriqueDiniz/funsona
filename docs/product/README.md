@@ -32,6 +32,15 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown
   by the editor and enforced by the API. A draft may be incomplete
 
+### A quiz for friends
+- "Quanto meus amigos me conhecem": a person answers at least five questions about themselves and sends a link. Friends guess with
+  a nickname and nothing else, with no account, and the author sees who got what right
+- It opens only by its link (`/amigos/<code>`): out of Google, the lists, the sitemap, the public profile and Google Analytics
+- Who has the link sees nicknames and scores. Only the author sees the right answers and what each friend said
+- The author deletes one answer, all of them or the whole quiz, and a friend deletes their own on the browser they played on.
+  Each answer goes after 90 days
+- `FRIENDS_MODE` in `apps/api/wrangler.toml` turns it off. Turned off, nothing opens, and the author still deletes from the profile
+
 ### Discovery
 - Homepage with trending
 - Explore by tag/category

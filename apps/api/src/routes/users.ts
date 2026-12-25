@@ -63,7 +63,7 @@ usersApp.get("/me/stats", authMiddleware, requireAuth, async (c) => {
     getProfileById(c.env, userId),
     getStreak(c.env, userId),
     db.prepare("SELECT count(*) as n FROM quiz_results WHERE user_id = ?").bind(userId).first<{ n: number }>(),
-    db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ?").bind(userId).first<{ n: number }>(),
+    db.prepare("SELECT count(*) as n FROM quizzes WHERE author_id = ? AND audience IS NULL").bind(userId).first<{ n: number }>(),
   ]);
 
   if (!profile) {

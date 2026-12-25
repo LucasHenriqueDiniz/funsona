@@ -1773,6 +1773,28 @@ button.slot-letter:hover,
   .stage-controls {
     grid-column: 1 / -1;
   }
+  /* Without a picture, the question and the answers take the middle of the screen. The buttons stay at its foot, where
+     they were in the question before. */
+  .stage[data-bare] .cast-room {
+    display: none;
+  }
+  .stage[data-bare] .stage-talk {
+    flex: 1;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+  }
+  .stage[data-bare="short"] .question {
+    padding: 3.25rem 2.5rem 2.5rem;
+  }
+  .stage[data-bare="short"] .question-text {
+    font-size: clamp(3rem, min(6vw, 11svh), 6.5rem);
+    line-height: 0.92;
+  }
+  .stage[data-bare] .choice:not(.choice-picture),
+  .stage[data-bare] .choice:not(.choice-picture) .vote-words {
+    min-height: clamp(3.75rem, 9svh, 5.25rem);
+    font-size: 1.35rem;
+  }
 }
 
 /* ── Result ─────────────────────────────────────────────────────────────── */
@@ -1796,6 +1818,7 @@ button.slot-letter:hover,
   display: grid;
   place-content: center;
   background: var(--box);
+  justify-items: center;
 }
 .result-stage h1 {
   font-size: clamp(3.4rem, min(19vw, 13svh), 6rem);

@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 describe("the type that a title asks for", () => {
   test.each(["Enquete da sala", "Votação do mascote", "O que vocês preferem?", "Praia ou serra?", "Café da manhã ou jantar?", "Pizza ou hambúrguer??", "As músicas mais votadas"])("a poll: %s", (title) => {
-    expect(typeByTitle(title)).toBe("DUEL");
+    expect(typeByTitle(title, true)).toBe("DUEL");
   });
   test.each([
     "Quem você seria em Game of Thrones?",
@@ -13,15 +13,14 @@ describe("the type that a title asks for", () => {
     "Mito ou verdade?",
     "Quanto você sabe de capitais?",
     "Sol ou lua",
-    "Quem me conhece melhor?",
   ])("not a poll: %s", (title) => {
-    expect(typeByTitle(title)).toBeNull();
+    expect(typeByTitle(title, true)).toBeNull();
   });
 });
 
 describe("a quiz that should have been a poll", () => {
   const options = (n: number, right = -1) => Array.from({ length: n }, (_, i) => ({ id: `o${i}`, text: `Opção ${i}`, is_correct: i === right }));
-  const of = (type: "TRIVIA" | "PERSONALITY" | "TIER", content: object, title = "Natal") => suggestedType({ type, title, content });
+  const of = (type: "TRIVIA" | "PERSONALITY" | "TIER", content: object, title = "Natal") => suggestedType({ type, title, content }, true);
 
   test("has nothing marked as right, or says it in the title", () => {
     const question = { id: "q1", text: "O que não pode faltar?" };
