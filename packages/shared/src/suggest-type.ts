@@ -8,7 +8,7 @@ const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g
 
 const POLL_WORDS = /\b(enquete|votacao|preferem|voces escolhem|mais votad[oa]s?)\b/;
 /** "Praia ou serra?": two short sides and nothing else. */
-const TWO_SIDES = /^[^\s?]+( [^\s?]+)? ou [^\s?]+( [^\s?]+)? ?\?+$/;
+const TWO_SIDES = /^[^\s?]+( [^\s?]+){0,2} ou [^\s?]+( [^\s?]+){0,2} ?\?+$/;
 /** "Verdadeiro ou falso?" has a right answer, and "Você é herói ou vilão?" is about who the person is. */
 const NOT_SIDES = /^(voce|vc|sou|eu|qual|quem|verdadeiro|falso|verdade|mentira|fato|mito|real|certo|errado)\b/;
 
