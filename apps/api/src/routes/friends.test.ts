@@ -200,7 +200,8 @@ describe("the author", () => {
 describe("what protects it", () => {
   test("a report goes to moderation, which takes it down, and the author can still delete it", async () => {
     const code = await create();
-    await play(code, "Bia");
+    const browser = crypto.randomUUID();
+    const { id } = await data<Played>(await play(code, "Bia", answers(), browser));
     expect((await call("POST", `/${code}/report`, { reason: "offense", took_ms: 5000 })).status).toBe(201);
     const admin = await api.createUser();
     await api.env.DB.prepare("UPDATE profiles SET is_admin = 1 WHERE id = ?").bind(admin.id).run();
@@ -212,6 +213,7 @@ describe("what protects it", () => {
     expect(hidden.status).toBe(200);
     expect((await call("GET", `/${code}`, undefined, ana)).status).toBe(404);
     expect((await play(code, "Caio")).status).toBe(404);
+    expect((await call("DELETE", `/${code}/plays/${id}`, { browser })).status).toBe(200);
     expect((await call("DELETE", `/${code}`, undefined, ana)).status).toBe(200);
     expect(await api.env.DB.prepare("SELECT count(*) AS n FROM quizzes").first("n")).toBe(0);
   });

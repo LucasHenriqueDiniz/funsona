@@ -49,7 +49,7 @@ export default function FriendsPanel({ quiz, url, fresh }: { quiz: FriendsPage; 
       {(fresh || plays.length === 0) && (
         <ul className="friends-facts">
           <li><Icon name="lock" /><span>Só abre pelo link. Fica fora do Google, do Explorar e do seu perfil público. Quem recebe o link pode passar adiante.</span></li>
-          <li><Icon name="user" /><span>Seus amigos jogam só com um apelido, sem conta. Eles sabem antes que você vai ver as respostas.</span></li>
+          <li><Icon name="user" /><span>Seus amigos veem o seu nome do perfil, {quiz.author}, e jogam só com um apelido, sem conta. Eles sabem antes que você vai ver as respostas.</span></li>
           <li><Icon name="trash" /><span>Cada resposta some sozinha depois de {FRIENDS.days} dias. Você também pode apagar quando quiser.</span></li>
         </ul>
       )}
@@ -114,7 +114,7 @@ export default function FriendsPanel({ quiz, url, fresh }: { quiz: FriendsPage; 
         <div className="mt-3 empty:hidden"><FormError>{error}</FormError></div>
         <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2">
           {plays.length > 0 && <Sure label="Apagar todas as respostas" question="Apagar os apelidos e as respostas de todos? O quiz continua. Não dá para desfazer." yes="Apagar todas" onYes={() => forget("", [])}><Icon name="trash" />Apagar todas as respostas</Sure>}
-          <DeleteQuizButton title={title} friends={code} label="Apagar o quiz e tudo" next="/profile/me" />
+          <span className="-ml-3"><DeleteQuizButton title={title} friends={code} label="Apagar o quiz e tudo" next="/profile/me" /></span>
         </div>
         <p className="field-hint">Cabem {FRIENDS.plays} respostas por quiz.</p>
       </section>

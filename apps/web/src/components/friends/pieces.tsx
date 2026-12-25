@@ -1,12 +1,11 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { FriendScore } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
 import { hueOfName } from "@/lib/friends";
 import { whatsappLink } from "@/lib/share-result";
-import { SCENES } from "@/lib/scenes";
+import { FRIENDS_PLACE } from "@/lib/scenes";
 import type { QuizPayload } from "../quiz/play/quiz-content";
-
-export const FRIENDS_PLACE = SCENES.room;
 
 /** The questions as the play screen reads them. */
 export const asPayload = ({ code, title, questions }: { code: string; title: string; questions: { id: string; text: string; options: { id: string; text: string }[] }[] }): QuizPayload => ({
@@ -69,7 +68,13 @@ export function SendLink({ url, message, plain = false }: { url: string; message
 export function Sure({ label, question, yes, onYes, children }: { label: string; question: string; yes: string; onYes: () => Promise<string | null>; children: ReactNode }) {
   const [state, setState] = useState<"no" | "asking" | "busy">("no");
   const [error, setError] = useState("");
-  if (state === "no") return <button type="button" onClick={() => setState("asking")} aria-label={label} className="act -ml-3">{children}</button>;
+  const button = useRef<HTMLButtonElement>(null);
+  function keep() {
+    setError("");
+    flushSync(() => setState("no"));
+    button.current?.focus();
+  }
+  if (state === "no") return <button ref={button} type="button" onClick={() => setState("asking")} aria-label={label} className="act -ml-3">{children}</button>;
   return (
     <div role="group" aria-label={label} className="grid gap-3">
       <p role="status" className="font-semibold leading-snug">{error || question}</p>
@@ -89,7 +94,7 @@ export function Sure({ label, question, yes, onYes, children }: { label: string;
         >
           {state === "busy" ? "Apagando…" : yes}
         </button>
-        <button type="button" disabled={state === "busy"} onClick={() => { setError(""); setState("no"); }} className="btn btn-quiet">Manter</button>
+        <button type="button" disabled={state === "busy"} onClick={keep} className="btn btn-quiet">Manter</button>
       </div>
     </div>
   );

@@ -115,7 +115,8 @@ export async function moderationQueue(env: Bindings, limit: number, reader: "adm
     ...item,
     hidden: Boolean(hidden),
     catalogue: Boolean(catalogue),
-    quiz: slug && title ? { slug, title, friends: Boolean(friends) } : null,
+    // The address of a quiz for friends is a secret, and the questions are what an agent decides on.
+    quiz: slug && title && !(friends && reader === "agent") ? { slug, title, friends: Boolean(friends) } : null,
     down: !hidden || reader === "agent" ? null : decision ? JSON.parse(decision) as QueueItem["down"] : { by: null, agent: null, note: null, reasons: [], at: changed_at },
     reports: (JSON.parse(reports) as (Omit<QueueItem["reports"][number], "signed_in"> & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
   }));
