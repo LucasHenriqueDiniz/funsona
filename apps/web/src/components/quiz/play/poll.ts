@@ -6,16 +6,13 @@ export const voters = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "
 /** The name of a question that has no text of its own: "Praia ou Serra?". */
 export const askOf = ({ title, options }: Question) => title || `${options.map(({ label }) => label).join(" ou ")}?`;
 
-/** Whole percentages that add up to 100: what is left over goes to who lost most in the rounding. */
+/** Whole percentages. The same votes always give the same number, so with three options or more they may add up to 99 or 101. Nobody
+ *  who has a vote shows 0%, and nobody shows 100% while there is another vote. */
 export function percentages(votes: number[]): number[] {
   const total = votes.reduce((sum, n) => sum + n, 0);
-  if (total === 0) return votes.map(() => 0);
-  const exact = votes.map((n) => (n / total) * 100);
-  const shares = exact.map(Math.floor);
-  const missing = 100 - shares.reduce((sum, n) => sum + n, 0);
-  const next = exact.map((n, i) => ({ i, lost: n - shares[i] })).sort((a, b) => b.lost - a.lost);
-  for (const { i } of next.slice(0, missing)) shares[i]++;
-  return shares;
+  const share = (n: number) => (n === 0 ? 0 : n === total ? 100 : Math.min(99, Math.max(1, Math.round((n / total) * 100))));
+  if (votes.length === 2 && total > 0) return [share(votes[0]), 100 - share(votes[0])];
+  return votes.map(share);
 }
 
 /** A question of a poll and its votes. */
@@ -66,5 +63,5 @@ export function pollResult(title: string, all: Voted[]): PollResult {
   if (all.length > 1) return { ...result, lead: `Você foi com a maioria em ${withMost} de ${compared.length}.` };
   const [{ question, mine, count }] = compared;
   const share = count!.shares[mine!];
-  return { ...result, lead: `Você escolheu ${question.options.find(({ id }) => id === mine)!.label}, como ${share === 100 ? "todo mundo até agora" : `${share}% das pessoas`}.` };
+  return { ...result, lead: `Você escolheu ${question.options.find(({ id }) => id === mine)!.label}, como ${count!.votes[mine!] === count!.total ? "todo mundo até agora" : `${share}% das pessoas`}.` };
 }

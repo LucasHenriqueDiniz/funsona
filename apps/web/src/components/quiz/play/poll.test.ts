@@ -7,13 +7,15 @@ const trip = question("viagem", "Praia", "Serra", "Cidade");
 const food = question("comida", "Pizza", "Sushi");
 
 test.each([
-  [[1, 1, 1], [34, 33, 33]],
-  [[1, 1, 1, 1, 1, 1], [17, 17, 17, 17, 16, 16]],
+  [[1, 1, 1], [33, 33, 33]],
+  [[1, 1, 1, 1, 1, 1], [17, 17, 17, 17, 17, 17]],
   [[2, 1], [67, 33]],
-  [[199, 1], [100, 0]],
+  [[1, 7], [13, 87]],
+  [[199, 1], [99, 1]],
+  [[1, 299, 0], [1, 99, 0]],
   [[5, 0], [100, 0]],
   [[0, 0], [0, 0]],
-])("the shares of %j add up to 100", (votes, shares) => {
+])("the shares of %j", (votes, shares) => {
   expect(percentages(votes)).toEqual(shares);
 });
 
