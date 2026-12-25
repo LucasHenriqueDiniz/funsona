@@ -485,12 +485,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
 
   if (!userId) {
     const { first, arrived } = playId ? await visitorPlay(c.env, playId, now) : { first: true, arrived: now };
-    if (first) {
-      await incrementQuizAttempts(c.env, quizId);
-      await count();
-    }
     if (arrived < ended) ended = arrived;
-    const daily = await extra("daily", () => challengeDay(c.env, quizId, ended));
+    // Together: the database is far from who plays, and one after the other the person waits for each trip.
+    const [daily] = await Promise.all([extra("daily", () => challengeDay(c.env, quizId, ended)), first && incrementQuizAttempts(c.env, quizId), first && count()]);
     // Nothing of a visitor is kept. The ticket makes the play theirs if they sign up, and the place is the one it would take today.
     const before = (days && (await readVisitorDays(c.env, days))) || { streak: NO_STREAK, daily: null };
     const doubled = Boolean(daily) && before.daily !== daily;
@@ -507,9 +504,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
 
   const challenge = await extra("daily", () => challengeDay(c.env, quizId, ended));
   const { streak, grew, daily, doubled, repeated, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: challenge, ended, playId });
-  if (!repeated) await count();
   const day: PlayedDay = { today, streak, grew, daily: daily ? { day: daily, doubled } : null };
-  return c.json({ success: true, data: { ...saved, day, climb: await climbOf(c.env, userId, [saved]), pieces: await piecesAfter(c.env, userId) } }, 201);
+  const [climb, pieces] = await Promise.all([climbOf(c.env, userId, [saved]), piecesAfter(c.env, userId), !repeated && count()]);
+  return c.json({ success: true, data: { ...saved, day, climb, pieces } }, 201);
 });
 
 // The plays from before the account, by the tickets that the browser kept, and the days in a row. A quiz that the person has

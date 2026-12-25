@@ -795,7 +795,7 @@ type AchievementRow = { id: string; criteria_type: string; criteria_value: numbe
 
 /** How far a person is in everything that an achievement or a piece asks for. A quiz played twice is one quiz. */
 async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
-  const row = await getDb(env)
+  const counts = getDb(env)
     .prepare(
       `SELECT
          COALESCE((SELECT xp FROM profiles WHERE id = ?1), 0) AS xp,
@@ -805,14 +805,17 @@ async function countsOf(env: Env["Bindings"], userId: string): Promise<Counts> {
     )
     .bind(userId)
     .first<Omit<Counts, "streak">>();
-  return { ...row!, streak: streakOn(await readStreak(env, userId), dayInBrazil(new Date())).days };
+  const [row, streak] = await Promise.all([counts, readStreak(env, userId)]);
+  return { ...row!, streak: streakOn(streak, dayInBrazil(new Date())).days };
 }
 
 /** Opens every piece that the person has already played for, and says which ones opened just now. */
 export async function openPieces(env: Env["Bindings"], userId: string): Promise<OpenedPieces> {
   const db = getDb(env);
-  const counts = await countsOf(env, userId);
-  const { results } = await db.prepare("SELECT piece FROM opened_pieces WHERE user_id = ?").bind(userId).all<{ piece: string }>();
+  const [counts, { results }] = await Promise.all([
+    countsOf(env, userId),
+    db.prepare("SELECT piece FROM opened_pieces WHERE user_id = ?").bind(userId).all<{ piece: string }>(),
+  ]);
   const before = results.map(({ piece }) => piece);
   const due = piecesFor(counts).map(pieceKey).filter((piece) => !before.includes(piece));
   // Two answers at the same time: only the one that wrote the row says that it opened.
@@ -823,10 +826,11 @@ export async function openPieces(env: Env["Bindings"], userId: string): Promise<
 /** Gives the person every achievement that they are due and do not have. */
 export async function checkUserAchievements(env: Env["Bindings"], userId: string): Promise<void> {
   const db = getDb(env);
-  const counts: Record<string, number> = await countsOf(env, userId);
-
-  const { results: achievements } = await db.prepare("SELECT id, criteria_type, criteria_value, xp_reward FROM achievements").all<AchievementRow>();
-  const { results: earned } = await db.prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string }>();
+  const [counts, { results: achievements }, { results: earned }]: [Record<string, number>, D1Result<AchievementRow>, D1Result<{ achievement_id: string }>] = await Promise.all([
+    countsOf(env, userId),
+    db.prepare("SELECT id, criteria_type, criteria_value, xp_reward FROM achievements").all<AchievementRow>(),
+    db.prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?").bind(userId).all<{ achievement_id: string }>(),
+  ]);
   const earnedIds = new Set(earned.map((e) => e.achievement_id));
   let gotXp = false;
 
