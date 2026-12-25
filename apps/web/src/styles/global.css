@@ -1834,6 +1834,10 @@ button.slot-letter:hover,
   color: var(--tint-ink);
   font-weight: 750;
 }
+/* One that takes the person to its part of the page, and the ones beside it. */
+p:has(> a.result-name) > .result-name {
+  min-height: 2.75rem;
+}
 .pull {
   position: relative;
   display: grid;

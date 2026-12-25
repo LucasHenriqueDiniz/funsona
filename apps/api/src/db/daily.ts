@@ -10,6 +10,12 @@ const OPEN = `${LISTED} AND audience IS NULL`;
  *  the challenge down in the middle of the day, or one person could change it for everybody. */
 const MAY_BE = `${OPEN} AND game IS NOT 'DUEL' AND NOT EXISTS (SELECT 1 FROM content_reports r WHERE r.target_type = 'quiz' AND r.target_id = quizzes.id AND r.resolved_at IS NULL)`;
 
+/** A quiz about what the person lives with somebody ("Devo terminar meu namoro?") is not a game to open the day with, nor a result to
+ *  send to friends. One about loving a character is. */
+const ABOUT_LOVE = /"(love|amor|romance|crush|relationship|relacionamento)"/i;
+const IN_A_STORY = /"(movies?|filmes?|tv|series|anime|games?|jogos)"/i;
+const isIntimate = (tags: string | null) => ABOUT_LOVE.test(tags ?? "") && !IN_A_STORY.test(tags ?? "");
+
 /** The same order for everybody who asks at the same time, and another one each day. */
 const lot = (text: string) => [...text].reduce((hash, letter) => Math.imul(hash ^ letter.charCodeAt(0), 16777619) >>> 0, 2166136261);
 
@@ -20,9 +26,10 @@ export async function dailyQuizId(env: Env["Bindings"], today: string): Promise<
   if (kept) return kept.id;
 
   const { results } = await db
-    .prepare(`SELECT id, (SELECT MAX(day) FROM daily_quizzes d WHERE d.quiz_id = quizzes.id) AS last FROM quizzes WHERE ${MAY_BE}`)
-    .all<{ id: string; last: string | null }>();
+    .prepare(`SELECT id, tags, (SELECT MAX(day) FROM daily_quizzes d WHERE d.quiz_id = quizzes.id) AS last FROM quizzes WHERE ${MAY_BE}`)
+    .all<{ id: string; tags: string | null; last: string | null }>();
   const [chosen] = results
+    .filter(({ tags }) => !isIntimate(tags))
     .map(({ id, last }) => ({ id, last: last ?? "", lot: lot(today + id) }))
     .sort((a, b) => a.last.localeCompare(b.last) || a.lot - b.lot);
   if (!chosen) return null;

@@ -52,8 +52,8 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Daily streak: a day with any play counts. A shield holds one missed day in each week, from Monday, and nothing on the site speaks
   of a missed day as a fault. Without an account the streak stays in the browser, signed by the API, and joins the account later
 - Challenge of the day (`/desafio`): one quiz for everybody, until midnight in Brasília, with twice the XP on its first play of the
-  day. A rule picks it (`apps/api/src/db/daily.ts`): of the listed quizzes that are not polls and have no open report, the one that has
-  waited the longest. It sends no notification and no email, and none of it is Premium
+  day. A rule picks it (`apps/api/src/db/daily.ts`): of the listed quizzes that are not polls, have no open report and are not about
+  the love life of who plays, the one that has waited the longest. It sends no notification and no email, and none of it is Premium
 - Weekly, monthly and all-time leaderboard, beside the lists of quizzes. A play with no account counts if the person signs up
   on the same browser in the next 7 days
 - Banner, frame, name and comment styles: some from the start, some with an achievement, some Premium

@@ -77,6 +77,17 @@ describe("the quiz of the day", () => {
     }
   });
 
+  test("is not about the love life of who plays, and may be about loving a character", async () => {
+    const [own, story] = [await listed(), await listed()];
+    const tag = (id: string, tags: string[]) => api.env.DB.prepare("UPDATE quizzes SET tags = ? WHERE id = ?").bind(JSON.stringify(tags), id).run();
+    await tag(own.id, ["personality", "love"]);
+    await tag(story.id, ["personality", "movies", "love"]);
+    for (const day of [21, 22, 23]) {
+      at(`2026-12-${day}T12:00`);
+      expect((await today()).quiz.id).toBe(story.id);
+    }
+  });
+
   test("a report does not take it down, and leaving the site does", async () => {
     await Promise.all([listed(), listed()]);
     const { quiz } = await today();

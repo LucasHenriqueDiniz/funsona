@@ -105,7 +105,7 @@ const faqs = [
       </article>
     ))}
 
-    <div class="absolute inset-x-0 top-[4.75rem] z-10 px-4 sm:px-6 lg:top-24 lg:px-10">
+    <div class="absolute inset-x-0 top-[4.75rem] z-10 px-4 sm:px-6 lg:top-24 lg:flex lg:items-start lg:justify-between lg:px-10">
       <h1 class="max-w-[22rem] font-sans text-xl font-bold leading-tight lg:max-w-none lg:text-2xl" style="font-family:var(--font-sans)">Quizzes para jogar, criar e compartilhar.</h1>
       <DailyPill client:only="react" />
     </div>
@@ -127,7 +127,7 @@ const faqs = [
   {/* The challenge changes every day, and with it the HTML would change the links and the words of this page for Google. It is drawn in
       the browser, and what the page sends is only its place. */}
   <div class="daily-place px-3 pt-3 sm:px-6 lg:px-10 lg:pt-8">
-    <DailyCard look={DAILY_LOOK} client:only="react"><div slot="fallback" class="bone daily-place-bone"></div></DailyCard>
+    <DailyCard look={DAILY_LOOK} client:only="react"><div slot="fallback" class={`daily-room daily-room-${DAILY_LOOK} bone !rounded-[1.75rem]`}></div></DailyCard>
   </div>
 
   <section class="grid items-end gap-x-12 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-16">
@@ -238,17 +238,6 @@ const faqs = [
 </Layout>
 
 <style>
-  /* The size of the card, from styles/daily.css, so that nothing under it moves when it comes. */
-  .daily-place-bone {
-    height: 42rem;
-    border-radius: 1.75rem;
-  }
-  @media (width >= 64rem) {
-    .daily-place-bone {
-      height: 34rem;
-    }
-  }
-
   .stage-slide {
     position: absolute;
     inset: 0;
