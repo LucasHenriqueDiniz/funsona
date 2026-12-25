@@ -1,4 +1,4 @@
-import { calculateLevel, dayInBrazil, rankingStart, SEED_AUTHOR_ID, type Outfit, type PlayerLook } from "@funsona/shared";
+import { calculateLevel, dayInBrazil, daysBefore, rankingStart, SEED_AUTHOR_ID, type Outfit, type PlayerLook } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { getDb, openPieces } from "../db/client.js";
 import { CONVERSATION, EXAMPLE_CONTENT, MESSAGE, REPORTS } from "./words.js";
@@ -17,6 +17,8 @@ const PERSONAS = [
   { id: "entrou", handle: "pessoa_exemplo", display_name: "Pessoa de Exemplo", bio: "Perfil inventado para ver as telas. Gosto de quiz de anime e erro todas de futebol.", is_admin: 1, week: 46, before: 214, plays: 11 },
   { id: "premium", handle: "pessoa_premium", display_name: "Pessoa Premium", bio: "Perfil inventado, com tudo do Premium.", is_admin: 0, week: 335, before: 645, plays: 14, outfit: { banner: "constelacao", frame: "orbita", name: "ouro", comment: "vidro" } },
   { id: "recusado", handle: "pessoa_recusada", display_name: "Pessoa com Cartão Recusado", bio: null, is_admin: 0, week: 0, before: 120, plays: 4, outfit: { banner: "aurora", frame: "coroa", name: "ouro", comment: "vidro" } },
+  { id: "escudo", handle: "pessoa_do_escudo", display_name: "Pessoa do Escudo", bio: null, is_admin: 0, week: 60, before: 180, plays: 9 },
+  { id: "voltou", handle: "pessoa_que_voltou", display_name: "Pessoa que Voltou", bio: null, is_admin: 0, week: 0, before: 260, plays: 12 },
   { id: "nova", handle: "conta_nova", display_name: "Conta Nova", bio: null, is_admin: 0, week: 0, before: 0, plays: 0 },
 ];
 const ARRIVED = { id: "veio", clerk_user_id: "veio", handle: "recem_chegada", display_name: "Recém-chegada" };
@@ -110,7 +112,7 @@ export async function seed(env: Bindings, now: Date) {
     ...earned("premium", [["first_quiz", 48], ["quizzes_10", 21], ["xp_100", 39], ["xp_500", 15], ["streak_3", 30], ["streak_7", 26], ["creator_first", 13]]),
     ...crowd.flatMap(({ id }) => earned(id, [["first_quiz", 30], ["xp_100", 20]])),
   ];
-  const yesterday = dayInBrazil(new Date(now.getTime() - DAY));
+  const today = dayInBrazil(now);
 
   await db.batch([
     db.prepare("PRAGMA defer_foreign_keys = on"),
@@ -123,7 +125,12 @@ export async function seed(env: Bindings, now: Date) {
     insert(db, "quizzes", quizzes),
     insert(db, "quiz_results", plays),
     db.prepare("INSERT INTO leaderboard (user_id, xp_all_time, updated_at) SELECT id, xp, updated_at FROM profiles WHERE xp > 0"),
-    insert(db, "user_streaks", [{ user_id: "entrou", current_streak: 4, longest_streak: 4, last_activity_date: yesterday }, { user_id: "premium", current_streak: 9, longest_streak: 12, last_activity_date: yesterday }]),
+    insert(db, "user_streaks", [
+      { user_id: "entrou", current_streak: 4, longest_streak: 4, last_activity_date: daysBefore(today, 1), run: "PPPP" },
+      { user_id: "premium", current_streak: 9, longest_streak: 12, last_activity_date: daysBefore(today, 1), run: "PPPPPPP" },
+      { user_id: "escudo", current_streak: 5, longest_streak: 8, last_activity_date: daysBefore(today, 2), run: "PPPPP" },
+      { user_id: "voltou", current_streak: 12, longest_streak: 12, last_activity_date: daysBefore(today, 8), run: "PPPPPPP" },
+    ]),
     insert(db, "user_achievements", achievements),
     insert(db, "quiz_counts", counts),
     insert(db, "quiz_comments", comments),

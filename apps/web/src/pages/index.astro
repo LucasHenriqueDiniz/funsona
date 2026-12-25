@@ -9,7 +9,7 @@ import Icon from "@/components/ui/Icon";
 import { RankingRail, RankingStrip } from "@/components/ranking/RankingGlance";
 import { apiFetch } from "@/lib/api";
 import { categoryIcon } from "@/lib/categories";
-import { DAILY_LOOK } from "@/lib/daily";
+import { lookIn } from "@/lib/demo";
 import { coverHue, coverPicture } from "@/lib/picture";
 import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 import { exploreCategories, quizMatchesCategory } from "@/lib/explore-categories";
@@ -127,7 +127,7 @@ const faqs = [
   {/* The challenge changes every day, and with it the HTML would change the links and the words of this page for Google. It is drawn in
       the browser, and what the page sends is only its place. */}
   <div class="daily-place px-3 pt-3 sm:px-6 lg:px-10 lg:pt-8">
-    <DailyCard look={DAILY_LOOK} client:only="react"><div slot="fallback" class="bone daily-place-bone"></div></DailyCard>
+    <DailyCard look={lookIn(Astro.request.headers.get("cookie"))} client:only="react"><div slot="fallback" class="bone daily-place-bone"></div></DailyCard>
   </div>
 
   <section class="grid items-end gap-x-12 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-16">

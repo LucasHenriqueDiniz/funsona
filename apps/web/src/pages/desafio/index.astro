@@ -5,7 +5,7 @@ import DailyCard from "@/components/daily/DailyCard";
 import Icon from "@/components/ui/Icon";
 import { apiFetchServer } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
-import { DAILY_LOOK } from "@/lib/daily";
+import { lookIn } from "@/lib/demo";
 import { hueOf, placeOf } from "@/lib/quiz-look";
 import { quizShareImage } from "@/lib/share-image";
 
@@ -26,7 +26,7 @@ const how = [
 
 {/* Another quiz every day at one address: nothing for a search engine to keep. */}
 <Layout title={`Desafio do dia: ${quiz.title}`} description="O mesmo quiz para todo mundo, até a meia-noite. Com XP em dobro." image={quizShareImage(placeOf(quiz))} noindex scene hue={hueOf(quiz)}>
-  <DailyCard look={DAILY_LOOK} page initial={challenge} client:load />
+  <DailyCard look={lookIn(Astro.request.headers.get("cookie"))} page initial={challenge} client:load />
   <section class="px-4 pb-20 pt-14 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20" aria-labelledby="como">
     <h2 id="como" class="title text-[clamp(3rem,8vw,5.5rem)]">Como funciona</h2>
     <ul class="daily-how mt-6">

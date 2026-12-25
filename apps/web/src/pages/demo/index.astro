@@ -7,6 +7,8 @@ import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
 // See lib/demo.ts. ?pessoa= chooses who the site thinks is looking, and ?ir= goes straight to a screen as that person.
 if (!DEMO_ON) return Astro.rewrite("/404");
 
+const face = Astro.url.searchParams.get("cara");
+if (face) Astro.cookies.set("cara", face === "folhinha" ? "folhinha" : "luzes", { path: "/", sameSite: "lax" });
 const chosen = Astro.url.searchParams.get("pessoa");
 if (chosen && chosen in PEOPLE) {
   const to = Astro.url.searchParams.get("ir") ?? "";
@@ -20,6 +22,13 @@ if (chosen && chosen in PEOPLE) {
 const now = personIn(Astro.request.headers.get("cookie"));
 
 const QUIZ = "/quiz/qual-personagem-overwatch-e-voce";
+const DAILY: [string, Person, string, string][] = [
+  ["Página inicial", "entrou", "/", "Quatro dias seguidos, e falta jogar hoje."],
+  ["O desafio", "entrou", "/desafio", "Jogue até o fim para ver a sequência crescer."],
+  ["Quem passou um dia sem jogar", "escudo", "/desafio", "O escudo segurou ontem."],
+  ["Quem ficou uma semana fora", "voltou", "/desafio", "Uma sequência nova, com o recorde guardado."],
+  ["Sem conta", "fora", "/desafio", "A sequência fica no aparelho."],
+];
 const screens: [string, Person, [string, string, string][]][] = [
   ["Novo: obra de outra pessoa", "entrou", [
     ["Pedido de remoção", "/rights", "Para o dono de uma obra, marca ou imagem, sem conta. Cai na fila das denúncias."],
@@ -106,6 +115,21 @@ const screens: [string, Person, [string, string, string][]][] = [
     </p>
     <button type="button" id="demo-reset" class="btn btn-play mt-6">Voltar tudo ao início</button>
     <p id="demo-reset-said" role="status" class="mt-3 font-semibold"></p>
+    {([["luzes", "Ideia 1: varal de luzes"], ["folhinha", "Ideia 2: folhinha"]] as const).map(([cara, name]) => (
+      <section class="mt-12">
+        <h2 class="title text-[2.4rem]">Desafio do dia. {name}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {DAILY.map(([title, person, path, note]) => (
+            <li>
+              <a href={`/demo?${new URLSearchParams({ cara, pessoa: person, ir: path })}`} data-astro-reload class="flex h-full min-h-16 flex-col justify-center rounded-2xl bg-[var(--box)] px-5 py-3 hover:bg-[var(--box-hover)]">
+                <strong class="text-lg">{title}</strong>
+                <span class="text-[var(--color-text-muted)]">{note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
     {screens.map(([group, person, links]) => (
       <section class="mt-12">
         <h2 class="title text-[2.4rem]">{group}</h2>
