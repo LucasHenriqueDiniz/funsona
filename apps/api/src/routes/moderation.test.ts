@@ -16,7 +16,7 @@ beforeEach(async () => {
   quiz = await api.createQuiz(author);
 });
 
-type Item = { target_id: string; content: string; hidden: boolean; reports: { id: string; reason: string | null; details: string | null; signed_in: boolean }[] };
+type Item = { target_id: string; content: string; hidden: boolean; down: { by: string | null; note: string | null; reasons: string[]; at: string | null } | null; reports: { id: string; reason: string | null; details: string | null; signed_in: boolean }[] };
 
 const report = (as?: TestUser, { path = quiz.id, address = "1.1.1.1", ...json }: Record<string, unknown> = {}) =>
   api.request(`/api/quizzes/${path}/report`, { method: "POST", as, json, headers: { "CF-Connecting-IP": String(address) } });
@@ -103,6 +103,24 @@ test("a reported quiz that its author took back can still be hidden, and does no
   await api.request(`/api/moderation/actions/${action_id}/undo`, { method: "POST", as: admin });
   expect(await online()).toBe(false);
   expect((await status("PUBLISHED")).status).toBe(200);
+});
+
+test("what is already down says who took it down and why, and only an admin reads it", async () => {
+  const { call } = await agent();
+  const archive = () => api.env.DB.prepare("UPDATE quizzes SET status = 'ARCHIVED', updated_at = '2026-12-22T17:00:00.000Z' WHERE id = ?").bind(quiz.id).run();
+  await report(bia, { reason: "spam" });
+  expect((await queue())[0].down).toBeNull();
+  await decide({ action: "hide", target_type: "quiz", target_id: quiz.id, note: "Propaganda." }, admin);
+  // A page that was open since before still sends its report.
+  await api.env.DB.prepare("INSERT INTO content_reports (id, target_type, target_id, reporter_id, created_at) VALUES ('late', 'quiz', ?, ?, ?)").bind(quiz.id, caio.id, new Date().toISOString()).run();
+  expect((await queue())[0]).toMatchObject({ hidden: true, down: { by: "admin", note: "Propaganda.", reasons: ["spam"] } });
+  expect((await data<Item[]>(call("/queue")))[0].down).toBeNull();
+
+  // It comes back with its report open, and a script takes it down: the older decision is not why.
+  await decide({ action: "restore", target_type: "quiz", target_id: quiz.id }, admin);
+  expect((await queue())[0]).toMatchObject({ hidden: false, down: null });
+  await archive();
+  expect((await queue())[0].down).toEqual({ by: null, agent: null, note: null, reasons: [], at: "2026-12-22T17:00:00.000Z" });
 });
 
 test("the reports of a deleted comment leave the queue", async () => {
