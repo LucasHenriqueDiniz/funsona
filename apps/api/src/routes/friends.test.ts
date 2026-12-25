@@ -201,7 +201,7 @@ describe("what protects it", () => {
   test("a report goes to moderation, which takes it down, and the author can still delete it", async () => {
     const code = await create();
     await play(code, "Bia");
-    expect((await call("POST", `/${code}/report`, { reason: "offensive", took_ms: 5000 })).status).toBe(201);
+    expect((await call("POST", `/${code}/report`, { reason: "offense", took_ms: 5000 })).status).toBe(201);
     const admin = await api.createUser();
     await api.env.DB.prepare("UPDATE profiles SET is_admin = 1 WHERE id = ?").bind(admin.id).run();
     const [item] = await data<{ target_id: string; content: string; quiz: object; reports: { id: string }[] }[]>(await api.request("/api/moderation/queue", { as: admin }));
