@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DEFAULT_OUTFIT, colourOf, pieceKey, pieceOf, type Cosmetic, type NextPiece, type PlayerLook } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
-import { counted, NEW_PIECE, newPiece } from "@/lib/pieces";
+import { counted, NEW_PIECE } from "@/lib/pieces";
 import { Banner, Face, inMyColour, mineHue } from "./Player";
 
 /** One item of the wardrobe on its tile. `image` is what the banner "cena" shows. */
@@ -19,36 +19,44 @@ export function Piece({ item: { slot, id }, look, image }: { item: Cosmetic; loo
   }
 }
 
-/** The result comes first: the prize waits for it to be on the screen. */
-const WAIT_MS = 1400;
+/** The place of the result page where the pieces open. */
+export const PIECES_ID = "premio";
 /** A piece opens once. Another result on the same page must not say it again. */
 const told = new Set<string>();
 
-/** The pieces that this play opened, one at a time, over the bottom of the result. */
-export function OpenedPieces({ fresh, look }: { fresh: string[]; look: PlayerLook }) {
-  const [items] = useState(() => fresh.filter((key) => !told.has(key)).map(pieceOf).filter((item) => item !== undefined));
-  const [at, setAt] = useState(-1);
+/** The pieces that this play opened. */
+export function useOpened(fresh: string[] | undefined): Cosmetic[] {
+  const [items, setItems] = useState<Cosmetic[]>([]);
+  useEffect(() => {
+    const news = (fresh ?? []).filter((key) => !told.has(key));
+    news.forEach((key) => told.add(key));
+    setItems(news.map(pieceOf).filter((item) => item !== undefined));
+  }, [fresh]);
+  return items;
+}
+
+/** The pieces that this play opened, one at a time, on the page of the result. Each one opens when the person gets to it. */
+export function OpenedPieces({ items, look }: { items: Cosmetic[]; look: PlayerLook }) {
+  const [at, setAt] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const root = useRef<HTMLElement>(null);
   const item = items[at];
 
   useEffect(() => {
-    const timer = setTimeout(() => setAt(0), WAIT_MS);
-    return () => clearTimeout(timer);
+    if (!root.current) return;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      setSeen(true);
+    }, { threshold: 0.6 });
+    watch.observe(root.current);
+    return () => watch.disconnect();
   }, []);
-  useEffect(() => {
-    if (item) told.add(pieceKey(item));
-  }, [item]);
-
-  function close() {
-    setAt(items.length);
-    // The button that had the focus is gone: back to the title of the result.
-    document.querySelector<HTMLElement>(".result-stage h1")?.focus({ preventScroll: true });
-  }
 
   return (
-    <div className="opened">
-      <p role="status" className="sr-only">{item && `${newPiece(item)}. Você já pode equipar.`}</p>
-      {item && <OpenedCard key={pieceKey(item)} item={item} look={look} place={items.length > 1 ? `${at + 1} de ${items.length}` : undefined} focused={at > 0} onNext={at + 1 < items.length ? () => setAt(at + 1) : undefined} onClose={close} />}
-    </div>
+    <section ref={root} id={PIECES_ID} className="opened" data-seen={seen ? "" : undefined} aria-label="O que você abriu">
+      <OpenedCard key={pieceKey(item)} item={item} look={look} place={items.length > 1 ? `${at + 1} de ${items.length}` : undefined} focused={at > 0} onNext={at + 1 < items.length ? () => setAt(at + 1) : undefined} />
+    </section>
   );
 }
 
@@ -60,10 +68,9 @@ interface OpenedCardProps {
   /** Whether it came by the button of the one before, which had the focus. */
   focused: boolean;
   onNext?: () => void;
-  onClose: () => void;
 }
 
-function OpenedCard({ item, look, place, focused, onNext, onClose }: OpenedCardProps) {
+function OpenedCard({ item, look, place, focused, onNext }: OpenedCardProps) {
   const [equip, setEquip] = useState<"no" | "sending" | "yes" | "failed">("no");
 
   async function wear() {
@@ -88,7 +95,6 @@ function OpenedCard({ item, look, place, focused, onNext, onClose }: OpenedCardP
         </div>
         {equip === "failed" && <p role="alert" className="sr-only">Não deu para equipar.</p>}
       </div>
-      <button type="button" className="opened-close" aria-label="Fechar" onClick={onClose}><Icon name="close" className="h-5 w-5" /></button>
     </div>
   );
 }

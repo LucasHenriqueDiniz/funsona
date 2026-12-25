@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { daysBefore, type DailyChallenge } from "@funsona/shared";
+import Unsaved from "@/components/quiz/Unsaved";
 import Icon from "@/components/ui/Icon";
 import { DAILY_PATH, DAILY_PLAY, longDay, shieldWords, streakWords, type DailyLook, type DoneToday } from "@/lib/daily";
 import { coverPicture, medalPicture } from "@/lib/picture";
@@ -89,8 +90,12 @@ function Card({ daily, look, share }: { daily: Daily } & Pick<DailyCardProps, "l
       <div className="daily-run">
         <p className="daily-count">{streak.days > 0 && <b className="title">{streak.days}</b>}<strong className="title">{words.title}</strong></p>
         {!lights && <Leaves week={streak.week} />}
-        <p className="daily-text">{words.text}</p>
-        <p className="daily-shield"><Icon name="shield" className="h-5 w-5" />{shieldWords(streak)}</p>
+        {done?.unsaved ? <Unsaved quizId={quiz.id} what="day" fromTheStart /> : (
+          <>
+            <p className="daily-text">{words.text}</p>
+            <p className="daily-shield"><Icon name="shield" className="h-5 w-5" />{shieldWords(streak)}</p>
+          </>
+        )}
       </div>
     </section>
   );

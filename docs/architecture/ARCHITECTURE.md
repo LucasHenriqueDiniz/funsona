@@ -51,9 +51,14 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 - **Auth**: Clerk. The browser signs in with Clerk directly; `authMiddleware` (`apps/api/src/middleware/auth.ts`) verifies the Clerk session, from a Bearer token or Clerk's `__session` cookie, and maps the Clerk user to the internal `profiles.id`. Users from before July 2026 keep their old UUID as `profiles.id`, with the Clerk id in `profiles.clerk_user_id`. The `user.created`, `user.updated` and `user.deleted` webhooks (`apps/api/src/routes/webhooks/clerk.ts`) keep the row in step. Clerk's name only starts a profile off: after that `display_name` is the person's, and the webhooks bring over the email and the photo.
 - **Deleting an account**: `DELETE /api/users/me`, from Settings. It cancels the person's subscriptions at Stripe, deletes the Clerk user, and then deletes the files and the profile, whose cascade takes the quizzes. It stops at the first step that fails. The `user.deleted` webhook does the same work, so it also finishes a deletion that stopped halfway. Admins and the seed account are refused in both. Uploads are found by the `<profile id>/` prefix (`apps/api/src/lib/delete-account.ts`).
 - **CORS**: one allowlist in `apps/api/src/lib/origins.ts`, shared with Clerk's `authorizedParties` check. Dev allows the localhost origins; production allows `funsona.com` and its subdomains, and no `pages.dev` host.
-- **A play with no account**: nothing about it is stored except counts. The API answers with a ticket, signed with a key only
-  it has (`apps/api/src/lib/play-ticket.ts`), and the browser hands it in after the sign-up. A stored row would be an
-  anonymous write to the database for each visitor, and a table to clean.
+- **A play with no account**: nothing about it is stored except counts and, for 40 days, its random code. The API answers with a
+  ticket, signed with a key only it has (`apps/api/src/lib/play-ticket.ts`), and the browser hands it in after the sign-up.
+- **A play that is not saved at once**: the browser keeps each finished play until the API takes it, and sends it again by itself
+  (`apps/web/src/lib/pending-plays.ts`, `send-plays.ts`).
+  - The code of the play makes it count once: `quiz_results.play_id` with an account, `visitor_plays` without one.
+  - It counts on the day that it was played only when the API saw it start: `GET /api/quizzes/:id/start` signs the moment, and the
+    play has to end up to 2 hours after that and to arrive within 7 days. Any other play counts on the day that it arrives.
+    Whoever starts a quiz on a day can still finish it later and say that it was then, but a day with no start cannot be made up.
 - **Newer quiz types**: `quizzes.type` has a `CHECK` with two values, and SQLite changes a `CHECK` only by making the table
   again. A newer type is in `quizzes.game`, with the old type that counts points like it in `type`. `readQuiz()` in
   `apps/api/src/db/client.ts` puts them together, so everything above the database sees one `type`.

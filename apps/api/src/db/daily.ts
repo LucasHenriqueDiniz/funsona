@@ -37,14 +37,14 @@ export async function dailyQuizId(env: Env["Bindings"], today: string): Promise<
   return chosen.id;
 }
 
-/** The day whose challenge a play that ends `now` belongs to, or null. */
-export async function challengeDay(env: Env["Bindings"], quizId: string, now: Date): Promise<string | null> {
-  const today = dayInBrazil(now);
-  if ((await dailyQuizId(env, today)) === quizId) return today;
-  const before = dayInBrazil(new Date(now.getTime() - DAILY.graceMinutes * 60e3));
-  if (before === today) return null;
-  const late = await getDb(env).prepare("SELECT 1 FROM daily_quizzes WHERE day = ? AND quiz_id = ?").bind(before, quizId).first();
-  return late ? before : null;
+/** The day whose challenge a play belongs to, or null. */
+export async function challengeDay(env: Env["Bindings"], quizId: string, ended: Date): Promise<string | null> {
+  const day = dayInBrazil(ended);
+  // Only today's is chosen here: a day that went by with nobody asking had no challenge.
+  if (day === dayInBrazil(new Date()) && (await dailyQuizId(env, day)) === quizId) return day;
+  const before = dayInBrazil(new Date(ended.getTime() - DAILY.graceMinutes * 60e3));
+  const late = await getDb(env).prepare("SELECT day FROM daily_quizzes WHERE quiz_id = ? AND day IN (?, ?) ORDER BY day DESC").bind(quizId, day, before).first<{ day: string }>();
+  return late?.day ?? null;
 }
 
 /** Whether the person already had the double XP of a day. */

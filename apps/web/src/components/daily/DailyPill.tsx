@@ -13,7 +13,7 @@ export default function DailyPill() {
       <b className="title" aria-hidden="true">{done ? <Icon name="check" className="h-6 w-6" /> : dayNumber(challenge.day)}</b>
       <span>
         <strong>Desafio do dia</strong>
-        <span>{done ? `Feito. ${inDays(streak.days)} de sequência` : streak.days > 0 ? `${inDays(streak.days)} de sequência` : "XP em dobro até a meia-noite"}</span>
+        <span>{done?.unsaved ? "Falta salvar o seu dia" : done ? `Feito. ${inDays(streak.days)} de sequência` : streak.days > 0 ? `${inDays(streak.days)} de sequência` : "XP em dobro até a meia-noite"}</span>
       </span>
       <Icon name="next" className="h-5 w-5" />
     </a>

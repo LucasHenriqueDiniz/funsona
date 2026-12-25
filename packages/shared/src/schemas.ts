@@ -308,6 +308,12 @@ export const CreateQuizResultSchema = QuizResultSchema.omit({
   left_at: z.number().int().min(0).nullish(),
   /** The streak of who has no account, as the API signed it after the play before this one. */
   days: z.string().max(600).nullish(),
+  /** The code of this play. Sent again, it is the same play. */
+  play_id: z.string().uuid().nullish(),
+  /** What the API signed when the play started. */
+  start: z.string().max(300).nullish(),
+  /** How long the finished play waited in the browser, with no connection, in milliseconds. */
+  waited_ms: z.number().int().min(0).nullish(),
 });
 
 export type QuizStatus = z.infer<typeof QuizStatusSchema>;

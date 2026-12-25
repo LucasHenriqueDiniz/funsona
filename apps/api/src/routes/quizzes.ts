@@ -43,6 +43,7 @@ import {
   insertQuizResult,
   hasPlayed,
   hasVoted,
+  visitorPlay,
   openPieces,
   getProfileById,
   isAdmin,
@@ -54,7 +55,7 @@ import { readStreak, saveStreak } from "../db/streak.js";
 import { closeReportsOfDeleted } from "../db/moderation.js";
 import { countFinished, countLeft, numbersOf, tallyOf } from "../db/quiz-counts.js";
 import { weeklyClimb } from "../db/ranking.js";
-import { playTicket, readTicket, readVisitorDays, visitorDays } from "../lib/play-ticket.js";
+import { endOfPlay, playStart, playTicket, readTicket, readVisitorDays, visitorDays } from "../lib/play-ticket.js";
 import { takeReport } from "../lib/report.js";
 
 const quizzesApp = new Hono<Env>();
@@ -445,6 +446,14 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
   return c.json({ success: true });
 });
 
+// A play started. Nothing is stored: the browser keeps this, and sends it back with a result that had to wait for a connection.
+quizzesApp.get("/:id/start", async (c) => {
+  const playId = z.string().uuid().safeParse(c.req.query("play"));
+  if (!playId.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  c.header("Cache-Control", "no-store");
+  return c.json({ success: true, data: { start: await playStart(c.env, c.req.param("id"), playId.data) } });
+});
+
 // Submit quiz result
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
@@ -466,24 +475,29 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const resultValue = parsed.data.result_value ?? null;
   const content = parseJson<StoredQuizContent>(quiz.content, {});
   const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
-  const { answers, left_at, days } = parsed.data;
+  const { answers, left_at, days, play_id: playId } = parsed.data;
   const now = new Date();
   const today = dayInBrazil(now);
-  const daily = await extra("daily", () => challengeDay(c.env, quizId, now));
+  let ended = await endOfPlay(c.env, quizId, parsed.data, now);
   const votes = answers && quiz.type === "DUEL" ? await votesCount(c, quizId, content, answers) : true;
   const count = () =>
     extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: votes ? answers : undefined, leftAt: left_at }));
 
   if (!userId) {
-    await incrementQuizAttempts(c.env, quizId);
-    await count();
+    const { first, arrived } = playId ? await visitorPlay(c.env, playId, now) : { first: true, arrived: now };
+    if (first) {
+      await incrementQuizAttempts(c.env, quizId);
+      await count();
+    }
+    if (arrived < ended) ended = arrived;
+    const daily = await extra("daily", () => challengeDay(c.env, quizId, ended));
     // Nothing of a visitor is kept. The ticket makes the play theirs if they sign up, and the place is the one it would take today.
     const before = (days && (await readVisitorDays(c.env, days))) || { streak: NO_STREAK, daily: null };
     const doubled = Boolean(daily) && before.daily !== daily;
     const worth = doubled ? xp * DAILY.times : xp;
-    const streak = playOn(before.streak, daily ?? today);
+    const streak = playOn(before.streak, daily ?? dayInBrazil(ended));
     const [claim, token, climb] = await Promise.all([
-      playTicket(c.env, { quizId, resultValue, xp, daily: doubled ? daily : null }),
+      playTicket(c.env, { quizId, resultValue, xp, daily: doubled ? daily : null, playId }),
       visitorDays(c.env, { streak, daily: daily ?? before.daily }),
       extra("climb", () => weeklyClimb(c.env, VISITOR, worth)),
     ]);
@@ -491,8 +505,9 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
     return c.json({ success: true, data: { xp_gained: 0, climb: null, day, guest: climb && { xp: worth, claim, climb } } }, 201);
   }
 
-  const { streak, grew, doubled, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily });
-  await count();
+  const challenge = await extra("daily", () => challengeDay(c.env, quizId, ended));
+  const { streak, grew, daily, doubled, repeated, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: challenge, ended, playId });
+  if (!repeated) await count();
   const day: PlayedDay = { today, streak, grew, daily: daily ? { day: daily, doubled } : null };
   return c.json({ success: true, data: { ...saved, day, climb: await climbOf(c.env, userId, [saved]), pieces: await piecesAfter(c.env, userId) } }, 201);
 });
@@ -515,12 +530,13 @@ quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
   if (streak.last && (streak.days !== own.days || streak.last !== own.last || streak.best !== own.best)) await saveStreak(c.env, userId, streak);
 
   const saved: { id: string; xp_gained: number; doubled: boolean }[] = [];
-  for (const { quizId, resultValue, xp, daily } of plays) {
+  for (const { quizId, resultValue, xp, daily, playId } of plays) {
     const quiz = await getQuizById(c.env, quizId);
     if (!quiz || quiz.status !== "PUBLISHED") continue;
     const newDaily = daily && !(await hadDaily(c.env, userId, daily)) ? daily : null;
     if (!newDaily && (await hasPlayed(c.env, userId, quiz.id))) continue;
-    saved.push(await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: newDaily, counted: true }));
+    const { repeated, ...play } = await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: newDaily, counted: true, playId });
+    if (!repeated) saved.push(play);
   }
   const xp_gained = saved.reduce((sum, play) => sum + play.xp_gained, 0);
   const daily = plays.at(-1)?.daily;

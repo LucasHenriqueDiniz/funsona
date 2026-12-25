@@ -16,6 +16,8 @@ export interface DoneToday {
   /** Who the person turned out to be. Missing when they played on another device. */
   title?: string;
   imageUrl?: string;
+  /** The API does not have it yet: lib/pending-plays.ts. */
+  unsaved?: boolean;
 }
 interface Kept {
   token?: string;
@@ -41,11 +43,11 @@ function keep(kept: Kept) {
 }
 
 /** After a play. Without an account the API answers with the signed streak, and with one it keeps it itself. */
-export function keepDay({ streak, daily, token }: PlayedDay) {
+export function keepDay({ streak, daily, token }: PlayedDay, result: Pick<DoneToday, "title" | "imageUrl">) {
   const { done, ...before } = keptDays();
-  keep({ ...(token ? { token, streak } : before), done: daily ? { ...(done?.day === daily.day && done), day: daily.day } : done });
+  // The challenge of yesterday can be saved after the one of today.
+  keep({ ...(token ? { token, streak } : before), done: daily && daily.day >= (done?.day ?? "") ? { ...result, day: daily.day } : done });
 }
-export const keepResult = (done: DoneToday) => keep({ ...keptDays(), done });
 /** The streak went into an account. */
 export const forgetDays = () => keep({ done: keptDays().done });
 

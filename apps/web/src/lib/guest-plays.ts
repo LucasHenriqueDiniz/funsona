@@ -61,8 +61,9 @@ export function claimGuestPlays(): Promise<Claimed | null> {
     .then(({ data, status }) => {
       // Taken, or refused for good: either way the tickets are of no more use. With no answer they wait for another page.
       if (data || (status >= 400 && status < 500 && status !== 401 && status !== 429)) {
-        write([]);
-        forgetDays();
+        // A play may have been saved in the meantime.
+        write(read().filter(({ claim }) => !tickets.some((sent) => sent.claim === claim)));
+        if (keptDays().token === days) forgetDays();
         refreshDaily();
       }
       if (data) claimed = data;

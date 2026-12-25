@@ -53,6 +53,20 @@ export async function getSessionToken(opts?: { skipCache?: boolean; required?: b
   }
 }
 
+/** Who the page is for. Undefined while nobody knows. */
+export const viewerId = (): string | null | undefined => (window.Clerk?.loaded ? (window.Clerk.user?.id ?? null) : signedInUser());
+
+let clerkGaveUp = false;
+/** Who is playing, for what is saved even when the login cannot be confirmed: `provable` is false when Clerk did not load, and then no
+ *  request can say who it is from. */
+export async function viewer(): Promise<{ id: string | null; provable: boolean }> {
+  if (readsThroughOwnServer(window.location.hostname)) return { id: null, provable: false };
+  const id = viewerId();
+  const clerk = await getClerkIfLoaded(id === null || clerkGaveUp ? 0 : id ? CLERK_TIMEOUT_MS : 3000);
+  clerkGaveUp ||= Boolean(id) && !clerk;
+  return { id: viewerId() ?? null, provable: Boolean(clerk) };
+}
+
 /** `/media/*` is served by the same Worker but sits outside the /api prefix. */
 export function apiUrl(path: string): string {
   const base = path.startsWith("/media") ? PUBLIC_API_ORIGIN : PUBLIC_API_BASE_URL;

@@ -10,6 +10,8 @@ export async function deleteExpired(env: Env["Bindings"]) {
   await db.batch([
     db.prepare("DELETE FROM contact_messages WHERE created_at < ?").bind(daysAgo(180)),
     db.prepare("DELETE FROM friend_plays WHERE created_at < ?").bind(daysAgo(FRIENDS.days)),
+    // Longer than a browser keeps a play that it could not send (apps/web/src/lib/pending-plays.ts), or one could count twice.
+    db.prepare("DELETE FROM visitor_plays WHERE created_at < ?").bind(daysAgo(40)),
     // What somebody wrote in a report goes 180 days after it is closed, and so does who the owner of the rights is. The address of a visitor, even as a hash, goes
     // after 30 days in any case.
     db.prepare("UPDATE content_reports SET details = NULL WHERE details IS NOT NULL AND resolved_at < ?").bind(daysAgo(180)),

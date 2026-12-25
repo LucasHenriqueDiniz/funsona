@@ -80,8 +80,8 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
     setAnswers(all);
     if (!isLast) return;
     // Saved with the last vote, and not with the button: many people see the percentages and leave.
-    const { value } = pollResult(quiz.title, votedOnAll(questions, tally, all, before));
-    save({ result_type: "PERSONALITY_TALLY", result_value: value, answers: Object.fromEntries(Object.entries(all).filter(([asked]) => !(asked in before))) });
+    const result = pollResult(quiz.title, votedOnAll(questions, tally, all, before));
+    save({ result_type: "PERSONALITY_TALLY", result_value: result.value, answers: Object.fromEntries(Object.entries(all).filter(([asked]) => !(asked in before))) }, result);
     if (rehearsal) return;
     keepVotes(quiz.id, all);
     savePlay(quiz.slug, { answers: all, title: "", game: all });
