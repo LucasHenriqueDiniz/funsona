@@ -90,7 +90,7 @@ export default function ModerationQueue() {
           <p className="whitespace-pre-wrap break-words text-xl font-medium leading-snug">{item.content ?? "(conteúdo não encontrado)"}</p>
           {item.quiz && !item.hidden && <a href={`/quiz/${item.quiz.slug}`} target="_blank" className="link mt-1 inline-flex min-h-11 items-center">{item.target_type === "comment" ? `Em “${item.quiz.title}”` : "Abrir o quiz"}</a>}
           {item.hidden && <p className="mt-2 break-words leading-snug"><strong className="text-[var(--color-earned)]">Já está fora do ar.</strong> {whyDown(item)}</p>}
-          <p role="status" className="leading-snug">{restoredId === item.target_id && !item.hidden && `Voltou ao ar. ${item.reports.length === 1 ? "A denúncia continua aberta." : "As denúncias continuam abertas."}`}</p>
+          <p role="status" className="mt-2 leading-snug empty:mt-0">{restoredId === item.target_id && !item.hidden && `Voltou ao ar. ${item.reports.length === 1 ? "A denúncia continua aberta." : "As denúncias continuam abertas."}`}</p>
           <ul className="mt-3 grid gap-1.5 border-t border-[var(--line)] pt-3">
             {item.reports.map((report) => (
               <li key={report.id} className="leading-snug">
