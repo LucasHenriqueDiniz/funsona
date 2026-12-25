@@ -22,9 +22,10 @@ const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug)
 
 <header id="site-header" class="fixed inset-x-0 top-0 z-40">
   <div class="flex h-16 items-center gap-2 px-4 sm:px-6 lg:gap-5 lg:px-10">
-    <a href="/" class="flex h-11 shrink-0 items-center gap-2.5">
+    <a href="/" class="flex h-11 min-w-11 shrink-0 items-center gap-2.5">
       <img src="/android-chrome-192x192.png" alt="" width="36" height="36" class="h-9 w-9" decoding="async" />
-      <span class="text-xl font-extrabold tracking-[-0.02em]">FunSona</span>
+      {/* On the narrowest phones the name would push the button of the menu off the screen. */}
+      <span class="text-xl font-extrabold tracking-[-0.02em] max-[359px]:sr-only">FunSona</span>
     </a>
 
     <nav aria-label="Principal" class="hidden items-center lg:flex">
