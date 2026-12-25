@@ -6,13 +6,14 @@ import type { FormSubmitEvent } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
 import { browserCode, deleteMyPlay, keepMyPlay, myPlay, NOT_NOW, type MyPlay } from "@/lib/friends";
+import { FRIENDS_PLACE } from "@/lib/scenes";
 import { drawShareImage } from "@/lib/share-result";
 import QuizPlay from "../quiz/QuizPlay";
 import { Place } from "../quiz/play/Place";
 import type { Answers } from "../quiz/play/quiz-content";
 import { shareCard } from "../quiz/play/share-card";
 import ShareResult from "../quiz/play/ShareResult";
-import { asPayload, Board, FRIENDS_PLACE, Sure } from "./pieces";
+import { asPayload, Board, Sure } from "./pieces";
 import "@/styles/friends.css";
 
 /** What the API says is written for the person when it is about what they sent, and in English when something broke. */

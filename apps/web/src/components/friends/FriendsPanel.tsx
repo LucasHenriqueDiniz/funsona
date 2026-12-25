@@ -114,7 +114,7 @@ export default function FriendsPanel({ quiz, url, fresh }: { quiz: FriendsPage; 
         <div className="mt-3 empty:hidden"><FormError>{error}</FormError></div>
         <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2">
           {plays.length > 0 && <Sure label="Apagar todas as respostas" question="Apagar os apelidos e as respostas de todos? O quiz continua. Não dá para desfazer." yes="Apagar todas" onYes={() => forget("", [])}><Icon name="trash" />Apagar todas as respostas</Sure>}
-          <DeleteQuizButton title={title} friends={code} label="Apagar o quiz e tudo" next="/profile/me" />
+          <span className="-ml-3"><DeleteQuizButton title={title} friends={code} label="Apagar o quiz e tudo" next="/profile/me" /></span>
         </div>
         <p className="field-hint">Cabem {FRIENDS.plays} respostas por quiz.</p>
       </section>

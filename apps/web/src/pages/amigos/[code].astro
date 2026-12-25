@@ -7,7 +7,7 @@ import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import { coverHue } from "@/lib/picture";
-import { SCENES } from "@/lib/scenes";
+import { FRIENDS_PLACE } from "@/lib/scenes";
 import { siteSettings } from "@/lib/site-settings";
 
 // One address for the two sides: its author sees who played, and everybody else plays.
@@ -29,7 +29,7 @@ const url = `${Astro.url.origin}/amigos/${quiz?.code}`;
   closed
   scene={plays}
   hideFooter={plays}
-  hue={plays ? coverHue(SCENES.room) : undefined}
+  hue={plays ? coverHue(FRIENDS_PLACE) : undefined}
 >
   {!quiz ? (
     <div class="friends-page">

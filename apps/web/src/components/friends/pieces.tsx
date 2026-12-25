@@ -4,10 +4,8 @@ import type { FriendScore } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
 import { hueOfName } from "@/lib/friends";
 import { whatsappLink } from "@/lib/share-result";
-import { SCENES } from "@/lib/scenes";
+import { FRIENDS_PLACE } from "@/lib/scenes";
 import type { QuizPayload } from "../quiz/play/quiz-content";
-
-export const FRIENDS_PLACE = SCENES.room;
 
 /** The questions as the play screen reads them. */
 export const asPayload = ({ code, title, questions }: { code: string; title: string; questions: { id: string; text: string; options: { id: string; text: string }[] }[] }): QuizPayload => ({
