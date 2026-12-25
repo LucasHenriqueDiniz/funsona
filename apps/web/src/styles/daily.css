@@ -385,7 +385,7 @@ svg.light-mark {
   align-self: end;
   justify-self: center;
   margin: 0;
-  padding: 0 1.1rem 2.7rem 1.15rem;
+  padding: 0 1.1rem 3rem 1.15rem;
   grid-row: 2;
   color: white;
   font-size: clamp(2.8rem, 12.5vw, 3.2rem);
@@ -1103,7 +1103,7 @@ svg.light-mark {
     --peel: 1.8rem;
   }
   to {
-    --peel: 2.8rem;
+    --peel: 2.5rem;
   }
 }
 @keyframes leaf-torn {
