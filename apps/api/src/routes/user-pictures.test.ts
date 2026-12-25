@@ -17,7 +17,7 @@ const inDays = (days: number, since = 0) => deleteUnusedPictures(api.env, { now:
 const send = (file: File, as = ana) => {
   const body = new FormData();
   body.append("file", file);
-  return api.request("/api/media/quiz-images/upload", { method: "POST", as, body });
+  return api.request("/media/quiz-images/upload", { method: "POST", as, body });
 };
 
 test("a picture that no quiz uses goes after thirty days, and not before", async () => {
@@ -59,4 +59,14 @@ test("each account has its room, and the one that is full hears why", async () =
   expect(await hasRoomFor(api.env, ana.id, MAX_BYTES - 7)).toBe(true);
   expect(await hasRoomFor(api.env, ana.id, MAX_BYTES - 6)).toBe(false);
   expect(await hasRoomFor(api.env, (await api.createUser()).id, MAX_BYTES)).toBe(true);
+
+  const bucket = api.env.QUIZ_IMAGES;
+  api.env.QUIZ_IMAGES = { list: async () => ({ objects: [{ size: MAX_BYTES }], truncated: false }) } as unknown as R2Bucket;
+  try {
+    const full = await send(new File(["picture"], "a.webp", { type: "image/webp" }));
+    expect(full.status).toBe(409);
+    expect(((await full.json()) as { error: string }).error).toContain("200 MB");
+  } finally {
+    api.env.QUIZ_IMAGES = bucket;
+  }
 });
