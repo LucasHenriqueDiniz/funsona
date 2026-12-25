@@ -43,8 +43,10 @@ export interface MyPlay {
 const plays = () => read<Record<string, MyPlay>>(PLAYS) ?? {};
 export const myPlay = (code: string): MyPlay | null => plays()[code] ?? null;
 export function keepMyPlay(code: string, play: MyPlay | null) {
-  const { [code]: _, ...others } = plays();
-  write(PLAYS, play ? { ...others, [code]: play } : others);
+  const kept = plays();
+  if (play) kept[code] = play;
+  else delete kept[code];
+  write(PLAYS, kept);
 }
 
 /** Questions about the author, written and not published. `right` is empty until the author answers. */

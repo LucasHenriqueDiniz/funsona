@@ -101,7 +101,7 @@ describe("a friend", () => {
 
   test("answers everything, and only with options that exist", async () => {
     const code = await create();
-    const { q5: _, ...four } = answers();
+    const four = Object.fromEntries(Object.entries(answers()).slice(0, 4));
     expect(await refusal(await play(code, "Bia", four))).toMatchObject({ status: 409, code: "changed" });
     expect(await refusal(await play(code, "Bia", answers("z")))).toMatchObject({ status: 409, code: "changed" });
     expect((await open(code)).plays).toEqual([]);
