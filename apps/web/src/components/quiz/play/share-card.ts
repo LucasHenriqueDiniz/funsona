@@ -1,9 +1,12 @@
 import { coverPicture, medalPicture } from "@/lib/picture";
 import { balanceText, loadForCanvas } from "@/lib/share-result";
 import { hueOf, placeOf } from "@/lib/quiz-look";
-import type { QuizPayload, QuizResult } from "./quiz-content";
+import type { GameResult, QuizPayload, QuizResult } from "./quiz-content";
 
-const MARGIN = 72;
+export const MARGIN = 72;
+
+/** What a picture needs of a quiz. */
+export type Pictured = Pick<QuizPayload, "title" | "cover_url" | "settings">;
 
 /** Draws a picture so that it covers a box, cut in the middle. */
 export function drawCover(canvas: CanvasRenderingContext2D, picture: HTMLImageElement, x: number, y: number, width: number, height: number) {
@@ -13,7 +16,7 @@ export function drawCover(canvas: CanvasRenderingContext2D, picture: HTMLImageEl
 }
 
 /** The place of the quiz behind everything. */
-export async function drawPlace(canvas: CanvasRenderingContext2D, quiz: QuizPayload, width: number, height: number) {
+export async function drawPlace(canvas: CanvasRenderingContext2D, quiz: Pictured, width: number, height: number) {
   canvas.fillStyle = `oklch(0.155 0.035 ${hueOf(quiz)})`;
   canvas.fillRect(0, 0, width, height);
   const cover = placeOf(quiz);
@@ -32,7 +35,24 @@ export async function drawAddress(canvas: CanvasRenderingContext2D, hue: number,
 }
 
 /** The picture a friend gets: a film poster with the result in the title role. */
-export function shareCard(quiz: QuizPayload, result: QuizResult) {
+export const shareCard = (quiz: QuizPayload, result: QuizResult) =>
+  poster(quiz, {
+    answer: result.type === "score" ? `${result.value} ${result.title}` : result.title,
+    emblem: result.type === "outcome" ? result.imageUrl : undefined,
+    score: result.type === "game" ? result.score : undefined,
+  });
+
+interface Poster {
+  answer: string;
+  emblem?: string;
+  score?: GameResult["score"];
+  /** Where the emblem goes, when something else has the top of the picture. */
+  at?: { x: number; y: number; radius: number };
+  /** Drawn over the place, before the words. */
+  over?: (canvas: CanvasRenderingContext2D, hue: number) => void;
+}
+
+export function poster(quiz: Pictured, { answer: said, emblem: picture, score, at, over }: Poster) {
   return async (canvas: CanvasRenderingContext2D, width: number, height: number) => {
     const hue = hueOf(quiz);
     const margin = MARGIN;
@@ -44,10 +64,10 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     canvas.fillStyle = shade;
     canvas.fillRect(0, 0, width, height);
 
-    const emblem = await loadForCanvas(result.type === "outcome" && result.imageUrl ? medalPicture(result.imageUrl, 640) : null);
+    over?.(canvas, hue);
+    const emblem = await loadForCanvas(picture ? medalPicture(picture, 640) : null);
     if (emblem) {
-      const radius = 300;
-      const [x, y] = [width / 2, margin + radius];
+      const { x, y, radius } = at ?? { x: width / 2, y: margin + 300, radius: 300 };
       canvas.save();
       canvas.beginPath();
       canvas.arc(x, y, radius, 0, Math.PI * 2);
@@ -59,8 +79,7 @@ export function shareCard(quiz: QuizPayload, result: QuizResult) {
     // From the bottom up: the address, the result, the question.
     await drawAddress(canvas, hue, height);
 
-    const answer = (result.type === "score" ? `${result.value} ${result.title}` : result.title).toLocaleUpperCase("pt-BR");
-    const score = result.type === "game" ? result.score : undefined;
+    const answer = said.toLocaleUpperCase("pt-BR");
     let size = 380;
     let lines: string[];
     do {

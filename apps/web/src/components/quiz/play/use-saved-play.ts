@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { RankingClimb } from "@funsona/shared";
+import type { PlayedDay, RankingClimb } from "@funsona/shared";
 import { apiFetch, getSessionToken } from "@/lib/auth-fetch";
 import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
+import { keepDay, keptDays, STREAK_ID } from "@/lib/daily";
 import { claimGuestPlays, CLIMB_ID, keepTicket } from "@/lib/guest-plays";
 import { readPlay } from "@/lib/last-play";
 import type { PlayedPieces } from "@/lib/pieces";
+import { refreshDaily } from "@/lib/use-daily";
 import { refreshRanking } from "@/lib/use-ranking";
 import { COMMENTS_ID } from "../use-comments";
 import type { Answers } from "./quiz-content";
@@ -14,12 +16,14 @@ export interface SavedPlay {
   xp_gained: number;
   climb?: RankingClimb | null;
   pieces?: PlayedPieces | null;
+  /** The days in a row, and whether this was the challenge of the day. */
+  day?: PlayedDay | null;
   /** For a visitor: what this play would be worth with an account, and the ticket that makes it count later. */
   guest?: { xp: number; claim: string; climb: RankingClimb } | null;
 }
 
 /** Where the page of a result opens for who comes back from the login or the sign-up. */
-export const comesBack = () => [COMMENTS_ID, CLIMB_ID].includes(window.location.hash.slice(1));
+export const comesBack = () => [COMMENTS_ID, CLIMB_ID, STREAK_ID].includes(window.location.hash.slice(1));
 
 /** As plain text: a JSON body would first ask the API for permission, and the page is closing. */
 const sendLeft = (quizId: string, at: number, before: number | null) => navigator.sendBeacon(`${PUBLIC_API_BASE_URL}/quizzes/${quizId}/left`, JSON.stringify({ at, before }));
@@ -85,11 +89,15 @@ export function useSavedPlay(quizId: string, { at, nearEnd, rehearsal = false }:
       method: "POST",
       keepalive: true,
       auth: auth.current,
-      body: JSON.stringify({ ...finished, left_at: thisPlay.leftAt }),
+      body: JSON.stringify({ ...finished, left_at: thisPlay.leftAt, days: keptDays().token }),
     }).then(({ data }) => {
       if (!data) return;
       if (play.current === thisPlay) setSaved(data);
       if (data.guest) keepTicket(data.guest.claim);
+      if (data.day) {
+        keepDay(data.day);
+        refreshDaily();
+      }
       if (data.xp_gained > 0) refreshRanking();
     });
     return true;
