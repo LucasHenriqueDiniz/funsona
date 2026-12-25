@@ -1,3 +1,4 @@
+import { FRIENDS } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { getDb } from "../db/client.js";
 
@@ -8,6 +9,7 @@ export async function deleteExpired(env: Env["Bindings"]) {
   const db = getDb(env);
   await db.batch([
     db.prepare("DELETE FROM contact_messages WHERE created_at < ?").bind(daysAgo(180)),
+    db.prepare("DELETE FROM friend_plays WHERE created_at < ?").bind(daysAgo(FRIENDS.days)),
     // What somebody wrote in a report goes 180 days after it is closed, and so does who the owner of the rights is. The address of a visitor, even as a hash, goes
     // after 30 days in any case.
     db.prepare("UPDATE content_reports SET details = NULL WHERE details IS NOT NULL AND resolved_at < ?").bind(daysAgo(180)),

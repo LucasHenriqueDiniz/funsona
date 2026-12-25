@@ -55,12 +55,14 @@ export async function closeReportsOfDeleted(env: Bindings, type: TargetType, id:
 export type QueueItem = {
   target_type: TargetType;
   target_id: string;
-  /** The comment, or the title and the description of the quiz. Null when it is gone. */
+  /** The comment, or the title and the description of the quiz. Of one for friends, the questions, and for an admin the nicknames
+   *  on the board. Null when it is gone. */
   content: string | null;
   hidden: boolean;
   /** A quiz of the catalogue, which only an admin takes down. */
   catalogue: boolean;
-  quiz: { slug: string; title: string } | null;
+  /** `friends`: it only opens by its link, at another address. */
+  quiz: { slug: string; title: string; friends: boolean } | null;
   /** Why something hidden came down. `by` is null when it was not a decision of this screen, such as a script, and then `at` is
    *  the last change of the quiz. Only for an admin: a note may name an owner of rights. */
   down: { by: "admin" | "agent" | null; agent: string | null; note: string | null; reasons: string[]; at: string | null } | null;
@@ -75,16 +77,20 @@ export type QueueItem = {
   }[];
 };
 
+const FOR_FRIENDS = `q.title
+  || char(10) || 'Perguntas: ' || (SELECT group_concat(json_extract(a.value, '$.text') || ' (' || (SELECT group_concat(json_extract(o.value, '$.text'), ', ') FROM json_each(a.value, '$.options') o) || ')', ' | ') FROM json_each(q.content, '$.questions') a)
+  || CASE WHEN ?1 = 'admin' THEN COALESCE(char(10) || 'Apelidos: ' || (SELECT group_concat(f.name, ', ') FROM friend_plays f WHERE f.quiz_id = q.id), '') ELSE '' END`;
+
 /** What waits for a decision: the requests of owners of rights, and then the most reported. Nobody who reported or wrote is
  *  named. An owner is, and that is why an agent never gets their requests. */
 export async function moderationQueue(env: Bindings, limit: number, reader: "admin" | "agent"): Promise<QueueItem[]> {
   const { results } = await getDb(env)
     .prepare(
       `SELECT r.target_type, r.target_id,
-              CASE r.target_type WHEN 'comment' THEN c.content ELSE q.title || COALESCE(char(10) || q.description, '') END AS content,
+              CASE WHEN r.target_type = 'comment' THEN c.content WHEN q.audience = 'friends' THEN ${FOR_FRIENDS} ELSE q.title || COALESCE(char(10) || q.description, '') END AS content,
               CASE r.target_type WHEN 'comment' THEN c.hidden ELSE q.status = 'ARCHIVED' END AS hidden,
               r.target_type = 'quiz' AND COALESCE(q.ads_eligible, 0) AS catalogue,
-              q.slug, q.title,
+              q.slug, q.title, COALESCE(q.audience = 'friends', 0) AS friends,
               CASE WHEN ?1 = 'admin' THEN (
                 SELECT CASE a.action WHEN 'hide' THEN json_object('by', CASE WHEN a.admin_id IS NULL THEN 'agent' ELSE 'admin' END, 'agent', k.name, 'note', a.note, 'at', a.created_at,
                   'reasons', (SELECT json_group_array(DISTINCT x.reason) FROM content_reports x WHERE x.reason IS NOT NULL AND x.id IN (SELECT value FROM json_each(a.report_ids)))) END
@@ -104,12 +110,12 @@ export async function moderationQueue(env: Bindings, limit: number, reader: "adm
        LIMIT ?2`
     )
     .bind(reader, limit)
-    .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; slug: string | null; title: string | null; decision: string | null; changed_at: string | null; reports: string }>();
-  return results.map(({ slug, title, reports, hidden, catalogue, decision, changed_at, ...item }) => ({
+    .all<{ target_type: TargetType; target_id: string; content: string | null; hidden: number | null; catalogue: number; friends: number; slug: string | null; title: string | null; decision: string | null; changed_at: string | null; reports: string }>();
+  return results.map(({ slug, title, friends, reports, hidden, catalogue, decision, changed_at, ...item }) => ({
     ...item,
     hidden: Boolean(hidden),
     catalogue: Boolean(catalogue),
-    quiz: slug && title ? { slug, title } : null,
+    quiz: slug && title ? { slug, title, friends: Boolean(friends) } : null,
     down: !hidden || reader === "agent" ? null : decision ? JSON.parse(decision) as QueueItem["down"] : { by: null, agent: null, note: null, reasons: [], at: changed_at },
     reports: (JSON.parse(reports) as (Omit<QueueItem["reports"][number], "signed_in"> & { signed_in: number })[]).map((report) => ({ ...report, signed_in: Boolean(report.signed_in) })),
   }));
