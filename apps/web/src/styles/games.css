@@ -144,6 +144,10 @@
   pointer-events: none;
   translate: -50% -50%;
 }
+/* The choice is made, and the smaller side has no room for it over its number. */
+.duel[data-voted] .duel-or {
+  visibility: hidden;
+}
 .duel-bar {
   display: grid;
   gap: 0.6rem;
