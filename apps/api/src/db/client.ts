@@ -685,6 +685,10 @@ export async function insertQuizResult(
     xpGained: number;
     /** The day whose challenge this play is. */
     daily?: string | null;
+    /** When it ended, for one that arrives later. */
+    ended?: Date;
+    /** The code of the play. One that was already saved is not saved again, and the answer is the one of the first time. */
+    playId?: string | null;
     /** It was played with no account, and is in attempts_count since then. Its day is already in the streak. */
     counted?: boolean;
   }
@@ -693,32 +697,33 @@ export async function insertQuizResult(
   const db = getDb(env);
   const id = newId();
   const now = nowIso();
-  const daily = input.daily ?? null;
+  const [daily, playId] = [input.daily ?? null, input.playId ?? null];
 
   // One batch, which is one transaction: the saved play is what says the XP was paid, so if the profile did
   // not get it, the play must not stay. The statements after the first read the XP it saved.
-  const [saved, , profile] = await db.batch<{ xp_gained: number; daily: string | null; xp: number }>([
+  const [inserted, , profile] = await db.batch<SavedResult & { xp: number }>([
     // Only the first play of each quiz earns XP. The INSERT itself decides, so of two plays arriving together
     // one is the first. A unique index cannot do it: repeated plays are kept, and there are many already.
     // The first play of the challenge of the day earns the double, for who had played that quiz before too.
     db
       .prepare(
-        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, created_at, daily, xp_gained)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?8, taken, CASE
+        `INSERT INTO quiz_results (id, quiz_id, user_id, quiz_type, result_type, result_value, created_at, play_id, daily, xp_gained)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?8, ?10, taken, CASE
            WHEN taken IS NOT NULL THEN ?7 * ${DAILY.times}
            WHEN EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND quiz_id = ?2) THEN 0
            ELSE ?7 END
          FROM (SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND daily = ?9) THEN ?9 END AS taken)
-         RETURNING xp_gained, daily`
+         WHERE NOT EXISTS (SELECT 1 FROM quiz_results WHERE user_id = ?3 AND play_id = ?10)
+         RETURNING id, xp_gained, daily, created_at`
       )
-      .bind(id, input.quizId, input.userId, input.quizType, resultType, input.resultValue ?? "", input.xpGained, now, daily),
+      .bind(id, input.quizId, input.userId, input.quizType, resultType, input.resultValue ?? "", input.xpGained, now, daily, playId),
     db
-      .prepare("UPDATE quizzes SET attempts_count = attempts_count + ?, completions_count = completions_count + 1 WHERE id = ?")
-      .bind(input.counted ? 0 : 1, input.quizId),
+      .prepare("UPDATE quizzes SET attempts_count = attempts_count + ?1, completions_count = completions_count + 1 WHERE id = ?2 AND EXISTS (SELECT 1 FROM quiz_results WHERE id = ?3)")
+      .bind(input.counted ? 0 : 1, input.quizId, id),
     db
       .prepare(
-        `UPDATE profiles SET xp = COALESCE(xp, 0) + (SELECT xp_gained FROM quiz_results WHERE id = ?), updated_at = ?
-         WHERE id = ? RETURNING xp`
+        `UPDATE profiles SET xp = COALESCE(xp, 0) + (SELECT xp_gained FROM quiz_results WHERE id = ?1), updated_at = ?2
+         WHERE id = ?3 AND EXISTS (SELECT 1 FROM quiz_results WHERE id = ?1) RETURNING xp`
       )
       .bind(id, now, input.userId),
     db
@@ -734,16 +739,41 @@ export async function insertQuizResult(
       )
       .bind(id),
   ]);
-  const xpGained = saved.results[0].xp_gained;
-  if (xpGained > 0) await setLevel(env, input.userId, profile.results[0].xp);
+  const repeated = inserted.results.length === 0;
+  const saved: SavedResult = repeated
+    ? (await db.prepare("SELECT id, xp_gained, daily, created_at FROM quiz_results WHERE user_id = ? AND play_id = ?").bind(input.userId, playId).first<SavedResult>())!
+    : inserted.results[0];
+  if (!repeated && saved.xp_gained > 0) await setLevel(env, input.userId, profile.results[0].xp);
 
+  // What comes from here on may have failed the first time, and does nothing the second. The play ended before it was first saved.
+  const ended = new Date(Math.min(Date.parse(saved.created_at), input.ended?.getTime() ?? Infinity));
+  const day = saved.daily ?? daily ?? dayInBrazil(ended);
   const before = await readStreak(env, input.userId);
-  const streak = input.counted ? before : playOn(before, daily ?? dayInBrazil(new Date(now)));
+  const streak = input.counted ? before : playOn(before, day);
   if (streak !== before) await saveStreak(env, input.userId, streak);
 
   await checkUserAchievements(env, input.userId);
 
-  return { id, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: resultType, result_value: input.resultValue, xp_gained: xpGained, created_at: now, doubled: saved.results[0].daily !== null, streak, grew: streak !== before };
+  return {
+    ...saved, quiz_id: input.quizId, user_id: input.userId, quiz_type: input.quizType, result_type: resultType, result_value: input.resultValue,
+    daily: saved.daily ?? daily, doubled: saved.daily !== null, streak, grew: streak !== before || (repeated && streak.last === day), repeated,
+  };
+}
+interface SavedResult {
+  id: string;
+  xp_gained: number;
+  /** The day whose double it took. */
+  daily: string | null;
+  created_at: string;
+}
+
+/** Counts a play of who has no account. Says when it first arrived, and whether that is now. */
+export async function visitorPlay(env: Env["Bindings"], playId: string, now: Date): Promise<{ first: boolean; arrived: Date }> {
+  const row = await getDb(env)
+    .prepare("INSERT INTO visitor_plays (play_id, created_at) VALUES (?, ?) ON CONFLICT(play_id) DO UPDATE SET times = times + 1 RETURNING times, created_at")
+    .bind(playId, now.toISOString())
+    .first<{ times: number; created_at: string }>();
+  return { first: row!.times === 1, arrived: new Date(row!.created_at) };
 }
 
 export async function hasPlayed(env: Env["Bindings"], userId: string, quizId: string) {

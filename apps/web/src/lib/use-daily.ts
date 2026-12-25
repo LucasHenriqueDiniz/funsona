@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { NO_STREAK, streakOn, type DailyChallenge, type StreakView } from "@funsona/shared";
+import { dayInBrazil, NO_STREAK, streakOn, type DailyChallenge, type StreakView } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 import { keptDays, type DoneToday } from "@/lib/daily";
+import { pendingPlays } from "@/lib/pending-plays";
 
 export interface Daily {
   challenge: DailyChallenge;
@@ -32,10 +33,12 @@ export function refreshDaily() {
 }
 
 function standing({ challenge, ends }: Answer): Daily {
-  const { day, mine } = challenge;
+  const { day, mine, quiz } = challenge;
   const kept = keptDays();
   const result = kept.done?.day === day ? kept.done : null;
-  const done = mine ? (mine.done ? (result ?? { day }) : null) : result;
+  const waiting = pendingPlays().find((play) => play.quizId === quiz.id && dayInBrazil(new Date(play.ended)) === day);
+  const unsaved = waiting ? { day, title: waiting.title, imageUrl: waiting.imageUrl, unsaved: true } : null;
+  const done = (mine ? (mine.done ? (result ?? { day }) : null) : result) ?? unsaved;
   return { challenge, ends, done, streak: streakOn(mine?.streak ?? kept.streak ?? NO_STREAK, day) };
 }
 

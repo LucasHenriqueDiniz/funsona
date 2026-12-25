@@ -10,6 +10,14 @@ export const DAILY = {
   graceMinutes: 60,
 } as const;
 
+/** A play that had no connection to be saved counts on the day that it was played, within these limits. */
+export const LATE = {
+  /** From the start of the play until it arrives. */
+  days: 7,
+  /** From the start of the play to its end. */
+  hours: 2,
+} as const;
+
 export interface DailyChallenge {
   day: string;
   /** Milliseconds left when the API answered. The clock of a phone may be wrong. */

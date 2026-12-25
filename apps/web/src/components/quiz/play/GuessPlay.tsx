@@ -169,7 +169,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
 
   function finish() {
     const result = guessResult(all);
-    save({ result_type: "TRIVIA_SUM", result_value: result.value, answers: Object.fromEntries(pictures.map(({ id }) => [id, guesses[id].picked])) });
+    save({ result_type: "TRIVIA_SUM", result_value: result.value, answers: Object.fromEntries(pictures.map(({ id }) => [id, guesses[id].picked])) }, result);
     if (!rehearsal) savePlay(quiz.slug, { answers: {}, title: result.title, game: guesses });
     setDone(true);
   }

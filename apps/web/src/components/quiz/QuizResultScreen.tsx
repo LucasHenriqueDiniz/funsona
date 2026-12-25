@@ -4,20 +4,22 @@ import AdSlot from "@/components/ads/AdSlot";
 import DailyEnd from "@/components/daily/DailyEnd";
 import { dailyCard, dailyMessage } from "@/components/daily/daily-image";
 import Icon from "@/components/ui/Icon";
-import { DAILY_LOOK, inDays, keepResult, STREAK_ID, type DailyLook } from "@/lib/daily";
+import { DAILY_LOOK, inDays, STREAK_ID, type DailyLook } from "@/lib/daily";
+import { NEW_PIECE } from "@/lib/pieces";
 import { medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
 import { useProfile } from "@/lib/use-profile";
-import { NextPieceTile, OpenedPieces } from "@/components/player/Pieces";
+import { NextPieceTile, OpenedPieces, PIECES_ID, useOpened } from "@/components/player/Pieces";
 import { ClimbInvite, RankClimb, SaveWithAccount } from "@/components/ranking/RankClimb";
 import CommentSection from "./CommentSection";
 import { Place } from "./play/Place";
 import RelatedQuizzes from "./RelatedQuizzes";
 import ShareResult from "./play/ShareResult";
-import { castOf, type QuizPayload, type QuizResult } from "./play/quiz-content";
+import { castOf, inShort, type QuizPayload, type QuizResult } from "./play/quiz-content";
 import { shareCard } from "./play/share-card";
-import type { SavedPlay } from "./play/use-saved-play";
+import Unsaved from "./Unsaved";
+import type { SavedPlay } from "@/lib/send-plays";
 
 interface QuizResultScreenProps {
   quiz: QuizPayload;
@@ -37,6 +39,7 @@ interface QuizResultScreenProps {
   children?: ReactNode;
   /** The picture to share, when the game draws its own. */
   card?: (canvas: CanvasRenderingContext2D, width: number, height: number) => Promise<void>;
+  /** It was opened as the challenge of the day. */
   look?: DailyLook;
 }
 
@@ -48,7 +51,7 @@ const messageOf = (quiz: QuizPayload, result: QuizResult) => ({
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 
-export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart, onLeave, emblem, children, card, look = DAILY_LOOK }: QuizResultScreenProps) {
+export default function QuizResultScreen({ quiz, result, revealed, saved, titleRef, currentUserId, onRestart, onLeave, emblem, children, card, look: opened }: QuizResultScreenProps) {
   // The result takes the place of the button under the finger, and the second tap of a double tap would land on
   // whatever is there now.
   const [tappable, setTappable] = useState(false);
@@ -60,6 +63,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const [relatedLoaded, setRelatedLoaded] = useState(false);
   const showAd = useCallback(() => setRelatedLoaded(true), []);
 
+  const look = opened ?? DAILY_LOOK;
   const { profile } = useProfile();
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
@@ -70,12 +74,10 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   // The API says whether this was the challenge of the day, wherever it was played from.
   const day = saved?.day?.daily ? saved.day : null;
   const streak = day && streakOn(day.streak, day.today);
-  const picture = result.type === "outcome" ? result.imageUrl : undefined;
   const challenge = day?.daily?.day;
-  const said = result.type === "score" ? `${result.value}, ${result.title}` : result.title;
-  useEffect(() => {
-    if (challenge) keepResult({ day: challenge, title: said, imageUrl: picture });
-  }, [challenge, said, picture]);
+  const { title: said, imageUrl: picture } = inShort(result);
+  const pieces = useOpened(saved?.pieces?.fresh);
+  const next = saved?.pieces?.next;
   const shared = challenge && streak ? dailyMessage(challenge, streak.days, said) : messageOf(quiz, result);
   const drawing = card ?? (challenge && streak ? dailyCard({ quiz, day: challenge, week: streak.week, days: streak.days, look, title: said, imageUrl: picture }) : shareCard(quiz, result));
   const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
@@ -103,7 +105,9 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             {climb && (climb.from === null || climb.from > climb.to) && (
               <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
             )}
+            {pieces.length > 0 && <a href={`#${PIECES_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{NEW_PIECE[pieces[0].slot]}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
           </p>
+          {!onLeave && <Unsaved quizId={quiz.id} what={opened ? "day" : poll ? "vote" : "play"} />}
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
           {poll && <p className="result-lead">{result.lead}</p>}
           <div className="result-actions mt-5 lg:mt-8">
@@ -122,6 +126,13 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
       </div>
 
       {day && !onLeave && <div className="px-4 pt-6 sm:px-6 lg:px-10"><DailyEnd played={day} quiz={quiz} look={look} xp={xpGained || (saved?.guest?.xp ?? 0)} /></div>}
+      {pieces.length > 0 && (
+        <div className="grid items-stretch gap-4 px-4 pt-6 sm:px-6 lg:grid-flow-col lg:auto-cols-fr lg:px-10">
+          <OpenedPieces items={pieces} look={me} />
+          {/* On a phone the words of the result come first. */}
+          {next && <div className="grid max-lg:hidden"><NextPieceTile next={next} look={me} /></div>}
+        </div>
+      )}
 
       <div className="grid items-start gap-x-20 gap-y-12 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:px-10 lg:pb-24 lg:pt-14">
         {result.description && (
@@ -152,7 +163,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           : saved?.guest
             ? <RankClimb climb={saved.guest.climb} xpGained={saved.guest.xp} invite={<SaveWithAccount slug={quiz.slug} />} />
             : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
-        {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={me} />}
+        {next && <div className={pieces.length > 0 ? "lg:hidden" : "max-w-[34rem]"}><NextPieceTile next={next} look={me} /></div>}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {showsAds(quiz) && relatedLoaded && (
@@ -161,7 +172,6 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>
         )}
       </div>}
-      {!!saved?.pieces?.fresh.length && <OpenedPieces fresh={saved.pieces.fresh} look={me} />}
     </div>
   );
 }

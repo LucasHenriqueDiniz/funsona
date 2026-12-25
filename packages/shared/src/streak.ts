@@ -28,9 +28,15 @@ function found({ last, run }: StreakState, today: string): { alive: boolean; hel
   return { alive: held, held };
 }
 
-/** The streak after a play on `today`. The same object when the day already counted. */
+/** The streak after a play on `today`. The same object when the day already counted. A play that arrives after a later one gives its
+ *  day back to the shield. */
 export function playOn(state: StreakState, today: string): StreakState {
-  if (state.last && state.last >= today) return state;
+  if (state.last && state.last >= today) {
+    const held = daysOf(state.run, state.last).findIndex(({ mark, day }) => mark === "S" && day === today);
+    if (held < 0) return state;
+    const days = state.days + 1;
+    return { ...state, days, best: Math.max(state.best, days), run: `${state.run.slice(0, held)}P${state.run.slice(held + 1)}` };
+  }
   const { alive, held } = found(state, today);
   const days = alive ? state.days + 1 : 1;
   return { days, best: Math.max(state.best, days), last: today, run: `${alive ? state.run : ""}${held ? "S" : ""}P`.slice(-WEEK) };

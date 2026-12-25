@@ -514,61 +514,56 @@ a.rank-row:hover {
   padding-top: 0.25rem;
 }
 
-/* ── A piece that has just opened, over the bottom of the result ────────── */
+/* ── A piece that has just opened, under the result ──────────────────────── */
 .opened {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 40;
   display: grid;
-  padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
-  pointer-events: none;
-  place-items: center;
+  scroll-margin-top: 5rem;
 }
 .opened-card {
-  position: relative;
   display: flex;
-  width: min(100%, 33rem);
   align-items: center;
   gap: 1rem;
   border-radius: 1.25rem;
   background: var(--box-hover);
-  box-shadow: 0 0 0 2px var(--color-earned), 0 1.25rem 3rem rgb(0 0 0 / 0.5);
-  padding: 0.9rem 3rem 0.9rem 0.9rem;
-  pointer-events: auto;
-  animation: opened-in 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  box-shadow: inset 0 0 0 2px var(--color-earned);
+  padding: 0.9rem;
 }
 .opened-piece {
   position: relative;
   display: grid;
-  width: 7.5rem;
+  width: 7rem;
   flex: none;
   overflow: hidden;
   border-radius: 0.9rem;
   background: var(--box);
 }
 .opened-piece .piece-show {
-  height: 7.5rem;
-  animation: piece-opens 0.8s 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  height: 8rem;
 }
 .opened-name {
-  font-size: 2rem;
+  font-size: 1.9rem;
   line-height: 1;
 }
-/* On a phone it stays low enough for "Compartilhar" to be seen above it. */
-@media (width < 30rem) {
+@media (width >= 64rem) {
   .opened-card {
-    gap: 0.85rem;
-    padding: 0.75rem 3rem 0.75rem 0.75rem;
+    gap: 1.75rem;
   }
   .opened-piece {
-    width: 6rem;
+    width: 46%;
   }
   .opened-piece .piece-show {
-    height: 6rem;
+    height: 11rem;
   }
   .opened-name {
-    font-size: 1.6rem;
+    font-size: 2.8rem;
   }
+}
+/* The lock breaks when the person gets to it. */
+.opened[data-seen] .opened-piece .piece-show {
+  animation: piece-opens 0.8s 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.opened[data-seen] .opened-lock {
+  animation: lock-breaks 0.7s 0.25s ease-in forwards;
 }
 .opened-lock {
   position: absolute;
@@ -577,27 +572,6 @@ a.rank-row:hover {
   background: rgb(8 9 30 / 0.7);
   color: #fff;
   place-items: center;
-  animation: lock-breaks 0.7s 0.45s ease-in forwards;
-}
-.opened-close {
-  position: absolute;
-  top: 0.15rem;
-  right: 0.15rem;
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  color: var(--color-text-muted);
-  place-items: center;
-}
-.opened-close:hover {
-  color: var(--color-text-primary);
-}
-@keyframes opened-in {
-  from {
-    opacity: 0;
-    transform: translateY(110%);
-  }
 }
 @keyframes piece-opens {
   from {
@@ -626,8 +600,7 @@ a.rank-row:hover {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .opened-card,
-  .opened-piece .piece-show,
+  .opened[data-seen] .opened-piece .piece-show,
   .piece[data-fresh] .piece-show {
     animation: none;
   }
@@ -639,7 +612,6 @@ a.rank-row:hover {
 /* The next one, under the result. */
 .next-piece {
   display: flex;
-  max-width: 34rem;
   align-items: center;
   gap: 1.1rem;
   overflow: hidden;

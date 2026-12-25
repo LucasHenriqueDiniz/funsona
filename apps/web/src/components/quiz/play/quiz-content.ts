@@ -131,6 +131,12 @@ export interface GameResult {
 
 export type QuizResult = TriviaResult | PersonalityResult | GameResult | PollResult;
 
+/** A result in one line, and its picture. */
+export const inShort = (result: QuizResult) => ({
+  title: result.type === "score" ? `${result.value}, ${result.title}` : result.title,
+  imageUrl: result.type === "outcome" ? result.imageUrl : undefined,
+});
+
 /** Question id to option id. */
 export type Answers = Record<string, string>;
 

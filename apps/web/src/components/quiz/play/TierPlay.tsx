@@ -214,7 +214,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   function finish() {
     const result = tierResult(compared(items, board, tally));
     const answers = Object.fromEntries(items.flatMap(({ id }) => { const tier = tierOf(board, id); return tier ? [[id, tier]] : []; }));
-    save({ result_type: "PERSONALITY_TALLY", result_value: result.value.slice(0, 120), answers });
+    save({ result_type: "PERSONALITY_TALLY", result_value: result.value.slice(0, 120), answers }, result);
     if (!rehearsal) savePlay(quiz.slug, { answers, title: result.title, game: board });
     setDone(true);
   }
