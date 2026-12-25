@@ -10,7 +10,8 @@ type Kept = [quizId: string, answers: Answers][];
 
 function read(): Kept {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "[]") as Kept;
+    const kept: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    return Array.isArray(kept) ? (kept as Kept) : [];
   } catch {
     return [];
   }
