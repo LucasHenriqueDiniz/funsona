@@ -487,13 +487,13 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
       visitorDays(c.env, { streak, daily: daily ?? before.daily }),
       extra("climb", () => weeklyClimb(c.env, VISITOR, worth)),
     ]);
-    const day: PlayedDay = { today, streak, grew: streak !== before.streak, daily: daily && { day: daily, doubled }, token };
+    const day: PlayedDay = { today, streak, grew: streak !== before.streak, daily: daily ? { day: daily, doubled } : null, token };
     return c.json({ success: true, data: { xp_gained: 0, climb: null, day, guest: climb && { xp: worth, claim, climb } } }, 201);
   }
 
   const { streak, grew, doubled, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily });
   await count();
-  const day: PlayedDay = { today, streak, grew, daily: daily && { day: daily, doubled } };
+  const day: PlayedDay = { today, streak, grew, daily: daily ? { day: daily, doubled } : null };
   return c.json({ success: true, data: { ...saved, day, climb: await climbOf(c.env, userId, [saved]), pieces: await piecesAfter(c.env, userId) } }, 201);
 });
 

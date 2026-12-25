@@ -63,7 +63,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const { profile } = useProfile();
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
-  const look = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
+  const me = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
   const poll = result.type === "poll";
@@ -152,7 +152,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           : saved?.guest
             ? <RankClimb climb={saved.guest.climb} xpGained={saved.guest.xp} invite={<SaveWithAccount slug={quiz.slug} />} />
             : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
-        {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={look} />}
+        {saved?.pieces?.next && <NextPieceTile next={saved.pieces.next} look={me} />}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
         <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {showsAds(quiz) && relatedLoaded && (
@@ -161,7 +161,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <div className="ad-space"><AdSlot slot="quiz-result" /></div>
         )}
       </div>}
-      {!!saved?.pieces?.fresh.length && <OpenedPieces fresh={saved.pieces.fresh} look={look} />}
+      {!!saved?.pieces?.fresh.length && <OpenedPieces fresh={saved.pieces.fresh} look={me} />}
     </div>
   );
 }
