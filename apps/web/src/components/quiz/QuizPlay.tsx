@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
-import { Place } from "./play/Place";
+import { bareStage, Place } from "./play/Place";
 import { outcomePictures, type Answers, type Option, type QuizPayload } from "./play/quiz-content";
 import { useQuizPlay } from "./play/use-quiz-play";
 import { useReveal } from "./play/use-reveal";
@@ -98,7 +98,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent }: PlayPro
 
   return (
     <>
-      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} onPointerMove={look}>
+      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} {...bareStage(placeOf(quiz) ?? pictures[0], questions.map(({ title }) => title))} onPointerMove={look}>
         <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={lit} />
         <div className="stage-shade" />
         {/* The light passes over the scene from the side of the answer. */}
