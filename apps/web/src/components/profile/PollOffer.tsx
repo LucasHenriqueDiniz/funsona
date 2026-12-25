@@ -36,12 +36,12 @@ export default function PollOffer({ quiz, onDismiss }: { quiz: ProfileQuiz; onDi
         {state.at === "done" ? (
           <p><strong>Pronto, agora é uma enquete.</strong> O link é o mesmo.</p>
         ) : state.at === "undone" ? (
-          <p>O quiz voltou a ser como era.</p>
+          <p>O quiz voltou a ser como era.{quiz.ads_eligible ? " Ele aparece nas listas de novo depois que a gente ler." : ""}</p>
         ) : (
           <>
             <p className="font-bold">Parece uma enquete</p>
             <p className="text-[var(--color-text-secondary)]">
-              Quem vota vê a porcentagem de cada opção. As perguntas, as imagens e o link ficam iguais.
+              Quem vota vê a porcentagem de cada opção, e não existe resposta certa. As perguntas, as opções e o link ficam iguais.
               {quiz.ads_eligible ? " O quiz sai das listas do site até a gente ler de novo." : ""}
             </p>
           </>

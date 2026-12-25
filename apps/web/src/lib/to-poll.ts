@@ -1,4 +1,4 @@
-import { pollFrom, publishProblems, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { pollFrom, publishProblems, UpdateQuizSchema, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 
 // Turns a quiz of the person into a poll, with the same questions, link and pictures. In a file of its own because the profile only
@@ -22,5 +22,7 @@ export async function toPoll(slug: string): Promise<{ error: string } | { error:
   const error = await put(quiz.id, { type: "DUEL", content });
   if (error) return { error };
   const { id, type } = quiz;
-  return { error: null, undo: publishProblems(quiz).length === 0 ? () => put(id, { type, content: quiz.content }) : null };
+  const before = { type, content: quiz.content };
+  const goesBack = publishProblems(quiz).length === 0 && UpdateQuizSchema.safeParse(before).success;
+  return { error: null, undo: goesBack ? () => put(id, before) : null };
 }
