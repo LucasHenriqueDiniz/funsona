@@ -1,0 +1,37 @@
+---
+import type { DailyChallenge } from "@funsona/shared";
+import Layout from "@/layouts/Layout.astro";
+import DailyPage from "@/components/daily/DailyPage";
+import Icon from "@/components/ui/Icon";
+import { apiFetchServer } from "@/lib/api-server";
+import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { hueOf, placeOf } from "@/lib/quiz-look";
+import { quizShareImage } from "@/lib/share-image";
+
+const { data: challenge, error, status } = await apiFetchServer<DailyChallenge>(Astro, "/daily");
+if (!challenge) {
+  if (isApiUnavailable({ error, status })) return apiUnavailableResponse(Astro.url.pathname, { error, status });
+  // No quiz can be the challenge today.
+  return Astro.redirect("/explore");
+}
+const { quiz } = challenge;
+
+const how = [
+  { hue: 285, icon: "user", title: "O mesmo para todos", text: "Todo mundo joga este quiz hoje. À meia-noite de Brasília entra outro." },
+  { hue: 60, icon: "star", title: "XP em dobro", text: "A primeira vez do dia vale o dobro no ranking, até para quem já tinha jogado este quiz antes." },
+  { hue: 235, icon: "shield", title: "Um escudo por semana", text: "Qualquer quiz mantém a sua sequência. Se você passar um dia sem jogar, o escudo segura." },
+] as const;
+---
+
+{/* Another quiz every day at one address: nothing for a search engine to keep. */}
+<Layout title={`Desafio do dia: ${quiz.title}`} description="O mesmo quiz para todo mundo, até a meia-noite. Com XP em dobro." image={quizShareImage(placeOf(quiz))} noindex scene hue={hueOf(quiz)}>
+  <DailyPage initial={challenge} client:load />
+  <section class="px-4 pb-20 pt-14 sm:px-6 lg:px-10 lg:pb-28 lg:pt-20" aria-labelledby="como">
+    <h2 id="como" class="title text-[clamp(3rem,8vw,5.5rem)]">Como funciona</h2>
+    <ul class="daily-how mt-6">
+      {how.map(({ hue, icon, title, text }) => (
+        <li style={`--hue:${hue}`}><Icon name={icon} className="h-9 w-9" /><strong class="title">{title}</strong><span>{text}</span></li>
+      ))}
+    </ul>
+  </section>
+</Layout>

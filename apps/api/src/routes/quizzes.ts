@@ -4,8 +4,14 @@ import {
   CreateQuizSchema,
   UpdateQuizSchema,
   CreateQuizResultSchema,
+  DAILY,
+  dayInBrazil,
+  joinStreaks,
   nextPiece,
+  NO_STREAK,
+  playOn,
   publishProblems,
+  type PlayedDay,
   type PlayerLook,
   type QuizTheme,
   type StoredQuizContent,
@@ -37,23 +43,26 @@ import {
   insertQuizResult,
   hasPlayed,
   hasVoted,
+  visitorPlay,
   openPieces,
   getProfileById,
   isAdmin,
   parseJson,
   serializeQuiz,
 } from "../db/client.js";
+import { challengeDay, hadDaily } from "../db/daily.js";
+import { readStreak, saveStreak } from "../db/streak.js";
 import { closeReportsOfDeleted } from "../db/moderation.js";
 import { countFinished, countLeft, numbersOf, tallyOf } from "../db/quiz-counts.js";
 import { weeklyClimb } from "../db/ranking.js";
-import { playTicket, readTicket } from "../lib/play-ticket.js";
+import { endOfPlay, playStart, playTicket, readTicket, readVisitorDays, visitorDays } from "../lib/play-ticket.js";
 import { takeReport } from "../lib/report.js";
 
 const quizzesApp = new Hono<Env>();
 
 /** A visitor in the ranking of the week, where nobody is saved. */
 const VISITOR: PlayerLook = { handle: "", display_name: "Você", level: 1 };
-const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).min(1).max(20) });
+const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).max(20), days: z.string().max(600).nullish() }).refine(({ claims, days }) => claims.length > 0 || days);
 const LeftSchema = z.object({ at: z.number().int().min(0), before: z.number().int().min(0).nullish() });
 
 /** Something that goes along with a play and is not worth losing it. */
@@ -437,6 +446,14 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
   return c.json({ success: true });
 });
 
+// A play started. Nothing is stored: the browser keeps this, and sends it back with a result that had to wait for a connection.
+quizzesApp.get("/:id/start", async (c) => {
+  const playId = z.string().uuid().safeParse(c.req.query("play"));
+  if (!playId.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  c.header("Cache-Control", "no-store");
+  return c.json({ success: true, data: { start: await playStart(c.env, c.req.param("id"), playId.data) } });
+});
+
 // Submit quiz result
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
@@ -458,26 +475,42 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const resultValue = parsed.data.result_value ?? null;
   const content = parseJson<StoredQuizContent>(quiz.content, {});
   const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
-  const { answers, left_at } = parsed.data;
+  const { answers, left_at, days, play_id: playId } = parsed.data;
+  const now = new Date();
+  const today = dayInBrazil(now);
+  let ended = await endOfPlay(c.env, quizId, parsed.data, now);
   const votes = answers && quiz.type === "DUEL" ? await votesCount(c, quizId, content, answers) : true;
   const count = () =>
     extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: votes ? answers : undefined, leftAt: left_at }));
 
   if (!userId) {
-    await incrementQuizAttempts(c.env, quizId);
-    await count();
+    const { first, arrived } = playId ? await visitorPlay(c.env, playId, now) : { first: true, arrived: now };
+    if (arrived < ended) ended = arrived;
+    // Together: the database is far from who plays, and one after the other the person waits for each trip.
+    const [daily] = await Promise.all([extra("daily", () => challengeDay(c.env, quizId, ended)), first && incrementQuizAttempts(c.env, quizId), first && count()]);
     // Nothing of a visitor is kept. The ticket makes the play theirs if they sign up, and the place is the one it would take today.
-    const [claim, climb] = await Promise.all([playTicket(c.env, { quizId, resultValue, xp }), extra("climb", () => weeklyClimb(c.env, VISITOR, xp))]);
-    return c.json({ success: true, data: { xp_gained: 0, climb: null, guest: climb && { xp, claim, climb } } }, 201);
+    const before = (days && (await readVisitorDays(c.env, days))) || { streak: NO_STREAK, daily: null };
+    const doubled = Boolean(daily) && before.daily !== daily;
+    const worth = doubled ? xp * DAILY.times : xp;
+    const streak = playOn(before.streak, daily ?? dayInBrazil(ended));
+    const [claim, token, climb] = await Promise.all([
+      playTicket(c.env, { quizId, resultValue, xp, daily: doubled ? daily : null, playId }),
+      visitorDays(c.env, { streak, daily: daily ?? before.daily }),
+      extra("climb", () => weeklyClimb(c.env, VISITOR, worth)),
+    ]);
+    const day: PlayedDay = { today, streak, grew: streak !== before.streak, daily: daily ? { day: daily, doubled } : null, token };
+    return c.json({ success: true, data: { xp_gained: 0, climb: null, day, guest: climb && { xp: worth, claim, climb } } }, 201);
   }
 
-  const saved = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp });
-  await count();
-  return c.json({ success: true, data: { ...saved, climb: await climbOf(c.env, userId, [saved]), pieces: await piecesAfter(c.env, userId) } }, 201);
+  const challenge = await extra("daily", () => challengeDay(c.env, quizId, ended));
+  const { streak, grew, daily, doubled, repeated, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: challenge, ended, playId });
+  const day: PlayedDay = { today, streak, grew, daily: daily ? { day: daily, doubled } : null };
+  const [climb, pieces] = await Promise.all([climbOf(c.env, userId, [saved]), piecesAfter(c.env, userId), !repeated && count()]);
+  return c.json({ success: true, data: { ...saved, day, climb, pieces } }, 201);
 });
 
-// The plays from before the account, by the tickets that the browser kept. A quiz that the person has played since then, or
-// a ticket handed in twice, brings nothing.
+// The plays from before the account, by the tickets that the browser kept, and the days in a row. A quiz that the person has
+// played since then, or a ticket handed in twice, brings nothing.
 quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
   const parsed = ClaimSchema.safeParse(await c.req.json().catch(() => null));
@@ -485,15 +518,27 @@ quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
   const limited = await writeLimit(c, "claim");
   if (limited) return limited;
 
-  const saved: { id: string; xp_gained: number }[] = [];
-  for (const ticket of parsed.data.claims) {
-    const play = await readTicket(c.env, ticket);
-    const quiz = play && (await getQuizById(c.env, play.quizId));
-    if (!quiz || quiz.status !== "PUBLISHED" || (await hasPlayed(c.env, userId, quiz.id))) continue;
-    saved.push(await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue: play.resultValue, xpGained: play.xp, counted: true }));
+  const today = dayInBrazil(new Date());
+  const plays = (await Promise.all(parsed.data.claims.map((ticket) => readTicket(c.env, ticket)))).filter((play) => play !== null).sort((a, b) => a.at - b.at);
+  // Before the plays, which look at the streak to give achievements. A browser from before the streak was signed has only the tickets.
+  const visitor = parsed.data.days ? await readVisitorDays(c.env, parsed.data.days) : null;
+  const own = await readStreak(c.env, userId);
+  const streak = joinStreaks(own, visitor?.streak ?? plays.reduce((state, { at }) => playOn(state, dayInBrazil(new Date(at))), NO_STREAK), today);
+  if (streak.last && (streak.days !== own.days || streak.last !== own.last || streak.best !== own.best)) await saveStreak(c.env, userId, streak);
+
+  const saved: { id: string; xp_gained: number; doubled: boolean }[] = [];
+  for (const { quizId, resultValue, xp, daily, playId } of plays) {
+    const quiz = await getQuizById(c.env, quizId);
+    if (!quiz || quiz.status !== "PUBLISHED") continue;
+    const newDaily = daily && !(await hadDaily(c.env, userId, daily)) ? daily : null;
+    if (!newDaily && (await hasPlayed(c.env, userId, quiz.id))) continue;
+    const { repeated, ...play } = await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: newDaily, counted: true, playId });
+    if (!repeated) saved.push(play);
   }
   const xp_gained = saved.reduce((sum, play) => sum + play.xp_gained, 0);
-  return c.json({ success: true, data: { xp_gained, climb: await climbOf(c.env, userId, saved), pieces: await piecesAfter(c.env, userId) } }, 201);
+  const daily = plays.at(-1)?.daily;
+  const day: PlayedDay = { today, streak, grew: false, daily: daily ? { day: daily, doubled: saved.at(-1)?.doubled ?? false } : null };
+  return c.json({ success: true, data: { xp_gained, day, climb: await climbOf(c.env, userId, saved), pieces: await piecesAfter(c.env, userId) } }, 201);
 });
 
 // Somebody closed the page in the middle of a quiz. It is only a count: which question, not who.

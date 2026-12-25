@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { GUESS, guessPoints } from "@funsona/shared";
 import Icon from "@/components/ui/Icon";
+import { DAILY_PATH } from "@/lib/daily";
 import { savePlay } from "@/lib/last-play";
 import { placeOf } from "@/lib/quiz-look";
 import { toTop } from "@/lib/scroll";
@@ -47,7 +48,7 @@ export function guessResult(guesses: Guess[]): GameResult {
 }
 
 /** A picture that shows itself little by little, and four answers. The sooner, the more points. */
-export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
+export default function GuessPlay({ quiz, currentUserId, onLeave, daily }: PlayProps) {
   const rehearsal = Boolean(onLeave);
   const pictures = useMemo(() => questionsOf(quiz).filter(({ imageUrl }) => imageUrl).map(mixed), [quiz]);
   const effect = quiz.content.reveal ?? "tiles";
@@ -134,6 +135,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
         titleRef={titleRef}
         currentUserId={currentUserId}
         onLeave={onLeave}
+        daily={daily}
         onRestart={() => {
           again();
           setGuesses({});
@@ -169,7 +171,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
 
   function finish() {
     const result = guessResult(all);
-    save({ result_type: "TRIVIA_SUM", result_value: result.value, answers: Object.fromEntries(pictures.map(({ id }) => [id, guesses[id].picked])) });
+    save({ result_type: "TRIVIA_SUM", result_value: result.value, answers: Object.fromEntries(pictures.map(({ id }) => [id, guesses[id].picked])) }, result);
     if (!rehearsal) savePlay(quiz.slug, { answers: {}, title: result.title, game: guesses });
     setDone(true);
   }
@@ -181,7 +183,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave }: PlayProps) {
       <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={shown} />
       <div className="stage-shade" />
       <div className="stage-top">
-        <ExitDialog href={`/quiz/${quiz.slug}`} answered={all.length} onLeave={onLeave} />
+        <ExitDialog href={daily ? DAILY_PATH : `/quiz/${quiz.slug}`} answered={all.length} onLeave={onLeave} />
         <h1 className="stage-title max-sm:sr-only">{quiz.title}</h1>
       </div>
 

@@ -12,8 +12,8 @@ import {
   openPieces,
 } from "../db/client.js";
 import { saveOutfit } from "../db/player.js";
-import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
-import { streakOn } from "../domain/streak.js";
+import { readStreak } from "../db/streak.js";
+import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, streakOn, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
 import { clerkClient, ifUserExists } from "../lib/clerk.js";
 import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
 import { writeLimit } from "../lib/write-limit.js";
@@ -43,12 +43,8 @@ function getProfileMediaColumns(kind: "avatar" | "banner") {
 }
 
 async function getStreak(env: Env["Bindings"], userId: string) {
-  const row = await getDb(env)
-    .prepare("SELECT current_streak, longest_streak, last_activity_date FROM user_streaks WHERE user_id = ?")
-    .bind(userId)
-    .first<{ current_streak: number; longest_streak: number; last_activity_date: string | null }>();
-  if (!row) return { current_streak: 0, longest_streak: 0, last_activity_date: null };
-  return { ...row, current_streak: streakOn(row.last_activity_date, row.current_streak, dayInBrazil(new Date())) };
+  const streak = await readStreak(env, userId);
+  return { current_streak: streakOn(streak, dayInBrazil(new Date())).days, longest_streak: streak.best, last_activity_date: streak.last };
 }
 
 usersApp.get("/me/streak", authMiddleware, requireAuth, async (c) => {

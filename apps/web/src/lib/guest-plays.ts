@@ -1,6 +1,8 @@
-import type { RankingClimb } from "@funsona/shared";
+import type { PlayedDay, RankingClimb } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
+import { forgetDays, keptDays } from "@/lib/daily";
 import type { PlayedPieces } from "@/lib/pieces";
+import { refreshDaily } from "@/lib/use-daily";
 import { refreshRanking } from "@/lib/use-ranking";
 
 // The plays of somebody with no account, waiting for one. The API gives a ticket for each, and whoever signs in on this
@@ -42,21 +44,28 @@ export interface Claimed {
   xp_gained: number;
   climb?: RankingClimb | null;
   pieces?: PlayedPieces | null;
+  day?: PlayedDay | null;
 }
 
 let claiming: Promise<Claimed | null> | null = null;
 /** The header and the result ask, and not at the same moment: the second one gets the answer of the first. */
 let claimed: Claimed | null = null;
 
-/** Makes the plays of this browser belong to who is signed in. Null when there was nothing to claim. */
+/** Makes the plays and the streak of this browser belong to who is signed in. Null when there was nothing to claim. */
 export function claimGuestPlays(): Promise<Claimed | null> {
   if (claiming) return claiming;
   const tickets = read();
-  if (tickets.length === 0) return Promise.resolve(claimed);
-  claiming = apiFetch<Claimed>("/quizzes/results/claim", { method: "POST", auth: "required", body: JSON.stringify({ claims: tickets.map(({ claim }) => claim) }) })
+  const days = keptDays().token;
+  if (tickets.length === 0 && !days) return Promise.resolve(claimed);
+  claiming = apiFetch<Claimed>("/quizzes/results/claim", { method: "POST", auth: "required", body: JSON.stringify({ claims: tickets.map(({ claim }) => claim), days }) })
     .then(({ data, status }) => {
       // Taken, or refused for good: either way the tickets are of no more use. With no answer they wait for another page.
-      if (data || (status >= 400 && status < 500 && status !== 401 && status !== 429)) write([]);
+      if (data || (status >= 400 && status < 500 && status !== 401 && status !== 429)) {
+        // A play may have been saved in the meantime.
+        write(read().filter(({ claim }) => !tickets.some((sent) => sent.claim === claim)));
+        if (keptDays().token === days) forgetDays();
+        refreshDaily();
+      }
       if (data) claimed = data;
       if (data && data.xp_gained > 0) refreshRanking();
       return data;

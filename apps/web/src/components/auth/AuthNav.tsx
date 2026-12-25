@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { getClerk } from "@/lib/clerk-client";
 import { useProfile } from "@/lib/use-profile";
 import { claimGuestPlays } from "@/lib/guest-plays";
+import { sendPlays } from "@/lib/send-plays";
 import { useRanking } from "@/lib/use-ranking";
 import Icon from "@/components/ui/Icon";
 
@@ -48,7 +49,9 @@ export default function AuthNav() {
 
   // What was played on this browser before there was an account.
   useEffect(() => {
-    if (profile) void claimGuestPlays();
+    void sendPlays().then(() => {
+      if (profile) void claimGuestPlays();
+    });
   }, [profile]);
 
   // The menu can open before Clerk's script arrives, and Clerk's own SignOutButton does nothing until then.

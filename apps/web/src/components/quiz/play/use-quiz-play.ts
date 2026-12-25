@@ -154,7 +154,7 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   function finish() {
     if (!picked) return;
     const quizResult = resultOf(quiz, answers);
-    const sent = save({ result_type: quizResult.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY", result_value: quizResult.value });
+    const sent = save({ result_type: quizResult.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY", result_value: quizResult.value }, quizResult);
     if (!sent) return;
     setResult(quizResult);
     setRevealing(hasReveal(quiz, quizResult));
