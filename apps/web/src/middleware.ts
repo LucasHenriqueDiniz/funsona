@@ -78,6 +78,13 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-XSS-Protection": "1; mode=block",
   "Referrer-Policy": "no-referrer-when-downgrade",
+  // Turns off device APIs nothing on the site uses, for the page and every
+  // frame in it (ads included). Only these three: the ad and Clerk features
+  // (attribution-reporting, browsing-topics, publickey-credentials-*, payment)
+  // are left at their defaults so nothing that loads today gets blocked. The
+  // avatar and cover pickers are <input type="file">, which camera=() does not
+  // affect.
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 // Protected routes are gated by Clerk directly. They used to be gated by
