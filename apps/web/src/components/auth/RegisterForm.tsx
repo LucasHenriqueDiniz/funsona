@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
-import { handleFrom, isPageHandle } from "@funsona/shared";
+import { HANDLE, handleFrom } from "@funsona/shared";
 import { afterLoginUrl } from "@/lib/after-login";
 import { apiFetch } from "@/lib/auth-fetch";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
+import { HANDLE_INPUT } from "@/lib/handle";
 import SocialButtons from "./SocialButtons";
-
-const usernameRules = "De 4 a 30 caracteres: letras sem acento, números e underscores. Não pode ter só números.";
 
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
 // client SDK underneath (see lib/clerk-client.ts). Sign-up is a two-step flow:
@@ -42,10 +41,10 @@ export default function RegisterForm() {
     setLoading(true);
 
     try {
-      // The address cannot be changed later, so a taken one is said now. If the question fails, the API still gives a free one.
+      // A taken address is said now. If the question fails, the API still gives a free one.
       const handle = handleFrom(username);
-      if (isPageHandle(handle) || (await apiFetch(`/profiles/${handle}`, { auth: "none" })).data) {
-        setError("Esse nome de usuário já tem dono. Escolha outro.");
+      if ((await apiFetch<{ free: boolean }>(`/profiles/${handle}/free`, { auth: "none" })).data?.free === false) {
+        setError(HANDLE.taken);
         setLoading(false);
         return;
       }
@@ -128,19 +127,12 @@ export default function RegisterForm() {
           id="register-username"
           label="Nome de usuário"
           aria-describedby="register-username-hint"
-          type="text"
-          required
-          autoComplete="off"
-          // handleFrom() cuts the address at 30.
-          minLength={4}
-          maxLength={30}
-          pattern="(?=.*[a-zA-Z])[a-zA-Z0-9_]+"
-          title={usernameRules}
+          {...HANDLE_INPUT}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="ex: maria_quiz"
         />
-        <p id="register-username-hint" className="field-hint !-mt-1 sm:col-span-2 sm:row-start-2">{usernameRules}</p>
+        <p id="register-username-hint" className="field-hint !-mt-1 sm:col-span-2 sm:row-start-2">{HANDLE.rules}</p>
         <div className="sm:col-start-2 sm:row-start-1">
           <Field id="register-display-name" label="Nome de exibição" type="text" required autoComplete="nickname" maxLength={50} value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ex: Maria Silva" />
         </div>

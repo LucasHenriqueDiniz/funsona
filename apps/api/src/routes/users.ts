@@ -6,6 +6,8 @@ import {
   getDb,
   getProfileById,
   updateProfile,
+  changeHandle,
+  isFreeHandle,
   getUserAchievements,
   getUserCreatedQuizzes,
   getUserPlayedQuizzes,
@@ -13,7 +15,7 @@ import {
 } from "../db/client.js";
 import { saveOutfit } from "../db/player.js";
 import { readStreak } from "../db/streak.js";
-import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, streakOn, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
+import { COLOUR_IDS, COSMETIC_SLOTS, dayInBrazil, HANDLE, HandleSchema, streakOn, wearable, type ColourId, type CosmeticSlot } from "@funsona/shared";
 import { clerkClient, ifUserExists } from "../lib/clerk.js";
 import { canDeleteAccount, cancelSubscriptions, deleteProfileAndFiles, uploadsPrefix } from "../lib/delete-account.js";
 import { writeLimit } from "../lib/write-limit.js";
@@ -113,6 +115,19 @@ usersApp.patch("/me", authMiddleware, requireAuth, async (c) => {
 
   const data = await updateProfile(c.env, userId, updates);
   return c.json({ success: true, data });
+});
+
+// The old address answers "not found" from here on: see migration 0015.
+usersApp.put("/me/handle", authMiddleware, requireAuth, async (c) => {
+  const userId = currentUserId(c);
+  const parsed = z.object({ handle: HandleSchema }).safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: HANDLE.rules }, 400);
+  const { handle } = parsed.data;
+  if (!(await isFreeHandle(c.env, handle, userId))) return c.json({ success: false, error: HANDLE.taken }, 409);
+  const limited = await writeLimit(c, "handle");
+  if (limited) return limited;
+  if (!(await changeHandle(c.env, userId, handle))) return c.json({ success: false, error: HANDLE.taken }, 409);
+  return c.json({ success: true, data: { handle } });
 });
 
 /** Deletes the account for good. The order is what matters: the charge stops first, so nobody pays for an account

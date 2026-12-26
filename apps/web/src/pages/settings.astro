@@ -1,5 +1,7 @@
 ---
+import { showsEmail } from "@funsona/shared";
 import { Face } from "@/components/player/Player";
+import ChangeHandle from "@/components/profile/ChangeHandle";
 import DeleteAccount from "@/components/profile/DeleteAccount";
 import ProfileSettingsForm from "@/components/profile/ProfileSettingsForm";
 import Subscription from "@/components/profile/Subscription";
@@ -14,6 +16,7 @@ if (!user) return Astro.redirect("/login");
 
 const sections: { id: string; label: string; icon: IconName }[] = [
   { id: "perfil", label: "Perfil", icon: "user" },
+  { id: "endereco", label: "Endereço", icon: "link" },
   { id: "aparencia", label: "Aparência", icon: "brush" },
   { id: "assinatura", label: "Assinatura", icon: "star" },
   { id: "excluir", label: "Excluir conta", icon: "trash" },
@@ -42,6 +45,11 @@ const sections: { id: string; label: string; icon: IconName }[] = [
             initialAvatarUrl={user.avatar_url || ""}
             initialBannerUrl={user.banner_url || ""}
           />
+        </section>
+
+        <section id="endereco" aria-labelledby="endereco-titulo">
+          <h2 id="endereco-titulo" class="title">Endereço do perfil</h2>
+          <ChangeHandle client:load current={user.handle} showsEmail={showsEmail(user.handle, user.email)} />
         </section>
 
         <section id="aparencia" aria-labelledby="aparencia-titulo">

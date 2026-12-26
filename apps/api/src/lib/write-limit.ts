@@ -20,6 +20,7 @@ const LIMITS = {
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
   left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },
   claim: { max: 10, seconds: HOUR, message: "Muitas tentativas seguidas." },
+  handle: { max: 5, seconds: DAY, message: "Você já trocou de nome de usuário 5 vezes hoje." },
   outfit: { max: 60, seconds: HOUR, message: "Muitas trocas seguidas." },
   like: { max: 30, seconds: MINUTE, message: "Muitas curtidas seguidas." },
   image: { max: 20, seconds: HOUR, message: "Você enviou 20 imagens na última hora." },
