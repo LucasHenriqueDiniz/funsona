@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, DAILY, dayInBrazil, hasPointOptions, LISTED_SQL, matchesSearch, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, DAILY, dayInBrazil, handleFrom, hasPointOptions, isPageHandle, LISTED_SQL, matchesSearch, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { friendsOn } from "../lib/env.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
@@ -81,21 +81,12 @@ export async function isAdmin(env: Env["Bindings"], userId: string) {
   return !!row?.is_admin;
 }
 
-function normalizeHandle(input: string) {
-  return input
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9_]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 30);
-}
-
 async function generateUniqueHandle(env: Env["Bindings"], base: string, selfId: string) {
   const db = getDb(env);
-  const baseHandle = normalizeHandle(base) || `user_${Date.now().toString(36)}`;
+  const baseHandle = handleFrom(base) || `user_${Date.now().toString(36)}`;
   for (let i = 0; i < 5; i++) {
     const candidate = i === 0 ? baseHandle : `${baseHandle}_${Math.random().toString(36).slice(2, 6)}`;
+    if (isPageHandle(candidate)) continue;
     const existing = await db.prepare("SELECT id FROM profiles WHERE handle = ?").bind(candidate).first<{ id: string }>();
     if (!existing || existing.id === selfId) return candidate;
   }

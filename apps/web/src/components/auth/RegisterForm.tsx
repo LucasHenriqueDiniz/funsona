@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
+import { handleFrom, isPageHandle } from "@funsona/shared";
 import { afterLoginUrl } from "@/lib/after-login";
+import { apiFetch } from "@/lib/auth-fetch";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
 import SocialButtons from "./SocialButtons";
 
@@ -9,8 +11,9 @@ const usernameRules = "De 4 a 30 caracteres: letras sem acento, números e under
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
 // client SDK underneath (see lib/clerk-client.ts). Sign-up is a two-step flow:
 // create the account, then confirm the email verification code Clerk sends.
-// The username feeds the profile handle and the display name feeds first_name
-// — exactly what the Clerk webhook maps into the FunSona profile.
+// The username is ours alone: it becomes the address of the profile, in our
+// database (apps/api/src/lib/clerk.ts), and goes along as metadata. Clerk's own
+// `username` field refuses the whole sign-up when it is off in the dashboard.
 export default function RegisterForm() {
   const [step, setStep] = useState<"form" | "verify">("form");
   const [username, setUsername] = useState("");
@@ -39,20 +42,28 @@ export default function RegisterForm() {
     setLoading(true);
 
     try {
+      // The address cannot be changed later, so a taken one is said now. If the question fails, the API still gives a free one.
+      const handle = handleFrom(username);
+      if (isPageHandle(handle) || (await apiFetch(`/profiles/${handle}`, { auth: "none" })).data) {
+        setError("Esse nome de usuário já tem dono. Escolha outro.");
+        setLoading(false);
+        return;
+      }
+
       const clerk = await getClerk();
       // Clerk follows the system's theme otherwise, and the site has its own switch.
       document.getElementById("clerk-captcha")?.setAttribute("data-cl-theme", document.documentElement.dataset.theme ?? "auto");
       await clerk.client!.signUp.create({
-        username,
         firstName: displayName,
         emailAddress: email,
         password,
+        unsafeMetadata: { handle },
       });
       await clerk.client!.signUp.prepareEmailAddressVerification({ strategy: "email_code" });
       setStep("verify");
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Erro ao criar conta"));
+      setError(clerkErrorMessage(err, "Não foi possível criar a conta. Tente de novo em instantes."));
       setLoading(false);
     }
   }
@@ -73,7 +84,7 @@ export default function RegisterForm() {
       setError("Não foi possível concluir o cadastro. Tente novamente.");
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Código incorreto. Confira o email e tente de novo"));
+      setError(clerkErrorMessage(err, "Não foi possível confirmar o código. Tente de novo em instantes."));
       setLoading(false);
     }
   }
@@ -120,9 +131,7 @@ export default function RegisterForm() {
           type="text"
           required
           autoComplete="off"
-          // Clerk asks for at least 4 characters and refuses a name made only of
-          // digits. The API cuts the profile address at 30 and drops the "_" at
-          // its ends, so a letter is required: "1234_" would become "1234".
+          // handleFrom() cuts the address at 30.
           minLength={4}
           maxLength={30}
           pattern="(?=.*[a-zA-Z])[a-zA-Z0-9_]+"

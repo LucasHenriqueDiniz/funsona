@@ -53,6 +53,35 @@ test("a photo the person uploaded stays", async () => {
   expect(await profile(ana.token)).toMatchObject({ avatar_url: "mine", email: "ana@example.com" });
 });
 
+const handleOf = (clerkId: string) => api.env.DB.prepare("SELECT handle FROM profiles WHERE clerk_user_id = ?").bind(clerkId).first<string>("handle");
+
+test("the address chosen at sign-up is the one of the profile, and who chose none gets one from the email", async () => {
+  fakeClerk.add("user_email", "bia@example.com", "Bia_Quiz");
+  fakeClerk.add("user_google", "caio@example.com");
+  await receive("user.created", "user_email");
+  await receive("user.created", "user_google");
+  expect(await handleOf("user_email")).toBe("bia_quiz");
+  expect(await handleOf("user_google")).toBe("caio");
+});
+
+test("a chosen address that is taken, or that is a page of the site, gets something added", async () => {
+  fakeClerk.add("user_first", "um@example.com", "bia_quiz");
+  fakeClerk.add("user_second", "dois@example.com", "bia_quiz");
+  fakeClerk.add("user_page", "tres@example.com", "customize");
+  for (const id of ["user_first", "user_second", "user_page"]) await receive("user.created", id);
+  expect(await handleOf("user_second")).toMatch(/^bia_quiz_\w+$/);
+  expect(await handleOf("user_page")).toMatch(/^customize_\w+$/);
+});
+
+test("what the browser wrote as an address is only a wish", async () => {
+  fakeClerk.add("user_odd", "eva@example.com", "../<b>É eu</b>");
+  fakeClerk.add("user_empty", "ivo@example.com", "___");
+  await receive("user.created", "user_odd");
+  await receive("user.created", "user_empty");
+  expect(await handleOf("user_odd")).toBe("b_e_eu_b");
+  expect(await handleOf("user_empty")).toBe("ivo");
+});
+
 test("a new user gets a profile with the name from Clerk, once", async () => {
   fakeClerk.add("user_new");
   expect(await receive("user.created", "user_new")).toBe(200);
