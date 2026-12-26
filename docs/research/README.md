@@ -85,6 +85,15 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - Full note, the per-page inventory and the bet's read script: `2026-12-02-recovery-inventory/research.md`.
   The pitch it feeds is `../pitches/recovery-after-10-03.md`.
 
+## Search: which quizzes Brazilians look for, and 100 the site can make as its own (2026-12-26)
+
+- 181 themes measured with Google's suggestions, Trends for Brazil, one search each and Quizur's sitemap. The 100 kept are
+  in `2026-12-26-quiz-demand/quiz-themes.csv`, in ten batches; none is about somebody else's work.
+- They wait for the read of the recovery experiment, never before 2027-02-06. The three guides of 10-22 had still not been
+  fetched by Google on 12-26, so a new page would most likely wait too.
+- "Quiz sobre mim" is searched more than most themes, and the friends mode that answers it is closed to Google.
+- Full note, the scores and the scripts: `2026-12-26-quiz-demand/research.md`.
+
 ## Quiz page: can the outcomes be folded? (2026-10-20)
 
 - For Search, yes, if the text is in the server HTML: Google documents accordions as indexed and as
