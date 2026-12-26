@@ -11,3 +11,4 @@ export * from "./brazil-day.js";
 export * from "./premium.js";
 export * from "./streak.js";
 export * from "./daily.js";
+export * from "./handle.js";

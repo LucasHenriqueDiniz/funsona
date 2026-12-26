@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
 import { afterLoginUrl } from "@/lib/after-login";
-import { clerkErrorCode, clerkErrorMessage, getClerk } from "@/lib/clerk-client";
+import { clerkErrorCode, clerkErrorMessage, getClerk, WRONG_CODE } from "@/lib/clerk-client";
 
 /** "Esqueci minha senha", inside the login card: ask for the email, then take the code and the new password.
  *  It also gives a password to an account that came from Google and never had one. */
@@ -48,7 +48,7 @@ export default function ResetPasswordForm({ initialEmail, onBack }: { initialEma
     setError("");
     setNotice("");
     if (!codeSent) {
-      setError("Código incorreto. Confira o email e tente de novo");
+      setError(WRONG_CODE);
       return;
     }
 

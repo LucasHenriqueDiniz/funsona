@@ -35,35 +35,47 @@ export function clerkErrorCode(err: unknown): string | undefined {
   return (err as { errors?: Array<{ code?: string }> })?.errors?.[0]?.code;
 }
 
-/** Maps Clerk API errors to short pt-BR messages; falls back to Clerk's own text. */
+/** Also said for an address with no account, when resetting a password. */
+export const WRONG_CODE = "Código incorreto. Confira o email e tente de novo.";
+const BLOCKED = "Não deu para confirmar que você não é um robô. Recarregue a página e tente de novo.";
+const LEAKED = "Essa senha apareceu em vazamentos de dados. Por segurança, crie outra em \"Esqueci minha senha\".";
+
+/** By the code of the error, and by the field when it matters. */
+const MESSAGES: Record<string, string> = {
+  form_identifier_not_found: "Email ou senha incorretos.",
+  form_password_incorrect: "Email ou senha incorretos.",
+  form_password_or_identifier_incorrect: "Email ou senha incorretos.",
+  strategy_for_user_invalid: "Essa conta não tem senha. Entre pelo Google, ou crie uma em \"Esqueci minha senha\".",
+  form_identifier_exists: "Já existe uma conta com esse email. Entre com ela, ou troque a senha se não lembrar.",
+  form_param_format_invalid__email_address: "Esse email não parece certo. Confira e tente de novo.",
+  form_param_type_invalid__email_address: "Esse email não parece certo. Confira e tente de novo.",
+  form_email_address_blocked: "Não aceitamos email temporário. Use o seu email de verdade.",
+  form_password_pwned: "Essa senha apareceu em vazamentos de dados. Escolha outra.",
+  form_password_pwned__sign_in: LEAKED,
+  form_password_compromised__sign_in: LEAKED,
+  form_password_untrusted__sign_in: LEAKED,
+  form_password_length_too_short: "Essa senha é curta. Use uma mais longa.",
+  form_password_size_in_bytes_exceeded: "Essa senha é longa demais. Use uma mais curta.",
+  form_password_not_strong_enough: "Essa senha é fácil de adivinhar. Use uma mais longa, ou misture palavras e números.",
+  form_password_matches_identifier: "A senha não pode ser igual ao seu email.",
+  form_new_password_matches_current: "Essa já é a sua senha. Escolha outra.",
+  form_code_incorrect: WRONG_CODE,
+  verification_expired: "Esse código venceu. Peça outro em \"Reenviar código\".",
+  verification_failed: "Foram muitos códigos errados. Peça outro em \"Reenviar código\".",
+  too_many_requests: "Muitas tentativas. Aguarde um pouco e tente de novo.",
+  user_locked: "Muitas tentativas com a senha errada. Por segurança, espere uma hora e tente de novo.",
+  session_exists: "Você já entrou na sua conta. Recarregue a página.",
+  captcha_invalid: BLOCKED,
+  captcha_missing_token: BLOCKED,
+  captcha_unavailable: BLOCKED,
+  action_blocked: BLOCKED,
+};
+
+/** What to say about an error of Clerk. Its own text is in English and never goes on the screen: `fallback` stands for a code that is not
+ *  in the list. */
 export function clerkErrorMessage(err: unknown, fallback: string): string {
-  const first = (err as { errors?: Array<{ code?: string; longMessage?: string; message?: string }> })
-    ?.errors?.[0];
-  if (!first) return fallback;
-  switch (first.code) {
-    case "form_identifier_not_found":
-    case "form_password_incorrect":
-      return "Email ou senha incorretos";
-    case "form_identifier_exists":
-      return "Já existe uma conta com esse email ou nome de usuário";
-    case "form_username_invalid_character":
-    case "form_username_invalid_length":
-      return "Nome de usuário inválido";
-    case "form_password_pwned":
-      return "Essa senha apareceu em vazamentos de dados — escolha outra";
-    case "form_password_length_too_short":
-      return "A senha precisa ter pelo menos 8 caracteres";
-    case "form_password_not_strong_enough":
-      return "Essa senha é fácil de adivinhar. Use uma mais longa ou misture palavras e números";
-    case "form_code_incorrect":
-      return "Código incorreto. Confira o email e tente de novo";
-    case "verification_expired":
-      return "Código expirado. Reenvie e tente novamente";
-    case "too_many_requests":
-      return "Muitas tentativas. Aguarde um pouco e tente de novo";
-    default:
-      return first.longMessage || first.message || fallback;
-  }
+  const { code, meta } = (err as { errors?: Array<{ code?: string; meta?: { paramName?: string } }> })?.errors?.[0] ?? {};
+  return MESSAGES[`${code}__${meta?.paramName}`] ?? MESSAGES[`${code}`] ?? fallback;
 }
 
 // X/Twitter was dropped: its OAuth needs a paid developer plan, and the
