@@ -4,9 +4,9 @@ export const fakeClerk = {
   /** Every call about a user fails while this is true. */
   down: false,
 
-  /** Creates the user, or changes their email. */
-  add(id: string, email?: string) {
-    this.users.set(id, clerkUser(id, email));
+  /** Creates the user, or changes their email. `handle` is the address chosen at sign-up. */
+  add(id: string, email?: string, handle?: string) {
+    this.users.set(id, clerkUser(id, email, handle));
   },
 
   find(id: string) {
@@ -17,11 +17,12 @@ export const fakeClerk = {
   },
 };
 
-function clerkUser(id: string, email = "ana@example.com") {
+function clerkUser(id: string, email = "ana@example.com", handle?: string) {
   const primaryEmailAddress = { emailAddress: email, verification: { status: "verified" } };
   return {
     id,
     username: null,
+    unsafeMetadata: handle === undefined ? {} : { handle },
     firstName: "Ana",
     lastName: "Souza",
     imageUrl: "https://img.clerk.com/ana",
