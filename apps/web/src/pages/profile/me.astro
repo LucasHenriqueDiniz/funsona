@@ -1,4 +1,5 @@
 ---
+import { isNeutralHandle } from "@funsona/shared";
 import Layout from "@/layouts/Layout.astro";
 import ProfileHeader from "@/components/profile/ProfileHeader.astro";
 import Icon from "@/components/ui/Icon";
@@ -40,6 +41,7 @@ const stats = [
       <a href="/quiz/new" class="btn btn-play"><Icon name="plus" className="h-5 w-5" />Criar quiz</a>
       <a href="/profile/customize" class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />Personalizar</a>
       <a href="/settings" class="btn btn-quiet"><Icon name="edit" className="h-5 w-5" />Editar</a>
+      {isNeutralHandle(profile.handle) && <a href="/welcome" class="btn btn-quiet"><Icon name="user" className="h-5 w-5" />Escolher nome de usuário</a>}
     </Fragment>
   </ProfileHeader>
   <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={true} numbers={has || onSale} client:load />

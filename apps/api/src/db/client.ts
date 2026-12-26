@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, DAILY, dayInBrazil, handleFrom, hasPointOptions, isPageHandle, LISTED_SQL, matchesSearch, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, DAILY, dayInBrazil, hasPointOptions, isPageHandle, LISTED_SQL, matchesSearch, neutralHandle, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { friendsOn } from "../lib/env.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
@@ -81,16 +81,44 @@ export async function isAdmin(env: Env["Bindings"], userId: string) {
   return !!row?.is_admin;
 }
 
-async function generateUniqueHandle(env: Env["Bindings"], base: string, selfId: string) {
+/** Whether a person may take an address, or anybody new when nobody is named. The ones that others gave up do not come back. */
+export async function isFreeHandle(env: Env["Bindings"], handle: string, profileId = "") {
+  if (isPageHandle(handle)) return false;
+  const taken = await getDb(env)
+    .prepare(
+      `SELECT 1 FROM profiles WHERE handle = ?1 AND id <> ?2
+       UNION ALL SELECT 1 FROM retired_handles WHERE handle = ?1 AND profile_id <> ?2 LIMIT 1`
+    )
+    .bind(handle, profileId)
+    .first();
+  return !taken;
+}
+
+/** Changes the address of a profile. The old one stays closed: migration 0015. False when somebody took the new one meanwhile. */
+export async function changeHandle(env: Env["Bindings"], id: string, handle: string): Promise<boolean> {
   const db = getDb(env);
-  const baseHandle = handleFrom(base) || `user_${Date.now().toString(36)}`;
-  for (let i = 0; i < 5; i++) {
-    const candidate = i === 0 ? baseHandle : `${baseHandle}_${Math.random().toString(36).slice(2, 6)}`;
-    if (isPageHandle(candidate)) continue;
-    const existing = await db.prepare("SELECT id FROM profiles WHERE handle = ?").bind(candidate).first<{ id: string }>();
-    if (!existing || existing.id === selfId) return candidate;
+  const now = nowIso();
+  try {
+    await db.batch([
+      db.prepare("INSERT OR REPLACE INTO retired_handles (handle, profile_id, retired_at) SELECT handle, id, ?1 FROM profiles WHERE id = ?2").bind(now, id),
+      db.prepare("UPDATE profiles SET handle = ?1, updated_at = ?2 WHERE id = ?3").bind(handle, now, id),
+      // Also for who goes back to an old one.
+      db.prepare("DELETE FROM retired_handles WHERE handle = ?1 AND profile_id = ?2").bind(handle, id),
+    ]);
+    return true;
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("UNIQUE")) return false;
+    throw err;
   }
-  return `${baseHandle}_${crypto.randomUUID().slice(0, 6)}`;
+}
+
+/** The address of a new profile: the one the person asked for, with something added when it is not free, or one that says nothing. */
+async function newHandle(env: Env["Bindings"], wished: string | null) {
+  for (let i = 0; wished && i < 5; i++) {
+    const candidate = i === 0 ? wished : `${wished}_${Math.random().toString(36).slice(2, 6)}`;
+    if (await isFreeHandle(env, candidate)) return candidate;
+  }
+  return neutralHandle();
 }
 
 // Lazily creates a `profiles` row for a Clerk user the first time they're
@@ -100,12 +128,12 @@ async function generateUniqueHandle(env: Env["Bindings"], base: string, selfId: 
 export async function ensureProfileExists(
   env: Env["Bindings"],
   id: string,
-  defaults: { handleSeed: string; displayName: string; email: string | null; avatarUrl: string | null }
+  defaults: { handle: string | null; displayName: string; email: string | null; avatarUrl: string | null }
 ) {
   const existing = await getDb(env).prepare("SELECT id FROM profiles WHERE id = ?").bind(id).first();
   if (existing) return;
 
-  const handle = await generateUniqueHandle(env, defaults.handleSeed, id);
+  const handle = await newHandle(env, defaults.handle);
   const now = nowIso();
   await getDb(env)
     .prepare(
@@ -116,7 +144,9 @@ export async function ensureProfileExists(
 }
 
 export type ClerkIdentity = {
-  handleSeed: string;
+  /** The address that the person asked for. */
+  handle: string | null;
+  /** Empty when Clerk has no name. */
   displayName: string;
   email: string | null;
   /** Whether Clerk considers `email` verified. Claiming a legacy profile by

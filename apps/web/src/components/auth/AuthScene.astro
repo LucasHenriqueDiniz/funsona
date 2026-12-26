@@ -11,6 +11,8 @@ interface Props {
   title: string;
   description: string;
   canonical: string;
+  /** Keep it out of the search. */
+  noindex?: boolean;
   /** The place, when the person did not come from a quiz. */
   scene: string;
   /** The form has more fields than fit a phone with the usual air. */
@@ -25,14 +27,14 @@ interface Props {
   facts: string[];
 }
 
-const { title, description, canonical, scene, tall = false, plate, heading, intro, headline, lead, facts } = Astro.props;
+const { title, description, canonical, noindex = false, scene, tall = false, plate, heading, intro, headline, lead, facts } = Astro.props;
 
 const slug = Astro.url.searchParams.get("redirect")?.match(/^\/quiz\/([a-z0-9-]+)(?:\/play)?(?:#|$)/)?.[1];
 const { data: quiz } = slug && slug !== "new" ? await apiFetch(`/quizzes/${slug}`) : { data: null };
 const cover: string = quiz?.cover_url || scene;
 ---
 
-<Layout canonical={canonical} title={title} description={description} hideNav={true} hideFooter={true} scene hue={coverHue(cover)}>
+<Layout canonical={canonical} noindex={noindex} title={title} description={description} hideNav={true} hideFooter={true} scene hue={coverHue(cover)}>
   <div class:list={["auth night tinted", tall && "auth-tall"]}>
     <Scene cover={cover} eager />
     <div class="auth-shade"></div>
@@ -59,7 +61,7 @@ const cover: string = quiz?.cover_url || scene;
               : <p class="auth-lead">{intro}</p>}
           </div>
           <slot />
-          <p class="auth-other"><slot name="other" /></p>
+          {Astro.slots.has("other") && <p class="auth-other"><slot name="other" /></p>}
           <p class="auth-terms"><slot name="terms" /></p>
         </div>
       </div>

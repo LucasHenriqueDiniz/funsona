@@ -55,13 +55,22 @@ test("a photo the person uploaded stays", async () => {
 
 const handleOf = (clerkId: string) => api.env.DB.prepare("SELECT handle FROM profiles WHERE clerk_user_id = ?").bind(clerkId).first<string>("handle");
 
-test("the address chosen at sign-up is the one of the profile, and who chose none gets one from the email", async () => {
+test("the address chosen at sign-up is the one of the profile, and who chose none gets one that says nothing", async () => {
   fakeClerk.add("user_email", "bia@example.com", "Bia_Quiz");
   fakeClerk.add("user_google", "caio@example.com");
   await receive("user.created", "user_email");
   await receive("user.created", "user_google");
   expect(await handleOf("user_email")).toBe("bia_quiz");
-  expect(await handleOf("user_google")).toBe("caio");
+  expect(await handleOf("user_google")).toMatch(/^fun_[0-9a-f]{8}$/);
+});
+
+test("nothing of the email is in what others see of a new account, not even when Clerk has no name", async () => {
+  fakeClerk.add("user_google", "caio.prado77@example.com", undefined, { firstName: null, lastName: null });
+  await receive("user.created", "user_google");
+  const handle = (await handleOf("user_google"))!;
+  const shown = await (await api.request(`/api/profiles/${handle}`)).text();
+  expect(JSON.parse(shown).data).toMatchObject({ handle, display_name: handle });
+  expect(shown).not.toMatch(/caio|prado|example/i);
 });
 
 test("a chosen address that is taken, or that is a page of the site, gets something added", async () => {
@@ -79,7 +88,7 @@ test("what the browser wrote as an address is only a wish", async () => {
   await receive("user.created", "user_odd");
   await receive("user.created", "user_empty");
   expect(await handleOf("user_odd")).toBe("b_e_eu_b");
-  expect(await handleOf("user_empty")).toBe("ivo");
+  expect(await handleOf("user_empty")).toMatch(/^fun_[0-9a-f]{8}$/);
 });
 
 test("a new user gets a profile with the name from Clerk, once", async () => {

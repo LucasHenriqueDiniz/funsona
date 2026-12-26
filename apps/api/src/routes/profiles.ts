@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { Env } from "../index.js";
-import { getProfileByHandle } from "../db/client.js";
+import { getProfileByHandle, isFreeHandle } from "../db/client.js";
 
 const profilesApp = new Hono<Env>();
 
@@ -17,5 +17,8 @@ profilesApp.get("/:handle", async (c) => {
 
   return c.json({ success: true, data });
 });
+
+// For the sign-up, before there is an account.
+profilesApp.get("/:handle/free", async (c) => c.json({ success: true, data: { free: await isFreeHandle(c.env, c.req.param("handle")) } }));
 
 export { profilesApp };
