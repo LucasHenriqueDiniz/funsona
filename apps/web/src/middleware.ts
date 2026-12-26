@@ -86,7 +86,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 // cross-origin round-trip on every render whose failure logged the user out.
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
-const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/amigos/novo", "/settings"];
+const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/amigos/novo", "/settings", "/welcome"];
 const OWN_QUIZ_PATH = /^\/(quiz\/[^/]+\/(edit|numbers)|amigos\/[^/]+\/edit)\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the

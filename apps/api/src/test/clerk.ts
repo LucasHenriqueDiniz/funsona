@@ -5,8 +5,8 @@ export const fakeClerk = {
   down: false,
 
   /** Creates the user, or changes their email. `handle` is the address chosen at sign-up. */
-  add(id: string, email?: string, handle?: string) {
-    this.users.set(id, clerkUser(id, email, handle));
+  add(id: string, email?: string, handle?: string, name?: { firstName: string | null; lastName: string | null }) {
+    this.users.set(id, { ...clerkUser(id, email, handle), ...name });
   },
 
   find(id: string) {
@@ -23,8 +23,8 @@ function clerkUser(id: string, email = "ana@example.com", handle?: string) {
     id,
     username: null,
     unsafeMetadata: handle === undefined ? {} : { handle },
-    firstName: "Ana",
-    lastName: "Souza",
+    firstName: "Ana" as string | null,
+    lastName: "Souza" as string | null,
     imageUrl: "https://img.clerk.com/ana",
     primaryEmailAddress,
     emailAddresses: [primaryEmailAddress],

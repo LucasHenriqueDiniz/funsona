@@ -2,7 +2,7 @@
 import { AuthenticateWithRedirectCallback } from "@clerk/astro/components";
 import Scene from "@/components/quiz/Scene.astro";
 import Layout from "@/layouts/Layout.astro";
-import { afterLoginUrl } from "@/lib/after-login";
+import { afterLoginUrl, keepRedirect } from "@/lib/after-login";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
 
@@ -10,6 +10,8 @@ import { SCENES } from "@/lib/scenes";
 // beginOAuth). Clerk's handleRedirectCallback runs here, finishes the
 // social sign-in/sign-up and forwards to the page the person came from.
 const destination = afterLoginUrl(Astro.url);
+// Who is new chooses a name first, and goes on from there.
+const welcome = Astro.url.origin + keepRedirect("/welcome", Astro.url.search);
 ---
 
 <Layout title="Entrando... | FunSona" description="Concluindo login" hideNav={true} hideFooter={true} noindex={true} scene hue={coverHue(SCENES.ship)}>
@@ -21,5 +23,5 @@ const destination = afterLoginUrl(Astro.url);
         check needs its place on this page too (see RegisterForm). */}
     <div id="clerk-captcha" class="w-[300px]" data-cl-language="pt-br" data-cl-size="flexible"></div>
   </div>
-  <AuthenticateWithRedirectCallback signInFallbackRedirectUrl={destination} signUpFallbackRedirectUrl={destination} />
+  <AuthenticateWithRedirectCallback signInFallbackRedirectUrl={destination} signUpFallbackRedirectUrl={welcome} />
 </Layout>

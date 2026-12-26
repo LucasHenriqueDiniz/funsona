@@ -29,6 +29,7 @@ interface UserProfile {
   id: string;
   handle: string;
   display_name: string;
+  email?: string | null;
   avatar_url?: string;
   avatar_path?: string;
   avatar_source?: "external" | "storage";

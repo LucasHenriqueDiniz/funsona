@@ -24,14 +24,13 @@ export async function ifUserExists<T>(call: Promise<T>): Promise<T | null> {
 /** What a profile takes from the Clerk user behind it. */
 export function identityOf(user: User): ClerkIdentity {
   const primaryEmail = user.primaryEmailAddress ?? user.emailAddresses[0] ?? null;
-  const email = primaryEmail?.emailAddress ?? null;
-  // What the person chose at sign-up (RegisterForm). Who comes from Google chose nothing. The browser writes it, so it is only a wish:
-  // ensureProfileExists() cleans it, and gives another when it is taken.
+  // What the person chose at sign-up (RegisterForm). Who comes from Google chose nothing, and the profile is public: nothing in it may
+  // come from the email. The browser writes this, so it is only a wish: ensureProfileExists() gives another when it is taken.
   const chosen = user.unsafeMetadata.handle;
   return {
-    handleSeed: (typeof chosen === "string" && handleFrom(chosen)) || user.username || email?.split("@")[0] || `user_${user.id.slice(-8)}`,
-    displayName: [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || email?.split("@")[0] || "user",
-    email,
+    handle: (typeof chosen === "string" && handleFrom(chosen)) || (user.username && handleFrom(user.username)) || null,
+    displayName: [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || "",
+    email: primaryEmail?.emailAddress ?? null,
     emailVerified: primaryEmail?.verification?.status === "verified",
     avatarUrl: user.imageUrl || null,
   };

@@ -23,6 +23,7 @@ import { reportStripeKey } from "./lib/subscriptions.js";
 import { deleteUnusedPictures } from "./lib/user-pictures.js";
 import { isAllowedOrigin } from "./lib/origins.js";
 import { secret } from "./lib/env.js";
+import { floodGuard } from "./middleware/flood.js";
 import type { AuthState } from "./middleware/auth.js";
 
 export type Env = {
@@ -36,6 +37,8 @@ export type Env = {
     DB: D1Database;
     QUIZ_IMAGES: R2Bucket;
     PROFILE_MEDIA: R2Bucket;
+    /** The Workers rate limit binding of middleware/flood.ts. */
+    WRITES?: RateLimit;
     ENVIRONMENT: string;
     /** "on" opens the Premium checkout. Anything else, or nothing, keeps it closed. */
     PREMIUM_SALES?: string;
@@ -91,6 +94,9 @@ app.use(
     credentials: true,
   })
 );
+
+// After CORS, so that the browser can read the refusal.
+app.use(floodGuard);
 
 app.use(async (c, next) => {
   const required = ["CLERK_PUBLISHABLE_KEY", "CLERK_SECRET_KEY"] as const;
