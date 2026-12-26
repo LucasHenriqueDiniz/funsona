@@ -20,6 +20,8 @@ const LIMITS = {
   report: { max: 10, seconds: MINUTE, message: "Muitas denúncias seguidas." },
   left: { max: 40, seconds: MINUTE, message: "Muitas jogadas seguidas." },
   claim: { max: 10, seconds: HOUR, message: "Muitas tentativas seguidas." },
+  // The profile, a quiz or a quiz for friends that already exists.
+  edit: { max: 60, seconds: HOUR, message: "Você salvou muitas mudanças na última hora." },
   handle: { max: 5, seconds: DAY, message: "Você já trocou de nome de usuário 5 vezes hoje." },
   outfit: { max: 60, seconds: HOUR, message: "Muitas trocas seguidas." },
   like: { max: 30, seconds: MINUTE, message: "Muitas curtidas seguidas." },
@@ -38,7 +40,7 @@ const LIMITS = {
  *  Call it after the checks that can still refuse the request, so a mistake does not spend a daily limit.
  *
  *  The counts are in D1, not in a Workers rate limit binding: that one only has windows of 10 and 60 seconds,
- *  and each Cloudflare location counts on its own. */
+ *  and each Cloudflare location counts on its own. It is good against a flood: middleware/flood.ts. */
 export async function writeLimit(c: Context<Env>, name: keyof typeof LIMITS, who = c.get("userId")): Promise<Response | null> {
   const { max, seconds, message, closed } = { closed: false, ...LIMITS[name] };
   const wait = await countWrite(c, name, `${name}:${who ?? (await visitorKey(c))}`, max, seconds);
@@ -84,7 +86,7 @@ async function countWrite(c: Context<Env>, name: string, key: string, max: numbe
 export const visitorKey = (c: Context<Env>): Promise<string> => sign(c.env, connection(c.req.header("CF-Connecting-IP") ?? ""));
 
 /** One connection gets one IPv4 address, or a whole IPv6 /64: the first four of its eight groups. */
-function connection(address: string): string {
+export function connection(address: string): string {
   if (!address.includes(":")) return address;
   const [start, end] = address.split("::").map((side) => side.split(":").filter(Boolean));
   const zeros = end ? Array<string>(Math.max(0, 8 - start.length - end.length)).fill("0") : [];

@@ -153,3 +153,70 @@ test("likes, 30 a minute, liking and unliking", async () => {
   const toggle = () => api.request(`/api/quizzes/${quiz.id}/like`, { method: n++ % 2 ? "DELETE" : "POST", as: ana });
   expect(await repeat(31, toggle)).toEqual([...Array(30).fill(200), 429]);
 });
+
+test("edits, 60 an hour over the profile and the quizzes", async () => {
+  const edits = [
+    () => api.request("/api/users/me", { method: "PATCH", as: ana, json: { bio: "Oi" } }),
+    () => api.request(`/api/quizzes/${quiz.id}`, { method: "PATCH", as: ana, json: { title: "Que café é você hoje?" } }),
+  ];
+  let n = 0;
+  expect(await repeat(61, () => edits[n++ % 2]())).toEqual([...Array(60).fill(200), 429]);
+});
+
+describe("a flood from one connection", () => {
+  /** Lets through as many as the real one, in a minute that does not end. */
+  const limitOf = 240;
+  let counts: Map<string, number>;
+  beforeEach(() => {
+    counts = new Map();
+    api.env.WRITES = {
+      limit: async ({ key }) => {
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+        return { success: counts.get(key)! <= limitOf };
+      },
+    };
+  });
+  afterEach(() => void delete api.env.WRITES);
+
+  const contact = (ip: string) => api.request("/api/contact", { method: "POST", headers: { "CF-Connecting-IP": ip }, json: {} });
+
+  test("the 241st write is refused before anything looks at it, and reading goes on", async () => {
+    expect(new Set(await repeat(limitOf, () => contact("203.0.113.7")))).toEqual(new Set([400]));
+    const refused = await contact("203.0.113.7");
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get("Retry-After")).toBe("60");
+    expect((await api.request(`/api/quizzes/${quiz.slug}`, { headers: { "CF-Connecting-IP": "203.0.113.7" } })).status).toBe(200);
+    expect((await contact("203.0.113.8")).status).toBe(400);
+  });
+
+  test("the notices of Clerk and Stripe are never refused", async () => {
+    counts.set("203.0.113.7", limitOf);
+    for (const path of ["/api/webhooks/clerk", "/api/stripe/webhook"])
+      expect((await api.request(path, { method: "POST", headers: { "CF-Connecting-IP": "203.0.113.7" }, body: "{}" })).status).toBe(400);
+  });
+
+  test("without an answer from the counter, people go on", async () => {
+    api.env.WRITES = { limit: () => Promise.reject(new Error("no answer")) };
+    expect((await play({ ip: "203.0.113.7" })).status).toBe(201);
+  });
+
+  test("two people and a visitor in one house, one short quiz after the other, meet no limit", async () => {
+    const ip = "203.0.113.7";
+    const bia = await api.createUser();
+    const quizzes = await Promise.all(Array.from({ length: 10 }, () => api.createQuiz(ana)));
+    const statuses: number[] = [];
+    const send = async (path: string, as?: TestUser, json: unknown = {}, method = "POST") => {
+      statuses.push((await api.request(path, { method, as, headers: { "CF-Connecting-IP": ip }, json })).status);
+    };
+    // Ten quizzes in a minute each is one every six seconds, faster than anybody reads one.
+    for (const { id, slug } of quizzes) {
+      for (const who of [ana, bia, undefined]) await send(`/api/quizzes/${id}/results`, who, { result_type: "TRIVIA_SUM", result_value: "1/5" });
+      for (const who of [ana, bia]) await send(`/api/quizzes/${id}/like`, who);
+      await send(`/api/quizzes/${id}/left`, undefined, { at: 1 });
+      wait(6);
+      if (statuses.length % 4 === 0) await send(`/api/quizzes/${slug}/comments`, ana, { content: "Adorei" });
+    }
+    expect(statuses.filter((status) => status >= 400)).toEqual([]);
+    expect(statuses.length).toBeGreaterThan(60);
+  });
+});

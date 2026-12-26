@@ -67,6 +67,8 @@ friendsApp.patch("/:code", authMiddleware, requireAuth, async (c) => {
   if (!parsed.success) return refuse(c, "Invalid input", 400);
   const quiz = await ownQuiz(c);
   if (!quiz) return missing(c);
+  const limited = await writeLimit(c, "edit");
+  if (limited) return limited;
   if ("closed" in parsed.data) {
     await closeFriendsQuiz(c.env, quiz.id, parsed.data.closed);
     return c.json({ success: true, data: { code: quiz.code } });

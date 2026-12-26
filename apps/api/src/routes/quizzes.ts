@@ -405,6 +405,9 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
     if (problem) return c.json({ success: false, error: problem.message }, 400);
   }
 
+  const limited = byAdmin ? null : await writeLimit(c, "edit");
+  if (limited) return limited;
+
   const normalizedTags = parsed.data.tags !== undefined ? normalizeTags(parsed.data.tags) : undefined;
   const updates = {
     ...parsed.data,

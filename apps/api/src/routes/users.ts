@@ -113,6 +113,9 @@ usersApp.patch("/me", authMiddleware, requireAuth, async (c) => {
     return c.json({ success: false, error: "No fields to update" }, 400);
   }
 
+  const limited = await writeLimit(c, "edit");
+  if (limited) return limited;
+
   const data = await updateProfile(c.env, userId, updates);
   return c.json({ success: true, data });
 });

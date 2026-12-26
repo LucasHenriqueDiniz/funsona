@@ -28,6 +28,13 @@ bucket_name = "funsona-quiz-images"
 binding = "PROFILE_MEDIA"
 bucket_name = "funsona-profile-media"
 
+# Writes that one connection may send in a minute: src/middleware/flood.ts. Wrangler 4.36 calls this [[ratelimits]].
+[[unsafe.bindings]]
+name = "WRITES"
+type = "ratelimit"
+namespace_id = "4201"
+simple = { limit = 240, period = 60 }
+
 # Deletes old messages and reports once a day: src/lib/retention.ts.
 [triggers]
 crons = ["5 7 * * *"]
