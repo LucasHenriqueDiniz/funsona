@@ -51,7 +51,7 @@ adding addresses before the read. They live in `scripts/originals/`, outside the
 | the text, one file per quiz, in git | `scripts/originals/quizzes/<slug>.json` |
 | the rules a quiz passes before it is written | `problemsOf` in `scripts/originals/quiz.mjs` |
 | write | `node scripts/originals/publish.mjs check`, then `insert` or `update --target local\|remote <slug>…` |
-| pictures: cover, results, questions and items | `node scripts/originals/pictures.mjs <folder> --upload`, with the source and licence of each cover in `scripts/originals/covers.json` |
+| the text, the pictures and the look of a new one | the `new-quizzes` skill |
 
 - **A quiz goes in closed** (`ads_eligible = 0`): the link plays, and the page is `noindex`, without ads, out of the lists and
   the sitemap. Playing it is the owner's review. `publish.mjs open … <slug>` is for the ones the owner approves, by name.

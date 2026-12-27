@@ -1,0 +1,687 @@
+{
+  "slug": "que-tipo-de-amiga-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que tipo de amiga você é? Da mãe do grupo à que sumiu",
+  "description": "A mãe, a sumida, a barraqueira, a conselheira, a fotógrafa ou a atrasada? Dez perguntas pra saber quem você é no grupo das amigas.",
+  "tags": [
+    "Amizade",
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo grupo de amigas tem as mesmas seis. Muda o nome, muda a cidade, mas tem sempre uma que leva remédio na bolsa e outra que respondeu a mensagem de março agora.\n\nResponde pensando no seu grupo de verdade, aquele que já mudou de nome onze vezes. Vale pra amigo também, é só trocar o a pelo o.",
+    "what_youll_learn": "Qual das seis amigas é você, por que o grupo não funciona sem você e o que elas comentam quando você sai da mesa. Com carinho. Quase sempre.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra uma amiga e 1 pra outra. O bom mesmo é mandar pro grupo, cada uma faz e depois vocês brigam pra ver quem é a barraqueira."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O grupo tá marcando de sair",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗓️",
+          "label": "Eu fecho o dia, a hora e quem vai com quem",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Vi. Respondo depois. Era sexta passada?",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "Vamos naquele lugar? O gerente me conhece, a gente já brigou",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "Pergunto se tá tudo bem com a que não respondeu",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📍",
+          "label": "Escolho pela luz do lugar",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😅",
+          "label": "Já confirmei. Vou chegar às dez",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "barraqueira": 1
+          }
+        }
+      ],
+      "image": "question-89dabcf49611e51b.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Uma amiga terminou o namoro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "Tô na porta dela com comida",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "Mandei um áudio de sete minutos três dias depois",
+          "outcomeWeights": {
+            "sumida": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚗",
+          "label": "Passa o endereço dele",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Escuto. Eu já sabia desde o começo",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "Ela vai postar uma foto maravilhosa hoje, e fui eu que tirei",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕐",
+          "label": "Fui consolar e cheguei quando ela já tinha voltado com ele",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-85d21b389ec2f536.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O que tem na sua bolsa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💊",
+          "label": "Remédio, agulha, linha, bolacha",
+          "outcomeWeights": {
+            "mae": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍂",
+          "label": "Um convite de casamento do ano passado",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔑",
+          "label": "Chave de fenda. Nunca se sabe",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "Lenço de papel e um caderninho",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔋",
+          "label": "Três baterias e um batom de cada cor",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪮",
+          "label": "O secador, porque eu saí correndo",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-37a515ed67df9a0a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Olharam torto pra uma de vocês",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛑",
+          "label": "Tiro todo mundo dali",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "Eu não tava. Me contaram",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👊",
+          "label": "Seguraram o meu braço",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Olho pra pessoa por três segundos e ela pede desculpa",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📹",
+          "label": "Filmei tudo",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚕",
+          "label": "Cheguei no fim e quis saber desde o começo",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-e4893cf30224b000.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Seu apelido no grupo seria",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐔",
+          "label": "“Mainha”",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "“Lenda urbana”",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧨",
+          "label": "“Processo”",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "“Terapia”",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📸",
+          "label": "“Vira de lado”",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐢",
+          "label": "“Já tô indo”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-36035059ac513323.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Viagem de vocês. O que sobra pra você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "Passar protetor nas costas de seis pessoas",
+          "outcomeWeights": {
+            "mae": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏝️",
+          "label": "Fui na última hora, nem sei quem pagou",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "Reclamar na recepção",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Dividir quem dorme com quem, sem briga",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "Acordar todo mundo às cinco por causa do nascer do sol",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛬",
+          "label": "Quase perdemos o avião por minha causa. Quase",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "barraqueira": 1
+          }
+        }
+      ],
+      "image": "question-fc4182c2c1815845.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Uma delas apareceu com um namorado novo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍝",
+          "label": "Já chamei pra jantar e perguntei se ele come cebola",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "Namorado? Desde quando?",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "Achei o processo dele em nove minutos",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤨",
+          "label": "Gostei. Mas anotei uma coisinha",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👫",
+          "label": "Ele tira foto torta. Difícil",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙋",
+          "label": "Conheci no terceiro mês, cheguei tarde nos outros",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-2a5f11a24361f4b3.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Grupo com 300 mensagens não lidas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📌",
+          "label": "Leio tudo e respondo uma por uma",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧹",
+          "label": "Trezentas? São duas mil",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "Pulo direto pro barraco",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Leio, e chamo no particular quem tava estranha",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖼️",
+          "label": "Procuro se alguém postou a minha foto",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏩",
+          "label": "“Gente, resume”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-690808d574db14ab.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que você mais fala pra elas?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "“Avisa quando chegar”",
+          "outcomeWeights": {
+            "mae": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💌",
+          "label": "“Que saudade, a gente precisa se ver”",
+          "outcomeWeights": {
+            "sumida": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥊",
+          "label": "“Ele falou O QUÊ?”",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "“E o que você acha que isso quer dizer?”",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "“Fica aí, não se mexe”",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙏",
+          "label": "“Desculpa, desculpa, desculpa”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-3890c994c4315eb9.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Aniversário de uma de vocês",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧁",
+          "label": "Fiz o bolo",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗓️",
+          "label": "Dei parabéns no dia seguinte, com um textão lindo",
+          "outcomeWeights": {
+            "sumida": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "Puxei o “com quem será” e deu confusão",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💐",
+          "label": "Escrevi uma carta à mão",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎥",
+          "label": "Fiz um vídeo com fotos desde 2012",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎁",
+          "label": "Cheguei com o presente ainda na sacola da loja",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-e4de68b618b79d59.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "mae",
+      "title": "A mãe do grupo",
+      "description": "“Levou casaco?” Ela tem trinta anos e CNPJ, e você perguntou se ela levou casaco.\n\nNa sua bolsa mora uma farmácia, um lanche e o carregador que serve em todo mundo. Você sabe quem é alérgica a camarão e quem ainda tá chorando por aquele traste. O grupo inteiro dorme melhor porque você existe.\n\nE quem pergunta se VOCÊ chegou bem? Manda isso aqui pra elas verem.",
+      "image": "outcome-ed58fb6e067171a1.webp"
+    },
+    {
+      "key": "sumida",
+      "title": "A sumida",
+      "description": "Última vez vista: aniversário da Carol. De 2025.\n\nVocê ama as suas amigas e não responde mensagem, e as duas coisas são verdade ao mesmo tempo. Aí um dia aparece do nada, com um áudio de sete minutos, e a conversa continua como se vocês tivessem se visto ontem.\n\nElas já não estranham. Mas um coraçãozinho numa quarta-feira, sem motivo, faz milagre.",
+      "image": "outcome-43a4c71219422f84.webp"
+    },
+    {
+      "key": "barraqueira",
+      "title": "A barraqueira do bem",
+      "description": "Olharam torto pra sua amiga. Ela nem viu. Você já tirou o brinco.\n\nVocê briga na fila, no banco, no comentário da foto e com o ex de cada uma, em ordem alfabética. Metade das vezes você tinha razão. Na outra metade vocês mudaram de bar.\n\nNinguém no mundo se sente tão defendida quanto as suas amigas. Só deixa elas ganharem uma briga sozinhas de vez em quando.",
+      "image": "outcome-0aaeab373f785e1f.webp"
+    },
+    {
+      "key": "conselheira",
+      "title": "A conselheira",
+      "description": "Elas contam o caso, você escuta até o fim, dá um gole no chá e fala uma frase. Silêncio. Alguém chora.\n\nVocê enxerga longe e fala baixo. Já avisou de três namorados, dois empregos e uma franja, e nunca disse “eu avisei”, só levantou a sobrancelha.\n\nUm detalhe: a sua vida anda meio sem conselho. Senta do outro lado da mesa hoje.",
+      "image": "outcome-576dea96221d888e.webp"
+    },
+    {
+      "key": "fotografa",
+      "title": "A fotógrafa oficial",
+      "description": "“Mais uma. Agora de verdade. Agora rindo.”\n\nO grupo só tem memória por sua causa. Você acha a luz, muda a mesa de lugar, faz a Carol subir numa cadeira, e o resultado é que todo mundo tem uma foto de perfil decente. Você quase não aparece em nenhuma.\n\nEntrega o celular pra alguém. Vai sair tremida, e daqui a dez anos é essa que você vai querer.",
+      "image": "outcome-7c8c3593adfd2ac7.webp"
+    },
+    {
+      "key": "atrasada",
+      "title": "A que tá saindo de casa",
+      "description": "Marcaram oito. Às oito e vinte você mandou “gente, o que vocês vão vestir?”.\n\nVocê chega quando já pediram a sobremesa, linda, com uma história ótima sobre o motivo, e em cinco minutos a mesa tá chorando de rir. Elas te xingam até a hora em que você entra.\n\nExiste um grupo sem você em que o horário combinado é outro. Agora você sabe.",
+      "image": "outcome-6d3169bd144b5fea.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink macaws | QUE TIPO / DE AMIGA / VOCÊ É? | 💅 📱 ❤️ | FAZ O TESTE",
+    "q1": "lime 📅 💬 👯",
+    "q2": "blue 💔 😭 🍦",
+    "q3": "pink 👜 ❓ 💄",
+    "q4": "red 👀 😠 💥",
+    "q5": "purple 🏷️ 😂 💬",
+    "q6": "cyan 🏖️ 🧳 🚗",
+    "q7": "hot 🧔 ❤️ 👀",
+    "q8": "indigo 📱 💬 🔔",
+    "q9": "gold 💬 ❤️ 👯",
+    "q10": "orange 🎂 🎈 🥳",
+    "mae": "orange hen 💊 🧥",
+    "sumida": "indigo cat-asleep 👻 📱",
+    "barraqueira": "red goose-flying 💢 📣",
+    "conselheira": "teal owl-angry 🍵 🧠",
+    "fotografa": "hot flamingo 📸 ✨",
+    "atrasada": "yellow sloth ⏰ 🚿"
+  },
+  "cover": "cover-s18371d10f9eb177a.webp"
+}

@@ -26,7 +26,7 @@ const withPicture = (field) => ({ image, gif, ...entry }) => (image || gif ? { .
 
 /** The emoji of an answer, as the address of its sticker. */
 const withSticker = ({ sticker, ...answer }) => (sticker ? { ...answer, imageUrl: `${STICKERS}${emojiCode(sticker)}.webp` } : answer);
-const withStickers = ({ answers, options, ...question }) => ({ ...question, ...(answers && { answers: answers.map(withSticker) }), ...(options && { options: options.map(withSticker) }) });
+const withStickers = ({ answers, options, ...question }) => ({ ...question, ...(answers && { answers: answers.map(withSticker) }), ...(options && { options: options.map(withPicture("imageUrl")) }) });
 
 /** The GIF that goes on a drawn cover is at the end of its address: a list knows nothing else of the quiz. */
 const coverOf = ({ cover, art }) => (cover ? `${MEDIA}${cover}${art?.scene ? `#${art.scene}` : ""}` : null);

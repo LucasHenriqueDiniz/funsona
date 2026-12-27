@@ -1,0 +1,449 @@
+{
+  "slug": "teste-de-coloracao-pessoal",
+  "type": "PERSONALITY",
+  "title": "Teste de coloração pessoal grátis: qual é a sua cartela?",
+  "description": "Nove perguntas com espelho e luz do dia pra ter uma pista: primavera, verão, outono ou inverno, e que cores usar perto do rosto.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "Moda"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tem uma blusa no seu armário que todo mundo elogia e outra que faz perguntarem se você dormiu. Quase sempre é a cor.\n\nA coloração pessoal olha pra três coisas: se a sua pele puxa pro quente ou pro frio, se ela pede cor clara ou escura, e se fica melhor com cor viva ou apagadinha. Faz perto da janela, de dia, sem maquiagem e sem filtro. Lâmpada amarela engana.",
+    "what_youll_learn": "Em qual das quatro estações você tem mais chance de cair, que cores testar perto do rosto, que metal combina e que cor deixar pra calça. Dá pra usar já na próxima vez que você abrir o armário.",
+    "how_scoring_works": "Cada resposta dá pontos pras estações que têm aquela característica. A análise de verdade é feita ao vivo, com tecidos perto do rosto, e hoje divide cada estação em três, doze ao todo. Aqui é um primeiro palpite, de graça, pra você ir pro espelho sabendo o que procurar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Olha as veias do pulso, na luz do dia",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💚",
+          "label": "Esverdeadas, bem claras",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "Azuladas, clarinhas",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫒",
+          "label": "Verdes, em tom de oliva",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💜",
+          "label": "Roxas ou azul-escuras",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-9817b42a1ff04570.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Dourado ou prateado perto do rosto?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✨",
+          "label": "Dourado clarinho, e a pele acende",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤍",
+          "label": "Prata fosca ou pérola",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥉",
+          "label": "Dourado velho, cobre, bronze",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💎",
+          "label": "Prata bem brilhante",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-f7603b67ace04ebd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O que acontece quando você toma sol?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😊",
+          "label": "Fico dourado, ou com sarda",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦐",
+          "label": "Fico rosa antes de qualquer coisa",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥮",
+          "label": "Bronzeio fácil, num tom de caramelo",
+          "outcomeWeights": {
+            "outono": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌰",
+          "label": "Quase não mudo, ou fico num marrom fechado",
+          "outcomeWeights": {
+            "inverno": 2,
+            "outono": 1
+          }
+        }
+      ],
+      "image": "question-217c526e36c57e11.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O seu cabelo, na cor que nasceu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍯",
+          "label": "Loiro-mel, ruivo claro, castanho que brilha dourado",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌾",
+          "label": "Loiro acinzentado, castanho sem brilho dourado",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍁",
+          "label": "Castanho quente, ruivo escuro, com reflexo avermelhado",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "Preto, castanho bem escuro ou já branco",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-bf7da971abe75b33.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Branco puro perto do rosto",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥛",
+          "label": "Prefiro um branco cremoso",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "Fica duro demais, um cinza clarinho cai melhor",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Fico amarelado, off-white funciona",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⭐",
+          "label": "Fica lindo, parece que me iluminaram",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-4d2ed65c88a743dc.webp"
+    },
+    {
+      "id": "q6",
+      "title": "E o preto?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌚",
+          "label": "Pesa, aparece mais a roupa que eu",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩶",
+          "label": "Marca a olheira. Azul-marinho vai melhor",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟤",
+          "label": "Troco por marrom sem pena",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "É a minha farda",
+          "outcomeWeights": {
+            "inverno": 2,
+            "outono": 1
+          }
+        }
+      ],
+      "image": "question-7418200d2f8928e2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Que cor de batom, camiseta ou cachecol te rende elogio?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍑",
+          "label": "Coral, pêssego, salmão",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Rosa-antigo, malva",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "Tijolo, terracota, mostarda",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍒",
+          "label": "Vermelho-cereja, pink, vinho frio",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-b28b977201b49da1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual destas te deixa com cara de doente?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚫",
+          "label": "Preto e cinza-chumbo",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍊",
+          "label": "Laranja vivo",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩷",
+          "label": "Rosa-bebê e azul-gelo",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏜️",
+          "label": "Bege, mostarda, tom de areia",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-5ae598870142051a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Os seus olhos",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍯",
+          "label": "Claros e dourados: mel, verde com amarelo, azul-aceso",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Suaves: azul-acinzentado, verde-acinzentado, castanho macio",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌿",
+          "label": "Castanho quente, avelã, verde-oliva",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Castanho quase preto, ou muito claros, com o branco bem branco",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-c67fa2300c7a9017.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "primavera",
+      "title": "Primavera: quente, clara e acesa",
+      "description": "Sua pele tem cara de fim de tarde. Cor quente e viva acorda o seu rosto, e tom apagado te deixa com ar de gripe.\n\nTesta perto do rosto: coral, pêssego, amarelo-ovo, verde-folha, turquesa. No lugar do branco puro, off-white. No lugar do preto, marrom-claro ou azul-marinho aceso.\n\nDourado costuma vencer do prateado. E aquela blusa preta que você ama pode virar calça, longe do rosto, que ninguém briga com ela.",
+      "image": "outcome-5fca3e30069d66a8.webp"
+    },
+    {
+      "key": "verao",
+      "title": "Verão: fria, clara e suave",
+      "description": "Parece contradição, mas na coloração pessoal o verão é frio. Pensa em mar com névoa.\n\nTesta perto do rosto: rosa-antigo, lavanda, azul-sereno, malva, verde-água, cinza-claro. Cor muito forte chega antes de você no lugar. Laranja, em geral, não é seu amigo.\n\nPrata, ouro branco e pérola combinam bem. Se quiser um escuro, vai de azul-marinho ou cinza-chumbo no lugar do preto.",
+      "image": "outcome-cc66369cdaa46d85.webp"
+    },
+    {
+      "key": "outono",
+      "title": "Outono: quente, profunda e terrosa",
+      "description": "Você e uma camisa cor de ferrugem nasceram um pro outro.\n\nTesta perto do rosto: terracota, mostarda, verde-oliva, caramelo, tijolo, vinho quente. Rosa-bebê e azul-gelo costumam lavar o seu rosto. Marrom-chocolate faz por você o que o preto faz pelos outros.\n\nDourado envelhecido, cobre e bronze ficam lindos. E você é das poucas pessoas que podem usar bege sem parecer que esqueceu de se vestir.",
+      "image": "outcome-962842908c753f9d.webp"
+    },
+    {
+      "key": "inverno",
+      "title": "Inverno: fria, intensa e com contraste",
+      "description": "Preto do lado de branco, os dois puros, e você ótimo no meio. Isso é raro.\n\nTesta perto do rosto: vermelho-cereja, azul-royal, pink, verde-esmeralda, roxo, preto e branco de verdade. Tom terroso e bege tendem a apagar você.\n\nPrata e brilho frio são os seus. Quando bater a dúvida entre duas cores, leva a mais forte. O seu rosto aguenta.",
+      "image": "outcome-0503b7b7797d78f2.webp"
+    }
+  ],
+  "art": {
+    "cover": "rainbow chameleon | QUAL É A / SUA COR? | 🎨 🌸 ❄️ | COLORAÇÃO PESSOAL",
+    "q1": "teal 🔎 ✋ ☀️",
+    "q2": "gold 💍 🪞 ❓",
+    "q3": "orange ☀️ 🧴 🏖️",
+    "q4": "brown 💇 🪮 ❓",
+    "q5": "blue 👕 🪞 🤍",
+    "q6": "grape 🖤 👗 ❓",
+    "q7": "hot 💄 🧣 💬",
+    "q8": "lime 🤢 🧥 🚫",
+    "q9": "cyan 👁️ ✨ 🪞",
+    "primavera": "#ff9a56+#ffd23f 🌷 ☀️ 🍑",
+    "verao": "#8fb8ff+#e7a6d8 🌸 🌊 🪻",
+    "outono": "#c65a11+#e0a526 🍂 🎃 🧡",
+    "inverno": "#1b2bff+#ff0a54 ❄️ 💎 🖤"
+  },
+  "cover": "cover-s5a57c8b4f8da8fa9.webp"
+}

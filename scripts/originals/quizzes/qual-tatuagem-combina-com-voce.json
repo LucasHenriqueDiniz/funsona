@@ -1,0 +1,694 @@
+{
+  "slug": "qual-tatuagem-combina-com-voce",
+  "type": "PERSONALITY",
+  "title": "Qual tatuagem combina com você? Faz antes de marcar horário",
+  "description": "Traço fino, flor, bicho, frase, cobra, old school ou nenhuma? Dez perguntas pra saber que tatuagem combina com o seu jeito.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "Estilo"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tatuagem é a única roupa que você não devolve. Mesmo assim tem gente que escolhe em quatro minutos, num catálogo plastificado, com fome.\n\nEsse teste não substitui um tatuador bom, com autoclave, luva e agulha descartável. Ele serve pra você chegar lá com uma ideia melhor que “sei lá, um infinito”.",
+    "what_youll_learn": "Qual estilo tem mais a sua cara, em que lugar do corpo ele costuma ficar bom e o que perguntar pro tatuador antes. Também existe o resultado “nenhuma”, e ele é bem mais comum do que o povo admite.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um desenho e 1 pra outro que conversa com ele. O resultado é um palpite. Dorme com ele uns meses antes de botar na pele. E só depois dos 18, ou com autorização do responsável, se o seu estado deixar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como você escolhe roupa de manhã?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤍",
+          "label": "Branco, preto, cinza, pronto",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌺",
+          "label": "A que combina com o meu humor",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐕",
+          "label": "A que tem menos pelo de bicho",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "A camiseta da banda",
+          "outcomeWeights": {
+            "frase": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖤",
+          "label": "Tudo preto",
+          "outcomeWeights": {
+            "cobra": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "A mais engraçada que tiver limpa",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-987f0f5aa06d0bf6.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Que coisa você nunca jogou fora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💍",
+          "label": "Quase tudo eu jogo",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌼",
+          "label": "Uma flor seca dentro de um livro",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "A coleira do meu primeiro cachorro",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "Bilhete, carta, guardanapo com recado",
+          "outcomeWeights": {
+            "frase": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗝️",
+          "label": "A chave de uma casa onde eu não moro mais",
+          "outcomeWeights": {
+            "cobra": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎟️",
+          "label": "Ingresso de show e copo de bar",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "cobra": 1
+          }
+        }
+      ],
+      "image": "question-626370ce01956fdf.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Em quanto tempo você decide uma coisa grande?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📐",
+          "label": "Depois de uma planilha",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Quando eu sinto",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💘",
+          "label": "Na hora, se tiver bicho no meio",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "Escrevo os prós e os contras e perco o papel",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⚡",
+          "label": "Agora",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐌",
+          "label": "Decido hoje, desdecido na quinta",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "flor": 1
+          }
+        }
+      ],
+      "image": "question-8dd965a6ca9b832e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Dor de zero a dez: dá pra aguentar?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤏",
+          "label": "Dou um jeito, se for pequena",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌬️",
+          "label": "Respiro e penso numa coisa boa",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "Se é por ele eu aguento",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Decoro um poema durante",
+          "outcomeWeights": {
+            "frase": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😎",
+          "label": "Que dor?",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍺",
+          "label": "Aguento, reclamando e rindo",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-0b6888a34be93f95.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O que as pessoas reparam em você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧼",
+          "label": "Que eu tô sempre arrumado",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌷",
+          "label": "O cheiro, o jeito de abraçar",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😊",
+          "label": "Que eu paro pra falar com todo cachorro",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "O que eu falo",
+          "outcomeWeights": {
+            "frase": 2,
+            "cobra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😶",
+          "label": "Que eu dou um pouco de medo",
+          "outcomeWeights": {
+            "cobra": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📣",
+          "label": "A risada, ouvem do outro lado da rua",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "flor": 1
+          }
+        }
+      ],
+      "image": "question-ddfb299722006cec.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Um domingo à toa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Arrumo a casa até ela ficar vazia",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪴",
+          "label": "Feira, planta, vó",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦮",
+          "label": "Parque com ele, quatro horas",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Livro ou disco, deitado no chão",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏍️",
+          "label": "Estrada",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍖",
+          "label": "Churrasco que era pra acabar às três",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-237340e3edd54c94.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Sua mãe viu a sua tatuagem nova",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙈",
+          "label": "Ela só viu no Natal",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥲",
+          "label": "Chorou, porque é a flor dela",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😍",
+          "label": "Falou “ficou igualzinho”",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Achou um erro de vírgula",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💣",
+          "label": "Ficou uma semana sem falar comigo",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "Quis fazer uma igual",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-03fa43a9feba242f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual desses arrependimentos já é seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👗",
+          "label": "Comprar coisa chamativa e nunca usar",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💌",
+          "label": "Ter ficado mais do que devia",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐾",
+          "label": "Não ter pego aquele filhote",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "Não ter falado",
+          "outcomeWeights": {
+            "frase": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Nenhum. Eu faria de novo",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💸",
+          "label": "Ter pagado a rodada",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "cobra": 1
+          }
+        }
+      ],
+      "image": "question-bd297b5d347b7402.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que bicho te representa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦢",
+          "label": "Um cisne, quieto na água",
+          "outcomeWeights": {
+            "fina": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "Uma borboleta grande",
+          "outcomeWeights": {
+            "flor": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐶",
+          "label": "O meu. Tem nome",
+          "outcomeWeights": {
+            "pet": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐦‍⬛",
+          "label": "Um pássaro preto num fio",
+          "outcomeWeights": {
+            "frase": 2,
+            "cobra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐍",
+          "label": "Uma cobra tomando sol",
+          "outcomeWeights": {
+            "cobra": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐓",
+          "label": "Um galo. De briga nenhuma, só de barulho",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-029686b1d0f7ae7a.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O estúdio abriu um horário pra amanhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📏",
+          "label": "Vou, com o desenho no tamanho certo impresso",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Vou, e levo a foto da flor",
+          "outcomeWeights": {
+            "flor": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "Vou, com oitocentas fotos dele",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔤",
+          "label": "Vou, mas antes reviso o texto",
+          "outcomeWeights": {
+            "frase": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤘",
+          "label": "Já tô na porta",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😰",
+          "label": "Amanhã? Amanhã eu não posso. Nem depois",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        }
+      ],
+      "image": "question-6d9ce0d274f6a1f4.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "fina",
+      "title": "Traço fino, pequena, quase um segredo",
+      "description": "Uma linha só, no pulso ou atrás da orelha. Metade dos seus amigos vai levar três meses pra notar, e você vai adorar os três.\n\nVocê gosta de pouca coisa e bem escolhida. Seu armário tem quatro cores.\n\nPergunta importante pro tatuador: como fica esse traço daqui a dez anos? Linha fina demais costuma abrir ou sumir, e o bom profissional te mostra foto de trabalho cicatrizado, não só do dia.",
+      "image": "outcome-2eef05debdb9faed.webp"
+    },
+    {
+      "key": "flor",
+      "title": "Uma flor grande, daquelas que sobem pelo braço",
+      "description": "Rosa, peônia, a flor da casa da sua avó. Você quer movimento e quer contar de onde veio.\n\nVocê é de sentir, de guardar cheiro, de lembrar data. Por isso a sua tatuagem vai ter história, mesmo que você só conte pra quem perguntar direito.\n\nOmbro, costela e coxa dão espaço pra ela crescer. Leva foto da flor de verdade, não de outra tatuagem.",
+      "image": "outcome-fba1be2601266f5a.webp"
+    },
+    {
+      "key": "pet",
+      "title": "O retrato do seu bicho",
+      "description": "Podia ser o nome de alguém. Mas quem te espera na porta todo dia, balançando o corpo inteiro, é ele.\n\nVocê ama sem economizar e desconfia de gente que não gosta de cachorro. A tatuagem vai te fazer chorar no estúdio, e tudo bem, eles tão acostumados.\n\nEscolhe um tatuador que faça bicho sempre, e olha o olho dos outros retratos. Se o olho estiver vivo, pode marcar.",
+      "image": "outcome-302539a1ddbebb5d.webp"
+    },
+    {
+      "key": "frase",
+      "title": "Uma frase. Pequena, por favor",
+      "description": "Você tem uma frase. Já ficou na capa do caderno, na bio e no fundo de tela.\n\nPalavra é o seu lugar: letra de música, verso, o jeito que o seu pai escrevia o seu nome. Pede pra tatuarem a letra dele mesmo, copiada de um bilhete. Fica única no mundo.\n\nUma regra só: três pessoas leem antes, uma delas professora de português. A gente já viu cada coisa.",
+      "image": "outcome-0f51cf0ced774131.webp"
+    },
+    {
+      "key": "cobra",
+      "title": "Uma cobra dando a volta no braço",
+      "description": "Você não quer uma tatuagem fofa. Quer uma que faça o caixa do mercado olhar duas vezes.\n\nCobra troca de pele, e você também já trocou umas três vezes: de cidade, de emprego, de turma. Preto forte, sombra, desenho que acompanha o músculo.\n\nBraço, panturrilha e costas aguentam bem. Vai doer na dobra do cotovelo. Você vai falar que nem sentiu.",
+      "image": "outcome-805593cb046c3825.webp"
+    },
+    {
+      "key": "oldschool",
+      "title": "Old school: âncora, adaga, coração com faixa",
+      "description": "Linha grossa, vermelho, amarelo, preto. Desenho de marinheiro, que continua bonito quando a pele fica velha.\n\nVocê ri alto, conta a mesma história melhor a cada vez e não tem paciência pra coisa delicada. Junta várias, sem planejar muito, e o conjunto fica ótimo.\n\nNo coração com faixa escreve “mãe”. É clichê desde 1940 e continua certo.",
+      "image": "outcome-3e1a98a489162655.webp"
+    },
+    {
+      "key": "nenhuma",
+      "title": "Nenhuma. Ainda",
+      "description": "Você tem uma pasta com 340 referências e nenhuma marcação de horário. Desde 2019.\n\nNão é medo de agulha, é que você muda de ideia, sabe disso e se respeita. Quem olha pra uma tatuagem e já pensa na laser entendeu alguma coisa sobre si.\n\nCompra uma caneta de pele e desenha. Se passar um ano desenhando sempre a mesma, aí liga pro estúdio.",
+      "image": "outcome-b84148e7549856ac.webp"
+    }
+  ],
+  "art": {
+    "cover": "grape snake | QUAL / TATUAGEM / É A SUA? | 🌹 💀 ⚓ | FAZ O TESTE",
+    "q1": "yellow 👕 🪞 ☀️",
+    "q2": "brown 📦 🕰️ ❤️",
+    "q3": "blue ⏳ 🤔 🎯",
+    "q4": "red 💉 😬 💪",
+    "q5": "hot 👀 ✨ 💬",
+    "q6": "green 🌤️ 🛋️ 🚶",
+    "q7": "pink 👩 😱 💥",
+    "q8": "purple 😔 💭 ✂️",
+    "q9": "orange 🐾 ❓ 🌍",
+    "q10": "cyan 📅 ✒️ ❗",
+    "fina": "ice swan ✨ 🌙",
+    "flor": "pink roses 🌿 🦋",
+    "pet": "orange street-dog 🐾 ❤️",
+    "frase": "indigo raven ✍️ 📖",
+    "cobra": "green snake 🌙 🗡️",
+    "oldschool": "red rooster ⚓ 💀",
+    "nenhuma": "teal tortoise 🤔 🚫"
+  },
+  "cover": "cover-s4d10e9ecd30018a7.webp"
+}

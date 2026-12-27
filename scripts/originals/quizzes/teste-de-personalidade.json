@@ -1,0 +1,611 @@
+{
+  "slug": "teste-de-personalidade",
+  "type": "PERSONALITY",
+  "title": "Teste de personalidade grátis: qual bicho é você por dentro?",
+  "description": "Dez perguntas do dia a dia, sem cadastro, pra saber se você é capivara, corvo, leão, lontra, gato, suricato, pavão ou coruja.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "Animais"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Teste de personalidade costuma perguntar se você é “extrovertido” e pronto. Aqui a pergunta é o que você faz quando alguém senta no seu lugar. A gente se entrega muito mais nas coisas pequenas.\n\nResponde rápido, com o que você faz mesmo. O que você queria fazer é outro teste.",
+    "what_youll_learn": "Qual dos oito bichos tem o seu jeito, o que as pessoas gostam em você e o que elas aguentam caladas. Junto vai uma verdade sobre o bicho, porque nenhum deles foi escolhido no sorteio.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um bicho e 1 pra outro parecido. Quem somar mais leva. É brincadeira de internet, não é avaliação feita por profissional, e dá pra ser capivara em casa e leão no trabalho."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você chegou numa festa e não conhece ninguém",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍢",
+          "label": "Acho a comida e fico em paz do lado dela",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Observo quinze minutos e já sei quem brigou com quem",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "Em meia hora eu tô apresentando um pro outro",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐶",
+          "label": "Faço amizade com o cachorro da casa",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔢",
+          "label": "Fico perto da porta, contando quem entra",
+          "outcomeWeights": {
+            "suricato": 2,
+            "corvo": 1
+          }
+        }
+      ],
+      "image": "question-9e2fe0a007029380.webp"
+    },
+    {
+      "id": "q2",
+      "title": "O que tem do lado da sua cama?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "Três livros começados",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💧",
+          "label": "Água, e mais nada",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧴",
+          "label": "Creme, perfume, outro creme",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎁",
+          "label": "Uma coisa que ganhei de um amigo e nunca tirei dali",
+          "outcomeWeights": {
+            "lontra": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "Lanterna, pilha e o telefone do encanador",
+          "outcomeWeights": {
+            "suricato": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-e46194b35e727c95.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Seu amigo pediu ajuda na mudança",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥪",
+          "label": "Vou, e levo lanche pra todo mundo",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏷️",
+          "label": "Etiquetei as caixas por cômodo",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Apareci quando já tinha acabado",
+          "outcomeWeights": {
+            "gato": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Mando em geral, e o caminhão sai no horário",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✉️",
+          "label": "Achei uma carta antiga numa caixa e guardei o assunto",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-462b15c09306888b.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Te deram uma notícia ruim. E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "Nada. Ela só chega em mim lá pela quinta-feira",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Já tô ligando pra quem resolve",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💭",
+          "label": "Fico remoendo até de madrugada",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "Preciso de um abraço agora",
+          "outcomeWeights": {
+            "lontra": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚶",
+          "label": "Saio de perto e volto quando der vontade de falar",
+          "outcomeWeights": {
+            "gato": 2,
+            "corvo": 1
+          }
+        }
+      ],
+      "image": "question-588e13711d07b2a9.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Como são as suas fotos?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "Ótimas. Escolhi entre quarenta",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "Quase não apareço, sou eu que tiro",
+          "outcomeWeights": {
+            "corvo": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😆",
+          "label": "Eu rindo de olho fechado com alguém",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📄",
+          "label": "Documento, receita e placa de rua",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😐",
+          "label": "Em todas eu tô com a mesma cara",
+          "outcomeWeights": {
+            "gato": 2,
+            "capivara": 1
+          }
+        }
+      ],
+      "image": "question-600a8f2a94dfd164.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Alguém sentou no seu lugar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Sento em outro. Tem tanto lugar",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "Peço de volta na hora",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😾",
+          "label": "Não falo nada e encaro",
+          "outcomeWeights": {
+            "gato": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "Vou lembrar disso em 2031",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "Ótimo, sento junto",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        }
+      ],
+      "image": "question-990dfba7459e24d0.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Viagem em grupo. O que você faz sem ninguém pedir?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔢",
+          "label": "Conto as pessoas toda vez que a gente entra no ônibus",
+          "outcomeWeights": {
+            "suricato": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "Escolho o restaurante e defendo até o fim",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💅",
+          "label": "Arrumo a gola de todo mundo antes da foto",
+          "outcomeWeights": {
+            "pavao": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Durmo o caminho inteiro, sorrindo",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📖",
+          "label": "Leio sobre a cidade um mês antes",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        }
+      ],
+      "image": "question-47a47fe684d019b9.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Um estranho puxou assunto na fila",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍖",
+          "label": "Saí de lá com convite pra um churrasco",
+          "outcomeWeights": {
+            "lontra": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Boto o fone, sem música nenhuma",
+          "outcomeWeights": {
+            "gato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔎",
+          "label": "Respondo, e já saquei que ele tá mentindo sobre o emprego",
+          "outcomeWeights": {
+            "corvo": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Conto uma história minha, com gesto. Ele que puxou",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Converso, sem pressa. A fila também não tem",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        }
+      ],
+      "image": "question-b3c997d613830dc5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual elogio te ganha?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "“Com você aqui dá certo”",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "“Como é que você lembrou disso?”",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "“Eu fico tranquilo quando você tá perto”",
+          "outcomeWeights": {
+            "suricato": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥰",
+          "label": "“Você é muito fácil de gostar”",
+          "outcomeWeights": {
+            "lontra": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✨",
+          "label": "“Você entrou e eu vi”",
+          "outcomeWeights": {
+            "pavao": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-3fd40a859502a817.webp"
+    },
+    {
+      "id": "q10",
+      "title": "São duas da manhã. O que você tá fazendo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💭",
+          "label": "Pensando numa conversa de 2019",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Dormindo desde as dez",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔒",
+          "label": "Vendo se a porta tá trancada. De novo",
+          "outcomeWeights": {
+            "suricato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐾",
+          "label": "Andando pela casa sem motivo",
+          "outcomeWeights": {
+            "gato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👗",
+          "label": "Escolhendo a roupa de amanhã",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        }
+      ],
+      "image": "question-07ffceaf630d14fd.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "capivara",
+      "title": "Capivara: em paz com todo mundo",
+      "description": "Passarinho pousa na capivara, macaco sobe na capivara, e ela continua olhando pro lago. Você é isso num corpo de gente.\n\nSeus amigos te procuram quando tá todo mundo gritando, porque perto de você o volume cai. A parte chata: às vezes você diz “tanto faz” e não era tanto faz. Aí engole, e o lago vai enchendo.\n\nEscolhe o restaurante uma vez. Ninguém vai cair da cadeira.",
+      "image": "outcome-735aabf9ac2b69ef.webp"
+    },
+    {
+      "key": "corvo",
+      "title": "Corvo: repara em tudo e guarda",
+      "description": "Corvo reconhece rosto de gente e lembra por anos de quem foi ruim com ele. Você também tem uma lista. Não mostra pra ninguém, mas tem.\n\nVocê percebe quem mudou o cabelo, quem parou de se falar e quem tá mentindo sobre o emprego. Vira conselheiro sem se candidatar.\n\nSó cuidado com a memória pra mágoa, que ocupa o lugar de coisa melhor.",
+      "image": "outcome-9406036be82aa5f8.webp"
+    },
+    {
+      "key": "leao",
+      "title": "Leão: decide primeiro e pergunta depois",
+      "description": "Todo mundo tava em dúvida e você já tinha pedido a conta. Alguém precisava.\n\nVocê assume a frente sem reparar que assumiu, defende os seus aos berros e fica sem saber o que fazer com as mãos quando não tem nada pra resolver. Detalhe pouco divulgado: leão passa umas vinte horas por dia deitado.\n\nEntão deita. O grupo sobrevive a uma tarde sem você, e se não sobreviver te liga.",
+      "image": "outcome-dce8ecc98a486e38.webp"
+    },
+    {
+      "key": "lontra",
+      "title": "Lontra: gosta de gente e não disfarça",
+      "description": "Lontra-marinha dorme boiando e de vez em quando segura na pata da outra pra corrente não levar. Quem te conhece leu isso e pensou no seu nome.\n\nVocê manda foto de coisa que lembrou alguém, abraça na chegada e na saída e chora em casamento de desconhecido. O risco é dar a mão pra quem já tava indo embora faz tempo.\n\nContinua assim. Mas repara em quem segura de volta.",
+      "image": "outcome-7e70ffc8fe3f13e6.webp"
+    },
+    {
+      "key": "gato",
+      "title": "Gato: gosta de você, só que na hora dele",
+      "description": "Você adora seus amigos. Também adora quando cancelam.\n\nTem carinho aí dentro, e bastante, mas ele vem sem aviso, no meio de um filme, e vai embora se alguém comentar. Quem insiste perde, quem senta quieto do lado ganha. Quase todo gato de três cores é fêmea, e quase toda visita na sua casa é curta.\n\nDe vez em quando avisa que tá tudo bem. O povo se preocupa.",
+      "image": "outcome-09fea0e6eb551c23.webp"
+    },
+    {
+      "key": "suricato",
+      "title": "Suricato: fica de pé vigiando os outros",
+      "description": "No bando tem sempre um suricato de pé em cima de alguma coisa, olhando o céu enquanto os outros comem. Adivinha quem é no seu grupo.\n\nVocê confere a porta, conta as pessoas no ônibus e pergunta “chegou?” antes de dormir. Ninguém pediu e todo mundo depende disso.\n\nOs suricatos trocam de turno. Fica a dica: também existe a sua vez de comer sentado.",
+      "image": "outcome-9452c1f8a05fd712.webp"
+    },
+    {
+      "key": "pavao",
+      "title": "Pavão: chegou, e deu pra notar",
+      "description": "Tem gente que entra na sala. Você acontece nela.\n\nNão é vaidade boba: você se arruma porque te deixa feliz, conta história com som e gesto, e lembra os outros de se divertir. Todo ano o pavão perde as penas compridas do rabo e passa um tempo sem. Você também tem essas semanas, e some das fotos.\n\nNelas pode aparecer de moletom. Quem veio pelas penas vai embora, e o resto fica.",
+      "image": "outcome-17f725aafcc680e5.webp"
+    },
+    {
+      "key": "coruja",
+      "title": "Coruja: fala pouco e pensa às duas da manhã",
+      "description": "Coruja gira a cabeça 270 graus. Você faz isso com qualquer assunto: olha de um lado, do outro, por trás, e só então responde. A pessoa já foi embora.\n\nQuando você fala, o povo para pra ouvir, porque é raro e costuma ser bom. O preço é a cabeça ligada de madrugada numa conversa de 2019.\n\nAquela conversa ninguém lembra mais. Eu juro. Vai dormir.",
+      "image": "outcome-6bfa03e0983a8bb0.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal otter | TESTE DE / PERSONALIDADE | 🐾 🧠 ✨ | QUAL BICHO É VOCÊ?",
+    "q1": "hot 🎉 😳 🚪",
+    "q2": "indigo 🛏️ 🌙 💡",
+    "q3": "orange 📦 🚚 💪",
+    "q4": "blue 📩 😶 🌧️",
+    "q5": "pink 📸 ✨ 🤳",
+    "q6": "red 💺 😠 👀",
+    "q7": "green 🗺️ 🧳 🚌",
+    "q8": "yellow 🗣️ 👂 🙂",
+    "q9": "hot 💬 ❤️ 😊",
+    "q10": "purple 🌙 \"02:00\" 👀",
+    "capivara": "green capybara 🍃 😌",
+    "corvo": "indigo raven 👀 🔑",
+    "leao": "orange lion 👑 📣",
+    "lontra": "cyan otter 🤝 💙",
+    "gato": "yellow calico 🚪 🧶",
+    "suricato": "gold meerkat 🔭 🛡️",
+    "pavao": "purple peacock ✨ 📸",
+    "coruja": "ice snowy-owl 🌙 📚"
+  },
+  "cover": "cover-sd79869c5aca6f6c9.webp"
+}

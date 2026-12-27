@@ -1,0 +1,769 @@
+{
+  "slug": "eu-nunca",
+  "type": "PERSONALITY",
+  "title": "Eu nunca: 14 perguntas pra ver o quanto você já aprontou",
+  "description": "Eu nunca comi do prato dos outros, eu nunca fingi que tava no trânsito. Responde a verdade e descobre se você é santo ou caso perdido.",
+  "tags": [
+    "Humor",
+    "Amizade",
+    "Festa"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "É o “eu nunca” sem copo na mão e sem ninguém te olhando torto. São quatorze pecadinhos de gente normal: fila, desculpa, comida dos outros, print.\n\nSe for jogar em roda, um lê e todo mundo responde junto. Quem já fez levanta a mão e tem que contar como foi.",
+    "what_youll_learn": "Em que altura você tá, de santo de gesso até caso perdido, e o que o resto da roda vai falar quando ver o resultado. Tem consolo pros dois extremos.",
+    "how_scoring_works": "Cada resposta soma pontos perto de um dos cinco degraus. “Nunca” puxa pra baixo, “já perdi a conta” puxa pra cima. Mentir baixa a nota, mas a gente não tem como saber. A sua mãe tem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Eu nunca disse “tô chegando” sem ter saído de casa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca. Eu aviso a hora certa",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤏",
+          "label": "Uma vez, e me senti mal",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛁",
+          "label": "Tava no banho",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "Tava na cama, de olho fechado",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-ef038c0ce0922335.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Eu nunca comi do prato dos outros",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca, que nojo",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "Só quando oferecem",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥄",
+          "label": "Uma batatinha não é roubo",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦝",
+          "label": "Eu peço salada já pensando na sua batata",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-3aa1ba3fded96c31.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Eu nunca fingi que não vi alguém na rua",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Nunca, eu grito o nome da pessoa",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "Uma vez, e ela também tava fingindo",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "Finjo que tô no telefone",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Já entrei numa loja de pesca pra escapar",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-d5ccc92b2f0cd5b5.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Eu nunca repassei um presente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca. Uso até o que não serve",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎀",
+          "label": "Já, mas era pra uma causa boa",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📦",
+          "label": "Tenho uma gaveta só disso",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😱",
+          "label": "Já devolvi pra mesma pessoa que me deu",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-5f890ef07b0f7aae.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Eu nunca li conversa de estranho no ônibus",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Nunca, viro o rosto",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "Li uma linha sem querer",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Li tudo, e a moça tava certa",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍿",
+          "label": "Perdi o meu ponto pra ver o fim",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-e458da5a9f2d4610.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Eu nunca inventei doença pra não ir",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "Nunca, vou até com febre",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤧",
+          "label": "Uma dor de cabeça, no máximo",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Tusso muito bem",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "Já internei uma tia que nem existe",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-e6afa6c6a84c67b6.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Eu nunca furei fila",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca. Eu denuncio quem fura",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Um amigo tava guardando o meu lugar",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Já fiquei “conversando” com quem tava na frente",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "Que fila?",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-a2bd129851783e75.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Eu nunca comi uma coisa que caiu no chão",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Nunca, foi pro lixo",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "5️⃣",
+          "label": "Só se foi rápido e em casa",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌬️",
+          "label": "Assopro e tá novo",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😋",
+          "label": "E era o chão da rodoviária",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-a2c0026509747ff2.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Eu nunca olhei o celular de alguém sem pedir",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Nunca",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔔",
+          "label": "A tela acendeu e eu tava olhando",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "Já, e achei o que eu não queria",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗂️",
+          "label": "Eu sei a senha de todo mundo aqui",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-b6aa8051c5681af1.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Eu nunca concordei com uma coisa que não ouvi",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Nunca, peço pra repetir",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😄",
+          "label": "Dou um “kkkk é verdade”",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Já marquei compromisso assim",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💍",
+          "label": "Virei padrinho assim",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-c33ef6fc9a461254.webp"
+    },
+    {
+      "id": "q11",
+      "title": "Eu nunca culpei outra pessoa por uma coisa que eu quebrei",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca, assumo e pago",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Fiquei quieto até perguntarem",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐈",
+          "label": "Foi o gato",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👶",
+          "label": "Foi o bebê. Ele não sabe falar",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-29360a3ff8a90918.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Eu nunca usei a escova de dente errada",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏷️",
+          "label": "Nunca, a minha tem nome",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Pode ter acontecido uma vez",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "Aconteceu, e eu nunca contei pra pessoa",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "Escova é tudo igual, gente",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-bc38b9034888a3d2.webp"
+    },
+    {
+      "id": "q13",
+      "title": "Eu nunca gravei áudio, ouvi e apaguei",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💬",
+          "label": "Nunca, vai como sair",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Duas ou três vezes",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "Escuto o meu próprio áudio por prazer",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Já refiz onze vezes e no fim mandei “ok”",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-72f155698bdcaaea.webp"
+    },
+    {
+      "id": "q14",
+      "title": "Eu nunca menti nesse teste",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nunca",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤏",
+          "label": "Numa pergunta só",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "Umas quatro",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Essa aqui também é mentira",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-05e7cb179ea4e942.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "santo",
+      "title": "3% de culpa: santo de gesso",
+      "description": "Você nunca furou fila, nunca inventou reunião e devolve o troco errado. Existe gente assim, então.\n\nOu é verdade, e a gente te admira de longe, ou você respondeu com alguém lendo por cima do seu ombro. Se for a segunda, refaz depois no banheiro.\n\nDe todo jeito, faz uma bobagem pequena esse mês. Come um pão de queijo escondido e vê como é.",
+      "image": "outcome-13ae8abd3d0b5084.webp"
+    },
+    {
+      "key": "quase",
+      "title": "27% de culpa: aprontou uma vez e ainda pensa nisso",
+      "description": "Foi em 2016, você comeu o iogurte de outra pessoa e até hoje desvia dela no corredor.\n\nVocê faz pouca coisa errada e faz mal feito, com cara de culpa. É por isso que te descobrem sempre. Seus amigos te levam junto no plano só pra ter alguém que saiba dirigir e queira ir embora cedo.\n\nO dono do iogurte já esqueceu. Pode voltar a usar aquele corredor.",
+      "image": "outcome-50b3808cc8ec0cb0.webp"
+    },
+    {
+      "key": "normal",
+      "title": "52% de culpa: gente como a gente",
+      "description": "Você já disse “tô saindo” deitado, já repassou presente e já concordou com uma coisa que não ouviu. Parabéns, o seu CPF é válido.\n\nTem um limite, e você sabe onde ele fica: rouba batata frita, não rouba o último pedaço. É a pessoa perfeita pra jogar isso em roda, porque tem história e ainda tem vergonha.",
+      "image": "outcome-77b2906fd70e7f90.webp"
+    },
+    {
+      "key": "malandro",
+      "title": "78% de culpa: tem uma desculpa pronta pra tudo",
+      "description": "O trânsito, a bateria, a tia que passou mal. Você tem um catálogo, e o pior é que funciona.\n\nVocê mente bem, sorri melhor e nunca foi pego de verdade, só “quase”. Os amigos adoram as suas histórias e escondem o carregador quando você chega.\n\nGuarda uma verdade inteira pra alguém. Um dia você vai precisar que acreditem.",
+      "image": "outcome-0b5fa2d986166640.webp"
+    },
+    {
+      "key": "perdido",
+      "title": "100% de culpa: caso perdido",
+      "description": "Você respondeu isso rindo. Em umas três perguntas teve que parar pra escolher QUAL das vezes contar.\n\nNa roda você nem levanta a mão, já deixa no alto. Sua mãe sabe mais do que você imagina, e o seu melhor amigo tem material pra acabar com a sua vida num casamento.\n\nTrata bem esse amigo. É sério.",
+      "image": "outcome-59aa4883c3acb5e0.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot calf | EU / NUNCA! | 🤥 😇 😈 | 14 PERGUNTAS",
+    "q1": "blue 📱 🚿 \"5 MIN\"",
+    "q2": "orange 🍟 👀 🍽️",
+    "q3": "purple 🚶 🙈 📱",
+    "q4": "red 🎁 🔄 🤫",
+    "q5": "teal 🚌 👀 📱",
+    "q6": "lime 🤒 🛌 📅",
+    "q7": "indigo 🚶 🚶 😠",
+    "q8": "yellow 🍪 👟 ⏱️",
+    "q9": "pink 📱 🔓 👁️",
+    "q10": "cyan 🗣️ 👂 😅",
+    "q11": "gold 🏺 💥 🫵",
+    "q12": "green 🪥 ❓ 😬",
+    "q13": "grape 🎙️ 🗑️ 😖",
+    "q14": "rainbow 🤥 🤞 🧾",
+    "santo": "ice seal 😇 ✨",
+    "quase": "teal calf 🙂 🍪",
+    "normal": "yellow capuchin 🤭 🍌",
+    "malandro": "orange fox 😏 🎭",
+    "perdido": "red raccoon 😈 🔥"
+  },
+  "cover": "cover-se096c0e220b3281b.webp"
+}

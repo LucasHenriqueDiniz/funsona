@@ -1,0 +1,574 @@
+{
+  "slug": "voce-ja-virou-a-sua-mae",
+  "type": "PERSONALITY",
+  "title": "Você já virou a sua mãe? O teste das frases de mãe",
+  "description": "“Leva um casaco.” “Tem comida em casa.” Dez perguntas pra medir quantos por cento da sua mãe já tomaram conta de você.",
+  "tags": [
+    "Humor",
+    "Família"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Começa devagar. Um dia você elogia um pano de prato. No outro tá guardando o pote de sorvete pra botar feijão, e quando percebe gritou “tá pensando que dinheiro dá em árvore?” pra uma criança que nem é sua.\n\nAcontece com filho, com filha, com quem prometeu que nunca ia fazer isso. Sem julgamento. Traz um casaco.",
+    "what_youll_learn": "A porcentagem exata de mãe que já existe em você, quais frases te entregaram e o que ainda falta pra completar. No resultado mais alto, a transformação não tem volta.",
+    "how_scoring_works": "Cada resposta soma pontos perto de um dos cinco degraus. Vale pra homem também, e nesse caso o resultado costuma sair junto com um suspiro igualzinho ao dela. Manda pra sua mãe depois. Ela vai dizer que não faz nada disso."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Alguém vai sair e tá sol",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "“Tchau”",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "“Vai lá, boa sorte”",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌥️",
+          "label": "“Será que não esfria?”",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☂️",
+          "label": "“Leva um casaco”",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👵",
+          "label": "Já botei o casaco na mochila da pessoa",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-3581bd25ceb96577.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Pote de sorvete vazio",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Lixo",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧼",
+          "label": "Lavo, porque pode servir",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📦",
+          "label": "Guardo na pilha dos outros",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫘",
+          "label": "Já tem feijão dentro",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-80afaea60a93384d.webp"
+    },
+    {
+      "id": "q3",
+      "title": "A luz do quarto ficou acesa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Não reparei",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👉",
+          "label": "Apago quando passo",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "Apago e suspiro alto",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏢",
+          "label": "“Você é sócio da companhia de luz?”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-4e30d176d039c327.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Estão querendo pedir comida",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Eu quero duas",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💸",
+          "label": "Vou ver se tem cupom",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥚",
+          "label": "Tem ovo, tem pão, dá pra fazer alguma coisa",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍛",
+          "label": "“TEM COMIDA EM CASA”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-fcb58f1dd6f438ce.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Você perdeu uma coisa. O que acontece?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📞",
+          "label": "Ligo pra minha mãe, e ela sabe onde tá",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌪️",
+          "label": "Reviro a casa",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "Acho, porque cada coisa tem o seu lugar",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Os outros é que perdem, e eu falo “se eu for aí e achar…”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-554268154a5b8985.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Como é o seu “bom dia” no grupo da família?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔕",
+          "label": "Tá silenciado",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👍",
+          "label": "Um joinha",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌼",
+          "label": "Mando uma flor quando lembro",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙏",
+          "label": "Com imagem, oração e o nome de cada um",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-77dd86e62ba0b447.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Visita chegando em dez minutos",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Deixa chegar",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Jogo tudo no quarto e fecho a porta",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧽",
+          "label": "Limpo o banheiro, porque é lá que reparam",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Casa pronta, bolo saindo e “não repara a bagunça”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-0f0992ac50558d79.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que tem na sua bolsa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📱",
+          "label": "Celular e fone",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "Isso e um carregador",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧻",
+          "label": "Lenço, remédio, lixa, elástico",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍬",
+          "label": "Tudo isso e uma bala de 2023, ainda boa",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-c3839a863f313f4a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Doente. O que você toma?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😭",
+          "label": "Colo",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "O que a internet mandar",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍋",
+          "label": "Chá de alho com mel e limão",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧴",
+          "label": "Passo uma pomada que serve pra tudo",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-a348cd82538abd17.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Alguém te falou “todo mundo vai”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "Então eu vou",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Pergunto quem é todo mundo",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧐",
+          "label": "Quero o telefone da mãe de um deles",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌊",
+          "label": "“Você não é todo mundo”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-100d7a0adc8a0a18.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "m8",
+      "title": "8% mãe: ainda é filho em tempo integral",
+      "description": "Você ligou pra ela semana passada pra perguntar como se faz arroz.\n\nNão sabe onde fica o registro, não tem opinião sobre amaciante e acha que toalha se lava sozinha. Tá tudo certo, aproveita. Um dia você vai comprar um rodo e sentir uma coisa estranha.\n\nLiga pra ela hoje. Sem precisar de nada. Ela vai achar que aconteceu alguma coisa.",
+      "image": "outcome-6ae91d33c08836a4.webp"
+    },
+    {
+      "key": "m31",
+      "title": "31% mãe: os primeiros sinais",
+      "description": "Ontem você apagou uma luz e resmungou. Ninguém ouviu, mas você ouviu.\n\nJá existe na sua gaveta uma sacola dobrada em triângulo. Você ainda ri quando percebe, e é justamente essa risada que some no próximo estágio.\n\nCuidado com liquidação de pote. É por ali que entra.",
+      "image": "outcome-83090c102b6344fa.webp"
+    },
+    {
+      "key": "m58",
+      "title": "58% mãe: já tem pote sem tampa",
+      "description": "“Vai sair assim?” Saiu da sua boca, inteirinho, com a mão na cintura.\n\nVocê conhece o preço do tomate, guarda vidro de azeitona e responde “veremos”, que quer dizer não. Seus amigos já perguntam se você tem um remédio pra dor de cabeça. Você tem. Três tipos.\n\nMetade do caminho. Daqui pra frente é ladeira.",
+      "image": "outcome-1f34401a44c65b0a.webp"
+    },
+    {
+      "key": "m84",
+      "title": "84% mãe: já conta até três",
+      "description": "“Um… dois…” E a pessoa obedeceu, com trinta e quatro anos.\n\nVocê manda mensagem de áudio andando pela casa, assina com nome e fala “eu não vou falar nada” antes de falar por vinte minutos. O chinelo ainda tá no pé. Por enquanto.\n\nA parte bonita é que, perto de você, ninguém passa fome nem frio.",
+      "image": "outcome-47e00a916c8d5f89.webp"
+    },
+    {
+      "key": "m100",
+      "title": "100% mãe: transformação completa",
+      "description": "Você leu a pergunta e respondeu na voz dela.\n\nTem casaco pros outros no carro. Tem opinião sobre o cabelo de todo mundo. Quando alguém fala “tô bem”, você diz “tá nada” e acerta. Não adianta lutar, e no fundo você nem quer.\n\nAgora senta um pouco. A louça espera. (Você não vai sentar, a gente sabe.)",
+      "image": "outcome-90dcb08e3a638be7.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow hen-close | VOCÊ JÁ VIROU / A SUA / MÃE? | 🧥 🍲 🩴 | FAZ O TESTE",
+    "q1": "yellow ☀️ 🧥 👋",
+    "q2": "pink 🍨 ♻️ 🫙",
+    "q3": "gold 💡 😠 🏠",
+    "q4": "orange 🍕 📱 🍲",
+    "q5": "teal 🔑 🔎 😫",
+    "q6": "hot 💬 🌹 ☕",
+    "q7": "red 🚪 ⏱️ 🧹",
+    "q8": "purple 👜 ❓ 💊",
+    "q9": "lime 🤒 🍵 🌡️",
+    "q10": "blue 👥 🗣️ 🌉",
+    "m8": "cyan duckling 👶 🎧",
+    "m31": "lime puppy-brown 🧦 🧃",
+    "m58": "orange hen 🍲 🧺",
+    "m84": "hot goose 🩴 📢",
+    "m100": "red hen-close 👑 🧥"
+  },
+  "cover": "cover-s7039edf507c16cbc.webp"
+}

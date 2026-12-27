@@ -1,0 +1,596 @@
+{
+  "slug": "que-tipo-de-pessoa-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que tipo de pessoa você é? O teste das coisas pequenas",
+  "description": "Você devolve o carrinho do mercado? Guarda sacola dentro de sacola? Dez perguntas bobas que dizem muito sobre que tipo de pessoa você é.",
+  "tags": [
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ninguém se conhece respondendo “qual é o seu maior sonho”. A gente se conhece no estacionamento do mercado, com um carrinho vazio, quarenta metros de distância e ninguém olhando.\n\nSão dez situações sem importância nenhuma. Marca o que você fez na última vez, não o que a sua mãe ensinou.",
+    "what_youll_learn": "Qual destas seis pessoas é você: a do carrinho, a da sacola, a do “tô chegando”, a da bula, a da sobremesa ou a que se despede por quarenta minutos. E o que isso faz com quem mora com você.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um tipo e 1 pra outro. Empate é comum, porque muita gente devolve o carrinho e mesmo assim chega atrasada. Se saiu a sacola dentro da sacola, chama a sua mãe pra ver."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O carrinho do mercado, depois de guardar as compras",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Devolvo, e encaixo direitinho",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧺",
+          "label": "Devolvo e pego uma caixa de papelão boa que tava lá",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏃",
+          "label": "Deixo perto. Tô com pressa, eu juro",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Vejo se esqueci alguma coisa embaixo dele",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Encontrei uma conhecida, o sorvete já derreteu",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-e8bd884a1100ca65.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Acabou o papel higiênico e você viu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔄",
+          "label": "Troco o rolo na hora, do lado certo",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗄️",
+          "label": "Pego no estoque. Eu tenho um estoque",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Vou trocar. Depois",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📉",
+          "label": "Compro o que tem mais metros por real",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "Grito pra casa inteira que acabou",
+          "outcomeWeights": {
+            "porta": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-8bc34348cec3780e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Que horas você sai pra um compromisso às oito?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕢",
+          "label": "Sete e meia. Chego antes e espero no carro",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Cedo, mas volto duas vezes pra pegar umas coisas",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕗",
+          "label": "Oito",
+          "outcomeWeights": {
+            "chegando": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Depois de olhar o trânsito em dois aplicativos",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "Depois de comer um negocinho",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-d7057f911f492052.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Chegou uma encomenda. O que você faz com a caixa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "♻️",
+          "label": "Desmonto e levo pra reciclagem",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗃️",
+          "label": "Guardo. É uma caixa muito boa",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚶",
+          "label": "Tá no corredor desde o Natal",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📃",
+          "label": "Leio o manual antes de tocar no produto",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐈",
+          "label": "Que caixa? Eu já tô usando o que veio",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-3a0009a87e7c9d6b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Elevador cheio. Você entrou e…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫱",
+          "label": "Segurei a porta pra moça que vinha correndo",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Aperto as sacolas no peito pra caber",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Mando “tô subindo” e ainda tô no térreo",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "Li quantos quilos ele aguenta e fiz a conta",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "No quarto andar a gente já era amigo",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-4c098899923d2882.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Restaurante novo. Primeira coisa que você olha",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💺",
+          "label": "Se o garçom tá atrapalhado, pra não pedir difícil",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫙",
+          "label": "Se dá pra levar o que sobrar",
+          "outcomeWeights": {
+            "sacola": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "A cestinha de pão, tô com fome desde as três",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⭐",
+          "label": "As notas, as fotos e a resposta do dono",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍮",
+          "label": "A sobremesa. Dela eu volto pro prato",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "bula": 1
+          }
+        }
+      ],
+      "image": "question-87e9383f6c52cd0b.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Seu grupo combinou uma viagem",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧾",
+          "label": "Já paguei a minha parte e mandei o comprovante",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩹",
+          "label": "Levo remédio, fita, tesoura, sombrinha e um pano",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😅",
+          "label": "Fui a última pessoa a entrar na van",
+          "outcomeWeights": {
+            "chegando": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📊",
+          "label": "Fiz uma tabela comparando sete casas",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💃",
+          "label": "Fiquei amiga da dona da casa, ela mandou bolo",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-3c5282c725ac5ac7.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que tem no fundo da sua bolsa ou mochila?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Um lixo que eu guardei até achar lixeira",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "Uma sacola. E outra dentro",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔌",
+          "label": "O carregador que eu tava procurando",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "Recibos em ordem de data",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍬",
+          "label": "Um doce derretido, ainda bom",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "porta": 1
+          }
+        }
+      ],
+      "image": "question-e4d3c42b706cc5a8.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Alguém vai embora da sua casa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔦",
+          "label": "Desço junto e espero o carro virar a esquina",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍱",
+          "label": "Não sai sem um pote de comida. E quero o pote de volta",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥱",
+          "label": "Eu que tava esperando a pessoa e ela que chegou primeiro",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚦",
+          "label": "Mando o melhor caminho e o horário do último ônibus",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "A gente combinou de ir às dez. É meia-noite",
+          "outcomeWeights": {
+            "porta": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-559e256abdcbeccc.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Achou vinte reais no chão",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Pergunto de quem é, em voz alta",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐷",
+          "label": "Vai pro potinho de moeda",
+          "outcomeWeights": {
+            "sacola": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍕",
+          "label": "Que bom, tava sem dinheiro pro ônibus",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔬",
+          "label": "Olho contra a luz pra ver se é de verdade",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍦",
+          "label": "Sorvete pra todo mundo",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "porta": 1
+          }
+        }
+      ],
+      "image": "question-d9e0b9b4db302014.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "carrinho",
+      "title": "A pessoa que devolve o carrinho do mercado",
+      "description": "Chovia, o carro tava longe, não tinha ninguém vendo. Você devolveu, e ainda encaixou o de outra pessoa.\n\nÉ por gente assim que as coisas funcionam: você avisa que caiu um dinheiro, dá passagem, separa o vidro do papelão. Também dá umas suspiradas bem altas quando vê quem não faz.\n\nNem todo mundo vai reparar. A moça do mercado reparou.",
+      "image": "outcome-6fd456bd07ab9b7b.webp"
+    },
+    {
+      "key": "sacola",
+      "title": "A pessoa que guarda sacola dentro de sacola",
+      "description": "Você tem um puxa-saco cheio, uma gaveta de potes sem tampa e a caixa do celular de 2017. “Vai que precisa.”\n\nE um dia precisa! Ninguém te viu tão feliz quanto na tarde em que alguém pediu um elástico. Você cuida das coisas e das pessoas do mesmo jeito: não joga fora por qualquer arranhão.\n\nSó os potes, viu. Os sem tampa podem ir.",
+      "image": "outcome-d7f470ea631bc4f1.webp"
+    },
+    {
+      "key": "chegando",
+      "title": "A pessoa que tá chegando",
+      "description": "“Cinco minutinhos.” Você tava de toalha.\n\nO tempo pra você é uma sugestão. Tem dia que dá tudo certo e você acha que sempre vai dar, sai de casa no horário de chegar e culpa o semáforo. O povo já te avisa meia hora antes do horário de verdade, sabia?\n\nCompensa que, quando você chega, a festa começa.",
+      "image": "outcome-d47c1ff17a0da883.webp"
+    },
+    {
+      "key": "bula",
+      "title": "A pessoa que lê até a bula",
+      "description": "Termos de uso, rótulo de xampu, a plaquinha do elevador. Você leu. E encontrou um erro de português.\n\nVocê pesquisa três semanas antes de comprar um ventilador e aí compra o melhor ventilador que existe. Os outros riem até a hora em que o deles pega fogo.\n\nTenta um restaurante sem olhar a nota dele. Um só. Pra ver se dá.",
+      "image": "outcome-b80ea4bf1b5bb0cf.webp"
+    },
+    {
+      "key": "sobremesa",
+      "title": "A pessoa que pergunta da sobremesa antes",
+      "description": "O garçom trouxe o cardápio e você virou direto pra última página.\n\nVocê sabe o que veio fazer nesse mundo. Topa programa de última hora, elogia comida de verdade, com barulho, e transforma terça-feira em ocasião. Economizar é que não é bem a sua área.\n\nQuem anda com você come melhor. Isso é fato, e também é o motivo da fatura.",
+      "image": "outcome-dd9682f7e15d5503.webp"
+    },
+    {
+      "key": "porta",
+      "title": "A pessoa que se despede por quarenta minutos",
+      "description": "“Então tá, vou indo.” Isso foi às dez. São dez e quarenta e você tá na calçada contando do seu primo.\n\nVocê não vai embora de ninguém pela metade. Liga pra saber se chegou, manda lembrança pra avó dos outros e conhece o porteiro pelo nome. A conversa boa mesmo acontece na porta, todo mundo sabe disso.\n\nQuem veio de carona com você também sabe, e tá com sono.",
+      "image": "outcome-e056d5ed0206b3c1.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow quokka | QUE TIPO / DE PESSOA / VOCÊ É? | 🛒 🛍️ 🍰 | FAZ O TESTE",
+    "q1": "green 🛒 🌧️ 🚗",
+    "q2": "cyan 🧻 😱 🚽",
+    "q3": "indigo ⏰ \"20:00\" 🚪",
+    "q4": "orange 📦 🎁 ✂️",
+    "q5": "purple 🛗 😐 👥",
+    "q6": "hot 🍽️ 📖 👀",
+    "q7": "teal 🧳 🏖️ 🚐",
+    "q8": "pink 🎒 ❓ 🔎",
+    "q9": "yellow 👋 🏠 🌙",
+    "q10": "green 💵 👟 👀",
+    "carrinho": "green hen 🛒 ✅",
+    "sacola": "orange groundhog 🛍️ 📦",
+    "chegando": "blue sloth ⏰ 🚿",
+    "bula": "indigo grey-parrot 📄 🔎",
+    "sobremesa": "hot waffles 🍰 😋",
+    "porta": "purple macaws 👋 🚪"
+  },
+  "cover": "cover-s1fbe24eef63efc90.webp"
+}

@@ -1,0 +1,729 @@
+{
+  "slug": "qual-signo-voce-deveria-ser",
+  "type": "PERSONALITY",
+  "title": "Qual signo você deveria ser? Teste sem olhar a data",
+  "description": "Esquece o dia em que você nasceu. Dez perguntas e a gente fala qual dos doze signos tem o seu jeito. Se bater com o seu, conta pra alguém.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "Signos"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo conhece um virginiano com o quarto que parece um terremoto e um leonino que tem horror a parabéns. Aí a pessoa fala “é o ascendente” e a gente aceita.\n\nAqui ninguém pergunta hora nem cidade. Você responde como age de verdade, e no fim sai o signo que devia estar na sua certidão.",
+    "what_youll_learn": "Qual dos doze signos combina com o seu jeito, no que ele acerta em você e a parte que os outros comentam. Se der diferente do seu, já tem assunto pro almoço de domingo.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um signo e 1 pra outro que se parece com ele. São doze resultados, então as chances de sair o seu de verdade por sorte são de uma em doze. Signo é tradição e conversa boa, sem ciência por trás."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O alarme tocou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Pulei da cama e bati o dedo",
+          "outcomeWeights": {
+            "aries": 2,
+            "sagitario": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛏️",
+          "label": "Mais dez. São sagrados",
+          "outcomeWeights": {
+            "touro": 2,
+            "capricornio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Já respondi três mensagens deitado",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "aquario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧸",
+          "label": "Fiquei lembrando do sonho",
+          "outcomeWeights": {
+            "cancer": 2,
+            "peixes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💇",
+          "label": "Levanto pro espelho",
+          "outcomeWeights": {
+            "leao": 2,
+            "libra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧺",
+          "label": "Acordei antes dele, como sempre",
+          "outcomeWeights": {
+            "virgem": 2,
+            "escorpiao": 1
+          }
+        }
+      ],
+      "image": "question-72b97a59abf1af1c.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Chegou o cardápio",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗳️",
+          "label": "Pergunto o que os outros vão pedir, e aí complica",
+          "outcomeWeights": {
+            "libra": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "Já sei o que cada um vai pedir",
+          "outcomeWeights": {
+            "escorpiao": 2,
+            "virgem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌶️",
+          "label": "O prato que eu não consigo falar o nome",
+          "outcomeWeights": {
+            "sagitario": 2,
+            "aries": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "O melhor preço por prato bem servido",
+          "outcomeWeights": {
+            "capricornio": 2,
+            "touro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👾",
+          "label": "Tem alguma coisa que ninguém nunca pediu?",
+          "outcomeWeights": {
+            "aquario": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍰",
+          "label": "O que tiver a foto mais bonita",
+          "outcomeWeights": {
+            "peixes": 2,
+            "cancer": 1
+          }
+        }
+      ],
+      "image": "question-0b07dbf201c10133.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Te deixaram esperando quarenta minutos",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Fui embora aos dez",
+          "outcomeWeights": {
+            "aries": 2,
+            "sagitario": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥐",
+          "label": "Pedi comida",
+          "outcomeWeights": {
+            "touro": 2,
+            "capricornio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎙️",
+          "label": "Fiz amizade com a mesa do lado",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "aquario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "Fiquei pensando se eu fiz alguma coisa",
+          "outcomeWeights": {
+            "cancer": 2,
+            "peixes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌟",
+          "label": "Tudo bem, todo mundo viu o meu look",
+          "outcomeWeights": {
+            "leao": 2,
+            "libra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📋",
+          "label": "Usei o tempo pra organizar as fotos do celular",
+          "outcomeWeights": {
+            "virgem": 2,
+            "escorpiao": 1
+          }
+        }
+      ],
+      "image": "question-43ae6658887585d6.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Um amigo te pediu conselho sobre um namoro ruim",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "Mostro os dois lados, por uma hora",
+          "outcomeWeights": {
+            "libra": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔍",
+          "label": "Eu avisei. Com os olhos, mas avisei",
+          "outcomeWeights": {
+            "escorpiao": 2,
+            "virgem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "“Termina e vamos viajar”",
+          "outcomeWeights": {
+            "sagitario": 2,
+            "aries": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📊",
+          "label": "Pergunto quem paga o aluguel",
+          "outcomeWeights": {
+            "capricornio": 2,
+            "touro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Explico por que namoro é uma invenção estranha",
+          "outcomeWeights": {
+            "aquario": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😭",
+          "label": "Chorei junto",
+          "outcomeWeights": {
+            "peixes": 2,
+            "cancer": 1
+          }
+        }
+      ],
+      "image": "question-21f5caa816a03c12.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Domingo ideal",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚽",
+          "label": "Qualquer coisa que tenha placar",
+          "outcomeWeights": {
+            "aries": 2,
+            "sagitario": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "Almoço que emenda na janta",
+          "outcomeWeights": {
+            "touro": 2,
+            "capricornio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Três visitas em três casas",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "aquario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍲",
+          "label": "Todo mundo na minha",
+          "outcomeWeights": {
+            "cancer": 2,
+            "peixes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Uma festa, de preferência minha",
+          "outcomeWeights": {
+            "leao": 2,
+            "libra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧽",
+          "label": "Faxina com música. E eu gosto",
+          "outcomeWeights": {
+            "virgem": 2,
+            "escorpiao": 1
+          }
+        }
+      ],
+      "image": "question-0b42e34df54e20d3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que você faz com um segredo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😬",
+          "label": "Guardo, e sofro porque os dois lados me contaram",
+          "outcomeWeights": {
+            "libra": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪦",
+          "label": "Morre aqui",
+          "outcomeWeights": {
+            "escorpiao": 2,
+            "virgem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "Vira piada sem nome na mesa",
+          "outcomeWeights": {
+            "sagitario": 2,
+            "aries": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗄️",
+          "label": "Ouço e digo o que fazer",
+          "outcomeWeights": {
+            "capricornio": 2,
+            "touro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧪",
+          "label": "Já tinha esquecido. Era segredo?",
+          "outcomeWeights": {
+            "aquario": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💭",
+          "label": "Sonho com ele",
+          "outcomeWeights": {
+            "peixes": 2,
+            "cancer": 1
+          }
+        }
+      ],
+      "image": "question-cbdeb3a1f7d18529.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Seu dinheiro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Saiu. Foi rápido",
+          "outcomeWeights": {
+            "aries": 2,
+            "sagitario": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "Guardado, menos o do mercado bom",
+          "outcomeWeights": {
+            "touro": 2,
+            "capricornio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎲",
+          "label": "Não sei, tá em quatro aplicativos",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "aquario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏦",
+          "label": "Tem uma reserva escondida pra família",
+          "outcomeWeights": {
+            "cancer": 2,
+            "peixes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💅",
+          "label": "Presente, roupa, rodada pra todos",
+          "outcomeWeights": {
+            "leao": 2,
+            "libra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧮",
+          "label": "Tudo anotado, até a bala",
+          "outcomeWeights": {
+            "virgem": 2,
+            "escorpiao": 1
+          }
+        }
+      ],
+      "image": "question-c80df679e80f1491.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Te mandaram fazer uma coisa sem explicar por quê",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "Sorrio, falo que sim e depois penso num jeito mais bonito",
+          "outcomeWeights": {
+            "libra": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "Descubro o motivo antes de mexer um dedo",
+          "outcomeWeights": {
+            "escorpiao": 2,
+            "virgem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏃",
+          "label": "Tinha uma viagem marcada, que pena",
+          "outcomeWeights": {
+            "sagitario": 2,
+            "aries": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✅",
+          "label": "Faço. E faço melhor do que pediram",
+          "outcomeWeights": {
+            "capricornio": 2,
+            "touro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙃",
+          "label": "Faço o contrário, pra ver o que acontece",
+          "outcomeWeights": {
+            "aquario": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌫️",
+          "label": "Que coisa? Eu tava olhando a janela",
+          "outcomeWeights": {
+            "peixes": 2,
+            "cancer": 1
+          }
+        }
+      ],
+      "image": "question-b1bf92c6ac05f2a1.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual foi a sua última compra por impulso?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👟",
+          "label": "Um tênis de corrida. Corri uma vez",
+          "outcomeWeights": {
+            "aries": 2,
+            "sagitario": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧈",
+          "label": "Manta, vela, queijo",
+          "outcomeWeights": {
+            "touro": 2,
+            "capricornio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📚",
+          "label": "Um curso de três idiomas",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "aquario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕯️",
+          "label": "Presente pra quem nem fazia aniversário",
+          "outcomeWeights": {
+            "cancer": 2,
+            "peixes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕶️",
+          "label": "Óculos escuros que ninguém mais tem",
+          "outcomeWeights": {
+            "leao": 2,
+            "libra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗂️",
+          "label": "Etiquetas adesivas. Mudaram a minha vida",
+          "outcomeWeights": {
+            "virgem": 2,
+            "escorpiao": 1
+          }
+        }
+      ],
+      "image": "question-f970e3f29693115e.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Como você se despede de uma festa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫶",
+          "label": "Abraço todo mundo, duas vezes",
+          "outcomeWeights": {
+            "libra": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "Sumi. Ninguém viu",
+          "outcomeWeights": {
+            "escorpiao": 2,
+            "virgem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "Não me despeço, fui pra outra",
+          "outcomeWeights": {
+            "sagitario": 2,
+            "aries": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕚",
+          "label": "Às onze. Amanhã eu acordo cedo",
+          "outcomeWeights": {
+            "capricornio": 2,
+            "touro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛸",
+          "label": "No meio de uma conversa sobre alienígena",
+          "outcomeWeights": {
+            "aquario": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧚",
+          "label": "Achei que já tinha ido embora faz tempo",
+          "outcomeWeights": {
+            "peixes": 2,
+            "cancer": 1
+          }
+        }
+      ],
+      "image": "question-1dcc0eb511113992.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "aries",
+      "title": "Áries: já foi",
+      "description": "Alguém falou “vamos?” e você tava na rua, sem saber pra onde.\n\nVocê começa. É o seu talento e também o seu problema, porque terminar é outra pessoa. Fala o que pensa, briga por dez minutos, esquece por dez anos e não entende quem ficou magoado.\n\nQuem anda com você nunca morre de tédio. De susto, talvez.",
+      "image": "outcome-3709e54e2d0097f2.webp"
+    },
+    {
+      "key": "touro",
+      "title": "Touro: não mexe na comida dele",
+      "description": "Você demora pra decidir e depois nem guindaste tira.\n\nGosta de lençol bom, molho grosso, gente de confiança e do mesmo lugar no sofá. Economiza o ano inteiro e gasta com queijo. Dizem que é teimosia. Você chama de já ter pensado no assunto.\n\nUma vez por mês muda de lugar no sofá. Só pra ver a vista.",
+      "image": "outcome-19bbfaddffb879c4.webp"
+    },
+    {
+      "key": "gemeos",
+      "title": "Gêmeos: três conversas ao mesmo tempo",
+      "description": "Você tá lendo isso, respondendo duas pessoas e ouvindo a mesa do lado.\n\nSabe um pouco de tudo e muito de nada, muda de opinião no meio da frase e faz qualquer elevador ficar interessante. Falam que você tem duas caras. São pelo menos cinco, e todas simpáticas.\n\nFica dez minutos num assunto só hoje. Você consegue. Acho.",
+      "image": "outcome-cc12341bd1b1ce50.webp"
+    },
+    {
+      "key": "cancer",
+      "title": "Câncer: chora no comercial e lembra do seu aniversário",
+      "description": "Você guarda bilhete, foto, cheiro e mágoa, tudo na mesma caixa.\n\nSua casa é a casa de todo mundo, e na geladeira tem sempre alguma coisa pra esquentar. Quando você gosta de alguém, pergunta se comeu. Quando se ofende, fala “não foi nada” com uma voz que congela o quarteirão.\n\nDa próxima vez fala o que foi. O povo quer consertar.",
+      "image": "outcome-74bb78b2347d63d5.webp"
+    },
+    {
+      "key": "leao",
+      "title": "Leão: pode deixar a luz acesa",
+      "description": "Você entrou, sorriu e agora a festa começou.\n\nTem um coração enorme e um certo interesse em que reparem nele. Defende amigo, elogia em público, dá presente caro e fica sentido por uma semana se ninguém notou o cabelo novo.\n\nO cabelo ficou lindo. Pronto. Agora pergunta como foi o dia da outra pessoa.",
+      "image": "outcome-d0550f1301a93064.webp"
+    },
+    {
+      "key": "virgem",
+      "title": "Virgem: achou o erro",
+      "description": "Tem um quadro torto na sala onde você tá e ele tá te chamando.\n\nVocê ajuda arrumando: a mala do amigo, o currículo da prima, a vida de quem pediu e de quem não pediu. É a pessoa que leva a tesourinha. Ninguém te cobra mais do que você mesmo, às onze da noite, por causa de uma vírgula.\n\nDeixa o quadro torto até amanhã. É um exercício.",
+      "image": "outcome-c454d4dae3c9c4fe.webp"
+    },
+    {
+      "key": "libra",
+      "title": "Libra: os dois têm razão",
+      "description": "Pizza ou japonês? Você tá pensando nisso desde ontem.\n\nOdeia briga, ama coisa bonita e consegue explicar o lado de qualquer um, até do vilão da novela. Com você todo mundo se sente ouvido. O problema é a hora do pedido, com o garçom esperando.\n\nEscolhe em cinco segundos. Se for ruim, é uma pizza.",
+      "image": "outcome-f17e839fba744f6f.webp"
+    },
+    {
+      "key": "escorpiao",
+      "title": "Escorpião: já sabia",
+      "description": "Você não perguntou nada. Só olhou, e a pessoa contou tudo sozinha.\n\nConfia em três pessoas, e uma delas tá em observação. Gosta fundo, guarda segredo como cofre e lembra exatamente onde você tava no dia em que te deixaram na mão. Falam que você é misterioso. Você só não tava a fim de explicar.\n\nConta uma coisa sua pra alguém essa semana. Uma pequena.",
+      "image": "outcome-443db17ed368e1b3.webp"
+    },
+    {
+      "key": "sagitario",
+      "title": "Sagitário: mala pronta e zero plano",
+      "description": "Você já comprou passagem às duas da manhã. A viagem foi ótima e o banco te ligou.\n\nRi alto, fala a verdade sem embrulho e faz amigo na fila do banheiro. Precisa de janela aberta. Quando alguém te aperta com regra, você lembra de um compromisso em outra cidade.\n\nOlha a data de validade do passaporte. Agora, enquanto lembrou.",
+      "image": "outcome-bcba76882a2ac8e2.webp"
+    },
+    {
+      "key": "capricornio",
+      "title": "Capricórnio: nasceu com quarenta anos",
+      "description": "Aos sete você perguntou pro seu tio quanto ele pagava de aluguel.\n\nTrabalha, planeja, chega na hora e faz uma piada seca por mês, que é a melhor do mês. Parece frio até a pessoa precisar: aí você aparece com o carro, o dinheiro e a solução, sem comentar depois.\n\nTira uma tarde sem motivo. Pode botar na agenda, se ajudar.",
+      "image": "outcome-d43ab3d9e060ff88.webp"
+    },
+    {
+      "key": "aquario",
+      "title": "Aquário: tá em outra frequência",
+      "description": "Fizeram uma pergunta simples e você respondeu com uma teoria. Era boa.\n\nGosta da humanidade inteira e precisa de um descanso dela. Tem opinião sobre o futuro, uma mania que ninguém entende e amigos de seis grupos que não se conhecem. Se todo mundo faz, você perde a vontade.\n\nÀs vezes o jeito normal é o normal porque funciona. Às vezes.",
+      "image": "outcome-dd0d9ff10f714623.webp"
+    },
+    {
+      "key": "peixes",
+      "title": "Peixes: tava ouvindo, juro",
+      "description": "Você passou do ponto do ônibus de novo. A música tava boa e a história na sua cabeça também.\n\nSente o que os outros sentem antes deles, chora por gente que não conhece e perdoa cedo demais. No meio da confusão você tem uma ideia linda e ninguém sabe de onde veio. Nem você.\n\nBota um alarme pro ponto. E outro pra parar de perdoar.",
+      "image": "outcome-af55331fcf2e7688.webp"
+    }
+  ],
+  "art": {
+    "cover": "indigo dog-black-white | QUAL SIGNO / VOCÊ / DEVERIA SER? | ♌ 🌙 ⭐ | SEM OLHAR A DATA",
+    "q1": "yellow ⏰ 😴 ☀️",
+    "q2": "orange 🍽️ 📖 🤔",
+    "q3": "red ⌛ 😤 📱",
+    "q4": "pink 💔 💬 🛋️",
+    "q5": "green 🌤️ 🛋️ 🎈",
+    "q6": "purple 🤫 🔐 👂",
+    "q7": "gold 💰 📉 🤷",
+    "q8": "blue 📋 ❓ 😐",
+    "q9": "hot 🛍️ 💳 😅",
+    "q10": "indigo 👋 🌙 🚪",
+    "aries": "red ♈ 🔥",
+    "touro": "green ♉ 🍝",
+    "gemeos": "yellow ♊ 💬",
+    "cancer": "cyan ♋ 🏠",
+    "leao": "orange ♌ 👑",
+    "virgem": "teal ♍ 🔎",
+    "libra": "pink ♎ ⚖️",
+    "escorpiao": "purple ♏ 🕵️",
+    "sagitario": "hot ♐ ✈️",
+    "capricornio": "brown ♑ 💼",
+    "aquario": "blue ♒ 👽",
+    "peixes": "grape ♓ 🌊"
+  },
+  "cover": "cover-s57e2a1874afafa06.webp"
+}

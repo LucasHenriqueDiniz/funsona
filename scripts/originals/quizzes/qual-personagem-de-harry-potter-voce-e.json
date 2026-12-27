@@ -1,0 +1,692 @@
+{
+  "slug": "qual-personagem-de-harry-potter-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Harry Potter você é?",
+  "description": "Harry, Hermione, Rony, os gêmeos, Hagrid, McGonagall, Snape ou Belatriz? Dez perguntas com cenas dos filmes pra saber quem você seria.",
+  "tags": [
+    "Filmes",
+    "Personalidade",
+    "Harry Potter"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo quer ser o Harry e ninguém quer a cicatriz, os tios e a semana de provas com um basilisco solto. Vai que você é o Hagrid, que tem cabana, chá e um cachorro enorme.\n\nSão dez perguntas de vida comum: porta trancada, reunião, irmão, almoço. Nada de “qual feitiço”, que aí fica fácil escolher.",
+    "what_youll_learn": "Qual dos oito personagens tem o seu jeito, o que Hogwarts inteira falaria de você e quem seria a pior dupla de poções pra você.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro que faria parecido. Pode dar Snape. Se der Snape, respira, pensa na sua infância e faz de novo se quiser."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Tem uma porta trancada com uma placa de “não entre”",
+      "gif": "YS0CHXMM04IdDRa7UR",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Ouvi um barulho lá dentro. Vou",
+          "outcomeWeights": {
+            "harry": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Li por que ela tá trancada, e é um bom motivo",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥪",
+          "label": "Eu fico aqui vigiando. Com o lanche",
+          "outcomeWeights": {
+            "rony": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧨",
+          "label": "A gente já entrou. Terça",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👓",
+          "label": "Fui eu que botei a placa",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "Que porta?",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Primeiro dia num lugar novo",
+      "gif": "l0HU9ozJc6tyg6UGA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Todo mundo sabe o meu nome e eu não sei o de ninguém",
+          "outcomeWeights": {
+            "harry": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗓️",
+          "label": "Já decorei o regulamento",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎆",
+          "label": "Soltei um negócio no banheiro",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "Abracei gente que não esperava",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦇",
+          "label": "Entrei por último, fechei a janela e a cortina",
+          "outcomeWeights": {
+            "snape": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Fiz uma entrada",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Mexeram com um amigo seu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Nem pensei. Fui",
+          "outcomeWeights": {
+            "harry": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "Fui também, com a varinha quebrada",
+          "outcomeWeights": {
+            "rony": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💣",
+          "label": "A vingança vai levar uma semana e vai ter fogos",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😭",
+          "label": "Choro de raiva, e eu sou bem grande",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Fico na frente. “Terão que passar por mim”",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😈",
+          "label": "Que delícia, uma briga",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ],
+      "image": "question-73a1fb07e2f65286.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Que bicho você levava pra escola?",
+      "gif": "A9FvsmxugPH4CKCjXq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐈",
+          "label": "Um gato feio que só eu acho lindo",
+          "outcomeWeights": {
+            "hermione": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐀",
+          "label": "O que sobrou dos meus irmãos",
+          "outcomeWeights": {
+            "rony": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "Um que solta fumaça, a gente vende",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐉",
+          "label": "O que a escola proibir",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐱",
+          "label": "Eu sou o gato",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦇",
+          "label": "Nenhum. Fazem barulho",
+          "outcomeWeights": {
+            "snape": 2,
+            "mcgonagall": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Hora do almoço",
+      "gif": "ab1bhpUtrS8x8kncHd",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Como com um livro apoiado na jarra",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍗",
+          "label": "Repeti três vezes",
+          "outcomeWeights": {
+            "rony": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧪",
+          "label": "Não come esse doce aí. Sério",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Fiz bolo!",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌫️",
+          "label": "Almoço sozinho, no escuro, e prefiro",
+          "outcomeWeights": {
+            "snape": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍷",
+          "label": "A mesa inteira é minha",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "A sua letra num bilhete",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Três palavras, escritas correndo",
+          "outcomeWeights": {
+            "harry": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📏",
+          "label": "Um metro e meio de pergaminho",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤡",
+          "label": "O bilhete canta quando abre",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "Tem lágrima e erro de português",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖋️",
+          "label": "Perfeita. A assinatura também",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "❌",
+          "label": "Só riscos em vermelho no texto dos outros",
+          "outcomeWeights": {
+            "snape": 2,
+            "hermione": 1
+          }
+        }
+      ],
+      "image": "question-b4e783b53a9a198a.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Você perdeu a cabeça. Como foi?",
+      "gif": "UojVeO5zDEiq39zBmB",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌩️",
+          "label": "Gritei com quem não tinha culpa",
+          "outcomeWeights": {
+            "harry": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧾",
+          "label": "Um soco. Um só, e bem dado",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌶️",
+          "label": "Fiquei vermelho e falei besteira",
+          "outcomeWeights": {
+            "rony": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💔",
+          "label": "Bati na mesa e a mesa quebrou. Pedi desculpa pra mesa",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥶",
+          "label": "Fiquei muito calma. Foi pior",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗡️",
+          "label": "Uma frase, baixinho. A pessoa lembra até hoje",
+          "outcomeWeights": {
+            "snape": 2,
+            "mcgonagall": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Domingo de jogo",
+      "gif": "GSztXR7S4sDxy9qazD",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Em campo",
+          "outcomeWeights": {
+            "harry": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎺",
+          "label": "Rouco no primeiro tempo",
+          "outcomeWeights": {
+            "rony": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "A gente tá cuidando das apostas",
+          "outcomeWeights": {
+            "gemeos": 2,
+            "belatriz": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "Sou muito discreta. Até o gol",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙄",
+          "label": "Fui obrigado a vir",
+          "outcomeWeights": {
+            "snape": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "Torço pro estádio pegar fogo",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "O que falam de você pelas costas?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👀",
+          "label": "“De novo ele?”",
+          "outcomeWeights": {
+            "harry": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "“Pergunta pra ela”",
+          "outcomeWeights": {
+            "hermione": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😆",
+          "label": "“Esse é parceiro”",
+          "outcomeWeights": {
+            "rony": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😬",
+          "label": "“Ela tá vindo, senta direito”",
+          "outcomeWeights": {
+            "mcgonagall": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❓",
+          "label": "“Do lado de quem ele tá, afinal?”",
+          "outcomeWeights": {
+            "snape": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏃",
+          "label": "“Não olha, não olha”",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "snape": 1
+          }
+        }
+      ],
+      "image": "question-f9495cd2e5a39d3d.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O trem vai embora. Quem você procura na janela?",
+      "gif": "VBGoqEIX0TWX5Kl0i0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "A única casa que eu tive",
+          "outcomeWeights": {
+            "harry": 2,
+            "hagrid": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📬",
+          "label": "Os dois, e já marquei quando a gente estuda",
+          "outcomeWeights": {
+            "hermione": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "Minha mãe, com sanduíche",
+          "outcomeWeights": {
+            "rony": 2,
+            "gemeos": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤧",
+          "label": "Tô na plataforma, com um lenço do tamanho de um lençol",
+          "outcomeWeights": {
+            "hagrid": 2,
+            "mcgonagall": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌧️",
+          "label": "Ninguém. Olho pro outro lado",
+          "outcomeWeights": {
+            "snape": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖤",
+          "label": "O trem é que me procura",
+          "outcomeWeights": {
+            "belatriz": 2,
+            "gemeos": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "harry",
+      "title": "Harry: atrai confusão e não sabe por quê",
+      "description": "Você só queria um ano normal. Um!\n\nTudo acontece com você, e quando não acontece você vai atrás, porque alguém precisava de ajuda e ninguém tava se mexendo. Os amigos vão junto reclamando. Você age primeiro, explica pouco e guarda o que sente até explodir com quem menos merecia.\n\nConta pros seus amigos antes. Eles vão de qualquer jeito.",
+      "gif": "1eqRAPclJDYyPeDne7"
+    },
+    {
+      "key": "hermione",
+      "title": "Hermione: leu antes, avisou antes",
+      "description": "“Tá no livro.” Tava. Sempre tá.\n\nVocê resolve a vida dos outros com três semanas de antecedência e ainda deixa eles acharem que a ideia foi deles. Estuda porque ama, e um pouco porque tem medo de não dar conta. Falam que é mandona até a hora em que o alçapão abre.\n\nDescansa sem culpa um domingo. A biblioteca não foge.",
+      "gif": "GV3h6gd47LWrmpS9sz"
+    },
+    {
+      "key": "rony",
+      "title": "Rony: o amigo que todo mundo queria ter",
+      "description": "Você tem fome, tem medo de aranha e tem coragem quando importa. Nessa ordem.\n\nFaz a piada que salva o clima, perde a paciência, some por semanas e volta na pior noite do ano, na hora certa. Às vezes acha que tá na sombra dos outros. O grupo só fica de pé porque você tá nele.\n\nAlguém te acha o herói da história. Pergunta em casa.",
+      "gif": "dYwzJnEeTXAOQMMh2P"
+    },
+    {
+      "key": "gemeos",
+      "title": "Fred e Jorge: regra é sugestão",
+      "description": "Você já transformou uma aula chata numa história que contam até hoje.\n\nTem ideia de negócio, tem plano de fuga e conhece os corredores. Parece que não leva nada a sério, mas é o primeiro a aparecer quando mexem com a família. E ganha dinheiro com isso, o que irrita muito a sua mãe.\n\nFaz a besteira. Só combina antes com o seu Jorge.",
+      "gif": "QVsRE7BK5FztnD6QRv"
+    },
+    {
+      "key": "hagrid",
+      "title": "Hagrid: coração do tamanho da cabana",
+      "description": "Você chama de “bichinho” uma coisa que tem três cabeças.\n\nChora em despedida, faz bolo duro que nem pedra e conta segredo sem querer, porque confiou na pessoa. Quem é estranho, sozinho ou novo na escola acaba tomando chá com você. Metade da coragem dos outros começou na sua mesa.\n\nSó para de levar ovo suspeito pra dentro de casa.",
+      "gif": "IIY3iOGa15ZOKiMiKg"
+    },
+    {
+      "key": "mcgonagall",
+      "title": "McGonagall: séria, justa e secretamente a melhor",
+      "description": "Você entrou e a sala ficou em silêncio. Nem precisou falar.\n\nCobra, corrige, não aceita desculpa esfarrapada. E quando ameaçam um dos seus, você vira a pessoa mais perigosa do castelo, de coque e tudo. Seus elogios são raros e por isso ninguém esquece.\n\nTem um lado que torce feito doida no quadribol. Mostra mais ele.",
+      "gif": "bu9d9u4kURcjZWlWnH"
+    },
+    {
+      "key": "snape",
+      "title": "Snape: ninguém sabe a metade",
+      "description": "Você entrou com a capa e saiu sem dar bom dia.\n\nInteligente, impaciente, memória comprida pra mágoa antiga. As pessoas tiram conclusões e você deixa, porque explicar dá trabalho. Por baixo tem uma lealdade que durou mais do que qualquer um entenderia.\n\nFala pra pessoa enquanto dá tempo. E pega leve com quem tá aprendendo, que ele não pegava, e foi feio.",
+      "gif": "QB44N1iwGN53hAQ46L"
+    },
+    {
+      "key": "belatriz",
+      "title": "Belatriz: intensa, no último volume",
+      "description": "Você ri na hora errada e a sala dá um passo pra trás.\n\nCom você não existe “mais ou menos”: ou ama ou odeia, ou é festa ou é incêndio. Se veste de preto numa terça, não aceita ordem de quase ninguém e tem uma risada que ecoa. No filme ela é vilã das piores. Você só tem o cabelo e a energia.\n\nUsa essa força pra uma causa boa. Dá um medo ótimo.",
+      "gif": "PnsQHKyp3APailXnMO"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Warner Bros. nem com a J.K. Rowling. Os GIFs são do canal oficial de Harry Potter e do da WB Games no GIPHY e tocam direto de lá.",
+    "works": []
+  },
+  "art": {
+    "cover": "red snowy-owl | QUEM É VOCÊ / EM HARRY / POTTER? | ⚡ 🪄 🦉 | FAZ O TESTE",
+    "scene": "kgmDJ5UfllLZnpgyBU",
+    "q3": "red 😠 🪄 💥",
+    "q6": "purple ✉️ 🪶 🔍",
+    "q9": "indigo 👂 💬 🤫"
+  },
+  "cover": "cover-sa92736223a114969.webp"
+}

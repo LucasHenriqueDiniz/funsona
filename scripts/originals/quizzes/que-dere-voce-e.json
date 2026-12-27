@@ -1,0 +1,687 @@
+{
+  "slug": "que-dere-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que tipo de dere você é? Tsundere, yandere, kuudere…",
+  "description": "Tsundere, yandere, kuudere, dandere, deredere ou himedere? Dez perguntas pra saber que personagem de anime você vira quando gosta de alguém.",
+  "tags": [
+    "Personalidade",
+    "Anime",
+    "Amor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "No Japão, “deredere” é ficar todo derretido por alguém. Os fãs de anime juntaram essa palavra com outras e saíram os tipos: tsundere, yandere, kuudere e companhia. Todo romance escolar tem pelo menos três deles na mesma sala.\n\nAqui é você quem tá no roteiro. Pensa na última pessoa de quem você gostou e responde sem fazer pose. A tsundere vai fazer pose do mesmo jeito.",
+    "what_youll_learn": "Qual dos seis deres você é quando gosta de alguém, de onde vem o nome e como as pessoas percebem, mesmo quando você jura que disfarçou.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um dere e 1 pra outro que anda perto. Os nomes servem pra personagem de qualquer gênero. A yandere dos animes é exagero de ficção: ciúme que controla e ameaça, na vida real, não é fofo e pede ajuda."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A pessoa de quem você gosta sentou do seu lado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "“O lugar é público, né”",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😊",
+          "label": "Eu cheguei cedo pra que isso acontecesse",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Continuo lendo. Virei a mesma página três vezes",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "Paro de respirar",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "“OI! Senta mais perto!”",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💅",
+          "label": "Eu permito",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-286b4b7260ad4867.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Dia de dar chocolate. Como você entrega?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Jogo na mão dela e falo que ia pro lixo",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📦",
+          "label": "Fiz à mão, com as iniciais dos dois",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤲",
+          "label": "“Toma.”",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Deixo no armário, sem nome, e me escondo",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎀",
+          "label": "Com abraço, cartão e uma caixa pros amigos dela também",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👑",
+          "label": "Quem me dá chocolate são os outros",
+          "outcomeWeights": {
+            "himedere": 2,
+            "tsundere": 1
+          }
+        }
+      ],
+      "image": "question-8faf42c06f5bb724.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Ela tá conversando com outra pessoa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "“Pode ir, eu nem ligo.” Eu ligo",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📓",
+          "label": "Quem é, de onde veio, a que horas vai embora?",
+          "outcomeWeights": {
+            "yandere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧊",
+          "label": "Observo. Anoto por dentro",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "Volto pra trás da planta",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "Chego e faço amizade com os dois",
+          "outcomeWeights": {
+            "deredere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Passo na frente, devagar, com o cabelo solto",
+          "outcomeWeights": {
+            "himedere": 2,
+            "deredere": 1
+          }
+        }
+      ],
+      "image": "question-880e8047a75aee79.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Te elogiaram",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍅",
+          "label": "“Cala a boca!!” (feliz)",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📔",
+          "label": "Vou lembrar a data e a hora",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "“Certo.”",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫣",
+          "label": "Vira um assobio fino e eu saio da sala",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥹",
+          "label": "“AWN, você também!”",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😌",
+          "label": "Eu sei",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-f1b9331d9e9caf61.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Começou a chover e só você tem guarda-chuva",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "“Vai logo pra baixo, que eu não vou te levar no médico”",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Eu sei onde ela mora, levo até a porta",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☂️",
+          "label": "Entrego e vou embora na chuva",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "Estico o braço sem falar nada",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌈",
+          "label": "A gente larga ele e pula na poça",
+          "outcomeWeights": {
+            "deredere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌂",
+          "label": "Ela segura. Eu não seguro guarda-chuva",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-3b5f87fdce58a6a3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Qual destas é a sua mensagem?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥱",
+          "label": "“não que eu quisesse saber, mas chegou bem?”",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📍",
+          "label": "“vi que você ficou online agora ❤️”",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👌",
+          "label": "“ok”",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⌨️",
+          "label": "“digitando…” (vinte minutos)",
+          "outcomeWeights": {
+            "dandere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💖",
+          "label": "“BOM DIA SOL DA MINHA VIDA”",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕐",
+          "label": "Só respondo a segunda dela",
+          "outcomeWeights": {
+            "himedere": 2,
+            "tsundere": 1
+          }
+        }
+      ],
+      "image": "question-b012c315b6487398.webp"
+    },
+    {
+      "id": "q7",
+      "title": "No cinema, o que você faz com as mãos?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍟",
+          "label": "Encostei sem querer. SEM QUERER",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔗",
+          "label": "Já tô segurando desde a fila",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📚",
+          "label": "Deixo no braço da cadeira. Se ela quiser, tá ali",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "Dentro do casaco, suando",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙌",
+          "label": "Abraço o braço dela inteiro",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💍",
+          "label": "Estendo e espero",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-8d298e66f7a683a4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Vocês brigaram",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "Bato a porta e volto pra ver se ela tá bem",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "Não vou sair daqui até a gente se resolver",
+          "outcomeWeights": {
+            "yandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "Explico em três frases onde errei e onde ela errou",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "Escrevo uma carta e não entrego",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😭",
+          "label": "Choro, peço desculpa e ofereço bolo",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👠",
+          "label": "Ela sabe onde me encontrar",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-29adc61071a82594.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que tem no seu diário?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚫",
+          "label": "“Eu NÃO gosto”, escrito onze vezes",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗺️",
+          "label": "A rotina dela, em tópicos",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📅",
+          "label": "O clima e o que eu almocei",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💭",
+          "label": "Tudo o que eu queria ter falado",
+          "outcomeWeights": {
+            "dandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌟",
+          "label": "Adesivos",
+          "outcomeWeights": {
+            "deredere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪞",
+          "label": "A lista de quem já se declarou pra mim",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-10cd080ebf6544e0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Chegou o episódio final. Como termina?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "Falo “eu gosto, tá bom?!” e apareço vermelha no pôster",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "♾️",
+          "label": "Juntos pra sempre. PRA SEMPRE",
+          "outcomeWeights": {
+            "yandere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤏",
+          "label": "Seguro a mão dela e sorrio pela primeira vez na série",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌸",
+          "label": "Falo a frase inteira sem gaguejar",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎆",
+          "label": "Casamento, fogos e todo o elenco dançando",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏰",
+          "label": "A pessoa se ajoelha. Eu penso um pouco e aceito",
+          "outcomeWeights": {
+            "himedere": 2,
+            "deredere": 1
+          }
+        }
+      ],
+      "image": "question-e3e33a8ae860693a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tsundere",
+      "title": "Tsundere: “não é que eu goste de você nem nada”",
+      "description": "“Tsun” vem de “tsuntsun”, virar a cara, e “dere” vem de “deredere”, ficar derretido. Você faz os dois na mesma frase.\n\nTrouxe um lanche pra pessoa e falou que tinha sobrado. Não tinha. Você acordou cedo pra fazer. Quando ela agradeceu, você ficou da cor de um tomate e mandou ela comer logo.\n\nTodo mundo já sabe, menos você. Um dia fala “fiz pra você” e sai correndo, que já é um avanço.",
+      "image": "outcome-f4b090a9f7419d4a.webp"
+    },
+    {
+      "key": "yandere",
+      "title": "Yandere: ama demais, e com planilha",
+      "description": "“Yan” vem de “yanderu”, estar doente. Nos animes é a de sorriso doce que assusta a sala inteira.\n\nVocê não vai tão longe, claro. Mas sabe o horário do ônibus dela, a marca do xampu e quem curtiu a foto de abril. Quando você gosta, gosta com o corpo todo e sem freio.\n\nRespira. A pessoa pode ter amigos, senha e uma tarde sozinha. Amor bom não precisa de vigia.",
+      "image": "outcome-ba1054fe793588e0.webp"
+    },
+    {
+      "key": "kuudere",
+      "title": "Kuudere: gelo por fora, chá quente por dentro",
+      "description": "“Kuu” vem do inglês “cool”. Você se declarou com a mesma cara de quem pede um pão na chapa.\n\nVocê não grita, não corre e não manda coraçãozinho. Só aparece com o guarda-chuva na hora exata em que começa a chover. A pessoa levou oito meses pra entender que aquilo era carinho.\n\nAvisa antes. Um “eu gosto de você”, mesmo com essa voz de atendente, resolve muito.",
+      "image": "outcome-9a94b1e322d2f79f.webp"
+    },
+    {
+      "key": "dandere",
+      "title": "Dandere: muda na sala, um livro inteiro no privado",
+      "description": "“Dan” vem de “danmari”, ficar em silêncio. Você ensaiou “oi” no corredor e na hora saiu um barulho.\n\nPor mensagem é outra pessoa: engraçada, rápida, cheia de áudio que você apagou. Quando alguém tem paciência de esperar, descobre que você repara em tudo e guarda tudo.\n\nO primeiro “oi” sempre sai torto. Do vigésimo em diante melhora, palavra de quem chegou no vigésimo.",
+      "image": "outcome-7ef2151ea05befb5.webp"
+    },
+    {
+      "key": "deredere",
+      "title": "Deredere: derretida das oito às oito",
+      "description": "É a “dere” sem mistura. Você gosta, fala que gosta, faz cartaz e apresenta pra sua mãe.\n\nCom você ninguém precisa adivinhar nada, e isso é raro. Você abraça, elogia, manda bom dia com sol. Às vezes a outra pessoa demora mais, e você acha que fez alguma coisa errada. Não fez.\n\nSó guarda um pouco dessa alegria pra quando você estiver sozinha. Ela também é sua.",
+      "image": "outcome-2b8405ddf1fdc3c2.webp"
+    },
+    {
+      "key": "himedere",
+      "title": "Himedere: gosta, mas exige tapete",
+      "description": "“Hime” é princesa. Existe a versão masculina, “oujidere”, de príncipe.\n\nVocê deixou a pessoa carregar a sua mochila, e foi uma honra pra ela, segundo você. Por baixo da coroa tem alguém que ficou esperando a mensagem com o celular na mão e respondeu quarenta minutos depois, de propósito.\n\nDesce do trono uma vez e carrega a mochila dela. Reino nenhum caiu por causa disso.",
+      "image": "outcome-0ca2590c5023b6bc.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot kitten | QUE / DERE / VOCÊ É? | 😤 🔪 🧊 | FAZ O TESTE",
+    "q1": "hot 💺 😳 ❤️",
+    "q2": "brown 🍫 🎁 💌",
+    "q3": "purple 👀 💬 😑",
+    "q4": "yellow 💬 😊 ⭐",
+    "q5": "blue ☔ 🌧️ 👫",
+    "q6": "pink 📱 💬 ❓",
+    "q7": "red 🍿 🤝 🎬",
+    "q8": "indigo 💔 🌩️ 😣",
+    "q9": "teal 📓 🔒 🖊️",
+    "q10": "gold 🌅 🎬 💕",
+    "tsundere": "red goose 😤 💢",
+    "yandere": "grape bat 🔪 💜",
+    "kuudere": "ice polar-bear 🧊 📖",
+    "dandere": "pink kitten 🙈 🌸",
+    "deredere": "yellow golden-party ☀️ 💛",
+    "himedere": "gold peacock 👑 💅"
+  },
+  "cover": "cover-s81a2168714813797.webp"
+}
