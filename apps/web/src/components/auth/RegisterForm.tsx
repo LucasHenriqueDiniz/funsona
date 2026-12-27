@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
 import { HANDLE, handleFrom } from "@funsona/shared";
 import { afterLoginUrl } from "@/lib/after-login";
 import { apiFetch } from "@/lib/auth-fetch";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
 import { HANDLE_INPUT } from "@/lib/handle";
+import { passRobotChecks } from "@/lib/robot-check";
 import SocialButtons from "./SocialButtons";
 
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
@@ -23,6 +24,8 @@ export default function RegisterForm() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+  // Where the robot check of Clerk Protect shows. The one of `clerk-captcha` is another, from before the account exists.
+  const robot = useRef<HTMLDivElement>(null);
 
   async function handleOAuth(strategy: OAuthProvider) {
     setError("");
@@ -52,13 +55,14 @@ export default function RegisterForm() {
       const clerk = await getClerk();
       // Clerk follows the system's theme otherwise, and the site has its own switch.
       document.getElementById("clerk-captcha")?.setAttribute("data-cl-theme", document.documentElement.dataset.theme ?? "auto");
-      await clerk.client!.signUp.create({
+      const created = await clerk.client!.signUp.create({
         firstName: displayName,
         emailAddress: email,
         password,
         unsafeMetadata: { handle },
       });
-      await clerk.client!.signUp.prepareEmailAddressVerification({ strategy: "email_code" });
+      const signUp = await passRobotChecks(created, robot.current!);
+      await signUp.prepareEmailAddressVerification({ strategy: "email_code" });
       setStep("verify");
       setLoading(false);
     } catch (err) {
@@ -74,7 +78,10 @@ export default function RegisterForm() {
 
     try {
       const clerk = await getClerk();
-      const attempt = await clerk.client!.signUp.attemptEmailAddressVerification({ code });
+      const { signUp } = clerk.client!;
+      // With a check waiting, this code was already accepted, and Clerk refuses it a second time.
+      const answered = signUp.protectCheck ? signUp : await signUp.attemptEmailAddressVerification({ code });
+      const attempt = await passRobotChecks(answered, robot.current!);
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
         window.location.href = afterLoginUrl(window.location);
@@ -107,7 +114,10 @@ export default function RegisterForm() {
         <CodeField id="register-code" label="Código de verificação" autoFocus value={code} onValue={setCode} />
         <FormError>{error}</FormError>
         <p role="status" className="text-center font-semibold empty:hidden">{notice}</p>
-        <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar código</SubmitButton>
+        <div>
+          <div ref={robot} className="not-empty:mb-3" />
+          <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar código</SubmitButton>
+        </div>
         <p className="text-center text-[var(--color-text-secondary)]">
           Não chegou?{" "}
           <button type="button" onClick={handleResend} className="link min-h-11">Reenviar código</button>
@@ -152,6 +162,7 @@ export default function RegisterForm() {
             about, with no way to prove otherwise. The check is at least 300px
             wide, which this column has on a phone of 360. */}
         <div id="clerk-captcha" data-cl-language="pt-br" data-cl-size="flexible" className="-mx-3 sm:mx-0" />
+        <div ref={robot} className="not-empty:mb-3" />
         <SubmitButton busy={loading} busyLabel="Criando conta...">Criar conta</SubmitButton>
       </div>
     </form>

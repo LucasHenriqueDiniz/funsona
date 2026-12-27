@@ -69,6 +69,7 @@ const MESSAGES: Record<string, string> = {
   captcha_missing_token: BLOCKED,
   captcha_unavailable: BLOCKED,
   action_blocked: BLOCKED,
+  protect_check_failed: BLOCKED,
 };
 
 /** What to say about an error of Clerk. Its own text is in English and never goes on the screen: `fallback` stands for a code that is not

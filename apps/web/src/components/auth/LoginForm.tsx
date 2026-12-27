@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
 import { afterLoginUrl } from "@/lib/after-login";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
+import { passRobotChecks } from "@/lib/robot-check";
 import ResetPasswordForm from "./ResetPasswordForm";
 import SocialButtons from "./SocialButtons";
 
@@ -19,6 +20,8 @@ export default function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [resetting, setResetting] = useState(false);
+  // Where the robot check of Clerk Protect shows.
+  const robot = useRef<HTMLDivElement>(null);
 
   async function handleOAuth(strategy: OAuthProvider) {
     setError("");
@@ -38,7 +41,11 @@ export default function LoginForm() {
 
     try {
       const clerk = await getClerk();
-      const attempt = await clerk.client!.signIn.create({ identifier: email, password });
+      let attempt = await passRobotChecks(await clerk.client!.signIn.create({ identifier: email, password }), robot.current!);
+      // A check that came before the password was read leaves it to be sent again.
+      if (attempt.status === "needs_first_factor") {
+        attempt = await passRobotChecks(await attempt.attemptFirstFactor({ strategy: "password", password }), robot.current!);
+      }
 
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
@@ -70,7 +77,10 @@ export default function LoginForm() {
 
     try {
       const clerk = await getClerk();
-      const attempt = await clerk.client!.signIn.attemptSecondFactor({ strategy: "email_code", code });
+      const { signIn } = clerk.client!;
+      // With a check waiting, this code was already accepted, and Clerk refuses it a second time.
+      const answered = signIn.protectCheck ? signIn : await signIn.attemptSecondFactor({ strategy: "email_code", code });
+      const attempt = await passRobotChecks(answered, robot.current!);
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
         window.location.href = afterLoginUrl(window.location);
@@ -109,10 +119,14 @@ export default function LoginForm() {
         <CodeField id="login-code" label="Código de verificação" autoFocus value={code} onValue={setCode} />
         <FormError>{error}</FormError>
         <p role="status" className="text-center font-semibold empty:hidden">{notice}</p>
-        <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar e entrar</SubmitButton>
+        <div>
+          <div ref={robot} className="not-empty:mb-3" />
+          <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar e entrar</SubmitButton>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <button
             type="button"
+            disabled={loading}
             onClick={() => {
               setAskingCode(false);
               setCode("");
@@ -157,7 +171,10 @@ export default function LoginForm() {
       </div>
 
       <FormError>{error}</FormError>
-      <SubmitButton busy={loading} busyLabel="Entrando...">Entrar</SubmitButton>
+      <div>
+        <div ref={robot} className="not-empty:mb-3" />
+        <SubmitButton busy={loading} busyLabel="Entrando...">Entrar</SubmitButton>
+      </div>
     </form>
   );
 }
