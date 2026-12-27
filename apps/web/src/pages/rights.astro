@@ -7,22 +7,99 @@ const slug = Astro.url.searchParams.get("quiz");
 const link = slug && /^[\w-]+$/.test(slug) ? `https://funsona.com/quiz/${slug}` : undefined;
 ---
 
-{/* Out of the index and of the sitemap while the recovery experiment is measured. Whoever needs it comes from /terms, /about
-    or the report window. */}
-<Layout title="Pedido de remoção | FunSona" description="Para quem é dono de uma obra, marca ou imagem usada num quiz do FunSona sem autorização." canonical="/rights" noindex>
+{/* Out of the index and of the sitemap while the recovery experiment is measured. Whoever needs it comes from the footer, /terms,
+    /about or the report window. */}
+<Layout title="Direitos autorais e remoção (DMCA) | FunSona" description="Para quem é dono de uma obra, marca ou imagem usada num quiz do FunSona sem autorização." canonical="/rights" noindex>
   <div class="mx-auto max-w-2xl px-4 pb-20 pt-10 sm:px-6 lg:pt-16">
-    <h1 class="title text-[clamp(3.6rem,11vw,6.5rem)]">Pedido de remoção</h1>
+    <h1 class="title text-[clamp(3.2rem,10vw,6rem)]">Direitos autorais e remoção</h1>
     <p class="mt-4 text-xl leading-snug text-[var(--color-text-secondary)]">
       Um quiz usa uma obra, uma marca ou uma imagem sua sem autorização? Conte aqui. Não precisa de conta.
     </p>
+    <p class="mt-2"><a href="#english" class="link inline-flex min-h-11 items-center" lang="en">Copyright notice in English</a></p>
 
-    <div class="mt-9"><RightsForm link={link} client:load /></div>
+    <div class="mt-7"><RightsForm link={link} client:load /></div>
 
-    <h2 class="mt-14 text-2xl font-extrabold">O que acontece depois</h2>
-    <ul class="mt-3 grid list-disc gap-2 pl-5 text-lg leading-snug text-[var(--color-text-secondary)]">
-      <li>Quem mantém o site lê o pedido e, se for o caso, tira o quiz do ar.</li>
-      <li>Seu nome e seu e-mail não aparecem no site. Eles são apagados 180 dias depois da decisão, como diz a <a href="/privacy" class="link">Política de Privacidade</a>.</li>
-      <li>Para outro tipo de problema, use o botão Denunciar, na página do quiz.</li>
-    </ul>
+    <div class="rights">
+      <h2>O que acontece depois</h2>
+      <ul>
+        <li>Quem mantém o site lê o pedido e, se for o caso, tira a imagem ou o quiz do ar.</li>
+        <li>Seu nome e seu e-mail não aparecem no site. Eles são apagados 180 dias depois da decisão, como diz a <a href="/privacy" class="link">Política de Privacidade</a>.</li>
+        <li>Quem publica várias vezes o que não é seu perde a conta, como dizem os <a href="/terms" class="link">Termos de Uso</a>.</li>
+        <li>Para outro tipo de problema, use o botão Denunciar, na página do quiz.</li>
+      </ul>
+
+      <h2>Notificação formal por e-mail (DMCA)</h2>
+      <p>
+        Se você prefere mandar uma notificação formal, no modelo da lei americana de direitos autorais (DMCA, 17 U.S.C. § 512), escreva para
+        <!--email_off--><a href="mailto:support@funsona.com?subject=DMCA" class="link">support@funsona.com</a><!--/email_off--> com:
+      </p>
+      <ol>
+        <li>seu nome completo, como assinatura, e por quem você fala;</li>
+        <li>qual é a obra, de preferência com um link do original;</li>
+        <li>o link do quiz ou da imagem no FunSona;</li>
+        <li>seu endereço, telefone e e-mail;</li>
+        <li>a declaração de que você acredita, de boa-fé, que o uso não foi autorizado pelo dono, por quem o representa nem pela lei;</li>
+        <li>a declaração, sob pena de perjúrio, de que as informações são corretas e de que você pode falar pelo dono.</li>
+      </ol>
+
+      <h2>Seu quiz saiu do ar por engano?</h2>
+      <p>
+        Escreva para <!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off--> com o link que ele
+        tinha e o motivo de a remoção ser um erro. Numa contranotificação formal, inclua sua assinatura, seu endereço e telefone, a declaração, sob
+        pena de perjúrio, de que você acredita que foi engano, e a de que aceita responder na Justiça se o dono da obra contestar.
+      </p>
+
+      <h2>Marcas, personagens e imagens</h2>
+      <p>
+        O FunSona é independente. O nome de uma obra ou de uma marca aparece só para dizer do que o quiz fala, e continua sendo do dono dela. Quando
+        um quiz da equipe mostra imagens de uma marca ou de uma pessoa famosa, a origem e a licença de cada uma ficam no fim da página dele. GIF de
+        filme ou de série vem do canal oficial do dono no GIPHY e toca direto de lá, sem cópia aqui.
+      </p>
+
+      <section id="english" lang="en" class="scroll-mt-28">
+        <h2>Copyright notice in English</h2>
+        <p>
+          If something on funsona.com infringes your copyright, use the form above or write to
+          <!--email_off--><a href="mailto:support@funsona.com?subject=DMCA" class="link">support@funsona.com</a><!--/email_off-->. A formal DMCA notice needs:
+        </p>
+        <ol>
+          <li>your full name, as a signature, and who you act for;</li>
+          <li>the work, with a link to the original if there is one;</li>
+          <li>the address of the quiz or picture on FunSona;</li>
+          <li>your address, phone number and e-mail;</li>
+          <li>a statement that you believe in good faith that the use is not authorized by the owner, its agent or the law;</li>
+          <li>a statement, under penalty of perjury, that the notice is accurate and that you may act for the owner.</li>
+        </ol>
+        <p>The person who runs the site reads every notice and takes down what should not be here.</p>
+      </section>
+    </div>
   </div>
 </Layout>
+
+<style>
+  .rights {
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .rights h2 {
+    margin-top: 3rem;
+    color: var(--color-text-primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .rights p {
+    margin-top: 0.75rem;
+  }
+  .rights :is(ul, ol) {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .rights ol {
+    padding-left: 1.6rem;
+    list-style: decimal;
+  }
+</style>

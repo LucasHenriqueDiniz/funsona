@@ -12,8 +12,16 @@ export const coverPicture = (url: string, width: 640 | 1280) => copy(url, `w${wi
  *  (scripts/originals/pictures.mjs makes both). */
 export const sharedCover = (url: string) => (url.includes(`${EDITORIAL}originals/`) ? copy(url, "share") : url);
 
-/** An outcome, cut so that the medal in it fills a round frame. */
-export const medalPicture = (url: string, width: 240 | 640) => copy(url, `m${width}`);
+/** A GIF from the channel of whoever owns it. It plays straight from GIPHY, which asks nobody to keep a copy, and the end of the
+ *  address says which of its sizes. */
+export const isGif = (url: string) => /^https:\/\/media\.giphy\.com\/media\/\w+\/giphy\.webp$/.test(url);
+const gifAs = (url: string, size: string) => url.replace("giphy.webp", size);
+
+/** The first frame, for who asks for less motion. */
+export const stillGif = (url: string) => gifAs(url, "giphy_s.gif");
+
+/** An outcome, cut so that the medal in it fills a round frame. The small one of a GIF is six frames of it. */
+export const medalPicture = (url: string, width: 240 | 640) => (isGif(url) ? gifAs(url, width === 240 ? "200_d.webp" : "giphy.webp") : copy(url, `m${width}`));
 
 /** Violet, for a quiz with no cover or a cover somebody uploaded. */
 const DEFAULT_HUE = 285;

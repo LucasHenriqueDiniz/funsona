@@ -72,7 +72,7 @@ export function poster(quiz: Pictured, { answer: said, emblem: picture, score, a
       canvas.beginPath();
       canvas.arc(x, y, radius, 0, Math.PI * 2);
       canvas.clip();
-      canvas.drawImage(emblem, x - radius, y - radius, radius * 2, radius * 2);
+      drawCover(canvas, emblem, x - radius, y - radius, radius * 2, radius * 2);
       canvas.restore();
     }
 

@@ -3,6 +3,8 @@
 import { publishProblems } from "../../packages/shared/dist/index.js";
 
 const MEDIA = "https://api.funsona.com/media/quiz-images/editorial/originals/";
+/** The address apps/web/src/lib/picture.ts knows as a GIF. */
+const GIPHY = (id) => `https://media.giphy.com/media/${id}/giphy.webp`;
 /** Longer than this and the two halves of a poll become a list: SIDE_LETTERS in PollPlay.tsx. */
 const SIDE_LETTERS = 32;
 /** Google cuts a description near here. */
@@ -17,8 +19,8 @@ const FALSE_CLAIM = /\b(psic[oó]log[oa]s? (aprov|cri)|comprovad|cientificamente
 /** As storedType() in apps/api/src/domain/quiz-types.ts: the newer games are stored as a personality quiz with a game. */
 const storedType = (type) => (["TRIVIA", "PERSONALITY"].includes(type) ? { type, game: null } : { type: "PERSONALITY", game: type });
 
-/** The file holds the name of a picture, and the database its address. */
-const withPicture = (field) => ({ image, ...entry }) => (image ? { ...entry, [field]: MEDIA + image } : entry);
+/** The file holds the name of a picture, or the id of a GIF, and the database its address. */
+const withPicture = (field) => ({ image, gif, ...entry }) => (image || gif ? { ...entry, [field]: gif ? GIPHY(gif) : MEDIA + image } : entry);
 
 export function toRow(quiz) {
   const { type, game } = storedType(quiz.type);
@@ -67,7 +69,11 @@ export function problemsOf(quiz) {
   if (/https?:\/\//.test(text)) problems.push("a link in the text");
   if (/—/.test(text)) problems.push("a long dash");
   if (FALSE_CLAIM.test(text)) problems.push(`a claim nobody can back: ${text.match(FALSE_CLAIM)[0]}`);
-  if (quiz.others_work && !(credits?.notice && credits.works?.length)) problems.push("it is about somebody else's work and does not say whose the pictures are");
+  if (quiz.others_work && !credits?.notice) problems.push("it is about somebody else's work and does not say whose it is");
+  const gifs = ["questions", "outcomes", "items"].flatMap((part) => (quiz[part] ?? []).flatMap(({ gif }) => (gif ? [gif] : [])));
+  for (const gif of gifs) if (!/^[A-Za-z0-9]{8,24}$/.test(gif)) problems.push(`"${gif}" is not the id of a GIF`);
+  // Its owner lets people show it, and not earn with it: others_work keeps the ads out of the page.
+  if (gifs.length && (!quiz.others_work || !/giphy/i.test(JSON.stringify(credits ?? "")))) problems.push("it plays GIFs of a channel, and is not others_work or does not say in the credits that they come from GIPHY");
   for (const { title, author, source } of credits?.works ?? []) if (!title || !author || !/^https:\/\//.test(source ?? "")) problems.push(`a credit without a title, an author or a source: ${title}`);
   problems.push(...publishProblems({ status: "PUBLISHED", type: quiz.type, content: JSON.parse(toRow(quiz).content) }).map(({ message }) => message));
 
