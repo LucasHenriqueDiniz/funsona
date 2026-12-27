@@ -1,0 +1,525 @@
+{
+  "slug": "teste-de-qi",
+  "type": "TRIVIA",
+  "title": "Teste de QI de brincadeira: 15 perguntas de lógica com gabarito",
+  "description": "Sequências, pegadinhas e lógica pura. Quinze perguntas no estilo dos testes de QI, sem cadastro e com o gabarito no fim. Não dá o seu QI de verdade.",
+  "tags": [
+    "Conhecimentos",
+    "Curiosidades"
+  ],
+  "settings": {
+    "show_correct_answers": true
+  },
+  "intro_content": {
+    "context": "A internet tá cheia de teste de QI que no final pede cartão pra mostrar o resultado, e o resultado é sempre 138. Aqui não tem número mágico nem pagamento.\n\nSão quinze perguntas de lógica do tipo que aparece nesses testes: sequência de números, palavra escondida, conta que parece fácil. Pega um papel, que ajuda em pelo menos quatro.",
+    "what_youll_learn": "Quantas das quinze você acerta e onde a sua cabeça tropeça, se é em número, em letra ou na pressa. QI de verdade só sai de um teste aplicado por psicólogo, que leva mais de uma hora e ninguém faz no ônibus.",
+    "how_scoring_works": "Cada acerto vale 1, sem relógio. Até 7 é normal, de 8 a 11 você é bom nisso e de 12 pra cima você ou é muito bom, ou já conhecia a da bola. No fim aparecem as respostas certas."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual é o próximo número? 2, 6, 12, 20, 30…",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "36",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "40",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "42",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "46",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-cb0ec7311be8941a.webp"
+    },
+    {
+      "id": "q2",
+      "title": "E nessa? 1, 1, 2, 3, 5, 8, 13…",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "18",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "19",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "21",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "26",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-0ca996a3da16adb4.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Livro está pra ler assim como garfo está pra",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😋",
+          "label": "Comer",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "Cozinha",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "Prato",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🔪",
+          "label": "Faca",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-2a3faa31e5f8a821.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Qual desses não combina com os outros?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐬",
+          "label": "Golfinho",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🦈",
+          "label": "Tubarão",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "sticker": "🐋",
+          "label": "Baleia",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐳",
+          "label": "Orca",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-d442fc35b367e0b5.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Todo zibe é zobe. Nenhum zobe é zube. Então",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nenhum zibe é zube",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Todo zube é zibe",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Todo zibe é zube",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Não dá pra saber nada",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-470a237d118c1834.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Qual letra vem depois? A, C, F, J, O…",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "T",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "V",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "U",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "S",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-479f4d918994a93a.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Cinco máquinas fazem cinco peças em cinco minutos. Cem máquinas fazem cem peças em quanto tempo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "5 minutos",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "20 minutos",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "50 minutos",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "100 minutos",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-9d4060a0f69913f3.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Um taco e uma bola custam 11 reais juntos. O taco custa 10 reais a mais que a bola. Quanto custa a bola?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "R$ 0,50",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "R$ 1,00",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "R$ 1,50",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "R$ 2,00",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-d45a9892756d8bfa.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Uma planta dobra de tamanho todo dia e cobre o lago inteiro em 30 dias. Em que dia ela cobriu metade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dia 15",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Dia 25",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Dia 29",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Dia 20",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-9e4620e5d700e763.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Hoje é quarta-feira. Que dia da semana vai ser daqui a 100 dias?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Quarta-feira",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Quinta-feira",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Sábado",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Sexta-feira",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-6a43c920907eaff4.webp"
+    },
+    {
+      "id": "q11",
+      "title": "Num código, GATO vira HBUP. E PATO, vira o quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "QBUP",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "PBUP",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "OZSN",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "QBTP",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-6c9ee9f3dbbbc0bf.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Ana tá na frente da Bia. Caio tá atrás da Bia. Duda tá entre a Ana e a Bia. Quem é a terceira pessoa da fila?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Caio",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Ana",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Duda",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Bia",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-2bea0d2187eebc37.webp"
+    },
+    {
+      "id": "q13",
+      "title": "Quantos quadrados tem num tabuleiro de 3 por 3, contando os grandes?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "9",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "10",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "13",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "14",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-cc9fa9c2ea3038f3.webp"
+    },
+    {
+      "id": "q14",
+      "title": "O relógio de ponteiro marca 3h15. Qual é o ângulo entre os dois ponteiros?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "0 grau",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "7,5 graus",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "15 graus",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "30 graus",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-d64efc3866df135a.webp"
+    },
+    {
+      "id": "q15",
+      "title": "Daqui a 5 anos, o dobro da minha idade vai ser 50. Quantos anos eu tenho hoje?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "15",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "20",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "25",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "45",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-ccb4afc75523bbd2.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "indigo",
+      "subject": [
+        {
+          "photo": "orangutan",
+          "at": [
+            640,
+            235
+          ],
+          "wide": 320,
+          "share": [
+            860,
+            230,
+            280
+          ]
+        }
+      ],
+      "pocket": 650,
+      "pocketColour": "#24108f",
+      "stickers": [
+        [
+          "bulb",
+          200,
+          240,
+          230,
+          -10
+        ],
+        [
+          "bulb",
+          1100,
+          220,
+          180,
+          12
+        ],
+        [
+          "2, 6, 12, 20…",
+          1000,
+          590,
+          115,
+          6,
+          "#fff"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "TESTE",
+            165,
+            230
+          ],
+          [
+            "DE QI",
+            350,
+            270,
+            "#ffe11a"
+          ]
+        ],
+        "pocket": 540,
+        "stickers": [
+          [
+            "bulb",
+            1110,
+            120,
+            140,
+            12
+          ]
+        ],
+        "go": "15 PERGUNTAS",
+        "goAt": [
+          300,
+          552
+        ]
+      }
+    },
+    "q1": "indigo \"2, 6, 12…\" 🔢 ❓",
+    "q2": "purple \"1, 1, 2, 3…\" 🔢 ❓",
+    "q3": "teal 📖 🍴 ❓",
+    "q4": "cyan 🌊 🔍 ❓",
+    "q5": "grape 🤯 \"ZIBE\" \"ZOBE\"",
+    "q6": "pink \"A C F J\" 🔤 ❓",
+    "q7": "orange 🏭 ⚙️ ⏱️",
+    "q8": "green 🏏 ⚾ \"R$ 11\"",
+    "q9": "lime 🌿 🌊 \"30 DIAS\"",
+    "q10": "yellow 📅 \"+100\" ❓",
+    "q11": "red 🔐 \"GATO?\" 🐈",
+    "q12": "blue 🧍‍♀️ 🧍‍♂️ 🧍 ❓",
+    "q13": "teal 🔲 \"3 × 3\" ❓",
+    "q14": "indigo 🕰️ \"3:15\" 📐",
+    "q15": "orange 🎂 ➕ \"5 ANOS\""
+  },
+  "cover": "cover-s33f7112ed08e56d9.webp"
+}

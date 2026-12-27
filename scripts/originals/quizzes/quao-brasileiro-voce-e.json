@@ -1,0 +1,753 @@
+{
+  "slug": "quao-brasileiro-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão brasileiro você é? Do gringo de Havaianas ao caramelo",
+  "description": "Pote de sorvete com feijão, três banhos por dia e “tô chegando” falado do sofá. Dez perguntas pra medir quanto Brasil tem em você.",
+  "tags": [
+    "Humor",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Certidão de nascimento qualquer um tem. A gente quer saber se você já guardou sacola dentro de sacola, se bate palma quando o avião pousa e se fica em pé na porta falando tchau por quarenta minutos.\n\nVale pra quem mora fora também. Aliás, quem mora fora costuma tirar nota mais alta, porque a saudade de pão de queijo conta.",
+    "what_youll_learn": "Quanto Brasil tem em você, de 7% a 100% caramelo. Cada faixa vem com um retrato seu e com uma coisa pra fazer essa semana se quiser subir de nível.",
+    "how_scoring_works": "São cinco faixas. A resposta soma mais na dela e um pouco nas vizinhas. Não tem prova de hino nem de capital, só de comportamento. O 100% é raro e vem com o direito de ser chamado de “parceiro” por quem você nunca viu."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O pote de sorvete no seu congelador tem o quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍨",
+          "label": "Sorvete",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗑️",
+          "label": "Nada, joguei fora quando acabou",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Sorvete, eu acho. Vou ver",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫘",
+          "label": "Feijão",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "Feijão, e uma vez uma visita abriu feliz",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        }
+      ],
+      "image": "question-44171f27420f35f0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A festa começa às oito. Que horas você sai de casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚗",
+          "label": "Sete e meia, pra não atrasar",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕗",
+          "label": "Oito",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚿",
+          "label": "Oito e quarenta, com o cabelo molhado",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📱",
+          "label": "Nove. Mandei “tô chegando” às oito e dez",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😎",
+          "label": "Ninguém me chamou, mas eu vou",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        }
+      ],
+      "image": "question-b5f56c8e9369c4ba.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Quantos banhos num dia de calor?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "1️⃣",
+          "label": "Um",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "2️⃣",
+          "label": "Dois",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "3️⃣",
+          "label": "Três, e um deles foi mais pra pensar",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "Parei de contar. A conta de água conta por mim",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        }
+      ],
+      "image": "question-eafd79a878053f1f.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O avião pousou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💺",
+          "label": "Esperei o aviso de cinto apagar",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "Já tô em pé no corredor, com a cabeça torta",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👏",
+          "label": "Bati palma",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙏",
+          "label": "Bati palma e falei “graças a Deus” pra pessoa do lado",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📱",
+          "label": "Fiquei sentado respondendo mensagem",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        }
+      ],
+      "image": "question-c8f8b0624a05f5bc.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Pisou na bola? Quebrou alguma coisa em casa? Como você conserta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👷",
+          "label": "Chamo um técnico",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📹",
+          "label": "Vejo um tutorial e chamo um técnico",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "Fita isolante",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧦",
+          "label": "Arame, meia de seda e um primo",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛒",
+          "label": "Compro a peça certa, depois da errada",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        }
+      ],
+      "image": "question-d642e717d172f479.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Passou um cachorro caramelo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Que cachorro?",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚶",
+          "label": "Desviei",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "“E aí, campeão”",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍗",
+          "label": "Dei metade da minha coxinha",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📸",
+          "label": "Tirei foto",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        }
+      ],
+      "image": "question-45f153be9aef1118.webp"
+    },
+    {
+      "id": "q7",
+      "title": "“Vamos marcar!” O que isso quer dizer?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗓️",
+          "label": "Abri a agenda e perguntei terça ou quarta",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "Que a gente podia marcar mesmo",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😊",
+          "label": "Que foi bom te ver",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Tchau",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎭",
+          "label": "Depende do tom",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        }
+      ],
+      "image": "question-c35ccf8eedc30011.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Como você vai embora da casa dos outros?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "Levanto, agradeço e saio",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "Aviso dez minutos antes",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "“Bom...”, com um tapa no joelho. E fico mais meia hora",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚗",
+          "label": "Me despeço na sala, na porta, no portão e pela janela do carro",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Saio quando o assunto acaba",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        }
+      ],
+      "image": "question-7c4bf42b099d2fe8.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que você põe no arroz com feijão?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍴",
+          "label": "Garfo e faca separados, um de cada vez",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍚",
+          "label": "Só o arroz com feijão",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥗",
+          "label": "Uma saladinha do lado",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥣",
+          "label": "Farofa",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌶️",
+          "label": "Farofa, banana, ovo e uma pimenta que o vizinho fez",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        }
+      ],
+      "image": "question-19faae89a0169321.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Falaram que tá chovendo dinheiro em outro país",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📰",
+          "label": "Que bom, vou pesquisar",
+          "outcomeWeights": {
+            "b7": 5,
+            "b32": 3,
+            "b58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📄",
+          "label": "Já tô com o currículo em inglês",
+          "outcomeWeights": {
+            "b7": 3,
+            "b32": 4,
+            "b58": 3,
+            "b85": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "Vou e volto em dois anos",
+          "outcomeWeights": {
+            "b7": 1,
+            "b32": 3,
+            "b58": 4,
+            "b85": 3,
+            "b100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧀",
+          "label": "E o pão de queijo?",
+          "outcomeWeights": {
+            "b32": 1,
+            "b58": 3,
+            "b85": 4,
+            "b100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Só saio daqui empurrado",
+          "outcomeWeights": {
+            "b58": 1,
+            "b85": 3,
+            "b100": 5
+          }
+        }
+      ],
+      "image": "question-b996dc2167ef901e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "b7",
+      "title": "7% brasileiro",
+      "description": "“Obrigada” com sotaque e protetor solar no nariz.\n\nVocê chega na hora marcada e fica esperando na calçada, sem entender. Toma um banho por dia e acha bastante. Na primeira vez que falaram “passa lá em casa” você perguntou o endereço, e a pessoa ficou sem reação.\n\nPra subir de nível: come um pastel na feira, com caldo de cana, em pé, às dez da manhã.",
+      "image": "outcome-b4e5e4104fe3f3c8.webp"
+    },
+    {
+      "key": "b32",
+      "title": "32% brasileiro",
+      "description": "Já pegou uns costumes e ainda estranha outros.\n\nVocê fala “imagina” quando agradecem, põe farofa por educação e aprendeu que “logo ali” pode ser quarenta minutos. Só que ainda devolve o pote do sorvete pra reciclagem, vazio, sem pensar no feijão que podia estar ali dentro.\n\nGuarda o próximo pote. É assim que começa.",
+      "image": "outcome-da28ba2a223d06ce.webp"
+    },
+    {
+      "key": "b58",
+      "title": "58% brasileiro",
+      "description": "Metade certinha, metade churrasco.\n\nTem dias que você paga a conta no débito automático e tem dias que resolve um vazamento com sacola e fita isolante, e resolve bem. Chega vinte minutos atrasado e pede desculpa, coisa que quem passa de 80% já não faz.\n\nFalta soltar o corpo na festa e pedir desconto em loja de preço fixo. O não você já tem.",
+      "image": "outcome-29415577766a1a99.webp"
+    },
+    {
+      "key": "b85",
+      "title": "85% brasileiro",
+      "description": "O “tô chegando” foi mandado de toalha.\n\nTem uma gaveta com cardápio de pizzaria, chave que não abre nada e pilha que talvez funcione. Você fala com criança dos outros no mercado e trata o motorista pelo nome antes da primeira esquina. Se alguém bate na porta na hora do almoço, bota mais um prato e reclama só depois.\n\nPra chegar no 100% falta pouco. Tenta ir embora de uma festa em menos de cinco minutos. Se não conseguir, já tá valendo.",
+      "image": "outcome-c401ccc2cf01527d.webp"
+    },
+    {
+      "key": "b100",
+      "title": "100% brasileiro: um caramelo",
+      "description": "Você não é um brasileiro. Você é o cachorro do posto.\n\nNão tem dono e todo mundo cuida. Entra na igreja no meio da missa, dorme na porta da farmácia, atravessa na faixa sozinho e sabe exatamente qual é a hora do churrasqueiro distraído. Sobrevive a tudo, com uma orelha caída e muita dignidade.\n\nDeviam botar a sua foto numa nota de 200. Já tentaram.",
+      "image": "outcome-442bafa8af3fdc35.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "green",
+      "subject": [
+        {
+          "photo": "caramelo",
+          "at": [
+            640,
+            215
+          ],
+          "wide": 390,
+          "share": [
+            850,
+            270,
+            340
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "star",
+          190,
+          230,
+          210,
+          -12
+        ],
+        [
+          "star",
+          1100,
+          200,
+          150,
+          14
+        ],
+        [
+          "100%",
+          1080,
+          540,
+          175,
+          8
+        ],
+        [
+          "star",
+          260,
+          560,
+          110,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUÃO",
+            120,
+            165,
+            "#fff",
+            260
+          ],
+          [
+            "BRASILEIRO",
+            270,
+            185,
+            "#ffe11a",
+            300
+          ],
+          [
+            "VOCÊ É?",
+            425,
+            170,
+            "#fff",
+            270
+          ]
+        ],
+        "stickers": [
+          [
+            "star",
+            1110,
+            120,
+            140,
+            14
+          ]
+        ],
+        "goAt": [
+          270,
+          556
+        ]
+      }
+    },
+    "b7": "ice kangaroo",
+    "b32": "pink llama-laughing",
+    "b58": "cyan capybara",
+    "b85": "yellow toucan",
+    "b100": "green caramelo star star",
+    "q1": "cyan 🍨 ❓ 🧊",
+    "q2": "orange 🎉 ⏰ \"20:00\"",
+    "q3": "blue 🚿 🧼 ☀️",
+    "q4": "teal ✈️ 👏 🧳",
+    "q5": "yellow 🔧 🔨 🩹",
+    "q6": "green caramelo 🍗 ❤️",
+    "q7": "pink 📅 say\"vamos marcar!\" 👋",
+    "q8": "purple 🚪 👋 \"BOM…\"",
+    "q9": "red 🍛 🍳 🍌",
+    "q10": "lime 💸 🌍 ✈️"
+  },
+  "cover": "cover-se3326007b6d1424f.webp"
+}

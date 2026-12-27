@@ -1,0 +1,904 @@
+{
+  "slug": "voce-sobreviveria-ao-round-6",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Você sobreviveria ao Round 6? Descubra em qual jogo você cai",
+  "description": "Batatinha Frita, colmeia de açúcar, ponte de vidro. Dez perguntas e o teste fala até que jogo do Round 6 você chega. Tem spoiler da primeira temporada.",
+  "tags": [
+    "Séries",
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo que viu Round 6 falou “eu passava fácil do primeiro”. São 456 pessoas de moletom verde e mais da metade falou a mesma coisa.\n\nAqui não tem boneca, só dez perguntas sobre como você se comporta em fila, em jogo de tabuleiro e quando alguém pede pra confiar. Os jogos são os seis da primeira temporada, na ordem em que aparecem.",
+    "what_youll_learn": "Em qual dos seis jogos você ia embora: Batatinha Frita 1, 2, 3, a colmeia de açúcar, o cabo de guerra, as bolinhas de gude, a ponte de vidro ou o Jogo da Lula. Ou se você sai de lá com o cofrinho de porco.",
+    "how_scoring_works": "São seis fases. Cada resposta soma mais numa delas e um pouco nas vizinhas, e o resultado é a fase que somou mais. Não mede coragem nem inteligência. Mede se você espirra quando não pode."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Um homem de terno te chamou pra jogar na estação",
+      "gif": "tcO763QEwhasuLXyp0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Não falo com estranho em estação",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍦",
+          "label": "Joguei pelo sorvete",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "Joguei, perdi, joguei de novo",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤨",
+          "label": "Perguntei o que ele ganha com isso",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📇",
+          "label": "Fiquei com o cartão e joguei fora em casa",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👯",
+          "label": "Joguei, e levei um amigo",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Fila do banco, senha 212, tão chamando a 87",
+      "gif": "XbHSptPtq7ib5i9Tox",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Já fui embora",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Conversei com quatro pessoas",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Tô parado, com um joguinho no celular",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦵",
+          "label": "Fiquei balançando a perna",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👵",
+          "label": "Troquei a senha com uma senhora",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏱️",
+          "label": "Já calculei que horas vai dar, e voltei nessa hora",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Brincadeira de criança: qual era a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙈",
+          "label": "Esconde-esconde, e eu ria no esconderijo",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪢",
+          "label": "Pular corda",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏐",
+          "label": "Queimada, com o time inteiro",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "Bolinha de gude, e eu devolvia as que ganhava",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦶",
+          "label": "Amarelinha",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📜",
+          "label": "Qualquer uma em que eu fizesse as regras",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-e90353e5b1fa25b4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Jogo de tabuleiro com a família. Como termina?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦵",
+          "label": "Virei o tabuleiro sem querer, com o joelho",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "Desisti, tava demorando",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👭",
+          "label": "Fiz aliança com a minha irmã",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "Deixei minha avó ganhar",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😩",
+          "label": "Perdi por um ponto",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏆",
+          "label": "Ganhei. Ninguém quer mais jogar comigo",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-9dcc955a4eed49c8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Alguém que você acabou de conhecer fala: “confia em mim”",
+      "gif": "NTEyfNzEmOSlEmiVVM",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Confiei",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "Confiei, e apresentei pros outros",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥰",
+          "label": "Confiei, e gostei da pessoa",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫵",
+          "label": "“Vai você primeiro”",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "Sorri e não confiei",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐕",
+          "label": "Já tava longe, vi um cachorro",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Escolhe uma forma",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☂️",
+          "label": "Guarda-chuva, é a mais bonita",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⭐",
+          "label": "Estrela",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⭕",
+          "label": "Círculo",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔺",
+          "label": "Triângulo",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😋",
+          "label": "Tanto faz. Pode comer?",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "A que sobrar",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ],
+      "image": "question-48b9c813f16126db.webp"
+    },
+    {
+      "id": "q7",
+      "title": "São 456 pessoas dormindo no mesmo quarto. Qual cama é a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧗",
+          "label": "A de cima, que é mais legal",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💪",
+          "label": "Do lado de quem parece forte",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😭",
+          "label": "Do lado de quem tá chorando",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "A do canto, de costas pra parede",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "A mais perto da porta",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥱",
+          "label": "A primeira que eu vi, tava com sono",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        }
+      ],
+      "image": "question-551a5d4e64e239ab.webp"
+    },
+    {
+      "id": "q8",
+      "title": "A janta é um ovo cozido e uma garrafa de refrigerante",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😋",
+          "label": "Comi antes de sentar",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "Reclamei com o guarda",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Juntei com o pessoal e a gente dividiu",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤲",
+          "label": "Dei metade pra alguém",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐢",
+          "label": "Comi devagar",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍾",
+          "label": "Comi e guardei a garrafa",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-022a588d859f7840.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Te oferecem parar agora e ir pra casa. Votação aberta.",
+      "gif": "50mQCYtgIHCX27MQSr",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "Eu tô aqui faz cinco minutos e já quero",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Voto pra sair e convenço mais gente",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Voto no que o meu grupo votar",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💸",
+          "label": "Saio, e depois fico pensando no dinheiro",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔢",
+          "label": "Conto os votos antes de votar",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😤",
+          "label": "Fico. Já cheguei até aqui",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Última pergunta. Não se mexe.",
+      "gif": "vYgA05wKXUtudv6lVe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😉",
+          "label": "Pisquei",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "Me mexi quando li “não se mexe”",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Tô segurando a mão de alguém",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Olhei quem tá do meu lado",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧍",
+          "label": "Tô atrás de uma pessoa alta",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐜",
+          "label": "Tô parado, mas tá coçando",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "j1",
+      "title": "Você cai na Batatinha Frita 1, 2, 3",
+      "description": "Durou quarenta segundos.\n\nA boneca virou e você tava coçando o nariz. Ou riu de nervoso. Ou alguém do lado caiu e você foi ver se a pessoa tava bem, que é uma coisa linda pra se fazer em qualquer outro lugar.\n\nO lado bom é que você não precisou passar outra noite naquele beliche nem comer aquela batata. Na vida real, gente que não consegue ficar parada é quem levanta da cadeira quando toca a campainha.",
+      "gif": "gMayS1vx4gYeV1cvoX"
+    },
+    {
+      "key": "j2",
+      "title": "Você cai na colmeia de açúcar",
+      "description": "Escolheu o guarda-chuva. Achou bonito.\n\nQuem viu a série sabe que era pra pegar o triângulo, e você até pensou nisso, mas ficou com vergonha de trocar de fila. A mão tremeu na primeira ponta.\n\nVocê é bom com gente e péssimo com paciência fina, tipo linha na agulha e película de celular. Se um dia cair lá, lambe o doce por trás. Foi assim que o Gi-hun passou.",
+      "gif": "tFDqKkxuBKfOUWOWOA"
+    },
+    {
+      "key": "j3",
+      "title": "Você cai no cabo de guerra",
+      "description": "A culpa foi do time, e você vai falar isso pra sempre.\n\nVocê escolheu os amigos em vez dos fortes. Ficou com o senhorzinho, a moça que não falava com ninguém e um cara que jurou que malhava. Na série o time parecido com esse ganhou, porque tinha tática. O seu tinha um grito de guerra.\n\nVocê ia embora abraçado com o pessoal, o que é bem o seu tipo.",
+      "gif": "Lkcl88lA1U3dMga3ih"
+    },
+    {
+      "key": "j4",
+      "title": "Você cai nas bolinhas de gude",
+      "description": "É o episódio que ninguém consegue rever.\n\nVocê chega até aqui porque é esperto, calmo e as pessoas confiam em você. Aí mandam escolher um par, você escolhe quem mais gosta, e só depois explicam a regra.\n\nAcabou ali. Você não ia conseguir tirar a última bolinha da mão da pessoa. Um pessoal vai chamar isso de fraqueza, e esse pessoal não vai ser chamado pra padrinho de ninguém.",
+      "gif": "nCcIH9LBcdm350Gtbu"
+    },
+    {
+      "key": "j5",
+      "title": "Você cai na ponte de vidro",
+      "description": "Chegou longe. Foi o número do colete que te ferrou.\n\nVocê tem cabeça fria, conta os passos dos outros e já entendeu que ir na frente é péssimo negócio. Só que na hora de escolher o número sobrou o 3, e não tem tática que resolva começar em terceiro numa ponte de dezoito pares de vidro.\n\nVocê faz tudo certo e às vezes dá azar. Acontece fora da ilha também.",
+      "gif": "eIG0HfouRQJQr1wBzz"
+    },
+    {
+      "key": "j6",
+      "title": "Você ganha o Round 6",
+      "description": "Parabéns?\n\nVocê aguenta pressão, sabe quando ajudar e sabe quando ficar quieto, e isso assusta um pouco. Chega no Jogo da Lula de smoking, cansado e lembrando do nome de todo mundo.\n\nO Gi-hun ganhou 45,6 bilhões de wons, deixou parado no banco e pintou o cabelo de vermelho. Você ia fazer igual, ou ia gastar tudo em terapia, o que é um investimento melhor.",
+      "gif": "UmtW6BVToNM6pvoXx7"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Netflix. Os GIFs da série são dos canais oficiais da Netflix no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Round 6",
+        "author": "Netflix, no GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#ff1f7d+#ff5fa2",
+      "stickers": [
+        [
+          "circle",
+          190,
+          240,
+          230,
+          0
+        ],
+        [
+          "triangle",
+          1095,
+          235,
+          250,
+          0
+        ],
+        [
+          "square",
+          1060,
+          600,
+          220,
+          8
+        ],
+        [
+          "dalgona",
+          640,
+          285,
+          480,
+          -6
+        ],
+        [
+          "456",
+          230,
+          590,
+          210,
+          -8,
+          "#19e6c1"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "VOCÊ",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "SOBREVIVE",
+            260,
+            185
+          ],
+          [
+            "AO ROUND 6?",
+            415,
+            180,
+            "#19e6c1"
+          ]
+        ],
+        "stickers": [
+          [
+            "dalgona",
+            880,
+            250,
+            400,
+            -6
+          ],
+          [
+            "circle",
+            700,
+            540,
+            110,
+            0
+          ],
+          [
+            "triangle",
+            880,
+            540,
+            118,
+            0
+          ],
+          [
+            "square",
+            1060,
+            540,
+            108,
+            0
+          ]
+        ],
+        "goAt": [
+          300,
+          556
+        ]
+      }
+    },
+    "q3": "pink 🪢 🤸 🏐",
+    "q4": "teal 🎲 ♟️ 👵",
+    "q6": "orange dalgona 🪡 ❓",
+    "q7": "green 🛏️ 😴 \"456\"",
+    "q8": "yellow 🥚 🥤 🍽️",
+    "scene": "eIG0HfouRQJQr1wBzz"
+  },
+  "cover": "cover-s1dc7c205adeeda06.webp"
+}

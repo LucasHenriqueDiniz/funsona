@@ -1,0 +1,688 @@
+{
+  "slug": "qual-personagem-de-wandinha-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Wandinha você é? Ela, a Enid ou o Mãozinha",
+  "description": "Você é a Wandinha, a Enid, o Mãozinha, o Tio Chico, a Agnes ou o casal mais meloso da Netflix? Dez perguntas e um veredito sem sorriso.",
+  "tags": [
+    "Séries",
+    "TV",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tem gente que é Wandinha e tem gente que comprou a roupa. Os dois tipos são bem-vindos aqui, mas o resultado vai saber a diferença.\n\nSão dez perguntas sobre quarto dividido, festa, segredo e abraço. O abraço derruba muita gente que se acha sombria. Tem um pouco de spoiler das duas temporadas.",
+    "what_youll_learn": "Se você é a Wandinha, a Enid, o Mãozinha, o Tio Chico, a Agnes ou o Gomez e a Mortícia juntos, que nesse caso o resultado é um casal só. E o que a Wandinha escreveria de você no romance dela.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro. Se você marcou todas as respostas sombrias só pra dar Wandinha, a gente percebeu, e o máximo que ela ia fazer é levantar uma sobrancelha."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Dividiram o seu quarto com outra pessoa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📏",
+          "label": "Fita no chão, no meio exato",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌈",
+          "label": "Fiz uma placa com o nome das duas",
+          "outcomeWeights": {
+            "enid": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗄️",
+          "label": "Eu durmo em qualquer gaveta",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👁️",
+          "label": "Ela não sabe que eu também moro aqui",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "Amei! Quer trocar de roupa comigo?",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        }
+      ],
+      "image": "question-0ce89d2e2fb5fec7.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Vai ter baile",
+      "gif": "3YKC8hWRUwsqimRQQo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖤",
+          "label": "Fui obrigada. Dancei do meu jeito",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👗",
+          "label": "Tô escolhendo o look desde maio",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Dançamos até apagarem a luz, e depois também",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔘",
+          "label": "Eu que apertei o botão da luz",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Botei fogo em alguma coisa, sem querer",
+          "outcomeWeights": {
+            "chico": 2,
+            "maozinha": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Alguém tentou te abraçar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "Congelei. A pessoa também",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Abracei antes",
+          "outcomeWeights": {
+            "enid": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Foi um choque. Elétrico",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤚",
+          "label": "Retribuí com o que eu tenho",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📅",
+          "label": "Decorei a data",
+          "outcomeWeights": {
+            "agnes": 2,
+            "enid": 1
+          }
+        }
+      ],
+      "image": "question-d876a7656a061afe.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O seu hobby é",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⌨️",
+          "label": "Escrever à máquina, uma hora por dia, sem interrupção",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "O meu blog",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪒",
+          "label": "Fazer a barba do meu amor",
+          "outcomeWeights": {
+            "casal": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💣",
+          "label": "Explosivo de pequeno porte",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔍",
+          "label": "Saber dos hobbies de uma pessoa específica",
+          "outcomeWeights": {
+            "agnes": 2,
+            "enid": 1
+          }
+        }
+      ],
+      "image": "question-a421eaa9280320b8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Um segredo da escola caiu no seu colo",
+      "gif": "hBGj6lRtR4c5DWoX03",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔦",
+          "label": "Investiguei até o porão",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Contei em doze segundos",
+          "outcomeWeights": {
+            "enid": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Guardei. Eu guardo tudo",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Eu já tava lá quando aconteceu",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👪",
+          "label": "Tem um motivo de família nisso, sempre tem",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Sua mãe ligou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📵",
+          "label": "Deixei tocar",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "Atendi e a gente ficou duas horas",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐺",
+          "label": "Ela quer saber por que eu não virei o que ela queria",
+          "outcomeWeights": {
+            "enid": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌍",
+          "label": "Ela não sabe em que país eu tô",
+          "outcomeWeights": {
+            "chico": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤚",
+          "label": "Segurei o telefone pra alguém falar",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-0e1b86e44eb0c465.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Qual cor não pode faltar?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖤",
+          "label": "Preto",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌈",
+          "label": "Todas, junto, e com brilho",
+          "outcomeWeights": {
+            "enid": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "A cor da parede, que assim ninguém me vê",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💋",
+          "label": "Vermelho, no batom ou na gravata",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🩸",
+          "label": "A que tiver, desde que não apareça sangue",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        }
+      ],
+      "image": "question-5d5f212f5d45d637.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Você cometeu um erro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧪",
+          "label": "Não foi um erro, foi um experimento",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "Já pedi desculpa seis vezes",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔧",
+          "label": "Consertei antes de alguém ver",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💘",
+          "label": "Meu amor disse que foi lindo",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😐",
+          "label": "Eu não cometo erros. Registre",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-aae381efb92284ff.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Chega alguém novo e todo mundo desconfia",
+      "gif": "ni5s5meMyOoSqmvgbc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍪",
+          "label": "Ofereci um biscoito",
+          "outcomeWeights": {
+            "enid": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "Eu também desconfio",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚰️",
+          "label": "Convidei pra jantar e pro cemitério",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📍",
+          "label": "Já sei onde a pessoa mora",
+          "outcomeWeights": {
+            "agnes": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧳",
+          "label": "A pessoa nova sou eu, e trouxe bagagem",
+          "outcomeWeights": {
+            "chico": 2,
+            "enid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Última linha da sua história",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "“E ninguém a incomodou de novo.”",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛏️",
+          "label": "“E elas continuaram dividindo o quarto.”",
+          "outcomeWeights": {
+            "enid": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✍️",
+          "label": "“Eu que escrevi isso, mas ninguém viu.”",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💋",
+          "label": "“E ele beijou a mão dela, o braço, o ombro...”",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚒",
+          "label": "“O corpo de bombeiros chegou às nove.”",
+          "outcomeWeights": {
+            "chico": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-0280045aa1a3b240.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "wandinha",
+      "title": "Você é a Wandinha",
+      "description": "Não piscou desde a primeira pergunta.\n\nVocê gosta das pessoas do mesmo jeito que gosta de temporal: de longe, com respeito, pela janela. Tem uma hora do dia que é sua, um hobby que assusta visita e nenhuma vontade de aparecer em foto. E mesmo assim fez uma amizade colorida demais que você defenderia até o fim, com violoncelo e tudo.\n\nEla não ia escrever nada de você no romance. É o maior elogio que tem.",
+      "gif": "pebMEC7i2mTFqy2icW"
+    },
+    {
+      "key": "enid",
+      "title": "Você é a Enid",
+      "description": "Um lado do quarto é cinza. O outro é o seu.\n\nA Enid passou anos ouvindo que tinha alguma coisa errada com ela porque não virava lobo na hora que mandavam. Virou na hora que uma amiga precisou. Você é assim, demora no que esperam e chega primeiro no que importa. Usa cor, usa emoji, abraça sem avisar.\n\nA Wandinha escreveria três páginas de você e juraria que é outra personagem.",
+      "gif": "Rbv9ahCbIP4LMdKiWl"
+    },
+    {
+      "key": "maozinha",
+      "title": "Você é o Mãozinha",
+      "description": "Não fala nada e resolve tudo.\n\nVocê é quem abre pote, segura porta, faz trança no cabelo dos outros e entrega bilhete sem perguntar o que tá escrito. Tem opinião, só que ela sai em forma de gesto. As pessoas esquecem de agradecer porque nem viram você fazendo.\n\nPassa um creme. Falando sério, essa é a parte prática do resultado.",
+      "gif": "LHAuMwb0kcPenvSU1h"
+    },
+    {
+      "key": "chico",
+      "title": "Você é o Tio Chico",
+      "description": "Chegou sem avisar, comeu o que tinha e explodiu uma coisa. Todo mundo adorou.\n\nO Tio Chico tá sempre fugindo de alguma polícia e com ótimo humor. Você tem histórias que ninguém consegue confirmar e um jeito de transformar enterro em festa. As crianças da família te escolheram faz tempo.\n\nVocê é a visita preferida de muita casa. Por três dias. No quarto dia você já foi.",
+      "gif": "hrUeHm9PkCu3fM07bn"
+    },
+    {
+      "key": "casal",
+      "title": "Você é o Gomez e a Mortícia",
+      "description": "Os dois. Não dá pra separar, a gente tentou.\n\nVocês dançam no meio da cozinha, falam baixinho em francês e deixam os filhos morrendo de vergonha. Se você tá solteiro, é isso que você procura, alguém que ache bonito até o seu mau humor de manhã. Menos que isso você nem senta pra jantar.\n\nE tá certo. Só espera a sobremesa pra beijar, tem criança na mesa.",
+      "gif": "AGwxCRgGsslOnl5WQ5"
+    },
+    {
+      "key": "agnes",
+      "title": "Você é a Agnes",
+      "description": "Você tava aqui o tempo todo. Ninguém viu.\n\nA Agnes fica invisível e usa isso pra seguir a pessoa que ela mais admira, até entender que querer ser igual a alguém não é a mesma coisa que ter uma amiga. Você também estuda muito as pessoas. Sabe o que o outro gosta, o que falou em março, que música ouviu ontem.\n\nAparece. Fala do que você gosta. É esquisito também e vai combinar.",
+      "gif": "PKNQmwovG9FMauRn5c"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Netflix nem com os donos da Família Addams. Os GIFs são do canal oficial da Netflix no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Wandinha",
+        "author": "Netflix, no GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#1d1433+#3a2466",
+      "subject": [
+        {
+          "photo": "raven",
+          "at": [
+            690,
+            215
+          ],
+          "wide": 210,
+          "share": [
+            960,
+            200,
+            170
+          ]
+        }
+      ],
+      "glow": "rgba(180,140,255,.5)",
+      "behind": [
+        [
+          "moon",
+          640,
+          290,
+          560,
+          0
+        ]
+      ],
+      "stickers": [
+        [
+          "spark",
+          180,
+          220,
+          130,
+          0,
+          "#c9a6ff"
+        ],
+        [
+          "spark",
+          1110,
+          160,
+          100,
+          0,
+          "#c9a6ff"
+        ],
+        [
+          "…",
+          1090,
+          520,
+          260,
+          0,
+          "#fff"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WANDINHA,",
+            125,
+            180,
+            "#fff"
+          ],
+          [
+            "ENID OU",
+            275,
+            180,
+            "#ff8ad4"
+          ],
+          [
+            "MÃOZINHA?",
+            425,
+            180,
+            "#c9a6ff"
+          ]
+        ],
+        "behind": [
+          [
+            "moon",
+            880,
+            270,
+            440,
+            0
+          ]
+        ],
+        "goAt": [
+          300,
+          560
+        ]
+      }
+    },
+    "q1": "grape 🛏️ ✂️ \"MEU LADO\"",
+    "q3": "pink 🤗 🚫 😳",
+    "q4": "purple ⌨️ 🕯️ 🎻",
+    "q6": "indigo 📞 👩 🖤",
+    "q7": "teal 🎨 🖤 ❓",
+    "q8": "red 💥 🧪 😬",
+    "q10": "grape 📜 ⌨️ 🕯️",
+    "scene": "3YKC8hWRUwsqimRQQo"
+  },
+  "cover": "cover-sa4182ee714eef533.webp"
+}

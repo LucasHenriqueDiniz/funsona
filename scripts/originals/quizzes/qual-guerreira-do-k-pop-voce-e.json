@@ -1,0 +1,686 @@
+{
+  "slug": "qual-guerreira-do-k-pop-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual Guerreira do K-Pop você é? Rumi, Mira, Zoey ou outro",
+  "description": "Dez perguntas pra saber se você é a Rumi, a Mira, a Zoey, o Jinu, o Bobby ou o fã que chora na primeira fila. Tem spoiler do filme.",
+  "tags": [
+    "Filmes",
+    "Música",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Se você viu “Guerreiras do K-Pop” uma vez, acabou vendo quatro, porque tem uma criança em casa ou porque você é a criança. A gente já sabe cantar “Golden” e errar a nota do mesmo jeito que todo mundo erra.\n\nO teste não pergunta qual é a sua cor de cabelo preferida. Pergunta o que você faz antes de um compromisso importante, o que você esconde e quanto você come de macarrão. Tem spoiler, então vai ver o filme primeiro se ainda não viu.",
+    "what_youll_learn": "Quem você é entre seis: a Rumi, a Mira, a Zoey, o Jinu, o Bobby ou o fã da primeira fila. Os resultados falam do que a personagem faz no filme e do que você tem dela, inclusive a parte ruim.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro. Se você ficar entre a Mira e a Zoey, manda pra uma amiga responder também, que o trio precisa das três."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Faltam dez minutos pra uma coisa muito importante. Cadê você?",
+      "gif": "J8DQdZISLZU0m6FT2u",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧠",
+          "label": "Repassando tudo na cabeça, sozinha",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "Comendo",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤸",
+          "label": "Alongando e fingindo que não tô nervosa",
+          "outcomeWeights": {
+            "mira": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "Conferindo se todo mundo tomou água",
+          "outcomeWeights": {
+            "bobby": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Já na porta, desde manhã",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Chegou macarrão instantâneo. Quantos?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Um, e divido",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥚",
+          "label": "Três. Com ovo",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "O meu ninguém encosta",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Já comi, de madrugada, na pia",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Um só, porque amanhã eu canto",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-d812f0ce0071844f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Você tem um segredo. O que faz com ele?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧥",
+          "label": "Manga comprida no verão",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏰",
+          "label": "Não aguento, conto em dois dias",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💢",
+          "label": "Falo na cara, no pior momento possível",
+          "outcomeWeights": {
+            "mira": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Guardo tanto que ele já faz aniversário",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗝️",
+          "label": "Guardo o meu e o de mais seis pessoas",
+          "outcomeWeights": {
+            "bobby": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-dbae6d82c5589d5d.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Um garoto lindo esbarrou em você na rua",
+      "gif": "hxXBW8MX4AaT7SmDFU",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍿",
+          "label": "Meu olho virou pipoca",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Passei reto. E olhei pelo vidro da loja",
+          "outcomeWeights": {
+            "mira": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Eu sou o garoto",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Perguntei se ele tem empresário",
+          "outcomeWeights": {
+            "bobby": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Fiquei desconfiada, e com razão",
+          "outcomeWeights": {
+            "rumi": 2,
+            "mira": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual parte da música é a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎵",
+          "label": "A nota alta que ninguém alcança",
+          "outcomeWeights": {
+            "rumi": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "O rap no meio",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "A dança",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎻",
+          "label": "A segunda voz, aquela meio triste",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "O coro, a plenos pulmões",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-d4b7cdce761b772d.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Suas duas melhores amigas brigaram",
+      "gif": "OZLTVK1w7e0Pku0c6F",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤡",
+          "label": "Faço piada até alguém rir",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "Escolho um lado, falo e me arrependo",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😔",
+          "label": "A culpa deve ser minha",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "Marco um jantar e não conto pra uma que a outra vai",
+          "outcomeWeights": {
+            "bobby": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👂",
+          "label": "Fico sabendo, mas de longe",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Domingo de folga. Folga de verdade.",
+      "gif": "6h2ERqckdAnZGRxiL8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "Sofá, cobertor, nove horas seguidas",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "Não sei ficar parada, inventei um ensaio",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "Durmo até o sol ir embora",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Organizo a semana dos outros",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📺",
+          "label": "Vejo show antigo e choro nas mesmas partes",
+          "outcomeWeights": {
+            "fa": 2,
+            "zoey": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Falaram mal de você na internet",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👁️",
+          "label": "Li tudo. Umas quatro vezes",
+          "outcomeWeights": {
+            "rumi": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⌨️",
+          "label": "Respondi",
+          "outcomeWeights": {
+            "mira": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Não ligo, já me chamaram de coisa pior",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Fiz print e mandei pro jurídico",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐯",
+          "label": "Mexeram com quem eu amo? Aí eu viro bicho",
+          "outcomeWeights": {
+            "fa": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-3cf9292531bf4530.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual presente você ia adorar ganhar?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐢",
+          "label": "Uma tartaruga",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😌",
+          "label": "Um dia sem ninguém me pedir nada",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐯",
+          "label": "Um bicho grande, azul e meio bobo",
+          "outcomeWeights": {
+            "jinu": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧥",
+          "label": "Uma jaqueta",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎟️",
+          "label": "Ingresso. Qualquer lugar serve",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-a364bcf251201700.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Fim do show. O que você quer ouvir?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💜",
+          "label": "“Eu sei quem você é, e tá tudo bem”",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✍️",
+          "label": "“Ficou incrível a sua letra”",
+          "outcomeWeights": {
+            "zoey": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👨‍👩‍👧",
+          "label": "“Você faz parte da família”",
+          "outcomeWeights": {
+            "mira": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "“Pode descansar agora”",
+          "outcomeWeights": {
+            "jinu": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔁",
+          "label": "“Tem mais uma!”",
+          "outcomeWeights": {
+            "fa": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-4c0d392aa4424d96.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rumi",
+      "title": "Você é a Rumi",
+      "description": "Líder, voz principal, tudo sob controle. Por fora.\n\nA Rumi passou quase o filme inteiro escondendo as marcas na pele até das duas pessoas que mais gostavam dela, porque ensinaram que defeito a gente tapa. Você faz uma versão disso: diz que tá ótima, trabalha dobrado e só desaba no banheiro.\n\nA melhor parte da história é quando ela para de esconder e canta assim mesmo. Conta pra alguém essa semana. Uma pessoa já chega.",
+      "gif": "rQgZCb79a7WARf69Pp"
+    },
+    {
+      "key": "mira",
+      "title": "Você é a Mira",
+      "description": "A Mira fala o que pensa e pensa rápido demais.\n\nCresceu como a ovelha negra de uma família certinha, virou a dançarina do grupo e tem cara de quem não liga. Liga muito. Quando ela descobre que a Rumi mentiu, dói mais nela do que em qualquer um, porque aquelas duas são a família que ela escolheu.\n\nVocê é assim, com espinho por fora. Quem te conhece sabe que o espinho é só no começo, e quem não conhece tem medo de te pedir uma caneta.",
+      "gif": "viD3UbX1WmHa1GVypk"
+    },
+    {
+      "key": "zoey",
+      "title": "Você é a Zoey",
+      "description": "Energia de quem tomou três refrigerantes, com um caderno cheio de letra.\n\nA Zoey é a mais nova, faz o rap e escreve as músicas. Ela quer que todo mundo fique bem e às vezes se dobra em duas pra caber, na casa dos outros e na opinião dos outros. Também ama tartaruga, o que não tem nada a ver com o resto.\n\nVocê anima qualquer sala. Só confere se tem alguém animando você, porque isso ninguém pergunta.",
+      "gif": "aEcwIBbDy3lTqxf65u"
+    },
+    {
+      "key": "jinu",
+      "title": "Você é o Jinu",
+      "description": "Bonito, cantor e com quatrocentos anos de culpa nas costas.\n\nO Jinu fez um acordo péssimo pra sair da miséria e deixou a família pra trás. Montou os Saja Boys, fez o mundo cantar “Soda Pop” (ou “Meu Pequeno Guaraná”, pra quem viu dublado) e, no fundo, só queria que a voz na cabeça dele calasse a boca. No fim ele escolhe certo, e todo mundo chorou, não adianta falar que não.\n\nVocê tem um arrependimento antigo que ainda manda em você. Ele não é tudo o que você é, tá? Tem até um tigre azul que gosta de você.",
+      "gif": "S6ftIGnfyHZkxq8S9l"
+    },
+    {
+      "key": "bobby",
+      "title": "Você é o Bobby",
+      "description": "Crachá no peito e lágrima no olho.\n\nO Bobby é o empresário das meninas, não sabe de demônio nenhum e mesmo assim segura tudo: agenda, comida, fã, crise. Ele comemora mais o sucesso delas do que o dele.\n\nVocê é essa pessoa no seu grupo. Chega antes, leva carregador, tira a foto e por isso não aparece em nenhuma. Pede pra alguém tirar uma sua. E tira férias, que elas também merecem.",
+      "gif": "22NYvLbcSr9eHW92Rh"
+    },
+    {
+      "key": "fa",
+      "title": "Você é o fã da primeira fila",
+      "description": "Não precisou nem de poder. Bastou a camiseta combinando.\n\nNo filme quem canta são as três, mas a força do escudo vem de quem tá na plateia. Você grita, chora, faz cartaz, compra o bastão de luz e ainda convence três amigos a ir junto. Sem gente assim não tem show, não tem time, não tem nem festa de aniversário.\n\nBebe água. E descansa a garganta até sexta.",
+      "gif": "aMgcifEE1ZDlS3wJWd"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Netflix nem com a Sony. Os GIFs do filme são do canal oficial da Netflix no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Guerreiras do K-Pop",
+        "author": "Netflix, no GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#6a12d6+#ff2fa8",
+      "subject": [
+        {
+          "photo": "tiger",
+          "at": [
+            640,
+            220
+          ],
+          "wide": 430,
+          "share": [
+            850,
+            270,
+            370
+          ],
+          "tone": "hue-rotate(188deg) saturate(1.7)"
+        }
+      ],
+      "pocket": 600,
+      "pocketColour": "#3b0a8f",
+      "stickers": [
+        [
+          "note",
+          1010,
+          420,
+          230,
+          10
+        ],
+        [
+          "note",
+          200,
+          230,
+          210,
+          -12
+        ],
+        [
+          "spark",
+          1130,
+          160,
+          130,
+          0,
+          "#ffe11a"
+        ],
+        [
+          "star",
+          260,
+          470,
+          110,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUAL",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "GUERREIRA",
+            265,
+            200,
+            "#ffe11a"
+          ],
+          [
+            "DO K-POP?",
+            420,
+            190
+          ]
+        ],
+        "pocket": 540,
+        "stickers": [
+          [
+            "note",
+            1110,
+            130,
+            150,
+            10
+          ]
+        ],
+        "goAt": [
+          300,
+          560
+        ]
+      }
+    },
+    "q2": "red 🍜 🥢 🌶️",
+    "q3": "purple 🤫 🔐 🌙",
+    "q5": "pink 🎤 🎶 ✨",
+    "q8": "cyan 📱 💬 😡",
+    "q9": "orange 🎁 ✨ ❓",
+    "q10": "indigo 🎆 🎤 👏",
+    "scene": "J8DQdZISLZU0m6FT2u"
+  },
+  "cover": "cover-s6e4e5bd60b098acd.webp"
+}

@@ -1,0 +1,744 @@
+{
+  "slug": "quao-hetero-top-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão hétero top você é? Da camisa polo à caminhonete",
+  "description": "Churrasco, polo, modão e abraço com tapa nas costas. Não precisa ser homem nem ser hétero pra tirar nota alta, e tem gente que vai se surpreender.",
+  "tags": [
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "O hétero top é uma entidade. Ele tá em toda formatura, segura o copo na altura do peito e chama o garçom de campeão. Você conhece um. Pode ser que você more com um.\n\nA gente fez dez perguntas pra medir quanto desse espírito vive em você. Vale pra qualquer pessoa: já teve namorada passando o namorado e já teve avó passando todo mundo.",
+    "what_youll_learn": "Um número de 3% a 110% e a descrição de como você se comporta num churrasco de sábado. Se der alto, não é xingamento. Se der baixo, também não é elogio, tem muita coisa boa em saber acender uma churrasqueira.",
+    "how_scoring_works": "São cinco faixas. Cada resposta soma mais na faixa dela e um pouco nas do lado, então uma resposta sozinha não te condena. O nome é piada e o teste é sobre jeito, roupa e churrasco, ninguém aqui tá medindo com quem você namora. O resultado não fica salvo e some quando você fecha a aba."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Churrasco marcado pro meio-dia. Que horas sai a primeira carne?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕛",
+          "label": "Meio-dia, ué",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥗",
+          "label": "Não sei, eu tô na salada",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "Uma e pouco, com pão de alho antes",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏳",
+          "label": "Quatro da tarde, carne boa não tem pressa",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✋",
+          "label": "Quando eu falar. E ninguém encosta na grelha",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-06c0f6b5e6a91645.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Tá fazendo 11 graus e alguém reclama do frio",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧥",
+          "label": "Já tava de casaco e cachecol",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍵",
+          "label": "Faço um chá pra todo mundo",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩳",
+          "label": "Moletom em cima, bermuda embaixo",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😬",
+          "label": "Tô com frio, mas não vou dar esse gosto",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "“Frio? Isso aí é psicológico”",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-16fda097d1af3370.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Encontrou um amigo na rua. Como é o cumprimento?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😘",
+          "label": "Beijo no rosto",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Abraço normal",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Levanto o queixo e ele levanta o dele",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫵",
+          "label": "“E aí, meu querido!”",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👏",
+          "label": "Aperto de mão que vira abraço, com três tapas fortes",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-e0cce54265c6589d.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Levou um fora. E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😭",
+          "label": "Chorei, falei com as amigas, passou",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💇",
+          "label": "Cortei o cabelo",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌊",
+          "label": "Foto de costas olhando o mar",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎸",
+          "label": "Modão no talo e tô ótimo",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙄",
+          "label": "Que fora? Foi eu que terminei",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-fbe07ca3635e2165.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Vamos abrir o armário do seu banheiro. O que tem?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧖",
+          "label": "Sete produtos, e a ordem importa",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Hidratante e um perfume bom",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☀️",
+          "label": "Protetor solar, e olhe lá",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Um creme que eu falo que é da minha irmã",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Shampoo três em um. Lava até o carro",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-7828f80ce042e1d7.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Te deram um drink rosa com guarda-chuvinha",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "Amei, segura aqui que eu vou tirar foto",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😋",
+          "label": "Bebo, é docinho",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍒",
+          "label": "Como a cereja e passo pra frente",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Falo alto que é da minha amiga e tomo inteiro",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍺",
+          "label": "Peço uma cerveja em cima",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-249e324d181a50bf.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um amigo falou “te amo, cara”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥰",
+          "label": "“Também te amo”",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Dei um abraço",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "“Eu também, pô”, olhando pro outro lado",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✊",
+          "label": "“Tamo junto, irmão”",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍺",
+          "label": "“Tá bêbado, é?”",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-b21d79444032bb6a.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Foto em grupo. Qual é a sua pose?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤳",
+          "label": "Peço pra repetir, o meu lado bom é o outro",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "Atrás de alguém, só a cabeça",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Mão no ombro de quem tá do lado",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👍",
+          "label": "Joinha",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💼",
+          "label": "Braço cruzado e cara de sócio da empresa",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-4f1c79da16ad318f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que roupa você põe quando a festa é “esporte fino”?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛍️",
+          "label": "Tive uma ideia e já mandei três opções no grupo",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧺",
+          "label": "A que tiver passada",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👕",
+          "label": "Camisa branca lisa, não tem erro",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "A camisa boa com a manga dobrada até o cotovelo",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐎",
+          "label": "Polo. Pra dentro da calça",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-799cf872f9b94e1e.webp"
+    },
+    {
+      "id": "q10",
+      "title": "E o carro, o seu ou o dos sonhos?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎶",
+          "label": "Prefiro que alguém dirija e eu escolho a música",
+          "outcomeWeights": {
+            "h3": 5,
+            "h28": 3,
+            "h55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔋",
+          "label": "Qualquer um que pegue de manhã",
+          "outcomeWeights": {
+            "h3": 3,
+            "h28": 4,
+            "h55": 3,
+            "h84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥟",
+          "label": "Um popular cheio de farelo de salgado",
+          "outcomeWeights": {
+            "h3": 1,
+            "h28": 3,
+            "h55": 4,
+            "h84": 3,
+            "h110": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔊",
+          "label": "Rebaixado, com um som que treme o retrovisor",
+          "outcomeWeights": {
+            "h28": 1,
+            "h55": 3,
+            "h84": 4,
+            "h110": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛻",
+          "label": "Caminhonete. Pra andar no asfalto",
+          "outcomeWeights": {
+            "h55": 1,
+            "h84": 3,
+            "h110": 5
+          }
+        }
+      ],
+      "image": "question-c29654bd6dda387e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "h3",
+      "title": "3% hétero top",
+      "description": "Você leu “hétero top” e achou que era marca de tinta.\n\nPassa protetor, elogia a cortina dos outros e abraça amigo sem bater nas costas. No churrasco fez a salada, e fez direito, com molho separado. Os caras ficaram te olhando meio desconfiados e depois repetiram três vezes.\n\nOs 3% são porque você também fala “bora” quando levanta da cadeira. Todo mundo fala. Não tem cura.",
+      "image": "outcome-579250c9d03497d1.webp"
+    },
+    {
+      "key": "h28",
+      "title": "28% hétero top",
+      "description": "De vez em quando escapa.\n\nVocê é uma pessoa normal até alguém perguntar qual é o melhor caminho pra praia. Aí baixa o santo, você apoia a mão no carro e explica a Imigrantes inteira, com os horários.\n\nFora isso tá tudo sob controle. Tem uma polo no armário, mas foi presente e tá com a etiqueta.",
+      "image": "outcome-4145b0e7edcba8cb.webp"
+    },
+    {
+      "key": "h55",
+      "title": "55% hétero top",
+      "description": "Meio termo perigoso. Mais um verão e você compra um cooler com roda.\n\nChora em filme e fala que é cisco. Gosta de creme, mas o creme é “da minha mãe”. Já fez cara de quem entende o motor do carro quando o mecânico abriu o capô, e concordou com tudo.\n\nTem salvação e nem precisa. Só para de responder “tranquilo” quando não tá tranquilo.",
+      "image": "outcome-80af2fbe08ec5f5f.webp"
+    },
+    {
+      "key": "h84",
+      "title": "84% hétero top",
+      "description": "“Fala, meu querido!” E veio o tapa nas costas.\n\nVocê tem uma teoria sobre sal grosso. Anda com a chave do carro na mão mesmo dentro do shopping. Quando a conta chega você fala “deixa comigo” com tanta segurança que ninguém percebe que depois você manda o pix de cada um no grupo, com centavos.\n\nLigue pra um amigo hoje e pergunte como ele tá. E quando ele falar “de boa”, pergunta de novo.",
+      "image": "outcome-c90e20a31ac457e7.webp"
+    },
+    {
+      "key": "h110",
+      "title": "110% hétero top",
+      "description": "Passou do limite. O sensor daqui começou a tocar João Paulo e Daniel sozinho.\n\nSão seis polos, uma pra cada dia, e no domingo é camisa do time. A sua caminhonete nunca viu barro e você lava ela todo sábado falando que “judia muito”. No frio você tá de bermuda, tremendo, explicando que frio é psicológico.\n\nSua mãe te ama, seu cachorro te ama e o cara do lava-rápido te considera da família. Usa um hidratante. Pode ser escondido.",
+      "image": "outcome-082c0a000b2b80fa.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "cyan",
+      "subject": [
+        {
+          "photo": "alpaca-shades",
+          "at": [
+            640,
+            205
+          ],
+          "wide": 430,
+          "share": [
+            850,
+            250,
+            400
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "bolt",
+          175,
+          240,
+          190,
+          -14
+        ],
+        [
+          "bolt",
+          1130,
+          250,
+          170,
+          18
+        ],
+        [
+          "100%",
+          1085,
+          560,
+          175,
+          8
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "HÉTERO",
+            165,
+            230
+          ],
+          [
+            "TOP?",
+            350,
+            270,
+            "#ffe11a"
+          ]
+        ],
+        "stickers": [
+          [
+            "bolt",
+            1110,
+            120,
+            140,
+            18
+          ]
+        ]
+      }
+    },
+    "h3": "pink kitten",
+    "h28": "lime black-labrador",
+    "h55": "yellow pitbull",
+    "h84": "orange rooster",
+    "h110": "blue alpaca-shades",
+    "q1": "orange 🥩 🔥 🍻 ⏰",
+    "q2": "blue 🥶 🧣 \"11 °C\"",
+    "q3": "yellow 🤝 👋 \"E AÍ?\"",
+    "q4": "purple 💔 📱 🌧️",
+    "q5": "teal 🧴 🧼 🪞",
+    "q6": "pink 🍹 ☂️ 🍒",
+    "q7": "red ❤️ say\"te amo, cara\" 🫂",
+    "q8": "cyan alpaca-shades 📸 👍",
+    "q9": "indigo 👔 👞 🕺",
+    "q10": "green 🛻 🛣️ 🔑"
+  },
+  "cover": "cover-s1c8307a8a93ba5d7.webp"
+}

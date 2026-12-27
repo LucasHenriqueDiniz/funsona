@@ -1,0 +1,707 @@
+{
+  "slug": "sera-que-voce-e-corno",
+  "type": "PERSONALITY",
+  "title": "Será que você é corno? Teste pra fazer longe do seu amor",
+  "description": "Dez perguntas sobre o seu relacionamento e no fim sai a porcentagem de chifre. É brincadeira, mas tem gente que ri de nervoso.",
+  "tags": [
+    "Humor",
+    "Relacionamento",
+    "Amor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo grupo de amigos tem alguém que vai ser o último a saber, e esse alguém costuma ser o mais tranquilo da mesa. A gente juntou os sinais que o povo comenta em churrasco, tipo celular virado pra baixo e academia nova do outro lado da cidade, e botou num teste.\n\nServe pra quem namora, pra quem casou e pra quem tá só ficando. Se a pessoa tiver do seu lado agora, melhor fazer mais tarde. Ou fazer junto, que aí vira outro programa.",
+    "what_youll_learn": "A sua porcentagem, que vai de 0,5% até 100%, com um laudo que não vale em cartório. Zero não existe porque a gente não põe a mão no fogo por ninguém, nem pela nossa mãe.",
+    "how_scoring_works": "Cada resposta puxa pra uma das cinco faixas e dá uns pontos pras vizinhas. Quem soma mais ganha, se é que dá pra chamar de ganhar. Agora sério: teste de internet não prova traição, e fuçar o celular dos outros não é jeito de resolver. Se a dúvida tá te tirando o sono, pergunta pra pessoa."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Chegou mensagem pro seu amor à meia-noite. De quem era?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👵",
+          "label": "Da mãe, perguntando se chegou bem",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚽",
+          "label": "Do grupo do futebol, ou das meninas",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Não perguntei, tava com sono",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "“Ninguém, é propaganda”",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📵",
+          "label": "Não deu pra ver, o celular dorme virado pra baixo",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-98b480a07649913f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Você sabe a senha do celular da pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥱",
+          "label": "Sei, e nunca usei porque dá preguiça",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "Mal lembro da minha",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔄",
+          "label": "Sabia. Mudou mês passado",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💥",
+          "label": "Perguntei uma vez e a conversa acabou em briga",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-1f3b0aaadada1324.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Aquele “melhor amigo” ou aquela “melhor amiga”: quantas vezes apareceu na conversa hoje?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Nenhuma",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "Uma, e eu até gosto da figura",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Que pergunta é essa? Agora eu vou contar",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙄",
+          "label": "Toda história tem essa pessoa no meio",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤧",
+          "label": "Eu já sei até do que ela tem alergia",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-f89c8ee852a62653.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Academia nova, perfume novo e roupa nova, tudo no mesmo mês. Foi assim aí?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧥",
+          "label": "Nada, é o mesmo moletom desde que a gente se conheceu",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "Foi, mas fui eu que mudei",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👍",
+          "label": "Foi, achei ótimo e não perguntei nada",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚗",
+          "label": "Foi, e a academia fica do outro lado da cidade",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-a4041ac21926264f.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Viagem de trabalho no fim de semana",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "Nunca teve, trabalha em casa",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔑",
+          "label": "Teve, e veio um chaveiro pra mim",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Tem de vez em quando, faz parte",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👙",
+          "label": "Teve, e voltou com marca de sunga ou de biquíni",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏢",
+          "label": "Teve. A firma não abre sábado",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-058e272fb55cd744.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Alguém curtiu uma foto de 2018 do seu amor às três da manhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "Eu tava dormindo, só fiquei sabendo agora",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥰",
+          "label": "Fui eu, tava com saudade",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😌",
+          "label": "Achei gentil",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕵️",
+          "label": "Já sei o nome, a cidade e o signo dessa pessoa",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Perguntei quem era e a resposta foi “quem?”",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-9884ab3f208dae7c.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Vocês brigaram. Pra onde a pessoa vai?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛏️",
+          "label": "Pro quarto, e volta quando dá fome",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚶",
+          "label": "Dar uma volta no quarteirão",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👩",
+          "label": "Pra casa da mãe",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "A gente não briga. Nem conversa muito, na verdade",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎉",
+          "label": "Pra casa de “um pessoal aí”",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-0834c03126c4fcd4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "E os seus amigos, tão sabendo de alguma coisa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "Eles não guardam segredo nem em amigo secreto, eu já saberia",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "Teve um dia estranho, mas era minha festa surpresa",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Mudam de assunto quando eu chego",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫂",
+          "label": "Um deles me deu um abraço comprido sem motivo",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-a02e1408efe2be8e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Já apareceu na sua casa alguma coisa que não era de vocês?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥣",
+          "label": "Um pote com tampa da vizinha",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐱",
+          "label": "Um gato, e agora ele é nosso",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙈",
+          "label": "Nunca reparei, prefiro nem reparar",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧢",
+          "label": "Um boné que até hoje ninguém assumiu",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪥",
+          "label": "Uma escova de dente",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-dc983f6b8b681b23.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Pra terminar: como você veio parar nesse teste?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😂",
+          "label": "Vim rir, tenho certeza que não sou",
+          "outcomeWeights": {
+            "p0": 5,
+            "p22": 3,
+            "p50": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📤",
+          "label": "Quero o print pra mandar pra uma pessoa aí",
+          "outcomeWeights": {
+            "p0": 3,
+            "p22": 4,
+            "p50": 3,
+            "p78": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔎",
+          "label": "Tava pesquisando outra coisa e apareceu",
+          "outcomeWeights": {
+            "p0": 1,
+            "p22": 3,
+            "p50": 4,
+            "p78": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "Me mandaram sem falar nada",
+          "outcomeWeights": {
+            "p22": 1,
+            "p50": 3,
+            "p78": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💌",
+          "label": "Foi meu amor que mandou",
+          "outcomeWeights": {
+            "p50": 1,
+            "p78": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-40242e2ecc6d05bc.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "p0",
+      "title": "0,5% corno",
+      "description": "Testa lisinha, dá pra ver o reflexo do poste.\n\nPelo que você respondeu, o seu amor é do tipo que conta o dia inteiro na janta, inclusive a parte chata, e ainda manda foto do pastel. Quem tá aprontando não perde tempo mandando foto de pastel.\n\nO meio por cento que ficou é regra da casa. Já teve gente que tirou zero em outro teste por aí e voltou pra reclamar.",
+      "image": "outcome-5c59fb1262810d52.webp"
+    },
+    {
+      "key": "p22",
+      "title": "22% corno",
+      "description": "Deu uma coceirinha, mas pode ser do calor.\n\nVocê confia, só que confia olhando de canto. Outro dia perguntou “quem é?” com uma voz normal demais, e a pessoa respondeu com uma voz normal demais também, e ficou aquele climão por causa de um grupo de vaquejada.\n\nNessa faixa quase sempre é ciúme. Dá o mesmo trabalho que um chifre e nem rende história. Vai dormir.",
+      "image": "outcome-9931cfce402b7c33.webp"
+    },
+    {
+      "key": "p50",
+      "title": "50% corno",
+      "description": "Ou é ou não é. O teste não ajudou em nada e a gente pede desculpa.\n\nTem resposta sua que é de quem tem um casamento de novela das seis e tem resposta que fez o pessoal daqui parar e chamar o colega pra ler. Aquela do sábado, por exemplo.\n\nSe quiser desempatar, repara numa coisa: quando você conta uma novidade a pessoa pergunta mais alguma coisa ou só fala “hum”? O “hum” conta ponto.",
+      "image": "outcome-c949104071e8b3da.webp"
+    },
+    {
+      "key": "p78",
+      "title": "78% corno",
+      "description": "O porteiro te deu bom dia com pena. Você percebeu, eu sei que você percebeu.\n\nJá tem muita viagem, muito “você tá vendo coisa” e um nome que aparece em toda história e nunca ninguém te apresentou. Pode ter explicação. O carregador no carro que não serve em nenhum celular de vocês também pode ter explicação.\n\nConversa com a pessoa antes de conversar com o advogado, e principalmente antes de conversar com a sua tia, que essa não guarda nada.",
+      "image": "outcome-eb2ad656ca62b777.webp"
+    },
+    {
+      "key": "p100",
+      "title": "100% corno",
+      "description": "Cuidado com o ventilador de teto.\n\nPassa na porta de lado, não encosta em fio de poste e, se for pra Barretos, avisa que você é visitante. Seus amigos já fizeram um grupo sem você pra decidir quem conta, e perdeu o que falou por último, só que ele também tá enrolando faz um mês.\n\nOlha pelo lado bom: metade da música sertaneja foi escrita pensando em você. Bota uma bem alta, chora no refrão e amanhã arruma essa vida. Chifre cai, viu? Demora um pouco, mas cai.",
+      "image": "outcome-bcc97dd5fa0aa093.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "red",
+      "subject": [
+        {
+          "photo": "bull",
+          "at": [
+            640,
+            285
+          ],
+          "wide": 262,
+          "share": [
+            845,
+            330,
+            235
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "broken",
+          175,
+          640,
+          210,
+          -14
+        ],
+        [
+          "?",
+          1110,
+          640,
+          330,
+          10
+        ],
+        [
+          "broken",
+          1130,
+          330,
+          120,
+          16
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "VOCÊ É",
+            150,
+            180,
+            "#fff",
+            285
+          ],
+          [
+            "CORNO?",
+            325,
+            235,
+            "#ffe11a",
+            300
+          ]
+        ],
+        "goAt": [
+          290,
+          520
+        ]
+      }
+    },
+    "p0": "cyan seal",
+    "p22": "lime calf",
+    "p50": "yellow goat",
+    "p78": "orange zebu",
+    "p100": "red bull",
+    "q1": "indigo 📱 \"00:00\" 🔔",
+    "q2": "red 🔒 🔑 📱",
+    "q3": "orange dog-black-white 💬 ❤️ 👀",
+    "q4": "cyan 👟 🏋️ 🧴 👕",
+    "q5": "yellow 🧳 ✈️ \"SÁBADO?\"",
+    "q6": "pink 📸 ❤️ \"03:00\"",
+    "q7": "purple 🚪 💢 🧳",
+    "q8": "teal meerkat 🤫 👀",
+    "q9": "lime 🪥 ❓ 🧢",
+    "q10": "hot bull ❓ 💔"
+  },
+  "cover": "cover-s4e9181c1c0444707.webp"
+}

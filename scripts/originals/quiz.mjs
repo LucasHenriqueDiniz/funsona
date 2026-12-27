@@ -1,8 +1,10 @@
 // What a quiz of quizzes/ is, what it may not have, and the row it becomes.
 
 import { publishProblems } from "../../packages/shared/dist/index.js";
+import { emojiCode } from "./stickers/assets.mjs";
 
 const MEDIA = "https://api.funsona.com/media/quiz-images/editorial/originals/";
+const STICKERS = "https://api.funsona.com/media/quiz-images/editorial/stickers/";
 /** The address apps/web/src/lib/picture.ts knows as a GIF. */
 const GIPHY = (id) => `https://media.giphy.com/media/${id}/giphy.webp`;
 /** Longer than this and the two halves of a poll become a list: SIDE_LETTERS in PollPlay.tsx. */
@@ -22,15 +24,22 @@ const storedType = (type) => (["TRIVIA", "PERSONALITY"].includes(type) ? { type,
 /** The file holds the name of a picture, or the id of a GIF, and the database its address. */
 const withPicture = (field) => ({ image, gif, ...entry }) => (image || gif ? { ...entry, [field]: gif ? GIPHY(gif) : MEDIA + image } : entry);
 
+/** The emoji of an answer, as the address of its sticker. */
+const withSticker = ({ sticker, ...answer }) => (sticker ? { ...answer, imageUrl: `${STICKERS}${emojiCode(sticker)}.webp` } : answer);
+const withStickers = ({ answers, options, ...question }) => ({ ...question, ...(answers && { answers: answers.map(withSticker) }), ...(options && { options: options.map(withSticker) }) });
+
+/** The GIF that goes on a drawn cover is at the end of its address: a list knows nothing else of the quiz. */
+const coverOf = ({ cover, art }) => (cover ? `${MEDIA}${cover}${art?.scene ? `#${art.scene}` : ""}` : null);
+
 export function toRow(quiz) {
   const { type, game } = storedType(quiz.type);
   const content = {
-    questions: (quiz.questions ?? []).map(withPicture("imageUrl")),
+    questions: (quiz.questions ?? []).map(withPicture("imageUrl")).map(withStickers),
     ...(quiz.outcomes && { outcomes: quiz.outcomes.map(withPicture("imageUrl")) }),
     ...(quiz.items && { items: quiz.items.map(withPicture("image_url")) }),
   };
   return {
-    slug: quiz.slug, title: quiz.title, description: quiz.description, cover_url: quiz.cover ? MEDIA + quiz.cover : null,
+    slug: quiz.slug, title: quiz.title, description: quiz.description, cover_url: coverOf(quiz),
     type, game, content: JSON.stringify(content), intro_content: JSON.stringify(quiz.intro_content),
     settings: JSON.stringify({ ...quiz.settings, ...(quiz.credits && { credits: quiz.credits }) }), tags: JSON.stringify(quiz.tags),
     others_work: quiz.others_work ? 1 : 0,
@@ -57,7 +66,7 @@ export function shares({ questions, outcomes }, plays = 4000) {
 export function problemsOf(quiz) {
   const problems = [];
   // The credits are links, and some owners give the words of the notice.
-  const { credits, ...words } = quiz;
+  const { credits, art, ...words } = quiz;
   const text = JSON.stringify(words);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(quiz.slug ?? "")) problems.push("the slug is not words with hyphens");
   if (!quiz.description || quiz.description.length > DESCRIPTION) problems.push(`the description is empty or over ${DESCRIPTION} letters`);
@@ -70,7 +79,7 @@ export function problemsOf(quiz) {
   if (/—/.test(text)) problems.push("a long dash");
   if (FALSE_CLAIM.test(text)) problems.push(`a claim nobody can back: ${text.match(FALSE_CLAIM)[0]}`);
   if (quiz.others_work && !credits?.notice) problems.push("it is about somebody else's work and does not say whose it is");
-  const gifs = ["questions", "outcomes", "items"].flatMap((part) => (quiz[part] ?? []).flatMap(({ gif }) => (gif ? [gif] : [])));
+  const gifs = [...(art?.scene ? [art.scene] : []), ...["questions", "outcomes", "items"].flatMap((part) => (quiz[part] ?? []).flatMap(({ gif }) => (gif ? [gif] : [])))];
   for (const gif of gifs) if (!/^[A-Za-z0-9]{8,24}$/.test(gif)) problems.push(`"${gif}" is not the id of a GIF`);
   // Its owner lets people show it, and not earn with it: others_work keeps the ads out of the page.
   if (gifs.length && (!quiz.others_work || !/giphy/i.test(JSON.stringify(credits ?? "")))) problems.push("it plays GIFs of a channel, and is not others_work or does not say in the credits that they come from GIPHY");

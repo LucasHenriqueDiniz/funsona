@@ -3,6 +3,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import QuizByline from "@/components/quiz/landing/QuizByline.astro";
 import Icon from "@/components/ui/Icon";
 import type { LandingQuiz } from "@/lib/quiz-landing";
+import { coverScene, hasCards, stillGif } from "@/lib/picture";
 import { placeOf, TYPE_NAMES } from "@/lib/quiz-look";
 
 // One job above the fold: the place, the question and one Play. It fills the first screen, and who made the quiz and
@@ -16,15 +17,24 @@ const { quiz, parts } = Astro.props;
 
 // Ten questions read as about three minutes, and what has no text to read goes faster. Nothing claims less than one.
 const PACE = { TRIVIA: 0.3, PERSONALITY: 0.3, DUEL: 0.1, GUESS: 0.2, TIER: 0.15 };
+// A drawn cover is loud, and the title over it has the look of the words on its cards.
+const drawn = hasCards(placeOf(quiz));
+const scene = coverScene(placeOf(quiz));
 const minutes = Math.max(1, Math.round(parts.count * PACE[quiz.type]));
 const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes} min`] : []), TYPE_NAMES[quiz.type]].join(" · ");
 ---
 
-<section class="hero night tinted">
+<section class="hero night tinted" data-drawn={drawn ? "" : undefined} data-scene={scene ? "" : undefined}>
   <Scene cover={placeOf(quiz)} eager />
+  {scene && (
+    <picture class="hero-scene">
+      <source media="(prefers-reduced-motion: reduce)" srcset={stillGif(scene)} />
+      <img src={scene} alt="" fetchpriority="high" decoding="async" />
+    </picture>
+  )}
   <div class="hero-shade"></div>
 
-  <div class="relative px-4 sm:px-6 lg:px-10">
+  <div class="hero-words relative px-4 sm:px-6 lg:px-10">
     <h1 class="title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]">{quiz.title}</h1>
     {quiz.description && (
       <p class="mt-4 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl lg:leading-snug">{quiz.description}</p>
@@ -57,5 +67,74 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
     background:
       linear-gradient(to top, var(--ground), oklch(0.155 0.035 var(--hue) / 0.78) 42%, transparent 82%),
       linear-gradient(to right, oklch(0.155 0.035 var(--hue) / 0.5), transparent 60%);
+  }
+  .hero[data-drawn] .hero-shade {
+    background: linear-gradient(to top, var(--ground) 6%, oklch(0.155 0.035 var(--hue) / 0.8) 30%, transparent 62%);
+  }
+  .hero[data-drawn] h1 {
+    filter: drop-shadow(0 0.05em 0 oklch(0.13 0.05 300 / 0.55));
+    line-height: 0.94;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.13em #1b1030;
+  }
+  /* On a phone the picture and the title are loud enough: Play comes right after them, and what the quiz is about later. */
+  @media (max-width: 63.99rem) {
+    .hero[data-drawn]:not([data-scene]) {
+      padding-top: min(17rem, 40svh);
+    }
+    .hero[data-drawn] h1 {
+      max-width: 18ch;
+      font-size: clamp(2.4rem, min(11.8vw, 7.4svh), 3.6rem);
+    }
+    .hero[data-drawn] .hero-words {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero[data-drawn] .hero-words > p {
+      order: 1;
+    }
+    .hero[data-drawn] .hero-words > :global(:last-child) {
+      order: 2;
+    }
+  }
+  /* The scene is a photo stuck on the rays: over the title on a phone, and beside it on a computer. */
+  .hero-scene {
+    position: absolute;
+    left: 50%;
+    top: 5.25rem;
+    z-index: -1;
+    width: min(76vw, 24rem);
+    rotate: -2deg;
+    translate: -50%;
+  }
+  .hero[data-scene] {
+    padding-top: calc(6.75rem + min(76vw, 24rem) * 0.625);
+  }
+  .hero-scene img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 0.45rem solid #fff;
+    border-radius: 1.1rem;
+    box-shadow: 0 0.6rem 0 oklch(0.13 0.05 300 / 0.35);
+    object-fit: cover;
+  }
+  @media (min-width: 64rem) {
+    .hero-scene {
+      left: auto;
+      right: 5vw;
+      top: 15%;
+      width: min(40vw, 36rem);
+      rotate: 2.5deg;
+      translate: none;
+    }
+    .hero-scene img {
+      border-width: 0.65rem;
+    }
+    .hero[data-scene] {
+      padding-top: 11rem;
+    }
+    .hero[data-scene] h1 {
+      max-width: min(19ch, 50vw);
+    }
   }
 </style>
