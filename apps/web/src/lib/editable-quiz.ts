@@ -11,7 +11,7 @@ export type SavedQuiz = {
   intro_content: { context?: string; what_youll_learn?: string; how_scoring_works?: string } | null;
   tags: string[];
   content: StoredQuizContent;
-  settings?: { theme?: QuizTheme | null } | null;
+  settings?: { theme?: QuizTheme | null; private_result?: boolean } | null;
   others_work?: boolean | null;
 };
 

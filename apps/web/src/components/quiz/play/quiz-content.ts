@@ -1,4 +1,4 @@
-import type { QuizTheme, QuizType, Reveal } from "@funsona/shared";
+import { keepsNoResult, type QuizTheme, type QuizType, type Reveal } from "@funsona/shared";
 
 // What a quiz holds, read the same way for the play screen and the result. Older imported quizzes name the fields
 // differently (`title`/`answers`/`label` against `text`/`options`/`text`), so both names are read.
@@ -49,7 +49,7 @@ export interface QuizPayload {
   author_id?: string;
   type: QuizType;
   content: { questions?: RawQuestion[]; outcomes?: RawOutcome[]; items?: Item[]; reveal?: Reveal };
-  settings?: { theme?: QuizTheme | null } | null;
+  settings?: { theme?: QuizTheme | null; private_result?: boolean } | null;
   tags?: string[];
   // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
   // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.
@@ -136,6 +136,10 @@ export const inShort = (result: QuizResult) => ({
   title: result.type === "score" ? `${result.value}, ${result.title}` : result.title,
   imageUrl: result.type === "outcome" ? result.imageUrl : undefined,
 });
+
+/** What is kept of a result, here and in the API. A quiz that keeps no result leaves only that it was played. */
+export const toKeep = (quiz: Pick<QuizPayload, "title" | "settings">, result: TriviaResult | PersonalityResult): TriviaResult | PersonalityResult =>
+  keepsNoResult(quiz) ? { ...result, value: "", title: quiz.title, ...(result.type === "outcome" && { imageUrl: undefined }) } : result;
 
 /** Question id to option id. */
 export type Answers = Record<string, string>;
@@ -226,6 +230,6 @@ function personalityResult(quiz: QuizPayload, answers: Answers): PersonalityResu
   };
 }
 
-export function resultOf(quiz: QuizPayload, answers: Answers): QuizResult {
+export function resultOf(quiz: QuizPayload, answers: Answers): TriviaResult | PersonalityResult {
   return quiz.type === "TRIVIA" ? triviaResult(quiz, answers) : personalityResult(quiz, answers);
 }

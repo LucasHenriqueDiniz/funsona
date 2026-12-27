@@ -131,6 +131,11 @@ name them:
 | 2026-12-23 | the Google Fonts stylesheet comes from a link in the head instead of an `@import` in the CSS (#87). Loads sooner; same fonts, no text or layout change |
 | 2026-12-24 | the whole visual of the site (#91): layout, colours, type, header and footer of every page. Title, description, headings, JSON-LD and quiz text are the same on the 66. The header gains a link to `/leaderboard`, which stays `noindex`, and the interface gains a few words (like, report, the comment box) |
 
+**New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
+`noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
+Four of them redo a theme of the core with another idea, at another address. Those four stay closed until the read. When the
+owner opens one of the other six, it enters the related quizzes of pages that share a tag, in both groups: log it in the table.
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 
@@ -176,8 +181,8 @@ No new component.
   for its pair.
 - **Hand work of any kind.** Lucas's decision of 2026-12-02.
 - **Withholding, deleting or archiving quizzes.** The control needs to stay in Search.
-- **New URLs, renamed slugs, renamed outcome keys.** A move throws away the September baseline; a
-  renamed key loses its image.
+- **Renamed slugs, renamed outcome keys, new URLs in the core.** A move throws away the September baseline; a
+  renamed key loses its image. The original quizzes of 2026-12-26 are outside the core (above).
 - **User statistics on the pages.** D1 holds 38 answers across 19 quizzes in a year; no aggregate of
   that is honest.
 - **Link building, paid traffic, link exchanges, mass posting, AI-written social posts.**

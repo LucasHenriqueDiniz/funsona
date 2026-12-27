@@ -1,0 +1,515 @@
+{
+  "slug": "qual-pecado-capital-voce-cometeu-essa-semana",
+  "type": "PERSONALITY",
+  "title": "Qual pecado capital você cometeu essa semana?",
+  "description": "Inveja da viagem dos outros, gula de segunda-feira, preguiça de responder “ok”. São sete pecados e algum deles foi seu nos últimos dias.",
+  "tags": [
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ninguém passa uma semana inteira sem cometer pelo menos um dos sete, nem que seja a inveja da vaga de garagem do vizinho. Aqui ninguém vai perguntar se você é uma pessoa boa. A gente quer saber o que você fez de segunda pra cá.",
+    "what_youll_learn": "O resultado é o pecado que mais apareceu na sua semana, com o que provavelmente aconteceu e uma penitência que dá pra cumprir em casa. Pode refazer toda semana, costuma mudar (ou não, e aí a gente conversa).",
+    "how_scoring_works": "São 10 perguntas e cada resposta soma pra um ou dois pecados. Se quiser impressionar alguém: a primeira lista tinha oito e era de um monge do deserto chamado Evágrio, no século 4. Uns dois séculos depois o papa Gregório Magno enxugou pra sete, e a tristeza, que também contava, com o tempo acabou virando preguiça."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O que você fez na segunda à noite?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pedi comida. E a sobremesa em outro lugar",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Nada, com muito orgulho",
+          "outcomeWeights": {
+            "preguica": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Briguei com o aplicativo do banco",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vi story de gente viajando",
+          "outcomeWeights": {
+            "inveja": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Postei que eu tinha treinado",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Tem um iogurte sem nome na geladeira (do trabalho ou de casa)",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tinha",
+          "outcomeWeights": {
+            "gula": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Colo um bilhete com as regras da geladeira",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Escrevo o meu nome nele",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que marca boa. Quem é que compra isso?",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Vou perguntar de quem é, começando por uma pessoa bem específica",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual print tem no seu celular dessa semana?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um textão que eu não mandei",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O perfil de uma pessoa que eu nem conheço",
+          "outcomeWeights": {
+            "inveja": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um “oi, sumiu hein” que eu ainda tô analisando",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Cupom de desconto",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Um elogio que me fizeram",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O vizinho comprou carro novo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vi da janela. Depois vi da outra janela",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Eu que falei pra ele comprar esse",
+          "outcomeWeights": {
+            "soberba": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Imagina o preço do seguro disso",
+          "outcomeWeights": {
+            "avareza": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "E estacionou torto",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Carro? Eu reparei em quem desceu dele",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "inveja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O despertador tocou",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Soneca, soneca, soneca, soneca",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Quase joguei longe",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Eu já tava de pé, eu acordo antes dele",
+          "outcomeWeights": {
+            "soberba": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Levantei só por causa do café",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fiquei mais um pouco pensando numa pessoa",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "preguica": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Alguém te pediu dinheiro emprestado",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Nossa, justo agora”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Emprestei e já contei pra duas pessoas",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não vi a mensagem (vi)",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "De novo???",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Empresto, mas você me paga em coxinha",
+          "outcomeWeights": {
+            "gula": 2,
+            "soberba": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Sábado de manhã, sem compromisso",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sábado não tem manhã",
+          "outcomeWeights": {
+            "preguica": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Padaria",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Passo perfume e vou na feira, vai que",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vou ver se aquilo entrou em promoção",
+          "outcomeWeights": {
+            "avareza": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Todo mundo na praia e eu aqui",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Na última reunião (ou aula) você pensou:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Eu faria isso melhor",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Podia ter sido um e-mail",
+          "outcomeWeights": {
+            "preguica": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Será que vai ter coffee break?",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Se falarem “alinhar” de novo eu levanto e vou embora",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Que voz bonita essa pessoa tem",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "inveja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Te deram parabéns por uma coisa que você fez",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Até que enfim",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Pra fulano deram um parabéns bem melhor",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Parabéns não paga boleto",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tomara que não me peçam pra fazer de novo",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Teve bolo?",
+          "outcomeWeights": {
+            "gula": 2,
+            "inveja": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fim do dia. O que ainda tá te incomodando?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Uma coisa que falaram na quarta",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A foto de uma pessoa num hotel",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um frete de R$ 24,90",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Aquele último pedaço que eu deixei por educação",
+          "outcomeWeights": {
+            "gula": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Visualizou e não respondeu",
+          "outcomeWeights": {
+            "luxuria": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gula",
+      "title": "Gula",
+      "description": "Essa semana você escolheu o restaurante pela foto da sobremesa e perguntou do almoço enquanto ainda tomava café.\n\nTambém teve a travessa que passou na mesa. Você falou “só um pedacinho”, e o pedacinho precisou de dois pratos. E quando a festa era na casa dos outros, foi você que descobriu onde ficava a cozinha e fez amizade com quem tava fritando. Olha, dos sete esse é o que dá menos processo.\n\nPenitência: dividir o próximo doce com alguém, mas dividir no meio mesmo, sem ficar com o lado que tem mais recheio."
+    },
+    {
+      "key": "preguica",
+      "title": "Preguiça",
+      "description": "Tem uma mensagem aí no seu celular que só precisava de um “ok”. Faz três dias. Agora já passou tanto tempo que o “ok” ficou estranho e você vai precisar inventar uma história, que dá muito mais trabalho que o ok.\n\nEssa semana você também desviou de uma meia no corredor umas seis vezes, com elegância, e calculou quanto tempo mais dava pra ficar na cama se não lavasse o cabelo. Nessa conta você nunca erra.\n\nPenitência: pega a meia. Só a meia. Se depois disso der vontade de fazer outra coisa, aproveita, que é raro."
+    },
+    {
+      "key": "inveja",
+      "title": "Inveja",
+      "description": "Quem é que viaja tanto assim? Com que dinheiro?\n\nVocê não comentou nada, claro, só curtiu e foi ver a foto de novo, e depois viu o perfil do hotel, e depois o preço, e depois fechou tudo meio de mal com a vida. Também teve a vaga do vizinho, o cabelo daquela menina da academia que já acorda pronto e o seu primo que “nem estudou” e passou.\n\nOlha, inveja todo mundo tem, mas a sua vem com pesquisa. Dá até pra usar isso: se você já sabe o preço do hotel, metade da viagem já tá planejada.\n\nPenitência: elogiar uma dessas pessoas sem colocar um “mas” no final."
+    },
+    {
+      "key": "ira",
+      "title": "Ira",
+      "description": "O motoqueiro. O áudio de 4 minutos. O aplicativo que resolveu atualizar bem na hora. A fila que você escolheu e parou de andar. E isso foi só na terça.\n\nEssa semana você digitou um textão, apagou, digitou de novo menorzinho e mandou um “tranquilo 👍” que não enganou ninguém. Bateu uma porta e falou que foi o vento. Discutiu no banho com alguém que não tava lá, e ganhou.\n\nÀs vezes você tem razão, a gente sabe. Mas a menina do atendimento não tem culpa do sistema.\n\nPenitência: pedir desculpa pra quem levou a sobra. Você sabe quem é."
+    },
+    {
+      "key": "soberba",
+      "title": "Soberba",
+      "description": "“Eu avisei.” Quantas vezes essa semana? Chuta um número. Foi mais.\n\nVocê corrigiu o português de alguém no grupo, explicou um filme pra quem tinha acabado de assistir e, quando perguntaram quem fez a sobremesa, demorou dois segundinhos de propósito antes de falar que foi você. E tava ótima a sobremesa, esse é o problema.\n\nA gente aposta que você já tava achando esse resultado o melhor dos sete.\n\nPenitência: deixar alguém te ensinar uma coisa que você já sabe. Até o final. Sem falar “uhum, eu sei”."
+    },
+    {
+      "key": "avareza",
+      "title": "Avareza",
+      "description": "Você tem uma sacola cheia de sacolas. Tem sachê de ketchup de 2022 na geladeira. Tem uma vela cheirosa que ganhou e nunca acendeu porque é “pra uma ocasião”.\n\nEssa semana alguém pediu um pedaço do seu lanche e você falou “claro” com uma cara de luto. Também viu que a promoção era de levar 3 e levou 3, e você nem usa aquilo.\n\nGuardar dá uma segurança, a gente entende. Mas perfume estraga e roupa sai de moda, então uma hora tem que usar.\n\nPenitência: acender a vela HOJE. Hoje é a ocasião."
+    },
+    {
+      "key": "luxuria",
+      "title": "Luxúria",
+      "description": "Calma que dá pra contar na frente da sua mãe.\n\nEssa semana teve foto antiga curtida às duas da manhã, sem querer (claro), e descurtida em meio segundo, que é pior, porque a notificação chega do mesmo jeito. Teve perfume pra ir na padaria. Teve você passando três vezes pelo mesmo corredor porque no final dele tinha uma certa pessoa.\n\nVocê também releu uma conversa inteira de 2023 “pra procurar um endereço”.\n\nPenitência: ou manda oi de uma vez ou para de ensaiar. Um oi. Pode ser que do outro lado também tenha alguém procurando endereço."
+    }
+  ],
+  "cover": "cover-e60d8016bb79a836.webp"
+}

@@ -94,6 +94,14 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - "Quiz sobre mim" is searched more than most themes, and the friends mode that answers it is closed to Google.
 - Full note, the scores and the scripts: `2026-12-26-quiz-demand/research.md`.
 
+## Does our quiz text read as written by AI? (2026-12-26)
+
+- Yes. Blind judges put people at 2 to 42 and the model at 49 to 96, in 319 scores with no overlap. No style of the model
+  passed. A person's words, tidied by the model, did: 6 of 6.
+- Four ready-made detectors do no better than a coin flip on quiz results in Portuguese.
+- It says nothing about Google, whose policy is on value and volume, not on who wrote.
+- Full note and the scores: `2026-12-26-does-it-read-as-ai/research.md`.
+
 ## Quiz page: can the outcomes be folded? (2026-10-20)
 
 - For Search, yes, if the text is in the server HTML: Google documents accordions as indexed and as
