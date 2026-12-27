@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import { ROOT } from "../../adsense-core/rewrite/lib.mjs";
 import { emojiFile, fontFile, photoFile } from "./assets.mjs";
 import { page } from "./kit.mjs";
-import { covers, medal, question, SIZES } from "./layout.mjs";
+import { covers, medal, question, side, SIZES } from "./layout.mjs";
 
 const QUIZZES = join(ROOT, "scripts/originals/quizzes");
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -34,6 +34,7 @@ function jobsOf(slug, wanted) {
   for (const [id, art] of Object.entries(inside)) {
     const number = quiz.questions?.findIndex((one) => one.id === id) ?? -1;
     if (number >= 0) add(id, `${slug}.${id}`, SIZES.question, () => question(art, number));
+    else if (quiz.type === "DUEL" && /^q\d+-a[12]$/.test(id)) add(id, `${slug}.${id}`, SIZES.side, () => side(art));
     else if (quiz.outcomes?.some(({ key }) => key === id)) add(id, `${slug}.${id}`, SIZES.medal, () => medal(art));
     else throw new Error(`${slug}: the art of "${id}" is of no result or question`);
   }
@@ -66,13 +67,19 @@ function fit() {
 }
 
 async function chrome() {
-  const port = 9400 + Math.floor(Math.random() * 400);
-  const child = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "stickers-"))}`, "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: "ignore" });
+  // The browser says in its folder which port it got: with one chosen here, two of these at a time could draw on the same page.
+  const profile = mkdtempSync(join(tmpdir(), "stickers-"));
+  const child = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: "ignore" });
   const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
   let tab;
   for (let i = 0; i < 200 && !tab; i++) {
     await sleep(250);
-    tab = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((tabs) => tabs.find(({ type }) => type === "page")).catch(() => null);
+    try {
+      const [port] = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n");
+      tab = (await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json())).find(({ type }) => type === "page");
+    } catch {
+      // Not open yet.
+    }
   }
   if (!tab) throw new Error(`Chrome did not open: ${CHROME}`);
   const socket = new WebSocket(tab.webSocketDebuggerUrl);

@@ -1,0 +1,680 @@
+{
+  "slug": "quao-ciumento-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão ciumento você é? De zero a “quem é essa pessoa?”",
+  "description": "Você nem liga ou já sabe o nome da mãe do colega novo? Dez perguntas pra medir o seu ciúme, com um sinal amarelo no fim da escala.",
+  "tags": [
+    "Amor",
+    "Relacionamento",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ninguém é ciumento. As pessoas são “cuidadosas”, “curiosas”, “intuitivas” e têm uma amiga que trabalha no lugar.\n\nPensa no seu último namoro, no ficante ou no melhor amigo que arrumou outro melhor amigo. O ciúme é o mesmo, só muda o figurino.",
+    "what_youll_learn": "Em que altura da escala você tá, quais respostas te entregaram e o que fazer com isso. As duas pontas têm problema: quem não sente nada também tem coisa pra pensar.",
+    "how_scoring_works": "Cada resposta soma pontos perto de um dos cinco degraus. É brincadeira até o quarto. O último tem um recado sério, porque pedir senha, proibir amizade e seguir a pessoa não é prova de amor."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A pessoa curtiu a foto de alguém que você não conhece",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "E daí?",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "Olho, e sigo a vida",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👆",
+          "label": "Entro no perfil, com cuidado pra não curtir",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕵️",
+          "label": "Já vi fotos de 2017",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧨",
+          "label": "A gente precisa conversar. Agora",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-3c166387c10e2a1c.webp"
+    },
+    {
+      "id": "q2",
+      "title": "“Vou sair com o pessoal do trabalho”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "Oba, a cama é minha",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👍",
+          "label": "“Divirta-se”, e é de verdade",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤨",
+          "label": "“Quem vai?”",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "“Quem vai, onde é e que horas acaba?”",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Que coincidência, eu também tô indo pra lá",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-2601d4c8e3dbec0e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O celular da pessoa vibrou na mesa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "Nem ouvi",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👉",
+          "label": "“Teu celular”",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😬",
+          "label": "Li a notificação sem querer",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👁️",
+          "label": "Li, decorei e fiquei em silêncio até ela explicar",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔓",
+          "label": "Eu sei a senha",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-c325cad0affaba0e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Apareceu um melhor amigo novo na história",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Que bom, chama pra jantar",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "Fico curioso pra conhecer",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "Ele é mais bonito que eu?",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧮",
+          "label": "Já sei tudo dele. Ele não sabe de mim",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "Ou ele ou eu",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-67e62fcd62d08419.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Demorou duas horas pra responder",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎮",
+          "label": "Demorou?",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧹",
+          "label": "Tava ocupado, eu também tava",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Vi que ficou online às quatro e doze",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "Mandei “?” e depois “ok entendi”",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Nove ligações",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-384a1ec59cccc891.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Falou do ex sem querer",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍿",
+          "label": "Conta mais, adoro",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙃",
+          "label": "Ouvi e passou",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Ri. Por fora",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Perguntei três coisas e guardei as respostas",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌋",
+          "label": "O assunto dura até quinta",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-d13e44ab8013aa1c.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Numa festa, alguém puxou papo com a pessoa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍢",
+          "label": "Aproveito e vou na mesa de doce",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Dou um tchauzinho de longe",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧍",
+          "label": "Fico por perto, olhando uma planta",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫱",
+          "label": "Chego e pego na mão",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💢",
+          "label": "Vamos embora",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-fd2f868d74b83657.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Você tem a localização da pessoa no celular?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "❌",
+          "label": "Não, e nem quero",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛣️",
+          "label": "Só quando ela tá na estrada",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "Tenho. Quase não olho",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔄",
+          "label": "Olho mais do que a previsão do tempo",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛰️",
+          "label": "E se desligar tem briga",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-c9364105be4aebe6.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Mudou o cabelo do nada",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "Levei três dias pra notar",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👏",
+          "label": "Ficou lindo",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧐",
+          "label": "Ficou lindo. Pra quem?",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧪",
+          "label": "Por que agora? O que tem na sexta?",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Quero falar com o cabeleireiro",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-3b869585a417c35e.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que seus amigos falam disso?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "Que eu devia ligar um pouco mais",
+          "outcomeWeights": {
+            "c0": 5,
+            "c1": 3,
+            "c2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☮️",
+          "label": "Nada, nunca foi assunto",
+          "outcomeWeights": {
+            "c0": 3,
+            "c1": 4,
+            "c2": 3,
+            "c3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "Fazem piada, e eu rio junto",
+          "outcomeWeights": {
+            "c0": 1,
+            "c1": 3,
+            "c2": 4,
+            "c3": 3,
+            "c4": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫣",
+          "label": "Já pediram pra eu parar de mandar print",
+          "outcomeWeights": {
+            "c1": 1,
+            "c2": 3,
+            "c3": 4,
+            "c4": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛑",
+          "label": "Que tá pesado",
+          "outcomeWeights": {
+            "c2": 1,
+            "c3": 3,
+            "c4": 5
+          }
+        }
+      ],
+      "image": "question-485ea764be04a206.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "c0",
+      "title": "2% ciumento: nem reparou",
+      "description": "A pessoa contou que um ex mandou mensagem e você perguntou se ele tava bem.\n\nVocê confia, dorme e não sabe quem curtiu a foto. Pode ser segurança. Pode também ser que você tenha saído dessa história e esquecido de avisar.\n\nSe for a primeira, ensina pros outros. Se for a segunda, avisa.",
+      "image": "outcome-86b6a411e5d4daa8.webp"
+    },
+    {
+      "key": "c1",
+      "title": "24% ciumento: uma pontadinha e passa",
+      "description": "Você viu, sentiu um negocinho no estômago e foi lavar a louça.\n\nEsse é o ciúme de gente saudável: aparece, você olha pra ele, ele vai embora com vergonha. No máximo sai um “quem é?” num tom que você achou neutro. Não foi neutro, mas foi fofo.\n\nContinua assim. E pode falar em voz alta, funciona melhor ainda.",
+      "image": "outcome-ec3f7c21365eb311.webp"
+    },
+    {
+      "key": "c2",
+      "title": "51% ciumento: tá de olho, sem querer querendo",
+      "description": "Você não mexeu no celular de ninguém. Só passou atrás do sofá, devagar, três vezes.\n\nSabe o nome do colega novo, a academia dele e que ele tem um cachorro chamado Thor. Nada disso você procurou, apareceu pra você. Aham.\n\nO Thor não tem culpa. Pergunta o que quer saber direto pra pessoa e ganha a sua noite de volta.",
+      "image": "outcome-5073dae123c3b4ea.webp"
+    },
+    {
+      "key": "c3",
+      "title": "77% ciumento: investigador particular",
+      "description": "“Curtiu às 23h41, mas falou que tava dormindo.” Você tem uma linha do tempo.\n\nVocê descobre as coisas, e quase sempre não era nada. Só que nesse meio tempo você brigou, chorou e já terminou com a pessoa duas vezes na sua cabeça. Cansa você mais do que ela.\n\nEscolhe alguém de confiança e conta o medo que tá embaixo disso. Costuma ser mais velho que esse namoro.",
+      "image": "outcome-d85a76a3cf79bdb9.webp"
+    },
+    {
+      "key": "c4",
+      "title": "100% ciumento: alarme disparado",
+      "description": "Você sente ciúme do garçom, do grupo da firma e do travesseiro.\n\nAté aqui a gente riu. Agora um minuto sério: se você confere celular, pede localização o tempo todo ou não deixa a pessoa ver os amigos, isso machuca ela e não cura você. E se fazem isso com você, também vale.\n\nDá pra mudar, e fica mais fácil com ajuda. Terapia, posto de saúde, um amigo que fala a verdade. No Brasil, o Ligue 180 atende mulher em situação de violência, a qualquer hora.",
+      "image": "outcome-c8594a7b5306f3ec.webp"
+    }
+  ],
+  "art": {
+    "cover": "red owl-angry | QUÃO / CIUMENTO / VOCÊ É? | 👀 📱 🔥 | FAZ O TESTE",
+    "q1": "hot 📱 ❤️ ❓",
+    "q2": "blue 💼 🍻 👋",
+    "q3": "purple 📱 🔔 👀",
+    "q4": "yellow 👯 ❓ 😒",
+    "q5": "teal ⌛ 📱 😐",
+    "q6": "grape 💬 👤 😶",
+    "q7": "red 🎉 🗣️ 👀",
+    "q8": "lime 📍 🗺️ 📱",
+    "q9": "pink 💇 ✨ 🤔",
+    "q10": "indigo 👥 💬 😅",
+    "c0": "ice capybara 😌 🍃",
+    "c1": "teal otter 🙂 🤏",
+    "c2": "yellow meerkat 👀 🔎",
+    "c3": "orange goose-flying 😤 📱",
+    "c4": "red bull 🚨 💔"
+  },
+  "cover": "cover-saa69013647e676d3.webp"
+}

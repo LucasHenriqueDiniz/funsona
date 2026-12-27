@@ -3,6 +3,7 @@
 //   cover        "red bull | VOCÊ É / CORNO? | 💔 ❓ | FAZ O TESTE"     colour and subject | words, 1 to 3 lines | stickers | button
 //   <result key> "cyan seal 💧 ❄️"                                        colour, subject, and up to four small stickers
 //   <question id> `indigo 📱 "00:00" say"oi, sumida"`                    the same
+//   <question id>-a1, -a2                                                the same, for the two sides of a duel
 //
 // The colour is one of shapes.mjs, two of them or two hex colours with "+" between them, or "rainbow". The subject and the stickers are
 // a photo of photos.json ("bull", or "bull~" in a mirror), a shape ("flag", or "flag:#fff" in another colour), an emoji, "words" or
@@ -15,7 +16,7 @@ import { isEmoji, PHOTOS } from "./assets.mjs";
 import { button, front, ground, lights, sticker, subject, word } from "./kit.mjs";
 import { COLOURS, SHAPES } from "./shapes.mjs";
 
-export const SIZES = { cover: [1280, 960], desk: [1600, 900], share: [1200, 630], wide: [1280, 880], tall: [960, 1280], medal: [640, 640], question: [1024, 576] };
+export const SIZES = { cover: [1280, 960], desk: [1600, 900], share: [1200, 630], wide: [1280, 880], tall: [960, 1280], medal: [640, 640], question: [1024, 576], side: [1024, 768] };
 const YELLOW = "#ffe11a";
 const RAINBOW = ["#ff2036", "#ff8a00", "#ffd000", "#20bf55", "#1b8cff", "#8f2be8"];
 
@@ -55,18 +56,19 @@ const LINES = {
 export function coverOf(line) {
   const [head, words = "", extras = "", go] = line.split("|").map((part) => part.trim());
   const [colour, main] = pieces(head);
+  const [, name, times = 1] = main?.match(/^(.*?)(?:\*([\d.]+))?$/) ?? [];
   const rays = raysOf(colour);
   const texts = words.split(/\s+\/\s+/).filter(Boolean);
   const rows = LINES[texts.length] ?? fail(`one to three lines of words, and not ${texts.length}: ${line}`);
   const loud = /^(yellow|gold)/.test(colour) ? "#ff2447" : YELLOW;
-  const photo = PHOTOS[main?.replace("~", "")];
+  const photo = PHOTOS[name?.replace("~", "")];
   const small = pieces(extras);
   const [cx, cy, cw] = photo?.cover ?? [640, 220, 390];
   const [sx, sy, sw] = photo?.share ?? [850, 245, 350];
   const place = (piece, at) => ({ piece, at });
   return {
     rays,
-    subject: photo ? [{ photo: main, at: [cx, cy], wide: cw, share: [sx, sy, sw] }] : [],
+    subject: photo ? [{ photo: name, at: [cx, cy], wide: cw * times, share: [sx, sy, sw * times] }] : [],
     // Something with no face goes in the middle as it is.
     behind: photo || !main ? [] : [place(main, [640, 285, 470, -4])],
     pocket: photo?.pocket,
@@ -177,12 +179,22 @@ const PLACES = [
   { main: [345, 295, 370, -6], others: [[745, 180, 235, 8], [850, 420, 190, -8], [610, 430, 150, 6], [925, 130, 120, 12]] },
   { main: [680, 295, 370, 6], others: [[275, 180, 235, -8], [175, 420, 190, 8], [415, 430, 150, -6], [100, 130, 120, -12]] },
 ];
+/** The small pieces go behind the main one, except words, which must be read, and except when it is a photo, which is larger than its place. */
+const around = (main, large, small) => {
+  const over = ([piece]) => piece.startsWith('"') || Boolean(PHOTOS[main.match(/^[a-z-]+/)?.[0]]);
+  const drawn = (which) => which.map(([, html]) => html).join("");
+  return drawn(small.filter((one) => !over(one))) + large + drawn(small.filter(over));
+};
 export function question(art, number) {
   const [colour, main, ...others] = pieces(art);
   const { main: at, others: corners } = PLACES[others.length > 3 ? 0 : number % 3];
-  const middle = { photoWide: 270, wordSize: 250, most: 600 };
-  const small = others.slice(0, 4).map((piece, i) => draw(piece, corners[i], { photoWide: 140, wordSize: 130, most: 300 })).join("");
-  const large = draw(main, at, middle);
-  // A photo is larger than its place, so it goes behind what is around it.
-  return ground({ rays: raysOf(colour), at: [(at[0] / 1024) * 100, 50] }) + (PHOTOS[main.match(/^[a-z-]+/)?.[0]] ? large + small : small + large);
+  const small = others.slice(0, 4).map((piece, i) => [piece, draw(piece, corners[i], { photoWide: 140, wordSize: 130, most: 300 })]);
+  return ground({ rays: raysOf(colour), at: [(at[0] / 1024) * 100, 50] }) + around(main, draw(main, at, { photoWide: 270, wordSize: 250, most: 600 }), small);
+}
+
+/** Half of the screen in a duel: its name goes at the bottom, and the screen may cut the sides or the top. */
+export function side(art) {
+  const [colour, main, ...others] = pieces(art);
+  const small = others.slice(0, 2).map((piece, i) => [piece, draw(piece, [[265, 235, 165, -10], [765, 245, 165, 10]][i], { photoWide: 150, wordSize: 130, most: 300 })]);
+  return ground({ rays: raysOf(colour), at: [50, 45] }) + around(main, draw(main, [512, 345, 380, -3], { photoWide: 300, wordSize: 250, most: 620 }), small);
 }

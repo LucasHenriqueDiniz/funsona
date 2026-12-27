@@ -1,0 +1,563 @@
+{
+  "slug": "teste-do-amor",
+  "type": "PERSONALITY",
+  "title": "Teste do amor: vocês combinam de verdade?",
+  "description": "Pensa numa pessoa e responde dez perguntas. No fim sai a porcentagem de combinação de vocês, com a verdade que ninguém tem coragem de falar.",
+  "tags": [
+    "Amor",
+    "Relacionamento",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Teste do amor com o nome dos dois todo mundo já fez no caderno, e dava 90% até com o professor de geografia. Esse aqui pergunta coisa que importa: quem fica com a ponta do pão, quem manda mensagem primeiro, o que acontece quando um dos dois tá com sono.\n\nVale pra namoro, casamento, crush e aquela história que ninguém sabe o nome.",
+    "what_youll_learn": "A porcentagem de combinação de vocês dois, o que segura essa história e o que pode afundar ela numa ida ao mercado. Se der baixo, tem um consolo. Se der alto, tem uma tarefa.",
+    "how_scoring_works": "Cada resposta empurra a porcentagem pra cima ou pra baixo. O número é brincadeira: nenhum teste sabe mais de vocês do que uma viagem de seis horas de carro. Se quiser confusão, faz separado e compara."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quem mandou a última mensagem?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕳️",
+          "label": "Eu, terça-feira",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Eu. Quase sempre sou eu",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "A gente reveza, nunca contei",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💞",
+          "label": "Não sei, a conversa nem para",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-1c32fa0ed28837c0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Vocês têm que escolher um filme",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "A pessoa escolhe e eu aguento",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "A gente briga e não vê nada",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗳️",
+          "label": "Um de cada vez, com direito a reclamar",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Leva uma hora, e a melhor parte é essa hora",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-b64ae2df76ff87f8.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Sobrou um pedaço de pizza",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍴",
+          "label": "A pessoa comeu. Nem perguntou",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚔️",
+          "label": "Quem pegar primeiro leva",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔪",
+          "label": "Corta no meio",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "Tá lá até agora, um empurrando pro outro",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-2832ec1b2561c87a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Você ficou doente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "Mandou um joinha",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "Falou “melhoras” e perguntou de sábado",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "Ligou, e trouxe remédio",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥣",
+          "label": "Dormiu na cadeira",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-21c6789c01a5ee67.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Como é brigar com essa pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "Some por dias",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌋",
+          "label": "Sempre volta no assunto de 2024",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "A gente briga, esfria e conversa",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "Começa sério e um dos dois ri",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-3f82d6b37069ec65.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Seus amigos acham o quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😬",
+          "label": "Eles pararam de perguntar",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Falam “você que sabe”",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👍",
+          "label": "Gostam. Já chamam a pessoa sem me avisar",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎉",
+          "label": "Preferem essa pessoa a mim",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-73cc25a61dbbbb38.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Viagem de seis horas de carro, só vocês dois",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Seis horas? Nossa",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Cada um com o seu fone",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "Conversa, cochilo, conversa",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎤",
+          "label": "Cantando errado desde a saída",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-597ea264fa11255b.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que você sente quando chega mensagem dela ou dele?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "Cansaço",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Depende do dia",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😊",
+          "label": "Um sorrisinho",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦋",
+          "label": "Meu amigo percebe do outro lado da mesa",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-7e71a32e2ca24f7e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "A pessoa lembra das coisas que você conta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫥",
+          "label": "Eu conto tudo duas vezes, no mínimo",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "Do que interessa pra ela, lembra",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗓️",
+          "label": "Lembra, e pergunta depois como foi",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💐",
+          "label": "Lembra o nome da minha professora da segunda série",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-01a9e93d7b2cddf1.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Daqui a cinco anos…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌫️",
+          "label": "Não consigo imaginar",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙊",
+          "label": "Imagino, mas não falo pra ninguém",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "Dá pra ver. Tem até cozinha",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "A gente já escolheu o nome do cachorro",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-eea9bd818dbc9fed.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "p9",
+      "title": "9% de combinação: nem o signo salva",
+      "description": "Um gosta de praia. O outro também, mas de outra praia, com outra pessoa, em outro mês.\n\nDá pra viver isso? Dá, muita gente vive. Mas repara que você respondeu quase tudo lembrando de uma decepção pequena. São elas que somam.\n\nGuarda a parte boa, devolve o casaco e vai comer com os seus amigos. Tem alguém por aí que gosta do silêncio no mesmo volume que você.",
+      "image": "outcome-df39ddab61c6bb0b.webp"
+    },
+    {
+      "key": "p34",
+      "title": "34% de combinação: funciona às terças",
+      "description": "Quando dá certo é ótimo. O ruim é que precisa de lua, trânsito bom e ninguém com fome.\n\nVocês têm química e não têm agenda, ou têm agenda e falta o resto. Ainda dá pra crescer, só que pros dois lados: se é sempre você que ajeita, isso não é combinação, é emprego.\n\nFala o que te incomoda numa hora boa. Na hora ruim ninguém escuta.",
+      "image": "outcome-758c7d3eb5af6cfe.webp"
+    },
+    {
+      "key": "p62",
+      "title": "62% de combinação: tem futuro e tem louça",
+      "description": "Vocês já têm piada interna. Isso vale mais do que gostar da mesma música.\n\nDiscordam de umas três coisas grandes e de trinta pequenas, e mesmo assim no domingo tá tudo bem. É aqui que mora a maioria dos casais que duram: nem conto de fadas, nem novela.\n\nA tarefa da semana é um programa sem celular na mesa. Quarenta minutos. Depois me conta.",
+      "image": "outcome-e44744590b591a26.webp"
+    },
+    {
+      "key": "p87",
+      "title": "87% de combinação: os amigos já não aguentam",
+      "description": "Vocês terminam a frase um do outro e acham isso normal. Não é, viu. O garçom reparou.\n\nTem respeito, tem risada e tem aquele cuidado bobo de deixar o último pedaço. O perigo de vocês é virar uma pessoa só e esquecer dos amigos, que tão no grupo perguntando se vocês morreram.\n\nAparece no churrasco. Podem ir de mão dada.",
+      "image": "outcome-7f31dbff926f569a.webp"
+    },
+    {
+      "key": "p100",
+      "title": "100% de combinação: podem dividir a senha",
+      "description": "Nem a gente esperava. Você respondeu dez perguntas sobre uma pessoa e em nenhuma pareceu cansado.\n\nIsso não quer dizer que vai ser fácil. Quer dizer que, quando for difícil, vocês dois vão estar do mesmo lado da mesa, olhando pro problema. É o máximo que dá pra pedir.\n\nAgora manda esse resultado pra pessoa. Sem legenda. Ela vai entender.",
+      "image": "outcome-b8aad97fe143cff7.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot lovebirds | TESTE / DO AMOR | 💘 💯 🔥 | VOCÊS COMBINAM?",
+    "q1": "pink 📱 💬 ❓",
+    "q2": "purple 🍿 📺 🤔",
+    "q3": "orange 🍕 👀 🤏",
+    "q4": "lime 🤒 🛏️ 🍲",
+    "q5": "red 💢 🗯️ 😤",
+    "q6": "teal 👯 👂 💬",
+    "q7": "blue 🚗 🗺️ 🎶",
+    "q8": "hot 🔔 ❤️ 😳",
+    "q9": "indigo 🧠 📝 ❓",
+    "q10": "gold 🔮 🏡 ⏳",
+    "p9": "blue goose 🧊 💔",
+    "p34": "teal snail 🤷 📉",
+    "p62": "yellow otter 🙂 🧩",
+    "p87": "orange lovebirds 🔥 😍",
+    "p100": "red penguins 💯 💍"
+  },
+  "cover": "cover-s935e7e47e3807a3b.webp"
+}

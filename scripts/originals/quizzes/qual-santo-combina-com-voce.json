@@ -1,0 +1,701 @@
+{
+  "slug": "qual-santo-combina-com-voce",
+  "type": "PERSONALITY",
+  "title": "Qual santo popular combina com o seu jeito?",
+  "description": "Santo Antônio, São Jorge, São Francisco, Santa Rita, Santo Expedito, São João, São Cristóvão ou São Longuinho? Dez perguntas pra descobrir.",
+  "tags": [
+    "Curiosidades",
+    "Personalidade",
+    "Tradição"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo brasileiro tem um santo na família, mesmo quem não vai à missa. Fica na carteira, no painel do carro, na parede da cozinha da avó. A fama de cada um foi crescendo de boca em boca: um acha coisa perdida, outro resolve o que é pra ontem.\n\nAqui a conversa é sobre o jeito de cada um, com respeito e com carinho. Quem quiser rezar depois, melhor ainda.",
+    "what_youll_learn": "Qual dos oito santos populares tem mais a ver com o seu jeito, por que ele ficou famoso, em que dia é a festa dele e a que o povo costuma recorrer quando chama o nome dele.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um santo e 1 pra outro parecido. É uma brincadeira com a tradição popular, sem valor religioso nenhum, e não diz quem é o seu padroeiro. Pra isso, pergunta pra sua avó."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sumiu a chave da sua amiga",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Vou perguntando de porta em porta",
+          "outcomeWeights": {
+            "antonio": 2,
+            "joao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💪",
+          "label": "Arrombo, se ela deixar",
+          "outcomeWeights": {
+            "jorge": 2,
+            "expedito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Eu acho. Pode demorar, eu acho",
+          "outcomeWeights": {
+            "rita": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "Já chamei o chaveiro",
+          "outcomeWeights": {
+            "expedito": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Levo ela pra buscar a cópia",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦘",
+          "label": "Três pulinhos. Tava na mão dela",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "joao": 1
+          }
+        }
+      ],
+      "image": "question-4478a1f87d64b6a0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Que ajuda te pedem mais?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💘",
+          "label": "Conselho de amor",
+          "outcomeWeights": {
+            "antonio": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐶",
+          "label": "Cuidar do bicho nas férias",
+          "outcomeWeights": {
+            "francisco": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😭",
+          "label": "Escutar, quando tá tudo perdido",
+          "outcomeWeights": {
+            "rita": 2,
+            "francisco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚨",
+          "label": "Resolver uma coisa até as cinco da tarde",
+          "outcomeWeights": {
+            "expedito": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥘",
+          "label": "Fazer a festa acontecer",
+          "outcomeWeights": {
+            "joao": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛻",
+          "label": "Carona",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "joao": 1
+          }
+        }
+      ],
+      "image": "question-2ec4924bfe187d1e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Uma pessoa foi injusta com quem não podia se defender",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚔️",
+          "label": "Entro no meio na hora",
+          "outcomeWeights": {
+            "jorge": 2,
+            "joao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕊️",
+          "label": "Falo baixo, e a pessoa abaixa a voz também",
+          "outcomeWeights": {
+            "francisco": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "Fico com quem se machucou",
+          "outcomeWeights": {
+            "rita": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📄",
+          "label": "Faço a reclamação hoje, por escrito",
+          "outcomeWeights": {
+            "expedito": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Chamo a turma toda",
+          "outcomeWeights": {
+            "joao": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "Tiro a pessoa dali",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "antonio": 1
+          }
+        }
+      ],
+      "image": "question-b997013772d3b282.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Um dia livre no meio da semana",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💌",
+          "label": "Visito quem eu não vejo faz tempo",
+          "outcomeWeights": {
+            "antonio": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "Mato, pé no chão, passarinho",
+          "outcomeWeights": {
+            "francisco": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪡",
+          "label": "Termino aquela coisa que ninguém mais acreditava",
+          "outcomeWeights": {
+            "rita": 2,
+            "expedito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✅",
+          "label": "Livre? Resolvi onze pendências",
+          "outcomeWeights": {
+            "expedito": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "Cozinho pra dez",
+          "outcomeWeights": {
+            "joao": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☁️",
+          "label": "Procurei os óculos até as três. Tavam na cabeça",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "joao": 1
+          }
+        }
+      ],
+      "image": "question-edf6bfe1cef0e5dd.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O que tem na sua carteira ou bolsa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📷",
+          "label": "Foto da família e um bilhete antigo",
+          "outcomeWeights": {
+            "antonio": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔪",
+          "label": "Canivete, lanterna, documento plastificado",
+          "outcomeWeights": {
+            "jorge": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍞",
+          "label": "Quase nada. Um pão",
+          "outcomeWeights": {
+            "francisco": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎟️",
+          "label": "Convite pra festa dos outros",
+          "outcomeWeights": {
+            "joao": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗺️",
+          "label": "Dinheiro do pedágio, trocado",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "expedito": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕳️",
+          "label": "Não sei. Perdi",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "joao": 1
+          }
+        }
+      ],
+      "image": "question-2600e35de32fb562.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Qual frase você mais fala?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👫",
+          "label": "“Vocês dois precisam se conhecer”",
+          "outcomeWeights": {
+            "antonio": 2,
+            "joao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✊",
+          "label": "“Deixa comigo”",
+          "outcomeWeights": {
+            "jorge": 2,
+            "expedito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏳",
+          "label": "“Ainda dá”",
+          "outcomeWeights": {
+            "rita": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "“É pra hoje”",
+          "outcomeWeights": {
+            "expedito": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎊",
+          "label": "“Entra, entra, tem lugar”",
+          "outcomeWeights": {
+            "joao": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤔",
+          "label": "“Eu juro que deixei aqui”",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "francisco": 1
+          }
+        }
+      ],
+      "image": "question-ac1d5202bd84fdb2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Te deram muito dinheiro de repente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏰",
+          "label": "Compro a casa da minha mãe",
+          "outcomeWeights": {
+            "jorge": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕊️",
+          "label": "Dou quase tudo",
+          "outcomeWeights": {
+            "francisco": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏥",
+          "label": "Ajudo quem tá doente na família",
+          "outcomeWeights": {
+            "rita": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎆",
+          "label": "Uma festa na rua inteira",
+          "outcomeWeights": {
+            "joao": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚐",
+          "label": "Uma van. Cabe todo mundo",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "joao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐷",
+          "label": "Guardei tão bem que não acho",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "expedito": 1
+          }
+        }
+      ],
+      "image": "question-59f12660e1594bbe.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Como você lida com um problema sem solução?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Peço ajuda pra pessoa certa",
+          "outcomeWeights": {
+            "antonio": 2,
+            "expedito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐉",
+          "label": "Encaro de frente",
+          "outcomeWeights": {
+            "jorge": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍃",
+          "label": "Aceito, e ele fica menor",
+          "outcomeWeights": {
+            "francisco": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌧️",
+          "label": "Insisto. Anos, se precisar",
+          "outcomeWeights": {
+            "rita": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📆",
+          "label": "Quebro em partes e começo já",
+          "outcomeWeights": {
+            "expedito": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧗",
+          "label": "Carrego nas costas até passar",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "rita": 1
+          }
+        }
+      ],
+      "image": "question-541ed1f754f36d63.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que parte da festa junina é a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💌",
+          "label": "O correio elegante",
+          "outcomeWeights": {
+            "antonio": 2,
+            "joao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐴",
+          "label": "O burrinho, coitado, tô dando água pra ele",
+          "outcomeWeights": {
+            "francisco": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍎",
+          "label": "A maçã do amor, que eu fiz uma por uma",
+          "outcomeWeights": {
+            "rita": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "O caixa, que tava uma bagunça",
+          "outcomeWeights": {
+            "expedito": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💃",
+          "label": "A quadrilha inteira",
+          "outcomeWeights": {
+            "joao": 2,
+            "antonio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐟",
+          "label": "A pescaria. Pesquei a mim mesmo",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "francisco": 1
+          }
+        }
+      ],
+      "image": "question-1bee2556a34d80f3.webp"
+    },
+    {
+      "id": "q10",
+      "title": "No fim do dia, o que te deixa em paz?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💞",
+          "label": "Saber que juntei alguém",
+          "outcomeWeights": {
+            "antonio": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛡️",
+          "label": "Que ninguém dos meus se machucou",
+          "outcomeWeights": {
+            "jorge": 2,
+            "cristovao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "Uma janela aberta",
+          "outcomeWeights": {
+            "francisco": 2,
+            "longuinho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☑️",
+          "label": "Lista zerada",
+          "outcomeWeights": {
+            "expedito": 2,
+            "rita": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏠",
+          "label": "Todo mundo entregue em casa",
+          "outcomeWeights": {
+            "cristovao": 2,
+            "jorge": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔎",
+          "label": "Achei!",
+          "outcomeWeights": {
+            "longuinho": 2,
+            "expedito": 1
+          }
+        }
+      ],
+      "image": "question-d842fa9d6e5cea3e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "antonio",
+      "title": "Santo Antônio, o casamenteiro",
+      "description": "Nasceu em Lisboa, morreu perto de Pádua e as duas cidades brigam por ele até hoje. Sua festa é 13 de junho, com pãozinho bento e fila de gente querendo casar.\n\nVocê também junta pessoas. Apresentou uns três casais, sabe quem combina com quem e fica feliz de verdade no casamento dos outros. O povo também chama o santo pra achar coisa perdida, e adivinha pra quem ligam quando somem as chaves.\n\nSó não deixa ninguém te botar de cabeça pra baixo num copo d’água.",
+      "image": "outcome-d232e806a0a245d4.webp"
+    },
+    {
+      "key": "jorge",
+      "title": "São Jorge, o guerreiro",
+      "description": "O cavaleiro que enfrentou o dragão tem festa em 23 de abril, feriado no Rio de Janeiro, com alvorada e fogos às cinco da manhã.\n\nVocê não foge. Compra a briga justa, protege quem é menor e acorda com aquela cara de quem tem um dragão marcado pras nove. As pessoas se sentem seguras do seu lado e às vezes esquecem que você também cansa.\n\nDesce do cavalo um pouquinho. O dragão espera.",
+      "image": "outcome-3f28ff5f2119ec09.webp"
+    },
+    {
+      "key": "francisco",
+      "title": "São Francisco de Assis, amigo dos bichos",
+      "description": "Filho de comerciante rico, largou tudo, viveu com pouco e, conta a tradição, falou com passarinho e amansou um lobo. A festa é 4 de outubro, dia em que muita igreja abençoa cachorro.\n\nVocê divide a comida com o gato da rua, anda descalço e fica sem graça com presente caro. Precisa de pouco e repara em muito.\n\nTem gente que acha ingenuidade. O lobo também achou, no começo.",
+      "image": "outcome-a3e7119d13ed1da6.webp"
+    },
+    {
+      "key": "rita",
+      "title": "Santa Rita de Cássia, a das causas impossíveis",
+      "description": "Foi casada, ficou viúva e entrou no convento depois de ouvir não. A tradição conta de uma rosa que floresceu no inverno. A festa é 22 de maio, e as igrejas se enchem de rosas.\n\nVocê aguenta. Quando todo mundo desistiu da pessoa, do projeto ou da planta, você ainda tava lá, regando. E às vezes floresce mesmo.\n\nEscolhe bem onde pôr essa paciência toda. Ela é um tesouro, e tem gente que gasta.",
+      "image": "outcome-f8170bf16e2bcf38.webp"
+    },
+    {
+      "key": "expedito",
+      "title": "Santo Expedito, o das causas urgentes",
+      "description": "Na imagem ele pisa num corvo que grita “cras”, amanhã em latim, e segura uma cruz escrita “hodie”, hoje. A festa é 19 de abril.\n\nÉ você todinho. Pra ontem é a sua hora favorita, você responde antes da pergunta e não entende gente que deixa pra segunda. Quando o prazo aperta, é o seu nome que gritam.\n\nO corvo do “amanhã” às vezes tem razão. Dorme.",
+      "image": "outcome-7d707edfc0275a1a.webp"
+    },
+    {
+      "key": "joao",
+      "title": "São João, o da festa",
+      "description": "Dia 24 de junho, fogueira, milho, bandeirinha e o Nordeste inteiro acordado. É das maiores festas do país.\n\nVocê faz a casa encher. Chama, cozinha, põe música, ensina o passo pra quem tem vergonha e só senta quando o último vai embora. Quem cresceu perto de você tem lembrança boa com cheiro de comida.\n\nDeixa os outros carregarem lenha também. É gostoso e ninguém pega fogo.",
+      "image": "outcome-414c38ce2ee7b93f.webp"
+    },
+    {
+      "key": "cristovao",
+      "title": "São Cristóvão, o da estrada",
+      "description": "Conta a lenda que ele atravessava as pessoas nas costas num rio bravo, e uma noite a criança que ele carregou pesava como o mundo. Virou o protetor dos motoristas, com festa em 25 de julho e buzinaço.\n\nVocê é a carona. Leva, busca, espera com o pisca ligado e pergunta se chegou bem. Carrega mais peso dos outros do que conta por aí.\n\nBota no colo de alguém um pouco do que é seu. Cristóvão também cansou.",
+      "image": "outcome-c6ad2af79016f6b0.webp"
+    },
+    {
+      "key": "longuinho",
+      "title": "São Longuinho, o dos três pulinhos",
+      "description": "“São Longuinho, São Longuinho, se eu achar eu dou três pulinhos.” E a chave aparece, dentro do bolso que você já tinha olhado duas vezes. A tradição liga o nome ao soldado da lança, com festa em 15 de março.\n\nVocê perde tudo e acha tudo. Vive no mundo da lua, tropeça, ri, e de algum jeito termina o dia com os documentos na mão. Com você até problema fica leve.\n\nPaga os pulinhos. Você tá devendo uns quarenta.",
+      "image": "outcome-90ac428ad3ea8e07.webp"
+    }
+  ],
+  "art": {
+    "cover": "gold 🕊️ | QUAL SANTO / COMBINA / COM VOCÊ? | 🕯️ 🌹 ✨ | FAZ O TESTE",
+    "q1": "yellow 🔑 🔎 😫",
+    "q2": "hot 🙏 📞 ❤️",
+    "q3": "red 😠 ⚖️ ✋",
+    "q4": "green 🌤️ 🗓️ 😌",
+    "q5": "gold 👛 ❓ ✨",
+    "q6": "blue 💬 🗣️ ❗",
+    "q7": "purple 💰 😮 🎁",
+    "q8": "indigo 🧩 😣 💭",
+    "q9": "orange 🔥 🌽 🎶",
+    "q10": "teal 🌙 🕯️ 😌",
+    "antonio": "pink 💍 🥖 📖",
+    "jorge": "red horse ⚔️ 🐉",
+    "francisco": "green blue-jay 🐺 🌿",
+    "rita": "hot roses 🙏 ✨",
+    "expedito": "blue raven ⏰ ⚡",
+    "joao": "orange 🔥 🌽 🎈",
+    "cristovao": "cyan 🚗 🛣️ 🌊",
+    "longuinho": "yellow 🔎 🔑 👟"
+  },
+  "cover": "cover-s9e1af35c7605c84c.webp"
+}

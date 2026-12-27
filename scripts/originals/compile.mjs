@@ -4,12 +4,15 @@
 //   title: desc: tags: context: learn: score:   one line each, and "//" starts a paragraph
 //   notice: and works:                          the credits: title ~ author ~ address || title ~ author ~ address
 //   cover: red bull | VOCÊ É / CORNO? | 💔 ❓   the art of the cover, and `scene:` the id of the GIF that goes on it
-//   R key | title {cyan seal} | text            a result, with the art of its medal. In a SCALE they are the steps, from the lowest
+//   R key {cyan seal} | title | text            a result, with the art of its medal. In a SCALE they are the steps, from the lowest
 //   Q question {indigo 📱 "00:00" | 👵 ⚽ 😴}     the art of the question, and a sticker for each answer in the order below
 //   > answer @ a b                              PERSONALITY: two points for a, one for b
 //   > answer @ 3                                SCALE: most of the points for step 3, and the rest for its neighbours
 //   * right answer   - wrong answer             TRIVIA: the order is drawn here, and numbers go from the smallest
-//   - side                                      DUEL
+//   - side                                      DUEL, and "Q question {red 🐔 | blue 🐟}" has the art of each side
+//
+// To dress a quiz that exists, "=== the-slug | ART" and only the art: `cover:`, `scene:`, "R key | {art}", and "Q {art | stickers}"
+// for each of its questions, in the order of the file ("Q -" leaves one as it is). No word of the quiz changes.
 //
 // {g:ID} in the place of an art is a GIF of the owner's channel on GIPHY. How to write an art is in stickers/layout.mjs. What the
 // text does not say (the names of the pictures, an art placed by hand) stays as it is in the file.
@@ -26,8 +29,14 @@ const paragraphs = (text) => text.trim().split(/\s*\/\/\s*/).join("\n\n");
 /** What is between braces at the end: the art, or a GIF, and the stickers of the answers. */
 function tail(text) {
   const [, words, inside] = text.match(/^(.*?)\s*(?:\{([^{}]*)\})?$/);
-  const [art = "", stickers = ""] = (inside ?? "").split("|").map((part) => part.trim());
-  return { words, ...(art.startsWith("g:") ? { gif: art.slice(2) } : art && { art }), stickers: stickers.split(/\s+/).filter(Boolean) };
+  const sides = (inside ?? "").split("|").map((part) => part.trim());
+  const [art, stickers = ""] = sides;
+  return { words, ...(art.startsWith("g:") ? { gif: art.slice(2) } : art && { art }), stickers: stickers.split(/\s+/).filter(Boolean), sides };
+}
+
+/** In a duel each side has a picture, and the question has none. */
+function wearSides(art, id, sides) {
+  if (sides.length === 2) sides.forEach((side, i) => side && (art[`${id}-a${i + 1}`] = side));
 }
 
 function* quizzesOf(path) {
@@ -46,8 +55,8 @@ function* quizzesOf(path) {
       const [, name, text] = line.match(FIELDS);
       quiz[name] = text;
     } else if (line.startsWith("R ")) {
-      const [, key, title, text] = line.slice(2).match(/^([a-z0-9-]+)\s*\|\s*((?:\{[^{}]*\}|[^|])*?)\s*\|\s*(.*)$/) ?? stop("a result has key | title | text");
-      quiz.results.push({ key, ...tail(title), text });
+      const [, key, art = "", title, text = ""] = line.slice(2).match(quiz.kind === "ART" ? /^([a-z0-9-]+)\s*()\|\s*(.*)$/ : /^([a-z0-9-]+)\s*(\{[^{}]*\})?\s*\|\s*((?:\{[^{}]*\}|[^|])*?)\s*\|\s*(.*)$/) ?? stop("a result has key | title | text");
+      quiz.results.push({ key, ...tail(`${title} ${art}`.trim()), text });
     } else if (line.startsWith("Q ")) quiz.questions.push({ ...tail(line.slice(2)), answers: [] });
     else if (/^[>*-] /.test(line)) quiz.questions.at(-1).answers.push({ mark: line[0], text: line.slice(2).trim() });
     else stop("what is this");
@@ -84,25 +93,28 @@ function shuffler(slug) {
   };
 }
 
-function build(quiz) {
+function build(quiz, wrong) {
   const type = quiz.kind === "SCALE" ? "PERSONALITY" : quiz.kind;
   const shuffle = shuffler(quiz.slug);
   const art = { ...(quiz.cover && { cover: quiz.cover }), ...(quiz.scene && { scene: quiz.scene }) };
-  const questions = quiz.questions.map(({ words, gif, art: drawn, stickers, answers }, i) => {
+  const questions = quiz.questions.map(({ words, gif, art: drawn, stickers, sides, answers }, i) => {
     const id = `q${i + 1}`;
-    if (stickers.length && stickers.length !== answers.length) throw new Error(`${quiz.slug} ${id}: ${stickers.length} stickers for ${answers.length} answers`);
-    if (type === "TRIVIA" && answers.filter(({ mark }) => mark === "*").length !== 1) throw new Error(`${quiz.slug} ${id}: it has one right answer`);
+    if (type === "DUEL") {
+      wearSides(art, id, sides);
+      return { id, text: words, options: answers.map(({ text }, j) => ({ id: `a${j + 1}`, text })) };
+    }
+    if (stickers.length && stickers.length !== answers.length) wrong.push(`${id}: ${stickers.length} stickers for ${answers.length} answers`);
+    if (type === "TRIVIA" && answers.filter(({ mark }) => mark === "*").length !== 1) wrong.push(`${id}: it has one right answer`);
     if (drawn) art[id] = drawn;
     const withStickers = answers.map((answer, j) => ({ ...answer, ...(stickers[j] && stickers[j] !== "-" && { sticker: stickers[j] }) }));
     const rows = (type === "TRIVIA" ? shuffle(withStickers) : withStickers).map(({ mark, text, sticker }, j) => {
       const own = { id: `a${j + 1}`, ...(sticker && { sticker }) };
-      if (type === "DUEL") return { ...own, text };
       if (type === "TRIVIA") return { ...own, label: text, isCorrect: mark === "*" };
-      const [, label, spec] = text.match(/^(.*)@([^@]*)$/) ?? [];
-      if (!label) throw new Error(`${quiz.slug} ${id}: "${text}" does not say where its points go`);
+      const [, label = text, spec = ""] = text.match(/^(.*)@([^@]*)$/) ?? [];
+      if (!spec) wrong.push(`${id}: "${text}" does not say where its points go`);
       return { ...own, label: label.trim(), outcomeWeights: weightsOf(quiz, spec.trim()) };
     });
-    return type === "DUEL" ? { id, text: words, ...(gif && { gif }), options: rows } : { id, title: words, ...(gif && { gif }), answers: rows };
+    return { id, title: words, ...(gif && { gif }), answers: rows };
   });
   const outcomes = quiz.results.map(({ key, words, gif, art: drawn, text }) => {
     if (drawn) art[key] = drawn;
@@ -128,15 +140,51 @@ function withPicturesOf(old, quiz) {
     const had = picturesOf(part, id);
     for (const one of quiz[part] ?? []) if (had.get(one[id]) && !one.gif) one.image = had.get(one[id]);
   }
+  for (const { id, options = [] } of quiz.questions) for (const side of options) side.image = old.questions?.find((one) => one.id === id)?.options?.find((one) => one.id === side.id)?.image;
   return { ...quiz, ...(old.cover && { cover: old.cover }), art: { ...old.art, ...quiz.art } };
+}
+
+/** The same quiz with other clothes. */
+function dressed(old, { cover, scene, results, questions }, wrong) {
+  const art = { ...old.art, ...(cover && { cover }), ...(scene && { scene }) };
+  const wear = (one, id, { gif, art: drawn }) => {
+    if (drawn) art[id] = drawn;
+    if (drawn) delete one.gif;
+    if (gif) Object.assign(one, { gif, image: undefined });
+  };
+  for (const result of results) {
+    const outcome = old.outcomes.find(({ key }) => key === result.key);
+    if (outcome) wear(outcome, result.key, result);
+    else wrong.push(`it has no result ${result.key}`);
+  }
+  if (questions.length && questions.length !== old.questions.length) return wrong.push(`art for ${questions.length} of ${old.questions.length} questions`);
+  for (const [i, { stickers, sides, ...question }] of questions.entries()) {
+    const { id, answers, ...own } = old.questions[i];
+    if (old.type === "DUEL") {
+      wearSides(art, id, sides);
+      continue;
+    }
+    if (stickers.length && stickers.length !== answers.length) wrong.push(`${id}: ${stickers.length} stickers for ${answers.length} answers`);
+    wear(own, id, question);
+    old.questions[i] = { id, ...own, answers: answers.map(({ sticker, ...answer }, j) => ({ ...answer, ...(!stickers.length ? sticker && { sticker } : stickers[j] !== "-" && { sticker: stickers[j] }) })) };
+  }
+  return { ...old, art };
 }
 
 for (const path of process.argv.slice(2)) {
   for (const written of quizzesOf(path)) {
+    const wrong = [];
     const file = join(ROOT, "scripts/originals/quizzes", `${written.slug}.json`);
-    const quiz = existsSync(file) ? withPicturesOf(JSON.parse(readFileSync(file, "utf8")), build(written)) : build(written);
+    const old = existsSync(file) && JSON.parse(readFileSync(file, "utf8"));
+    const quiz = written.kind === "ART" ? dressed(old, written, wrong) : old ? withPicturesOf(old, build(written, wrong)) : build(written, wrong);
+    if (wrong.length) {
+      console.error(wrong.map((why) => `${written.slug} ${why}`).join("\n"));
+      process.exitCode = 1;
+      continue;
+    }
     writeFileSync(file, `${JSON.stringify(quiz, null, 2)}\n`);
-    const drawn = Object.keys(quiz.art).filter((id) => /^q\d+$/.test(id)).length + quiz.questions.filter(({ gif }) => gif).length;
-    console.log(`${quiz.slug}: ${quiz.questions.length} questions (${drawn} with a picture), ${quiz.outcomes?.length ?? 0} results`);
+    const { questions = [], outcomes = [] } = quiz;
+    const drawn = questions.filter(({ id, gif, image }) => gif || image || quiz.art[id] || quiz.art[`${id}-a1`]).length;
+    console.log(`${quiz.slug}: ${questions.length} questions (${drawn} with a picture), ${outcomes.length} results`);
   }
 }

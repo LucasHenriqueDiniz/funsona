@@ -1,0 +1,493 @@
+{
+  "slug": "teste-dos-temperamentos",
+  "type": "PERSONALITY",
+  "title": "Teste dos 4 temperamentos: qual é o seu?",
+  "description": "Sanguíneo, colérico, melancólico ou fleumático? Dez perguntas do dia a dia pra achar o seu temperamento, com a história por trás da ideia.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "História"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A ideia tem mais de dois mil anos. Os gregos achavam que quatro líquidos do corpo mandavam no humor: sangue, bile amarela, bile negra e fleuma. O médico Galeno, em Roma, ligou cada líquido a um jeito de ser, e a palavra “temperamento” vem daí.\n\nA medicina largou os líquidos faz tempo. O apelido ficou, porque todo mundo conhece um colérico no trânsito.",
+    "what_youll_learn": "Qual dos quatro temperamentos aparece mais em você, qual vem logo atrás, no que ele te ajuda e com quem ele briga. No resultado tem também o que cada um precisa ouvir de vez em quando.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um temperamento e 1 pro que costuma andar junto com ele. O comum é ter um principal e outro no segundo lugar. É uma curiosidade antiga, sem valor de diagnóstico, e serve pra rir de você e da sua família."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O trânsito parou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎶",
+          "label": "Aumento o som e canto pro carro do lado",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Já achei outro caminho, e ele tem contramão",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💭",
+          "label": "Fico pensando se tivesse saído dez minutos antes",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "Parou, parou. Uma hora anda",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-91a362d232b8c135.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Vão te apresentar pra um grupo novo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤩",
+          "label": "Que bom, gente nova!",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "Aperto a mão de todos e descubro quem decide",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "Ensaio o meu nome no elevador",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Cumprimento e deixo eles conversarem",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-8cd51629c79b81a4.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Seu quarto agora",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌪️",
+          "label": "Um caos feliz",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎯",
+          "label": "Só tem o que eu uso",
+          "outcomeWeights": {
+            "colerico": 2,
+            "melancolico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📐",
+          "label": "Tudo no lugar, por cor",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Confortável. Arrumado é outra palavra",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "sanguineo": 1
+          }
+        }
+      ],
+      "image": "question-839c38266fe92611.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Alguém discordou de você na frente dos outros",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😂",
+          "label": "Faço piada e mudo de assunto",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥊",
+          "label": "Ótimo, vamos discutir. Agora",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📝",
+          "label": "Calo, e em casa escrevo a resposta perfeita",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Pode ser que ele tenha razão",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-64bc4beb2f57818e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Projeto novo, prazo de um mês",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "Primeiro dia: animação total. Vigésimo: que projeto?",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗓️",
+          "label": "Entrego em quinze e cobro os outros",
+          "outcomeWeights": {
+            "colerico": 2,
+            "melancolico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔍",
+          "label": "Entrego no último minuto, porque ainda não tava bom",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐢",
+          "label": "Um pouquinho por dia, sem susto",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "colerico": 1
+          }
+        }
+      ],
+      "image": "question-00063e3b42f957e2.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Como você fica com fome?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Falo mais ainda",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌋",
+          "label": "Perigoso",
+          "outcomeWeights": {
+            "colerico": 2,
+            "melancolico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎻",
+          "label": "Triste, e só entendo o motivo depois de comer",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥱",
+          "label": "Percebo lá pelas quatro da tarde",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-19ce5ff44a1218dc.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um amigo sumiu faz duas semanas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "Mando um meme como se nada tivesse acontecido",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Ligo e pergunto na lata",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥺",
+          "label": "Fiz alguma coisa? O que eu fiz?",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Quando ele voltar eu tô aqui",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-77642b01aa935dd0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual dessas te descreve numa sexta à noite?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕺",
+          "label": "Já tô no segundo rolê",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📋",
+          "label": "Resolvendo o que ficou da semana, com gosto",
+          "outcomeWeights": {
+            "colerico": 2,
+            "melancolico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎞️",
+          "label": "Um filme que eu sei que vai me fazer chorar",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧸",
+          "label": "Sofá, desde as sete",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "sanguineo": 1
+          }
+        }
+      ],
+      "image": "question-cef939c03b8b1cee.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que mais te cansa nos outros?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😐",
+          "label": "Gente sem graça",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐌",
+          "label": "Gente lenta",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "Gente rasa",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "Gente apressada",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-3244db269a10e8ec.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Sua mãe te descreve como…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐿️",
+          "label": "“Não para quieto desde que nasceu”",
+          "outcomeWeights": {
+            "sanguineo": 2,
+            "colerico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧨",
+          "label": "“Puxou ao avô, um gênio daqueles”",
+          "outcomeWeights": {
+            "colerico": 2,
+            "sanguineo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎻",
+          "label": "“Sente muito, coitadinho”",
+          "outcomeWeights": {
+            "melancolico": 2,
+            "fleumatico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐑",
+          "label": "“Nunca me deu trabalho”",
+          "outcomeWeights": {
+            "fleumatico": 2,
+            "melancolico": 1
+          }
+        }
+      ],
+      "image": "question-2cd5ada438dceda4.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sanguineo",
+      "title": "Sanguíneo: a sala muda quando você entra",
+      "description": "Você começou a contar uma história, lembrou de outra no meio, e a primeira ficou sem fim. Ninguém reclamou.\n\nÉ o temperamento do ar: leve, falante, curioso, amigo de todo mundo em dez minutos. O problema mora no dia seguinte, quando aquela promessa animada precisa virar trabalho. Você começa sete coisas e termina duas, e as duas ficam ótimas.\n\nO que você precisa ouvir: escolhe uma. As outras te esperam.",
+      "image": "outcome-f6956be19c604340.webp"
+    },
+    {
+      "key": "colerico",
+      "title": "Colérico: resolve primeiro, respira depois",
+      "description": "Tem uma fila e ela não anda. Você já descobriu por quê, já falou com o gerente e já tem uma sugestão.\n\nÉ o temperamento do fogo. Você decide, puxa os outros, aguenta pressão e não guarda rancor, porque explodiu na hora e passou. Pra você passou. Quem tava do lado ainda tá com o ouvido apitando.\n\nO que você precisa ouvir: ninguém tá devagar pra te irritar. E pede desculpa pro rapaz da padaria.",
+      "image": "outcome-fbbf6303322f8318.webp"
+    },
+    {
+      "key": "melancolico",
+      "title": "Melancólico: sente tudo com legenda",
+      "description": "Te mandaram um “ok” com ponto final e você passou a tarde nele.\n\nÉ o temperamento da terra: profundo, caprichoso, leal até o osso. Você enxerga o detalhe que estraga e o detalhe que salva, e por isso o que você faz sai tão bem feito e tão atrasado. Lembra de data, de cheiro e de coisa que falaram em 2014.\n\nO que você precisa ouvir: tá bom assim, pode entregar. O ponto final era só um ponto final.",
+      "image": "outcome-9509065fb218533e.webp"
+    },
+    {
+      "key": "fleumatico",
+      "title": "Fleumático: o mundo acaba e você termina o chá",
+      "description": "O alarme de incêndio tocou e você foi ver se tinha alguém precisando de ajuda pra descer. Andando.\n\nÉ o temperamento da água: calmo, paciente, justo, engraçado quando ninguém espera. Todo mundo briga com todo mundo e continua falando com você. O preço é que às vezes você concorda só pra não discutir, e a sua vontade fica num canto, de casaco, esperando ser chamada.\n\nO que você precisa ouvir: fala. O grupo quer saber o que você quer.",
+      "image": "outcome-1f0eea706bf477f5.webp"
+    }
+  ],
+  "art": {
+    "cover": "red zebu*1.4 | QUAL É O SEU / TEMPERAMENTO? | 🔥 🌧️ 😂 | SÃO SÓ 4",
+    "q1": "red 🚗 🚦 😡",
+    "q2": "yellow 👋 👥 😬",
+    "q3": "purple 🛏️ 🧦 👀",
+    "q4": "hot 🗣️ 💢 👀",
+    "q5": "blue 📅 💼 💡",
+    "q6": "orange 🍽️ 😫 ⏰",
+    "q7": "teal 📱 😶 ❓",
+    "q8": "grape 🌃 🎊 🛋️",
+    "q9": "lime 😮‍💨 👥 🔋",
+    "q10": "pink 👩 💬 ❤️",
+    "sanguineo": "yellow llama-laughing 🎉 💬",
+    "colerico": "red bull 🔥 ⚡",
+    "melancolico": "indigo elephant 🌧️ 📖",
+    "fleumatico": "teal capybara 🍵 😌"
+  },
+  "cover": "cover-s4b0bfe5894decdaa.webp"
+}

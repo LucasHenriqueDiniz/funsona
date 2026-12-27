@@ -7,16 +7,15 @@
 //   <slug>.wide.png    the cards of the lists, 1280 x 880 and 960 x 1280, with the title written on them. Only the drawn covers of
 //   <slug>.tall.png    stickers/ have these three, and the page knows it by the "s" in the name of the cover
 //   <slug>.<id>.png    what belongs to a result (its key), a question or an item of a tier list (its id). A result is a square of
-//                      640 or more that the page cuts round, a question is 1024 x 576 and an item is a square of 240
+//                      640 or more that the page cuts round, a question is 1024 x 576 and an item is a square of 240. The two
+//                      sides of a duel are q1-a1 and q1-a2, 1024 x 768
 //
 // The emoji beside an answer (its `sticker`) becomes a sticker with a white edge, one file for all the quizzes.
 //
-// It writes the webp copies in the folder, the name of each in quizzes/<slug>.json and the colour of the cover in
-// cover-hues.json: the strongest of the picture, or the `hue` of covers.json. The colour of a drawn cover that no quiz has any more
-// goes away. With --upload it adds the files to R2. A name comes
-// from what is in the file, so another picture has another name and nothing on R2 is replaced. Where a cover is from, and its
-// licence, is in covers.json, or in stickers/photos.json for a drawn one. What needs a credit on the page is in the `credits` of the
-// quiz.
+// It writes the webp copies in the folder, the name of each in quizzes/<slug>.json and the colour of the cover, the strongest of the
+// picture, in cover-hues.json, where the colour of a drawn cover that no quiz has any more goes away. With --upload it adds the
+// files to R2. A name comes from what is in the file, so another picture has another name and nothing on R2 is replaced. Where a
+// photo is from, and its licence, is in stickers/photos.json. What needs a credit on the page is in the `credits` of the quiz.
 //
 // Needs cwebp and ImageMagick (brew install webp imagemagick).
 //   node scripts/originals/pictures.mjs <folder> [--upload]
@@ -47,9 +46,9 @@ const COPIES = {
   outcomes: [["", 640, 78], [".m640", 640, 78], [".m240", 240, 74]],
   questions: [["", 576, 72]],
   items: [["", 240, 80]],
+  sides: [["", 768, 70]],
 };
 
-const sources = JSON.parse(await readFile(join(ROOT, "scripts/originals/covers.json"), "utf8"));
 const hues = JSON.parse(await readFile(HUES, "utf8"));
 const files = [];
 
@@ -93,27 +92,28 @@ for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-
   const quiz = JSON.parse(await readFile(path, "utf8"));
 
   if (names.includes(`${slug}.png`)) {
-    if (!sources[slug] && !quiz.art?.cover) throw new Error(`${slug} has no line in covers.json: a cover needs its source and licence`);
     const picture = join(folder, `${slug}.png`);
     const extra = EXTRA.filter((kind) => names.includes(`${slug}.${kind}.png`));
     const pathOf = (kind) => join(folder, `${slug}.${kind}.png`);
     const id = `${extra.includes("wide") ? "s" : ""}${await idOf(picture, ...extra.map(pathOf))}`;
     await copies("cover", `cover-${id}`, picture);
     for (const kind of extra) await copies(kind, `cover-${id}`, pathOf(kind));
-    hues[id] = sources[slug]?.hue ?? (await hueOf(picture));
+    hues[id] = await hueOf(picture);
     quiz.cover = `cover-${id}.webp`;
   }
 
   const own = names.map((name) => name.match(new RegExp(`^${slug}\\.([a-z0-9-]+)\\.png$`))?.[1]).filter((id) => id && !EXTRA.includes(id));
   await each(own, async (id) => {
-    const kind = ["outcomes", "questions", "items"].find((part) => quiz[part]?.some((entry) => (entry.key ?? entry.id) === id));
+    const [, asked, chosen] = id.match(/^(q\d+)-(a\d)$/) ?? [];
+    const side = quiz.questions?.find((one) => one.id === asked)?.options?.find((one) => one.id === chosen);
+    const kind = side ? "sides" : ["outcomes", "questions", "items"].find((part) => quiz[part]?.some((entry) => (entry.key ?? entry.id) === id));
     if (!kind) throw new Error(`${slug} has no result, question or item named ${id}`);
     const picture = join(folder, `${slug}.${id}.png`);
     const name = `${kind.slice(0, -1)}-${await idOf(picture)}`;
     await copies(kind, name, picture);
-    quiz[kind].find((entry) => (entry.key ?? entry.id) === id).image = `${name}.webp`;
+    (side ?? quiz[kind].find((entry) => (entry.key ?? entry.id) === id)).image = `${name}.webp`;
   });
-  await each((quiz.questions ?? []).flatMap(({ answers = [], options = [] }) => [...answers, ...options].flatMap(({ sticker: emoji }) => emoji ?? [])), sticker);
+  await each((quiz.questions ?? []).flatMap(({ answers = [] }) => answers.flatMap(({ sticker: emoji }) => emoji ?? [])), sticker);
   await writeFile(path, `${JSON.stringify(quiz, null, 2)}\n`);
   console.log(`${slug}: ${quiz.cover ?? "no cover"}, and ${own.length} pictures inside`);
 }

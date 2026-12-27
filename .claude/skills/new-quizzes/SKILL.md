@@ -28,8 +28,8 @@ context: what this is, 120 letters or more // the second paragraph
 learn: what the person finds out, 120 or more
 score: how the points work, 120 or more
 cover: red bull | VOCÊ É / CORNO? | 💔 ❓ 💔 | FAZ O TESTE
-R p0 | 0,5% corno {cyan seal} | The text of the result. // Another paragraph.
-R p100 | 100% corno {red bull} | …
+R p0 {cyan seal} | 0,5% corno | The text of the result. // Another paragraph.
+R p100 {red bull} | 100% corno | …
 Q Chegou mensagem pro seu amor à meia-noite. De quem era? {indigo 📱 "00:00" 🔔 | 👵 ⚽ 😴 📢 📵}
 > Da mãe, perguntando se chegou bem @ 1
 > Do grupo do futebol, ou das meninas @ 2
@@ -40,9 +40,10 @@ Q Chegou mensagem pro seu amor à meia-noite. De quem era? {indigo 📱 "00:00" 
 | `SCALE` | `> answer @ 3`: the step of the scale, 1 is the first `R` |
 | `PERSONALITY` | `> answer @ a b`: two points for the result `a`, one for `b` |
 | `TRIVIA` | `* the right one`, `- the others`. The script draws the order |
-| `DUEL` | `- side`, two to a question, 32 letters at most. No results |
+| `DUEL` | `- side`, two to a question, 32 letters at most. No results. The art is one for each side: `Q O que é pior? {red 🐔 \| blue 🐟}` |
+| `ART` | dresses a quiz that exists: only `cover:`, `scene:`, `R key \| {art}` and one `Q {art \| stickers}` for each of its questions, in order (`Q -` leaves one as it is) |
 
-Marks after the kind: `private` (sexuality, health: the result is not kept) and `others` (somebody else's work: it never has ads,
+Six answers to a question at most: more do not fit in a phone. Marks after the kind: `private` (sexuality, health: the result is not kept) and `others` (somebody else's work: it never has ads,
 and asks for `notice:`). Tags in Portuguese; the first one decides the category: Humor, Personalidade, Amor, Curiosidades,
 Conhecimentos, Jogos, Filmes, Séries, Música.
 
@@ -60,7 +61,8 @@ One line: **colour, subject, up to four small pieces**. In a question, after `|`
 - **Words**: `"00:00"`, `say"oi, sumida"` in a balloon (`sayl` turns the tail). `*1.3` at the end of anything makes it larger.
 
 The cover is `colour subject | WORDS / OF THE COVER | stickers | BUTTON`: one to three lines of one to three words, the strongest in
-the second. The title of the page is not repeated whole.
+the second. The title of the page is not repeated whole. Take a photo that no other cover has, since the lists show them side by
+side: `grep -ho '"cover": "[a-z+#0-9]* [a-z-]*' scripts/originals/quizzes/*.json | sort -k3` shows the ones in use.
 
 ## What makes people click
 
@@ -71,6 +73,7 @@ the second. The title of the page is not repeated whole.
 - Answers are small scenes somebody lived, with a detail (the pan, the hour, the bus stop), and not adjectives. Results tease and
   then say one kind thing. Spoken Portuguese, short sentences of different sizes.
 - Nothing sexual, no real person's private life, nobody mocked for what they are. The public includes people of 13.
+- No animal in the place of a saint or of a real person.
 - A picture of a trivia question never gives the answer away. Emoji in the answers go in all of them or in none.
 - Check that the theme is not in the core (`scripts/adsense-core/core.csv`) nor in `scripts/originals/quizzes/`.
 
@@ -100,4 +103,4 @@ clickable last, because the home shows the newest first. Record the write in `do
 
 A change in the text or in one picture is the same steps with `update` in the place of `insert`.
 
-New photo: `node scripts/originals/stickers/photo.mjs` says how. Only CC0.
+New photo: `node scripts/originals/stickers/photo.mjs` says how. Only CC0, and one `add` at a time.
