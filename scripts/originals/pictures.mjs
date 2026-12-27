@@ -12,7 +12,8 @@
 // The emoji beside an answer (its `sticker`) becomes a sticker with a white edge, one file for all the quizzes.
 //
 // It writes the webp copies in the folder, the name of each in quizzes/<slug>.json and the colour of the cover in
-// cover-hues.json: the strongest of the picture, or the `hue` of covers.json. With --upload it adds the files to R2. A name comes
+// cover-hues.json: the strongest of the picture, or the `hue` of covers.json. The colour of a drawn cover that no quiz has any more
+// goes away. With --upload it adds the files to R2. A name comes
 // from what is in the file, so another picture has another name and nothing on R2 is replaced. Where a cover is from, and its
 // licence, is in covers.json, or in stickers/photos.json for a drawn one. What needs a credit on the page is in the `credits` of the
 // quiz.
@@ -116,7 +117,10 @@ for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-
   await writeFile(path, `${JSON.stringify(quiz, null, 2)}\n`);
   console.log(`${slug}: ${quiz.cover ?? "no cover"}, and ${own.length} pictures inside`);
 }
-await writeFile(HUES, `${JSON.stringify(Object.fromEntries(Object.entries(hues).sort()), null, 2)}\n`);
+const QUIZZES = join(ROOT, "scripts/originals/quizzes");
+const used = new Set((await Promise.all((await readdir(QUIZZES)).map((name) => readFile(join(QUIZZES, name), "utf8")))).map((text) => JSON.parse(text).cover?.slice(6, -5)));
+const kept = Object.entries(hues).filter(([id]) => !/^s[0-9a-f]{16}$/.test(id) || used.has(id));
+await writeFile(HUES, `${JSON.stringify(Object.fromEntries(kept.sort()), null, 2)}\n`);
 
 if (flags.includes("--upload")) {
   // One wrangler for the whole list, as in scripts/media/make-variants.mjs.
