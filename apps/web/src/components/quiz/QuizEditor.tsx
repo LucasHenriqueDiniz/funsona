@@ -1,361 +1,286 @@
-import { useState, type ComponentProps } from "react";
-import type { QuizType, CreateQuiz } from "@funsona/shared";
-import ImageUpload from "@/components/ui/ImageUpload";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { CreateQuizSchema, typeByTitle, type CreateQuiz, type QuizProblem, type QuizType } from "@funsona/shared";
+import { FormError, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
+import { asType, draftOf, emptyDraft, isWritten, keepQuizDraft, quizToSave, readQuizDrafts, type Draft, type KeptDraft, type SavedQuiz } from "@/lib/editable-quiz";
+import { goToFriends } from "@/lib/friends";
+import { SCENES } from "@/lib/scenes";
+import BasicTab from "./editor/BasicTab";
+import ItemsTab from "./editor/ItemsTab";
+import LookTab from "./editor/LookTab";
+import PicturesTab from "./editor/PicturesTab";
+import QuestionsTab from "./editor/QuestionsTab";
+import Rehearsal from "./editor/Rehearsal";
+import ResultsTab from "./editor/ResultsTab";
+import TypePicker from "./editor/TypePicker";
+import { fieldId } from "./editor/parts";
+import type { QuizPayload } from "./play/quiz-content";
+import "@/styles/editor.css";
 
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
+/** How many missing things the page lists at once. */
+const PROBLEMS_SHOWN = 5;
+/** How long after the last key the draft is kept. */
+const KEEP_MS = 700;
 
-interface Question {
-  id: string;
-  text: string;
-  image_url?: string;
-  options: { id: string; text: string; image_url?: string; is_correct?: boolean; outcome_key?: string }[];
+type Tab = "basic" | "results" | "content" | "look";
+
+interface QuizEditorProps {
+  /** The quiz to edit. Without it, the editor creates one. */
+  quiz?: SavedQuiz;
+  /** Saving takes the quiz out of the listings until an admin reads it again. */
+  leavesListings?: boolean;
+  /** The type of the new quiz, when the address already says it. Without it, the editor asks. */
+  start?: QuizType | null;
+  /** Whether the author may publish with a look of their own, and whether anybody can buy it today. */
+  premium: { has: boolean; onSale: boolean };
+  /** Whether the quizzes for friends are open. An edit does not offer them: such a quiz has another address. */
+  friends?: boolean;
 }
 
-interface Outcome {
-  key: string;
-  title: string;
-  description: string;
-  image_url?: string;
-}
-
-export default function QuizEditor() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [introContext, setIntroContext] = useState("");
-  const [coverUrl, setCoverUrl] = useState("");
-  const [quizType, setQuizType] = useState<QuizType>("TRIVIA");
-  const [questions, setQuestions] = useState<Question[]>([
-    { id: crypto.randomUUID(), text: "", options: [{ id: crypto.randomUUID(), text: "" }, { id: crypto.randomUUID(), text: "" }] },
-  ]);
-  const [outcomes, setOutcomes] = useState<Outcome[]>([]);
-  const [tags, setTags] = useState("");
+export default function QuizEditor({ quiz, leavesListings = false, start = null, premium, friends = false }: QuizEditorProps) {
+  const [opened] = useState(() => (quiz ? draftOf(quiz) : { draft: emptyDraft(start ?? "PERSONALITY"), contentLocked: false }));
+  const { contentLocked } = opened;
+  const [draft, setDraft] = useState<Draft>(opened.draft);
+  const [picking, setPicking] = useState<"first" | "change" | null>(quiz || start ? null : "first");
+  const [uploads, setUploads] = useState(0);
+  const uploading = uploads > 0;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [activeTab, setActiveTab] = useState<"basic" | "questions" | "results">("basic");
+  const [activeTab, setActiveTab] = useState<Tab>("basic");
+  const [testing, setTesting] = useState(false);
+  // The author said that it is not what the title makes it look like.
+  const [keepsType, setKeepsType] = useState(false);
+  // From the first press of "Publicar" on, the page lists what is missing and the list shrinks as it is filled in.
+  const [triedToPublish, setTriedToPublish] = useState(false);
+  const problemsRef = useRef<HTMLDivElement>(null);
 
-  function addQuestion() {
-    setQuestions((prev) => [...prev, { id: crypto.randomUUID(), text: "", options: [{ id: crypto.randomUUID(), text: "" }, { id: crypto.randomUUID(), text: "" }] }]);
+  const change = (part: Partial<Draft> | ((now: Draft) => Partial<Draft>)) => setDraft((now) => ({ ...now, ...(typeof part === "function" ? part(now) : part) }));
+  const onUploading = (busy: boolean) => setUploads((n) => n + (busy ? 1 : -1));
+
+  // ── The drafts in this browser ──
+  const [kept, setKept] = useState<KeptDraft[]>([]);
+  const draftId = useRef(crypto.randomUUID() as string);
+  const [keeping, setKeeping] = useState<"no" | "yes">("no");
+  const published = useRef(false);
+  useEffect(() => {
+    if (quiz) return;
+    const drafts = readQuizDrafts();
+    // A page that was loaded again goes on from where it was.
+    const last = drafts.find(({ draft }) => draft.type === start);
+    if (last) {
+      draftId.current = last.id;
+      setDraft(last.draft);
+    } else setKept(drafts);
+  }, [quiz, start]);
+  useEffect(() => {
+    if (quiz || picking === "first" || !isWritten(draft)) return;
+    const timer = setTimeout(() => {
+      if (!published.current && keepQuizDraft(draftId.current, draft)) setKeeping("yes");
+    }, KEEP_MS);
+    return () => clearTimeout(timer);
+  }, [draft, quiz, picking]);
+
+  function write(next: Draft) {
+    setDraft(next);
+    if (!quiz) window.history.replaceState(null, "", `?tipo=${next.type.toLowerCase()}`);
+  }
+  function open(next: Draft, id: string = draftId.current) {
+    draftId.current = id;
+    write(next);
+    setPicking(null);
+    setActiveTab("basic");
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function updateQuestion(index: number, text: string) {
-    setQuestions((prev) => prev.map((q, i) => (i === index ? { ...q, text } : q)));
+  // ── What goes to the API ──
+  const quizData = quizToSave(draft, quiz);
+  // An edit sends only what changed, so a quiz from before a rule or a field keeps what this page does not show.
+  const [original] = useState(quizData);
+  const changes = Object.fromEntries(
+    Object.entries(quizData).filter(([field, value]) => JSON.stringify(value) !== JSON.stringify(original[field as keyof CreateQuiz]))
+  );
+  const issues: QuizProblem[] = CreateQuizSchema.safeParse(quizData).error?.issues ?? [];
+  const ofContent = ({ path }: QuizProblem) => path[0] === "content";
+  const invalid: QuizProblem[] = [
+    ...issues.filter((issue) => !ofContent(issue)),
+    ...(!quiz && draft.othersWork === null ? [{ path: ["others_work"], message: "Responda se o quiz é sobre uma obra ou marca que não é sua." }] : []),
+    ...issues.filter(ofContent),
+    ...(draft.theme && !premium.has ? [{ path: ["settings", "theme"], message: "Este visual é do Premium. Volte ao padrão ou assine." }] : []),
+  ];
+  const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);
+  // A quiz from before these rules opens with what to fix in it. That does not stop who only changes the rest.
+  const [openedBroken] = useState(quiz !== undefined && !contentLocked && invalid.some(({ path }) => path[0] === "content"));
+  // Trying the quiz needs its questions, and not its title.
+  const [triedToTest, setTriedToTest] = useState(false);
+  const unplayable = invalid.filter(({ path }) => path[0] === "content");
+  const problems = invalid.filter(
+    (problem) => ((openedBroken || triedToTest) && problem.path[0] === "content") || (triedToPublish && missing.includes(problem))
+  );
+
+  function goToField(path: (string | number)[]) {
+    const tab: Tab = path[0] === "settings" ? "look" : path[1] === "outcomes" ? "results" : path[0] === "content" ? "content" : "basic";
+    flushSync(() => setActiveTab(tab));
+    const field = document.getElementById(fieldId(...path));
+    field?.scrollIntoView({ block: "center", behavior: "instant" });
+    field?.focus({ preventScroll: true });
   }
 
-  function addOption(qIndex: number) {
-    setQuestions((prev) => prev.map((q, i) => i === qIndex ? { ...q, options: [...q.options, { id: crypto.randomUUID(), text: "" }] } : q));
+  function showProblems(tell: () => void) {
+    flushSync(tell);
+    window.scrollTo({ top: 0 });
+    problemsRef.current?.focus({ preventScroll: true });
   }
 
-  function updateOption(qIndex: number, oIndex: number, text: string) {
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => oi === oIndex ? { ...o, text } : o) } : q));
-  }
-
-  function setCorrectOption(qIndex: number, oIndex: number) {
-    if (quizType !== "TRIVIA") return;
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.map((o, oi) => ({ ...o, is_correct: oi === oIndex })) } : q));
-  }
-
-  function removeQuestion(index: number) {
-    setQuestions((prev) => prev.filter((_, i) => i !== index));
-  }
-
-  function removeOption(qIndex: number, oIndex: number) {
-    setQuestions((prev) => prev.map((q, qi) => qi === qIndex ? { ...q, options: q.options.filter((_, oi) => oi !== oIndex) } : q));
-  }
-
-  function addOutcome() {
-    setOutcomes((prev) => [...prev, { key: crypto.randomUUID(), title: "", description: "" }]);
-  }
-
-  function updateOutcome(index: number, field: keyof Outcome, value: string) {
-    setOutcomes((prev) => prev.map((o, i) => (i === index ? { ...o, [field]: value } : o)));
-  }
-
-  function removeOutcome(index: number) {
-    setOutcomes((prev) => prev.filter((_, i) => i !== index));
+  function test() {
+    if (unplayable.length > 0 && !contentLocked) return showProblems(() => setTriedToTest(true));
+    setTesting(true);
   }
 
   async function handleSubmit(e: FormSubmitEvent) {
     e.preventDefault();
     setError("");
+    if (missing.length > 0) return showProblems(() => setTriedToPublish(true));
+    if (quiz && Object.keys(changes).length === 0) {
+      window.location.href = `/quiz/${quiz.slug}`;
+      return;
+    }
     setLoading(true);
 
-    const quizData: CreateQuiz = {
-      title,
-      description: description || null,
-      intro_content: introContext.trim() ? { context: introContext.trim() } : null,
-      cover_url: coverUrl || null,
-      type: quizType,
-      status: "PUBLISHED",
-      content: {
-        questions: questions.map((q) => ({
-          ...q,
-          image_url: q.image_url || null,
-          options: q.options.map((o) => ({
-            ...o,
-            image_url: o.image_url || null,
-            is_correct: quizType === "TRIVIA" ? o.is_correct || false : undefined,
-            outcome_key: quizType === "PERSONALITY" ? o.outcome_key : undefined,
-            points: quizType === "TRIVIA" ? (o.is_correct ? 1 : 0) : undefined,
-          })),
-        })),
-        outcomes: quizType === "PERSONALITY" ? outcomes : undefined,
-      },
-      settings: { show_correct_answers: true, randomize_questions: false },
-      language: "pt",
-      tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
-    };
-
-    const res = await apiFetch<{ slug: string }>("/quizzes", {
-      method: "POST",
+    const res = await apiFetch<{ slug: string }>(quiz ? `/quizzes/${quiz.id}` : "/quizzes", {
+      method: quiz ? "PATCH" : "POST",
       auth: "required",
-      body: JSON.stringify(quizData),
+      body: JSON.stringify(quiz ? changes : quizData),
     });
     if (!res.data) {
-      setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || "Erro ao criar quiz");
+      setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || (quiz ? "Erro ao salvar o quiz" : "Erro ao criar quiz"));
       setLoading(false);
+      // The button is fixed at the bottom of the screen and the message is at the top of the form.
+      window.scrollTo({ top: 0 });
       return;
+    }
+    if (!quiz) {
+      published.current = true;
+      keepQuizDraft(draftId.current, null);
     }
     window.location.href = `/quiz/${res.data.slug}`;
   }
 
-  const tabs = [
-    { id: "basic" as const, label: "📋 Básico", icon: "📝" },
-    { id: "questions" as const, label: `❓ Perguntas (${questions.length})`, icon: "❓" },
-    { id: "results" as const, label: `🏆 Resultados (${outcomes.length})`, icon: "🏆" },
-  ];
+  const toFriends = () => goToFriends({ title: draft.title, content: quizData.content });
 
-  const canSubmit = title.trim().length > 0 && questions.length > 0 && questions.every((q) => q.options.length >= 2 && q.options.every((o) => o.text.trim().length > 0));
+  if (picking) {
+    return (
+      <TypePicker
+        current={picking === "change" ? draft.type : undefined}
+        kept={picking === "first" ? kept : []}
+        onFriends={friends ? toFriends : undefined}
+        onPick={(type) => open(picking === "change" ? asType(draft, type) : emptyDraft(type))}
+        onResume={({ id, draft }) => open(draft, id)}
+        onDiscard={({ id }) => {
+          keepQuizDraft(id, null);
+          setKept(kept.filter((one) => one.id !== id));
+        }}
+        onBack={picking === "change" ? () => setPicking(null) : undefined}
+      />
+    );
+  }
+
+  const { type } = draft;
+  const content = (contentLocked ? quiz!.content : quizData.content) as QuizPayload["content"];
+  const count = { TRIVIA: draft.questions.length, PERSONALITY: draft.questions.length, DUEL: draft.duels.length, GUESS: draft.pictures.length, TIER: draft.items.length }[type];
+  const tabs: { id: Tab; label: string; count: number | null }[] = [
+    { id: "basic" as const, label: "Básico", count: null },
+    // Before the questions, because each option leads to one of them.
+    ...(type === "PERSONALITY" && !contentLocked ? [{ id: "results" as const, label: "Resultados", count: draft.outcomes.length }] : []),
+    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: "Perguntas", PERSONALITY: "Perguntas", DUEL: "Perguntas", GUESS: "Imagens", TIER: "Itens" }[type], count }]),
+    ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: "Visual", count: null }] : []),
+  ];
+  const tab = { draft, change, onUploading };
+  const better = contentLocked || keepsType || (type !== "TRIVIA" && type !== "PERSONALITY") ? null : typeByTitle(draft.title, friends);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 pb-24">
-      {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-500 font-medium flex items-center gap-3">
-          <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-          {error}
-        </div>
-      )}
+    // noValidate: the browser only checks the fields of the open tab. The list below covers all of them.
+    <form
+      onSubmit={handleSubmit}
+      onKeyDown={(e) => {
+        // Enter in a text field would publish a quiz that is still being written.
+        if (e.key === "Enter" && (e.target instanceof HTMLInputElement || (e.target as HTMLElement).hasAttribute("data-line"))) e.preventDefault();
+      }}
+      noValidate
+      className="pb-28"
+    >
+      <div className="space-y-4 pb-6 empty:hidden">
+        <FormError>{error}</FormError>
 
-      {/* Tab bar */}
-      <div className="sticky top-24 z-20 flex gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-1.5 shadow-lg shadow-slate-950/5 backdrop-blur">
-        {tabs.filter((t) => t.id !== "results" || quizType === "PERSONALITY").map((tab) => (
-          <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-200 ${
-              activeTab === tab.id
-                ? "bg-brand-600 text-white shadow-lg shadow-brand-500/25"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
-            }`}>
-            {tab.label}
+        {problems.length > 0 && (
+          <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block">
+            <p id="quiz-problems-title" className="font-bold">
+              {triedToTest && !triedToPublish ? "Antes de testar:" : missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+            </p>
+            <ul>
+              {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
+                <li key={problem.message}>
+                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4">{problem.message}</button>
+                </li>
+              ))}
+            </ul>
+            {problems.length > PROBLEMS_SHOWN && <p>E mais {problems.length - PROBLEMS_SHOWN} depois destes.</p>}
+          </div>
+        )}
+
+        {leavesListings && (
+          <p className="note note-warn">
+            Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua
+            funcionando.
+          </p>
+        )}
+        {contentLocked && (
+          <p className="note">
+            As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.
+          </p>
+        )}
+      </div>
+
+      <div className="tabs no-bar sticky top-20 z-20 shadow-[0_0.5rem_1.5rem_var(--page)]">
+        {tabs.map(({ id, label, count }) => (
+          <button key={id} type="button" onClick={() => setActiveTab(id)} aria-current={activeTab === id ? "true" : undefined}>
+            {label}
+            {count !== null && <span className="opacity-75">{count}</span>}
           </button>
         ))}
       </div>
 
-      {/* Basic Info */}
-      {activeTab === "basic" && (
-        <div className="rounded-3xl border border-[var(--color-border)] p-6 sm:p-8 space-y-6 shadow-xl shadow-slate-950/5"
-          style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">📝</div>
-            <h2 className="text-xl font-black text-[var(--color-text-primary)]">Informações do Quiz</h2>
-          </div>
-
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Título *</label>
-            <input type="text" required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-              placeholder="Ex: Quem você seria em Game of Thrones?" />
-          </div>
-
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Descrição</label>
-            <textarea maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-24 resize-none"
-              placeholder="Descreva seu quiz em poucas palavras..." />
-          </div>
-
-          <div>
-            <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">
-              Contexto do quiz <span className="font-normal text-[var(--color-text-muted)]">(recomendado)</span>
-            </label>
-            <textarea maxLength={2000} value={introContext} onChange={(e) => setIntroContext(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-32 resize-none"
-              placeholder="Conte o que inspirou este quiz, o que ele revela, ou por que vale a pena jogar. Esse texto aparece na página do quiz e ajuda as pessoas a entenderem do que se trata antes de jogar." />
-            <p className="mt-1.5 text-xs font-medium text-[var(--color-text-muted)]">
-              {introContext.trim() ? introContext.trim().split(/\s+/).length : 0} palavras — quizzes com mais contexto original tendem a ser descobertos com mais facilidade.
-            </p>
-          </div>
-
-          <p className="text-xs font-medium text-[var(--color-text-muted)]">
-            Se seu quiz mencionar marcas, produtos ou pessoas reais, lembre-se: o FunSona não tem afiliação com essas marcas. Evite alegar endosso ou parceria oficial.
-          </p>
-
-          <ImageUpload label="Imagem de capa" onUpload={setCoverUrl} currentUrl={coverUrl} />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Tipo de Quiz</label>
-              <select value={quizType} onChange={(e) => setQuizType(e.target.value as QuizType)}
-                className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium appearance-none">
-                <option value="TRIVIA">🧠 Trivia (respostas certas/erradas)</option>
-                <option value="PERSONALITY">✨ Personalidade (resultados por perfil)</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-bold text-[var(--color-text-secondary)] mb-2">Tags</label>
-              <input type="text" value={tags} onChange={(e) => setTags(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-                placeholder="tv, series, got (separadas por vírgula)" />
-            </div>
-          </div>
-        </div>
+      {activeTab === "basic" && <BasicTab {...tab} published={quiz !== undefined} uploading={uploading} content={content} onChangeType={contentLocked ? null : () => setPicking("change")} suggestion={better && { type: better, accept: () => (better === "FRIENDS" ? toFriends() : write(asType(draft, better))), ignore: () => setKeepsType(true) }} />}
+      {activeTab === "results" && type === "PERSONALITY" && <ResultsTab {...tab} />}
+      {activeTab === "content" && (
+        type === "GUESS" ? <PicturesTab {...tab} />
+          : type === "TIER" ? <ItemsTab {...tab} />
+            : <QuestionsTab {...tab} toResults={() => setActiveTab("results")} />
       )}
+      {activeTab === "look" && <LookTab {...tab} premium={premium.has} />}
 
-      {/* Questions */}
-      {activeTab === "questions" && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">❓</div>
-              <h2 className="text-xl font-black text-[var(--color-text-primary)]">Perguntas</h2>
-            </div>
-            <button type="button" onClick={addQuestion}
-              className="px-5 py-2.5 bg-brand-600 text-white rounded-xl hover:bg-brand-700 transition font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center gap-2 hover:-translate-y-0.5">
-              <span>+</span> Adicionar pergunta
-            </button>
-          </div>
-
-          {questions.map((question, qIndex) => (
-            <div key={question.id} className="rounded-3xl border border-[var(--color-border)] overflow-hidden shadow-lg shadow-slate-950/5"
-              style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-              <div className="p-6 sm:p-8 space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-brand-500 uppercase tracking-wider">Pergunta {qIndex + 1}</span>
-                  {questions.length > 1 && (
-                    <button type="button" onClick={() => removeQuestion(qIndex)}
-                      className="text-red-500 hover:text-red-600 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition text-sm font-semibold">
-                      🗑️ Remover
-                    </button>
-                  )}
-                </div>
-
-                <input type="text" required value={question.text} onChange={(e) => updateQuestion(qIndex, e.target.value)}
-                  className="w-full px-4 py-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-bold text-lg"
-                  placeholder="Digite a pergunta..." />
-
-                <div className="space-y-3">
-                  <span className="text-sm font-bold text-[var(--color-text-secondary)]">Opções de resposta</span>
-                  {question.options.map((option, oIndex) => (
-                    <div key={option.id} className="flex items-center gap-3 group">
-                      {quizType === "TRIVIA" && (
-                        <button type="button" onClick={() => setCorrectOption(qIndex, oIndex)}
-                          className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition ${
-                            option.is_correct
-                              ? "bg-green-500 text-white shadow-lg shadow-green-500/25"
-                              : "bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] hover:bg-green-500/20 hover:text-green-500 border border-[var(--color-border)]"
-                          }`}
-                          title="Marcar como correta">
-                          {option.is_correct ? (
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
-                          ) : (
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" strokeWidth="2"/></svg>
-                          )}
-                        </button>
-                      )}
-                      <input type="text" required value={option.text} onChange={(e) => updateOption(qIndex, oIndex, e.target.value)}
-                        className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium"
-                        placeholder={`Opção ${oIndex + 1}`} />
-                      {question.options.length > 2 && (
-                        <button type="button" onClick={() => removeOption(qIndex, oIndex)}
-                          className="text-[var(--color-text-muted)] hover:text-red-500 hover:bg-red-500/10 p-2 rounded-lg transition opacity-0 group-hover:opacity-100">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => addOption(qIndex)}
-                    className="text-sm font-bold text-brand-500 hover:text-brand-600 transition flex items-center gap-1.5 mt-2">
-                    <span>+</span> Adicionar opção
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-
-          <button type="button" onClick={addQuestion}
-            className="w-full py-4 rounded-3xl border-2 border-dashed border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-brand-500 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-500/5 transition font-bold flex items-center justify-center gap-2">
-            <span className="text-xl">+</span> Adicionar nova pergunta
-          </button>
-        </div>
-      )}
-
-      {/* Outcomes */}
-      {activeTab === "results" && quizType === "PERSONALITY" && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-xl">🏆</div>
-              <h2 className="text-xl font-black text-[var(--color-text-primary)]">Resultados</h2>
-            </div>
-            <button type="button" onClick={addOutcome}
-              className="px-5 py-2.5 bg-brand-600 text-white rounded-xl hover:bg-brand-700 transition font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center gap-2">
-              <span>+</span> Adicionar resultado
-            </button>
-          </div>
-
-          {outcomes.map((outcome, index) => (
-            <div key={outcome.key} className="rounded-3xl border border-[var(--color-border)] overflow-hidden shadow-lg shadow-slate-950/5"
-              style={{ backgroundColor: 'var(--color-surface-elevated)' }}>
-              <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-brand-500 uppercase tracking-wider">Resultado {index + 1}</span>
-                  <button type="button" onClick={() => removeOutcome(index)}
-                    className="text-red-500 hover:text-red-600 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition text-sm font-semibold">
-                    🗑️ Remover
-                  </button>
-                </div>
-                <input type="text" required value={outcome.title} onChange={(e) => updateOutcome(index, "title", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-bold text-lg"
-                  placeholder="Título do resultado" />
-                <textarea required value={outcome.description} onChange={(e) => updateOutcome(index, "description", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition font-medium h-24 resize-none"
-                  placeholder="Descrição do resultado..." />
-              </div>
-            </div>
-          ))}
-
-          {outcomes.length === 0 && (
-            <div className="text-center py-12 rounded-3xl border-2 border-dashed border-[var(--color-border)]">
-              <div className="text-4xl mb-3">🏆</div>
-              <p className="text-[var(--color-text-muted)] font-medium mb-1">Nenhum resultado ainda</p>
-              <p className="text-sm text-[var(--color-text-muted)]">Adicione resultados para quizzes de personalidade</p>
-            </div>
-          )}
-
-          <button type="button" onClick={addOutcome}
-            className="w-full py-4 rounded-3xl border-2 border-dashed border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-brand-500 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-500/5 transition font-bold flex items-center justify-center gap-2">
-            <span className="text-xl">+</span> Adicionar novo resultado
-          </button>
-        </div>
-      )}
-
-      {/* Submit */}
-      <div className="fixed bottom-4 left-0 right-0 z-30 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-end rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/95 p-3 shadow-2xl shadow-slate-950/10 backdrop-blur">
-        <button type="submit" disabled={loading || !canSubmit}
-          className="px-10 py-4 bg-brand-500 text-white font-black rounded-2xl hover:bg-brand-600 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-brand-500/20 text-base flex items-center gap-2">
+      <div className="editor-bar">
+        {keeping === "yes" && !quiz && <p role="status" className="editor-kept">Rascunho guardado neste aparelho</p>}
+        <button type="button" onClick={test} disabled={uploading} className="btn btn-quiet h-14 px-6 text-xl">Testar</button>
+        <button type="submit" disabled={loading || uploading} className="btn btn-play h-14 px-8 text-xl max-sm:flex-1">
           {loading ? (
-            <>
-              <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
-              Publicando...
-            </>
+            <><span className="spin" aria-hidden="true" />{quiz ? "Salvando..." : "Publicando..."}</>
+          ) : uploading ? (
+            "Enviando a imagem..."
+          ) : quiz ? (
+            "Salvar mudanças"
           ) : (
-            <>
-              <span>🚀</span> Publicar Quiz
-            </>
+            "Publicar Quiz"
           )}
         </button>
-        </div>
       </div>
+
+      {testing && (
+        <Rehearsal
+          onLeave={() => setTesting(false)}
+          quiz={{ id: "", slug: quiz?.slug ?? "", title: draft.title.trim() || "Seu quiz", description: draft.description, cover_url: draft.coverUrl || SCENES.table, type, content, settings: { theme: draft.theme } }}
+        />
+      )}
     </form>
   );
 }

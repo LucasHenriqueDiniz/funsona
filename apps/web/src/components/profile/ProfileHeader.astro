@@ -1,0 +1,176 @@
+---
+import Scene from "@/components/quiz/Scene.astro";
+import { Banner, bannerHue, Face, inMyColour, mineHue, worn } from "@/components/player/Player";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+import { xpOfLevel, type Outfit } from "@funsona/shared";
+
+// The top of a profile: the banner as the place, the person in front of it. Without a banner the place is the site's.
+interface Props {
+  profile: {
+    display_name: string;
+    handle: string;
+    bio?: string | null;
+    avatar_url?: string | null;
+    banner_url?: string | null;
+    level?: number | null;
+    xp?: number | null;
+    is_premium?: boolean;
+    outfit?: Partial<Outfit> | null;
+  };
+  stats: { label: string; value: number }[];
+}
+
+const { profile, stats } = Astro.props;
+const place = profile.banner_url || SCENES.village;
+// A banner of the site takes the place of the picture, and gives the page its colour.
+const banner = worn(profile, "banner");
+const level = profile.level || 1;
+const xp = profile.xp || 0;
+const levelStart = xpOfLevel(level);
+const nextLevel = xpOfLevel(level + 1);
+const xpProgress = Math.min(1, Math.max(0, (xp - levelStart) / (nextLevel - levelStart)));
+---
+
+<header class="who night tinted" style={`--hue:${bannerHue(profile) ?? coverHue(place)}`}>
+  {banner === "cena" ? <Scene cover={place} eager /> : <div class="who-banner lively"><Banner id={banner} mine={mineHue(profile)} /></div>}
+  <div class="who-shade"></div>
+
+  <div class="who-person">
+    <div class="lively"><Face player={profile} className="who-face" eager /></div>
+    <div class="min-w-0">
+      <p class="flex flex-wrap items-center gap-2 font-bold">
+        <span class="rounded-[0.6rem] bg-[var(--tint)] px-3 py-1 text-[var(--tint-ink)]">Nível {level}</span>
+        {profile.is_premium && <span class="rounded-[0.6rem] bg-[#ffc24d] px-3 py-1 text-[#2a1a00]">Premium</span>}
+        <span class="text-[var(--color-text-secondary)]">@{profile.handle}</span>
+      </p>
+      <h1 class="title mt-2 lively text-[clamp(3rem,min(13vw,14svh),8rem)] [overflow-wrap:anywhere]"><span class="worn-name cosmetic" data-name={worn(profile, "name")} style={inMyColour(profile)}>{profile.display_name}</span></h1>
+      {profile.bio && <p class="mt-3 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] [overflow-wrap:anywhere] lg:text-xl">{profile.bio}</p>}
+      <div class="mt-5 flex flex-wrap gap-2.5 empty:hidden"><slot name="actions" /></div>
+    </div>
+  </div>
+
+  <div class="who-xp">
+    <p><span>Nível {level} → {level + 1}</span><span>{xp} / {nextLevel} XP</span></p>
+    <div class="xp-bar"><i style={`--xp:${xpProgress}`}></i></div>
+  </div>
+
+  <dl class="who-stats">
+    {stats.map((stat) => (
+      <div>
+        <dt>{stat.label}</dt>
+        <dd class="title">{stat.value.toLocaleString("pt-BR")}</dd>
+      </div>
+    ))}
+  </dl>
+</header>
+
+<style>
+  .who {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    padding: 11rem 1rem 1.5rem;
+    background: var(--page);
+    isolation: isolate;
+  }
+  .who :global(.scene),
+  .who-banner {
+    position: absolute;
+    inset: 0 0 30%;
+    z-index: -2;
+  }
+  .who-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--page) 30%, oklch(0.155 0.035 var(--hue) / 0.55) 60%, oklch(0.155 0.035 var(--hue) / 0.15) 82%, oklch(0.155 0.035 var(--hue) / 0.5));
+  }
+  .who-person {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .who :global(.who-face) {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+  /* Without a frame of its own, the face gets the colour of the place. */
+  .who :global(.who-face[data-frame="nenhuma"] > .avatar) {
+    border: 4px solid var(--tint);
+  }
+  .who-xp p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .xp-bar {
+    height: 0.9rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--box-hover);
+  }
+  .xp-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tint);
+    /* Growing from the left, with its round end kept. */
+    translate: calc((var(--xp) - 1) * 100%);
+  }
+  .who-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1rem;
+    border-block: 1px solid var(--line);
+    padding-block: 1.1rem;
+  }
+  .who-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .who-stats dt {
+    color: var(--color-text-secondary);
+  }
+  .who-stats dd {
+    font-size: 2.9rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-bar i {
+      animation: xp 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+  }
+  @keyframes xp {
+    from {
+      translate: -100%;
+    }
+  }
+  @media (width >= 40rem) {
+    .who {
+      padding-inline: 1.5rem;
+    }
+    .who-person {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: 2rem;
+    }
+    .who :global(.who-face) {
+      width: clamp(9rem, 17vw, 15rem);
+      height: clamp(9rem, 17vw, 15rem);
+    }
+    .who-stats {
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+    }
+  }
+  @media (width >= 64rem) {
+    .who {
+      padding: 13rem 2.5rem 2rem;
+    }
+    .who-stats dd {
+      font-size: 3.6rem;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 kanban: 81dbf37d-8adb-44aa-ae3a-bd67ab9d4284
 ---
 
@@ -50,3 +50,15 @@ If `@cloudflare/vitest-pool-workers` gets pulled in and fights the Astro build o
 drop it — it is not needed by this slice and nothing here depends on it. If vitest cannot be made to
 see the workspace, run it from `apps/api` alone (`pnpm --filter @funsona/api test`) and widen later. A
 runner covering one package beats a runner covering none.
+
+### Done 2026-12-22
+
+`pnpm test` runs vitest in `apps/api` and is the last step of CI. The slice grew in two ways:
+
+- **Tests go through the routes too.** `useTestApi()` in `apps/api/src/test/api.ts` runs the whole Hono app
+  over a local D1, KV and R2, with the migrations applied and the database emptied before each test. Clerk is
+  the only fake (`apps/api/src/test/setup.ts`). The bindings come from wrangler's `getPlatformProxy`, so the
+  Workers pool is still not needed.
+- **The routes run in Node, not in workerd.** A test there does not prove that a Node API exists on Workers.
+  Whoever tests something that depends on the runtime needs `@cloudflare/vitest-pool-workers` or
+  `wrangler dev`.

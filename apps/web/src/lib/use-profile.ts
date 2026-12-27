@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@clerk/astro/react";
 import { apiFetch } from "@/lib/auth-fetch";
+import { readsThroughOwnServer } from "@/lib/public-env";
 
 // Who is signed in is answered by Clerk's own client state, never by a network
 // call. That distinction is the whole point: the navbar used to decide it from
@@ -80,7 +81,8 @@ export function useProfile(): ProfileState {
   }, [isLoaded, isSignedIn]);
 
   return {
-    isLoaded: !!isLoaded,
+    // Clerk only runs on funsona.com: on a preview the header would wait for it forever.
+    isLoaded: !!isLoaded || (typeof window !== "undefined" && readsThroughOwnServer(window.location.hostname)),
     isSignedIn: !!isSignedIn,
     profile: state.profile,
     profileError: state.error,

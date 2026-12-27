@@ -1,17 +1,18 @@
-import { useState, type ComponentProps } from "react";
+import { useState } from "react";
+import { CodeField, Field, FormError, FormNote, PasswordField, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
+import { HANDLE, handleFrom } from "@funsona/shared";
+import { afterLoginUrl } from "@/lib/after-login";
+import { apiFetch } from "@/lib/auth-fetch";
 import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/lib/clerk-client";
+import { HANDLE_INPUT } from "@/lib/handle";
 import SocialButtons from "./SocialButtons";
-
-type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
-
-const inputClass =
-  "w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15";
 
 // Fully custom sign-up UI in the site's own design language; Clerk is only the
 // client SDK underneath (see lib/clerk-client.ts). Sign-up is a two-step flow:
 // create the account, then confirm the email verification code Clerk sends.
-// The username feeds the profile handle and the display name feeds first_name
-// — exactly what the Clerk webhook maps into the FunSona profile.
+// The username is ours alone: it becomes the address of the profile, in our
+// database (apps/api/src/lib/clerk.ts), and goes along as metadata. Clerk's own
+// `username` field refuses the whole sign-up when it is off in the dashboard.
 export default function RegisterForm() {
   const [step, setStep] = useState<"form" | "verify">("form");
   const [username, setUsername] = useState("");
@@ -20,6 +21,7 @@ export default function RegisterForm() {
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleOAuth(strategy: OAuthProvider) {
@@ -39,18 +41,28 @@ export default function RegisterForm() {
     setLoading(true);
 
     try {
+      // A taken address is said now. If the question fails, the API still gives a free one.
+      const handle = handleFrom(username);
+      if ((await apiFetch<{ free: boolean }>(`/profiles/${handle}/free`, { auth: "none" })).data?.free === false) {
+        setError(HANDLE.taken);
+        setLoading(false);
+        return;
+      }
+
       const clerk = await getClerk();
+      // Clerk follows the system's theme otherwise, and the site has its own switch.
+      document.getElementById("clerk-captcha")?.setAttribute("data-cl-theme", document.documentElement.dataset.theme ?? "auto");
       await clerk.client!.signUp.create({
-        username,
         firstName: displayName,
         emailAddress: email,
         password,
+        unsafeMetadata: { handle },
       });
       await clerk.client!.signUp.prepareEmailAddressVerification({ strategy: "email_code" });
       setStep("verify");
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Erro ao criar conta"));
+      setError(clerkErrorMessage(err, "Não foi possível criar a conta. Tente de novo em instantes."));
       setLoading(false);
     }
   }
@@ -65,22 +77,24 @@ export default function RegisterForm() {
       const attempt = await clerk.client!.signUp.attemptEmailAddressVerification({ code });
       if (attempt.status === "complete") {
         await clerk.setActive({ session: attempt.createdSessionId });
-        window.location.href = "/profile/me";
+        window.location.href = afterLoginUrl(window.location);
         return;
       }
       setError("Não foi possível concluir o cadastro. Tente novamente.");
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Código incorreto. Confira o email e tente de novo"));
+      setError(clerkErrorMessage(err, "Não foi possível confirmar o código. Tente de novo em instantes."));
       setLoading(false);
     }
   }
 
   async function handleResend() {
     setError("");
+    setNotice("");
     try {
       const clerk = await getClerk();
       await clerk.client!.signUp.prepareEmailAddressVerification({ strategy: "email_code" });
+      setNotice("Código reenviado.");
     } catch (err) {
       setError(clerkErrorMessage(err, "Não foi possível reenviar o código."));
     }
@@ -88,122 +102,58 @@ export default function RegisterForm() {
 
   if (step === "verify") {
     return (
-      <form onSubmit={handleVerify} className="space-y-5">
-        <div className="rounded-2xl border border-brand-500/25 bg-brand-500/10 px-4 py-3 text-sm text-[var(--color-text-secondary)]">
-          Enviamos um código de 6 dígitos para <span className="font-bold text-[var(--color-text-primary)]">{email}</span>.
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Código de verificação</label>
-          <input
-            type="text"
-            required
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            placeholder="000000"
-            className={`${inputClass} text-center text-2xl font-black tracking-[0.5em]`}
-          />
-        </div>
-
-        {error && (
-          <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-            <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            {error}
-          </div>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading || code.length < 6}
-          className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading ? "Confirmando..." : "Confirmar código"}
-        </button>
-        <p className="text-center text-sm text-[var(--color-text-secondary)]">
+      <form onSubmit={handleVerify} className="auth-form">
+        <FormNote><span>Enviamos um código de 6 dígitos para <b className="[overflow-wrap:anywhere]">{email}</b>.</span></FormNote>
+        <CodeField id="register-code" label="Código de verificação" autoFocus value={code} onValue={setCode} />
+        <FormError>{error}</FormError>
+        <p role="status" className="text-center font-semibold empty:hidden">{notice}</p>
+        <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar código</SubmitButton>
+        <p className="text-center text-[var(--color-text-secondary)]">
           Não chegou?{" "}
-          <button type="button" onClick={handleResend} className="font-bold text-brand-500 hover:text-brand-400 hover:underline">
-            Reenviar código
-          </button>
+          <button type="button" onClick={handleResend} className="link min-h-11">Reenviar código</button>
         </p>
       </form>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="auth-form">
       <SocialButtons action="Cadastrar" disabled={loading} onSelect={handleOAuth} />
 
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de usuário</label>
-        <input
-          type="text"
-          required
-          minLength={3}
-          maxLength={30}
-          pattern="[a-zA-Z0-9_]+"
+      {/* Held while Clerk creates the account: its robot check can wait for a
+          click, and an email corrected meanwhile would not be the one it uses. */}
+      <fieldset disabled={loading} className="auth-form sm:!grid-cols-2">
+        <Field
+          id="register-username"
+          label="Nome de usuário"
+          aria-describedby="register-username-hint"
+          {...HANDLE_INPUT}
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="ex: maria_quiz"
-          className={inputClass}
         />
-        <p className="text-xs text-[var(--color-text-muted)] mt-1">Apenas letras, números e underscores</p>
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Nome de exibição</label>
-        <input
-          type="text"
-          required
-          maxLength={50}
-          value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
-          placeholder="ex: Maria Silva"
-          className={inputClass}
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Email</label>
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="seu@email.com"
-          className={inputClass}
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-semibold text-[var(--color-text-secondary)] mb-2">Senha</label>
-        <input
-          type="password"
-          required
-          minLength={8}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Mínimo 8 caracteres"
-          className={inputClass}
-        />
-      </div>
-
-      {error && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-          <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          {error}
+        <p id="register-username-hint" className="field-hint !-mt-1 sm:col-span-2 sm:row-start-2">{HANDLE.rules}</p>
+        <div className="sm:col-start-2 sm:row-start-1">
+          <Field id="register-display-name" label="Nome de exibição" type="text" required autoComplete="nickname" maxLength={50} value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="ex: Maria Silva" />
         </div>
-      )}
+        <div className="sm:col-span-2">
+          <Field id="register-email" label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
+        </div>
+        <div className="sm:col-span-2">
+          <PasswordField id="register-password" label="Senha" required autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mínimo 8 caracteres" />
+        </div>
+      </fieldset>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 px-4 py-3.5 font-black text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {loading ? "Criando conta..." : "Criar conta"}
-      </button>
+      <FormError>{error}</FormError>
+
+      <div>
+        {/* Clerk draws its robot check here when it wants a click. Without this
+            element it runs an invisible check that refuses a person it is unsure
+            about, with no way to prove otherwise. The check is at least 300px
+            wide, which this column has on a phone of 360. */}
+        <div id="clerk-captcha" data-cl-language="pt-br" data-cl-size="flexible" className="-mx-3 sm:mx-0" />
+        <SubmitButton busy={loading} busyLabel="Criando conta...">Criar conta</SubmitButton>
+      </div>
     </form>
   );
 }

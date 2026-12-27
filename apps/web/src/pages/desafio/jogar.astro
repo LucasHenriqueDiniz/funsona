@@ -1,0 +1,27 @@
+---
+import type { DailyChallenge } from "@funsona/shared";
+import Layout from "@/layouts/Layout.astro";
+import GuessPlay from "@/components/quiz/play/GuessPlay";
+import TierPlay from "@/components/quiz/play/TierPlay";
+import QuizPlay from "@/components/quiz/QuizPlay";
+import { apiFetch } from "@/lib/api";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { DAILY_PATH } from "@/lib/daily";
+import { hueOf, placeOf } from "@/lib/quiz-look";
+import { quizShareImage } from "@/lib/share-image";
+
+const daily = await apiFetchServer<DailyChallenge>(Astro, "/daily");
+const answer = daily.data ? await apiFetch(`/quizzes/${daily.data.quiz.slug}`) : daily;
+if (!answer.data) {
+  return isApiUnavailable(answer) ? apiUnavailableResponse(Astro.url.pathname, answer) : Astro.redirect(DAILY_PATH);
+}
+// The page has no ad code, so the screens leave no room for one.
+const quiz = { ...answer.data, ads_eligible: false };
+const currentUserId = (await getProfile(Astro))?.id ?? null;
+const play = { quiz, currentUserId, daily: true };
+---
+
+<Layout title={`Desafio do dia: ${quiz.title}`} description="O mesmo quiz para todo mundo, até a meia-noite. Com XP em dobro." image={quizShareImage(placeOf(quiz))} canonical={DAILY_PATH} noindex lang={quiz.language || "pt"} hideFooter scene hue={hueOf(quiz)}>
+  {quiz.type === "GUESS" ? <GuessPlay {...play} client:load /> : quiz.type === "TIER" ? <TierPlay {...play} client:load /> : <QuizPlay {...play} client:load />}
+</Layout>

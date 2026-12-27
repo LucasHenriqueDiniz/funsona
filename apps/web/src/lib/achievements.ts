@@ -22,7 +22,7 @@ const achievementText: Record<string, Record<Locale, AchievementText>> = {
     es: { name: "Fan de Quizzes", description: "Completa 50 quizzes." },
   },
   quizzes_100: {
-    pt: { name: "Lendario", description: "Complete 100 quizzes." },
+    pt: { name: "Lendário", description: "Complete 100 quizzes." },
     en: { name: "Legendary", description: "Complete 100 quizzes." },
     es: { name: "Legendario", description: "Completa 100 quizzes." },
   },
@@ -42,7 +42,7 @@ const achievementText: Record<string, Record<Locale, AchievementText>> = {
     es: { name: "Maestro", description: "Acumula 1.000 XP." },
   },
   xp_5000: {
-    pt: { name: "Grao-Mestre", description: "Acumule 5.000 XP." },
+    pt: { name: "Grão-Mestre", description: "Acumule 5.000 XP." },
     en: { name: "Grandmaster", description: "Earn 5,000 XP." },
     es: { name: "Gran Maestro", description: "Acumula 5.000 XP." },
   },
@@ -52,7 +52,7 @@ const achievementText: Record<string, Record<Locale, AchievementText>> = {
     es: { name: "En Ritmo", description: "Mantiene una racha de 3 dias." },
   },
   streak_7: {
-    pt: { name: "Imparavel", description: "Mantenha uma streak de 7 dias." },
+    pt: { name: "Imparável", description: "Mantenha uma streak de 7 dias." },
     en: { name: "Unstoppable", description: "Keep a 7-day streak." },
     es: { name: "Imparable", description: "Mantiene una racha de 7 dias." },
   },

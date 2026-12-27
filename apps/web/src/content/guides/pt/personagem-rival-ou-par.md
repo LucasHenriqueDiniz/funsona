@@ -61,6 +61,6 @@ As duas escolhas são legítimas. A diferença entre um aviso e uma surpresa des
 
 Além do recorte, os resultados desses quizzes têm um traço em comum: trazem fatos que quem conhece a obra pode conferir. O resultado Kakashi, no quiz de rival de Naruto, lembra o teste dos dois guizos para três alunos, cuja resposta certa era trabalhar em equipe. O resultado Paladino, no quiz de classe de RPG, conta que a classe surgiu no suplemento Greyhawk, em 1975, inspirada nos paladinos de Carlos Magno. A Mulher-Maravilha, no quiz de alma gêmea da DC, aparece com a estreia na All Star Comics nº 8, de 1941.
 
-Esses detalhes não estão ali para enfeitar. Um resultado que acerta o fato mostra que foi escrito por alguém que conhece aquele universo, e é isso que faz o fã aceitar o retrato.
+Esses detalhes não estão ali para enfeitar. Um resultado que acerta o fato respeita aquele universo, e é isso que faz o fã aceitar o retrato.
 
 Uma última marca comum: a apresentação de cada quiz de franquia diz que ele é independente, sem ligação com autores, editoras ou estúdios. Fora das franquias, o catálogo vai de queijos a mitologia, e o mapa completo está em [Do anime ao queijo fedido: os temas do catálogo do FunSona](/guides/categorias-de-quiz-mais-populares-explicadas).

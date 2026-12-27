@@ -8,6 +8,17 @@ secret in CI.
 | Web | Pages `funsona-web` | repo root | dashboard |
 | API | Worker `funsona-api` | `apps/api` | `pnpm build` — defined here |
 
+## A change to the database goes first, by hand
+
+Nothing in the deploy applies migrations. A Worker that asks for a column that is not there answers 500, so when a PR
+brings a file in `apps/api/src/db/migrations/`:
+
+1. The migration only adds, so the Worker that is live goes on working over the new schema.
+2. `pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --remote`, from the PR's branch, **before
+   the merge**.
+3. Then the merge. The API is live in about 1 minute and the site in 3 to 7 (measured on the merges of 2026-12-22 and 23),
+   so for some minutes the new API answers the old site: a route may gain fields, and may not lose any.
+
 ## The API deploy needs no build step, on purpose
 
 `packages/shared` exports `./src/index.ts` rather than `./dist/index.js`. Every

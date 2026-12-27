@@ -1,0 +1,21 @@
+---
+import type { FriendsPage, FriendsQuestion } from "@funsona/shared";
+import FriendsEditor from "@/components/friends/FriendsEditor";
+import Icon from "@/components/ui/Icon";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetchServer } from "@/lib/api-server";
+import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+
+const quiz = await apiFetchServer<FriendsPage>(Astro, `/friends/${encodeURIComponent(Astro.params.code!)}`);
+if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
+if (!quiz.data?.mine) return Astro.redirect(`/amigos/${encodeURIComponent(Astro.params.code!)}`);
+const { code, title, questions } = quiz.data;
+---
+
+<Layout title="Mudar as perguntas | FunSona" description="As perguntas do seu quiz para os amigos." closed>
+  <div class="friends-page">
+    <a href={`/amigos/${code}`} data-astro-reload class="act -ml-3 mb-2"><Icon name="back" className="h-5 w-5" />Voltar sem mudar</a>
+    <h1 class="title mb-3 text-[clamp(2.9rem,13vw,4.4rem)]">Responda sobre você</h1>
+    <FriendsEditor client:load quiz={{ code, title, questions: questions as FriendsQuestion[] }} />
+  </div>
+</Layout>

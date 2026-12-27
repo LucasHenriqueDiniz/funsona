@@ -1,0 +1,573 @@
+{
+  "slug": "qual-e-a-sua-idade-mental",
+  "type": "PERSONALITY",
+  "title": "Qual é a sua idade mental? Vai de 9 a 104 anos",
+  "description": "O RG fala uma coisa e o jeito que você reage a uma caixa de papelão fala outra. 10 perguntas pra tirar a limpo.",
+  "tags": [
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tem gente de 20 que pede pra abaixar o som e tem gente de 60 que não pode ver uma poça. Esse teste ignora completamente o seu RG e olha só pro que importa: caixa de papelão, ligação de número desconhecido e a hora que você vai embora da festa.",
+    "what_youll_learn": "São seis idades possíveis: 9, 17, 29, 41, 68 e 104 anos. Todas têm lado bom, inclusive a de 104, e todas vêm com uma lição de casa pra essa semana. A gente não vai cobrar, mas seria legal.",
+    "how_scoring_works": "Cada resposta puxa pra uma idade e um pouquinho pras vizinhas dela. E uma curiosidade: idade mental já foi coisa séria. Em 1905 o psicólogo francês Alfred Binet criou um teste pra descobrir quais crianças precisavam de mais ajuda na escola, e foi desse trabalho que saiu a ideia. O nosso só descobre quem já tem pasta de exames."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Chegou uma encomenda numa caixa GIGANTE. O que você faz com a caixa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Entro nela",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Deixo no corredor até alguém reclamar",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Guardo. Vai que eu me mudo",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Desmonto, amarro e levo pra reciclagem",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Guardo dentro de outra caixa",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Número desconhecido ligando",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Atendo com voz de robô",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Mando print no grupo perguntando quem é",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Espero parar de tocar e pesquiso o número",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Atendo. Pode ser o moço do conserto",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Atendo e em cinco minutos sei a vida inteira da moça",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Não ouvi",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "São 22h40 e alguém fala que a noite é uma criança",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "É mesmo, cadê meu tênis",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Vou, mas alguém confirma se tem cadeira?",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A minha criança acorda às seis",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Eu já tô de touca",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Quem falou isso? Ah. Esse aí",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Você achou 20 reais num casaco velho",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Doce!!!",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Lanche, e ainda fico devendo dez",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Considero renda extra e gasto três vezes",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vai pro envelope do gás",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Achei nada, fui eu que guardei aí",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Tem uma poça no meio do caminho",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pulo dentro",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tento pular por cima e erro",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Desvio dela e piso em outra",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tô de bota, eu olhei a previsão",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Espero secar",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Deixaram você escolher a música",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A mesma, onze vezes",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A que estourou ontem",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A que tocava na minha formatura",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Rádio. E abaixo na hora de estacionar",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Uma que ninguém conhece, e eu conto a história dela",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu remédio pra tudo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Beijinho que passa",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dormir até as duas",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Comprar um negócio que chega amanhã",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Beber água e fazer uma lista",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Chá. Depende do chá",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Esperar",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Começaram a contar uma fofoca e pararam no meio",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Conta conta conta conta conta",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Em quatro minutos eu acho o perfil da pessoa",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Falo que não gosto de fofoca e puxo a cadeira",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Completo. Eu conheci a mãe",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Essa eu já ouvi, em 1987, com outros nomes",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Onde estão os seus documentos?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com a minha mãe",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "No celular, que tá com 3% de bateria",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Numa gaveta com umas pilhas e um ímã de pizzaria",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Numa pasta com divisória",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Num plástico, dentro da bolsa, dentro do armário",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Como você vai embora de festa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "No colo",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não vou",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Dou tchau e fico mais uma hora na porta",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Onze horas, já paguei a minha parte",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Levo um pratinho",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          }
+        },
+        {
+          "id": "a6",
+          "label": "Quando percebem eu já fui",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "a9",
+      "title": "9 anos",
+      "description": "9 anos e meio, porque o meio você faz questão de falar.\n\nCaixa de papelão grande ainda é nave. Folha seca você pisa de propósito, cereal você escolhe pelo brinde e quando ganha no Uno dá uma volta na sala inteira comemorando. Quando perde a culpa é do baralho.\n\nMuita gente vai falar que isso é imaturidade, mas olha o que você consegue fazer: perguntar “por quê?” sem vergonha, fazer amizade em 10 minutos e dormir no carro com a boca aberta. Tem adulto pagando terapia pra conseguir UMA dessas.\n\nLição de casa: pede ajuda com o imposto de renda e come alguma coisa verde até sexta. Bala de menta não conta."
+    },
+    {
+      "key": "a17",
+      "title": "17 anos",
+      "description": "Aquela idade em que a gente sabe de tudo e perde a chave de casa duas vezes no mesmo dia.\n\nVocê fala “já estudei” com a apostila ainda no plástico. Decide a vida às duas da manhã, muda de ideia às duas e quinze, e tem uma música que explica exatamente o que você tá sentindo essa semana (semana que vem é outra). A briga de terça foi a maior de todos os tempos e na quinta ninguém lembra por que começou.\n\nMas você topa as coisas, e isso vai fazendo falta depois, pode perguntar pra quem tirou 41. Show em outra cidade, seis horas de ônibus, poltrona do lado do banheiro? Você já tá na rodoviária com a passagem de todo mundo.\n\nLição de casa: carregar o celular ANTES de sair e não cortar a franja com raiva."
+    },
+    {
+      "key": "a29",
+      "title": "29 anos",
+      "description": "Você comprou uma airfryer e não parou mais de falar nisso.\n\nFesta ainda é bom, desde que tenha onde sentar. O joelho estala na escada, o cansaço dura dois dias e você já deixou de ir em coisa boa porque era longe. Por outro lado aprendeu a falar “não vou conseguir” sem precisar matar um parente de mentira, e isso é um avanço enorme.\n\nMetade das pessoas acha que a sua vida tá toda resolvida. A outra metade já abriu aquela gaveta dos cabos.\n\nLição de casa: trocar a esponja da pia. Hoje. Você sabe há quanto tempo ela tá lá."
+    },
+    {
+      "key": "a41",
+      "title": "41 anos",
+      "description": "Três horas antes do voo você já tá no aeroporto, de olho no portão, achando que chegou em cima da hora.\n\nVocê tem lanterna. Tem jogo de chave, tem pano só pro vidro do carro, tem uma bolsinha com remédio pra tudo que é dor. Quando falta luz no prédio é na sua porta que o povo bate, e você reclama, reclama, reclama, mas já tava indo com as velas na mão.\n\nO problema é o tal do “deixa que eu faço”. Você ganha dez minutos e perde o sábado todo fazendo as coisas dos outros. Essa semana deixa alguém lavar o copo errado. E não lava de novo depois, a gente sabe que você vai querer lavar de novo.\n\nEssa já era a lição de casa, aliás."
+    },
+    {
+      "key": "a68",
+      "title": "68 anos",
+      "description": "A primeira coisa que você faz no restaurante é pedir pra trocar de mesa por causa do vento.\n\nNa sua bolsa tem bala, lenço, guarda-chuva e um comprovante de 2016 que pode ser que precise. Você acha o preço do tomate um absurdo. Você acha o som alto. Quando alguém espirra você já sabe que foi aquele dia que saiu de cabelo molhado.\n\nAgora, quem ri de você é o mesmo povo que liga quando mancha a toalha, quando o bebê não dorme e quando o feijão salga. E você atende no primeiro toque, né, porque já tava com o telefone do lado.\n\nLição de casa: ouvir uma música que saiu esse ano, inteira, sem falar que antigamente que era bom."
+    },
+    {
+      "key": "a104",
+      "title": "104 anos",
+      "description": "104 anos de lucidez e nenhuma paciência.\n\nVocê já viu tudo isso acontecer antes, com outras pessoas e roupas piores. Não se apressa por nada. Se alguém manda “URGENTE” você responde na segunda, com ponto final, e a pessoa passa o dia achando que fez alguma coisa errada. Chega sem avisar, repete a sobremesa sem explicar e esquece o nome de quem não faz falta. É uma vida boa.\n\nSó cuidado pra não responder “já vi melhor” até pra pôr do sol.\n\nLição de casa: aprender uma coisa do zero esse mês, de preferência uma que você faça muito mal. Dança, pandeiro, videogame. E deixar alguém de 9 anos te ensinar."
+    }
+  ],
+  "cover": "cover-28c5e314e2befd34.webp"
+}

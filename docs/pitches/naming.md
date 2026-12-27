@@ -15,7 +15,7 @@ epic: naming
 >
 > - **The brand, as the reader sees it.** 138 lines across 47 files in `apps/web` and `apps/api`:
 >   page titles, meta descriptions, the footer, `alt` text, the three translated guide sets,
->   `site.webmanifest`, `og-default.svg`, and the Stripe product name `"FunSona Premium"`. A regex over
+>   `site.webmanifest`, `og-default.png`, and the Stripe product name `"FunSona Premium"`. A regex over
 >   the repo would have rewritten the product for its users. Renaming this is a rebrand, and nobody
 >   asked for one.
 > - **The `FunSona_session` cookie.** A live session key. Renaming it signs every current session out.

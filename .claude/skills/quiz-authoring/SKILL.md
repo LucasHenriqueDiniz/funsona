@@ -39,8 +39,35 @@ Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` wit
   or a recognisable likeness.
 - **Never drive ChatGPT or any other web UI through the browser to make images.** The OpenAI terms
   forbid extracting Output "automatically or programmatically". Use fal (below).
-- **New quizzes are out of scope.** `apply.mjs` only updates curated, published slugs. There is no
-  insert path, on purpose.
+- **`apply.mjs` never inserts.** It only updates curated, published slugs. A new quiz has its own path, below.
+
+## Original quizzes
+
+The owner asked on 2026-12-26 for joke quizzes that people send to friends, sexuality included, and took the risk of
+adding addresses before the read. They live in `scripts/originals/`, outside the core and outside the experiment.
+
+| what | where |
+|---|---|
+| the text, one file per quiz, in git | `scripts/originals/quizzes/<slug>.json` |
+| the rules a quiz passes before it is written | `problemsOf` in `scripts/originals/quiz.mjs` |
+| write | `node scripts/originals/publish.mjs check`, then `insert` or `update --target local\|remote <slug>…` |
+| covers, with the source and licence of each | `scripts/originals/covers.json`, and `node scripts/originals/covers.mjs <folder> --upload` |
+
+- **A quiz goes in closed** (`ads_eligible = 0`): the link plays, and the page is `noindex`, without ads, out of the lists and
+  the sitemap. Playing it is the owner's review. `publish.mjs open … <slug>` is for the ones the owner approves, by name.
+- **A quiz that redoes a theme of the core gets another idea and another address.** Two open pages on one theme compete, and until
+  the read the old one belongs to a pair, so opening it is the owner's call. The owner opened the first ten on 2026-12-27, four of
+  them on themes of the core: the pitch names the pairs.
+- **A quiz about something intimate sets `settings.private_result: true`** (`keepsNoResult` in `packages/shared`): the result is
+  stored nowhere, other people do not see that somebody played it, and its pages have no ads. Its text says that no quiz tells a
+  person's sexuality, and names CVV 188.
+- **The model's text reads as AI, whatever the style**, and a person's words tidied by the model do not
+  ([measured](../../../docs/research/2026-12-26-does-it-read-as-ai/research.md)). The better draft starts from what the owner
+  dictates. The machine-level skill `cara-de-ia` runs the blind test.
+- The sensitive-content screen, the fact check and the hostile reader below hold here too. The word counts of `gate` do not: a
+  joke is as long as the joke.
+- A cover is a CC0 or public-domain photo, with no generated image. The subject goes in the middle and in the top third, since
+  the title covers the rest on a phone.
 
 ## Where things are
 
@@ -161,6 +188,9 @@ only a new or renamed outcome needs one.
   outcomes look like a set.
 - **Review.** Look at a local contact sheet per batch before the upload, and redo any image that
   breaks the rules here. It does not wait for the owner. Save a copy of any R2 object you overwrite.
+- **Smaller copies.** The site asks for a small copy of every editorial picture (`apps/web/src/lib/picture.ts`), and
+  a picture without copies shows broken. Right after `upload-covers` or `upload-outcomes`, run
+  `node scripts/media/make-variants.mjs <folder> --upload`, and commit the `cover-hues.json` that it changes.
 - **Hosting.** R2 bucket `funsona-quiz-images`, referenced as
   `https://api.funsona.com/media/quiz-images/<path>`. Never store a fal URL in D1.
 

@@ -1,7 +1,9 @@
 ---
+import Icon from "@/components/ui/Icon";
+import { medalPicture } from "@/lib/picture";
 import type { LandingOutcome } from "@/lib/quiz-landing";
 
-// One closed <details> per outcome, the title in the summary and the full text inside. The text
+// The cast: one closed <details> per outcome, the picture and the title in the summary and the full text inside. The text
 // is in the server HTML, which is what Search indexes and what the AdSense review reads; what the
 // reader sees before playing is the list of titles. See
 // docs/research/2026-10-20-folded-content-indexing.
@@ -20,26 +22,31 @@ const paragraphs = (text: string) =>
 ---
 
 {outcomes.length > 0 && (
-  <section class={`rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 sm:p-8 ${className}`}>
-    <h2 class="text-xl font-black text-[var(--color-text-primary)]">
+  <section class={className}>
+    <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">
       Os {outcomes.length} resultados possíveis
     </h2>
-    <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+    <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
       Abra um resultado para ler o perfil. O seu aparece no fim do quiz.
     </p>
 
-    <div class="mt-4">
+    <div class="mt-5">
       {outcomes.map((outcome) => (
-        <details class="group border-t border-[var(--color-border)] last:border-b">
-          <summary class="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between gap-4 py-3 font-black text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden">
-            {outcome.title}
-            <svg class="h-[18px] w-[18px] shrink-0 text-[var(--color-text-muted)] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <details class="fold cast">
+          <summary>
+            {outcome.imageUrl
+              ? <img class="emblem" src={medalPicture(outcome.imageUrl, 240)} data-large={medalPicture(outcome.imageUrl, 640)} alt="" width="240" height="240" loading="lazy" decoding="async" />
+              : <span class="cast-star"><Icon name="star" className="h-9 w-9" /></span>}
+            <span class="title">{outcome.title}</span>
+            <Icon name="down" className="h-6 w-6" />
           </summary>
           {outcome.description && (
-            <div class="space-y-3 pb-5 text-[var(--color-text-secondary)]">
-              {paragraphs(outcome.description).map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
+            <div class="fold-body">
+              <div class="reading cast-text">
+                {paragraphs(outcome.description).map((paragraph, i) => (
+                  <p style={`--i:${i}`}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           )}
         </details>
@@ -47,3 +54,129 @@ const paragraphs = (text: string) =>
     </div>
   </section>
 )}
+
+<script>
+  // The large picture comes when the medal grows, and takes the place of the small one only once it is ready.
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const details = event.target as HTMLDetailsElement;
+      const picture = details.open ? details.querySelector<HTMLImageElement>("img[data-large]") : null;
+      if (!picture) return;
+      const large = new Image();
+      large.src = picture.dataset.large!;
+      picture.removeAttribute("data-large");
+      large.decode().then(() => (picture.src = large.src), () => {});
+    },
+    true,
+  );
+</script>
+
+<style>
+  /* Open, the row becomes the character's box: the medal grows out of its corner, the name takes the colour of the quiz
+     and the text comes in a paragraph at a time. The medal is out of the flow, so its growing moves only what follows
+     --medal. */
+  .cast {
+    --medal: 5rem;
+    --row: 5.8rem;
+    position: relative;
+    border-radius: 1.5rem;
+    border-color: transparent;
+    transition: --medal 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.12), background-color 0.3s, margin 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .cast::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--line);
+    content: "";
+    transition: opacity 0.2s;
+  }
+  .cast[open]:not([data-closing]) {
+    --medal: 8rem;
+    margin-block: 0.75rem;
+    background: var(--box);
+  }
+  .cast[open]:not([data-closing]) img,
+  .cast[open]:not([data-closing]) .cast-star {
+    translate: 0.6rem 0.5rem;
+  }
+  .cast[open]:not([data-closing])::after {
+    opacity: 0;
+  }
+  .cast[data-closing] {
+    transition-duration: 0.3s;
+  }
+  .cast > summary {
+    min-height: max(var(--row), calc(var(--medal) + 0.8rem));
+    border-radius: inherit;
+    padding: 0.4rem 0.75rem 0.4rem calc(var(--medal) + 1.1rem);
+  }
+  .cast img,
+  .cast-star {
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    display: grid;
+    width: var(--medal);
+    height: var(--medal);
+    place-items: center;
+    color: var(--tint);
+    transition: scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), translate 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .cast .title {
+    margin-right: auto;
+    font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+    transform-origin: left;
+    transition: color 0.2s, transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .cast > summary:hover .title,
+  .cast[open]:not([data-closing]) .title {
+    color: var(--tint);
+  }
+  .cast[open]:not([data-closing]) .title {
+    transform: translateX(0.7rem) scale(1.16);
+  }
+  .cast-text {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem 1.6rem;
+  }
+  @media (width >= 48rem) {
+    .cast {
+      --medal: 7rem;
+      --row: 7.8rem;
+    }
+    .cast[open]:not([data-closing]) {
+      --medal: 13rem;
+    }
+    /* The medal goes down past the name, and the text stands beside it. */
+    .cast > summary {
+      min-height: var(--row);
+    }
+    .cast-text {
+      min-height: 7rem;
+      padding: 0 2rem 2rem calc(var(--medal) + 2rem);
+    }
+  }
+  @media (hover: hover) {
+    .cast:not([open]) > summary:hover img {
+      scale: 1.08;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cast[open]:not([data-closing]) .cast-text p {
+      animation: rise 0.34s calc(var(--i) * 60ms) backwards cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .cast[data-closing] .cast-text {
+      opacity: 0;
+      transition: opacity 0.16s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cast,
+    .cast .title {
+      transition: none;
+    }
+  }
+</style>

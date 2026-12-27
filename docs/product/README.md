@@ -20,29 +20,60 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Likes and favourites
 
 ### Create a Quiz
-- Quiz editor: title, description, cover (Supabase Storage), tags
+- Quiz editor: title, description, cover (uploaded to R2 through the API), tags
 - Question and answer editor
+- Five types: personality, trivia, poll (two to six options and what everybody chose), "adivinhe a imagem"
+  (a picture that shows itself) and tier list. The editor asks "O que você quer descobrir?" and offers what each one finds out,
+  not its name
+- A quiz whose title or questions look like a poll gets an offer to become one, in the editor and on the author's profile. Only
+  the author changes it, and the link stays
 - Preview before publishing
 - States: DRAFT / PUBLISHED / ARCHIVED
+- Only a quiz that plays right is published: `publishProblems()` in `packages/shared` is the one rule, shown
+  by the editor and enforced by the API. A draft may be incomplete
+
+### A quiz for friends
+- "Quanto meus amigos me conhecem": a person answers at least five questions about themselves and sends a link. Friends guess with
+  a nickname and nothing else, with no account, and the author sees who got what right
+- It opens only by its link (`/amigos/<code>`): out of Google, the lists, the sitemap, the public profile and Google Analytics
+- Who has the link sees nicknames and scores. Only the author sees the right answers and what each friend said
+- The author deletes one answer, all of them or the whole quiz, and a friend deletes their own on the browser they played on.
+  Each answer goes after 90 days
+- `FRIENDS_MODE` in `apps/api/wrangler.toml` turns it off. Turned off, nothing opens, and the author still deletes from the profile
 
 ### Discovery
 - Homepage with trending
 - Explore by tag/category
-- Full-text search (Postgres `to_tsvector`)
+- Search on title and description (a `LIKE` filter in D1)
 - Public creator profiles
 
 ### Gamification (simplified)
-- Automatic XP and levels (Postgres trigger)
-- Daily streak
-- Weekly and all-time leaderboard
+- Automatic XP and levels, worked out by the API on each play
+- Daily streak: a day with any play counts. A shield holds one missed day in each week, from Monday, and nothing on the site speaks
+  of a missed day as a fault. A play that had no connection to be saved keeps its day. Without an account the streak stays in
+  the browser, signed by the API, and joins the account later
+- Challenge of the day (`/desafio`): one quiz for everybody, until midnight in Brasília, with twice the XP on its first play of the
+  day. A rule picks it (`apps/api/src/db/daily.ts`): of the listed quizzes that are not polls, have no open report and are not about
+  the love life of who plays, the one that has waited the longest. It sends no notification and no email, and none of it is Premium
+- Weekly, monthly and all-time leaderboard, beside the lists of quizzes. A play with no account counts if the person signs up
+  on the same browser in the next 7 days
+- Banner, frame, name and comment styles: some from the start, some with an achievement, some Premium
 - Simple achievements for usage, XP, streak, creation and likes received
 
 ### Community
-- Simple comments on published quizzes
+- Comments on published quizzes, with likes and one level of answers
+- Reports of quizzes and comments, and a moderation queue
+- A page where the owner of a work, a brand or a picture asks for a quiz to be taken down (`/rights`), with no account. The
+  request comes first in the same queue, only an admin reads it, and nobody gets an e-mail
+- Whoever publishes a quiz says whether it is about a work or a brand that is not theirs. One that is never carries ads, and
+  stays out of Google and of the lists until AdSense accepts the site (`ADSENSE_ACCEPTED`). A user's quiz with no answer, from
+  before the question, counts as one
 
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)
-- Premium through Stripe (removes ads, badge, advanced stats)
+- Premium through Stripe: the animated styles, the badge, a place and a colour for the person's own quizzes, and their
+  numbers. It never changes XP or position. Off sale until the owner opens it (`PREMIUM_SALES`). What is missing to open it is in
+  [premium-launch.md](premium-launch.md)
 
 ## Out of Scope for v2.0
 
@@ -64,7 +95,8 @@ Do not implement without explicit approval:
 1. **Organic discovery**: Google → quiz page (/quiz/[slug]) → plays → shares the result
 2. **Creation**: logged in → /quiz/new → editor → preview → publishes
 3. **Engagement**: logged in → plays → earns XP → climbs the leaderboard → comes back tomorrow to keep the streak
-4. **Premium conversion**: player sees ads → clicks "Remove ads" → Stripe checkout → premium active
+4. **Premium conversion**: player tries a style on their own profile → Stripe checkout → premium active. Not possible while
+   Premium is off sale
 
 ## Product Decisions
 

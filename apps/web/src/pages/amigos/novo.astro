@@ -1,0 +1,23 @@
+---
+import { friendsFrom, type StoredQuizContent } from "@funsona/shared";
+import FriendsEditor from "@/components/friends/FriendsEditor";
+import Layout from "@/layouts/Layout.astro";
+import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { siteSettings } from "@/lib/site-settings";
+
+const user = await getProfile(Astro);
+if (!user) return Astro.redirect("/login?redirect=/amigos/novo");
+if (!(await siteSettings(Astro)).friends) return Astro.redirect("/quiz/new");
+
+// An older quiz of this person about themselves lends its questions, and stays as it is.
+const from = Astro.url.searchParams.get("from");
+const old = from ? (await apiFetchServer<{ author_id: string; title: string; content: StoredQuizContent }>(Astro, `/quizzes/${encodeURIComponent(from)}`)).data : null;
+const questions = old?.author_id === user.id ? friendsFrom(old.content) : null;
+---
+
+<Layout title="Quanto meus amigos me conhecem | FunSona" description="Responda sobre você, mande o link e veja quem acertou o quê." closed>
+  <div class="friends-page">
+    <h1 class="title mb-3 text-[clamp(2.9rem,13vw,4.4rem)]">Responda sobre você</h1>
+    <FriendsEditor client:load from={questions && { title: old!.title, questions }} />
+  </div>
+</Layout>

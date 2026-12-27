@@ -1,11 +1,31 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
-import { CreateQuizSchema, UpdateQuizSchema, CreateQuizResultSchema } from "@funsona/shared";
+import {
+  CreateQuizSchema,
+  UpdateQuizSchema,
+  CreateQuizResultSchema,
+  DAILY,
+  dayInBrazil,
+  joinStreaks,
+  keepsNoResult,
+  nextPiece,
+  NO_STREAK,
+  playOn,
+  publishProblems,
+  type PlayedDay,
+  type PlayerLook,
+  type QuizTheme,
+  type StoredQuizContent,
+} from "@funsona/shared";
 import type { Env } from "../index.js";
 import { authMiddleware, requireAuth, currentUserId } from "../middleware/auth.js";
 import { requireAdmin } from "../middleware/admin.js";
-import { quizXp } from "../domain/quiz-xp.js";
+import { partsOf, quizXp } from "../domain/quiz-xp.js";
+import { deleteQuizImages } from "../lib/quiz-images.js";
+import { pageNumber } from "../lib/page.js";
+import { withinLimit, writeLimit } from "../lib/write-limit.js";
 import {
+  LISTED,
   getDb,
   newId,
   getQuizBySlug,
@@ -22,18 +42,75 @@ import {
   unlikeQuiz,
   hasLiked,
   insertQuizResult,
+  hasPlayed,
+  hasVoted,
+  visitorPlay,
+  openPieces,
+  getProfileById,
   isAdmin,
   parseJson,
-  createReport,
-  resolveOpenReports,
   serializeQuiz,
 } from "../db/client.js";
-
-const ReportQuizSchema = z.object({
-  reason: z.string().max(500).optional(),
-});
+import { challengeDay, hadDaily } from "../db/daily.js";
+import { readStreak, saveStreak } from "../db/streak.js";
+import { closeReportsOfDeleted } from "../db/moderation.js";
+import { countFinished, countLeft, numbersOf, tallyOf } from "../db/quiz-counts.js";
+import { weeklyClimb } from "../db/ranking.js";
+import { endOfPlay, playStart, playTicket, readTicket, readVisitorDays, visitorDays } from "../lib/play-ticket.js";
+import { takeReport } from "../lib/report.js";
 
 const quizzesApp = new Hono<Env>();
+
+/** A visitor in the ranking of the week, where nobody is saved. */
+const VISITOR: PlayerLook = { handle: "", display_name: "Você", level: 1 };
+const ClaimSchema = z.object({ claims: z.array(z.string().max(1000)).max(20), days: z.string().max(600).nullish() }).refine(({ claims, days }) => claims.length > 0 || days);
+const LeftSchema = z.object({ at: z.number().int().min(0), before: z.number().int().min(0).nullish() });
+
+/** Something that goes along with a play and is not worth losing it. */
+async function extra<T>(what: string, run: () => Promise<T>): Promise<T | null> {
+  try {
+    return await run();
+  } catch (error) {
+    console.error(`[PLAY] ${what}`, error instanceof Error ? error.message : error);
+    return null;
+  }
+}
+
+/** Whether the votes of a play of a poll count. An account that voted already sends only the questions that the author added since
+ *  then, so all of them again is a second vote. A connection has a limit, with or without an account: that is what holds whoever
+ *  insists. The play itself is saved either way. */
+async function votesCount(c: Context<Env>, quizId: string, { questions }: StoredQuizContent, answers: Record<string, string>): Promise<boolean> {
+  const userId = c.get("userId");
+  if (userId && (questions ?? []).every(({ id }) => id && id in answers) && (await hasVoted(c.env, userId, quizId))) return false;
+  return withinLimit(c, "vote", quizId);
+}
+
+/** What saved plays did to the person's place in the week. Null when they brought no XP. */
+async function climbOf(env: Env["Bindings"], userId: string, plays: { id: string; xp_gained: number }[]) {
+  const gained = plays.reduce((sum, play) => sum + play.xp_gained, 0);
+  if (gained === 0) return null;
+  return extra("climb", async () => {
+    const { handle, display_name, avatar_url, level, is_premium, outfit } = (await getProfileById(env, userId))!;
+    return weeklyClimb(env, { handle, display_name, avatar_url, level, is_premium, outfit }, gained, { userId, playIds: plays.map(({ id }) => id) });
+  });
+}
+
+/** The pieces that plays opened, and the next one. */
+const piecesAfter = (env: Env["Bindings"], userId: string) =>
+  extra("pieces", async () => {
+    const { opened, fresh, counts } = await openPieces(env, userId);
+    return { fresh, next: nextPiece(counts, opened) };
+  });
+
+/** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
+ *  shows again if they come back. Only the platform makes a quiz keep no result, straight in the database, and an edit leaves it. */
+async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unknown, before?: string | null) {
+  const { theme } = (sent ?? {}) as { theme?: QuizTheme | null };
+  const premium = (await getProfileById(env, authorId))?.is_premium;
+  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean }>(before, {});
+  const kept = premium && theme !== undefined ? theme : had.theme;
+  return { ...normalizeSettings(sent), ...(kept && { theme: kept }), ...(keepsNoResult({ settings: had }) && { private_result: true }) };
+}
 const DEFAULT_SETTINGS = {
   show_correct_answers: true,
   randomize_questions: false,
@@ -139,8 +216,9 @@ function normalizeSettings(settings: unknown) {
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
-  const pageNum = Math.max(1, parseInt(page));
-  const limitNum = Math.min(50, Math.max(1, parseInt(limit)));
+  const pageNum = pageNumber(page);
+  // `|| default`: parseInt of a non-number is NaN, which D1 refused to bind, so ?limit=abc was a 500.
+  const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 20));
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
   const { data, total } = await listQuizzes(c.env, {
@@ -212,20 +290,21 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
     .slice(0, 4)
     .map(([tag]) => tag);
 
-  const baseSelect = "id, slug, title, description, cover_url, type, likes_count, attempts_count, tags";
+  const baseSelect = "id, slug, title, description, cover_url, COALESCE(game, type) AS type, likes_count, attempts_count, tags";
 
   let personalized: QuizSummary[] = [];
   if (preferredTags.length > 0) {
-    const likeClauses = preferredTags.map(() => "tags LIKE ?").join(" OR ");
+    // instr(), not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a tag has no length limit.
+    const tagClauses = preferredTags.map(() => "instr(lower(tags), ?) > 0").join(" OR ");
     const { results } = await db
-      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 AND (${likeClauses}) ORDER BY attempts_count DESC LIMIT 48`)
-      .bind(...preferredTags.map((t) => `%"${t}"%`))
+      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
+      .bind(...preferredTags.map((t) => JSON.stringify(t)))
       .all<QuizSummary & { tags: string }>();
     personalized = results.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
   }
 
   const { results: popularData } = await db
-    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE status = 'PUBLISHED' AND ads_eligible = 1 ORDER BY attempts_count DESC LIMIT 80`)
+    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} ORDER BY attempts_count DESC LIMIT 80`)
     .all<QuizSummary & { tags: string }>();
   const popular = popularData.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
 
@@ -247,11 +326,14 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
 quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input", details: parsed.error.format() }, 400);
+    // Only the publish rule speaks to the author. The rest of the schema speaks to whoever calls the API.
+    const problem = parsed.error.issues.find((issue) => issue.code === "custom");
+    return c.json({ success: false, error: problem?.message ?? "Invalid input", details: parsed.error.format() }, 400);
   }
+  const { type } = parsed.data;
 
   const slug =
     normalizeRequestedSlug(parsed.data.slug) || `${slugify(parsed.data.title)}-${Date.now().toString(36)}`;
@@ -259,6 +341,9 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
   if (await slugExists(c.env, slug)) {
     return c.json({ success: false, error: "Slug already exists" }, 409);
   }
+
+  const limited = await writeLimit(c, "quiz");
+  if (limited) return limited;
 
   const normalizedTags = normalizeTags(parsed.data.tags);
   const id = newId();
@@ -269,14 +354,15 @@ quizzesApp.post("/", authMiddleware, requireAuth, async (c) => {
     title: parsed.data.title,
     description: parsed.data.description ?? null,
     cover_url: parsed.data.cover_url ?? null,
-    type: parsed.data.type,
+    type,
     status: parsed.data.status ?? "DRAFT",
     content: parsed.data.content,
     intro_content: (parsed.data as Record<string, unknown>).intro_content ?? null,
-    settings: normalizeSettings(parsed.data.settings) ?? {},
+    settings: await settingsToKeep(c.env, userId, parsed.data.settings),
     author_id: userId,
     language: parsed.data.language ?? "pt",
     tags: normalizedTags,
+    others_work: parsed.data.others_work,
   });
 
   await syncQuizTags(c.env, id, normalizedTags);
@@ -289,7 +375,7 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const id = c.req.param("id");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = UpdateQuizSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -305,16 +391,30 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
 
   const byAdmin = await isAdmin(c.env, userId);
 
-  // ARCHIVED is how an admin hides a quiz (POST "/:id/hide" below), so only an admin lifts it.
+  // ARCHIVED is how moderation hides a quiz (routes/moderation.ts), so only moderation lifts it.
   if (quiz.status === "ARCHIVED" && (parsed.data.status ?? "ARCHIVED") !== "ARCHIVED" && !byAdmin) {
     return c.json({ success: false, error: "Archived quiz" }, 403);
   }
+
+  // Only when the edit touches what the rule reads: a quiz published before the rule can still get a new title.
+  const { type, status, content } = parsed.data;
+  if (type !== undefined || status !== undefined || content !== undefined) {
+    const [problem] = publishProblems({
+      type: type ?? quiz.type,
+      status: status ?? quiz.status,
+      content: content ?? parseJson<StoredQuizContent>(quiz.content, {}),
+    });
+    if (problem) return c.json({ success: false, error: problem.message }, 400);
+  }
+
+  const limited = byAdmin ? null : await writeLimit(c, "edit");
+  if (limited) return limited;
 
   const normalizedTags = parsed.data.tags !== undefined ? normalizeTags(parsed.data.tags) : undefined;
   const updates = {
     ...parsed.data,
     ...(normalizedTags !== undefined ? { tags: normalizedTags } : {}),
-    ...(parsed.data.settings !== undefined ? { settings: normalizeSettings(parsed.data.settings) ?? {} } : {}),
+    ...(parsed.data.settings !== undefined ? { settings: await settingsToKeep(c.env, userId, parsed.data.settings, quiz.settings) } : {}),
     // The approval is for the text an admin read, so an edit sends the quiz back to review.
     ...(quiz.ads_eligible && !byAdmin ? { ads_eligible: 0 } : {}),
   };
@@ -324,6 +424,8 @@ quizzesApp.patch("/:id", authMiddleware, requireAuth, async (c) => {
   if (normalizedTags !== undefined) {
     await syncQuizTags(c.env, id, normalizedTags);
   }
+  // The edit is saved whatever happens to the pictures it left out.
+  await deleteQuizImages(c.env, quiz, updated!).catch((error) => console.error("Pictures left after an edit:", error));
 
   return c.json({ success: true, data: serializeQuiz(updated!) });
 });
@@ -334,19 +436,34 @@ quizzesApp.delete("/:id", authMiddleware, requireAuth, async (c) => {
 
   const id = c.req.param("id");
   const quiz = await getQuizById(c.env, id);
-  if (!quiz || quiz.author_id !== userId) {
+  if (!quiz) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+  if (quiz.author_id !== userId) {
     return c.json({ success: false, error: "Forbidden" }, 403);
   }
 
+  // Pictures first: if the bucket fails, the quiz is still there and the author can try again. The other way
+  // round would leave them public with no row that names them.
+  await deleteQuizImages(c.env, quiz);
   await deleteQuiz(c.env, id);
+  await closeReportsOfDeleted(c.env, "quiz", id);
   return c.json({ success: true });
+});
+
+// A play started. Nothing is stored: the browser keeps this, and sends it back with a result that had to wait for a connection.
+quizzesApp.get("/:id/start", async (c) => {
+  const playId = z.string().uuid().safeParse(c.req.query("play"));
+  if (!playId.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  c.header("Cache-Control", "no-store");
+  return c.json({ success: true, data: { start: await playStart(c.env, c.req.param("id"), playId.data) } });
 });
 
 // Submit quiz result
 quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
   const userId = c.get("userId");
-  const body = await c.req.json();
+  const body = await c.req.json().catch(() => null);
   const parsed = CreateQuizResultSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ success: false, error: "Invalid input" }, 400);
@@ -357,25 +474,107 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
     return c.json({ success: false, error: "Quiz not found" }, 404);
   }
 
+  const limited = await writeLimit(c, "play");
+  if (limited) return limited;
+
+  const keeps = !keepsNoResult({ settings: parseJson(quiz.settings, {}) });
+  const resultValue = keeps ? (parsed.data.result_value ?? null) : null;
+  const content = parseJson<StoredQuizContent>(quiz.content, {});
+  const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
+  const { answers, left_at, days, play_id: playId } = parsed.data;
+  const now = new Date();
+  const today = dayInBrazil(now);
+  let ended = await endOfPlay(c.env, quizId, parsed.data, now);
+  const votes = answers && quiz.type === "DUEL" ? await votesCount(c, quizId, content, answers) : true;
+  const count = () =>
+    extra("counts", () => countFinished(c.env, { id: quizId, type: quiz.type, content }, { result: resultValue, answers: votes ? answers : undefined, leftAt: left_at }));
+
   if (!userId) {
-    await incrementQuizAttempts(c.env, quizId);
-    return c.json({ success: true, data: null }, 201);
+    const { first, arrived } = playId ? await visitorPlay(c.env, playId, now) : { first: true, arrived: now };
+    if (arrived < ended) ended = arrived;
+    // Together: the database is far from who plays, and one after the other the person waits for each trip.
+    const [daily] = await Promise.all([extra("daily", () => challengeDay(c.env, quizId, ended)), first && incrementQuizAttempts(c.env, quizId), first && count()]);
+    // Nothing of a visitor is kept. The ticket makes the play theirs if they sign up, and the place is the one it would take today.
+    const before = (days && (await readVisitorDays(c.env, days))) || { streak: NO_STREAK, daily: null };
+    const doubled = Boolean(daily) && before.daily !== daily;
+    const worth = doubled ? xp * DAILY.times : xp;
+    const streak = playOn(before.streak, daily ?? dayInBrazil(ended));
+    const [claim, token, climb] = await Promise.all([
+      playTicket(c.env, { quizId, resultValue, xp, daily: doubled ? daily : null, playId }),
+      visitorDays(c.env, { streak, daily: daily ?? before.daily }),
+      extra("climb", () => weeklyClimb(c.env, VISITOR, worth)),
+    ]);
+    const day: PlayedDay = { today, streak, grew: streak !== before.streak, daily: daily ? { day: daily, doubled } : null, token };
+    return c.json({ success: true, data: { xp_gained: 0, climb: null, day, guest: climb && { xp: worth, claim, climb } } }, 201);
   }
 
-  const canonicalResultType = quiz.type === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY";
-  const resultValue = parsed.data.result_value ?? null;
-  const questions = parseJson<{ questions?: unknown[] | null }>(quiz.content, {}).questions ?? [];
+  const challenge = await extra("daily", () => challengeDay(c.env, quizId, ended));
+  const { streak, grew, daily, doubled, repeated, ...saved } = await insertQuizResult(c.env, { quizId, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: challenge, ended, playId });
+  const day: PlayedDay = { today, streak, grew, daily: daily ? { day: daily, doubled } : null };
+  const [climb, pieces] = await Promise.all([climbOf(c.env, userId, [saved]), piecesAfter(c.env, userId), !repeated && count()]);
+  return c.json({ success: true, data: { ...saved, day, climb, pieces } }, 201);
+});
 
-  const data = await insertQuizResult(c.env, {
-    quizId,
-    userId,
-    quizType: quiz.type,
-    resultType: canonicalResultType,
-    resultValue,
-    xpGained: quizXp(quiz.type, questions.length, resultValue),
-  });
+// The plays from before the account, by the tickets that the browser kept, and the days in a row. A quiz that the person has
+// played since then, or a ticket handed in twice, brings nothing.
+quizzesApp.post("/results/claim", authMiddleware, requireAuth, async (c) => {
+  const userId = currentUserId(c);
+  const parsed = ClaimSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const limited = await writeLimit(c, "claim");
+  if (limited) return limited;
 
-  return c.json({ success: true, data }, 201);
+  const today = dayInBrazil(new Date());
+  const plays = (await Promise.all(parsed.data.claims.map((ticket) => readTicket(c.env, ticket)))).filter((play) => play !== null).sort((a, b) => a.at - b.at);
+  // Before the plays, which look at the streak to give achievements. A browser from before the streak was signed has only the tickets.
+  const visitor = parsed.data.days ? await readVisitorDays(c.env, parsed.data.days) : null;
+  const own = await readStreak(c.env, userId);
+  const streak = joinStreaks(own, visitor?.streak ?? plays.reduce((state, { at }) => playOn(state, dayInBrazil(new Date(at))), NO_STREAK), today);
+  if (streak.last && (streak.days !== own.days || streak.last !== own.last || streak.best !== own.best)) await saveStreak(c.env, userId, streak);
+
+  const saved: { id: string; xp_gained: number; doubled: boolean }[] = [];
+  for (const { quizId, resultValue, xp, daily, playId } of plays) {
+    const quiz = await getQuizById(c.env, quizId);
+    if (!quiz || quiz.status !== "PUBLISHED") continue;
+    const newDaily = daily && !(await hadDaily(c.env, userId, daily)) ? daily : null;
+    if (!newDaily && (await hasPlayed(c.env, userId, quiz.id))) continue;
+    const { repeated, ...play } = await insertQuizResult(c.env, { quizId: quiz.id, userId, quizType: quiz.type, resultValue, xpGained: xp, daily: newDaily, counted: true, playId });
+    if (!repeated) saved.push(play);
+  }
+  const xp_gained = saved.reduce((sum, play) => sum + play.xp_gained, 0);
+  const daily = plays.at(-1)?.daily;
+  const day: PlayedDay = { today, streak, grew: false, daily: daily ? { day: daily, doubled: saved.at(-1)?.doubled ?? false } : null };
+  return c.json({ success: true, data: { xp_gained, day, climb: await climbOf(c.env, userId, saved), pieces: await piecesAfter(c.env, userId) } }, 201);
+});
+
+// Somebody closed the page in the middle of a quiz. It is only a count: which question, not who.
+quizzesApp.post("/:id/left", async (c) => {
+  const parsed = LeftSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ success: false, error: "Invalid input" }, 400);
+  const quiz = await getQuizById(c.env, c.req.param("id"));
+  if (!quiz || quiz.status !== "PUBLISHED") return c.json({ success: false, error: "Quiz not found" }, 404);
+  const parts = partsOf(quiz.type, parseJson<StoredQuizContent>(quiz.content, {}));
+  const { at, before = null } = parsed.data;
+  if (at >= parts || (before ?? 0) >= parts) return c.json({ success: false, error: "Invalid input" }, 400);
+  const limited = await writeLimit(c, "left");
+  if (limited) return limited;
+  await countLeft(c.env, quiz.id, at, before);
+  return c.json({ success: true });
+});
+
+// What everybody chose, for the types that show it.
+quizzesApp.get("/:slug/tally", async (c) => {
+  const quiz = await getQuizBySlug(c.env, c.req.param("slug"));
+  if (!quiz) return c.json({ success: false, error: "Quiz not found" }, 404);
+  return c.json({ success: true, data: await tallyOf(c.env, quiz.id) });
+});
+
+// What happened with a quiz, for its author. Premium.
+quizzesApp.get("/:id/numbers", authMiddleware, requireAuth, async (c) => {
+  const quiz = await getQuizById(c.env, c.req.param("id"));
+  if (!quiz || quiz.author_id !== currentUserId(c)) return c.json({ success: false, error: "Quiz not found" }, 404);
+  if (!(await getProfileById(c.env, quiz.author_id))?.is_premium) return c.json({ success: false, error: "Os números são do Premium." }, 403);
+  return c.json({ success: true, data: await numbersOf(c.env, { id: quiz.id, type: quiz.type, content: parseJson<StoredQuizContent>(quiz.content, {}) }) });
 });
 
 // Like a quiz
@@ -383,6 +582,13 @@ quizzesApp.post("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  if (!(await getQuizById(c.env, quizId))) {
+    return c.json({ success: false, error: "Quiz not found" }, 404);
+  }
+
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await likeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -392,6 +598,9 @@ quizzesApp.delete("/:id/like", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
 
   const quizId = c.req.param("id");
+  const limited = await writeLimit(c, "like");
+  if (limited) return limited;
+
   await unlikeQuiz(c.env, quizId, userId);
   return c.json({ success: true });
 });
@@ -406,37 +615,16 @@ quizzesApp.get("/:id/like", authMiddleware, async (c) => {
   return c.json({ success: true, data: { liked } });
 });
 
-// Report a quiz (auth required)
-quizzesApp.post("/:id/report", authMiddleware, requireAuth, async (c) => {
-  const userId = currentUserId(c);
-
+// Report a quiz, with an account or without
+quizzesApp.post("/:id/report", authMiddleware, async (c) => {
   const quizId = c.req.param("id");
-  const body = await c.req.json().catch(() => ({}));
-  const parsed = ReportQuizSchema.safeParse(body);
-  if (!parsed.success) {
-    return c.json({ success: false, error: "Invalid input" }, 400);
-  }
-
-  const quiz = await getQuizById(c.env, quizId);
-  if (!quiz) {
-    return c.json({ success: false, error: "Quiz not found" }, 404);
-  }
-
-  await createReport(c.env, "quiz", quizId, userId, parsed.data.reason || null);
-  return c.json({ success: true }, 201);
-});
-
-// Hide a quiz by archiving it (admin only)
-quizzesApp.post("/:id/hide", authMiddleware, requireAdmin, async (c) => {
-  const quizId = c.req.param("id");
-  await updateQuiz(c.env, quizId, { status: "ARCHIVED" });
-  await resolveOpenReports(c.env, "quiz", quizId, "hidden");
-  return c.json({ success: true });
+  return takeReport(c, "quiz", quizId, async () => Boolean(await getQuizById(c.env, quizId)));
 });
 
 // Community quizzes publish instantly with no review (see POST "/" above),
 // so ads are gated separately: a quiz only shows AdSlot once an admin has
 // looked at it and flipped this flag. See migration 0004_ads_eligible.sql.
+// One about somebody else's work never shows them: packages/shared/src/listing.ts.
 quizzesApp.post("/:id/approve-ads", authMiddleware, requireAdmin, async (c) => {
   const quizId = c.req.param("id");
   const updated = await updateQuiz(c.env, quizId, { ads_eligible: 1 });

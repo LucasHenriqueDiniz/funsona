@@ -26,11 +26,20 @@ const BODY = `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Instabilidade no FunSona</title>
+    <style>
+      body { box-sizing: border-box; display: grid; align-content: center; min-height: 100vh; margin: 0; padding: 2rem 1.25rem; background: #0d0b1c; color: #f7f7ff; font: 500 1.2rem/1.45 "Sofia Sans", system-ui, sans-serif; }
+      main { width: min(100%, 44rem); margin: auto; }
+      h1 { margin: 0; font: 900 clamp(3.4rem, 15vw, 7rem)/0.9 "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif; text-transform: uppercase; }
+      a { display: inline-block; margin-right: 0.5rem; border-radius: 0.9rem; background: #b8a6ff; padding: 1rem 1.5rem; color: #1d1140; font-weight: 700; text-decoration: none; }
+      a + a { background: #2b2550; color: #fff; }
+    </style>
   </head>
   <body>
-    <h1>Estamos com instabilidade</h1>
-    <p>Não conseguimos carregar esta página agora. Tente de novo em alguns minutos.</p>
-    <p><a href="/">Voltar para o início</a></p>
+    <main>
+      <h1>Estamos com instabilidade</h1>
+      <p>Não conseguimos carregar esta página agora. Tente de novo em alguns minutos.</p>
+      <p><a href="">Tentar de novo</a><a href="/">Voltar para o início</a></p>
+    </main>
   </body>
 </html>
 `;

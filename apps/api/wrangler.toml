@@ -28,8 +28,30 @@ bucket_name = "funsona-quiz-images"
 binding = "PROFILE_MEDIA"
 bucket_name = "funsona-profile-media"
 
+# Writes that one connection may send in a minute: src/middleware/flood.ts. Wrangler 4.36 calls this [[ratelimits]].
+[[unsafe.bindings]]
+name = "WRITES"
+type = "ratelimit"
+namespace_id = "4201"
+simple = { limit = 240, period = 60 }
+
+# Deletes old messages and reports once a day: src/lib/retention.ts.
+[triggers]
+crons = ["5 7 * * *"]
+
+# Keeps what the code writes in the log for some days, to be read in the Cloudflare dashboard. Without it, only who is listening
+# at that moment sees it. The requests themselves are not kept: they carry the address of who made them.
+[observability.logs]
+enabled = true
+invocation_logs = false
+
 [vars]
 ENVIRONMENT = "production"
+# "on" opens the Premium checkout. See premiumOnSale() in src/lib/env.ts before turning it on.
+PREMIUM_SALES = "off"
+# "on" opens "Quanto meus amigos me conhecem". Turning it off closes the links and the offers, and deletes nothing: friendsOn()
+# in src/lib/env.ts.
+FRIENDS_MODE = "on"
 
 # Local dev vars
 [env.dev]
