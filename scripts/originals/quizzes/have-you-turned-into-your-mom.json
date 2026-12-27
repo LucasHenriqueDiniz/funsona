@@ -1,0 +1,561 @@
+{
+  "slug": "have-you-turned-into-your-mom",
+  "language": "en",
+  "version_of": "voce-ja-virou-a-sua-mae",
+  "type": "PERSONALITY",
+  "title": "Have you turned into your mom? The mom phrases test",
+  "description": "“Take a jacket.” “We have food at home.” Ten questions to measure what percent of your mom has already taken over.",
+  "tags": [
+    "Funny",
+    "Family"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "It starts slow. One day you compliment a dish towel. The next you're saving a butter tub for leftovers, and before you know it you've yelled “you think money grows on trees?” at a kid who isn't even yours.\n\nIt happens to sons, to daughters, to everyone who swore they never would. No judgment. Bring a jacket.",
+    "what_youll_learn": "The exact percentage of mom already living in you, which phrases gave you away and what you still need to complete the set. At the top result, there's no going back.",
+    "how_scoring_works": "Each answer adds points near one of five steps. Works for guys too, and in that case the result usually comes with a sigh that sounds just like hers. Send it to your mom after. She'll say she doesn't do any of that."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Someone's heading out and it's sunny",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "“Bye”",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "“Have fun, good luck”",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌥️",
+          "label": "“Isn't it going to get chilly?”",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☂️",
+          "label": "“Take a jacket”",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👵",
+          "label": "I already packed a jacket in their backpack",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-3581bd25ceb96577.webp"
+    },
+    {
+      "id": "q2",
+      "title": "An empty ice cream tub",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Trash",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧼",
+          "label": "I wash it, might come in handy",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📦",
+          "label": "It goes on the stack with the others",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫘",
+          "label": "There's already chili in it",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-80afaea60a93384d.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The bedroom light was left on",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Didn't notice",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👉",
+          "label": "I turn it off when I walk by",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "I turn it off and sigh loudly",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏢",
+          "label": "“Do you own stock in the electric company?”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-4e30d176d039c327.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Everyone wants to order takeout",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "I want two",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💸",
+          "label": "Let me look for a coupon",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥚",
+          "label": "There's eggs, there's bread, we can make something",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍛",
+          "label": "“WE HAVE FOOD AT HOME”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-fcb58f1dd6f438ce.webp"
+    },
+    {
+      "id": "q5",
+      "title": "You lost something. What happens?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📞",
+          "label": "I call my mom and she knows where it is",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌪️",
+          "label": "I tear the house apart",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "I find it, everything has its place",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Others lose things: “if I go in there and find it…”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-554268154a5b8985.webp"
+    },
+    {
+      "id": "q6",
+      "title": "How's your “good morning” in the family chat?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔕",
+          "label": "It's muted",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👍",
+          "label": "A thumbs up",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌼",
+          "label": "I send a flower when I remember",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙏",
+          "label": "Picture, prayer and everybody's name",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-77dd86e62ba0b447.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Company arrives in ten minutes",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Let them come",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Throw everything in the bedroom, shut the door",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧽",
+          "label": "Clean the bathroom, that's where they notice",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Spotless, cake baking and “excuse the mess”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-0f0992ac50558d79.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What's in your bag?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📱",
+          "label": "Phone and earbuds",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "That and a charger",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧻",
+          "label": "Tissues, meds, nail file, hair tie",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍬",
+          "label": "All that plus a mint from 2023, still good",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-c3839a863f313f4a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You're sick. What do you take?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😭",
+          "label": "Cuddles",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "Whatever the internet says",
+          "outcomeWeights": {
+            "m8": 3,
+            "m31": 4,
+            "m58": 3,
+            "m84": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍋",
+          "label": "Garlic tea with honey and lemon",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧴",
+          "label": "I rub on an ointment that fixes everything",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-a348cd82538abd17.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Somebody told you “everyone's going”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "Then I'm going",
+          "outcomeWeights": {
+            "m8": 5,
+            "m31": 3,
+            "m58": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "I ask who everyone is",
+          "outcomeWeights": {
+            "m8": 1,
+            "m31": 3,
+            "m58": 4,
+            "m84": 3,
+            "m100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧐",
+          "label": "I want one of their moms' phone numbers",
+          "outcomeWeights": {
+            "m31": 1,
+            "m58": 3,
+            "m84": 4,
+            "m100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌊",
+          "label": "“You're not everyone”",
+          "outcomeWeights": {
+            "m58": 1,
+            "m84": 3,
+            "m100": 5
+          }
+        }
+      ],
+      "image": "question-100d7a0adc8a0a18.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "m8",
+      "title": "8% mom: still a full-time kid",
+      "description": "You called her last week to ask how to make rice.\n\nYou don't know where the water shutoff is, you have no opinion on fabric softener and you think towels wash themselves. That's all fine, enjoy it. One day you'll buy a mop and feel something strange.\n\nCall her today. Without needing anything. She'll think something happened.",
+      "image": "outcome-6ae91d33c08836a4.webp"
+    },
+    {
+      "key": "m31",
+      "title": "31% mom: the first signs",
+      "description": "Yesterday you turned off a light and grumbled. Nobody heard, but you did.\n\nThere's already a plastic bag folded into a triangle in your drawer. You still laugh when you catch yourself, and that laugh is exactly what disappears at the next stage.\n\nCareful around sales on food containers. That's how it gets in.",
+      "image": "outcome-83090c102b6344fa.webp"
+    },
+    {
+      "key": "m58",
+      "title": "58% mom: you own lids with no tubs",
+      "description": "“You're going out like that?” It came out of your mouth, word for word, with your hand on your hip.\n\nYou know what tomatoes cost, you save pickle jars and you answer “we'll see,” which means no. Your friends already ask if you have something for a headache. You do. Three kinds.\n\nHalfway there. It's all downhill from here.",
+      "image": "outcome-1f34401a44c65b0a.webp"
+    },
+    {
+      "key": "m84",
+      "title": "84% mom: you count to three now",
+      "description": "“One… two…” And the person listened, at thirty-four years old.\n\nYou send voice memos while pacing around the house, sign your texts with your name and say “I'm not gonna say anything” right before talking for twenty minutes. The slipper is still on your foot. For now.\n\nThe sweet part is that nobody near you goes hungry or cold.",
+      "image": "outcome-47e00a916c8d5f89.webp"
+    },
+    {
+      "key": "m100",
+      "title": "100% mom: transformation complete",
+      "description": "You read the question and answered in her voice.\n\nYou keep spare jackets for other people in the car. You have opinions on everyone's hair. When someone says “I'm fine,” you say “no you're not” and you're right. No use fighting it, and deep down you don't want to.\n\nNow sit down a minute. The dishes can wait. (You won't sit, we know.)",
+      "image": "outcome-90dcb08e3a638be7.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow hen-close | HAVE YOU / TURNED INTO / YOUR MOM? | 🧥 🍲 🩴 | TAKE THE TEST"
+  },
+  "cover": "cover-s19d68fdee3e45a72.webp"
+}

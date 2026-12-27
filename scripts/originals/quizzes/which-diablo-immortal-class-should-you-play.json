@@ -1,0 +1,694 @@
+{
+  "slug": "which-diablo-immortal-class-should-you-play",
+  "language": "en",
+  "version_of": "qual-classe-diablo-immortal-voce-deve-jogar",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Diablo Immortal class should you play? Hell is hiring",
+  "description": "Barbarian, Crusader, Demon Hunter, Monk, Necromancer, Wizard, Blood Knight, or Druid? Ten questions before you hit create.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody has spent forty minutes on the character creation screen and then picked Barbarian. We're saving you the forty minutes.\n\nTen questions about red doors, campfires, and that friend who grabs the loot before you do. Good if you play, and good if you just like skulls.",
+    "what_youll_learn": "Which class fits the way you solve problems: smashing, faith, from way back, polite punching, dead helpers, fire, blood, or a bear. The game has ten classes and eight fit in here. The other two are waiting in line.",
+    "how_scoring_works": "Each answer gives 2 points to one class and 1 to another, and the biggest total wins. No luck and no loot box decides it, which is already progress."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A red door is glowing at the end of the hall",
+      "gif": "Rs4BPbB2AHLJhxDujn",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Ran right in. What door?",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✝️",
+          "label": "Said a quick prayer and went first",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏹",
+          "label": "Set a trap and waited for something to come out",
+          "outcomeWeights": {
+            "cacador": 2,
+            "arcanista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Sat down. It can come to me",
+          "outcomeWeights": {
+            "monge": 2,
+            "cruzado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💀",
+          "label": "Sent a skeleton to take a peek",
+          "outcomeWeights": {
+            "necromante": 2,
+            "cacador": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📜",
+          "label": "Ooh, that's a rune of the third kind, gorgeous",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🩸",
+          "label": "It knows me. Long story",
+          "outcomeWeights": {
+            "cavaleiro_sangrento": 2,
+            "cacador": 1
+          }
+        },
+        {
+          "id": "a8",
+          "sticker": "🐺",
+          "label": "Sniffed it first",
+          "outcomeWeights": {
+            "druida": 2,
+            "barbaro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Lilith offered you a job",
+      "gif": "bwtQLuX8kkq5yNtCTP",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💼",
+          "label": "Spat on the floor. That's a no",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛡️",
+          "label": "Said thanks and pulled out my shield",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Took it, to find out where she sleeps",
+          "outcomeWeights": {
+            "cacador": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩸",
+          "label": "I've worked for worse, and the uniform is cute",
+          "outcomeWeights": {
+            "cavaleiro_sangrento": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔮",
+          "label": "Is there a library?",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "necromante": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Evening, everyone's around the campfire",
+      "gif": "ZHcvwYeiLy2ijHhloc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍖",
+          "label": "Eat, drink, fall asleep sitting up",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Sit with my back to the fire, watching the dark",
+          "outcomeWeights": {
+            "cacador": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍵",
+          "label": "Make tea and ask how everybody's doing",
+          "outcomeWeights": {
+            "monge": 2,
+            "cruzado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🃏",
+          "label": "Tell a graveyard story. It's a true one",
+          "outcomeWeights": {
+            "necromante": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "I lit the fire. From over there",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "barbaro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐺",
+          "label": "The wolves lay down next to me",
+          "outcomeWeights": {
+            "druida": 2,
+            "cacador": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "The city is under siege",
+      "gif": "F1QmiqhE7XYzOT1JM4",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏰",
+          "label": "I'll hold the gate",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "barbaro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪓",
+          "label": "I'll walk out the gate",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌩️",
+          "label": "Rain, lightning, and a little earthquake",
+          "outcomeWeights": {
+            "druida": 2,
+            "arcanista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦴",
+          "label": "There's an old cemetery outside. Lucky us",
+          "outcomeWeights": {
+            "necromante": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "Spent the night teaching the locals to fight back",
+          "outcomeWeights": {
+            "monge": 2,
+            "cruzado": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "A legendary item dropped and there's only one",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "Grabbed it. Take it up with my hand",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "Gave it to whoever needs it more",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎲",
+          "label": "It was in my bag before you all looked",
+          "outcomeWeights": {
+            "cacador": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Don't need it. Trade you for some fruit?",
+          "outcomeWeights": {
+            "monge": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📚",
+          "label": "Ran the numbers on who'd use it best. It's me",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧛",
+          "label": "It matched my cape",
+          "outcomeWeights": {
+            "cavaleiro_sangrento": 2,
+            "arcanista": 1
+          }
+        }
+      ],
+      "image": "question-15977b40ac347891.webp"
+    },
+    {
+      "id": "q6",
+      "title": "The whole party's down and you're the last one",
+      "still": "Ab2-WW1skOM.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚰️",
+          "label": "Get up. There you go. You too. Most of you, anyway",
+          "outcomeWeights": {
+            "necromante": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "I stand in front of them until it's over",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "barbaro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "Now it's a fair fight",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌿",
+          "label": "Went beast, handled it, came back to patch them up",
+          "outcomeWeights": {
+            "druida": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "I've never missed one on my own",
+          "outcomeWeights": {
+            "cacador": 2,
+            "arcanista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "People say you overdid it",
+      "still": "RtSmAwpVHsA.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Did it work? Then I didn't overdo it",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "arcanista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "I came in spinning a red spear. That was the idea",
+          "outcomeWeights": {
+            "cavaleiro_sangrento": 2,
+            "barbaro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "It was only a small meteor",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧮",
+          "label": "Apologized and rebuilt the bridge",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧎",
+          "label": "Twelve skeletons is the minimum for a dinner party",
+          "outcomeWeights": {
+            "necromante": 2,
+            "cavaleiro_sangrento": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "The boss has three health bars",
+      "gif": "Ctm64foiwqrzxjlrIT",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😏",
+          "label": "Only three?",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📿",
+          "label": "Seventy punches per bar, no rush",
+          "outcomeWeights": {
+            "monge": 2,
+            "cruzado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Found a corner where it can't reach me",
+          "outcomeWeights": {
+            "cacador": 2,
+            "arcanista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❄️",
+          "label": "Freeze, burn, freeze, burn",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "cacador": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐻",
+          "label": "Went bear for the first one, wolf for the second",
+          "outcomeWeights": {
+            "druida": 2,
+            "barbaro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💀",
+          "label": "I'm back here, my helpers have it covered",
+          "outcomeWeights": {
+            "necromante": 2,
+            "cacador": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "How do people introduce you?",
+      "gif": "tEo83DjjDKqbb9ZrJh",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📯",
+          "label": "\"Careful, they hug hard\"",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "\"You can trust them with your eyes closed\"",
+          "outcomeWeights": {
+            "cruzado": 2,
+            "monge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✨",
+          "label": "\"You're here? Since when?\"",
+          "outcomeWeights": {
+            "cacador": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦌",
+          "label": "\"Go ahead and ask, but clear your afternoon\"",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛓️",
+          "label": "\"Just don't judge their friends\"",
+          "outcomeWeights": {
+            "necromante": 2,
+            "druida": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Hell closed down, and it's Monday",
+      "gif": "GsMFrKwX4APsBHBeUP",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌄",
+          "label": "A drink, then go find more trouble",
+          "outcomeWeights": {
+            "barbaro": 2,
+            "cavaleiro_sangrento": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍺",
+          "label": "Walk back to the monastery",
+          "outcomeWeights": {
+            "monge": 2,
+            "cruzado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "A cabin in the woods, no neighbors",
+          "outcomeWeights": {
+            "druida": 2,
+            "cacador": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Write it all down, with footnotes",
+          "outcomeWeights": {
+            "arcanista": 2,
+            "necromante": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪦",
+          "label": "Return my helpers one by one, respectfully",
+          "outcomeWeights": {
+            "necromante": 2,
+            "cruzado": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌲",
+          "label": "Sleep all day, like always",
+          "outcomeWeights": {
+            "cavaleiro_sangrento": 2,
+            "cacador": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "barbaro",
+      "title": "Your class is Barbarian",
+      "description": "You didn't even read the skills. You clicked the biggest one.\n\nYour plan is to get close and let the rest work itself out. You open jars, doors, and paths, say what's on your mind, and don't get people who need three meetings to throw one punch. You're also the one who carries everyone when the group runs out of gas, and you don't make it a thing.\n\nJust check that you were supposed to hit that. Sometimes it was the blacksmith.",
+      "gif": "RcAwPwHXKq10mZyflO"
+    },
+    {
+      "key": "cruzado",
+      "title": "Your class is Crusader",
+      "description": "Big shield, calm voice, expensive horse.\n\nYou're the one who steps in front. You've got rules, you keep your word, and you've got a stubborn streak other people call faith. It takes a lot to get you into a fight, and once you're in, nobody gets past. People get braver around you and don't even know where it came from.\n\nThe armor comes off at night. Take it off, sleep, put it back on.",
+      "gif": "Jxgyqed7eqSGxA5MIw"
+    },
+    {
+      "key": "cacador",
+      "title": "Your class is Demon Hunter",
+      "description": "You saw the whole thing from the shadows and you're already reloading.\n\nYou like distance. You watch, set the trap, do two backflips, and settle it without anyone laying a finger on you. There's an old hurt that turned into a method. People think you're a mystery; you're just counting the exits.\n\nLet somebody get closer than thirty feet. One at a time, to start.",
+      "still": "LvrLZ4yETHI.3"
+    },
+    {
+      "key": "monge",
+      "title": "Your class is Monk",
+      "description": "Took a deep breath and threw seventy punches.\n\nYou've got a calm that doesn't match what your hands are doing. You get up early, love a routine, give solid advice, and when the patience runs out you're so fast it looks like nothing happened. You heal people mid-fight because that's just how you fight.\n\nStick with the tea. It's working.",
+      "still": "eT2UTj7p-aE.1"
+    },
+    {
+      "key": "necromante",
+      "title": "Your class is Necromancer",
+      "description": "Why work alone when you can raise about ten helpers?\n\nYou crack jokes at funerals and you're great at planning. You delegate like a pro, heavy topics don't scare you, and you recycle: dead projects, old furniture, friendships everyone had given up on. Suddenly it's all back on its feet, walking a little crooked.\n\nGive a heads-up before you bring out the skeletons. It weirds out guests.",
+      "gif": "41QTr13qFwP3QfvDia"
+    },
+    {
+      "key": "arcanista",
+      "title": "Your class is Wizard",
+      "description": "Read the manual, understood the manual, set the manual on fire.\n\nYou solve things from far away, with style, and with a lightning bolt at the end. You learn fast, explain too fast, and like being the most prepared person in the room. You get fragile when things get too close, and you hide it nicely with some smoke.\n\nLet someone hold the door for you. It's not weakness, it's physics.",
+      "still": "LvrLZ4yETHI.2"
+    },
+    {
+      "key": "cavaleiro_sangrento",
+      "title": "Your class is Blood Knight",
+      "description": "Exactly the right amount of dramatic, with a spear.\n\nYou know you've got a dark side and you cut a deal with it: it works for you, and in exchange you go out at night. You're elegant, intense, never do anything halfway, and bounce back from falls that would flatten three people. Some come over just for the outfit. They stay for the conversation.\n\nGarlic does nothing to you. We asked.",
+      "still": "RtSmAwpVHsA.2"
+    },
+    {
+      "key": "druida",
+      "title": "Your class is Druid",
+      "description": "There was a bear. The bear was you.\n\nIn the morning you're the group's chill one, with a plant in your backpack and a name for every crow. Mess with someone who can't fight back and the sky turns ugly, literally. You like animals more than people at least four days a week, and you're right on three.\n\nTurn back into a human before you walk into the grocery store.",
+      "still": "dsv8YGqw-hU.2"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Blizzard Entertainment or NetEase. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Diablo Immortal Gameplay Trailer",
+        "author": "Diablo, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Ab2-WW1skOM"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Diablo IV - Rogue Announce Trailer",
+        "author": "Diablo, on YouTube",
+        "source": "https://www.youtube.com/watch?v=LvrLZ4yETHI"
+      },
+      {
+        "title": "Diablo III - Darkness Falls. Heroes Rise: The Monk",
+        "author": "Diablo, on YouTube",
+        "source": "https://www.youtube.com/watch?v=eT2UTj7p-aE"
+      },
+      {
+        "title": "Diablo Immortal Cinematic Trailer",
+        "author": "Diablo, on YouTube",
+        "source": "https://www.youtube.com/watch?v=RtSmAwpVHsA"
+      },
+      {
+        "title": "Diablo IV | Vessel of Hatred | Spiritborn Class Trailer",
+        "author": "Diablo, on YouTube",
+        "source": "https://www.youtube.com/watch?v=dsv8YGqw-hU"
+      }
+    ]
+  },
+  "art": {
+    "cover": "red 😈 | DIABLO / WHICH CLASS / ARE YOU? | 🔥 💀 | TAKE THE TEST",
+    "scene": "Ab2-WW1skOM.3"
+  },
+  "cover": "cover-s4179300ff4daf428.webp"
+}

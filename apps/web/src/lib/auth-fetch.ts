@@ -1,6 +1,7 @@
 import { $authStore } from "@clerk/astro/client";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 import { CLERK_TIMEOUT_MS, getClerkIfLoaded } from "@/lib/clerk-client";
+import { say, translate } from "@/lib/say";
 
 // The single way the browser talks to the API.
 //
@@ -115,7 +116,7 @@ export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): 
     const authUnavailable = Boolean(signedInUser());
     return {
       data: null,
-      error: authUnavailable ? "Não deu para confirmar seu login. Recarregue a página e tente de novo." : "Unauthorized",
+      error: authUnavailable ? say("Não deu para confirmar seu login. Recarregue a página e tente de novo.") : "Unauthorized",
       meta: null,
       status: 401,
       unauthenticated: !authUnavailable,
@@ -128,9 +129,10 @@ export async function apiFetch<T = unknown>(path: string, init?: ApiFetchInit): 
     | null;
 
   const code = body?.code;
+  const error = body?.error ? translate(body.error) : null;
   return {
     data: res.ok ? (body?.data ?? null) : null,
-    error: res.ok ? (body?.error ?? null) : (body?.error ?? `HTTP ${res.status}`),
+    error: res.ok ? error : (error ?? `HTTP ${res.status}`),
     meta: body?.meta ?? null,
     status: res.status,
     unauthenticated: code === "unauthenticated" || (res.status === 401 && !code),

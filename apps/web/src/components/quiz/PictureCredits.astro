@@ -1,5 +1,6 @@
 ---
 import type { Credits } from "@funsona/shared";
+import { say } from "@/lib/say";
 
 // Whose the pictures of the quiz are, and what lets the site show them. A free licence asks for the author, the source and the
 // licence beside the picture, so it is on the page of the quiz and on the one where it is played.
@@ -12,12 +13,12 @@ const { credits } = Astro.props;
 
 {credits && (
   <section id="imagens" class="max-w-4xl px-4 pb-8 text-sm leading-relaxed text-[var(--color-text-muted)] sm:px-6 lg:px-10">
-    <h2 class="text-base font-bold text-[var(--color-text-secondary)]">De onde vêm as imagens</h2>
+    <h2 class="text-base font-bold text-[var(--color-text-secondary)]">{say("De onde vêm as imagens")}</h2>
     <p class="mt-1.5">{credits.notice}</p>
     <ul class="mt-1.5 space-y-1">
       {credits.works.map(({ title, author, source, licence }) => (
         <li>
-          <a href={source} target="_blank" rel="nofollow noopener" class="underline underline-offset-2">{title}</a>, de {author}{licence && <>, na licença <a href={licence.url} target="_blank" rel="license nofollow noopener" class="underline underline-offset-2">{licence.name}</a></>}.
+          <a href={source} target="_blank" rel="nofollow noopener" class="underline underline-offset-2">{title}</a>{say(", de")}{" "}{author}{licence && <>{say(", na licença")}{" "}<a href={licence.url} target="_blank" rel="license nofollow noopener" class="underline underline-offset-2">{licence.name}</a></>}.
         </li>
       ))}
     </ul>

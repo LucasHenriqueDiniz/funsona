@@ -1,0 +1,687 @@
+{
+  "slug": "which-marvel-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-da-marvel-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Marvel character are you? From Groot to Doctor Doom",
+  "description": "Thor, Loki, Spider-Man, Wanda, Deadpool, Groot, Iron Man or Doctor Doom. Ten questions to see who you'd be in this crowd.",
+  "tags": [
+    "Movies",
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "With \"Avengers: Doomsday\" in theaters, the fight over who's the best is back. We're staying out of it. Our question is different: if your life were a Marvel movie, who would you be, and in which scene would you crack a joke at the worst time?\n\nYou don't need to have seen all thirty-something movies, and the quiz spoils nothing from the new one.",
+    "what_youll_learn": "Which of eight you are, from Groot, who only says one sentence, to Doom, who's never wrong, just ask him. Each result covers the power you really have, like finding parking or remembering birthdays.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another. Your runner-up shows up at the end. If you got Doom and felt happy, send this to someone who lives with you."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Big meeting at nine. How do you arrive?",
+      "gif": "RXQpFsQ8ID9zsVAjyx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Through the wrong door, with a crash",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕘",
+          "label": "At 9:20, with a great story that's true",
+          "outcomeWeights": {
+            "aranha": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "I was already there, in the dark, in the spinny chair",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💻",
+          "label": "On video, from somewhere nicer",
+          "outcomeWeights": {
+            "ferro": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👻",
+          "label": "I came. Nobody noticed until it was time to leave",
+          "outcomeWeights": {
+            "groot": 2,
+            "wanda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Who ate your lunch from the fridge?",
+      "gif": "CJaou1vSeXLP0rQnsW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "I felt who did it the second I walked in",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📹",
+          "label": "I had already set up a camera",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "It was me, and I blamed someone else",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😇",
+          "label": "It's fine, they must've been hungry",
+          "outcomeWeights": {
+            "groot": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "Another lunch!",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Your friends are about to fight over the group chat name",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "I already changed the name and the photo",
+          "outcomeWeights": {
+            "loki": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗳️",
+          "label": "I ran a poll, and my vote counted twice",
+          "outcomeWeights": {
+            "destino": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "I spammed memes until they forgot",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "I got genuinely sad",
+          "outcomeWeights": {
+            "wanda": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👌",
+          "label": "Okay",
+          "outcomeWeights": {
+            "groot": 2,
+            "thor": 1
+          }
+        }
+      ],
+      "image": "question-c28aa57f2bb5f800.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Which power would you use on the sly?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕸️",
+          "label": "Webs, to grab the remote",
+          "outcomeWeights": {
+            "aranha": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "Thunder, on my neighbor's cookout",
+          "outcomeWeights": {
+            "thor": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Turning into my boss",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧠",
+          "label": "Mind reading. No, better not",
+          "outcomeWeights": {
+            "wanda": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "I don't do anything on the sly",
+          "outcomeWeights": {
+            "destino": 2,
+            "thor": 1
+          }
+        }
+      ],
+      "image": "question-999006d7cafebfb8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Your ex shows up at the party",
+      "gif": "YPsxi5NevgmzhqeUk7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "The lights flickered. Total accident",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "I hugged them and lifted them off the floor",
+          "outcomeWeights": {
+            "thor": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "I made a comment to nobody, looking sideways",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "I dropped the tray",
+          "outcomeWeights": {
+            "aranha": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "I've been waiting two years for this",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Your computer died",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "I built a better one out of the leftovers",
+          "outcomeWeights": {
+            "ferro": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "I hit it",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "I laid my hand on it and ended its suffering",
+          "outcomeWeights": {
+            "wanda": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "I talked someone into lending me theirs",
+          "outcomeWeights": {
+            "loki": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤖",
+          "label": "Machines break. I don't",
+          "outcomeWeights": {
+            "destino": 2,
+            "ferro": 1
+          }
+        }
+      ],
+      "image": "question-e1a51f4ee6c5d83a.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Someone asks you to dance",
+      "gif": "rOvNVNZhxP8U7dfdo8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪴",
+          "label": "I was already dancing with a potted plant",
+          "outcomeWeights": {
+            "groot": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📵",
+          "label": "Only if nobody's filming",
+          "outcomeWeights": {
+            "ferro": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "I danced on the table",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕷️",
+          "label": "I froze and shared a fun fact about spiders",
+          "outcomeWeights": {
+            "aranha": 2,
+            "wanda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥃",
+          "label": "I watched the floor from far away, holding a cup",
+          "outcomeWeights": {
+            "loki": 2,
+            "destino": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What do you do when you can't sleep?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Fix something that wasn't broken",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "Take a walk to check the street is okay",
+          "outcomeWeights": {
+            "aranha": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📺",
+          "label": "Watch old shows",
+          "outcomeWeights": {
+            "wanda": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📱",
+          "label": "Send everyone memes",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Eat",
+          "outcomeWeights": {
+            "thor": 2,
+            "groot": 1
+          }
+        }
+      ],
+      "image": "question-74c8719bd7b9be76.webp"
+    },
+    {
+      "id": "q9",
+      "title": "They ask you to be the leader",
+      "gif": "qb0uyRvlN4tfQRiVZG",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "They asked?",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "I said yes, gave a speech, knocked over the mic",
+          "outcomeWeights": {
+            "thor": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "I'll lead, but my way and with my money",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎒",
+          "label": "I'd rather stand off to the side holding stuff",
+          "outcomeWeights": {
+            "groot": 2,
+            "wanda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "Go get someone normal",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "wanda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Last scene. What plays over the credits?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎸",
+          "label": "Really loud rock",
+          "outcomeWeights": {
+            "ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💖",
+          "label": "A cheesy song I love with zero irony",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎻",
+          "label": "A violin",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦸",
+          "label": "That hero theme, neighborhood remix",
+          "outcomeWeights": {
+            "aranha": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏭️",
+          "label": "It's not over, there's a post-credits scene",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        }
+      ],
+      "image": "question-56aec87b03875ff3.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "thor",
+      "title": "You're Thor",
+      "description": "You show up loud, smash a mug and ask for another.\n\nThor lost his hammer, his hair, an eye and his brother about three times, and kept showing up to help. You've got a huge heart and no sense of volume. You've also had a phase on the couch in sweatpants with video games, and that's nobody's business.\n\nThe people who love you decided you were worthy a long time ago. The hammer is just slow to notice.",
+      "gif": "JVaGIHrnC4Xi9DBPwr"
+    },
+    {
+      "key": "loki",
+      "title": "You're Loki",
+      "description": "Nobody knows if you're lying. Sometimes you don't either.\n\nLoki spent half the story wanting a throne and the other half finding out he really wanted someone to stick around. You poke people before they can poke you, your jokes sting a little and you dress better than the occasion calls for.\n\nPeople come back to you anyway. Ever stop to wonder why?",
+      "gif": "3ohhwgPxcQi7W94Z8I"
+    },
+    {
+      "key": "aranha",
+      "title": "You're Spider-Man",
+      "description": "Late, broke and helping an old lady cross the street.\n\nYou jump into everything that's none of your business when someone needs it. You babble when you're nervous. You've skipped something you really wanted because someone else's day went sideways, and you didn't even tell them.\n\nYou can take Sunday off. The neighborhood can handle one day. Aunt May would say the same, and she'd pack you a plate.",
+      "gif": "3oxHQxtXKyAUshH1Ek"
+    },
+    {
+      "key": "wanda",
+      "title": "You're Wanda",
+      "description": "You feel things at a volume other people can't reach.\n\nWanda lost too many people, and when it didn't fit inside her anymore, it spilled over a whole town. You're intense, loyal and dangerous when you're hurting quietly. Your real power is reading a room before you sit down.\n\nDon't turn the pain into a 1950s sitcom. Call someone and tell it in color.",
+      "gif": "CcUDn5w2fhdPUMg7tg"
+    },
+    {
+      "key": "deadpool",
+      "title": "You're Deadpool",
+      "description": "Your first thought was a joke and so was your second.\n\nYou talk to the camera even when there's no camera. You fall, get up and review the fall. There's more broken in there than it looks, and whoever tries to ask gets a pun. You're a great friend to call at three in the morning and a terrible one to bring to a christening.\n\nToday, answer one serious question with no joke at all. Just one, then go back.",
+      "gif": "N1DlKzpUcCy1xMVO5D"
+    },
+    {
+      "key": "groot",
+      "title": "You're Groot",
+      "description": "You say \"okay\" and it has eleven meanings.\n\nNot many words, lots of presence. You help people move, hold the ladder, give up the last slice and, when it counts, turn into a wall in front of everyone. People who know you understand every \"okay.\" People who don't think you're mad.\n\nYou dance when nobody's looking, and yes, we've all seen it. Keep going.",
+      "gif": "QRav1ZIImOKC7UAt6t"
+    },
+    {
+      "key": "ferro",
+      "title": "You're Iron Man",
+      "description": "You already solved it. Now you're waiting for everyone to catch up.\n\nTony stayed up all night in the garage because sleeping was scary and fixing things wasn't. You do that with spreadsheets, engines and your friends' lives. You're brilliant, you know it, and you wear sarcasm like a helmet.\n\nIt took him years to swap \"I\" for \"we.\" Try to beat his time.",
+      "gif": "VtJFOlxdY61BXTWUtS"
+    },
+    {
+      "key": "destino",
+      "title": "You're Doctor Doom",
+      "description": "You don't argue, you wait for people to notice they were wrong.\n\nDoom is a genius, a sorcerer, the ruler of his own country and talks about himself in the third person. You haven't hit third person yet. But you have redone the whole group project because the way they did it was painful, and it came out better, and you mentioned it came out better.\n\nLet someone near you be wrong today without fixing it. It hurts, then it passes.",
+      "gif": "OWtDwUz94zThj6rNyt"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Marvel or Disney. The GIFs come from the official Marvel Studios and Disney+ channels on GIPHY and play straight from there.",
+    "works": [
+      {
+        "title": "GIFs from the movies and shows",
+        "author": "Marvel Studios, on GIPHY",
+        "source": "https://giphy.com/marvelstudios"
+      },
+      {
+        "title": "Other GIFs",
+        "author": "Disney+, on GIPHY",
+        "source": "https://giphy.com/disneyplus"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#e0102c+#ff3d3d",
+      "subject": [
+        {
+          "photo": "raccoon",
+          "at": [
+            640,
+            235
+          ],
+          "wide": 330,
+          "share": [
+            900,
+            250,
+            260
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "POW!",
+          1060,
+          230,
+          230,
+          10
+        ],
+        [
+          "star",
+          170,
+          170,
+          150,
+          -12,
+          "#fff"
+        ],
+        [
+          "bolt",
+          1110,
+          560,
+          190,
+          14
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHICH",
+            120,
+            160
+          ],
+          [
+            "MARVEL HERO",
+            270,
+            185,
+            "#ffe11a"
+          ],
+          [
+            "ARE YOU?",
+            425,
+            175
+          ]
+        ],
+        "stickers": [
+          [
+            "POW!",
+            1060,
+            105,
+            130,
+            10
+          ]
+        ],
+        "goAt": [
+          290,
+          558
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "scene": "N1DlKzpUcCy1xMVO5D"
+  },
+  "cover": "cover-s3dfffd051cbca9b3.webp"
+}

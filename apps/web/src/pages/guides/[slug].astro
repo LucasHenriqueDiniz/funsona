@@ -5,24 +5,23 @@ import { getEntry, render } from "astro:content";
 import { coverHue } from "@/lib/picture";
 import { guideScene } from "@/lib/scenes";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/share-image";
+import { language, locale, say, to } from "@/lib/say";
 
-const locale = (Astro.currentLocale || "pt") as "pt" | "en" | "es";
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/guides");
+if (!slug) return Astro.redirect(to("/guides"));
 
-const entry = await getEntry("guides", `${locale}/${slug}`);
+const entry = await getEntry("guides", `${language()}/${slug}`);
 if (!entry) {
   return Astro.rewrite("/404");
 }
 
 const { Content } = await render(entry);
-const canonical = locale === "pt" ? `/guides/${slug}` : `/${locale}/guides/${slug}`;
 const { publishedDate: published, updatedDate: updated } = entry.data;
-const longDate = (date: Date) => date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const longDate = (date: Date) => date.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 ---
 
-<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={canonical} ads hue={coverHue(guideScene(slug))}>
+<Layout title={`${entry.data.title} | FunSona`} description={entry.data.description} canonical={`/guides/${slug}`} pair={null} ads hue={coverHue(guideScene(slug))}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -39,7 +38,7 @@ const image = `${Astro.url.origin}${DEFAULT_SHARE_IMAGE}`;
 
   <Reading title={entry.data.title} lead={entry.data.description} cover={guideScene(slug)}>
     <Fragment slot="date">
-      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>{updated && <>, atualizado em <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
+      <time datetime={published.toISOString().slice(0, 10)}>{longDate(published)}</time>{updated && <>{say(", atualizado em")}{" "}<time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></>}
     </Fragment>
     <Content />
   </Reading>

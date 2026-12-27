@@ -10,7 +10,8 @@
 //   node scripts/originals/publish.mjs check
 //   node scripts/originals/publish.mjs insert --target local|remote <slug> [...]   refuses a slug that exists
 //   node scripts/originals/publish.mjs update --target local|remote <slug> [...]   the texts and the cover, by slug
-//   node scripts/originals/publish.mjs open   --target local|remote <slug> [...]   in the lists and open to Google
+//   node scripts/originals/publish.mjs open   --target local|remote <slug> [...]   in the lists and open to Google. For a version in
+//                                                                                  English, the Portuguese page now says that it exists
 //
 // Undo of insert: DELETE FROM quizzes WHERE slug IN (...) AND author_id = the seed account AND ads_eligible = 0.
 // Undo of open: UPDATE quizzes SET ads_eligible = 0 WHERE slug = '...'.
@@ -32,6 +33,12 @@ const stop = (message) => {
 };
 
 const all = readdirSync(DIR).filter((file) => file.endsWith(".json")).map((file) => ({ file, quiz: JSON.parse(readFileSync(join(DIR, file), "utf8")) }));
+// The two quizzes of a pair say where the other is.
+const pairs = all.map(({ quiz }) => quiz).filter(({ version_of }) => version_of);
+for (const version of pairs) {
+  const original = all.find(({ quiz }) => quiz.slug === version.version_of)?.quiz ?? stop(`${version.slug} is a version of ${version.version_of}, which is not in quizzes/`);
+  original.versions = version.versions = { [original.language ?? "pt"]: original.slug, [version.language]: version.slug };
+}
 const wrong = all.flatMap(({ file, quiz }) => [...(file === `${quiz.slug}.json` ? [] : ["the file is not named after the slug"]), ...problemsOf(quiz)].map((problem) => `${file}: ${problem}`));
 if (wrong.length) stop(wrong.join("\n"));
 if (command === "check") {
@@ -58,20 +65,35 @@ if (command !== "insert") {
 
 const value = (v) => (v === null ? "NULL" : typeof v === "number" ? String(v) : sqlString(v));
 const statement = {
-  insert: (quiz) => {
-    const row = { id: randomUUID(), ...toRow(quiz), status: "PUBLISHED", author_id: SEED_AUTHOR_ID, language: "pt", ads_eligible: 0 };
-    return `INSERT INTO quizzes (${Object.keys(row).join(", ")}, created_at, updated_at) VALUES (${Object.values(row).map(value).join(", ")}, ${NOW}, ${NOW});`;
+  // The site shows the newest first, so each quiz is a thousandth of a second newer than the one named before it.
+  insert: (quiz, i) => {
+    const row = { id: randomUUID(), ...toRow(quiz), status: "PUBLISHED", author_id: SEED_AUTHOR_ID, ads_eligible: 0 };
+    const created = NOW.replace("'now'", `'now', '+${(i / 1000).toFixed(3)} seconds'`);
+    return `INSERT INTO quizzes (${Object.keys(row).join(", ")}, created_at, updated_at) VALUES (${Object.values(row).map(value).join(", ")}, ${created}, ${created});`;
   },
   update: (quiz) => {
     const { slug, ...row } = toRow(quiz);
     const sets = Object.entries(row).map(([column, v]) => `${column} = ${value(v)}`);
     return `UPDATE quizzes SET ${sets.join(", ")}, updated_at = ${NOW} WHERE slug = ${sqlString(slug)} AND author_id = ${seed} AND status = 'PUBLISHED';`;
   },
-  open: ({ slug }) => `UPDATE quizzes SET ads_eligible = 1, updated_at = ${NOW} WHERE slug = ${sqlString(slug)} AND author_id = ${seed} AND status = 'PUBLISHED';`,
+  open: ({ slug, version_of, versions }) => [
+    `UPDATE quizzes SET ads_eligible = 1, updated_at = ${NOW} WHERE slug = ${sqlString(slug)} AND author_id = ${seed} AND status = 'PUBLISHED';`,
+    ...(version_of ? [`UPDATE quizzes SET settings = json_set(settings, '$.versions', json(${sqlString(JSON.stringify(versions))})), updated_at = ${NOW} WHERE slug = ${sqlString(version_of)} AND author_id = ${seed};`] : []),
+  ].join("\n"),
 }[command];
 
-// One quiz per call: D1 refuses a file with several large ones (SQLITE_TOOBIG).
-for (const quiz of quizzes) {
-  executeFile(target, statement(quiz));
-  console.log(`${command} ${quiz.slug} on ${target}`);
+// D1 refuses a file with several large quizzes (SQLITE_TOOBIG), so a call takes as many as fit in the 100 KB of one statement.
+const LIMIT = 90_000;
+const calls = [];
+for (const [i, quiz] of quizzes.entries()) {
+  const sql = statement(quiz, i);
+  const last = calls.at(-1);
+  if (last && Buffer.byteLength(last.sql) + Buffer.byteLength(sql) < LIMIT) {
+    last.sql += `\n${sql}`;
+    last.slugs.push(quiz.slug);
+  } else calls.push({ sql, slugs: [quiz.slug] });
+}
+for (const { sql, slugs } of calls) {
+  executeFile(target, sql);
+  console.log(`${command} on ${target}: ${slugs.join(" ")}`);
 }

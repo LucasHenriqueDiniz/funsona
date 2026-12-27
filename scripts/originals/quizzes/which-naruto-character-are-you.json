@@ -1,0 +1,619 @@
+{
+  "slug": "which-naruto-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-naruto-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Naruto character are you? Zero jutsu questions",
+  "description": "Late like Kakashi, holding grudges like Sasuke or yelling like Kushina? 10 real-life questions and none about jutsu. Spoilers inside.",
+  "tags": [
+    "Personality",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everyone who ever ran at recess with their arms stretched back has already decided they're Naruto. We respect that, but here are 10 questions to check.\n\nNo chakra nature or which village you'd pick. It's lateness, secrets, food, an empty Saturday and that friend who vanishes. Also, spoilers: if you haven't finished the story, come back later.",
+    "what_youll_learn": "Which of these eight matches you: Naruto, Sasuke, Sakura, Kakashi, Itachi, Obito, Iruka or Kushina. The results mix what the character does in the story with what you've been doing in the family group chat. The images are from official Ultimate Ninja Storm game trailers.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another, and the biggest total wins. You might get someone you didn't expect, especially if you answered how you wish you were. Answer how you actually were last week."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Everything went wrong at work (or school). Now what?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I take everyone out to eat. We'll see who pays",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          },
+          "sticker": "🍜"
+        },
+        {
+          "id": "a2",
+          "label": "I take the blame and don't explain why",
+          "outcomeWeights": {
+            "itachi": 2,
+            "iruka": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a3",
+          "label": "I turn in the report late with a bad excuse",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "obito": 1
+          },
+          "sticker": "📄"
+        },
+        {
+          "id": "a4",
+          "label": "I stay late redoing it and don't tell anyone",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "sakura": 1
+          },
+          "sticker": "🌙"
+        },
+        {
+          "id": "a5",
+          "label": "I chew everyone out, then help them one by one",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          },
+          "sticker": "📣"
+        }
+      ],
+      "image": "question-8569ca5b77be1898.webp"
+    },
+    {
+      "id": "q2",
+      "title": "You're 40 minutes late. What's the story?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"I got lost on the road of life\"",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "naruto": 1
+          },
+          "sticker": "🌀"
+        },
+        {
+          "id": "a2",
+          "label": "I stopped to help a lady with her bags. I swear",
+          "outcomeWeights": {
+            "obito": 2,
+            "kakashi": 1
+          },
+          "sticker": "🛍️"
+        },
+        {
+          "id": "a3",
+          "label": "I don't run late. I wait for everyone else",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          },
+          "sticker": "🙄"
+        },
+        {
+          "id": "a4",
+          "label": "I don't explain",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "itachi": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a5",
+          "label": "The ramen line wasn't moving",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          },
+          "sticker": "🍜"
+        }
+      ],
+      "image": "question-18751684f239a9fd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Someone messed with a person you love",
+      "gif": "skVe8kyj61sqS0RlSZ",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I can feel my hair lifting",
+          "outcomeWeights": {
+            "kushina": 2,
+            "sakura": 1
+          },
+          "sticker": "🦊"
+        },
+        {
+          "id": "a2",
+          "label": "I handle it, and they never know it was me",
+          "outcomeWeights": {
+            "itachi": 2,
+            "kakashi": 1
+          },
+          "sticker": "🥷"
+        },
+        {
+          "id": "a3",
+          "label": "I step in front before I can think",
+          "outcomeWeights": {
+            "iruka": 2,
+            "obito": 1
+          },
+          "sticker": "🛡️"
+        },
+        {
+          "id": "a4",
+          "label": "I go after them yelling, whole street hears it",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          },
+          "sticker": "📢"
+        },
+        {
+          "id": "a5",
+          "label": "I file it away. One day the bill comes due",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "obito": 1
+          },
+          "sticker": "⏳"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "In school you were (or are) the one who...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Cracked up the class, sometimes by accident",
+          "outcomeWeights": {
+            "naruto": 2,
+            "obito": 1
+          },
+          "sticker": "😂"
+        },
+        {
+          "id": "a2",
+          "label": "Aced it from the back row and didn't mention it",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "kakashi": 1
+          },
+          "sticker": "😎"
+        },
+        {
+          "id": "a3",
+          "label": "Knew the answer and raised your hand",
+          "outcomeWeights": {
+            "sakura": 2,
+            "sasuke": 1
+          },
+          "sticker": "🙋"
+        },
+        {
+          "id": "a4",
+          "label": "Already seemed about 40 years old",
+          "outcomeWeights": {
+            "itachi": 2,
+            "kakashi": 1
+          },
+          "sticker": "👴"
+        },
+        {
+          "id": "a5",
+          "label": "Got a nickname and settled it with your fists",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          },
+          "sticker": "👊"
+        }
+      ],
+      "image": "question-af4a2cb114eef735.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Saturday night, no plans at all",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A book whose cover I'd rather not show",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "itachi": 1
+          },
+          "sticker": "📙"
+        },
+        {
+          "id": "a2",
+          "label": "Full house, pot on the stove, loud talking",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          },
+          "sticker": "🍲"
+        },
+        {
+          "id": "a3",
+          "label": "I get a head start on the week and sleep early",
+          "outcomeWeights": {
+            "iruka": 2,
+            "sakura": 1
+          },
+          "sticker": "📅"
+        },
+        {
+          "id": "a4",
+          "label": "I reread old chats",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          },
+          "sticker": "📱"
+        },
+        {
+          "id": "a5",
+          "label": "Something sweet, a bench, nobody talking to me",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sasuke": 1
+          },
+          "sticker": "🍡"
+        }
+      ],
+      "image": "question-a0b108f4f09062a1.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Someone told you a heavy secret",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Taking it to the grave, even if they hate me",
+          "outcomeWeights": {
+            "itachi": 2,
+            "obito": 1
+          },
+          "sticker": "⚰️"
+        },
+        {
+          "id": "a2",
+          "label": "I try, but my face gives it away",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sakura": 1
+          },
+          "sticker": "😬"
+        },
+        {
+          "id": "a3",
+          "label": "I sit with them and listen all the way through",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kakashi": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a4",
+          "label": "I keep it, but I think about it for years",
+          "outcomeWeights": {
+            "obito": 2,
+            "itachi": 1
+          },
+          "sticker": "💭"
+        },
+        {
+          "id": "a5",
+          "label": "I'm already working out how to fix it",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          },
+          "sticker": "🧩"
+        }
+      ],
+      "image": "question-fd39c68074eb7f3b.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What's your favorite flaw?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I don't know when to stop talking",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a2",
+          "label": "I don't know how to ask for help",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "itachi": 1
+          },
+          "sticker": "🙅"
+        },
+        {
+          "id": "a3",
+          "label": "I don't know how to get over it",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          },
+          "sticker": "💔"
+        },
+        {
+          "id": "a4",
+          "label": "I don't know how to be on time",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "obito": 1
+          },
+          "sticker": "⏰"
+        },
+        {
+          "id": "a5",
+          "label": "I don't know how to stop worrying about people",
+          "outcomeWeights": {
+            "iruka": 2,
+            "sakura": 1
+          },
+          "sticker": "🫶"
+        }
+      ],
+      "image": "question-332145cb38357ca3.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Pick by the food, no overthinking",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ramen. And then more ramen",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          },
+          "sticker": "🍜"
+        },
+        {
+          "id": "a2",
+          "label": "Tomatoes, any way they come",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "obito": 1
+          },
+          "sticker": "🍅"
+        },
+        {
+          "id": "a3",
+          "label": "Sweet dumplings on a stick",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sakura": 1
+          },
+          "sticker": "🍡"
+        },
+        {
+          "id": "a4",
+          "label": "Grilled fish and soup, sleepy person food",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "sasuke": 1
+          },
+          "sticker": "🐟"
+        },
+        {
+          "id": "a5",
+          "label": "Whatever, as long as the whole crew's there",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kushina": 1
+          },
+          "sticker": "🎉"
+        }
+      ],
+      "image": "question-97977e3ed3253a36.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone in the group is drifting away",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I go after them. As many times as it takes",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sakura": 1
+          },
+          "sticker": "🏃"
+        },
+        {
+          "id": "a2",
+          "label": "I wait at their door with food",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kushina": 1
+          },
+          "sticker": "🍱"
+        },
+        {
+          "id": "a3",
+          "label": "I'm the one who left, and I still check the pics",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          },
+          "sticker": "📷"
+        },
+        {
+          "id": "a4",
+          "label": "I give them a very loving talking-to",
+          "outcomeWeights": {
+            "kushina": 2,
+            "sakura": 1
+          },
+          "sticker": "👂"
+        },
+        {
+          "id": "a5",
+          "label": "I watch from a distance to see they're okay",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "itachi": 1
+          },
+          "sticker": "👀"
+        }
+      ],
+      "image": "question-91da585056813d41.webp"
+    },
+    {
+      "id": "q10",
+      "title": "End of the story. What will they say about you?",
+      "gif": "rGRcW3cchBceuvMdKS",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "That you believed in someone before anyone did",
+          "outcomeWeights": {
+            "naruto": 1,
+            "iruka": 2
+          },
+          "sticker": "🌟"
+        },
+        {
+          "id": "a2",
+          "label": "That you messed up big and came back to fix it",
+          "outcomeWeights": {
+            "obito": 2,
+            "kakashi": 1
+          },
+          "sticker": "⚔️"
+        },
+        {
+          "id": "a3",
+          "label": "That you saved more people than you let on",
+          "outcomeWeights": {
+            "sakura": 2,
+            "itachi": 1
+          },
+          "sticker": "🛡️"
+        },
+        {
+          "id": "a4",
+          "label": "That your house was always full",
+          "outcomeWeights": {
+            "kushina": 2,
+            "iruka": 1
+          },
+          "sticker": "🏠"
+        },
+        {
+          "id": "a5",
+          "label": "That nobody knew the half of it",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sasuke": 1
+          },
+          "sticker": "🌙"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "naruto",
+      "title": "Naruto Uzumaki",
+      "description": "You talk first, think halfway through, and it works out more often than it should. People who know you gave up on holding you back and now just tag along.\n\nNaruto started the story spray-painting the Hokage faces on the mountain and ended it with his own face up there next to them. In between, almost the whole village bet against him. Same with you: they say \"that's not for you\" and you're already signing up.\n\nJust notice one thing: he spent years chasing a friend who left. It worked, but it took years. You can start by sending a text. And today, eat a lunch that doesn't come in a cup.",
+      "image": "outcome-96d038aa58b2e47d.webp"
+    },
+    {
+      "key": "sasuke",
+      "title": "Sasuke Uchiha",
+      "description": "\"Whatever,\" you said, and at three in the morning you were still thinking about it.\n\nHe spent years after revenge, found out the story was something else and got himself a new revenge. It's too much talent plus too much pride. Your revenge is usually smaller: you stop liking their pics, answer with a period, get a better grade just so you can not mention it.\n\nYour friends know you like them. They know because they figured it out, since you never said it. Try saying it one day, out of nowhere. The look on their faces will be worth it.",
+      "image": "outcome-499d222be58763f2.webp"
+    },
+    {
+      "key": "sakura",
+      "title": "Sakura Haruno",
+      "description": "The group chat is still arguing about whose fault it was and you already fixed it, cleaned up and texted to ask if everyone got home okay.\n\nSakura trained with Tsunade and learned two things that seem like opposites: healing people and cracking the ground with a punch. That's very you. One minute you're putting on a bandage, the next you're explaining very calmly why you're about to slam the table.\n\nAt first she knew everything on the test and froze in a fight. She trained until she was one of the strongest in her class, and people still trash her online. You know the feeling. You look after everyone's health, and half of them don't even drink the water you told them to.",
+      "image": "outcome-12b3b7c7910a73ce.webp"
+    },
+    {
+      "key": "kakashi",
+      "title": "Kakashi Hatake",
+      "description": "You'll show up late, with an excuse that convinces nobody, and in five minutes you'll solve what the group tried all morning. It's annoying and it works.\n\nThey call him the Copy Ninja, famous for copying more than a thousand jutsu. You do that with recipes, with accents and with the way your boss talks. It looks like laziness, but you just only spend energy when it's worth it.\n\nBehind that sleepy face is someone who remembers who he lost and goes to visit. It took him a long time to let new people close. When he did, he became half the world's favorite teacher.",
+      "image": "outcome-454fdd197342793e.webp"
+    },
+    {
+      "key": "itachi",
+      "title": "Itachi Uchiha",
+      "description": "You talk quietly, notice everything and carry a weight nobody asked you to carry. When people ask if you're okay you say \"yeah\" so calmly that they buy it.\n\nItachi did a terrible thing, hid the reason and let his little brother grow up with that. You saw how it went. So, with all the love: if there's a half-told story between you and somebody, tell it soon. In his case someone else told it, and in the worst way.\n\nThat face in the picture, by the way, is him in a kitchen, in a trailer, staring at a pot. The pot got cropped out, but it exists. You can live the drama and still make lunch.",
+      "image": "outcome-0421b867d3d76ddd.webp"
+    },
+    {
+      "key": "obito",
+      "title": "Obito Uchiha",
+      "description": "You don't get over things. Could've been yesterday, could've been fifth grade. Someone says the name and it all comes back, with a soundtrack.\n\nBefore the mask, Obito was the kid who showed up late because he stopped to help old people on the street. And he's the one behind the line Kakashi repeats his whole life: those who break the rules are scum, but those who abandon their friends are worse than scum.\n\nHe messed up on a scale you never will, and still came back in time to do one thing right. For you it's probably enough to delete that old chat. Or at least mute it.",
+      "image": "outcome-35d9d08e90542b49.webp"
+    },
+    {
+      "key": "iruka",
+      "title": "Iruka Umino",
+      "description": "From far away you're scary, up close you hand out food. You're the lecture that ends with \"but did you eat?\"\n\nIruka is the one who jumped in front of a giant shuriken for Naruto, in the very first chapter, when the whole village was turning its back on the kid. Then he bought the ramen. He was never the strongest at anything, and without him there's no story.\n\nSomebody out there only got somewhere because you believed first. They probably never told you, so we will: thank you. And you can go to sleep, nobody's setting anything on fire until tomorrow. Probably.",
+      "image": "outcome-59e72f12b2cd60d4.webp"
+    },
+    {
+      "key": "kushina",
+      "title": "Kushina Uzumaki",
+      "description": "You announce that you're a calm person and the whole table laughs.\n\nAt the ninja academy they called Kushina a tomato, because of the red hair and round face. She handled it with her fists, one kid at a time, until the nickname turned into hot pepper, which gets way more respect. When she gets mad her hair lifts on its own. Yours doesn't, but your voice goes up, and that does the job.\n\nAnd still everyone wants to come over, because the food's good, the laughing is loud and nobody leaves without hearing some truth. Naruto even got her way of talking. Someone at your place already talks just like you, check.",
+      "image": "outcome-12006d1578e4dbbe.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Masashi Kishimoto, Shueisha or Bandai Namco. The GIFs are from Bandai Namco's official GIPHY channel and play straight from there. The result images are frames from official game trailers, cropped to fit here, and Sakura's was brightened.",
+    "works": [
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm 4, E3 2015 trailer",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=T2mqnUrQCzA",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm Revolution, Anime Expo 2014 trailer",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=DKvqnH9r4B0",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange fox | WHICH NARUTO / CHARACTER / ARE YOU? | 🍜 🌀 🍥 | TAKE THE TEST",
+    "scene": "lFXwdyNQuWmbMScYVj"
+  },
+  "cover": "cover-s89e53b48cf3eb583.webp"
+}

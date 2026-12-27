@@ -9,6 +9,7 @@ import { money, PLANS } from "@funsona/shared";
 import { coverHue } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
+import { say } from "@/lib/say";
 
 // The API says whether Premium is on sale (premiumOnSale() in apps/api/src/lib/env.ts), and refuses the checkout when it
 // is not. Without an answer it is off sale. List a benefit, on any of the pages, only when it exists in the code.
@@ -16,6 +17,6 @@ const user = await getProfile(Astro);
 const { has, onSale } = await premiumNow(Astro, user);
 ---
 
-<Layout title="Premium | FunSona" description={onSale ? "Deixe seu perfil, seus comentários e seus quizzes com a sua cara. A partir de " + money(PLANS.month.cents) + " por mês, e você cancela no próprio site." : "O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos."} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
+<Layout title={say("Premium | FunSona")} description={onSale ? say("Deixe seu perfil, seus comentários e seus quizzes com a sua cara. A partir de ") + money(PLANS.month.cents) + say(" por mês, e você cancela no próprio site.") : say("O FunSona Premium não está à venda no momento. Todos os quizzes do site são gratuitos.")} scene hue={onSale ? undefined : coverHue(SCENES.castle)}>
   {has ? <PremiumThanks user={user!} /> : onSale ? <PremiumOffer user={user} /> : <PremiumOffSale />}
 </Layout>

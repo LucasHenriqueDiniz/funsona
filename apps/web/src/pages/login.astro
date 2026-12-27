@@ -3,22 +3,23 @@ import AuthScene from "@/components/auth/AuthScene.astro";
 import LoginForm from "@/components/auth/LoginForm";
 import { keepRedirect } from "@/lib/after-login";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 ---
 
 <AuthScene
   canonical="/login"
-  title="Entrar | FunSona"
-  description="Entre na sua conta FunSona para criar e jogar quizzes."
+  title={say("Entrar | FunSona")}
+  description={say("Entre na sua conta FunSona para criar e jogar quizzes.")}
   scene={SCENES.ship}
-  plate="Entrar na conta"
-  heading="Bem-vindo de volta"
-  intro="Continue jogando, curtindo e criando quizzes."
-  headline="Entre e volte para suas descobertas."
-  lead="Acesse seus quizzes favoritos, acompanhe suas jogadas e crie novas experiências para compartilhar."
-  facts={["100% grátis para jogar", "Ranking semanal e geral"]}
+  plate={say("Entrar na conta")}
+  heading={say("Bem-vindo de volta")}
+  intro={say("Continue jogando, curtindo e criando quizzes.")}
+  headline={say("Entre e volte para suas descobertas.")}
+  lead={say("Acesse seus quizzes favoritos, acompanhe suas jogadas e crie novas experiências para compartilhar.")}
+  facts={[say("100% grátis para jogar"), say("Ranking semanal e geral")]}
 >
   <LoginForm client:load />
 
-  <Fragment slot="other">Ainda não tem uma conta? <a href={keepRedirect("/register", Astro.url.search)} class="link">Criar conta</a></Fragment>
-  <Fragment slot="terms">Ao entrar, você concorda com nossos <a href="/terms">Termos</a> e <a href="/privacy">Privacidade</a>.</Fragment>
+  <Fragment slot="other">{say("Ainda não tem uma conta?")}{" "}<a href={keepRedirect("/register", Astro.url.search)} class="link">{say("Criar conta")}</a></Fragment>
+  <Fragment slot="terms">{say("Ao entrar, você concorda com nossos")}{" "}<a href={to("/terms")}>{say("Termos")}</a>{" "}{say("e")}{" "}<a href={to("/privacy")}>{say("Privacidade")}</a>.</Fragment>
 </AuthScene>

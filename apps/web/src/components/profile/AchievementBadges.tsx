@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { FormError } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 import { getAchievementText } from "@/lib/achievements";
-import { getLocaleFromPath, type Locale } from "@/lib/i18n";
+import { locale, number, say } from "@/lib/say";
 
 interface Achievement {
   id: string;
@@ -19,7 +19,6 @@ interface Achievement {
 
 /** Two rows on a phone, one on a computer. */
 const SHOWN = 8;
-const DATES: Record<Locale, string> = { pt: "pt-BR", en: "en-US", es: "es-ES" };
 
 interface AchievementBadgesProps {
   userId: string;
@@ -31,7 +30,6 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [all, setAll] = useState(false);
-  const locale: Locale = typeof window === "undefined" ? "pt" : getLocaleFromPath(window.location.pathname);
 
   const fetchAchievements = useCallback(async () => {
     setLoading(true);
@@ -41,7 +39,7 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
     if (res.data) {
       setAchievements(res.data);
     } else {
-      setError(res.error || "Erro ao carregar conquistas");
+      setError(res.error || say("Erro ao carregar conquistas"));
     }
     setLoading(false);
   }, [userId, isOwnProfile]);
@@ -57,31 +55,31 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
   return (
     <section aria-labelledby="conquistas">
       <div className="part-head">
-        <h2 id="conquistas" className="title">Conquistas</h2>
-        {achievements.length > 0 && <p className="text-lg font-semibold tabular-nums text-[var(--color-text-secondary)]">{earnedCount} de {achievements.length}</p>}
-        {achievements.length > SHOWN && <button type="button" className="act" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : "Ver todas"}</button>}
+        <h2 id="conquistas" className="title">{say("Conquistas")}</h2>
+        {achievements.length > 0 && <p className="text-lg font-semibold tabular-nums text-[var(--color-text-secondary)]">{earnedCount} {say("de")} {achievements.length}</p>}
+        {achievements.length > SHOWN && <button type="button" className="act" aria-expanded={all} onClick={() => setAll(!all)}>{all ? say("Ver menos") : say("Ver todas")}</button>}
       </div>
       {loading ? (
-        <div className="medals" role="status" aria-label="Carregando…">
+        <div className="medals" role="status" aria-label={say("Carregando…")}>
           {Array.from({ length: SHOWN }, (_, i) => <span key={i} className="medal"><span className="bone block aspect-square w-full rounded-full" /><span className="medal-name">&nbsp;</span></span>)}
         </div>
       ) : error ? (
         <div className="space-y-4">
           <FormError>{error}</FormError>
-          <button type="button" onClick={fetchAchievements} className="btn btn-quiet">Tentar de novo</button>
+          <button type="button" onClick={fetchAchievements} className="btn btn-quiet">{say("Tentar de novo")}</button>
         </div>
       ) : achievements.length === 0 ? (
-        <p className="text-lg text-[var(--color-text-secondary)]">Nenhuma conquista disponível.</p>
+        <p className="text-lg text-[var(--color-text-secondary)]">{say("Nenhuma conquista disponível.")}</p>
       ) : all ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {ordered.map((a) => <Whole key={a.id} achievement={a} locale={locale} />)}
+          {ordered.map((a) => <Whole key={a.id} achievement={a} />)}
         </ul>
       ) : (
         <ul className="medals">
           {ordered.slice(0, SHOWN).map((a) => (
             <li key={a.id} className="medal feat-state" data-earned={a.earned ? "" : undefined}>
               <span className="feat-medal" aria-hidden="true">{a.icon}</span>
-              <span className="medal-name">{getAchievementText(a.slug, locale).name}{!a.earned && <span className="sr-only">, bloqueada</span>}</span>
+              <span className="medal-name">{getAchievementText(a.slug).name}{!a.earned && <span className="sr-only">{say(", bloqueada")}</span>}</span>
             </li>
           ))}
         </ul>
@@ -90,8 +88,8 @@ export default function AchievementBadges({ userId, isOwnProfile = false }: Achi
   );
 }
 
-function Whole({ achievement: a, locale }: { achievement: Achievement; locale: Locale }) {
-  const text = getAchievementText(a.slug, locale);
+function Whole({ achievement: a }: { achievement: Achievement }) {
+  const text = getAchievementText(a.slug);
   const missing = !a.earned && a.current !== undefined && a.current < a.criteria_value;
   return (
     <li className="feat feat-state" data-earned={a.earned ? "" : undefined}>
@@ -101,7 +99,7 @@ function Whole({ achievement: a, locale }: { achievement: Achievement; locale: L
         <p className="mt-1 leading-snug text-[var(--color-text-secondary)]">{text.description}</p>
         <p className="facts mt-1 text-[0.95rem] font-semibold text-[var(--color-text-muted)]">
           {a.xp_reward > 0 && <span>+{a.xp_reward} XP</span>}
-          {a.earned ? a.earned_at && <span>{new Date(a.earned_at).toLocaleDateString(DATES[locale])}</span> : <span>{missing ? `${a.current!.toLocaleString("pt-BR")} de ${a.criteria_value.toLocaleString("pt-BR")}` : "Bloqueada"}</span>}
+          {a.earned ? a.earned_at && <span>{new Date(a.earned_at).toLocaleDateString(locale())}</span> : <span>{missing ? say("{0} de {1}", number(a.current!), number(a.criteria_value)) : say("Bloqueada")}</span>}
         </p>
       </div>
     </li>

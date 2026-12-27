@@ -1,0 +1,658 @@
+{
+  "slug": "which-bts-member-are-you",
+  "language": "en",
+  "version_of": "qual-membro-do-bts-combina-com-voce",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which BTS member are you? Your bias doesn't get a say",
+  "description": "Naming your bias doesn't count. 10 questions about alarm clocks, karaoke and backpacks to see which BTS member you're really like.",
+  "tags": [
+    "Personality",
+    "Music"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "If you're ARMY you have a bias and you swear you're just like him. In real life we love one and act exactly like another, and finding out stings a little.\n\nSo there's no question about your favorite song or which era had the best hair. It's what you do when the alarm goes off, when someone compliments you and when something breaks in your hand (hi, Namjoon).",
+    "what_youll_learn": "Whether you're more RM, Jin, Suga, J-Hope, Jimin, V or Jungkook day to day. Each result takes something the member has done or shared in public and shows where you do the same. It's only about personality, no couple talk.",
+    "how_scoring_works": "Each answer gives 2 points to one member and 1 to another. At the end you see who you scored highest with and who came right behind. If your bias didn't even show up, blame your answers. You can retake it, we won't tell anyone."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The alarm went off",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I was already up, with music on",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          },
+          "sticker": "🎶"
+        },
+        {
+          "id": "a2",
+          "label": "Five more minutes. It was fifty",
+          "outcomeWeights": {
+            "suga": 2,
+            "v": 1
+          },
+          "sticker": "🛌"
+        },
+        {
+          "id": "a3",
+          "label": "Breakfast first, life later",
+          "outcomeWeights": {
+            "jin": 2,
+            "jungkook": 1
+          },
+          "sticker": "🍳"
+        },
+        {
+          "id": "a4",
+          "label": "Read two pages before getting up",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a5",
+          "label": "Lay there watching the light on the wall. Pretty",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          },
+          "sticker": "🌅"
+        }
+      ],
+      "image": "question-316e96c3e7d8adf9.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Group project, everyone has a part",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I present and take the hard question",
+          "outcomeWeights": {
+            "rm": 2,
+            "jhope": 1
+          },
+          "sticker": "🙋"
+        },
+        {
+          "id": "a2",
+          "label": "Do mine, do theirs and say it was easy",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jin": 1
+          },
+          "sticker": "😎"
+        },
+        {
+          "id": "a3",
+          "label": "I checked it. Now it's good. Wait, no it's not",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jungkook": 1
+          },
+          "sticker": "🔁"
+        },
+        {
+          "id": "a4",
+          "label": "I crack a joke when things get tense",
+          "outcomeWeights": {
+            "jin": 2,
+            "jhope": 1
+          },
+          "sticker": "😂"
+        },
+        {
+          "id": "a5",
+          "label": "I do it at 3 a.m., unseen, and hand it in done",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          },
+          "sticker": "🌙"
+        }
+      ],
+      "image": "question-b62ddada7d1c005f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Something broke in your hand",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Again? I barely touched it!",
+          "outcomeWeights": {
+            "rm": 2,
+            "v": 1
+          },
+          "sticker": "😱"
+        },
+        {
+          "id": "a2",
+          "label": "I fix it, and it ends up better than before",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "suga": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a3",
+          "label": "I keep the piece. It'd make a nice photo",
+          "outcomeWeights": {
+            "v": 2,
+            "jimin": 1
+          },
+          "sticker": "📷"
+        },
+        {
+          "id": "a4",
+          "label": "Sorry to the owner, their brother and the object",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jin": 1
+          },
+          "sticker": "🙏"
+        },
+        {
+          "id": "a5",
+          "label": "I laugh so hard everyone forgets the damage",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jin": 1
+          },
+          "sticker": "🤣"
+        }
+      ],
+      "image": "question-48e0eaf383735574.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Karaoke. What do you do?",
+      "gif": "QBdBaJrSGLAZSBRXXV",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dance. With the right moves",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          },
+          "sticker": "🕺"
+        },
+        {
+          "id": "a2",
+          "label": "Pick a slow one and sing with eyes closed",
+          "outcomeWeights": {
+            "jimin": 2,
+            "v": 1
+          },
+          "sticker": "🎶"
+        },
+        {
+          "id": "a3",
+          "label": "Sing even the one I'd never heard, and nail it",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "v": 1
+          },
+          "sticker": "🎤"
+        },
+        {
+          "id": "a4",
+          "label": "Rap, not one syllable off",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a5",
+          "label": "Cheer loud and order the food",
+          "outcomeWeights": {
+            "jin": 2,
+            "jhope": 1
+          },
+          "sticker": "🍕"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Trip with friends. What's your department?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "The itinerary, and there will be a museum",
+          "outcomeWeights": {
+            "rm": 2,
+            "v": 1
+          },
+          "sticker": "🏛️"
+        },
+        {
+          "id": "a2",
+          "label": "Finding where the good food is",
+          "outcomeWeights": {
+            "jin": 2,
+            "jungkook": 1
+          },
+          "sticker": "🍜"
+        },
+        {
+          "id": "a3",
+          "label": "Making sure nobody gets left behind",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a4",
+          "label": "Photographing what no one noticed",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          },
+          "sticker": "📸"
+        },
+        {
+          "id": "a5",
+          "label": "Sleeping on the bus",
+          "outcomeWeights": {
+            "suga": 2,
+            "jin": 1
+          },
+          "sticker": "😴"
+        }
+      ],
+      "image": "question-31828d7ba4bed597.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Which compliment makes you want to hide?",
+      "gif": "Y0UNwepKFJTHqB9WyF",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Is there anything you can't do?\"",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jimin": 1
+          },
+          "sticker": "🤯"
+        },
+        {
+          "id": "a2",
+          "label": "\"Aww, you're so cute\"",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jungkook": 1
+          },
+          "sticker": "🥹"
+        },
+        {
+          "id": "a3",
+          "label": "\"You explain things so well\"",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          },
+          "sticker": "🧠"
+        },
+        {
+          "id": "a4",
+          "label": "\"Everything gets better when you show up\"",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jin": 1
+          },
+          "sticker": "☀️"
+        },
+        {
+          "id": "a5",
+          "label": "\"You're unreal\"",
+          "outcomeWeights": {
+            "v": 2,
+            "jhope": 1
+          },
+          "sticker": "✨"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Bad day. How do you get through it?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dump it in my notes app and send it to no one",
+          "outcomeWeights": {
+            "suga": 2,
+            "jungkook": 1
+          },
+          "sticker": "📝"
+        },
+        {
+          "id": "a2",
+          "label": "Crack a joke before anyone asks",
+          "outcomeWeights": {
+            "jin": 2,
+            "suga": 1
+          },
+          "sticker": "😂"
+        },
+        {
+          "id": "a3",
+          "label": "Ask the others if they're okay",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a4",
+          "label": "Wander around with my earbuds in",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          },
+          "sticker": "🚶"
+        },
+        {
+          "id": "a5",
+          "label": "Practice until I forget why",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jimin": 1
+          },
+          "sticker": "🏋️"
+        }
+      ],
+      "image": "question-b0be27888cc3a1e6.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What's in your backpack?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A half-read book",
+          "outcomeWeights": {
+            "rm": 2,
+            "jimin": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a2",
+          "label": "A camera",
+          "outcomeWeights": {
+            "v": 2,
+            "jungkook": 1
+          },
+          "sticker": "📷"
+        },
+        {
+          "id": "a3",
+          "label": "Banana milk and a charger",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jin": 1
+          },
+          "sticker": "🍌"
+        },
+        {
+          "id": "a4",
+          "label": "Extra sneakers and a change of clothes",
+          "outcomeWeights": {
+            "jhope": 2,
+            "suga": 1
+          },
+          "sticker": "👟"
+        },
+        {
+          "id": "a5",
+          "label": "Headphones. Do you need anything else?",
+          "outcomeWeights": {
+            "suga": 2,
+            "v": 1
+          },
+          "sticker": "🎧"
+        }
+      ],
+      "image": "question-1712194a42bbac0e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You get a mic and thirty seconds",
+      "gif": "rTJjUBgHlHMGRKnpRi",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I blow kisses. Lots of them",
+          "outcomeWeights": {
+            "jin": 2,
+            "v": 1
+          },
+          "sticker": "😘"
+        },
+        {
+          "id": "a2",
+          "label": "I say something people will use as a caption",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          },
+          "sticker": "💬"
+        },
+        {
+          "id": "a3",
+          "label": "Say good night, hand it back. 25 seconds left",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          },
+          "sticker": "🤏"
+        },
+        {
+          "id": "a4",
+          "label": "I thank a list of people and I'm already crying",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          },
+          "sticker": "😭"
+        },
+        {
+          "id": "a5",
+          "label": "I yell the city's name and start a clap",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jungkook": 1
+          },
+          "sticker": "📣"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Pick a Sunday",
+      "gif": "UTN9Sn76xDi4Epy6in",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Going fishing and catching nothing",
+          "outcomeWeights": {
+            "jin": 2,
+            "suga": 1
+          },
+          "sticker": "🎣"
+        },
+        {
+          "id": "a2",
+          "label": "An exhibit and a bike ride",
+          "outcomeWeights": {
+            "rm": 2,
+            "jimin": 1
+          },
+          "sticker": "🚲"
+        },
+        {
+          "id": "a3",
+          "label": "Soft jazz and an old photo album",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          },
+          "sticker": "🎷"
+        },
+        {
+          "id": "a4",
+          "label": "Learn something from a video and do it right away",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jhope": 1
+          },
+          "sticker": "📱"
+        },
+        {
+          "id": "a5",
+          "label": "Get ahead on the week, too much rest feels bad",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          },
+          "sticker": "🗓️"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rm",
+      "title": "RM",
+      "description": "You have three books started, a good opinion on each one and a broken glass in the trash.\n\nNamjoon is the group's leader and says he learned English watching Friends. In 2018 he gave a speech at the UN asking each person to speak about themselves. He's also famous among fans for breaking things just by touching them and for going to museums on his day off. That's a lot for one person, and you know the feeling.\n\nWhen the group doesn't know what to say, everyone looks at you. And you find the words. Now hold that plate with both hands.",
+      "image": "outcome-a2ba0cc972f26327.webp"
+    },
+    {
+      "key": "jin",
+      "title": "Jin",
+      "description": "Your jokes are dad jokes and you know it. You tell them anyway, laugh before the end, and by day three the whole group's repeating it.\n\nJin is the oldest in BTS, blows kisses to the crowd and introduces himself with zero modesty as Worldwide Handsome. He put out a song about tuna that turned into a little dance. And he was the first in the group to leave for military service, in late 2022, and the first to come back.\n\nYou're the go-first type too. You jump in the freezing water, come out shaking and tell everyone it feels amazing. Then you ask what there is to eat.",
+      "image": "outcome-1daae31183d865f0.webp"
+    },
+    {
+      "key": "suga",
+      "title": "Suga",
+      "description": "You look sleepy. Then you open your mouth, say seven words and settle the whole thing.\n\nYoongi is from Daegu and started making music back in school. Now he writes and produces, for other artists too, and has a whole side called Agust D, where he lets out what doesn't fit anywhere else. For years he said the name Suga came from basketball. In 2026 he said it didn't: it came from a boxer, Sugar Ray Leonard, and he'd been saying basketball because explaining felt like too much work.\n\nYour affection doesn't come in speeches. It comes as a finished file at four in the morning, a \"did you eat?\", one line of advice. People who like you have learned to read that. Sleep a little more this week. You wanted to anyway.",
+      "image": "outcome-6520d5dcf94de695.webp"
+    },
+    {
+      "key": "jhope",
+      "title": "J-Hope",
+      "description": "You walk in and someone turns the music up. There's no explanation.\n\nHoseok is from Gwangju and was already doing street dance before he joined the group. His name has \"hope\" in it and he takes that seriously. But at rehearsal he's the one fixing everyone's positions, and the smile comes after. In 2022 he closed one of the main stages at Lollapalooza, in Chicago, as a solo artist.\n\nYou're like that too. People see the hype and don't see the spreadsheet. You even have one for the cookout, with who's bringing ice and who said they would and didn't.",
+      "image": "outcome-5465b73b0c50c628.webp"
+    },
+    {
+      "key": "jimin",
+      "title": "Jimin",
+      "description": "You ask if everyone's okay, and only later remember the one who wasn't was you.\n\nJimin is from Busan and studied contemporary dance before becoming a singer. He's known for rehearsing again what was already good. In 2023, with \"Like Crazy,\" he became the first South Korean solo artist to hit number one on Billboard's most important chart. And more than one member has said they run to him on a bad day.\n\nThat's so you. With others you're a sweetheart, and with yourself you're that teacher who takes off points for the margins. If someone talked to a friend of yours like that, you'd already be over there having words.",
+      "image": "outcome-34aee04868fbcfd4.webp"
+    },
+    {
+      "key": "v",
+      "title": "V",
+      "description": "You stopped in the middle of the street because a tree's shadow looked pretty. The group is already two blocks ahead.\n\nTaehyung is the one who came up with \"borahae,\" the famous \"I purple you,\" at a fan meeting in 2016, and now there are bridges, buildings and stadiums that turn purple because of it. He takes photos, loves jazz and released a very mellow solo album, Layover.\n\nYou do the same: while everyone chases what's trending, you're building a little world with its own soundtrack. Sometimes your sentence comes out so different that it takes people a minute. Say it again, no rush. It was almost always worth it.",
+      "image": "outcome-4e0542f29b15efe6.webp"
+    },
+    {
+      "key": "jungkook",
+      "title": "Jungkook",
+      "description": "You said \"I've never done this in my life\" and did it better than the people who teach it. Your friends stopped finding it funny.\n\nJungkook is the youngest, joined as a teenager, and RM gave him the nickname golden maknae, the golden youngest one, because he was good at rapping, singing and dancing. Then he went and started drawing, boxing and filming too. In 2022 he sang at the World Cup opening ceremony in Qatar. As a trainee he was so shy he could barely sing in front of others.\n\nHang on to that last part. People see you nailing it and think it came free, and you don't even correct them. Tell them how many times it went wrong first. And try, just for sport, to do something badly and have fun anyway.",
+      "image": "outcome-95afe05ff1c54392.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with BTS or BigHit Music. The GIFs are from BTS's official GIPHY channel and play straight from there. The result photos were published by Dispatch in 2019 under a free license, checked through Wikimedia Commons, and appear cropped to fit here.",
+    "works": [
+      {
+        "title": "RM, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:RM_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_03.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jin, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Jin_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_05.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Suga, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Suga_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_04.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "J-Hope, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:J-Hope_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_04.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jimin, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Park_Ji-min_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_03.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "V, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:V_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_01.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jungkook, behind the scenes of “Boy With Luv”, March 2019",
+        "author": "Min Kyung-bin, Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Jungkook_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_07_(cropped).jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "art": {
+    "cover": "purple heart:#b56bff | WHICH BTS / MEMBER / ARE YOU? | 🎤 🕺 ✨ | TAKE THE TEST",
+    "scene": "QxSNA71HFX5yBiGAEm"
+  },
+  "cover": "cover-sd3bbfbb92a993c4e.webp"
+}

@@ -1,0 +1,706 @@
+{
+  "slug": "which-my-hero-academia-character-are-you",
+  "language": "en",
+  "version_of": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-my-hero-academia",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which My Hero Academia character are you? Plus Ultra, but sleepy",
+  "description": "Izuku, Bakugo, Todoroki, Uraraka, Iida, Tsuyu or Kirishima? Ten My Hero Academia questions to find which Class 1-A hero lives in you.",
+  "tags": [
+    "Anime",
+    "Series",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In this world, eight out of ten people are born with a power. Yours, as far as we know, is finding the end of the tape roll. It counts.\n\nTen questions about training, the dorms, yelling and lunch boxes. If you're answering at the top of your lungs, you probably know your result already.",
+    "what_youll_learn": "Which of the seven is you on a test day, on a day off and on a day when everything goes wrong. At the end you even get what the class says about you at lunch.",
+    "how_scoring_works": "Each answer adds 2 points to one student and 1 to another, and whoever has the most sticks. There's no passing grade, and nobody gets expelled on day one."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "First day of school",
+      "still": "Ya70pdfKQic.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "I talk to whoever's by themselves",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📜",
+          "label": "I explain the rules, with hand motions",
+          "outcomeWeights": {
+            "iida": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦶",
+          "label": "Feet up on the desk",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪟",
+          "label": "I sit and stare out the window",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📓",
+          "label": "I write down everybody's power",
+          "outcomeWeights": {
+            "izuku": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤜",
+          "label": "Made three friends before finding the room",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Your idol is right in front of you",
+      "gif": "82P72Z7zS8WDabs5Eo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "I forgot how to talk",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "One day I'll pass them",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "I asked if they're eating right",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Shook their hand and never washed mine again",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙇",
+          "label": "I did a ninety-degree bow",
+          "outcomeWeights": {
+            "iida": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😑",
+          "label": "They know my dad. I'd rather not comment",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Class group chat, midnight",
+      "gif": "45aI9YiKOI6CdmxPhi",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤚",
+          "label": "\"SILENCE. WE HAVE CLASS TOMORROW\"",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤬",
+          "label": "\"EVERYBODY GO TO SLEEP\"",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📝",
+          "label": "I sent seven paragraphs by accident",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👌",
+          "label": "I replied \"ok\" to three hundred messages",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍚",
+          "label": "\"anyone wanna split a bag of rice?\"",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😭",
+          "label": "\"i really like you guys,\" out of nowhere",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Surprise drill. What's the plan?",
+      "gif": "3o7bujtrSVR0UYYGwU",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💣",
+          "label": "Blow it up. That's the plan",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌊",
+          "label": "Get everyone out of the water first",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "I'll take the hit, you all get through",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I have eleven plans, which one do you want?",
+          "outcomeWeights": {
+            "izuku": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "I froze the entrance. You can head out",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎈",
+          "label": "Make everything float and hope",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Weekend in the dorms",
+      "gif": "1gdwIiIekYSEFH33H5",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Deep clean, with a chore chart on the wall",
+          "outcomeWeights": {
+            "iida": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍛",
+          "label": "I cooked. It's not for you. Eat it now",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪴",
+          "label": "Redid my whole room in one afternoon",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Gym, shower, gym",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎬",
+          "label": "Watched a hero movie, pausing to take notes",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📱",
+          "label": "Video-called my siblings",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Someone said something way off at lunch",
+      "still": "Ya70pdfKQic.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😐",
+          "label": "I stared. I didn't get it",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎈",
+          "label": "I floated the guy up to the ceiling",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "I explained why you don't say that",
+          "outcomeWeights": {
+            "iida": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😅",
+          "label": "I changed the subject so nobody felt bad",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👅",
+          "label": "I smacked his forehead with my tongue",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💢",
+          "label": "I flipped the table",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Your dad wants you to follow in his footsteps",
+      "still": "wpOhT35YtWg.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "I will. My way",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏡",
+          "label": "I just want him to rest. I'll do the work",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👔",
+          "label": "It's an honor, I already ironed the uniform",
+          "outcomeWeights": {
+            "iida": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😠",
+          "label": "Nobody tells me what I'm gonna do",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥲",
+          "label": "I'll do something else, he'll cry with pride",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧵",
+          "label": "My mom sewed my hero costume",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What's your special move?",
+      "gif": "kHs3A4nlWd6BMQQcLv",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Getting back up",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "Stepping in front",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "Getting there first",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😄",
+          "label": "Making scared people laugh",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "Staying calm",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "Yelling the move's name until it's a move",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What are you embarrassed about?",
+      "gif": "iNYPI6WZe16Z6fgXrv",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "The time I froze and didn't help",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙊",
+          "label": "Having said \"thank you\" out loud",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😡",
+          "label": "What I did when I was angry",
+          "outcomeWeights": {
+            "iida": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "My grocery list",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚌",
+          "label": "Talking to myself on the bus",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "Nothing, I think. Should I be?",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "todoroki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Graduation. What does the speech say about you?",
+      "still": "oGbm6QXT_DU.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "\"Broke three doors and zero schedules\"",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☔",
+          "label": "\"Everyone wanted them around on a bad day\"",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😨",
+          "label": "\"Scared us at the start, and at the end too\"",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "\"Laughed once, in May\"",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏅",
+          "label": "\"Proved it could be done\"",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "\"Made ends meet and made us laugh\"",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "kirishima": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "izuku",
+      "title": "You're Izuku Midoriya",
+      "description": "Broke a finger, wrote down how it broke, tried again.\n\nYou cry easy and quit hard. You have a notebook for everything, mutter to yourself out loud and run to help before wondering if you can handle it. You heard a lot of \"no\" early in life and turned it into overtime. People look at you and go back to trying.\n\nAt lunch they say: \"call Midoriya, he'll go.\" And you will. Learn to say not today.",
+      "gif": "3oKIPipgrovqOodyYo"
+    },
+    {
+      "key": "bakugo",
+      "title": "You're Bakugo",
+      "description": "WHAT THE HELL ARE YOU LOOKING AT?\n\nYou want to win with no help, no luck and no debate. You yell out of habit, you're a great cook, go to bed early and get top grades, and you deny the last three. When you mess up, you suffer quietly and train until your hand hurts. Your highest praise is getting someone's name right.\n\nAt lunch they say: \"he picked a fight with me because I had a fever.\" That's love. Everyone's figured it out.",
+      "gif": "g5SW7jjVccIMM"
+    },
+    {
+      "key": "todoroki",
+      "title": "You're Todoroki",
+      "description": "Half ice, half fire, and neither half got the joke.\n\nYou're calm on the outside and have a family story that could fill about three seasons. You say what you think with such a straight face that people take a while to laugh. You like cold noodles, quiet and people who get to the point.\n\nAt lunch they say: \"he asked if I was sad and gave me ice for my juice.\" Keep using both sides.",
+      "gif": "5BYHSMN2XyKMxnH0tC"
+    },
+    {
+      "key": "uraraka",
+      "title": "You're Uraraka",
+      "description": "Sweet smile, tight budget, fist in the villain's face.\n\nYou know the price of rice at three stores and you do it all for your parents. You go easy on people, sometimes take things literally, and you're competitive in a way that scares anyone who only saw the cheeks. When everybody was asking the hero for help, you're the one who asked if he was okay.\n\nAt lunch they say: \"she split the last dumpling.\" Keep the last one today.",
+      "gif": "m49CYTvz4hMje"
+    },
+    {
+      "key": "iida",
+      "title": "You're Iida",
+      "description": "NO RUNNING IN THE HALLS! You said, running in the halls.\n\nRules, to you, are love in list form. You wave your arms like you're parking a plane, get there early, check the emergency exit, worry about how much others sleep. You lost your head once over someone in your family, and you never forgot what you learned there.\n\nAt lunch they say: \"he made a seating chart.\" And got everybody into the right seat.",
+      "gif": "2Pyhl0fQ1sLbG"
+    },
+    {
+      "key": "tsuyu",
+      "title": "You're Tsuyu",
+      "description": "Can I say something? You're overreacting. Ribbit.\n\nYou're the calmest person at the fire. You tell the truth with no meanness, look after little siblings (yours and other people's) and do better on rainy days. Not much scares you. In the cold you get kind of slow, and that's fine.\n\nAt lunch they say: \"I don't have to pretend with her.\" Best compliment at the table.",
+      "still": "oGbm6QXT_DU.2"
+    },
+    {
+      "key": "kirishima",
+      "title": "You're Kirishima",
+      "description": "Hair standing up and heart on your sleeve.\n\nYou hype up your friends in the middle of the street, cry at cartoons and step in front when a hit is coming. You used to think you were nothing special, froze once when you wanted to help, and decided that was the last time. And it was.\n\nAt lunch they say: \"he's the only one who can put up with Bakugo.\" Puts up with him and thinks it's great.",
+      "gif": "l4FGJY5AptZSZUW08"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Shueisha, Toho Animation, Crunchyroll or the author Kohei Horikoshi. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy hosted here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Funimation, on GIPHY",
+        "source": "https://giphy.com/funimation"
+      },
+      {
+        "title": "Final Exam: Tsuyu and Tokoyami vs Ectoplasm | My Hero Academia",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=oGbm6QXT_DU"
+      },
+      {
+        "title": "Bakugo and Todoroki Are Picking Up All the Ladies | My Hero Academia FINAL SEASON",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Ya70pdfKQic"
+      },
+      {
+        "title": "Deku vs Todoroki | My Hero Academia",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=wpOhT35YtWg"
+      }
+    ]
+  },
+  "art": {
+    "cover": "lime 💥 | MY HERO / ACADEMIA / WHICH ARE YOU? | 🐸 🔥 | TAKE THE TEST",
+    "scene": "30pkGIPft0tGa2F759"
+  },
+  "cover": "cover-s6d1602a996f3cdb0.webp"
+}

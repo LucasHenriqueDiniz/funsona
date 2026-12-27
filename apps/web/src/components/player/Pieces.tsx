@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { apiFetch } from "@/lib/auth-fetch";
 import { counted, NEW_PIECE } from "@/lib/pieces";
 import { Banner, Face, inMyColour, mineHue } from "./Player";
+import { number, say, to } from "@/lib/say";
 
 /** One item of the wardrobe on its tile. `image` is what the banner "cena" shows. */
 export function Piece({ item: { slot, id }, look, image }: { item: Cosmetic; look: PlayerLook; image?: string | null }) {
@@ -15,7 +16,7 @@ export function Piece({ item: { slot, id }, look, image }: { item: Cosmetic; loo
     case "name":
       return <span className="piece-show"><span className="worn-name cosmetic max-w-full truncate px-3 text-xl font-bold" data-name={id} style={inMyColour(look)}>{look.display_name.split(" ")[0]}</span></span>;
     case "comment":
-      return <span className="piece-show"><span className="bubble cosmetic block !px-4 !py-2.5 text-base" data-comment={id} style={inMyColour(look)}><span>Que quiz bom!</span></span></span>;
+      return <span className="piece-show"><span className="bubble cosmetic block !px-4 !py-2.5 text-base" data-comment={id} style={inMyColour(look)}><span>{say("Que quiz bom!")}</span></span></span>;
   }
 }
 
@@ -54,8 +55,8 @@ export function OpenedPieces({ items, look }: { items: Cosmetic[]; look: PlayerL
   }, []);
 
   return (
-    <section ref={root} id={PIECES_ID} className="opened" data-seen={seen ? "" : undefined} aria-label="O que você abriu">
-      <OpenedCard key={pieceKey(item)} item={item} look={look} place={items.length > 1 ? `${at + 1} de ${items.length}` : undefined} focused={at > 0} onNext={at + 1 < items.length ? () => setAt(at + 1) : undefined} />
+    <section ref={root} id={PIECES_ID} className="opened" data-seen={seen ? "" : undefined} aria-label={say("O que você abriu")}>
+      <OpenedCard key={pieceKey(item)} item={item} look={look} place={items.length > 1 ? say("{0} de {1}", at + 1, items.length) : undefined} focused={at > 0} onNext={at + 1 < items.length ? () => setAt(at + 1) : undefined} />
     </section>
   );
 }
@@ -84,16 +85,16 @@ function OpenedCard({ item, look, place, focused, onNext }: OpenedCardProps) {
     <div className="opened-card night lively">
       <div className="opened-piece"><Piece item={item} look={look} /><i className="opened-lock"><Icon name="lock" className="h-6 w-6" /></i></div>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-[var(--color-earned)]">{NEW_PIECE[item.slot]}{place && <span className="text-[var(--color-text-muted)]"> · {place}</span>}</p>
-        <p className="title opened-name">{item.name}</p>
+        <p className="font-semibold text-[var(--color-earned)]">{say(NEW_PIECE[item.slot])}{place && <span className="text-[var(--color-text-muted)]"> · {place}</span>}</p>
+        <p className="title opened-name">{say(item.name)}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {/* The same button all the way, so that whoever pressed it with the keyboard stays on it. */}
           <button type="button" autoFocus={focused} aria-disabled={equip === "sending" || equip === "yes" || undefined} className={`btn h-11 ${equip === "yes" ? "btn-quiet px-4" : "btn-play px-5"}`} onClick={() => void wear()}>
-            {equip === "yes" ? <><Icon name="check" className="h-5 w-5" />Equipado</> : equip === "sending" ? "Equipando…" : equip === "failed" ? "Tentar de novo" : "Equipar"}
+            {equip === "yes" ? <><Icon name="check" className="h-5 w-5" />{say("Equipado")}</> : equip === "sending" ? say("Equipando…") : equip === "failed" ? say("Tentar de novo") : say("Equipar")}
           </button>
-          {onNext && <button type="button" className="act" onClick={onNext}>Ver a próxima<Icon name="next" className="h-4 w-4" /></button>}
+          {onNext && <button type="button" className="act" onClick={onNext}>{say("Ver a próxima")}<Icon name="next" className="h-4 w-4" /></button>}
         </div>
-        {equip === "failed" && <p role="alert" className="sr-only">Não deu para equipar.</p>}
+        {equip === "failed" && <p role="alert" className="sr-only">{say("Não deu para equipar.")}</p>}
       </div>
     </div>
   );
@@ -105,11 +106,11 @@ export function NextPieceTile({ next, look }: { next: NextPiece; look: PlayerLoo
   if (!item) return null;
   const left = next.need - next.have;
   return (
-    <a href="/profile/customize" className="next-piece wakes">
+    <a href={to("/profile/customize")} className="next-piece wakes">
       <span className="next-piece-show"><Piece item={item} look={look} /></span>
       <span className="grid min-w-0 flex-1 gap-1.5">
-        <span className="font-semibold text-[var(--color-text-secondary)]">{left === 1 ? "No próximo quiz você abre" : `Faltam ${left} quizzes para abrir`}</span>
-        <span className="title text-[1.9rem] leading-none">{item.name}</span>
+        <span className="font-semibold text-[var(--color-text-secondary)]">{left === 1 ? say("No próximo quiz você abre") : say("Faltam {0} quizzes para abrir", left)}</span>
+        <span className="title text-[1.9rem] leading-none">{say(item.name)}</span>
         <Progress have={next.have} need={next.need} of="quiz_count" />
       </span>
     </a>
@@ -119,7 +120,7 @@ export function NextPieceTile({ next, look }: { next: NextPiece; look: PlayerLoo
 export function Progress({ have, need, of }: { have: number; need: number; of: Parameters<typeof counted>[1] }) {
   return (
     <span className="piece-goal">
-      <span>{Math.min(have, need).toLocaleString("pt-BR")} de {of === "quiz_count" ? `${need} ${need === 1 ? "quiz" : "quizzes"}` : counted(need, of)}</span>
+      <span>{say("{0} de {1}", number(Math.min(have, need)), of === "quiz_count" ? `${need} ${need === 1 ? "quiz" : "quizzes"}` : counted(need, of))}</span>
       <i style={{ "--part": Math.min(1, have / need) } as CSSProperties} />
     </span>
   );

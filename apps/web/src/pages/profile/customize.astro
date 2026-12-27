@@ -8,9 +8,10 @@ import { coverPicture } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
 import { wearable, type OpenedPieces, type Wearer } from "@funsona/shared";
+import { say, to } from "@/lib/say";
 
 const user = await getProfile(Astro);
-if (!user) return Astro.redirect("/login?redirect=/profile/customize");
+if (!user) return Astro.redirect(to(`/login?redirect=${to("/profile/customize")}`));
 
 const [pieces, { onSale }] = await Promise.all([apiFetchServer<OpenedPieces>(Astro, "/users/me/pieces"), premiumNow(Astro, user)]);
 // With no answer the person would seem to have lost what they opened.
@@ -20,10 +21,10 @@ const who: Wearer = { is_premium: user.is_premium, opened };
 const { handle, display_name, avatar_url, level, is_premium, xp } = user;
 ---
 
-<Layout title="Personalizar | FunSona" description="Escolha o banner, a moldura, a cor do nome e o estilo dos seus comentários." noindex>
+<Layout title={say("Personalizar | FunSona")} description={say("Escolha o banner, a moldura, a cor do nome e o estilo dos seus comentários.")} noindex>
   <div class="mx-auto max-w-[84rem] px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pt-10">
-    <a href="/profile/me" class="act -ml-3"><Icon name="back" className="h-5 w-5" />Ver perfil</a>
-    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-9">Personalizar</h1>
+    <a href={to("/profile/me")} class="act -ml-3"><Icon name="back" className="h-5 w-5" />{say("Ver perfil")}</a>
+    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-9">{say("Personalizar")}</h1>
     <Customize
       client:load
       player={{ handle, display_name, avatar_url, level, is_premium, xp: xp || 0 }}

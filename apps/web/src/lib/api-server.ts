@@ -1,6 +1,7 @@
 import type { APIContext } from "astro";
 import { apiTransport } from "@/lib/api-transport";
 import { PUBLIC_API_BASE_URL, PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { translate } from "@/lib/say";
 
 // Server-side twin of lib/auth-fetch.ts, for .astro pages rendering on the
 // Worker. clerkMiddleware() puts a short-lived session token on
@@ -37,9 +38,10 @@ export async function apiFetchServer<T = unknown>(
     | { data?: T; error?: string; meta?: unknown }
     | null;
 
+  const error = body?.error ? translate(body.error) : null;
   return {
     data: res.ok ? (body?.data ?? null) : null,
-    error: res.ok ? (body?.error ?? null) : (body?.error ?? `HTTP ${res.status}`),
+    error: res.ok ? error : (error ?? `HTTP ${res.status}`),
     meta: body?.meta ?? null,
     status: res.status,
   };

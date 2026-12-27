@@ -14,6 +14,7 @@ import { outcomePictures, type Answers, type Option, type QuizPayload } from "./
 import { useQuizPlay } from "./play/use-quiz-play";
 import { useReveal } from "./play/use-reveal";
 import QuizResultScreen from "./QuizResultScreen";
+import { say } from "@/lib/say";
 
 const LETTERS = "ABCDEFGH";
 
@@ -103,8 +104,8 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
       <div className="px-4 pt-40">
         <div className="speech mx-auto max-w-xl p-6 pt-10 text-center">
           <span className="speech-name">FunSona</span>
-          <p className="title text-[2.8rem]">Este quiz não possui perguntas.</p>
-          {onLeave ? <button type="button" onClick={onLeave} className="btn btn-play mt-6">Voltar a editar</button> : <a href={quizUrl} className="btn btn-play mt-6">Voltar ao quiz</a>}
+          <p className="title text-[2.8rem]">{say("Este quiz não possui perguntas.")}</p>
+          {onLeave ? <button type="button" onClick={onLeave} className="btn btn-play mt-6">{say("Voltar a editar")}</button> : <a href={quizUrl} className="btn btn-play mt-6">{say("Voltar ao quiz")}</a>}
         </div>
       </div>
     );
@@ -131,31 +132,31 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
           <ExitDialog href={quizUrl} answered={play.answered} onLeave={onLeave} />
           {/* The page's own title: on screen the question is what matters. */}
           <h1 className={daily ? "sr-only" : "stage-title max-sm:sr-only"}>{quiz.title}</h1>
-          {daily && <p className="daily-mark"><Icon name="star" className="h-5 w-5" />Desafio do dia</p>}
+          {daily && <p className="daily-mark"><Icon name="star" className="h-5 w-5" />{say("Desafio do dia")}</p>}
         </div>
 
         <Cast pictures={pictures} answer={given} lit={lit} ring={revealing ? light : null} />
 
         {revealing ? (
           <section ref={play.cardRef} className="reveal-talk">
-            <h2 ref={play.titleRef} tabIndex={-1} className="title">E você é…</h2>
+            <h2 ref={play.titleRef} tabIndex={-1} className="title">{say("E você é…")}</h2>
           </section>
         ) : (
           <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
             <div className="min-w-0">
               {play.said
-                ? <p key={question.id} className="said"><b>Você<span className="sr-only">:</span></b> <span>{play.said}</span></p>
-                : <p className="said reserve" aria-hidden="true"><b>Você</b></p>}
+                ? <p key={question.id} className="said"><b>{say("Você")}<span className="sr-only">:</span></b> <span>{play.said}</span></p>
+                : <p className="said reserve" aria-hidden="true"><b>{say("Você")}</b></p>}
               <div className="speech question">
-                <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
+                <p className="speech-name">{say("Pergunta")} {current + 1} {say("de")} {questions.length}</p>
                 {question.imageUrl && <QuestionPicture key={question.id} url={question.imageUrl} />}
                 <div className="same-place">
                   <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="question-text">
-                    {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+                    {(question.title || say("Pergunta")).split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
                   </h2>
                   {questions.map(({ id, title }) => <span key={id} className="question-text reserve" aria-hidden="true">{title}</span>)}
                 </div>
-                <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
+                <div className="question-steps" role="progressbar" aria-label={say("Progresso do quiz")} aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
                   {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
                 </div>
               </div>
@@ -174,15 +175,15 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
 
             <div className="stage-controls">
               {current > 0 ? (
-                <button type="button" onClick={play.back} className="act -ml-1 text-white"><Icon name="back" />Anterior</button>
+                <button type="button" onClick={play.back} className="act -ml-1 text-white"><Icon name="back" />{say("Anterior")}</button>
               ) : <span />}
               <p className="stage-keys" aria-hidden="true">
-                {question.options.map((option, i) => <kbd key={option.id}>{LETTERS[i] ?? i + 1}</kbd>)} respondem pelo teclado
+                {question.options.map((option, i) => <kbd key={option.id}>{LETTERS[i] ?? i + 1}</kbd>)} {say("respondem pelo teclado")}
               </p>
               {isLast ? (
-                <button type="button" onClick={sent ? () => sent.send(play.answers) : play.finish} disabled={!picked || sent?.sending} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">{sent?.sending ? "Enviando…" : "Ver resultado"}</button>
+                <button type="button" onClick={sent ? () => sent.send(play.answers) : play.finish} disabled={!picked || sent?.sending} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">{sent?.sending ? say("Enviando…") : say("Ver resultado")}</button>
               ) : picked && !leaving ? (
-                <button type="button" onClick={play.next} className="act -mr-1 text-white">Próxima<Icon name="next" /></button>
+                <button type="button" onClick={play.next} className="act -mr-1 text-white">{say("Próxima")}<Icon name="next" /></button>
               ) : <span />}
             </div>
             {sent && <div className="lg:col-span-2"><FormError>{sent.error}</FormError></div>}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { IMAGE_TYPES, useImageUpload } from "@/lib/use-image-upload";
+import { say } from "@/lib/say";
 
 interface PictureFieldProps {
   id?: string;
@@ -25,8 +26,8 @@ export default function PictureField({ id, label, url, onChange, onUploading, ch
         type="button"
         onClick={choose}
         disabled={uploading}
-        aria-label={preview ? `Trocar ${label}` : `Adicionar ${label}`}
-        title={preview ? "Trocar imagem" : "Adicionar imagem"}
+        aria-label={preview ? say("Trocar {0}", label) : say("Adicionar {0}", label)}
+        title={preview ? say("Trocar imagem") : say("Adicionar imagem")}
         className="picture-place"
         onDragOver={(event) => {
           event.preventDefault();
@@ -41,9 +42,9 @@ export default function PictureField({ id, label, url, onChange, onUploading, ch
         }}
       >
         {preview ? <img src={preview} alt="" /> : <span><Icon name="image" className="h-6 w-6" />{children}</span>}
-        {uploading && <span className="picture-busy"><span className="spin" aria-hidden="true" /><span className="sr-only">Enviando...</span></span>}
+        {uploading && <span className="picture-busy"><span className="spin" aria-hidden="true" /><span className="sr-only">{say("Enviando...")}</span></span>}
       </button>
-      {url && !uploading && <button type="button" onClick={() => onChange(null)} aria-label={`Tirar ${label}`} title="Tirar imagem" className="picture-remove"><Icon name="close" className="h-4 w-4" /></button>}
+      {url && !uploading && <button type="button" onClick={() => onChange(null)} aria-label={say("Tirar {0}", label)} title={say("Tirar imagem")} className="picture-remove"><Icon name="close" className="h-4 w-4" /></button>}
       <input ref={input} type="file" accept={IMAGE_TYPES.join(",")} onChange={onFile} tabIndex={-1} aria-hidden="true" className="hidden" />
       {error && <p role="alert" className="picture-error">{error}</p>}
     </div>

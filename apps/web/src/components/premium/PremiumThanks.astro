@@ -6,6 +6,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import Icon from "@/components/ui/Icon";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 
 // What somebody who already pays sees in the place of the sale: thanks, and the way to everything that is theirs.
 interface Props {
@@ -26,11 +27,11 @@ const sparks = Array.from({ length: 18 }, (_, i) => `left:${(i * 37 + 5) % 100}%
   <div class="thanks-sparks" aria-hidden="true">{sparks.map((style) => <i style={style}><Icon name="star" className="h-full w-full" /></i>)}</div>
 
   <div class="thanks-words">
-    <h1 class="title text-[clamp(4.2rem,min(17vw,24svh),11rem)] [overflow-wrap:anywhere]">Valeu, {first}!</h1>
-    <p class="mt-5 max-w-xl text-xl font-medium leading-snug lg:text-2xl">Sua assinatura ajuda o FunSona a continuar no ar, de graça para todo mundo.</p>
+    <h1 class="title text-[clamp(4.2rem,min(17vw,24svh),11rem)] [overflow-wrap:anywhere]">{say("Valeu,")} {first}!</h1>
+    <p class="mt-5 max-w-xl text-xl font-medium leading-snug lg:text-2xl">{say("Sua assinatura ajuda o FunSona a continuar no ar, de graça para todo mundo.")}</p>
     <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-      <a href="/profile/customize" class="btn premium-buy max-sm:w-full"><Icon name="brush" className="h-5 w-5" />Trocar meu visual</a>
-      <a href="/settings#assinatura" class="act !text-white max-sm:w-full max-sm:justify-center">Minha assinatura<Icon name="next" className="h-4 w-4" /></a>
+      <a href={to("/profile/customize")} class="btn premium-buy max-sm:w-full"><Icon name="brush" className="h-5 w-5" />{say("Trocar meu visual")}</a>
+      <a href={to("/settings#assinatura")} class="act !text-white max-sm:w-full max-sm:justify-center">{say("Minha assinatura")}<Icon name="next" className="h-4 w-4" /></a>
     </div>
   </div>
 
@@ -41,36 +42,36 @@ const sparks = Array.from({ length: 18 }, (_, i) => `left:${(i * 37 + 5) % 100}%
 </section>
 
 <section class="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">O que é seu</h2>
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">{say("O que é seu")}</h2>
   <ul class="yours">
     <li>
-      <a href="/profile/customize">
+      <a href={to("/profile/customize")}>
         <span class="yours-view night lively">
           {banner === "cena" ? <Scene cover={user.banner_url || SCENES.village} drift={false} dust={false} /> : <Banner id={banner} mine={mineHue(look)} />}
           <span class="bubble cosmetic" data-comment={worn(look, "comment")} style={inMyColour(look)}><PlayerName player={look} /></span>
         </span>
-        <strong class="title">Seu visual</strong>
-        <span>Banner, moldura, nome e comentário, trocados quando quiser.</span>
+        <strong class="title">{say("Seu visual")}</strong>
+        <span>{say("Banner, moldura, nome e comentário, trocados quando quiser.")}</span>
       </a>
     </li>
     <li>
-      <a href="/quiz/new">
+      <a href={to("/quiz/new")}>
         <span class="yours-view night tinted" style={`--hue:${coverHue(SCENES.street)}`}>
           <Scene cover={SCENES.street} drift={false} dust={false} />
-          <span class="yours-choice"><b>A</b>Seu quiz, na sua cor</span>
+          <span class="yours-choice"><b>A</b>{say("Seu quiz, na sua cor")}</span>
         </span>
-        <strong class="title">Cor e cenário do quiz</strong>
-        <span>Na aba Visual do editor, da capa até o resultado.</span>
+        <strong class="title">{say("Cor e cenário do quiz")}</strong>
+        <span>{say("Na aba Visual do editor, da capa até o resultado.")}</span>
       </a>
     </li>
     <li>
-      <a href="/profile/me#criados">
+      <a href={to("/profile/me#criados")}>
         <span class="yours-view night tinted" style={`--hue:${coverHue(SCENES.islands)}`}>
           <Scene cover={SCENES.islands} drift={false} dust={false} />
           <span class="yours-bars">{[96, 88, 84, 61, 57, 52].map((height) => <i style={`height:${height}%`}></i>)}</span>
         </span>
-        <strong class="title">Números dos seus quizzes</strong>
-        <span>Quantos jogaram e em que pergunta param.</span>
+        <strong class="title">{say("Números dos seus quizzes")}</strong>
+        <span>{say("Quantos jogaram e em que pergunta param.")}</span>
       </a>
     </li>
   </ul>

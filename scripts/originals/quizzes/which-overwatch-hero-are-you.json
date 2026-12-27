@@ -1,0 +1,674 @@
+{
+  "slug": "which-overwatch-hero-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-overwatch-e-voce",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Overwatch hero are you? Get off the payload and answer",
+  "description": "Tracer, Reinhardt, Mercy, Winston, Mei, Hanzo, Zarya, or Lúcio? Ten questions and nobody in chat telling you to switch.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "The game asks which hero you're playing. We want to know which one you are when your team is losing, the payload stopped, and there's a minute left.\n\nTen questions, with a shield, a goodbye, and a dance floor. No aim required.",
+    "what_youll_learn": "Which of the eight is your style, and which role you play in real life: first one in, the one holding the line, the healer, or the one shooting from way back and blaming everyone.",
+    "how_scoring_works": "Each answer adds 2 points to one hero and 1 to another. Highest total gets Play of the Game, even if the credit really belongs to whoever was healing."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The call went out: the team is coming back",
+      "gif": "PzZFFGntlulbsZVoYx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📡",
+          "label": "I'm already here. What took so long?",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "I KNEW IT! I KNEW IT!",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "I'm the one who called you all",
+          "outcomeWeights": {
+            "winston": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥜",
+          "label": "I'll go, but let's be clear, I'm a doctor, not a soldier",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎧",
+          "label": "Read the message four times and didn't reply",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧊",
+          "label": "I was asleep. What year is it?",
+          "outcomeWeights": {
+            "mei": 2,
+            "tracer": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The payload stopped and there's a minute left",
+      "still": "E2Jzt0HGixY.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "Behind me, everyone",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚚",
+          "label": "I'm the only one on it, aren't I?",
+          "outcomeWeights": {
+            "mei": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏹",
+          "label": "One arrow. One second. Silence",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "I push it by hand",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Cranked up the music and the team ran",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mercy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "All four of your teammates went down",
+      "gif": "hJTEZ5ofX7EQUmUIcV",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪽",
+          "label": "Now's when I get to work",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Rewound three seconds and thought it over",
+          "outcomeWeights": {
+            "tracer": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "Put up a wall and took a breath",
+          "outcomeWeights": {
+            "mei": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐉",
+          "label": "This is how it was meant to be",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔊",
+          "label": "Called each one: \"come back, I'll wait\"",
+          "outcomeWeights": {
+            "winston": 2,
+            "mercy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Your Play of the Game is",
+      "still": "E2Jzt0HGixY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏋️",
+          "label": "Gathered everyone in a corner and flexed",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💣",
+          "label": "Stuck something on his back and waved",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔨",
+          "label": "Ran over the enemy, the wall, and my own friend",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❄️",
+          "label": "Froze five people, so embarrassed",
+          "outcomeWeights": {
+            "mei": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "With my eyes closed",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎵",
+          "label": "Booped five into the pit to the beat",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Two kids recognized you at the museum",
+      "still": "FqnKB22pOC0.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧒",
+          "label": "Struck a pose, threw a sign, popped up across the room",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✍️",
+          "label": "Told a forty-minute story. They loved it",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "Asked if they'd had lunch",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦍",
+          "label": "Talked about how the world could be, and teared up",
+          "outcomeWeights": {
+            "winston": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🩹",
+          "label": "Lifted them both with one arm",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "A robot is sitting still in the woods with a bird",
+      "still": "to8yh83jlXg.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐦",
+          "label": "Sat nearby and played something mellow",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "Crept up with a notebook",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "I don't like robots. But... look at the little bird",
+          "outcomeWeights": {
+            "zarya": 2,
+            "hanzo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "Fixed its leg",
+          "outcomeWeights": {
+            "mercy": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Watched the two of them until dark",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "You woke up and nine years had passed",
+      "still": "8tjcm_kI0n0.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "Grabbed the parts, threw on a coat, and walked out",
+          "outcomeWeights": {
+            "mei": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔋",
+          "label": "That happened to me, like, yesterday",
+          "outcomeWeights": {
+            "tracer": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "Where are my friends? Is everyone okay?",
+          "outcomeWeights": {
+            "winston": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "Great, maybe they forgot what I did",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏔️",
+          "label": "Who's been taking care of you all this time?",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "A dance floor just opened",
+      "still": "py_kGferDww.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪩",
+          "label": "I'm the DJ",
+          "outcomeWeights": {
+            "lucio": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕺",
+          "label": "Danced with everyone, even people who didn't want to",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍺",
+          "label": "Just one little step. There. That was a lot",
+          "outcomeWeights": {
+            "mei": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏹",
+          "label": "Watched from the roof",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥨",
+          "label": "Won an arm-wrestling match at the bar",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Settling a score with family",
+      "still": "oJ09xdxzIJQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚔️",
+          "label": "I go every year, same day, with incense",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕯️",
+          "label": "Hugged him until he quit complaining",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤗",
+          "label": "Heard both sides and put a bandage on each",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Showed up, said it, fixed it, left. Eight seconds",
+          "outcomeWeights": {
+            "tracer": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧠",
+          "label": "They raised me on books and telescopes, I just miss them",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Match over. What do you type?",
+      "still": "PKYVvPNhRR0.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤠",
+          "label": "\"GG everyone!\" with six exclamation points",
+          "outcomeWeights": {
+            "lucio": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "\"Is anybody hurt?\"",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "\"The dragon need not be explained\"",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "\"One more. Now.\"",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧤",
+          "label": "\"Technically that was a tie\"",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tracer",
+      "title": "You're Tracer",
+      "description": "Hiya! Bye! Hiya again!\n\nYou already answered, left, came back, and moved on to another topic. You've got a sense of humor that holds a whole team together and a hurry that hides something: you know better than anyone what it's like to be stuck outside of time. So you get about three uses out of every minute.\n\nSit a sec. The clock can manage without you.",
+      "still": "FqnKB22pOC0.2"
+    },
+    {
+      "key": "reinhardt",
+      "title": "You're Reinhardt",
+      "description": "IS EVERYBODY BEHIND THE SHIELD? EXCELLENT.\n\nYou talk loud, hug hard, and tell the same war story with a new detail. You believe in honor in an age when nobody reads the terms of service. When trouble hits you don't calculate, you step in front.\n\nSometimes you charge too far and find out you're alone. The shield needs to recharge too, you know?",
+      "still": "sQfk5HykiEk.2"
+    },
+    {
+      "key": "mercy",
+      "title": "You're Mercy",
+      "description": "Nobody says thank you and everybody yells your name.\n\nYou've got radar for whoever's low on health, at the party, at work, in the group chat. You fly in, fix it, and you're already looking at the next one. What you feel waits for later, and later has a line.\n\nLearn from people who fly: sometimes you have to land. Today, heal the healer.",
+      "gif": "jWmk1PzZstPazQVu60"
+    },
+    {
+      "key": "winston",
+      "title": "You're Winston",
+      "description": "Genius, polite, with a jar of peanut butter hidden in the drawer.\n\nYou quote books, fix your glasses, and say excuse me. You're 99% patience. The other 1% once wrecked a building. People who know you know the best part is something else: when everyone gave up, you're the one who called them one by one.\n\nEat a banana. It's fine to be a cliché.",
+      "still": "pwFu8kEsUW4.1"
+    },
+    {
+      "key": "mei",
+      "title": "You're Mei",
+      "description": "Sorry, sorry, sorry. Froze you.\n\nYou're the cutest person who ever made someone rage. You write everything down, apologize for everything, worry about the planet, and when you have to, you turn into a wall of ice in the middle of the road. You spent a long stretch alone and walked out of it, with your backpack and a little robot.\n\nYou're not a bother. You're a whole winter, and some people love winter.",
+      "still": "8tjcm_kI0n0.3"
+    },
+    {
+      "key": "hanzo",
+      "title": "You're Hanzo",
+      "description": "In the shadows, one shoulder out, reflecting.\n\nYou're still collecting on an old debt from yourself that everyone else dropped ages ago. You're elegant, you're demanding, you take forty minutes to pick a word and you nail it. You also take your hair pretty seriously. Family, in your case, is a long chapter.\n\nYour brother already joked about it. That's his way of saying it's over.",
+      "still": "oJ09xdxzIJQ.3"
+    },
+    {
+      "key": "zarya",
+      "title": "You're Zarya",
+      "description": "Lifts the world and still asks who's carrying the backpack.\n\nYou turn hits into strength, and that's not a figure of speech. You work double, stay loyal to where you came from, and change your mind when life proves you wrong, which is harder than lifting weights. Your hugs crack backs.\n\nRest counts as training too. Ask any coach.",
+      "still": "gTcKbsKDkWk.1"
+    },
+    {
+      "key": "lucio",
+      "title": "You're Lúcio",
+      "description": "Turn that up!\n\nYou walked in and the whole mood flipped. It's not that you don't see the problem, it's that you put on a track and get the crew moving together. You're from a place where singing was a way of standing up to things, and you carry that in your headphones. A little too Brazilian for this team, thank God.\n\nJust stay off the walls. People are sleeping.",
+      "gif": "ZBsQdS57CxHeSz1V8l"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Blizzard Entertainment. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Overwatch Cinematic Trailer",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=FqnKB22pOC0"
+      },
+      {
+        "title": "Overwatch Animated Short | “Honor and Glory”",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=sQfk5HykiEk"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Overwatch Cinematic Teaser | \"Are You With Us?\"",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=pwFu8kEsUW4"
+      },
+      {
+        "title": "Overwatch Animated Short | \"Rise and Shine\"",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=8tjcm_kI0n0"
+      },
+      {
+        "title": "Overwatch Animated Short | “Dragons”",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=oJ09xdxzIJQ"
+      },
+      {
+        "title": "Zarya Ability Overview | Overwatch",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=gTcKbsKDkWk"
+      },
+      {
+        "title": "Zarya Gameplay Preview | Overwatch | 1080p HD, 60 FPS",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=E2Jzt0HGixY"
+      },
+      {
+        "title": "Overwatch Animated Short | \"The Last Bastion\"",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=to8yh83jlXg"
+      },
+      {
+        "title": "Overwatch 2 Animated Short | A Great Day feat. Mauga",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=py_kGferDww"
+      },
+      {
+        "title": "Overwatch Animated Short | “Reunion”",
+        "author": "PlayOverwatch, on YouTube",
+        "source": "https://www.youtube.com/watch?v=PKYVvPNhRR0"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🎮 | OVERWATCH / WHICH HERO / ARE YOU? | ⚡ 🔨 | TAKE THE TEST",
+    "scene": "FqnKB22pOC0.2"
+  },
+  "cover": "cover-sd733952029af1e60.webp"
+}

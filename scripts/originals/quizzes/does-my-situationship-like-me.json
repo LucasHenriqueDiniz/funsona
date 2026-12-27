@@ -1,0 +1,501 @@
+{
+  "slug": "does-my-situationship-like-me",
+  "language": "en",
+  "version_of": "meu-ficante-gosta-de-mim",
+  "type": "PERSONALITY",
+  "title": "Does my situationship like me? A quiz with no sugarcoating",
+  "description": "10 questions about what they DO, because what they say at 2 a.m. doesn't count. At the end there's a text ready to send (or not).",
+  "tags": [
+    "Love",
+    "Relationships",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A situationship is that thing: you've got inside jokes, a time slot, sometimes even a toothbrush in your bathroom, but if anyone asks what you two are, they start coughing. If you're here, you already asked your friends and checked the star signs and nobody solved it. Come here.",
+    "what_youll_learn": "There are five results, from \"they like you, relax\" to \"what they like is your Wi-Fi,\" and every one comes with a text to copy and send. Change the day and place, for the love of God. Butterflies before hitting send are normal. Being scared of how they'll react isn't: in that case don't send it, and read the note right below.",
+    "how_scoring_works": "Only the last 3 weeks count. What they meant doesn't count, and neither does that one great day in August. Each answer pulls toward one or two results and the biggest total wins. And no joking now: if there are threats, fear or someone going through your phone, that's abuse. You can call the National Domestic Violence Hotline at 1-800-799-7233, and if you're under 18, Childhelp at 1-800-422-4453. Both are free and open 24/7. In an emergency, call 911."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Who started your last conversation?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Them, out of nowhere, with a pic of a dog they saw outside",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🐶"
+        },
+        {
+          "id": "a2",
+          "label": "Me. And the one before. And before that",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          },
+          "sticker": "🙋"
+        },
+        {
+          "id": "a3",
+          "label": "Them, at 11:47 p.m., with \"u up?\"",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "🌙"
+        },
+        {
+          "id": "a4",
+          "label": "Them, asking for the Netflix password again",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "📺"
+        }
+      ],
+      "image": "question-1c32fa0ed28837c0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "You sent a 2-minute voice memo. What came back?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A 3-minute one, answering everything in order",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🎧"
+        },
+        {
+          "id": "a2",
+          "label": "\"lol yeah.\" The next day",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          },
+          "sticker": "😂"
+        },
+        {
+          "id": "a3",
+          "label": "\"gonna listen in a sec.\" That was Thursday",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          },
+          "sticker": "⏳"
+        },
+        {
+          "id": "a4",
+          "label": "\"tell me in person tn,\" at 11 p.m.",
+          "outcomeWeights": {
+            "noite": 2,
+            "wifi": 1
+          },
+          "sticker": "🌙"
+        }
+      ],
+      "image": "question-cb01c6a02c3369c3.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Have you two ever seen each other in daylight?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Yep, we even did the farmers market",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🥬"
+        },
+        {
+          "id": "a2",
+          "label": "Once, but the sun was already going down",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "🌇"
+        },
+        {
+          "id": "a3",
+          "label": "We planned it three times and it rained all three",
+          "outcomeWeights": {
+            "enrola": 3
+          },
+          "sticker": "🌧️"
+        },
+        {
+          "id": "a4",
+          "label": "Only when they sleep over and stay for lunch",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🍽️"
+        }
+      ],
+      "image": "question-3de87702f98b9553.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You came down with a nasty cold. And them?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Showed up with soup and nagged me to drink water",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🥣"
+        },
+        {
+          "id": "a2",
+          "label": "Sent \"feel better\" with the thermometer emoji",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          },
+          "sticker": "🌡️"
+        },
+        {
+          "id": "a3",
+          "label": "Asked if it'll be gone by Saturday",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "📅"
+        },
+        {
+          "id": "a4",
+          "label": "Came over, ate the soup my mom made, left",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🏃"
+        }
+      ],
+      "image": "question-7b63309597dd0cd3.webp"
+    },
+    {
+      "id": "q5",
+      "title": "When you run into their friends, how do they introduce you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "By name, and the friends already knew who I was",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "😃"
+        },
+        {
+          "id": "a2",
+          "label": "\"Just a friend\"",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          },
+          "sticker": "🤏"
+        },
+        {
+          "id": "a3",
+          "label": "What friends? Never seen a single one",
+          "outcomeWeights": {
+            "noite": 2,
+            "acabou": 1
+          },
+          "sticker": "👻"
+        },
+        {
+          "id": "a4",
+          "label": "\"The one who let us watch the game at their place\"",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🏠"
+        }
+      ],
+      "image": "question-f926acf0ed789536.webp"
+    },
+    {
+      "id": "q6",
+      "title": "How much does this person know about your life?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "My boss's name and why I can't stand her",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "📛"
+        },
+        {
+          "id": "a2",
+          "label": "The basics, but they ask the same thing every time",
+          "outcomeWeights": {
+            "enrola": 3
+          },
+          "sticker": "🔁"
+        },
+        {
+          "id": "a3",
+          "label": "My address and the gate code",
+          "outcomeWeights": {
+            "noite": 2,
+            "wifi": 1
+          },
+          "sticker": "🏠"
+        },
+        {
+          "id": "a4",
+          "label": "What time lunch is ready",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🍛"
+        },
+        {
+          "id": "a5",
+          "label": "They used to. Haven't asked anything in ages",
+          "outcomeWeights": {
+            "acabou": 3
+          },
+          "sticker": "🍂"
+        }
+      ],
+      "image": "question-1e26bcffa857502e.webp"
+    },
+    {
+      "id": "q7",
+      "title": "You two had plans for Friday. What happened?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "We went, and it rolled right into Saturday",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🎉"
+        },
+        {
+          "id": "a2",
+          "label": "They canceled, apologized a ton and gave a new date",
+          "outcomeWeights": {
+            "gosta": 2,
+            "enrola": 1
+          },
+          "sticker": "🙏"
+        },
+        {
+          "id": "a3",
+          "label": "It turned into \"let's see next week\"",
+          "outcomeWeights": {
+            "enrola": 3
+          },
+          "sticker": "🤷"
+        },
+        {
+          "id": "a4",
+          "label": "Vanished at 6 p.m., resurfaced at 1 a.m.",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "👻"
+        },
+        {
+          "id": "a5",
+          "label": "I'm the one who remembered we had plans",
+          "outcomeWeights": {
+            "acabou": 3
+          },
+          "sticker": "🗓️"
+        }
+      ],
+      "image": "question-5073f16d9eee8623.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What of theirs is at your place right now?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A book they bugged me to read. And I read it",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a2",
+          "label": "Nothing, they even take their charger with them",
+          "outcomeWeights": {
+            "noite": 2,
+            "acabou": 1
+          },
+          "sticker": "🔋"
+        },
+        {
+          "id": "a3",
+          "label": "A jacket. I've asked twice if they're picking it up",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          },
+          "sticker": "🧥"
+        },
+        {
+          "id": "a4",
+          "label": "A toothbrush, three socks and their profile on my TV",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🪥"
+        },
+        {
+          "id": "a5",
+          "label": "Nothing, we only meet up out",
+          "outcomeWeights": {
+            "gosta": 1,
+            "enrola": 1
+          },
+          "sticker": "🚪"
+        }
+      ],
+      "image": "question-73ff26a48b8d0f90.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You posted a REALLY good pic",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "They commented, in front of everyone",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "💬"
+        },
+        {
+          "id": "a2",
+          "label": "Saw the story in 9 seconds and said nothing",
+          "outcomeWeights": {
+            "enrola": 3
+          },
+          "sticker": "👀"
+        },
+        {
+          "id": "a3",
+          "label": "Sent a fire emoji by DM in the middle of the night",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "🔥"
+        },
+        {
+          "id": "a4",
+          "label": "Asked what restaurant it was and if I'm paying",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🍝"
+        },
+        {
+          "id": "a5",
+          "label": "Didn't even see it. They used to",
+          "outcomeWeights": {
+            "acabou": 3
+          },
+          "sticker": "🙈"
+        }
+      ],
+      "image": "question-7b9e07d4cd5538f2.webp"
+    },
+    {
+      "id": "q10",
+      "title": "If you send NOTHING this week, what happens?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "By Tuesday they're asking if I'm okay",
+          "outcomeWeights": {
+            "gosta": 3
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a2",
+          "label": "They vanish too, then act like nothing happened",
+          "outcomeWeights": {
+            "enrola": 3
+          },
+          "sticker": "👻"
+        },
+        {
+          "id": "a3",
+          "label": "A \"heyy\" pops up Saturday night",
+          "outcomeWeights": {
+            "noite": 3
+          },
+          "sticker": "🌙"
+        },
+        {
+          "id": "a4",
+          "label": "They ask if they can come over and do laundry",
+          "outcomeWeights": {
+            "wifi": 3
+          },
+          "sticker": "🧺"
+        },
+        {
+          "id": "a5",
+          "label": "Honestly, I think nothing",
+          "outcomeWeights": {
+            "acabou": 3
+          },
+          "sticker": "💨"
+        }
+      ],
+      "image": "question-a53190bf37f7461f.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gosta",
+      "title": "They like you, relax",
+      "description": "You can stop sending screenshots to the group chat for analysis, this person likes you. Your answers show it, and your friends have probably said so already.\n\nLook at what they do: random dog pics, remembering your boss's name, saying yes to daytime plans. Any one of those counts. Nobody memorizes another person's boss's name to be polite.\n\nJust don't start testing them. Taking forever to reply on purpose to see if they miss you only wrecks a good thing. Want to know if you're official? Ask. On a normal day, without making it feel like a meeting.\n\nReady-to-send text: \"i really like this and i wanna stop calling it 'this.' can we talk saturday?\"",
+      "image": "outcome-0e76ab8dbfcfcde8.webp"
+    },
+    {
+      "key": "enrola",
+      "title": "They like you, but reply like the DMV",
+      "description": "The interest is there, the customer service isn't. This person likes you the way they plan to get back to the gym: for real, they just don't know when.\n\nCould be shyness, could be too much work, could be they're waiting for you to figure it out for both of you. The problem is you can't tell which from where you're sitting, and meanwhile you're the one flipping your phone over to see if it lit up.\n\nWhat usually works is quitting \"we should hang out.\" We should hang out doesn't exist, nobody has ever met up at we should hang out. Name the day, time and place and see what comes back.\n\nReady-to-send text: \"thursday 7:30, pizza, you in? if not, this time you pick the day\"",
+      "image": "outcome-4d04a42b146c3585.webp"
+    },
+    {
+      "key": "noite",
+      "title": "Likes you from 11 p.m. to 5 a.m.",
+      "description": "After dark it's the romance of the century. At two in the afternoon you text and get that \"hey\" of someone who's on hold with their bank.\n\nIf you're both adults and that's the deal, great, it's nobody's business. But if you're under 18 and they're an adult, or they ask you to keep it secret, that's not an arrangement at all: tell someone you trust or call Childhelp at 1-800-422-4453, it's free.\n\nAnd if you wanted more than this, there's a quick way to find out: invite them to a daytime thing. Farmers market, your aunt's birthday, taking the dog to the vet, anything with sun and no couch. Someone who's into you complains about the hour and goes. Someone who isn't always has a cousin flying in, amazing how much those cousins travel.\n\nReady-to-send text: \"sunday 10am, corn dogs at the farmers market. yes, morning\"",
+      "image": "outcome-53af7ca793d2a910.webp"
+    },
+    {
+      "key": "wifi",
+      "title": "What they like is your Wi-Fi",
+      "description": "And your fridge, your shower, your TV, which now only recommends shark documentaries thanks to a certain someone.\n\nTry a little memory test. Who paid the gas bill? Who made the lasagna? Who scrubbed the lasagna pan? If the answer was you all three times, congratulations, you opened a bed and breakfast.\n\nSometimes there's affection in there, we're not saying there isn't. It's just that at some point they have to do something too. Invite them somewhere without your couch and without your fridge, free is fine, and see if they show.\n\nReady-to-send text: \"saturday 4pm at the park, and this time snacks are on you\"",
+      "image": "outcome-f3232518155b09a7.webp"
+    },
+    {
+      "key": "acabou",
+      "title": "It's over, they just didn't say",
+      "description": "Oof. This is the result we didn't want to give you.\n\nFrom your answers, they've been fading out a little at a time, which is the most cowardly way there is, because you end up thinking it's all in your head. It's not in your head.\n\nBefore anything else, make sure nothing serious happened to them. If nothing did, you don't need to schedule a two-hour talk to end this. Send a short text, archive the chat (really archive it, muting doesn't count because you'll go look) and call that friend who said from day one it was going nowhere. She'll say she told you so. Let her say it, she earned it.\n\nReady-to-send text: \"noticed things cooled off, it's all good, but i'm not gonna wait around. take care\"",
+      "image": "outcome-2b466f98d12c812b.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot lovebirds | SITUATIONSHIP / DO THEY / LIKE ME? | 💔 ❓ 📱 | FIND OUT NOW",
+    "q5": "purple 👥 🍻 say\"and you are…?\"",
+    "q7": "orange 📅 🍻 \"FRIDAY\""
+  },
+  "cover": "cover-seda80c076d5fa13f.webp"
+}

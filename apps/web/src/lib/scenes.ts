@@ -35,6 +35,8 @@ const GUIDE_SCENES: Record<string, string> = {
   "categorias-de-quiz-mais-populares-explicadas": SCENES.islands,
   "personagem-rival-ou-par": SCENES.village,
   "testes-de-relacionamento-o-que-medem": SCENES.room,
+  "how-quiz-scoring-works": SCENES.table,
+  "how-to-create-a-good-personality-quiz": SCENES.tower,
 };
 
 export const guideScene = (slug: string) => GUIDE_SCENES[slug] ?? SCENES.library;

@@ -1,0 +1,709 @@
+{
+  "slug": "which-disney-character-is-your-soulmate",
+  "language": "en",
+  "version_of": "qual-personagem-disney-e-sua-alma-gemea",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Disney character is your soulmate? Not every prince is a catch",
+  "description": "Tiana, Naveen, Anna, Kristoff, Elsa, Flynn or Meg? Ten questions to see who'd split the last piece of cake with you.",
+  "tags": [
+    "Movies",
+    "Cartoon",
+    "Love"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Disney spent decades teaching us that love shows up on a white horse. Then they made a movie where the prince was the villain, and we all learned to read the contract.\n\nTen questions about dinner, jealousy, silence and trips. If you're looking for a friend, it works too. Same math.",
+    "what_youll_learn": "Which of the seven could put up with your habits, and which one they'd laugh at. There are castle people, restaurant people, people wanted by the law and a bonus reindeer.",
+    "how_scoring_works": "Each answer gives 2 points to one person and 1 to another. Whoever collects the most is your soulmate. It doesn't end at midnight and no shoe is required."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Dinner for two",
+      "gif": "3lj7wxDu4hcDC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "A home-cooked meal, no rush",
+          "outcomeWeights": {
+            "tiana": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎺",
+          "label": "Anywhere with live music",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍫",
+          "label": "Just dessert",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "Hot soup by the fire, hardly talking",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "A table near the exit, just in case",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍕",
+          "label": "Pizza standing up, trash-talking the past",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "How does your story start?",
+      "gif": "pHSOF9LCrZUPpTRAaA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "With an argument",
+          "outcomeWeights": {
+            "tiana": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "We bump into each other, huge apology",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "With a look across the room",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤥",
+          "label": "With a lie that went wrong",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📦",
+          "label": "With \"can you help me carry this?\"",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🃏",
+          "label": "With a joke about someone. About me",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "What makes you trust someone?",
+      "gif": "f20wBSpYho5MY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Watching them work when nobody's looking",
+          "outcomeWeights": {
+            "tiana": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "Seeing they're good to animals",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Them telling me something they've told no one",
+          "outcomeWeights": {
+            "elsa": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Them giving back what they took",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "Them laughing at themselves",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤞",
+          "label": "Them not promising anything",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "What do you want for your birthday?",
+      "gif": "MitWAC2z0wzXa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "A giant cake, surprise party, confetti in my hair",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "A cake made by someone who likes me, even crooked",
+          "outcomeWeights": {
+            "tiana": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌨️",
+          "label": "A quiet night watching the snow",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "A boat, some lights, nobody around",
+          "outcomeWeights": {
+            "flynn": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙃",
+          "label": "Everyone to forget. Almost everyone",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎷",
+          "label": "A band",
+          "outcomeWeights": {
+            "naveen": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Which habit of yours will they have to live with?",
+      "gif": "12t7UuDlCudeq4",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗿",
+          "label": "I talk to objects",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍳",
+          "label": "I tidy other people's kitchens",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "I disappear. Then I come back",
+          "outcomeWeights": {
+            "elsa": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎵",
+          "label": "I sing all day",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💇",
+          "label": "I talk about my hair",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😏",
+          "label": "I answer everything with sarcasm",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🐶",
+          "label": "I do the dog's voice",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Jealous of what?",
+      "gif": "12B4Zryiyu9S1i",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦌",
+          "label": "The reindeer. A little",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👩‍🍳",
+          "label": "Work. She loves that thing",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪞",
+          "label": "The mirror. He loves that thing",
+          "outcomeWeights": {
+            "naveen": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Me? Please. Who is that person?",
+          "outcomeWeights": {
+            "meg": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫣",
+          "label": "I say it right away, voice shaking, and it passes",
+          "outcomeWeights": {
+            "anna": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "❄️",
+          "label": "I keep to myself, and the room gets cold",
+          "outcomeWeights": {
+            "elsa": 2,
+            "meg": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "A trip together",
+      "gif": "x3vKp85AhaqS4",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏔️",
+          "label": "Mountains, a tent and a big animal in the middle",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Sneaking off at dawn with one backpack",
+          "outcomeWeights": {
+            "flynn": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍤",
+          "label": "A city with good food on every corner",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛳️",
+          "label": "A boat with a dance floor",
+          "outcomeWeights": {
+            "naveen": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌌",
+          "label": "Somewhere far away with hardly any people",
+          "outcomeWeights": {
+            "elsa": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏛️",
+          "label": "Greece. No heroes at all, please",
+          "outcomeWeights": {
+            "meg": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "You got sick. What helps?",
+      "gif": "qwjp4JURvILII",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥣",
+          "label": "Chicken soup and strict orders to stay in bed",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "Someone who won't stop talking",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧣",
+          "label": "A blanket and someone nearby, being quiet",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤪",
+          "label": "Goofing around until I laugh and cough",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💊",
+          "label": "Some remedy I don't want to know the source of",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤒",
+          "label": "\"You look awful,\" and a hand on my forehead",
+          "outcomeWeights": {
+            "meg": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Which line makes you melt?",
+      "gif": "YL5SehCH4EuAM",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "\"I made it for you\"",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "\"May I?\"",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "\"Change of plans. You're in it now\"",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💙",
+          "label": "\"With you I'm not scared\"",
+          "outcomeWeights": {
+            "elsa": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "\"I'll be right out here, okay?\"",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😌",
+          "label": "\"Don't get used to it\"",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fifty years from now",
+      "gif": "RXnDW8N23ou8E",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍴",
+          "label": "A restaurant with our name on the door",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "We still dance in the kitchen",
+          "outcomeWeights": {
+            "naveen": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "We still laugh about the wanted poster",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏡",
+          "label": "A full, loud house with chocolate",
+          "outcomeWeights": {
+            "anna": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛷",
+          "label": "An old sled and a granddaughter driving it",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Two chairs facing the snow",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🤝",
+          "label": "\"I said it'd never work.\" Holding hands",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tiana",
+      "title": "Your soulmate is Tiana",
+      "description": "She has two jobs, one dream and eleven minutes for you. Make them count.\n\nYou admire people who hustle. She's up before the sun, saves coins in a can, cooks well enough to end a fight and has a hard time accepting that rest is part of the plan too. With you she learns. Slowly, in an apron.\n\nAsk her to dance once the restaurant closes. She'll say she doesn't know how. She does.",
+      "gif": "t5a1sqJNNtj1Ri8qJZ"
+    },
+    {
+      "key": "naveen",
+      "title": "Your soulmate is Naveen",
+      "description": "He showed up with a ukulele, not one cent, and your mom already loves him.\n\nYou need laughs at home. He's vain, lazy, sings in the shower and had never chopped a mushroom in his life. But he learns. When he likes someone, this man finds out he has two hands and starts using them.\n\nTeach him to scrub a pot. It's the sweetest proof of love you'll ever see.",
+      "gif": "leVokBVhHY1aw"
+    },
+    {
+      "key": "anna",
+      "title": "Your soulmate is Anna",
+      "description": "She finished your sentence. Wrong. You both laughed for ten minutes.\n\nYou like people who open the door. She talks too much, trips, chats with paintings and eats chocolate before lunch. And when someone she loves locks themselves in a room, she sits outside and waits. For years, if that's what it takes.\n\nWith her you're never alone again. Sometimes not even in the bathroom, she talks through the door.",
+      "gif": "dIXH6iruSDxLkoNpaU"
+    },
+    {
+      "key": "kristoff",
+      "title": "Your soulmate is Kristoff",
+      "description": "He mumbled that he likes reindeer better and gave you his coat.\n\nYou want someone real, who smells like the woods and never poses. He grumbles, fixes, carries, and does the reindeer voice during hard talks because it's easier that way. Before anything important, he asks if it's okay. See?\n\nMake friends with the reindeer. Seriously. The reindeer gets a vote in this house.",
+      "gif": "wVVjWzRNGydvq"
+    },
+    {
+      "key": "elsa",
+      "title": "Your soulmate is Elsa",
+      "description": "She asked for some alone time. Be right back, with a finished palace.\n\nYou respect a closed door. She keeps a lot inside, takes a while to trust and is scared of hurting whoever gets close. Then one day she lets her hair down, laughs at your dumb joke, and it snows in the kitchen. That's how you know.\n\nBuy a good coat and don't ask twice. She'll tell you when she can.",
+      "gif": "0OUdZtUhTuzPY6vkZa"
+    },
+    {
+      "key": "flynn",
+      "title": "Your soulmate is Flynn",
+      "description": "They got his nose wrong on the poster. He's still talking about it.\n\nYou've got a soft spot for people full of charm and terrible ideas. He lies at first, mostly about his name, then tells the truth at such a silly moment you almost miss it. He steals a crown. Gives it back. Get it?\n\nCall him Eugene when it's serious. He stops right away.",
+      "gif": "1194J3Zc3rNrq0"
+    },
+    {
+      "key": "meg",
+      "title": "Your soulmate is Meg",
+      "description": "\"I didn't need saving. But since you're here, hold my purse.\"\n\nYou like clever people with sharp tongues. She got burned by love once and swore never again, and it's fun to watch, because she's smiling at you while she swears it. She cracks jokes when she's embarrassed. She gets embarrassed plenty.\n\nLet the joke go by and stay right there. She can't dodge that.",
+      "gif": "eo2QsP0uerPXPJuGnE"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Disney, on GIPHY",
+        "source": "https://giphy.com/disney"
+      }
+    ]
+  },
+  "art": {
+    "cover": "pink 🏰 | DISNEY / YOUR / SOULMATE IS... | ❄️ 🐸 | FIND OUT",
+    "scene": "rNmaq6keJtYNa"
+  },
+  "cover": "cover-s412426863148f43d.webp"
+}

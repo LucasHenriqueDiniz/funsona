@@ -1,0 +1,658 @@
+{
+  "slug": "which-peter-pan-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-do-peter-pan-da-disney-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Peter Pan character are you? Growing up is not an answer",
+  "description": "Peter, Tinker Bell, Wendy, Captain Hook, Smee or the Lost Boys? Ten questions for people with bills who'd still fly out the window.",
+  "tags": [
+    "Movies",
+    "Cartoon",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "The cartoon is from 1953 and the question hasn't changed: do you want to stay a kid forever, or did you just want one afternoon with nobody asking you for anything?\n\nTen questions with a runaway shadow, a locked drawer and a crocodile that swallowed a clock. You're allowed to answer with pixie dust.",
+    "what_youll_learn": "Who you'd be in Never Land, and who could put up with you there. There's a hero, a jealous fairy, a pretend mom, a pirate and the poor guy who works for the pirate.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another, and whoever has the most at the end is you. Thinking happy thoughts first won't change the math, but it helps."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Your shadow ran away",
+      "gif": "sot5fjmsHSEZq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌑",
+          "label": "I chased it across the ceiling",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧼",
+          "label": "I'll sew it back on, sit here",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧵",
+          "label": "It's in the drawer. I did that",
+          "outcomeWeights": {
+            "sininho": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏴‍☠️",
+          "label": "I put up reward posters",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "I said good morning, thought it was a guest",
+          "outcomeWeights": {
+            "smee": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎉",
+          "label": "Mine too! Let's play with both of them",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "To fly you have to think of something happy",
+      "gif": "2LMSyE8Sw5cnC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✈️",
+          "label": "I'm already up there",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎄",
+          "label": "Christmas, snow and all of us getting there safe",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "The look on his face when he loses",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚔️",
+          "label": "Pillow fights!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍪",
+          "label": "Soup and a nap",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧚",
+          "label": "The dust is mine. Ask nicely",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Someone new showed up and now that's all anyone talks about",
+      "gif": "RK3RFUUUo5kT6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "I'm great. You HEAR ME? GREAT",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👋",
+          "label": "I gave them the whole tour, even the no-go spots",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎩",
+          "label": "I asked if they had somewhere to sleep",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I used it to my advantage",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍲",
+          "label": "We threw a party. We party for everything",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Somebody locked you in a drawer",
+      "gif": "k4POAE85WzBv2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔨",
+          "label": "I broke the drawer, the dresser and the mood",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "I took a nap",
+          "outcomeWeights": {
+            "smee": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪡",
+          "label": "I organized what was in there",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📯",
+          "label": "I demand to speak to whoever's in charge",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗺️",
+          "label": "It was a secret base!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "I laughed until someone opened it",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "You hear a tick-tock",
+      "gif": "10ZucsW5gDl4kg",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Smee! SMEE! SMEEE!",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐊",
+          "label": "Easy, Captain, it's just the kitchen",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "It's time to go home",
+          "outcomeWeights": {
+            "wendy": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤹",
+          "label": "Time is a thing somebody made up",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "It's a crocodile! Let's ride it!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Meeting on the deck of the ship",
+      "gif": "NBw5lhkkiRLIA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚓",
+          "label": "I talk, you agree",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪝",
+          "label": "I brought coffee and a warm towel",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫖",
+          "label": "I was hiding up the mast, doing his voice",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎻",
+          "label": "We got captured again, cool",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗺️",
+          "label": "I calmly explained why this is all wrong",
+          "outcomeWeights": {
+            "wendy": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Where do you hide when you want to disappear?",
+      "gif": "i04UhWfXj2QvK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "Under a tree, with six friends on top of me",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏮",
+          "label": "Inside a lantern",
+          "outcomeWeights": {
+            "sininho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "In my bed with a book",
+          "outcomeWeights": {
+            "wendy": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚢",
+          "label": "In my cabin. Knock first",
+          "outcomeWeights": {
+            "gancho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "In plain sight. Nobody notices me",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙋",
+          "label": "I don't hide. I make an entrance",
+          "outcomeWeights": {
+            "peter": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Someone brought up growing up",
+      "gif": "149bwlQxfs2NK8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙉",
+          "label": "What? Can't hear you. La la la",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎓",
+          "label": "I want to. It just didn't have to be today",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💸",
+          "label": "I'm an adult, I have debt and a childhood enemy",
+          "outcomeWeights": {
+            "gancho": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍷",
+          "label": "I grew up by accident. One day I was serving rum",
+          "outcomeWeights": {
+            "smee": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤏",
+          "label": "Grow for what? Look at my size",
+          "outcomeWeights": {
+            "sininho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫂",
+          "label": "Only if we go together",
+          "outcomeWeights": {
+            "meninos": 2,
+            "wendy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What gift do you give?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐚",
+          "label": "Something I found at the bottom of the lagoon",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧣",
+          "label": "A scarf with their name stitched on",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💣",
+          "label": "A pretty box. Don't shake it",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✨",
+          "label": "Pixie dust. A little. Only for those who earn it",
+          "outcomeWeights": {
+            "sininho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪃",
+          "label": "A used slingshot, a really good one",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫖",
+          "label": "Tea and my shoulder",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        }
+      ],
+      "image": "question-3006ba9d827acd81.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Second star to the right. Going or staying?",
+      "gif": "EqCLPQQfN27fy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "I never left",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥞",
+          "label": "I'll go, and be back by breakfast",
+          "outcomeWeights": {
+            "wendy": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚔️",
+          "label": "I'm going for revenge",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧚",
+          "label": "I go where he goes. Somebody has to",
+          "outcomeWeights": {
+            "sininho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☂️",
+          "label": "Been there, brought you all an umbrella",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "LET'S GO! What's out there?",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "peter",
+      "title": "You're Peter Pan",
+      "description": "You came in the window, sat on the furniture and forgot why you were there.\n\nYou turn an empty afternoon into an adventure and a contract into a suggestion. People follow you because with you anything seems possible, right up until the dishes. There's one word you avoid, and it shows in how fast you change the subject when someone asks where you see yourself in ten years.\n\nYou can grow up and keep flying. Whoever said you can't was lying.",
+      "gif": "BkTijXJcusYIE"
+    },
+    {
+      "key": "sininho",
+      "title": "You're Tinker Bell",
+      "description": "Six inches of opinion.\n\nYou love hard and hide it badly. You turn red, stomp your foot, get stuck in the keyhole and, in a pinch, you're the one who jumps in front of the bomb. Only one feeling fits inside you at a time, but it comes at full volume.\n\nSay \"I got jealous.\" It's three words and they don't break a single lamp.",
+      "gif": "d3kL97gFVHwEU"
+    },
+    {
+      "key": "wendy",
+      "title": "You're Wendy",
+      "description": "Went off to have an adventure and ended up sewing other people's shadows.\n\nYou tell stories like nobody else and remember the medicine, the coat and what time to head back. You like flying, a lot, and you also like knowing there's a bed at the end. Everybody calls you when they run a fever.\n\nOne day you'll fly without bringing a single brother. Put it on the calendar, since you have one.",
+      "gif": "sXXc9YTq2oik0"
+    },
+    {
+      "key": "gancho",
+      "title": "You're Captain Hook",
+      "description": "Elegant, bitter and scared of one little noise.\n\nYou dress for war, plan revenge with an agenda and won't forgive an insult from 1953. You've got manners, a way with words and a great hat. Then you hear tick-tock and jump into someone's arms.\n\nForget the kid. He doesn't even remember your full name, and you have a ship. A ship!",
+      "gif": "cDsPYzjHiFEQg"
+    },
+    {
+      "key": "smee",
+      "title": "You're Smee",
+      "description": "Somebody has to make the coffee on this boat.\n\nYou work for a difficult person, like him anyway and handle every crisis with a warm towel. You're scatterbrained, you're sweet, you mess up the sail and nail the advice. If you quit tomorrow, the whole operation would sink in half an hour.\n\nAsk for a raise. Ask for vacation. At least ask for another hat.",
+      "gif": "CUEs4gxSDAEiQ"
+    },
+    {
+      "key": "meninos",
+      "title": "You're the Lost Boys",
+      "description": "All of them. All six. Talking at once.\n\nYou're a whole crew. Alone it's no fun, together you invent wars, songs, hideouts and excuses. You're in before you've heard the whole idea and you sleep in a pile. But when someone starts a story about a mom, you suddenly get real quiet.\n\nCall her. Or whoever did that job. Today.",
+      "gif": "dk5Z9KX0coB6U"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      }
+    ]
+  },
+  "art": {
+    "cover": "indigo 🐊 | PETER PAN / WHICH ARE YOU? | ⭐ 🏴‍☠️ | TAKE THE TEST",
+    "scene": "2LMSyE8Sw5cnC"
+  },
+  "cover": "cover-s160bd154ef34858a.webp"
+}

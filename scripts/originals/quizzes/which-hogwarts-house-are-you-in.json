@@ -1,0 +1,574 @@
+{
+  "slug": "which-hogwarts-house-are-you-in",
+  "language": "en",
+  "version_of": "qual-casa-de-hogwarts-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Hogwarts house are you in? The Sorting Hat takes requests",
+  "description": "11 questions about line cutters, group projects and pets. At the end you can ask the Hat for something, just like Harry did. Spoilers inside.",
+  "tags": [
+    "Personality",
+    "Movies",
+    "Books"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "The Sorting Hat peeks inside your head and yells your house for the whole hall to hear. We don't have the Hat, so we wrote 11 questions about line cutters, group project headaches and losing at board games, which give you away just as well.\n\nNobody here is going to ask if you prefer bravery or brains. Everybody knows where those go and picks whatever they want to hear. If you just showed up because of the show, heads up: the results talk about stuff from the last book.",
+    "what_youll_learn": "Where you're headed, Gryffindor, Slytherin, Ravenclaw or Hufflepuff, and what that house would have to put up with from you every day. Each result also tells you how to get into its common room: one has a password, one has a riddle and one gives you a vinegar shower if you mess up.",
+    "how_scoring_works": "Each answer gives 2 points to one house and 1 to another. The last question is different. In the books Harry asked not to go to Slytherin and the Hat listened, so you can ask here too, and your request is worth 3. If it was close to a tie, the request decides it. If your other answers pulled hard toward another house, they win."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Group project. Five names on the cover, two people vanished",
+      "gif": "bu9d9u4kURcjZWlWnH",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I do both their parts and only complain in my head",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          },
+          "sticker": "😤"
+        },
+        {
+          "id": "a2",
+          "label": "I call them out in the chat, first and last name",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          },
+          "sticker": "📣"
+        },
+        {
+          "id": "a3",
+          "label": "I take both names off the cover. No warning",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          },
+          "sticker": "✂️"
+        },
+        {
+          "id": "a4",
+          "label": "I redo the whole thing. I was going to anyway",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          },
+          "sticker": "📚"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "You found a secret passage at school",
+      "gif": "YS0CHXMM04IdDRa7UR",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I go in. I'll figure out how to get out later",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          },
+          "sticker": "🚪"
+        },
+        {
+          "id": "a2",
+          "label": "I come back with a flashlight, snacks and three people",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🔦"
+        },
+        {
+          "id": "a3",
+          "label": "I tell no one, this is pure gold",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a4",
+          "label": "I want to know who built it, when and why it got sealed",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🔎"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Somebody cut in line right in front of you",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I say something right away. Loudly",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "📢"
+        },
+        {
+          "id": "a2",
+          "label": "I let it go, maybe they're in a rush",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          },
+          "sticker": "🤷"
+        },
+        {
+          "id": "a3",
+          "label": "They blinked and I already cut right back",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🐍"
+        },
+        {
+          "id": "a4",
+          "label": "I calculate how many minutes that just cost me",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          },
+          "sticker": "🧮"
+        }
+      ],
+      "image": "question-1d9761c504a86af7.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What kind of person drives you up the wall?",
+      "gif": "fvwUrBaKytLtfiMeSK",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "People who see something wrong and act like they didn't",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🙈"
+        },
+        {
+          "id": "a2",
+          "label": "People who sound so sure about stuff they don't know",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🧐"
+        },
+        {
+          "id": "a3",
+          "label": "People who disappear when things get rough",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "sonserina": 1
+          },
+          "sticker": "🏃"
+        },
+        {
+          "id": "a4",
+          "label": "People who've got it made and won't move a finger",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          },
+          "sticker": "🛋️"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "It's 11 p.m. and the test is first thing tomorrow",
+      "gif": "MOS3YAYmjbryfmwx7r",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I finished Tuesday, I'm reading what won't be on it",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a2",
+          "label": "I'm going to sleep. I'll wing it",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a3",
+          "label": "I got notes from someone who studied. Cost me a snack",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          },
+          "sticker": "🍔"
+        },
+        {
+          "id": "a4",
+          "label": "I'm on a call explaining it all to three people",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          },
+          "sticker": "📞"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Hogwarts lets you bring a pet. Who's coming?",
+      "gif": "A9FvsmxugPH4CKCjXq",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "An owl, at least it has a job",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          },
+          "sticker": "🦉"
+        },
+        {
+          "id": "a2",
+          "label": "A cat, which also doesn't listen to anyone",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          },
+          "sticker": "🐈"
+        },
+        {
+          "id": "a3",
+          "label": "A toad. Nobody ever picks the poor guy",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          },
+          "sticker": "🐸"
+        },
+        {
+          "id": "a4",
+          "label": "Something the school has banned",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🐉"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "People call you when they need what?",
+      "gif": "hwTAyuTHeHlYb12AZs",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Somebody to go with them to talk to the boss",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🦁"
+        },
+        {
+          "id": "a2",
+          "label": "A plan",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🗺️"
+        },
+        {
+          "id": "a3",
+          "label": "An answer at two in the morning",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🌙"
+        },
+        {
+          "id": "a4",
+          "label": "A ride, a shoulder and help moving",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "sonserina": 1
+          },
+          "sticker": "📦"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "An invisibility cloak all yours, for one day",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I find out what people say when I leave the room",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          },
+          "sticker": "👂"
+        },
+        {
+          "id": "a2",
+          "label": "I hit the library after it closes",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          },
+          "sticker": "📚"
+        },
+        {
+          "id": "a3",
+          "label": "I go everywhere that has a \"keep out\" sign",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          },
+          "sticker": "⛔"
+        },
+        {
+          "id": "a4",
+          "label": "I lend it to someone who needs to disappear a bit",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🤝"
+        }
+      ],
+      "image": "question-bd29ab4d544a58f9.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which of these embarrassing moments is most you?",
+      "gif": "UojVeO5zDEiq39zBmB",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Picking a fight for someone who was totally wrong",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "🥊"
+        },
+        {
+          "id": "a2",
+          "label": "Correcting the teacher, and the teacher was right",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          },
+          "sticker": "🤓"
+        },
+        {
+          "id": "a3",
+          "label": "Crying at the goodbye for a two-week intern",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          },
+          "sticker": "😭"
+        },
+        {
+          "id": "a4",
+          "label": "Saying you know someone big, and they're right there",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "lufa-lufa": 1
+          },
+          "sticker": "😳"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "You lost the board game by one point",
+      "gif": "GSztXR7S4sDxy9qazD",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Rematch. Now",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          },
+          "sticker": "🔁"
+        },
+        {
+          "id": "a2",
+          "label": "I know exactly which round I blew it",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          },
+          "sticker": "🧠"
+        },
+        {
+          "id": "a3",
+          "label": "Whatever, I came for the pizza",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          },
+          "sticker": "🍕"
+        },
+        {
+          "id": "a4",
+          "label": "I lost, but I remember who got in my way",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          },
+          "sticker": "📝"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "The Hat's on your head asking if you have a request",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gryffindor, please",
+          "outcomeWeights": {
+            "grifinoria": 3
+          },
+          "sticker": "🦁"
+        },
+        {
+          "id": "a2",
+          "label": "Slytherin, and you can say it loud",
+          "outcomeWeights": {
+            "sonserina": 3
+          },
+          "sticker": "🐍"
+        },
+        {
+          "id": "a3",
+          "label": "Ravenclaw. I already read up on all four",
+          "outcomeWeights": {
+            "corvinal": 3
+          },
+          "sticker": "🦅"
+        },
+        {
+          "id": "a4",
+          "label": "Hufflepuff, it's near the kitchen",
+          "outcomeWeights": {
+            "lufa-lufa": 3
+          },
+          "sticker": "🍪"
+        },
+        {
+          "id": "a5",
+          "label": "Nope, that's the Hat's problem",
+          "outcomeWeights": {
+            "grifinoria": 1,
+            "sonserina": 1,
+            "corvinal": 1,
+            "lufa-lufa": 1
+          },
+          "sticker": "🤷"
+        }
+      ],
+      "image": "question-35a86d072eb82879.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "grifinoria",
+      "title": "Gryffindor",
+      "description": "Red, gold and zero patience for waiting your turn. You say it right then, jump into fights that aren't yours and sometimes find out halfway through that the person you were defending totally did it. It happens. At least nobody has to guess whose side you're on.\n\nThe common room is up in a tower, behind the portrait of the Fat Lady, who only opens for a password. Neville kept forgetting it. One time he wrote down the whole week's passwords, a cat stole the paper, and he still ended the story by chopping the head off Voldemort's snake with the house sword. So you don't need a great memory, or to look like a hero.\n\nJust count to five before you answer in the family group chat. Five helps a lot.",
+      "image": "outcome-fc1394600aae5416.webp"
+    },
+    {
+      "key": "sonserina",
+      "title": "Slytherin",
+      "description": "Relax, this doesn't mean you're evil. It means you read the rules looking for the loophole, and you find it.\n\nThe way into the common room is a stretch of wall that looks like every other one and only opens for a password. Inside, you're under the lake and the light is kind of green. Harry almost ended up there: the Hat thought he'd go far in Slytherin and only changed its mind because he really, really asked. And Merlin was in it, so you can be in this house and be a good guy. What you can't be is without a plan.\n\nYou remember who helped, who got in the way and who said it'd never work. Go easy with that. And every now and then tell somebody the plan ahead of time, so it's less of a shock.",
+      "image": "outcome-0660440c338f5d51.webp"
+    },
+    {
+      "key": "corvinal",
+      "title": "Ravenclaw",
+      "description": "Blue and bronze in the books, blue and silver in the movies. If you already went to check, we didn't even need the rest of the test.\n\nThere's no password for the Ravenclaw common room. There's a bronze eagle knocker on the door that asks a question, and if you get it wrong you wait outside until somebody gets it right. You'd miss first period arguing with the bird.\n\nIt's Luna's house, the girl who read magazines upside down and believed in creatures nobody had ever seen. Nobody there lets a question go, not even to sleep, and good grades are a whole other thing. Your friends already look at you before saying what year something happened, so they don't get corrected later.",
+      "image": "outcome-4d98eb44c364805b.webp"
+    },
+    {
+      "key": "lufa-lufa",
+      "title": "Hufflepuff",
+      "description": "Some people treat Hufflepuff like a participation trophy. Those people never noticed it's in the basement, right next to the kitchen.\n\nTo get in, you tap a barrel to the rhythm of \"Helga Hufflepuff.\" Tap the wrong barrel and you get doused in vinegar. It's a friendly house with a booby trap on the door, kind of like you, who remembers everybody's birthday and also remembers who skipped yours.\n\nCedric and Tonks were in it. And in the last book it was a Hufflepuff student who stood up at the table and asked if anyone who wanted to could stay and fight. A bunch of people stayed. You would too, and then you'd ask if anybody wanted a sandwich.",
+      "image": "outcome-4551d7fbbae5ce22.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Warner Bros. or J.K. Rowling. The GIFs come from the official Harry Potter and WB Games channels on GIPHY and play straight from there. The crest photos were cropped to fit here, and the color of the Hufflepuff one was fixed.",
+    "works": [
+      {
+        "title": "Gryffindor crest, at the film studio in London",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2538_(8066401778).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Slytherin crest, at the film studio in London",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2525_(8066410572).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Ravenclaw crest, at the film studio in London",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2520_(8066398657).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Hufflepuff crest, at the film studio in London",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2513_(8066398624).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    ]
+  },
+  "art": {
+    "cover": "red snowy-owl | WHICH / HOGWARTS / HOUSE ARE YOU? | 🦁 🐍 🦅 🦡 | TAKE THE TEST",
+    "scene": "1eqRAPclJDYyPeDne7"
+  },
+  "cover": "cover-sb93b2666bf8e6887.webp"
+}

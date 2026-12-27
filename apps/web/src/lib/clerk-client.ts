@@ -5,6 +5,7 @@
 // through the loaded Clerk instance directly.
 
 import { afterLoginUrl, keepRedirect } from "./after-login";
+import { say, text, type Unsaid } from "@/lib/say";
 
 type ClerkInstance = NonNullable<(Window & typeof globalThis)["Clerk"]>;
 
@@ -16,7 +17,7 @@ export const CLERK_TIMEOUT_MS = 20_000;
 
 export async function getClerk(): Promise<ClerkInstance> {
   const clerk = await getClerkIfLoaded(CLERK_TIMEOUT_MS);
-  if (!clerk) throw new Error("Clerk não carregou");
+  if (!clerk) throw new Error("Clerk did not load");
   return clerk;
 }
 
@@ -36,35 +37,35 @@ export function clerkErrorCode(err: unknown): string | undefined {
 }
 
 /** Also said for an address with no account, when resetting a password. */
-export const WRONG_CODE = "Código incorreto. Confira o email e tente de novo.";
-const BLOCKED = "Não deu para confirmar que você não é um robô. Recarregue a página e tente de novo.";
-const LEAKED = "Essa senha apareceu em vazamentos de dados. Por segurança, crie outra em \"Esqueci minha senha\".";
+export const WRONG_CODE = text("Código incorreto. Confira o email e tente de novo.");
+const BLOCKED = text("Não deu para confirmar que você não é um robô. Recarregue a página e tente de novo.");
+const LEAKED = text("Essa senha apareceu em vazamentos de dados. Por segurança, crie outra em \"Esqueci minha senha\".");
 
 /** By the code of the error, and by the field when it matters. */
-const MESSAGES: Record<string, string> = {
-  form_identifier_not_found: "Email ou senha incorretos.",
-  form_password_incorrect: "Email ou senha incorretos.",
-  form_password_or_identifier_incorrect: "Email ou senha incorretos.",
-  strategy_for_user_invalid: "Essa conta não tem senha. Entre pelo Google, ou crie uma em \"Esqueci minha senha\".",
-  form_identifier_exists: "Já existe uma conta com esse email. Entre com ela, ou troque a senha se não lembrar.",
-  form_param_format_invalid__email_address: "Esse email não parece certo. Confira e tente de novo.",
-  form_param_type_invalid__email_address: "Esse email não parece certo. Confira e tente de novo.",
-  form_email_address_blocked: "Não aceitamos email temporário. Use o seu email de verdade.",
-  form_password_pwned: "Essa senha apareceu em vazamentos de dados. Escolha outra.",
+const MESSAGES: Record<string, Unsaid | undefined> = {
+  form_identifier_not_found: text("Email ou senha incorretos."),
+  form_password_incorrect: text("Email ou senha incorretos."),
+  form_password_or_identifier_incorrect: text("Email ou senha incorretos."),
+  strategy_for_user_invalid: text("Essa conta não tem senha. Entre pelo Google, ou crie uma em \"Esqueci minha senha\"."),
+  form_identifier_exists: text("Já existe uma conta com esse email. Entre com ela, ou troque a senha se não lembrar."),
+  form_param_format_invalid__email_address: text("Esse email não parece certo. Confira e tente de novo."),
+  form_param_type_invalid__email_address: text("Esse email não parece certo. Confira e tente de novo."),
+  form_email_address_blocked: text("Não aceitamos email temporário. Use o seu email de verdade."),
+  form_password_pwned: text("Essa senha apareceu em vazamentos de dados. Escolha outra."),
   form_password_pwned__sign_in: LEAKED,
   form_password_compromised__sign_in: LEAKED,
   form_password_untrusted__sign_in: LEAKED,
-  form_password_length_too_short: "Essa senha é curta. Use uma mais longa.",
-  form_password_size_in_bytes_exceeded: "Essa senha é longa demais. Use uma mais curta.",
-  form_password_not_strong_enough: "Essa senha é fácil de adivinhar. Use uma mais longa, ou misture palavras e números.",
-  form_password_matches_identifier: "A senha não pode ser igual ao seu email.",
-  form_new_password_matches_current: "Essa já é a sua senha. Escolha outra.",
+  form_password_length_too_short: text("Essa senha é curta. Use uma mais longa."),
+  form_password_size_in_bytes_exceeded: text("Essa senha é longa demais. Use uma mais curta."),
+  form_password_not_strong_enough: text("Essa senha é fácil de adivinhar. Use uma mais longa, ou misture palavras e números."),
+  form_password_matches_identifier: text("A senha não pode ser igual ao seu email."),
+  form_new_password_matches_current: text("Essa já é a sua senha. Escolha outra."),
   form_code_incorrect: WRONG_CODE,
-  verification_expired: "Esse código venceu. Peça outro em \"Reenviar código\".",
-  verification_failed: "Foram muitos códigos errados. Peça outro em \"Reenviar código\".",
-  too_many_requests: "Muitas tentativas. Aguarde um pouco e tente de novo.",
-  user_locked: "Muitas tentativas com a senha errada. Por segurança, espere uma hora e tente de novo.",
-  session_exists: "Você já entrou na sua conta. Recarregue a página.",
+  verification_expired: text("Esse código venceu. Peça outro em \"Reenviar código\"."),
+  verification_failed: text("Foram muitos códigos errados. Peça outro em \"Reenviar código\"."),
+  too_many_requests: text("Muitas tentativas. Aguarde um pouco e tente de novo."),
+  user_locked: text("Muitas tentativas com a senha errada. Por segurança, espere uma hora e tente de novo."),
+  session_exists: text("Você já entrou na sua conta. Recarregue a página."),
   captcha_invalid: BLOCKED,
   captcha_missing_token: BLOCKED,
   captcha_unavailable: BLOCKED,
@@ -76,7 +77,7 @@ const MESSAGES: Record<string, string> = {
  *  in the list. */
 export function clerkErrorMessage(err: unknown, fallback: string): string {
   const { code, meta } = (err as { errors?: Array<{ code?: string; meta?: { paramName?: string } }> })?.errors?.[0] ?? {};
-  return MESSAGES[`${code}__${meta?.paramName}`] ?? MESSAGES[`${code}`] ?? fallback;
+  return say(MESSAGES[`${code}__${meta?.paramName}`] ?? MESSAGES[`${code}`] ?? fallback);
 }
 
 // X/Twitter was dropped: its OAuth needs a paid developer plan, and the

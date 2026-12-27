@@ -8,28 +8,29 @@ import Subscription from "@/components/profile/Subscription";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
+import { say, to } from "@/lib/say";
 
 // clerkMiddleware already turns anonymous visitors away; reaching here without
 // a profile means the Clerk user has no local row yet.
 const [user, { data: settings }] = await Promise.all([getProfile(Astro), apiFetchServer<{ stripe_enabled: boolean }>(Astro, "/settings/public")]);
-if (!user) return Astro.redirect("/login");
+if (!user) return Astro.redirect(to("/login"));
 
 const sections: { id: string; label: string; icon: IconName }[] = [
-  { id: "perfil", label: "Perfil", icon: "user" },
-  { id: "endereco", label: "Endereço", icon: "link" },
-  { id: "aparencia", label: "Aparência", icon: "brush" },
-  { id: "assinatura", label: "Assinatura", icon: "star" },
-  { id: "excluir", label: "Excluir conta", icon: "trash" },
+  { id: "perfil", label: say("Perfil"), icon: "user" },
+  { id: "endereco", label: say("Endereço"), icon: "link" },
+  { id: "aparencia", label: say("Aparência"), icon: "brush" },
+  { id: "assinatura", label: say("Assinatura"), icon: "star" },
+  { id: "excluir", label: say("Excluir conta"), icon: "trash" },
 ];
 ---
 
-<Layout title="Configurações | FunSona" description="Gerencie sua conta e preferências no FunSona.">
+<Layout title={say("Configurações | FunSona")} description={say("Gerencie sua conta e preferências no FunSona.")}>
   <div class="mx-auto max-w-[78rem] px-4 pb-24 pt-6 sm:px-6 lg:px-10 lg:pt-10">
-    <a href="/profile/me" class="act -ml-3"><Icon name="back" className="h-5 w-5" />Ver perfil</a>
-    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-10">Configurações</h1>
+    <a href={to("/profile/me")} class="act -ml-3"><Icon name="back" className="h-5 w-5" />{say("Ver perfil")}</a>
+    <h1 class="title mb-6 mt-1 text-[clamp(3.2rem,11vw,6.5rem)] lg:mb-10">{say("Configurações")}</h1>
 
     <div class="columns">
-      <nav aria-label="Seções das configurações" class="menu-side no-bar">
+      <nav aria-label={say("Seções das configurações")} class="menu-side no-bar">
         {sections.map(({ id, label, icon }, i) => (
           <a href={`#${id}`} data-astro-reload aria-current={i === 0 ? "true" : undefined}><Icon name={icon} className="h-5 w-5 shrink-0" />{label}</a>
         ))}
@@ -37,7 +38,7 @@ const sections: { id: string; label: string; icon: IconName }[] = [
 
       <div class="min-w-0">
         <section id="perfil" aria-labelledby="perfil-titulo">
-          <h2 id="perfil-titulo" class="title">Perfil</h2>
+          <h2 id="perfil-titulo" class="title">{say("Perfil")}</h2>
           <ProfileSettingsForm
             client:load
             initialDisplayName={user.display_name || ""}
@@ -48,21 +49,21 @@ const sections: { id: string; label: string; icon: IconName }[] = [
         </section>
 
         <section id="endereco" aria-labelledby="endereco-titulo">
-          <h2 id="endereco-titulo" class="title">Endereço do perfil</h2>
+          <h2 id="endereco-titulo" class="title">{say("Endereço do perfil")}</h2>
           <ChangeHandle client:load current={user.handle} showsEmail={showsEmail(user.handle, user.email)} />
         </section>
 
         <section id="aparencia" aria-labelledby="aparencia-titulo">
-          <h2 id="aparencia-titulo" class="title">Aparência</h2>
+          <h2 id="aparencia-titulo" class="title">{say("Aparência")}</h2>
           <div class="lively flex flex-wrap items-center gap-x-8 gap-y-6">
             <Face player={user} className="my-3 ml-3 h-20 w-20" />
-            <p class="max-w-md flex-1 basis-60 text-lg leading-snug text-[var(--color-text-secondary)]">Banner, moldura da foto, cor do nome e estilo dos seus comentários.</p>
-            <a href="/profile/customize" class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />Personalizar</a>
+            <p class="max-w-md flex-1 basis-60 text-lg leading-snug text-[var(--color-text-secondary)]">{say("Banner, moldura da foto, cor do nome e estilo dos seus comentários.")}</p>
+            <a href={to("/profile/customize")} class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />{say("Personalizar")}</a>
           </div>
         </section>
 
         <section id="assinatura" aria-labelledby="assinatura-titulo">
-          <h2 id="assinatura-titulo" class="title">Assinatura</h2>
+          <h2 id="assinatura-titulo" class="title">{say("Assinatura")}</h2>
           <Subscription client:idle onSale={Boolean(settings?.stripe_enabled)} />
         </section>
 

@@ -1,0 +1,778 @@
+{
+  "slug": "who-is-your-godly-parent",
+  "language": "en",
+  "version_of": "qual-e-o-seu-pai-divino",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Who is your godly parent? The Percy Jackson test",
+  "description": "Find out which god's kid you'd be, your cabin number and who plays your parent in the movie and the show. Moms count too. Spoilers.",
+  "tags": [
+    "Personality",
+    "Books",
+    "Series",
+    "Mythology"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tons of demigods go through the same embarrassment: they get to Camp Half-Blood with no idea whose kid they are and sleep on the floor of Cabin 11 until somebody on Olympus remembers to claim them. We did the paperwork early.\n\nIt's 11 questions and not one is \"what's your element.\" There's a family party, a backpack, what you do when a monster shows up on your street, and capture the flag, obviously. The results have spoilers for the books.",
+    "what_youll_learn": "Who your dad or mom is on Olympus, your cabin number and who plays that god in the movies and the show. There are 11 possibilities. Hera's out because her cabin is just for show, and Artemis is out because she swore off having kids. If your parent only got a cabin after the war, like Iris or Hecate, you're going to complain, and fair enough. The photos are of the actors out of character, so start getting used to the family face.",
+    "how_scoring_works": "Each answer gives 2 points to one god and 1 to another, and whoever scores highest claims you. With 11 of them, it's normal for two to nearly tie. In that case check out the runner-up too, because families are complicated."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "First day at camp. Where are you headed?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "To the lake, before I talk to anybody",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "hades": 1
+          },
+          "sticker": "🌊"
+        },
+        {
+          "id": "a2",
+          "label": "To track down the map and the rulebook",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          },
+          "sticker": "📜"
+        },
+        {
+          "id": "a3",
+          "label": "To the campfire. I heard a guitar",
+          "outcomeWeights": {
+            "apolo": 2,
+            "afrodite": 1
+          },
+          "sticker": "🎸"
+        },
+        {
+          "id": "a4",
+          "label": "To the arena, to see who runs things here",
+          "outcomeWeights": {
+            "ares": 2,
+            "hefesto": 1
+          },
+          "sticker": "⚔️"
+        },
+        {
+          "id": "a5",
+          "label": "To the strawberry fields",
+          "outcomeWeights": {
+            "demeter": 2,
+            "dioniso": 1
+          },
+          "sticker": "🍓"
+        }
+      ],
+      "image": "question-9c0e2899b693e527.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Family get-together. Where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "In a corner, with the dog",
+          "outcomeWeights": {
+            "hades": 2,
+            "demeter": 1
+          },
+          "sticker": "🐕"
+        },
+        {
+          "id": "a2",
+          "label": "On karaoke, and I'm not giving up the mic",
+          "outcomeWeights": {
+            "apolo": 2,
+            "afrodite": 1
+          },
+          "sticker": "🎤"
+        },
+        {
+          "id": "a3",
+          "label": "Arguing about Uno rules",
+          "outcomeWeights": {
+            "ares": 2,
+            "hefesto": 1
+          },
+          "sticker": "🃏"
+        },
+        {
+          "id": "a4",
+          "label": "I've swiped three cookies and nobody saw",
+          "outcomeWeights": {
+            "hermes": 2,
+            "zeus": 1
+          },
+          "sticker": "🍬"
+        },
+        {
+          "id": "a5",
+          "label": "The party was my idea",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "poseidon": 1
+          },
+          "sticker": "🎈"
+        }
+      ],
+      "image": "question-5f9f1f799ccbfb40.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Capture the flag is starting. What do you do?",
+      "gif": "PWZWqev7zyU24NYVEs",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Make the plan. There's a plan B and a plan C",
+          "outcomeWeights": {
+            "atena": 2,
+            "apolo": 1
+          },
+          "sticker": "🧠"
+        },
+        {
+          "id": "a2",
+          "label": "Front line, yelling",
+          "outcomeWeights": {
+            "ares": 2,
+            "dioniso": 1
+          },
+          "sticker": "⚔️"
+        },
+        {
+          "id": "a3",
+          "label": "Grab the flag while everyone else is fighting",
+          "outcomeWeights": {
+            "hermes": 2,
+            "hefesto": 1
+          },
+          "sticker": "🚩"
+        },
+        {
+          "id": "a4",
+          "label": "Chat up the other team till they tell me where it is",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "demeter": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a5",
+          "label": "Take charge. Nobody voted, but everybody got it",
+          "outcomeWeights": {
+            "zeus": 2,
+            "poseidon": 1
+          },
+          "sticker": "👑"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "What's your useless talent?",
+      "gif": "3og0IK2QUzzpkx4EOk",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sinking paper balls into the trash from anywhere",
+          "outcomeWeights": {
+            "apolo": 2,
+            "zeus": 1
+          },
+          "sticker": "🎯"
+        },
+        {
+          "id": "a2",
+          "label": "Doing impressions of people",
+          "outcomeWeights": {
+            "hermes": 2,
+            "dioniso": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a3",
+          "label": "Knowing who likes who with one look",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "atena": 1
+          },
+          "sticker": "💘"
+        },
+        {
+          "id": "a4",
+          "label": "Fixing anything with duct tape",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "demeter": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a5",
+          "label": "Holding my breath longer than anyone",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "hades": 1
+          },
+          "sticker": "🤿"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Somebody insulted you in the group chat",
+      "gif": "l0Ex1HMHVKJtCtFy8",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I reply with a voice memo. Four minutes long",
+          "outcomeWeights": {
+            "ares": 2,
+            "zeus": 1
+          },
+          "sticker": "🎙️"
+        },
+        {
+          "id": "a2",
+          "label": "I post a great picture and move on with my life",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "apolo": 1
+          },
+          "sticker": "📸"
+        },
+        {
+          "id": "a3",
+          "label": "I go tinker with something until it passes",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "atena": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a4",
+          "label": "I tell them to eat something. Must be hunger",
+          "outcomeWeights": {
+            "demeter": 2,
+            "poseidon": 1
+          },
+          "sticker": "🍞"
+        },
+        {
+          "id": "a5",
+          "label": "I don't reply. But I remember",
+          "outcomeWeights": {
+            "hades": 2,
+            "hermes": 1
+          },
+          "sticker": "😶"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "What's in your backpack right now?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Stuff that isn't mine",
+          "outcomeWeights": {
+            "hermes": 2,
+            "ares": 1
+          },
+          "sticker": "🤏"
+        },
+        {
+          "id": "a2",
+          "label": "A screwdriver, screws and some gizmo I can't name yet",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "atena": 1
+          },
+          "sticker": "🔩"
+        },
+        {
+          "id": "a3",
+          "label": "Snacks for everybody and a little plant cutting",
+          "outcomeWeights": {
+            "demeter": 2,
+            "hefesto": 1
+          },
+          "sticker": "🥪"
+        },
+        {
+          "id": "a4",
+          "label": "A party cup and zero notebooks",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "hades": 1
+          },
+          "sticker": "🥤"
+        },
+        {
+          "id": "a5",
+          "label": "A book, a notebook and another book",
+          "outcomeWeights": {
+            "atena": 2,
+            "zeus": 1
+          },
+          "sticker": "📚"
+        }
+      ],
+      "image": "question-9d6230455c4bae95.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What does your \"good morning\" sound like?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "It comes out after forty minutes at the mirror",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "hades": 1
+          },
+          "sticker": "🪞"
+        },
+        {
+          "id": "a2",
+          "label": "I already opened the window and watered everything",
+          "outcomeWeights": {
+            "demeter": 2,
+            "afrodite": 1
+          },
+          "sticker": "🌱"
+        },
+        {
+          "id": "a3",
+          "label": "Good for who?",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "ares": 1
+          },
+          "sticker": "😑"
+        },
+        {
+          "id": "a4",
+          "label": "It comes with everyone's schedule for the day",
+          "outcomeWeights": {
+            "zeus": 2,
+            "atena": 1
+          },
+          "sticker": "📋"
+        },
+        {
+          "id": "a5",
+          "label": "Sung. At six a.m. Sorry",
+          "outcomeWeights": {
+            "apolo": 2,
+            "hermes": 1
+          },
+          "sticker": "🎵"
+        }
+      ],
+      "image": "question-aaf637417257284f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You ran out of patience. What happens?",
+      "gif": "l41K4ToNBnMtfLmSY",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Three days of fixing things and talking to no one",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "hades": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a2",
+          "label": "I laugh, and that's when people get worried",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "hermes": 1
+          },
+          "sticker": "😂"
+        },
+        {
+          "id": "a3",
+          "label": "The whole room goes quiet",
+          "outcomeWeights": {
+            "zeus": 2,
+            "demeter": 1
+          },
+          "sticker": "🤫"
+        },
+        {
+          "id": "a4",
+          "label": "It passes fast, but until it does, stay back",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "ares": 1
+          },
+          "sticker": "🌊"
+        },
+        {
+          "id": "a5",
+          "label": "What patience?",
+          "outcomeWeights": {
+            "ares": 2,
+            "poseidon": 1
+          },
+          "sticker": "💥"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "You won a trip. Where to?",
+      "gif": "l0Ex5Nu1hFMfTnJNm",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A cabin with a hammock and a veggie patch",
+          "outcomeWeights": {
+            "demeter": 2,
+            "dioniso": 1
+          },
+          "sticker": "🪴"
+        },
+        {
+          "id": "a2",
+          "label": "Anywhere, as long as it's the penthouse",
+          "outcomeWeights": {
+            "zeus": 2,
+            "afrodite": 1
+          },
+          "sticker": "🏙️"
+        },
+        {
+          "id": "a3",
+          "label": "The beach. I didn't ask what else there was",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "apolo": 1
+          },
+          "sticker": "🏖️"
+        },
+        {
+          "id": "a4",
+          "label": "Caves, ruins, old cemeteries, that kind of thing",
+          "outcomeWeights": {
+            "hades": 2,
+            "hefesto": 1
+          },
+          "sticker": "🦇"
+        },
+        {
+          "id": "a5",
+          "label": "The open road. I'll pick the destination later",
+          "outcomeWeights": {
+            "hermes": 2,
+            "ares": 1
+          },
+          "sticker": "🛣️"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "A monster shows up on your street",
+      "gif": "26ufpxnaKC9QHNKXm",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I invite it in, maybe it's nice",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "afrodite": 1
+          },
+          "sticker": "👋"
+        },
+        {
+          "id": "a2",
+          "label": "Garden hose to the face",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "demeter": 1
+          },
+          "sticker": "💦"
+        },
+        {
+          "id": "a3",
+          "label": "It looks at me, I look at it, it leaves",
+          "outcomeWeights": {
+            "hades": 2,
+            "zeus": 1
+          },
+          "sticker": "👀"
+        },
+        {
+          "id": "a4",
+          "label": "I read about this one. It has a weak spot",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a5",
+          "label": "I compliment its hair. It wasn't ready for that",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "apolo": 1
+          },
+          "sticker": "💇"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "Which compliment gets you every time?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Only you could fix this\"",
+          "outcomeWeights": {
+            "zeus": 2,
+            "ares": 1
+          },
+          "sticker": "🛠️"
+        },
+        {
+          "id": "a2",
+          "label": "\"You're the only one who got me\"",
+          "outcomeWeights": {
+            "hades": 2,
+            "dioniso": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a3",
+          "label": "\"You were right\"",
+          "outcomeWeights": {
+            "atena": 2,
+            "poseidon": 1
+          },
+          "sticker": "🧠"
+        },
+        {
+          "id": "a4",
+          "label": "\"Sing it again!\"",
+          "outcomeWeights": {
+            "apolo": 2,
+            "demeter": 1
+          },
+          "sticker": "🎤"
+        },
+        {
+          "id": "a5",
+          "label": "\"You made this? From scratch?\"",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "apolo": 1
+          },
+          "sticker": "👏"
+        }
+      ],
+      "image": "question-b655c6eab6860e5d.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "zeus",
+      "title": "Zeus, Cabin 1",
+      "description": "You walk in and the conversation changes. You didn't do it on purpose, but it wasn't exactly an accident either.\n\nCabin 1 is the biggest one at camp, serious as a bank, and it's almost always empty. That's because Zeus, Poseidon and Hades swore not to have any more kids with mortals, and your dad was the first to break the promise. Thalia's your sister, but she left with the Hunters, so the bathroom is all yours.\n\nSean Bean plays him in the movie. In the show the throne has had two owners already, Lance Reddick and then Courtney B. Vance.\n\nYou take charge when nobody's deciding, which is great, and also when they already had, which is less great. Breathe before you send that voice memo in your meeting voice. And don't stand under trees when it rains, just in case.",
+      "image": "outcome-8f3c1858fe31f409.webp"
+    },
+    {
+      "key": "poseidon",
+      "title": "Poseidon, Cabin 3",
+      "description": "Your mood changes like the tide, and you still say everything's chill while the waves are hitting the window.\n\nYou're in Percy's family, which is the dream of half the people who take this test, so enjoy it. Cabin 3 is long and low, built out of stone from the bottom of the sea, and it smells like ocean. It comes with the full package: breathing underwater, talking to horses and getting into trouble before breakfast.\n\nIn the movie he's Kevin McKidd. In the show it's Toby Stephens, who already played a pirate on Black Sails, so he knows his way around the sea.\n\nYou're loyal in a way that causes problems. For a friend you'll ditch the quest, the test and your common sense. People love you for it, and they already have the car running.",
+      "image": "outcome-eff6dac8d59405fa.webp"
+    },
+    {
+      "key": "hades",
+      "title": "Hades, Cabin 13",
+      "description": "Everybody thought something was wrong with you, and you just wanted to stay home.\n\nFor a long time camp didn't even have a cabin for Hades's kids. Number 13 only got built after the war, and the construction crew was a bunch of undead guys Nico rounded up: black stone, no windows, green fire torches. Your kind of decor.\n\nIn the 2010 movie he's Steve Coogan, looking like a retired rock star. In the show it's Jay Duplass.\n\nYou don't talk much, you notice a lot and you're the one who sits with someone on a bad day without quoting a coffee mug at them. But melting into the shadows in the middle of a party without saying bye is cruel. People were checking the bathroom for you.",
+      "image": "outcome-f2b5e49d292a9b39.webp"
+    },
+    {
+      "key": "atena",
+      "title": "Athena, Cabin 6",
+      "description": "You already knew the result, but you finished the whole test to make sure it was right.\n\nCabin 6 is half library, half workshop, with the beds shoved into the corners. It's Annabeth's house, and the people there have two trademarks: they always have a plan and they're terrified of spiders, thanks to a fight between your mom and Arachne that's been going on for a few thousand years.\n\nMelina Kanakaredes from CSI: NY plays her in the movie. In the show it's the singer Andra Day.\n\nWhen things go wrong you want to know which part, and that saves the group every time. The flaw runs in the family too: pride. Asking for help doesn't lower your grade. Nobody's grading you.",
+      "image": "outcome-a1f1e451feee5bc0.webp"
+    },
+    {
+      "key": "apolo",
+      "title": "Apollo, Cabin 7",
+      "description": "You woke up singing in a house where people were still asleep.\n\nCabin 7 is gold and shines so hard in the sun that it's tough to look at. It turns out great archers, campfire guitar players and people who patch up the hurt, like Will Solace. There's even a family curse that makes you only able to talk in rhymes. You'd use that in the neighborhood group chat without thinking twice.\n\nIn the show he didn't turn up until season three, played by Hubert Smielecki.\n\nYou light up the place, you really do, and then you lie on your bedroom floor listening to sad songs without telling anyone. You can tell someone. We'll sing backup.",
+      "image": "outcome-a2dc8849d57cef01.webp"
+    },
+    {
+      "key": "ares",
+      "title": "Ares, Cabin 5",
+      "description": "You read \"who is your godly parent\" and already snapped back \"who's asking?\"\n\nCabin 5 is red, like someone threw the paint on by the bucket, with barbed wire on the roof and a boar's head on the door. It's Clarisse's house, and she starts the story trying to shove Percy's head in a toilet and ends it as one of the bravest people in the war.\n\nIn the 2010 movie he zips by wearing Ray Winstone's face. In the show it's Adam Copeland, Edge from pro wrestling, and nobody's arguing with that.\n\nSomebody messes with your friend and you're already out of your chair, you'll ask why on the way. People have asked to switch tables at Uno night. Try winning one argument this month without raising your voice. Nobody will be ready.",
+      "image": "outcome-779807ee79c668c2.webp"
+    },
+    {
+      "key": "hermes",
+      "title": "Hermes, Cabin 11",
+      "description": "If something went missing at the party, people are going to look at you. Unfair. But check your pockets.\n\nCabin 11 has always been the most crowded one at camp, because your dad is the god of travelers and there's room for anyone with nowhere else to go. Everybody sleeps kind of piled up, the Stoll brothers keep grabbing stuff that isn't theirs and nobody gets left out.\n\nIn the second movie he's Nathan Fillion. In the show it's Lin-Manuel Miranda, the guy who wrote Hamilton.\n\nYou know people everywhere, you figure it out as you go and you get there without really knowing how. What's missing is spending five minutes with something that bugs you without making up plans you have to get to. Five. Then you can go.",
+      "image": "outcome-cd27c6857d8dbf7f.webp"
+    },
+    {
+      "key": "afrodite",
+      "title": "Aphrodite, Cabin 10",
+      "description": "People might think you only care about looks. You let them, because being underestimated is pretty handy.\n\nCabin 10 has lace curtains, flowers in the window and a perfume smell that gets there before the person does. It gave us Silena and Piper, who are anything but decorations. Hardly anyone in the cabin is born with charm in their voice: you say \"lend me your car\" and by the time they notice they've handed you the keys.\n\nSerinda Swan plays her in the movie. In season three of the show it's Kate McKinnon.\n\nYou get people. You know who had a fight, who got back together and who's pretending not to care. It's a huge power and kind of exhausting. And by the way, your \"everything's great\" isn't fooling anyone here.",
+      "image": "outcome-949c27620f0e154f.webp"
+    },
+    {
+      "key": "hefesto",
+      "title": "Hephaestus, Cabin 9",
+      "description": "You took the TV remote apart at age eight. There was one piece left over and it still works today.\n\nCabin 9 looks like a tiny factory, with a chimney and gears, and the beds have so many buttons that nobody sleeps normally anymore. It gave us Beckendorf and Leo. Your dad got thrown off Olympus for being the way he was and became the blacksmith of the gods. Whoever laughed at him is now waiting in line for repairs.\n\nTimothy Omundson plays him in the show, with the best beard on Olympus.\n\nYou do better with broken stuff than with small talk. People have brought you a fan that worked fine, just for an excuse to sit next to you. You opened up the fan anyway.",
+      "image": "outcome-60cf6a41b9c995fd.webp"
+    },
+    {
+      "key": "demeter",
+      "title": "Demeter, Cabin 4",
+      "description": "Your answer to almost any problem is asking if they've eaten. And that was almost always it.\n\nCabin 4 has tomato plants climbing the walls and real grass on the roof. In the books your mom thinks young people aren't getting enough cereal and keeps saying so, even in the middle of a war. Laugh all you want, but the strawberry fields are what pay the camp's bills.\n\nShe showed up in season three of the show, played by Jennifer Beals from Flashdance.\n\nYou've got the patience of someone who knows things grow on their own time, and you lose it in two seconds when somebody rips off a leaf for no reason. The living room fern has a name, and you've apologized to it.",
+      "image": "outcome-ab0abc91addba3c1.webp"
+    },
+    {
+      "key": "dioniso",
+      "title": "Dionysus, Cabin 12",
+      "description": "The party started when you got there and only ended because somebody had to work.\n\nCabin 12 has grapevines climbing the walls, and your dad lives next door: he's the camp director, as a punishment, and he's not allowed to drink wine. So he lives on diet soda and gets everybody's name wrong on purpose. Percy's been Peter, Perry and worse.\n\nIn the second movie he's Stanley Tucci. In the show it's Jason Mantzoukas, who looks like he was born in a Hawaiian shirt.\n\nIt looks like you don't take anything seriously, but you're the one who notices when somebody's not okay in the middle of the chaos. Just ask your brother Pollux, this family's been through some rough stuff too. Keep throwing the party. And stay to clean up, because that's when everyone disappears.",
+      "image": "outcome-cd045045bc25cb65.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Rick Riordan, Disney or the actors. The GIFs are from the movies and the show, come from the official Fox and Disney+ channels on GIPHY and play straight from there. The photos are of the cast at events: they were cropped, and the result stays under each one's license. We couldn't find a free photo for Apollo, so he got a public domain painting.",
+    "works": [
+      {
+        "title": "Zeus: Sean Bean",
+        "author": "Bryan Berlin",
+        "source": "https://commons.wikimedia.org/wiki/File:Sean_Bean_Anemone-25_(cropped).jpg",
+        "licence": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "title": "Poseidon: Kevin McKidd",
+        "author": "gdcgraphics",
+        "source": "https://commons.wikimedia.org/wiki/File:KevinMcKidd10TIFF.jpg",
+        "licence": {
+          "name": "CC BY-SA 2.0",
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      },
+      {
+        "title": "Hades: Steve Coogan",
+        "author": "JaceMerlyn",
+        "source": "https://commons.wikimedia.org/wiki/File:Steve_Coogan_at_BAFTAs_2026_02.jpg",
+        "licence": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "title": "Athena: Melina Kanakaredes",
+        "author": "Praxinoa",
+        "source": "https://commons.wikimedia.org/wiki/File:M%C3%A9lina_Kanakaredes_(Ohio_2009).JPG",
+        "licence": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      {
+        "title": "Apollo: Apollo, God of Light, 1798",
+        "author": "Charles Meynier",
+        "source": "https://commons.wikimedia.org/wiki/File:Clevelandart_2003.6.3.jpg"
+      },
+      {
+        "title": "Ares: Ray Winstone",
+        "author": "Ibsan73",
+        "source": "https://commons.wikimedia.org/wiki/File:Ray_Winstone_2014.jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Hermes: Nathan Fillion",
+        "author": "Kevin Paul",
+        "source": "https://commons.wikimedia.org/wiki/File:Nathan_Fillion_at_San_Diego_Comic_Con_2026-5.jpg",
+        "licence": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "title": "Aphrodite: Serinda Swan",
+        "author": "Toglenn",
+        "source": "https://commons.wikimedia.org/wiki/File:Serinda_Swan_2012.jpg",
+        "licence": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      {
+        "title": "Hephaestus: Timothy Omundson",
+        "author": "Kevin Paul",
+        "source": "https://commons.wikimedia.org/wiki/File:Timothy_Omundson_at_Fan_Expo_Anaheim_2026.jpg",
+        "licence": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "title": "Demeter: Jennifer Beals",
+        "author": "Rhododendrites",
+        "source": "https://commons.wikimedia.org/wiki/File:Jennifer_Beals_(41430).jpg",
+        "licence": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "title": "Dionysus: Stanley Tucci",
+        "author": "Raph_PH",
+        "source": "https://commons.wikimedia.org/wiki/File:ConclaveBFILFF101024_(9_of_44)_(54062519935)_(cropped).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "GIFs from the movies The Lightning Thief and Sea of Monsters",
+        "author": "20th Century Fox Home Entertainment, on GIPHY",
+        "source": "https://giphy.com/foxhomeent"
+      },
+      {
+        "title": "GIF from the show",
+        "author": "Disney+, on GIPHY",
+        "source": "https://giphy.com/disneyplus"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 🔱 | WHO'S YOUR / GODLY / PARENT? | ⚡ 🌊 🏛️ | TAKE THE TEST",
+    "scene": "3og0IQqG1D0ET5yk9y"
+  },
+  "cover": "cover-sd7a42daa7fddc649.webp"
+}

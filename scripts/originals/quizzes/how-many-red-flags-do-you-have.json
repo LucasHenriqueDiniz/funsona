@@ -1,0 +1,715 @@
+{
+  "slug": "how-many-red-flags-do-you-have",
+  "language": "en",
+  "version_of": "quantas-red-flags-voce-tem",
+  "type": "PERSONALITY",
+  "title": "How many red flags do you have? This one's about you, not your ex",
+  "description": "Everyone can count other people's red flags. Here we count yours, from a single one to a whole parade. Be honest, nobody's watching.",
+  "tags": [
+    "Funny",
+    "Relationships",
+    "Love"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "It's super easy to list your ex's flaws. The hard part is remembering you're somebody's ex too, and they tell the story differently over dinner.\n\nTen questions about small stuff: slow replies, stalking profiles, saying you're almost there. Nothing criminal. If what's happening is yelling, threats or fear, that's not a quiz red flag, that's abuse, and the number is 1-800-799-7233.",
+    "what_youll_learn": "How many little red flags you're carrying around, from the person who's almost too good to the one who could open a flag store. And which one we'd swap out first.",
+    "how_scoring_works": "Each answer counts most toward one range and less toward its neighbors, and the biggest total wins. If you scored high, relax. A red flag you can see in yourself is already half the size."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You saw the text and didn't reply. What happened?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "That doesn't happen, I reply",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "I answered in my head and thought I'd sent it",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✍️",
+          "label": "I've been working on a good reply. Two days now",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏳",
+          "label": "They took three hours, I'm taking six",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥷",
+          "label": "I read the preview so they wouldn't know I saw",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-caf13831dabf953c.webp"
+    },
+    {
+      "id": "q2",
+      "title": "First date. What do you already know about them?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "Their name and what they told me",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📸",
+          "label": "I peeked at their pics",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "I know where they went to school",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕵️",
+          "label": "I know who the ex is and I have opinions",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "The ex's dog's name, and I acted shocked there was an ex",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-96d81d596e0c1b40.webp"
+    },
+    {
+      "id": "q3",
+      "title": "\"Are you okay?\"",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "\"Yeah, just sleepy,\" and it really was sleep",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "\"No, let's talk\"",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏰",
+          "label": "\"Yeah,\" and half an hour later I spill",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "\"Fine.\" With a period",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔮",
+          "label": "\"You should know\"",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-f9aee9a9187784c5.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You said eight. It's eight.",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "I've been at the door since ten till",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🅿️",
+          "label": "I'm parking",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "I'm walking out the door",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "\"Almost there,\" from the shower",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📅",
+          "label": "That was today?",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-c1ef3482a2d31649.webp"
+    },
+    {
+      "id": "q5",
+      "title": "How many of your exes are \"crazy\"?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕊️",
+          "label": "None, it just didn't work out",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "One. But I didn't help",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Two, and I have screenshots",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎲",
+          "label": "All of them. What are the odds?",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-9390cb30a044e68c.webp"
+    },
+    {
+      "id": "q6",
+      "title": "They apologized. And you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤗",
+          "label": "I accepted and that was that",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "Accepted, but stayed grumpy until dinner",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗄️",
+          "label": "Accepted and saved it for next time",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "\"Sorry for what, exactly?\"",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-6874386e30afe191.webp"
+    },
+    {
+      "id": "q7",
+      "title": "How's your ex saved in your phone?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📇",
+          "label": "By their name",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗑️",
+          "label": "They're not anymore",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛔",
+          "label": "\"DO NOT ANSWER\"",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌶️",
+          "label": "An emoji only I understand",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📌",
+          "label": "Pinned to the top",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-28404edf714dacae.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Your person's going out with friends without you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📺",
+          "label": "Great, the TV's mine",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Have fun, text me when you get home",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Have fun. Who's going?",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Said it was fine and posted a gorgeous pic at eleven",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍸",
+          "label": "By coincidence I'm going to that bar too",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-6e721da1b657cf55.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Who's right when you fight?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "Depends on the fight",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "We forget halfway through",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Me, but I let them think it's them",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Me. What a question",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-23391ed7ea3d6ea9.webp"
+    },
+    {
+      "id": "q10",
+      "title": "A friend said you're in the wrong",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "I probably am",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚿",
+          "label": "I go quiet and think about it in the shower",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "I ask three more people until one agrees",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "I didn't tell them the whole story, that's why",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-ca1cbb1f393d546a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "f1",
+      "title": "Just one red flag, and it's tiny",
+      "description": "You say you'll be late, you're exactly that late, and you show up with what you promised. It's honestly scary.\n\nThat's your flag right there: nobody believes it. Someone goes out with you, it all goes great, and they go home and call a friend to ask what's wrong with you.\n\nDo yourself a favor and complain about something next date. Traffic's a classic.",
+      "image": "outcome-63ad251b381f7cef.webp"
+    },
+    {
+      "key": "f3",
+      "title": "Three red flags",
+      "description": "Normal, within what a human being can put up with.\n\nOne is saying \"leaving now\" in a towel. Another is saying you're fine in the voice of someone who's not. We'll let the person dating you pick the third.\n\nYou can live a good life with three. The trick is not using all three on the same Saturday.",
+      "image": "outcome-6d550251273b9c44.webp"
+    },
+    {
+      "key": "f7",
+      "title": "Seven red flags",
+      "description": "One for each day of the week.\n\nYou vanish for three days and come back with a meme, like the meme explains it. You watch the story in four seconds and answer the text in four hours. And you've got this habit of testing people without telling them it's a test, so they fail and never even find out what class it was.\n\nPick one and fix it. If it's only one, go with the tests.",
+      "image": "outcome-b053f290e272e24c.webp"
+    },
+    {
+      "key": "f12",
+      "title": "Twelve red flags",
+      "description": "That's enough to close off a street.\n\nYour ex is saved in your phone as an emoji. You know the daily routine of your ex's new partner. In a fight you pull something from last March out of a drawer, with the exact date, and it's kind of beautiful to watch, like a lawyer.\n\nWorst part is you're great. That's why people get tangled up. Apologize once this month without a \"but\" in the middle and see what happens.",
+      "image": "outcome-7b35f52f4aa95008.webp"
+    },
+    {
+      "key": "f30",
+      "title": "A whole parade of red flags",
+      "description": "We stopped counting when we got to the floats.\n\nYou make them ask \"are you okay?\" about nine times a day. You block, unblock, check if they saw you blocked them. You've broken up to see if they'd chase you, they didn't, and you told everyone they're the one who ended it.\n\nNobody here is going to send you to therapy from a quiz. But if a friend sent you this link with a laughing face, they meant it.",
+      "image": "outcome-eb02e91b8a7cd57b.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "yellow",
+      "subject": [
+        {
+          "photo": "cat-startled",
+          "at": [
+            640,
+            215
+          ],
+          "wide": 400,
+          "share": [
+            850,
+            250,
+            360
+          ]
+        }
+      ],
+      "pocket": 690,
+      "pocketColour": "#ff2447",
+      "stickers": [
+        [
+          "flag",
+          170,
+          250,
+          260,
+          -12
+        ],
+        [
+          "flag",
+          1130,
+          230,
+          230,
+          12
+        ],
+        [
+          "flag",
+          1060,
+          560,
+          300,
+          -6
+        ],
+        [
+          "flag",
+          270,
+          560,
+          200,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "HOW MANY",
+            125,
+            165,
+            "#fff",
+            290
+          ],
+          [
+            "RED",
+            270,
+            215,
+            "#ff2447",
+            180
+          ],
+          [
+            "FLAGS?",
+            420,
+            215,
+            "#ff2447",
+            300
+          ]
+        ],
+        "stickers": [
+          [
+            "flag",
+            1110,
+            160,
+            190,
+            12
+          ],
+          [
+            "flag",
+            480,
+            255,
+            190,
+            8
+          ]
+        ],
+        "goAt": [
+          290,
+          560
+        ],
+        "pocket": 0,
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q3": "cyan say\"you okay?\" 😐 flag"
+  },
+  "cover": "cover-s695620b131b36cd8.webp"
+}

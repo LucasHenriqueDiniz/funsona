@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { afterLoginUrl, keepRedirect } from "@/lib/after-login";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { locale, say } from "@/lib/say";
 
 // Landing page for Clerk's OAuth redirect flow (see lib/clerk-client.ts
 // beginOAuth). Clerk's handleRedirectCallback runs here, finishes the
@@ -14,14 +15,14 @@ const destination = afterLoginUrl(Astro.url);
 const welcome = Astro.url.origin + keepRedirect("/welcome", Astro.url.search);
 ---
 
-<Layout title="Entrando... | FunSona" description="Concluindo login" hideNav={true} hideFooter={true} noindex={true} scene hue={coverHue(SCENES.ship)}>
+<Layout title={say("Entrando... | FunSona")} description={say("Concluindo login")} hideNav={true} hideFooter={true} noindex={true} scene hue={coverHue(SCENES.ship)}>
   <div class="night tinted relative isolate flex min-h-svh bg-[var(--ground)] flex-col items-center justify-center gap-5 px-4 text-center">
     <div class="absolute inset-0 -z-10 opacity-45"><Scene cover={SCENES.ship} eager /></div>
     <span class="spin !h-12 !w-12 !border-[5px] text-[var(--tint)]" aria-hidden="true"></span>
-    <p class="title text-[3rem]" role="status">Concluindo login...</p>
+    <p class="title text-[3rem]" role="status">{say("Concluindo login...")}</p>
     {/* A first login with Google creates the account here, so Clerk's robot
         check needs its place on this page too (see RegisterForm). */}
-    <div id="clerk-captcha" class="w-[300px]" data-cl-language="pt-br" data-cl-size="flexible"></div>
+    <div id="clerk-captcha" class="w-[300px]" data-cl-language={locale().toLowerCase()} data-cl-size="flexible"></div>
   </div>
   <AuthenticateWithRedirectCallback signInFallbackRedirectUrl={destination} signUpFallbackRedirectUrl={welcome} />
 </Layout>

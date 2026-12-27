@@ -40,10 +40,11 @@ const upload = flags.includes("--upload");
 
 const exists = (path) => stat(path).then(() => true, () => false);
 
-async function catalogue() {
+/** The open quizzes of one language, which is how the API lists them. */
+async function catalogue(language) {
   const quizzes = [];
   for (let page = 1; ; page++) {
-    const { data, meta } = await (await fetch(`${API}/quizzes?limit=50&page=${page}`)).json();
+    const { data, meta } = await (await fetch(`${API}/quizzes?limit=50&page=${page}&lang=${language}`)).json();
     quizzes.push(...data);
     if (quizzes.length >= meta.total || data.length === 0) return quizzes;
   }
@@ -57,7 +58,7 @@ async function inParallel(items, workers, work) {
 }
 
 const pictures = new Map();
-const quizzes = await catalogue();
+const quizzes = [...(await catalogue("pt")), ...(await catalogue("en"))];
 for (const quiz of quizzes) {
   const add = (url, kind) => {
     if (!url?.includes(EDITORIAL)) return;

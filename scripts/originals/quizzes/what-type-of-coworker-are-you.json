@@ -1,0 +1,647 @@
+{
+  "slug": "what-type-of-coworker-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-clt-voce-e",
+  "type": "PERSONALITY",
+  "title": "What type of coworker are you? From the fixer to the sick-day pro",
+  "description": "One's mentally on vacation, one is the office grapevine and one emails at 11 p.m. Ten questions to find who you are at your 9 to 5.",
+  "tags": [
+    "Funny",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every company has the same six people. New badge, new coffee, but there's always one who knows about the firing before HR and one who's been “wrapping up” the same spreadsheet since the World Cup.\n\nAnswer thinking about your real job, not your interview. If you're doing this on company time, we already know part of the result.",
+    "what_youll_learn": "Which of the six office animals you are: the sloth, the bee, the parrot, the owl, the fox or the horse who just saw the gate open. Plus what coworkers say when you leave the room and what your boss pretends not to see.",
+    "how_scoring_works": "Each answer gives 2 points to one type and 1 to a neighbor. You can be one type on Monday and another on Friday, and almost everyone is a sloth in December. Works for freelancers, interns and government employees too, only the size of the complaint changes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Monday, 8 a.m. How do you show up?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕶️",
+          "label": "In sunglasses",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✅",
+          "label": "I was already here",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗞️",
+          "label": "With fresh news",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩺",
+          "label": "I don't. I'm at the doctor",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Staring at the exit",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-c2e64881d6da16a2.webp"
+    },
+    {
+      "id": "q2",
+      "title": "They put a meeting at 5:30 p.m. on a Friday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "I join camera off and do the dishes",
+          "outcomeWeights": {
+            "preguica": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "I'm the one who made the slides",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "I go, I want to see everyone's face",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦷",
+          "label": "Of all times, I have the dentist then",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "That meeting is where I decided",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        }
+      ],
+      "image": "question-f97ebaebcbf56ed2.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What's on your desk?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "A neck pillow",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧰",
+          "label": "Stapler, meds, charger, all the stuff people ask for",
+          "outcomeWeights": {
+            "abelha": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "A cake to share with whoever has news",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Three mugs from the same night",
+          "outcomeWeights": {
+            "coruja": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📦",
+          "label": "Nothing. I already took it all home",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "raposa": 1
+          }
+        }
+      ],
+      "image": "question-44eb16f11b733b4a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The boss asked: “Can you take on one more little thing?”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😖",
+          "label": "“Sure,” and I swallowed hard",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "“By when?” with a pained face",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "I'll take it, but I'll do it at midnight",
+          "outcomeWeights": {
+            "coruja": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "“Did my pay go up?”",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Silence. Eventually they walk away",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        }
+      ],
+      "image": "question-a9f8f44d9736dadf.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody got let go",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "I knew. And I know who's next",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "The work landed on me",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤑",
+          "label": "So jealous, they got severance",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Who was that?",
+          "outcomeWeights": {
+            "preguica": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-7b6fa74782fe49d5.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What time do you eat lunch?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕛",
+          "label": "Noon sharp, back at 1:40",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥪",
+          "label": "A snack over the keyboard",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Whenever the HR people head down",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "I don't get hungry in here",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-b4fdc1856bfe6cd9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "There's a work chat without the boss. What's your role?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "I created it",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "I answer at 11 p.m., when I read it",
+          "outcomeWeights": {
+            "coruja": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📎",
+          "label": "I post job openings at other places",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔕",
+          "label": "Muted since day one",
+          "outcomeWeights": {
+            "preguica": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙏",
+          "label": "I ask if someone can clock in for me",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        }
+      ],
+      "image": "question-a9ce5576236753a1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Your favorite excuse",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📡",
+          "label": "“My internet went down”",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕰️",
+          "label": "I don't do excuses, I do overtime",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👉",
+          "label": "“I thought Greg was doing that”",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "“Just saw this,” at midnight",
+          "outcomeWeights": {
+            "coruja": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "The truth: didn't want to",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-6cc7f48b0a3131a4.webp"
+    },
+    {
+      "id": "q9",
+      "title": "It's office Secret Santa time",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I organized it, drew names, chasing everyone",
+          "outcomeWeights": {
+            "abelha": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "I know who got who",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💊",
+          "label": "Bought it on the way, at a drugstore",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛒",
+          "label": "Bought it online at 2 a.m.",
+          "outcomeWeights": {
+            "coruja": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "Please let this be the last one",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-4f2af28641ed6566.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What if you won the lottery today?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧑‍💼",
+          "label": "I'd keep working, in case they need me",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "Nobody'd see me again, not even for my mug",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📄",
+          "label": "I'd ask to get laid off, for the severance",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "I'd tell one person. By noon the office knows",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "I'd sleep three days and decide later",
+          "outcomeWeights": {
+            "preguica": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-d60b7ed857665c46.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "preguica",
+      "title": "The sloth: mentally on vacation already",
+      "description": "Your body clocks in. Your head left in October.\n\nYou open the spreadsheet, you look at it, it looks at you and you both agree not today. But here's the thing: when you do it, you do it right, and that's why nobody fires you. Your boss noticed and decided not to bring it up.\n\nTake a real vacation. Twenty days, phone off, then we'll talk.",
+      "image": "outcome-91d9749b379063fd.webp"
+    },
+    {
+      "key": "abelha",
+      "title": "The bee: fixes everything and never learned to say no",
+      "description": "The printer jammed and they yelled your name. You work in accounting.\n\nEverybody adores you, and you should be suspicious of that. You cover other people's vacations, you know where the water shutoff is and the day you stayed home with a fever the department shut down. You got a shout-out in the meeting and two more tasks.\n\nPractice in the mirror: “I can't this week.” That's it, no explaining why.",
+      "image": "outcome-d6076c86eb39f88d.webp"
+    },
+    {
+      "key": "papagaio",
+      "title": "The parrot: the office grapevine",
+      "description": "You knew Greg was getting fired before Greg did.\n\nIt's not to be mean, the information comes looking for you. Someone sits next to you in the break room and in six minutes they've told you about the divorce. You leave with the secret and get to the next table without it.\n\nManagement should pay you extra. Until they do, watch what you type in the company chat, because IT reads that one.",
+      "image": "outcome-71b3400c15a5a067.webp"
+    },
+    {
+      "key": "coruja",
+      "title": "The owl: sends emails at 11 p.m.",
+      "description": "“Sorry about the hour.” You always apologize and you always send it.\n\nDaytime has meetings, people calling your name, it has Greg. At night you get things done, and at 11:40 you've got a pencil holding your hair up while you solve what the whole department couldn't. Everyone else wakes up to seven messages from you and a guilt that wasn't theirs.\n\nThere's a schedule send button. Set it for 8 a.m. and let them think you got up early.",
+      "image": "outcome-90939ee111701cf8.webp"
+    },
+    {
+      "key": "raposa",
+      "title": "The fox: sick-day champion",
+      "description": "Rainy Monday and you woke up with a pain. The pain knows the schedule.\n\nYou know the employee handbook better than the company lawyer, you turn a holiday nobody saw on the calendar into a four-day weekend and you have a dentist appointment that never ends. And the worst part is you deliver, always at the last minute, with the face of someone who suffered.\n\nJust be careful not to kill the same grandma twice. There's a bee in your department taking notes.",
+      "image": "outcome-20948751710eae69.webp"
+    },
+    {
+      "key": "cavalo",
+      "title": "The horse: quitting on Monday",
+      "description": "For real. This time you're doing it.\n\nYou've been saying that since 2023, you wrote the letter, rehearsed it in the shower and told everyone except the person who needed to hear it. Then payday hits, someone brings cake and it moves to another Monday.\n\nFind the job first, then give the speech. And if one day you do gallop out of there, warn the bee, because your work is landing on them.",
+      "image": "outcome-26c6e2dd02b14fc5.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "yellow",
+      "subject": [
+        {
+          "photo": "sloth",
+          "at": [
+            640,
+            225
+          ],
+          "wide": 300,
+          "share": [
+            840,
+            240,
+            250
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "17:59",
+          200,
+          220,
+          190,
+          -8,
+          "#fff"
+        ],
+        [
+          "clock",
+          1110,
+          260,
+          210,
+          8
+        ],
+        [
+          "Zzz…",
+          1110,
+          560,
+          200,
+          10,
+          "#fff"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHAT KIND OF",
+            125,
+            170,
+            "#fff",
+            280
+          ],
+          [
+            "COWORKER",
+            280,
+            215,
+            "#ff2447",
+            280
+          ],
+          [
+            "ARE YOU?",
+            435,
+            170,
+            "#fff",
+            290
+          ]
+        ],
+        "stickers": [
+          [
+            "Zzz…",
+            1100,
+            130,
+            130,
+            10,
+            "#fff"
+          ]
+        ],
+        "goAt": [
+          290,
+          562
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q4": "orange 👔 sayl\"just one more / little thing…\" 😰"
+  },
+  "cover": "cover-s5308178b7f385053.webp"
+}

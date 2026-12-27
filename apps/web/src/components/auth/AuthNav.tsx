@@ -5,6 +5,7 @@ import { claimGuestPlays } from "@/lib/guest-plays";
 import { sendPlays } from "@/lib/send-plays";
 import { useRanking } from "@/lib/use-ranking";
 import Icon from "@/components/ui/Icon";
+import { ordinal, say, to } from "@/lib/say";
 
 // Signed-in state comes from Clerk (useProfile -> useAuth), so the right nav
 // renders on the first paint with no request. The profile fetch only fills in
@@ -17,9 +18,9 @@ function MyPlace() {
   const me = glance?.me;
   if (!me?.rank) return null;
   return (
-    <a href={`/leaderboard?window=${glance?.window}`} className="flex h-11 items-center gap-1.5 rounded-xl px-2 text-base font-bold tabular-nums text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:px-3" aria-label={`Ranking: você está em ${me.rank}º lugar`} title="Seu lugar no ranking">
+    <a href={to(`/leaderboard?window=${glance?.window}`)} className="flex h-11 items-center gap-1.5 rounded-xl px-2 text-base font-bold tabular-nums text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:px-3" aria-label={say("Ranking: você está em {0} lugar", ordinal(me.rank))} title={say("Seu lugar no ranking")}>
       <Icon name="ranking" className="h-5 w-5 text-[var(--color-earned)] max-sm:hidden" />
-      {me.rank}º
+      {ordinal(me.rank)}
     </a>
   );
 }
@@ -59,7 +60,7 @@ export default function AuthNav() {
     setSignOut("leaving");
     try {
       const clerk = await getClerk();
-      await clerk.signOut({ redirectUrl: "/" });
+      await clerk.signOut({ redirectUrl: to("/") });
     } catch {
       setSignOut("failed");
     }
@@ -74,7 +75,7 @@ export default function AuthNav() {
     // session is real even when the profile lookup isn't answering.
     const user = profile ?? {
       handle: "",
-      display_name: profileError === "not_found" ? "Concluindo cadastro" : "Perfil indisponível",
+      display_name: profileError === "not_found" ? say("Concluindo cadastro") : say("Perfil indisponível"),
       avatar_url: undefined as string | undefined,
       xp: 0,
       level: 1,
@@ -88,7 +89,7 @@ export default function AuthNav() {
           onClick={() => setDropdownOpen(!dropdownOpen)}
           aria-haspopup="true"
           aria-expanded={dropdownOpen}
-          aria-label={`Menu da conta: ${user.display_name}`}
+          aria-label={say("Menu da conta: {0}", user.display_name)}
           className="flex h-11 items-center gap-2 rounded-full text-base font-semibold sm:pr-2 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
         >
           {user.avatar_url ? (
@@ -111,19 +112,19 @@ export default function AuthNav() {
               ) : (
                 <p className="text-sm text-[var(--color-earned)]">
                   {profileError === "not_found"
-                    ? "Estamos finalizando sua conta — recarregue em instantes."
-                    : "Não foi possível carregar seu perfil agora."}
+                    ? say("Estamos finalizando sua conta — recarregue em instantes.")
+                    : say("Não foi possível carregar seu perfil agora.")}
                 </p>
               )}
-              <p className="mt-2 text-sm font-bold text-[var(--color-earned)]">Nv. {user.level || 1} · {user.xp || 0} XP</p>
+              <p className="mt-2 text-sm font-bold text-[var(--color-earned)]">{say("Nv.")} {user.level || 1} · {user.xp || 0} XP</p>
             </div>
             {[
-              { href: "/profile/me", icon: "user" as const, label: "Meu Perfil" },
-              { href: "/profile/customize", icon: "brush" as const, label: "Personalizar" },
-              { href: "/quiz/new", icon: "plus" as const, label: "Criar Quiz" },
-              { href: "/leaderboard", icon: "ranking" as const, label: "Ranking" },
+              { href: "/profile/me", icon: "user" as const, label: say("Meu Perfil") },
+              { href: "/profile/customize", icon: "brush" as const, label: say("Personalizar") },
+              { href: "/quiz/new", icon: "plus" as const, label: say("Criar Quiz") },
+              { href: "/leaderboard", icon: "ranking" as const, label: say("Ranking") },
             ].map((item) => (
-              <a key={item.href} href={item.href} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--line)] hover:text-[var(--color-text-primary)]">
+              <a key={item.href} href={to(item.href)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-base font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--line)] hover:text-[var(--color-text-primary)]">
                 <Icon name={item.icon} />
                 {item.label}
               </a>
@@ -135,9 +136,9 @@ export default function AuthNav() {
               className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-base font-semibold text-[var(--color-like)] transition-colors hover:bg-[var(--line)]"
             >
               <Icon name="leave" />
-              {signOut === "idle" && "Sair"}
-              {signOut === "leaving" && "Saindo…"}
-              {signOut === "failed" && "Não deu para sair. Tentar de novo"}
+              {signOut === "idle" && say("Sair")}
+              {signOut === "leaving" && say("Saindo…")}
+              {signOut === "failed" && say("Não deu para sair. Tentar de novo")}
             </button>
           </div>
         )}
@@ -148,11 +149,11 @@ export default function AuthNav() {
 
   return (
     <div className="flex items-center gap-1">
-      <a href="/login" className="hidden h-11 items-center rounded-xl px-3 text-base font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:flex">
-        Entrar
+      <a href={to("/login")} className="hidden h-11 items-center rounded-xl px-3 text-base font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--tint)] sm:flex">
+        {say("Entrar")}
       </a>
-      <a href="/register" className="flex h-11 items-center rounded-xl bg-[var(--color-text-primary)] px-4 text-base font-bold text-[var(--page)] transition-colors hover:bg-[var(--tint-strong)]">
-        Criar conta
+      <a href={to("/register")} className="flex h-11 items-center rounded-xl bg-[var(--color-text-primary)] px-4 text-base font-bold text-[var(--page)] transition-colors hover:bg-[var(--tint-strong)]">
+        {say("Criar conta")}
       </a>
     </div>
   );

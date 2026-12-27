@@ -5,6 +5,7 @@ import CommentItem from "./CommentItem";
 import ReplyBox from "./ReplyBox";
 import type { CastMember } from "./play/quiz-content";
 import { COMMENTS_ID, loginHereHref, useComments, type Comment } from "./use-comments";
+import { say } from "@/lib/say";
 
 interface CommentSectionProps {
   quizSlug: string;
@@ -35,7 +36,7 @@ export default function CommentSection({ quizSlug, authorId, currentUserId, cast
       onLike={() => (currentUserId ? void like(comment.id) : goLogin())}
       onReply={canAnswer ? () => (currentUserId ? setAnswering(root.id) : goLogin()) : undefined}
       onRemove={() => void remove(comment.id)}
-      onReport={() => setReporting({ kind: "comment", path: `/quizzes/${quizSlug}/comments/${comment.id}/report`, name: `Comentário de ${comment.user.display_name}` })}
+      onReport={() => setReporting({ kind: "comment", path: `/quizzes/${quizSlug}/comments/${comment.id}/report`, name: say("Comentário de {0}", comment.user.display_name) })}
     >
       {comment === root && (
         <>
@@ -57,7 +58,7 @@ export default function CommentSection({ quizSlug, authorId, currentUserId, cast
   return (
     <section aria-labelledby={COMMENTS_ID}>
       <h3 id={COMMENTS_ID} className="title scroll-mt-24 text-[clamp(2.4rem,7vw,3.4rem)]">
-        Comentários {total > 0 && <span className="text-[var(--tint)]">{total}</span>}
+        {say("Comentários")} {total > 0 && <span className="text-[var(--tint)]">{total}</span>}
       </h3>
 
       <CommentComposer quizSlug={quizSlug} signedIn={Boolean(currentUserId)} cast={cast} result={result} submitting={submitting && !answering} onSend={send} />
@@ -66,25 +67,25 @@ export default function CommentSection({ quizSlug, authorId, currentUserId, cast
         <p role="alert" className="mt-4 text-[var(--color-like)]">
           {error}{" "}
           {unread && (
-            <button type="button" onClick={() => void load()} className="font-bold underline underline-offset-4">Tentar de novo</button>
+            <button type="button" onClick={() => void load()} className="font-bold underline underline-offset-4">{say("Tentar de novo")}</button>
           )}
         </p>
       )}
 
       {loading ? (
-        <div className="mt-9 space-y-9" role="status" aria-label="Carregando…">
+        <div className="mt-9 space-y-9" role="status" aria-label={say("Carregando…")}>
           <span className="bone block h-24 rounded-[1.25rem]" />
           <span className="bone block h-24 rounded-[1.25rem]" />
         </div>
       ) : comments.length === 0 && !error ? (
-        <p className="mt-4 text-lg text-[var(--color-text-muted)]">Nenhum comentário ainda. Seja o primeiro!</p>
+        <p className="mt-4 text-lg text-[var(--color-text-muted)]">{say("Nenhum comentário ainda. Seja o primeiro!")}</p>
       ) : (
         <ul className="remarks">
           {comments.filter((comment) => !comment.parent_id).map((comment) => <li key={comment.id}>{item(comment, comment)}</li>)}
         </ul>
       )}
 
-      {more && <button type="button" className="btn btn-quiet mt-6 max-sm:w-full" disabled={loadingMore} onClick={() => void loadMore()}>{loadingMore ? "Carregando…" : "Ver mais comentários"}</button>}
+      {more && <button type="button" className="btn btn-quiet mt-6 max-sm:w-full" disabled={loadingMore} onClick={() => void loadMore()}>{loadingMore ? say("Carregando…") : say("Ver mais comentários")}</button>}
 
       <ReportDialog target={reporting} onClose={() => setReporting(null)} />
     </section>

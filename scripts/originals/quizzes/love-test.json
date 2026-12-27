@@ -1,0 +1,550 @@
+{
+  "slug": "love-test",
+  "language": "en",
+  "version_of": "teste-do-amor",
+  "type": "PERSONALITY",
+  "title": "Love test: are you two actually compatible?",
+  "description": "Think of one person and answer ten questions. At the end you get your compatibility percentage, plus the truth nobody has the guts to say.",
+  "tags": [
+    "Love",
+    "Relationships",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody did that love test with both names in the back of a notebook, and it gave you 90% even with your geometry teacher. This one asks what matters: who takes the end piece of bread, who texts first, what happens when one of you is sleepy.\n\nWorks for dating, marriage, a crush, and that thing nobody has a name for.",
+    "what_youll_learn": "Your compatibility percentage as a pair, what's holding this thing together and what could sink it on a trip to the grocery store. If it's low, there's some comfort. If it's high, there's homework.",
+    "how_scoring_works": "Each answer nudges the percentage up or down. The number is for fun: no quiz knows more about you two than a six-hour car ride does. If you want drama, take it separately and compare."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Who sent the last text?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕳️",
+          "label": "Me, on Tuesday",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Me. It's almost always me",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "We take turns, I never counted",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💞",
+          "label": "No idea, the chat never stops",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-1c32fa0ed28837c0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "You two have to pick a movie",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "They pick and I suffer through it",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "We argue and watch nothing",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗳️",
+          "label": "We take turns, complaining allowed",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "It takes an hour, and that hour's the best part",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-b64ae2df76ff87f8.webp"
+    },
+    {
+      "id": "q3",
+      "title": "There's one slice of pizza left",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍴",
+          "label": "They ate it. Didn't even ask",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚔️",
+          "label": "Whoever grabs it first",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔪",
+          "label": "Cut it in half",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "Still there, we keep pushing it at each other",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-2832ec1b2561c87a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You got sick",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "They sent a thumbs-up",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "Said \"feel better\" and asked about Saturday",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "Called, and brought medicine",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥣",
+          "label": "Slept in the chair",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-21c6789c01a5ee67.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What's it like fighting with this person?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "They disappear for days",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌋",
+          "label": "We always circle back to that thing from 2024",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "We fight, cool off and talk",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "It starts serious and one of us cracks up",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-3f82d6b37069ec65.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do your friends think?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😬",
+          "label": "They quit asking",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "They say \"it's your call\"",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👍",
+          "label": "They like them. They invite them without telling me",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎉",
+          "label": "They like this person more than me",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-73cc25a61dbbbb38.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Six-hour car ride, just you two",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Six hours? Yikes",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Each of us in our own headphones",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "Talk, nap, talk",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎤",
+          "label": "Singing the wrong lyrics since the driveway",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-597ea264fa11255b.webp"
+    },
+    {
+      "id": "q8",
+      "title": "How do you feel when their name pops up?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "Tired",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Depends on the day",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😊",
+          "label": "A little smile",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦋",
+          "label": "My friend can tell from across the table",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-7e71a32e2ca24f7e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Do they remember the stuff you tell them?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫥",
+          "label": "I tell everything twice, minimum",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "If it matters to them, sure",
+          "outcomeWeights": {
+            "p9": 3,
+            "p34": 4,
+            "p62": 3,
+            "p87": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗓️",
+          "label": "They remember, and ask later how it went",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💐",
+          "label": "They remember my second grade teacher's name",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-01a9e93d7b2cddf1.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Five years from now…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌫️",
+          "label": "I can't picture it",
+          "outcomeWeights": {
+            "p9": 5,
+            "p34": 3,
+            "p62": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙊",
+          "label": "I picture it, but I don't tell anyone",
+          "outcomeWeights": {
+            "p9": 1,
+            "p34": 3,
+            "p62": 4,
+            "p87": 3,
+            "p100": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "I can see it. There's even a kitchen",
+          "outcomeWeights": {
+            "p34": 1,
+            "p62": 3,
+            "p87": 4,
+            "p100": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "We already picked the dog's name",
+          "outcomeWeights": {
+            "p62": 1,
+            "p87": 3,
+            "p100": 5
+          }
+        }
+      ],
+      "image": "question-eea9bd818dbc9fed.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "p9",
+      "title": "9% match: not even the stars can help",
+      "description": "One of you likes the beach. So does the other, but a different beach, with a different person, in a different month.\n\nCan you live like that? Sure, lots of people do. But notice you answered almost everything while remembering some small letdown. Those are what add up.\n\nKeep the good part, give back the hoodie and go eat with your friends. There's someone out there who likes silence at the same volume you do.",
+      "image": "outcome-df39ddab61c6bb0b.webp"
+    },
+    {
+      "key": "p34",
+      "title": "34% match: works on Tuesdays",
+      "description": "When it works, it's great. The catch is it needs the right moon, no traffic and nobody hungry.\n\nYou've got chemistry and no schedule, or a schedule and none of the rest. There's room to grow, but from both sides: if you're always the one fixing things, that's not compatibility, that's a job.\n\nSay what's bugging you at a good moment. At a bad moment nobody hears it.",
+      "image": "outcome-758c7d3eb5af6cfe.webp"
+    },
+    {
+      "key": "p62",
+      "title": "62% match: a future, with dishes",
+      "description": "You've already got inside jokes. That's worth more than liking the same music.\n\nYou disagree on about three big things and thirty small ones, and Sunday's still fine. This is where most couples who last live: no fairy tale, no soap opera.\n\nThis week's assignment is a date with no phones on the table. Forty minutes. Report back.",
+      "image": "outcome-e44744590b591a26.webp"
+    },
+    {
+      "key": "p87",
+      "title": "87% match: your friends are over it",
+      "description": "You finish each other's sentences and think that's normal. It's not, you know. The waiter noticed.\n\nThere's respect, there's laughing, and there's that goofy habit of saving each other the last bite. Your risk is turning into one person and forgetting your friends, who are in the group chat asking if you died.\n\nShow up to the cookout. You can hold hands.",
+      "image": "outcome-7f31dbff926f569a.webp"
+    },
+    {
+      "key": "p100",
+      "title": "100% match: go ahead, share passcodes",
+      "description": "Even we didn't see that coming. You answered ten questions about one person and never once sounded tired.\n\nThat doesn't mean it'll be easy. It means that when it gets hard, you'll both be on the same side of the table, looking at the problem. That's about the most anyone can ask.\n\nNow send them this result. No caption. They'll get it.",
+      "image": "outcome-b8aad97fe143cff7.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot lovebirds | THE / LOVE TEST | 💘 💯 🔥 | DO YOU MATCH?"
+  },
+  "cover": "cover-se3c629e3890cb9d5.webp"
+}

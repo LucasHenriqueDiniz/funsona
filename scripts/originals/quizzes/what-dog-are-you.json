@@ -1,0 +1,580 @@
+{
+  "slug": "what-dog-are-you",
+  "language": "en",
+  "version_of": "qual-cachorro-voce-seria",
+  "type": "PERSONALITY",
+  "title": "What dog are you? From beloved mutt to seven pounds of rage",
+  "description": "Answer honestly and find out if you're the yellow mutt everybody loves or the min pin everybody respects (from a safe distance).",
+  "tags": [
+    "Personality",
+    "Animals",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every street has a yellow mutt who runs the place, every building has a miniature pinscher that hates the elevator and every family has a person who's exactly like one of them. This quiz is to find yours, and heads up, we don't take complaints from pinschers.",
+    "what_youll_learn": "There are 7 dogs: yellow rescue mutt, miniature pinscher, dachshund, golden retriever, shih tzu, border collie and pit bull. Each result has a true fun fact about the dog, which we went and checked, and a quick manual for the people who live with you.",
+    "how_scoring_works": "There are 10 questions and each answer pulls toward one or two dogs. Answer with what you did last time, not what sounds nice. If there's a tie, the dog that scored first wins, so if you want to fight the result, just play again."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The doorbell rang at 8 p.m. and you're not expecting anyone",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I'm out there chatting. Wrong house, cool guy",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          },
+          "sticker": "🤝"
+        },
+        {
+          "id": "a2",
+          "label": "WHO IS IT??? WHO IS IT???",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          },
+          "sticker": "📢"
+        },
+        {
+          "id": "a3",
+          "label": "I turn the TV down and pretend nobody's home",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          },
+          "sticker": "🤫"
+        },
+        {
+          "id": "a4",
+          "label": "I check the camera. I installed it",
+          "outcomeWeights": {
+            "border": 2,
+            "pinscher": 1
+          },
+          "sticker": "📹"
+        }
+      ],
+      "image": "question-26e4780ba820b26f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "ONE slice of pizza left and four people at the table",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "What slice? (mouth full)",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "salsicha": 1
+          },
+          "sticker": "😋"
+        },
+        {
+          "id": "a2",
+          "label": "I cut it in four, problem solved",
+          "outcomeWeights": {
+            "border": 2,
+            "golden": 1
+          },
+          "sticker": "🔪"
+        },
+        {
+          "id": "a3",
+          "label": "I offer it around and go to bed hungry",
+          "outcomeWeights": {
+            "golden": 2,
+            "pitbull": 1
+          },
+          "sticker": "🥹"
+        },
+        {
+          "id": "a4",
+          "label": "I stare at the slice until the others give up",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "pitbull": 1
+          },
+          "sticker": "👁️"
+        },
+        {
+          "id": "a5",
+          "label": "I foil it up and label it for who missed dinner",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "border": 1
+          },
+          "sticker": "🎁"
+        }
+      ],
+      "image": "question-3ea8e7907d107966.webp"
+    },
+    {
+      "id": "q3",
+      "title": "7 a.m., the water heater died and the shower is ice",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I get in screaming and get out screaming",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "pinscher": 1
+          },
+          "sticker": "😱"
+        },
+        {
+          "id": "a2",
+          "label": "Today I'm going like this",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "pitbull": 1
+          },
+          "sticker": "🧴"
+        },
+        {
+          "id": "a3",
+          "label": "I shower next door and bring a thank-you cake",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          },
+          "sticker": "🎂"
+        },
+        {
+          "id": "a4",
+          "label": "Already fixed, I had a spare part in a drawer",
+          "outcomeWeights": {
+            "border": 2,
+            "pitbull": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a5",
+          "label": "I announce that today I'm in no condition",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "salsicha": 1
+          },
+          "sticker": "🛌"
+        }
+      ],
+      "image": "question-0144e2a410aa3be2.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Someone talked trash about your friend to your face",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I go quiet and stare. Usually does it",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "shihtzu": 1
+          },
+          "sticker": "👀"
+        },
+        {
+          "id": "a2",
+          "label": "I snapped back, then learned it was another Sam",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "caramelo": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a3",
+          "label": "I defend them, but first, a story from 2014",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "golden": 1
+          },
+          "sticker": "📜"
+        },
+        {
+          "id": "a4",
+          "label": "I try to get the two of them talking",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          },
+          "sticker": "🕊️"
+        },
+        {
+          "id": "a5",
+          "label": "I write it down",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          },
+          "sticker": "📝"
+        }
+      ],
+      "image": "question-c7319a7997cac43a.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Tell the truth about you and the couch",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "It's already shaped like my body",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          },
+          "sticker": "🛋️"
+        },
+        {
+          "id": "a2",
+          "label": "Any couch works, I've napped on one in a store",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "salsicha": 1
+          },
+          "sticker": "🏬"
+        },
+        {
+          "id": "a3",
+          "label": "I get under the blanket and exit by negotiation",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "shihtzu": 1
+          },
+          "sticker": "🧣"
+        },
+        {
+          "id": "a4",
+          "label": "If someone's on it, I'm on top of them",
+          "outcomeWeights": {
+            "golden": 1,
+            "pitbull": 2
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a5",
+          "label": "I sit on the edge, I've got a thing to do soon",
+          "outcomeWeights": {
+            "border": 2,
+            "pinscher": 1
+          },
+          "sticker": "🏃"
+        }
+      ],
+      "image": "question-1a99ecd843d71cf3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "The house is all yours, all day. What happens?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I organize a closet that didn't need it",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          },
+          "sticker": "🧹"
+        },
+        {
+          "id": "a2",
+          "label": "I leave. There's nobody home to feed me",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          },
+          "sticker": "🍽️"
+        },
+        {
+          "id": "a3",
+          "label": "I wait by the door, but if asked I was reading",
+          "outcomeWeights": {
+            "golden": 2,
+            "pitbull": 1
+          },
+          "sticker": "🚪"
+        },
+        {
+          "id": "a4",
+          "label": "I nap in three different rooms",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "caramelo": 1
+          },
+          "sticker": "💤"
+        },
+        {
+          "id": "a5",
+          "label": "I hear a noise and investigate all afternoon",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          },
+          "sticker": "🕵️"
+        }
+      ],
+      "image": "question-a1876552b695b5f2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "How do you end an argument?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "With the last word, even if it's from the hall",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "border": 1
+          },
+          "sticker": "📢"
+        },
+        {
+          "id": "a2",
+          "label": "I don't, I bring it back up four days later",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "pinscher": 1
+          },
+          "sticker": "🔁"
+        },
+        {
+          "id": "a3",
+          "label": "With a hug nobody asked for",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a4",
+          "label": "I go eat something and it's over when I'm back",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "shihtzu": 1
+          },
+          "sticker": "🍔"
+        },
+        {
+          "id": "a5",
+          "label": "I keep to myself until it passes",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "shihtzu": 1
+          },
+          "sticker": "😶"
+        }
+      ],
+      "image": "question-2990fe7d07b5bcb0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You left the room. What do they say about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Oh my god, what a good person”",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          },
+          "sticker": "😇"
+        },
+        {
+          "id": "a2",
+          "label": "“So quiet, right? Total sweetheart”",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          },
+          "sticker": "🌸"
+        },
+        {
+          "id": "a3",
+          "label": "“How does this person know everybody?”",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          },
+          "sticker": "👋"
+        },
+        {
+          "id": "a4",
+          "label": "“They gone? Okay, spill”",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a5",
+          "label": "“Nobody touch that drawer”",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          },
+          "sticker": "🗄️"
+        }
+      ],
+      "image": "question-97db9d63cdc06c99.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which noise destroys your peace?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Motorcycles",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "caramelo": 1
+          },
+          "sticker": "🏍️"
+        },
+        {
+          "id": "a2",
+          "label": "People chewing",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pinscher": 1
+          },
+          "sticker": "👄"
+        },
+        {
+          "id": "a3",
+          "label": "A notification somebody won't open",
+          "outcomeWeights": {
+            "border": 2,
+            "salsicha": 1
+          },
+          "sticker": "🔔"
+        },
+        {
+          "id": "a4",
+          "label": "Someone crying softly in the next room",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          },
+          "sticker": "😢"
+        },
+        {
+          "id": "a5",
+          "label": "“I'll tell you later”",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "border": 1
+          },
+          "sticker": "🤐"
+        }
+      ],
+      "image": "question-e3ea63f92cc451a4.webp"
+    },
+    {
+      "id": "q10",
+      "title": "The party's over, where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "In the kitchen with the dessert tub",
+          "outcomeWeights": {
+            "caramelo": 1,
+            "salsicha": 2
+          },
+          "sticker": "🍮"
+        },
+        {
+          "id": "a2",
+          "label": "Driving home whoever had too much",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          },
+          "sticker": "🚗"
+        },
+        {
+          "id": "a3",
+          "label": "In the coat room, under a coat",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          },
+          "sticker": "🧥"
+        },
+        {
+          "id": "a4",
+          "label": "Still explaining why I was right at nine",
+          "outcomeWeights": {
+            "pinscher": 1,
+            "salsicha": 2
+          },
+          "sticker": "⚖️"
+        },
+        {
+          "id": "a5",
+          "label": "Half the dishes are done",
+          "outcomeWeights": {
+            "border": 2,
+            "golden": 1
+          },
+          "sticker": "🧽"
+        }
+      ],
+      "image": "question-74b43c6c7125b616.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "caramelo",
+      "title": "Yellow rescue mutt",
+      "description": "Nobody really knows where you came from and nobody can make you leave. You show up to the party uninvited and walk out with leftovers and an invite to the christening.\n\nYour gift is being in the right place, especially if the right place has food. You sleep anywhere, befriend the doorman, vanish for a few days, come back with a collar nobody bought and everyone's just as happy. It's enviable.\n\nFun fact: in 2020, a petition in Brazil asked to put a mutt like this on the new 200-real bill, and it got huge. The Central Bank went with the maned wolf, but got one of these mutts to help advertise the new bill. So even the Central Bank knows.\n\nManual for people who live with you: don't bother making plans six months out. Leave the gate cracked and you'll turn up.",
+      "image": "outcome-fe952b8f3e51fa6e.webp"
+    },
+    {
+      "key": "pinscher",
+      "title": "Miniature pinscher",
+      "description": "Seven pounds of pure rage, and we say that with love.\n\nYou never start a fight, you only respond. You respond loud, you respond before they finish the sentence and you respond again the next day because you thought of a better comeback in line for coffee. You've argued with a telemarketing recording, and the recording hung up first. And you shake, from cold, from anger, from caffeine, nobody knows and nobody's brave enough to ask.\n\nFun fact: everyone thinks a min pin is a Doberman that shrank in the wash. It's the other way around. The pinscher was around long before, and the Doberman only showed up around 1890. The big guy is the copy.\n\nManual for people who live with you: warn them before ringing the doorbell. And never, under any circumstances, say “calm down.”",
+      "image": "outcome-b98ca636e123a853.webp"
+    },
+    {
+      "key": "salsicha",
+      "title": "Dachshund",
+      "description": "You start a story in the middle, remember you need to explain who Sandra is, then to explain Sandra you have to go back to 2014, and by the time you get to the end the pizza's cold and nobody remembers the question. But it was a good story, admit it.\n\nAnd the stubbornness? You've got enough to sell. If you've decided the expired coupon still counts, pray for the cashier.\n\nFun fact: the name is German for badger dog, because they were bred to go down the badger's hole and not come out until it was handled (that explains SO much). And the first official Olympic mascot was a dachshund, Waldi, in Munich, 1972. That year's marathon route was drawn in his shape. Twenty-six miles of wiener dog.\n\nManual for people who live with you: never ask for the short version.",
+      "image": "outcome-9c2aedaeea2d7672.webp"
+    },
+    {
+      "key": "golden",
+      "title": "Golden retriever",
+      "description": "You like everybody and the worst part is you mean it. You make friends in line at the DMV, cry at weddings of people you barely know and once defended your friend's ex because “aw, he was hurting too” and nearly lost the friend.\n\nThere's only one way to ruin your day, and it's finding out somebody doesn't like you. Then you spend a week investigating what you did. You did nothing. Some people are pinschers.\n\nFun fact: the breed was developed in Scotland in the 1800s to fetch the ducks hunters shot out of the water and bring them back in one piece, no chomping. Today you pick up relatives at the airport at 5 a.m. and bring them a coffee, so the instinct is there.\n\nManual for people who live with you: ask what you want to eat and don't accept “whatever.” Around the third try the truth comes out.",
+      "image": "outcome-eec790393771b3d4.webp"
+    },
+    {
+      "key": "shihtzu",
+      "title": "Shih tzu",
+      "description": "You were born to sit in the air conditioning and we respect that so much.\n\nYou don't fight, you sigh. And each sigh is so big the whole house stops to ask what's wrong (nothing, nothing's wrong). You know which side of the couch is the good one, you can tell when the restaurant changes cooks and at summer camp you were the only one asking where to plug in the hair dryer.\n\nBut you're also the one who notices a haircut of half an inch when nobody else did, and who saves the last slice of cake for whoever's running late. With a napkin over it.\n\nFun fact: the breed was raised in Chinese palaces and the name comes from the Chinese word for “lion.” All that's left of the lion is your face when you wake up.\n\nManual for people who live with you: no jokes before 10 a.m.",
+      "image": "outcome-dae4f69a8c415009.webp"
+    },
+    {
+      "key": "border",
+      "title": "Border collie",
+      "description": "You've made a spreadsheet for a cookout. With tabs. And posted it in the group chat, and chased down whoever didn't fill it in.\n\nPeople are still deciding whether to go out and you've seen the menu, called about a table and worked out the ride split four ways. When nobody gives you a job, you invent one, and that's how your friend's silverware drawer woke up sorted by size.\n\nFun fact: an American border collie named Chaser learned the names of 1,022 toys, one by one, and it was published in a science journal. You'd do the same, with labels.\n\nManual for people who live with you: always have a small problem ready to hand you. A closet, a trip, anything.",
+      "image": "outcome-6a5341bf46043aa8.webp"
+    },
+    {
+      "key": "pitbull",
+      "title": "Pit bull",
+      "description": "Resting tough face, but cries at videos of soldiers coming home. People who've only seen you from far away have no idea what they're missing.\n\nIn big groups you don't say much and people think you're mad. You're not, you're listening (also sleepy). And when a friend says they're fine, you look them in the face and ask again, and then they tell you. Hardly anyone does that, you know?\n\nFun fact: the dog in the old Little Rascals shorts, the one with a ring around his eye, was a pit bull, and part of that ring was makeup. And if you have one or want one, check the local rules first: some cities and plenty of landlords have them.\n\nManual for people who live with you: be patient for the first ten minutes. After that nobody gets off the couch because you're lying on top of them.",
+      "image": "outcome-711d0c9a16d09091.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime shih-tzu | WHAT / DOG / ARE YOU? | 🦴 🐾 ❤️ | TAKE THE TEST"
+  },
+  "cover": "cover-sc714fe3859e58435.webp"
+}

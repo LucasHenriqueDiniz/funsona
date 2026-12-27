@@ -3,31 +3,32 @@ import Place from "@/components/quiz/Place.astro";
 import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 
 const shortcuts = [
-  ["/explore/personality", "Personalidade"],
-  ["/explore/love", "Amor"],
-  ["/explore/games", "Games"],
-  ["/leaderboard", "Ranking"],
-  ["/profile/me", "Meu perfil"],
+  ["/explore/personality", say("Personalidade")],
+  ["/explore/love", say("Amor")],
+  ["/explore/games", say("Games")],
+  ["/leaderboard", say("Ranking")],
+  ["/profile/me", say("Meu perfil")],
 ];
 ---
 
-<Layout title="Página não encontrada | FunSona" description="A página que você procura não foi encontrada." scene>
+<Layout title={say("Página não encontrada | FunSona")} description={say("A página que você procura não foi encontrada.")} pair={null} scene>
   <Place cover={SCENES.street}>
     <p class="title text-[clamp(8rem,38vw,min(20rem,34svh))] !leading-[0.75] text-[var(--tint)]">404</p>
-    <p class="mt-6 font-bold text-[var(--color-text-secondary)]">Rota não encontrada</p>
-    <h1 class="title mt-1 text-[clamp(2.7rem,6vw,4.8rem)]">Essa página saiu do ar ou mudou de endereço</h1>
+    <p class="mt-6 font-bold text-[var(--color-text-secondary)]">{say("Rota não encontrada")}</p>
+    <h1 class="title mt-1 text-[clamp(2.7rem,6vw,4.8rem)]">{say("Essa página saiu do ar ou mudou de endereço")}</h1>
     <p class="mt-4 max-w-xl text-lg leading-snug text-[var(--color-text-secondary)]">
-      Você pode voltar para os caminhos principais e continuar navegando sem perder o ritmo.
+      {say("Você pode voltar para os caminhos principais e continuar navegando sem perder o ritmo.")}
     </p>
     <div class="mt-6 flex flex-wrap gap-2.5">
-      <a href="/explore" class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />Explorar quizzes</a>
-      <a href="/" class="btn btn-quiet max-sm:w-full">Voltar para home</a>
+      <a href={to("/explore")} class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />{say("Explorar quizzes")}</a>
+      <a href={to("/")} class="btn btn-quiet max-sm:w-full">{say("Voltar para home")}</a>
     </div>
-    <p class="mt-7 text-[var(--color-text-secondary)]">Atalhos úteis</p>
+    <p class="mt-7 text-[var(--color-text-secondary)]">{say("Atalhos úteis")}</p>
     <div class="-ml-3 flex flex-wrap">
-      {shortcuts.map(([href, name]) => <a href={href} class="act">{name}</a>)}
+      {shortcuts.map(([href, name]) => <a href={to(href)} class="act">{name}</a>)}
     </div>
   </Place>
 </Layout>

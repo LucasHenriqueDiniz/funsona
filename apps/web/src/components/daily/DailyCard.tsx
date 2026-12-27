@@ -10,6 +10,7 @@ import Countdown from "./Countdown";
 import Leaf from "./Leaf";
 import Week from "./Week";
 import "@/styles/daily.css";
+import { say } from "@/lib/say";
 
 interface DailyCardProps {
   /** What to do with the result, on the page of the challenge, where the card takes the whole screen. The home page has none, and does
@@ -27,7 +28,7 @@ export default function DailyCard({ share, initial }: DailyCardProps) {
   return <Card daily={daily} share={share} />;
 }
 
-const Waiting = () => <div className="daily-room" role="status" aria-label="Carregando o desafio do dia"><span className="bone block h-full !rounded-[1.75rem]" /></div>;
+const Waiting = () => <div className="daily-room" role="status" aria-label={say("Carregando o desafio do dia")}><span className="bone block h-full !rounded-[1.75rem]" /></div>;
 
 /** The place of the card is the same for a title of 30 letters and for one of 76. */
 const sizeOf = (title: string) => (title.length > 58 ? "long" : title.length > 38 ? "medium" : "short");
@@ -39,8 +40,8 @@ function Card({ daily, share }: { daily: Daily } & Pick<DailyCardProps, "share">
   const id = useId();
   const [Name, Title] = page ? (["h1", "h2"] as const) : (["h2", "h3"] as const);
   const words = streakWords(streak);
-  const left = <Countdown words={done ? "Próximo desafio em" : "Acaba em"} ends={ends} left={left_ms} />;
-  const said = done && (done.title ?? "Você já jogou o de hoje");
+  const left = <Countdown words={done ? say("Próximo desafio em") : say("Acaba em")} ends={ends} left={left_ms} />;
+  const said = done && (done.title ?? say("Você já jogou o de hoje"));
 
   return (
     <section
@@ -50,13 +51,13 @@ function Card({ daily, share }: { daily: Daily } & Pick<DailyCardProps, "share">
       style={{ "--hue": hueOf(quiz) } as CSSProperties}
     >
       <div className="daily-words">
-        <div className="daily-name"><Name id={id}>Desafio do dia</Name>{done ? <span>{longDay(day)}</span> : left}</div>
+        <div className="daily-name"><Name id={id}>{say("Desafio do dia")}</Name>{done ? <span>{longDay(day)}</span> : left}</div>
         <Leaf day={done ? daysBefore(day, -1) : day} cover={placeOf(quiz)} tomorrow={Boolean(done)}>{left}</Leaf>
         {said ? (
           <div className="daily-result">
             {done.imageUrl ? <img src={medalPicture(done.imageUrl, 240)} alt="" width={96} height={96} /> : <i><Icon name="check" className="h-9 w-9" /></i>}
             <div>
-              {done.title && <span>Hoje deu</span>}
+              {done.title && <span>{say("Hoje deu")}</span>}
               <Title className="title" data-size={sizeOf(said)}>{said}</Title>
               <span>{quiz.title}</span>
             </div>
@@ -64,13 +65,13 @@ function Card({ daily, share }: { daily: Daily } & Pick<DailyCardProps, "share">
         ) : (
           <>
             <Title className="title daily-title" data-size={sizeOf(quiz.title)}>{quiz.title}</Title>
-            <p className="facts daily-facts"><span>{quiz.questions} perguntas</span><span>{quiz.xp} XP, em dobro</span></p>
+            <p className="facts daily-facts"><span>{quiz.questions} {say("perguntas")}</span><span>{quiz.xp} {say("XP, em dobro")}</span></p>
           </>
         )}
         <div className="daily-actions">
-          {!done ? <a href={DAILY_PLAY} className="btn btn-play daily-go"><Icon name="play" className="h-6 w-6" />Jogar o desafio</a>
+          {!done ? <a href={DAILY_PLAY} className="btn btn-play daily-go"><Icon name="play" className="h-6 w-6" />{say("Jogar o desafio")}</a>
             : share ? share({ ...daily, done })
-              : <a href={DAILY_PATH} className="btn btn-play daily-go"><Icon name="share" className="h-6 w-6" />Ver e compartilhar</a>}
+              : <a href={DAILY_PATH} className="btn btn-play daily-go"><Icon name="share" className="h-6 w-6" />{say("Ver e compartilhar")}</a>}
         </div>
       </div>
 

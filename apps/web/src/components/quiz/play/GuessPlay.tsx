@@ -13,6 +13,7 @@ import Hidden from "./Hidden";
 import { questionsOf, type GameResult, type Question } from "./quiz-content";
 import { useComeBack, useSavedPlay } from "./use-saved-play";
 import "@/styles/games.css";
+import { say } from "@/lib/say";
 
 /** How long the open picture stays before the next one. The button skips it. */
 const SHOW_ANSWER_MS = 2200;
@@ -36,14 +37,14 @@ export function guessResult(guesses: Guess[]): GameResult {
   const points = guesses.reduce((sum, guess) => sum + guess.points, 0);
   const right = guesses.filter((guess) => guess.right).length;
   const part = points / (guesses.length * GUESS.most || 1);
-  const title = part >= 0.8 ? "Olho de águia" : part >= 0.55 ? "Bom de olho" : part >= 0.25 ? "Quase enxergou" : "Vista embaçada";
+  const title = part >= 0.8 ? say("Olho de águia") : part >= 0.55 ? say("Bom de olho") : part >= 0.25 ? say("Quase enxergou") : say("Vista embaçada");
   return {
     type: "game",
     value: `${right}/${guesses.length}`,
-    name: "Quiz concluído",
+    name: say("Quiz concluído"),
     title,
-    score: { value: String(points), label: `de ${guesses.length * GUESS.most} pontos` },
-    description: `Você acertou ${right} de ${guesses.length} imagens. Quanto mais cedo a resposta, mais ela vale.`,
+    score: { value: String(points), label: say("de {0} pontos", guesses.length * GUESS.most) },
+    description: say("Você acertou {0} de {1} imagens. Quanto mais cedo a resposta, mais ela vale.", right, guesses.length),
   };
 }
 
@@ -146,7 +147,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave, daily }: PlayP
         }}
       >
         <section aria-labelledby="imagens" className="lg:col-span-2">
-          <h2 id="imagens" className="title text-[clamp(2.4rem,7vw,3.4rem)]">As imagens</h2>
+          <h2 id="imagens" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{say("As imagens")}</h2>
           <ol className="guess-list">
             {pictures.map((item) => {
               const mine = guesses[item.id];
@@ -158,7 +159,7 @@ export default function GuessPlay({ quiz, currentUserId, onLeave, daily }: PlayP
                   <p className="title text-[1.7rem]">{right?.label}</p>
                   <p className="guess-how">
                     <Icon name={mine.right ? "check" : "close"} className="h-5 w-5 shrink-0" />
-                    {mine.right ? `${mine.points} pontos, em ${Math.max(1, Math.round(mine.seconds))} s` : `Você disse ${item.options.find(({ id }) => id === mine.picked)?.label}`}
+                    {mine.right ? say("{0} pontos, em {1} s", mine.points, Math.max(1, Math.round(mine.seconds))) : say("Você disse {0}", item.options.find(({ id }) => id === mine.picked)?.label)}
                   </p>
                 </li>
               );
@@ -189,17 +190,17 @@ export default function GuessPlay({ quiz, currentUserId, onLeave, daily }: PlayP
 
       <div className="guess-play">
         <div className="guess-picture">
-          <Hidden key={picture.id} id={picture.id} src={picture.imageUrl} effect={effect} shown={shown} alt={guess ? right?.label ?? "" : "Imagem escondida"} onLoad={() => setReady(true)} />
+          <Hidden key={picture.id} id={picture.id} src={picture.imageUrl} effect={effect} shown={shown} alt={guess ? right?.label ?? "" : say("Imagem escondida")} onLoad={() => setReady(true)} />
         </div>
 
         <div className="guess-side">
           <div className="guess-worth" data-spent={guess ? "" : undefined}>
-            <p><span className="title">{worth}</span> {guess ? "pontos" : "pontos agora"}</p>
+            <p><span className="title">{worth}</span> {guess ? say("pontos") : say("pontos agora")}</p>
             <span className="guess-clock" aria-hidden="true"><i style={{ "--left": 1 - Math.min(1, seconds / GUESS.seconds) } as CSSProperties} /></span>
           </div>
           <div>
-            <p className="font-bold text-[var(--tint-strong)]">Imagem {current + 1} de {pictures.length}</p>
-            <h2 key={picture.id} ref={titleRef} tabIndex={-1} className="title guess-ask">{picture.title || "O que é isto?"}</h2>
+            <p className="font-bold text-[var(--tint-strong)]">{say("Imagem")} {current + 1} {say("de")} {pictures.length}</p>
+            <h2 key={picture.id} ref={titleRef} tabIndex={-1} className="title guess-ask">{picture.title || say("O que é isto?")}</h2>
           </div>
           <div className="choices guess-choices">
             {picture.options.map((option, i) => (
@@ -218,10 +219,10 @@ export default function GuessPlay({ quiz, currentUserId, onLeave, daily }: PlayP
             ))}
           </div>
           <div className="guess-next">
-            <p role="status">{guess ? (guess.right ? "Acertou!" : `Era ${right?.label}.`) : shown >= 1 ? `Sem pressa: agora vale ${GUESS.least}.` : ""}</p>
+            <p role="status">{guess ? (guess.right ? say("Acertou!") : say("Era {0}.", right?.label)) : shown >= 1 ? say("Sem pressa: agora vale {0}.", GUESS.least) : ""}</p>
             {guess && (isLast
-              ? <button type="button" onClick={finish} className="btn btn-play h-14 px-8 text-xl">Ver resultado</button>
-              : <button type="button" onClick={next} className="btn btn-quiet duel-go h-14 px-8 text-xl" data-waits={waits ? "" : undefined} style={{ "--wait": `${SHOW_ANSWER_MS}ms` } as CSSProperties}>Próxima<Icon name="next" /></button>)}
+              ? <button type="button" onClick={finish} className="btn btn-play h-14 px-8 text-xl">{say("Ver resultado")}</button>
+              : <button type="button" onClick={next} className="btn btn-quiet duel-go h-14 px-8 text-xl" data-waits={waits ? "" : undefined} style={{ "--wait": `${SHOW_ANSWER_MS}ms` } as CSSProperties}>{say("Próxima")}<Icon name="next" /></button>)}
           </div>
         </div>
       </div>

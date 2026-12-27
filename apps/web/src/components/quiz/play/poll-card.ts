@@ -1,4 +1,5 @@
 import { hueOf } from "@/lib/quiz-look";
+import { number, say } from "@/lib/say";
 import { balanceText, loadForCanvas } from "@/lib/share-result";
 import { askOf, ranked, votersOf, type Voted } from "./poll";
 import type { QuizPayload } from "./quiz-content";
@@ -96,7 +97,7 @@ export function pollCard(quiz: QuizPayload, all: Voted[]) {
       canvas.textAlign = "right";
       canvas.font = TEXT(38);
       canvas.fillStyle = "#ffffff";
-      canvas.fillText(`${people.toLocaleString("pt-BR")} votaram`, right, height - 76);
+      canvas.fillText(say("{0} votaram", number(people)), right, height - 76);
       canvas.textAlign = "left";
     }
   };

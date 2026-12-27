@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/auth-fetch";
 import { publicCount } from "@/lib/public-count";
 import Icon from "@/components/ui/Icon";
+import { number, say, to } from "@/lib/say";
 
 interface LikeButtonProps {
   quizId: string;
@@ -46,7 +47,7 @@ export default function LikeButton({ quizId, initialLikes, initialLiked = false 
 
     if (res.unauthenticated) {
       const currentPath = window.location.pathname + window.location.search + window.location.hash;
-      window.location.href = `/login?redirect=${encodeURIComponent(currentPath)}`;
+      window.location.href = to(`/login?redirect=${encodeURIComponent(currentPath)}`);
       return;
     }
 
@@ -68,11 +69,11 @@ export default function LikeButton({ quizId, initialLikes, initialLiked = false 
       onClick={toggleLike}
       disabled={loading}
       aria-pressed={liked}
-      aria-label={liked ? "Remover curtida" : "Curtir"}
+      aria-label={liked ? say("Remover curtida") : say("Curtir")}
       className={`act ${liked ? "text-[var(--color-like)]" : ""}`}
     >
       <Icon name="heart" filled={liked} className={`h-6 w-6 ${liked ? "like-pop" : ""} ${loading ? "opacity-50" : ""}`} />
-      {count !== null ? count.toLocaleString("pt-BR") : liked ? "Curtido" : "Curtir"}
+      {count !== null ? number(count) : liked ? say("Curtido") : say("Curtir")}
     </button>
   );
 }

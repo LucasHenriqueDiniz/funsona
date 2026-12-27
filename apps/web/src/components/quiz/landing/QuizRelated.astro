@@ -1,6 +1,7 @@
 ---
 import QuizCard from "@/components/QuizCard.astro";
 import type { ListedQuiz } from "@/lib/quiz-card";
+import { say } from "@/lib/say";
 
 // Curated quizzes sharing a tag with this one, or the most played when there is no tag to share
 // (see docs/plans/quiz-page-redesign/slice-04).
@@ -14,7 +15,7 @@ const { quizzes, class: className = "" } = Astro.props;
 
 {quizzes.length > 0 && (
   <aside class={className}>
-    <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">Mais para jogar</h2>
+    <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">{say("Mais para jogar")}</h2>
     <div class="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
       {quizzes.map((quiz) => <QuizCard quiz={quiz} brief style="--shape:16/9.5;--title-share:9" />)}
     </div>

@@ -1,33 +1,41 @@
 ---
 import { BRAND_DISCLAIMER } from "@/lib/legal";
+import Icon from "@/components/ui/Icon";
+import { LANGUAGE_NAMES, type Language, say, to } from "@/lib/say";
+
+interface Props {
+  /** This page in the other language, or the home page when there is none. */
+  other: { language: Language; href: string };
+}
+const { other } = Astro.props;
 
 const footerLinks = {
   product: {
-    title: "Produto",
+    title: say("Produto"),
     links: [
-      { label: "Explorar", href: "/explore" },
+      { label: say("Explorar"), href: "/explore" },
       { label: "Premium", href: "/premium" },
-      { label: "Criar Quiz", href: "/quiz/new" },
-      { label: "Guias", href: "/guides" },
+      { label: say("Criar Quiz"), href: "/quiz/new" },
+      { label: say("Guias"), href: "/guides" },
     ],
   },
   categories: {
-    title: "Categorias",
+    title: say("Categorias"),
     links: [
-      { label: "Personalidade", href: "/explore/personality" },
-      { label: "Amor", href: "/explore/love" },
-      { label: "Games", href: "/explore/games" },
-      { label: "Filmes", href: "/explore/movies" },
+      { label: say("Personalidade"), href: "/explore/personality" },
+      { label: say("Amor"), href: "/explore/love" },
+      { label: say("Games"), href: "/explore/games" },
+      { label: say("Filmes"), href: "/explore/movies" },
     ],
   },
   support: {
-    title: "Suporte",
+    title: say("Suporte"),
     links: [
-      { label: "Sobre", href: "/about" },
-      { label: "Contato", href: "/contact" },
-      { label: "Termos de Uso", href: "/terms" },
-      { label: "Privacidade", href: "/privacy" },
-      { label: "Direitos autorais (DMCA)", href: "/rights" },
+      { label: say("Sobre"), href: "/about" },
+      { label: say("Contato"), href: "/contact" },
+      { label: say("Termos de Uso"), href: "/terms" },
+      { label: say("Privacidade"), href: "/privacy" },
+      { label: say("Direitos autorais (DMCA)"), href: "/rights" },
     ],
   },
 };
@@ -36,13 +44,14 @@ const footerLinks = {
 <footer class="mt-auto border-t border-[var(--line)]">
   <div class="mx-auto grid gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_2fr] lg:px-10">
     <div>
-      <a href="/" class="inline-flex items-center gap-3">
+      <a href={to("/")} class="inline-flex items-center gap-3">
         <img src="/android-chrome-192x192.png" alt="" width="44" height="44" class="h-11 w-11" loading="lazy" decoding="async" />
         <span class="text-2xl font-extrabold tracking-[-0.02em]">FunSona</span>
       </a>
       <p class="mt-4 max-w-xs text-[var(--color-text-secondary)]">
-        Site independente de quizzes de personalidade em português. Jogue e compartilhe.
+        {say("Site independente de quizzes de personalidade em português. Jogue e compartilhe.")}
       </p>
+      <a href={other.href} lang={other.language} hreflang={other.language} class="act -ml-3 mt-3"><Icon name="globe" />{LANGUAGE_NAMES[other.language]}</a>
     </div>
 
     <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -52,7 +61,7 @@ const footerLinks = {
           <ul class="mt-2">
             {section.links.map((link) => (
               <li>
-                <a href={link.href} class="flex min-h-11 items-center text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]">{link.label}</a>
+                <a href={to(link.href)} class="flex min-h-11 items-center text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]">{link.label}</a>
               </li>
             ))}
           </ul>
@@ -61,7 +70,7 @@ const footerLinks = {
     </div>
 
     <div class="text-sm leading-relaxed text-[var(--color-text-muted)] lg:col-span-2">
-      <p class="max-w-3xl">&copy; {new Date().getFullYear()} FunSona. Todos os direitos reservados. {BRAND_DISCLAIMER} Usaram algo seu? <a href="/rights" class="link">Peça a remoção</a>.</p>
+      <p class="max-w-3xl">&copy; {new Date().getFullYear()} {say("FunSona. Todos os direitos reservados.")} {say(BRAND_DISCLAIMER)} {say("Usaram algo seu?")} <a href={to("/rights")} class="link">{say("Peça a remoção")}</a>.</p>
     </div>
   </div>
 </footer>

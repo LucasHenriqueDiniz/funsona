@@ -121,4 +121,21 @@ clickable last, because the home shows the newest first. Record the write in `do
 
 A change in the text or in one picture is the same steps with `update` in the place of `insert`.
 
+## In English
+
+A quiz has one language. In English it is another quiz, with its own address and the pictures, the points and the emoji of the
+Portuguese one, and it is what the site under `/en` lists. Only what has words drawn on it, the cover, is drawn again.
+
+```bash
+node scripts/originals/versions.mjs text <slug> [...] > pt.txt     # the words, one line each
+node scripts/originals/versions.mjs make en.txt                    # the same lines in English: writes quizzes/<slug in English>.json
+```
+
+- Write it again, do not translate it: the joke an American would make, with their things (the DMV, the farmers market, the SAT). The same number
+  of lines in the same order, and `=== slug-in-english < slug-em-portugues`, with the words people search in the slug and at the start of the title.
+- The names of a work are the ones of its English edition. Check them on the web, and the emergency numbers of a serious quiz too.
+- Leave out what is only for Brazil: a joke about corno, BBB, football from here, the Portuguese language.
+- Three or four agents at once, one group of quizzes each, wrote 89 on 2026-12-27. Read the titles and the covers of all, and whole only a few.
+- Then the steps above, from `check`. `publish.mjs open` also tells the Portuguese page that it has a version. Open only after the deploy of the API.
+
 New photo: `node scripts/originals/stickers/photo.mjs` says how. Only CC0, and one `add` at a time.

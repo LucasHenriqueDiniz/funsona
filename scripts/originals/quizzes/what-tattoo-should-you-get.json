@@ -1,0 +1,679 @@
+{
+  "slug": "what-tattoo-should-you-get",
+  "language": "en",
+  "version_of": "qual-tatuagem-combina-com-voce",
+  "type": "PERSONALITY",
+  "title": "What tattoo should you get? Take this before you book",
+  "description": "Fine line, flower, pet, quote, snake, old school or none at all? Ten questions to find the tattoo that suits you.",
+  "tags": [
+    "Personality",
+    "Fun Facts",
+    "Style"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A tattoo is the one outfit you can't return. Even so, some people pick theirs in four minutes, from a laminated catalog, while hungry.\n\nThis test doesn't replace a good tattoo artist with sterilized gear, gloves and disposable needles. It's so you walk in with a better idea than “I dunno, an infinity sign.”",
+    "what_youll_learn": "Which style looks most like you, where on the body it usually works well and what to ask the artist first. There's also a “none” result, and it's way more common than people admit.",
+    "how_scoring_works": "Each answer gives 2 points to one design and 1 to a related one. The result is a hunch. Sleep on it for a few months before it goes on your skin. And only once you're 18, or with a parent's permission if your state allows it."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "How do you pick clothes in the morning?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤍",
+          "label": "White, black, gray, done",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌺",
+          "label": "Whatever matches my mood",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐕",
+          "label": "Whatever has the least pet hair",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "The band tee",
+          "outcomeWeights": {
+            "frase": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖤",
+          "label": "All black",
+          "outcomeWeights": {
+            "cobra": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "The funniest clean thing I own",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-987f0f5aa06d0bf6.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What have you never thrown away?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💍",
+          "label": "I toss almost everything",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌼",
+          "label": "A dried flower inside a book",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "My first dog's collar",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "Notes, letters, napkins with messages",
+          "outcomeWeights": {
+            "frase": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗝️",
+          "label": "The key to a house I don't live in anymore",
+          "outcomeWeights": {
+            "cobra": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎟️",
+          "label": "Concert stubs and bar cups",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "cobra": 1
+          }
+        }
+      ],
+      "image": "question-626370ce01956fdf.webp"
+    },
+    {
+      "id": "q3",
+      "title": "How long does a big decision take you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📐",
+          "label": "After a spreadsheet",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "When I feel it",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💘",
+          "label": "Instantly, if there's an animal involved",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "I write pros and cons and lose the paper",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⚡",
+          "label": "Right now",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐌",
+          "label": "Decide today, undecide Thursday",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "flor": 1
+          }
+        }
+      ],
+      "image": "question-8dd965a6ca9b832e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Pain from zero to ten: can you take it?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤏",
+          "label": "I can manage, if it's small",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌬️",
+          "label": "I breathe and think of something nice",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "For my pet, I can take it",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "I recite a poem during it",
+          "outcomeWeights": {
+            "frase": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😎",
+          "label": "What pain?",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍺",
+          "label": "I take it, complaining and laughing",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-0b6888a34be93f95.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What do people notice about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧼",
+          "label": "That I'm always put together",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌷",
+          "label": "How I smell, how I hug",
+          "outcomeWeights": {
+            "flor": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😊",
+          "label": "That I stop to talk to every dog",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "What I say",
+          "outcomeWeights": {
+            "frase": 2,
+            "cobra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😶",
+          "label": "That I'm a little scary",
+          "outcomeWeights": {
+            "cobra": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📣",
+          "label": "My laugh, they hear it across the street",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "flor": 1
+          }
+        }
+      ],
+      "image": "question-ddfb299722006cec.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A lazy Sunday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "I clean until the house feels empty",
+          "outcomeWeights": {
+            "fina": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪴",
+          "label": "Farmers market, plants, grandma",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦮",
+          "label": "The park with my dog, four hours",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "A book or a record, lying on the floor",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏍️",
+          "label": "Road trip",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍖",
+          "label": "A cookout that was supposed to end at three",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-237340e3edd54c94.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your mom saw your new tattoo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙈",
+          "label": "She didn't see it until Christmas",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥲",
+          "label": "She cried, it's her flower",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😍",
+          "label": "She said “it looks exactly like the dog”",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "She found a comma mistake",
+          "outcomeWeights": {
+            "frase": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💣",
+          "label": "She didn't talk to me for a week",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "She wanted a matching one",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-03fa43a9feba242f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Which of these regrets is already yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👗",
+          "label": "Buying something flashy and never using it",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💌",
+          "label": "Staying longer than I should have",
+          "outcomeWeights": {
+            "flor": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐾",
+          "label": "Not taking that puppy home",
+          "outcomeWeights": {
+            "pet": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "Not saying it",
+          "outcomeWeights": {
+            "frase": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "None. I'd do it all again",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💸",
+          "label": "Paying for the whole round",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "cobra": 1
+          }
+        }
+      ],
+      "image": "question-bd297b5d347b7402.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which animal is you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦢",
+          "label": "A swan, quiet on the water",
+          "outcomeWeights": {
+            "fina": 2,
+            "flor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "A big butterfly",
+          "outcomeWeights": {
+            "flor": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐶",
+          "label": "Mine. It has a name",
+          "outcomeWeights": {
+            "pet": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐦‍⬛",
+          "label": "A black bird on a wire",
+          "outcomeWeights": {
+            "frase": 2,
+            "cobra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐍",
+          "label": "A snake sunbathing",
+          "outcomeWeights": {
+            "cobra": 2,
+            "nenhuma": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐓",
+          "label": "A rooster. Never fights, just makes noise",
+          "outcomeWeights": {
+            "oldschool": 2,
+            "pet": 1
+          }
+        }
+      ],
+      "image": "question-029686b1d0f7ae7a.webp"
+    },
+    {
+      "id": "q10",
+      "title": "The shop has an opening tomorrow",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📏",
+          "label": "I'm in, design printed at actual size",
+          "outcomeWeights": {
+            "fina": 2,
+            "frase": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "I'm in, and I'm bringing the flower photo",
+          "outcomeWeights": {
+            "flor": 2,
+            "fina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "I'm in, with eight hundred photos of my pet",
+          "outcomeWeights": {
+            "pet": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔤",
+          "label": "I'm in, but first I proofread the text",
+          "outcomeWeights": {
+            "frase": 2,
+            "pet": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤘",
+          "label": "I'm already at the door",
+          "outcomeWeights": {
+            "cobra": 2,
+            "oldschool": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😰",
+          "label": "Tomorrow? Can't do tomorrow. Or after",
+          "outcomeWeights": {
+            "nenhuma": 2,
+            "fina": 1
+          }
+        }
+      ],
+      "image": "question-6d9ce0d274f6a1f4.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "fina",
+      "title": "Fine line, tiny, almost a secret",
+      "description": "A single line, on the wrist or behind the ear. Half your friends will take three months to notice, and you'll love all three.\n\nYou like a few things, well chosen. Your closet has four colors.\n\nBig question for the artist: how will this line look in ten years? Super thin lines tend to spread or fade, and a good pro shows you photos of healed work, not just same-day shots.",
+      "image": "outcome-2eef05debdb9faed.webp"
+    },
+    {
+      "key": "flor",
+      "title": "One big flower, the kind that climbs up your arm",
+      "description": "A rose, a peony, the flower from your grandma's house. You want movement and you want to say where you came from.\n\nYou're a feeler, a keeper of smells, a rememberer of dates. So your tattoo will have a story, even if you only tell it to people who ask the right way.\n\nShoulder, ribs and thigh give it room to grow. Bring a photo of the real flower, not of someone else's tattoo.",
+      "image": "outcome-fba1be2601266f5a.webp"
+    },
+    {
+      "key": "pet",
+      "title": "A portrait of your pet",
+      "description": "It could've been a person's name. But the one waiting at the door every day, whole body wagging, is your pet.\n\nYou love without rationing and you don't trust people who don't like dogs. This tattoo will make you cry in the shop, and that's fine, they're used to it.\n\nPick an artist who does animals all the time, and check the eyes in their other portraits. If the eyes look alive, book it.",
+      "image": "outcome-302539a1ddbebb5d.webp"
+    },
+    {
+      "key": "frase",
+      "title": "A quote. A short one, please",
+      "description": "You have a line. It's been on your notebook cover, in your bio and on your lock screen.\n\nWords are your thing: song lyrics, a verse, the way your dad used to write your name. Have them tattoo his actual handwriting, copied from a note. One of a kind.\n\nOne rule: three people proofread it first, and one of them teaches English. We've seen things.",
+      "image": "outcome-0f51cf0ced774131.webp"
+    },
+    {
+      "key": "cobra",
+      "title": "A snake wrapped around your arm",
+      "description": "You don't want a cute tattoo. You want one that makes the cashier look twice.\n\nSnakes shed their skin, and you've done it about three times too: new city, new job, new crowd. Bold black, shading, a design that follows the muscle.\n\nArm, calf and back handle it well. The elbow crease is going to hurt. You'll say you didn't feel a thing.",
+      "image": "outcome-805593cb046c3825.webp"
+    },
+    {
+      "key": "oldschool",
+      "title": "Old school: anchor, dagger, heart with a banner",
+      "description": "Thick lines, red, yellow, black. Sailor art, which still looks good when the skin gets old.\n\nYou laugh loud, tell the same story better every time and have no patience for delicate stuff. Collect a few, without much planning, and the whole set looks great.\n\nIn the banner on the heart, write “Mom.” It's been a cliché since 1940 and it's still right.",
+      "image": "outcome-3e1a98a489162655.webp"
+    },
+    {
+      "key": "nenhuma",
+      "title": "None. Yet",
+      "description": "You have a folder with 340 references and zero appointments. Since 2019.\n\nIt's not fear of needles, it's that you change your mind, you know it and you respect that. Someone who looks at a tattoo and immediately thinks about laser removal has learned something about themselves.\n\nBuy a skin marker and draw it on. If you spend a year drawing the same one, then call the shop.",
+      "image": "outcome-b84148e7549856ac.webp"
+    }
+  ],
+  "art": {
+    "cover": "grape snake | WHICH / TATTOO / IS YOURS? | 🌹 💀 ⚓ | TAKE THE TEST"
+  },
+  "cover": "cover-sdd2d0acb693765b1.webp"
+}

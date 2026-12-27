@@ -1,0 +1,643 @@
+{
+  "slug": "what-type-of-ex-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-ex-voce-e",
+  "type": "PERSONALITY",
+  "title": "What type of ex are you? Some vanish, some still like old pics",
+  "description": "You've been somebody's ex. Find out which: the one who drops off the map, the new bestie, the 3 a.m. texter or the one who kept the dog.",
+  "tags": [
+    "Funny",
+    "Relationships",
+    "Love"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody has an ex story and everybody tells it as the one who got hurt. But the math doesn't work, because somewhere there's a person telling the same story and the ex is you.\n\nWe rounded up the six types that show up most. If you want to confirm your result, there's someone who knows the right answer. But don't send them the link. Or do, if you're type four.",
+    "what_youll_learn": "Which of six exes you are, from the one who evaporates to the one who's dating again the next week. Each result comes with what your ex probably says about you, and advice you didn't ask for.",
+    "how_scoring_works": "Each answer gives 2 points to one type and 1 to a similar one. If it feels like a tie, that's normal: some people are a different ex in every relationship."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "It's over. What do you do the first night?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚫",
+          "label": "Block everything and go to sleep",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🖼️",
+          "label": "Scroll our pics from the very beginning",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "Call to make sure they got home okay",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📦",
+          "label": "Put my stuff in a box",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕺",
+          "label": "Go out with friends and come back with a new number",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-b5aa455939821da9.webp"
+    },
+    {
+      "id": "q2",
+      "title": "They posted a pic with someone. And?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "What pic? I don't follow them",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "I saw it before it hit their feed",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I know them, I introduced them",
+          "outcomeWeights": {
+            "amigo": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Sent \"you look happy huh\" and deleted it",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😎",
+          "label": "All good, I'm seeing someone too",
+          "outcomeWeights": {
+            "proximo": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-e41af0c5a59b3f4a.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Do you still have any of their stuff?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Tossed it that same week",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "A sweatshirt. I wear it",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "All of it, we see each other all the time",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I have a list of what they still have of mine",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-604e99de85742bc8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your song came on at the grocery store",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍅",
+          "label": "Kept picking out tomatoes",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "Recorded it and sent it to them",
+          "outcomeWeights": {
+            "oi": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍪",
+          "label": "Stopped in the cookie aisle and stayed there",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎵",
+          "label": "What song? I've got one with everybody",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-81f7b44bb5e9709f.webp"
+    },
+    {
+      "id": "q5",
+      "title": "How was your last conversation?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "There wasn't one",
+          "outcomeWeights": {
+            "some": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Four hours, ending in a hug",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "About who gets the air fryer",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "We've had about six last conversations",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Quick, I had somewhere to be",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-11f2c56228657a97.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do your exes say about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "\"Never saw them again\"",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "\"They watch all my stories\"",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "\"I really like them, it just wasn't working\"",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "\"Got over it fast, huh\"",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "\"Venmo requested me for half a pizza\"",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "curte": 1
+          }
+        }
+      ],
+      "image": "question-7d45e84a4a37df5e.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your ex's birthday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "Didn't even remember",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "Remembered a week early and acted like I didn't",
+          "outcomeWeights": {
+            "curte": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Went to the party and brought the cake",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎙️",
+          "label": "Happy birthday at midnight sharp, voice memo",
+          "outcomeWeights": {
+            "oi": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "Used the chance to ask about my drill",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-161ec51ab85586ae.webp"
+    },
+    {
+      "id": "q8",
+      "title": "How long until the next relationship?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥷",
+          "label": "No clue, I disappeared from that one too",
+          "outcomeWeights": {
+            "some": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "A few years. I'm good like this. I am",
+          "outcomeWeights": {
+            "curte": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "When someone cool shows up",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏁",
+          "label": "I was already in it",
+          "outcomeWeights": {
+            "proximo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥺",
+          "label": "Depends. You think they're coming back?",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        }
+      ],
+      "image": "question-2565df6915a588c6.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You ran into your ex in line at the bank",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "I switched banks",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕵️",
+          "label": "Watched from afar and told six people",
+          "outcomeWeights": {
+            "curte": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☕",
+          "label": "We went and got coffee",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Said hi and introduced the person I was with",
+          "outcomeWeights": {
+            "proximo": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Used the wait to sort out the electric bill",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-5de62563293a4105.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Be honest: how do you feel seeing their name?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪨",
+          "label": "Nothing. I swear",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "A thing in my stomach",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤗",
+          "label": "Warmth",
+          "outcomeWeights": {
+            "amigo": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "An urge to type \"hey\"",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😡",
+          "label": "Blender rage",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-7681f27c0121d3d5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "some",
+      "title": "The ex who evaporates",
+      "description": "One day you were there, the next you weren't. Not even the profile.\n\nNo fight, no crying in front of anyone, no voice memos. You grabbed your toothbrush and vanished with an efficiency the IRS would love to have. Your ex still doesn't know if you moved to another city or another planet.\n\nIt works, but sometimes they're left not knowing what happened, and a three-line text would've done it. Next time.",
+      "image": "outcome-b292cb6fea397e05.webp"
+    },
+    {
+      "key": "curte",
+      "title": "The ex who liked a 2019 pic",
+      "description": "Your finger slipped, huh? On a Cancun photo from six years ago. At two in the morning.\n\nYou swear you're over it and you give your own search history a pass. You don't text, don't call, don't show up. But you watch the story in thirty seconds and you know they got a new couch.\n\nMute the profile for a month. You don't have to unfollow, we know you won't. Just mute.",
+      "image": "outcome-b3efe893f373cd13.webp"
+    },
+    {
+      "key": "amigo",
+      "title": "The ex who turns into a friend",
+      "description": "You broke up on a Saturday and on Sunday you went to help move the dresser.\n\nYour ex's mom invites you to lunch, you've met the new partner and thought they were cool, even recommended a dentist. It's honestly beautiful. It also leaves everybody a little confused, mostly the new partner.\n\nJust check now and then whether it's friendship or a polite way of not leaving.",
+      "image": "outcome-6f69543f4c741d2d.webp"
+    },
+    {
+      "key": "oi",
+      "title": "The \"hey stranger\" ex",
+      "description": "Three in the morning. Someone's phone lights up. It's you.\n\n\"Hey stranger.\" \"Had a dream about you.\" \"Our song just came on.\" It didn't come on, you put it on. The thing is, you're adorable at three a.m., and at nine, when they reply, you're already in class or at work and mortified.\n\nCharge your phone in another room. The missing them goes away around breakfast, try it.",
+      "image": "outcome-47423982d577f7cc.webp"
+    },
+    {
+      "key": "proximo",
+      "title": "The ex who's already taken",
+      "description": "The couch was still warm.\n\nYou broke up on Thursday and by the next weekend there was a couple pic captioned \"everything in its own time.\" You don't do it to be mean: you can't stand a quiet house and you truly like each person, every single time. Your ex just found out from the photo.\n\nTry getting through one whole Sunday with nobody. One. Bring a book if it helps.",
+      "image": "outcome-b8f7832facb05fab.webp"
+    },
+    {
+      "key": "cachorro",
+      "title": "The ex who kept the dog",
+      "description": "The love ended and the negotiations began.\n\nYou have a list. The air fryer's yours, the streaming password's yours, half the blender is up for debate. The dog is on shared custody, with a spreadsheet. Your ex describes you as a fair person and sounds a little scared saying it.\n\nLet the blender go. You'll feel so much better, and it already smelled like old smoothie.",
+      "image": "outcome-345899e04c5b4fc9.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "purple",
+      "subject": [
+        {
+          "photo": "opossum",
+          "at": [
+            640,
+            225
+          ],
+          "wide": 440,
+          "share": [
+            850,
+            270,
+            400
+          ]
+        }
+      ],
+      "pocket": 640,
+      "pocketColour": "#4d0b8f",
+      "stickers": [
+        [
+          "say",
+          1060,
+          210,
+          330,
+          6,
+          "hey stranger"
+        ],
+        [
+          "broken",
+          190,
+          270,
+          210,
+          -12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHAT TYPE",
+            130,
+            170,
+            "#fff",
+            280
+          ],
+          [
+            "OF EX",
+            290,
+            215,
+            "#ffe11a",
+            260
+          ],
+          [
+            "ARE YOU?",
+            440,
+            170,
+            "#fff",
+            290
+          ]
+        ],
+        "pocket": 560,
+        "goAt": [
+          290,
+          566
+        ],
+        "stickers": [
+          [
+            "say",
+            1075,
+            110,
+            230,
+            6,
+            "hey stranger"
+          ]
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q9": "yellow 🏦 👀 \"NOW SERVING 47\""
+  },
+  "cover": "cover-s6096272353de3c7d.webp"
+}

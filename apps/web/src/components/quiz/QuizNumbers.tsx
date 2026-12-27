@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { medalPicture } from "@/lib/picture";
+import { number, say } from "@/lib/say";
 
 export interface QuizNumbersData {
   /** Started, and got to the result. */
@@ -11,7 +12,7 @@ export interface QuizNumbersData {
 }
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
-const people = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "pessoa" : "pessoas"}`;
+const people = (n: number) => (n === 1 ? say("1 pessoa") : say("{0} pessoas", number(n)));
 
 /** What happened with a quiz: how many played, what they got, and where they gave up. */
 export default function QuizNumbers({ data: { started, finished, outcomes, questions }, level = 2, className = "" }: { data: QuizNumbersData; level?: 2 | 3; className?: string }) {
@@ -24,13 +25,13 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
   return (
     <div className={`numbers ${className}`}>
       <dl className="numbers-top">
-        <div><dt>Começaram</dt><dd className="title">{started.toLocaleString("pt-BR")}</dd></div>
-        <div><dt>Foram até o fim</dt><dd className="title">{percent(finished, started)}%</dd></div>
+        <div><dt>{say("Começaram")}</dt><dd className="title">{number(started)}</dd></div>
+        <div><dt>{say("Foram até o fim")}</dt><dd className="title">{percent(finished, started)}%</dd></div>
       </dl>
 
       {/* A poll and a tier list have no result to come out. */}
       {ranked.length > 0 && <section>
-        <Heading className="title text-[1.9rem]">O resultado que mais sai</Heading>
+        <Heading className="title text-[1.9rem]">{say("O resultado que mais sai")}</Heading>
         <ol className="mt-3 grid gap-2.5">
           {ranked.map((outcome) => (
             <li key={outcome.title} className="numbers-row" title={people(outcome.count)}>
@@ -45,17 +46,17 @@ export default function QuizNumbers({ data: { started, finished, outcomes, quest
       </section>}
 
       <section>
-        <Heading className="title text-[1.9rem]">Onde as pessoas param</Heading>
+        <Heading className="title text-[1.9rem]">{say("Onde as pessoas param")}</Heading>
         <ol className="numbers-steps mt-4" style={{ "--n": questions.length } as CSSProperties}>
           {questions.map((question, i) => (
-            <li key={question.text} data-worst={i === worst && left[i] > 0 ? "" : undefined} title={`${question.text}: ${people(question.reached)} chegaram aqui, ${people(left[i])} pararam`}>
+            <li key={question.text} data-worst={i === worst && left[i] > 0 ? "" : undefined} title={say("{0}: {1} chegaram aqui, {2} pararam", question.text, people(question.reached), people(left[i]))}>
               <span className="numbers-column"><span className="numbers-left">{left[i]}</span><i style={{ "--share": (left[i] / (left[worst] || 1)) * 0.78 } as CSSProperties} /></span>
               <span>{i + 1}</span>
-              <span className="sr-only">{question.text}: {people(left[i])} pararam aqui</span>
+              <span className="sr-only">{question.text}: {people(left[i])} {say("pararam aqui")}</span>
             </li>
           ))}
         </ol>
-        {left[worst] > 0 && <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">A pergunta {worst + 1} é a que mais perde gente: <q>{questions[worst].text}</q></p>}
+        {left[worst] > 0 && <p className="mt-3 leading-snug text-[var(--color-text-secondary)]">{say("A pergunta")} {worst + 1} {say("é a que mais perde gente:")} <q>{questions[worst].text}</q></p>}
       </section>
     </div>
   );

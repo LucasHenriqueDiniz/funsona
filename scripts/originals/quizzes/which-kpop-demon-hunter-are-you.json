@@ -1,0 +1,683 @@
+{
+  "slug": "which-kpop-demon-hunter-are-you",
+  "language": "en",
+  "version_of": "qual-guerreira-do-k-pop-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which KPop Demon Hunter are you? Rumi, Mira, Zoey or someone else",
+  "description": "Ten questions to find out if you're Rumi, Mira, Zoey, Jinu, Bobby or the fan crying in the front row. Movie spoilers.",
+  "tags": [
+    "Movies",
+    "Music",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "If you watched \"KPop Demon Hunters\" once, you ended up watching it four times, because there's a kid at home or because you're the kid. We already know how to sing \"Golden\" and miss the same note everybody misses.\n\nThe test doesn't ask your favorite hair color. It asks what you do before something important, what you hide and how many ramen cups you can put away. Spoilers, so go see the movie first if you haven't.",
+    "what_youll_learn": "Which of six you are: Rumi, Mira, Zoey, Jinu, Bobby or the front-row fan. The results talk about what the character does in the movie and what you've got in common, including the bad part.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another. If you're stuck between Mira and Zoey, send it to a friend to take too, because the trio needs all three."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Ten minutes till something huge. Where are you?",
+      "gif": "J8DQdZISLZU0m6FT2u",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧠",
+          "label": "Running through it all in my head, by myself",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "Eating",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤸",
+          "label": "Stretching and pretending I'm not nervous",
+          "outcomeWeights": {
+            "mira": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "Making sure everyone drank some water",
+          "outcomeWeights": {
+            "bobby": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "At the door already, since this morning",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The instant ramen is here. How many?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "One, and I'll share",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥚",
+          "label": "Three. With egg",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "Nobody touches mine",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Already ate it, at 2 a.m., over the sink",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Just one, because I sing tomorrow",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-d812f0ce0071844f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "You have a secret. What do you do with it?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧥",
+          "label": "Long sleeves in summer",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏰",
+          "label": "Can't take it, I tell within two days",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💢",
+          "label": "I blurt it out, at the worst possible moment",
+          "outcomeWeights": {
+            "mira": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "I've kept it so long it has birthdays",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗝️",
+          "label": "I'm keeping mine and six other people's",
+          "outcomeWeights": {
+            "bobby": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-dbae6d82c5589d5d.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Someone really cute bumped into you on the street",
+      "gif": "hxXBW8MX4AaT7SmDFU",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍿",
+          "label": "My eyes turned into popcorn",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "I kept walking. And peeked in a store window",
+          "outcomeWeights": {
+            "mira": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "I'm the cute one",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I asked if they have a manager",
+          "outcomeWeights": {
+            "bobby": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "I got suspicious, and for good reason",
+          "outcomeWeights": {
+            "rumi": 2,
+            "mira": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Which part of the song is yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎵",
+          "label": "The high note nobody else can hit",
+          "outcomeWeights": {
+            "rumi": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "The rap in the middle",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "The dance",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎻",
+          "label": "The harmony, the kind of sad one",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "The chorus, at the top of my lungs",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-d4b7cdce761b772d.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Your two best friends had a fight",
+      "gif": "OZLTVK1w7e0Pku0c6F",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤡",
+          "label": "I joke around until somebody laughs",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "I pick a side, say it and regret it",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😔",
+          "label": "It's probably my fault",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "I set up dinner and don't tell either the other's going",
+          "outcomeWeights": {
+            "bobby": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👂",
+          "label": "I hear about it, but from a distance",
+          "outcomeWeights": {
+            "jinu": 2,
+            "rumi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Sunday off. Really off.",
+      "gif": "6h2ERqckdAnZGRxiL8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "Couch, blanket, nine hours straight",
+          "outcomeWeights": {
+            "zoey": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "I can't sit still, I made up a rehearsal",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "I sleep until the sun's gone",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I plan everybody else's week",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📺",
+          "label": "I watch old concerts and cry at the same parts",
+          "outcomeWeights": {
+            "fa": 2,
+            "zoey": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "People were trashing you online",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👁️",
+          "label": "I read all of it. Like four times",
+          "outcomeWeights": {
+            "rumi": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⌨️",
+          "label": "I replied",
+          "outcomeWeights": {
+            "mira": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Don't care, I've been called worse",
+          "outcomeWeights": {
+            "jinu": 2,
+            "mira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "I screenshotted it and sent it to legal",
+          "outcomeWeights": {
+            "bobby": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐯",
+          "label": "They came for someone I love? Now I'm a beast",
+          "outcomeWeights": {
+            "fa": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-3cf9292531bf4530.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which present would you love?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐢",
+          "label": "A turtle",
+          "outcomeWeights": {
+            "zoey": 2,
+            "fa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😌",
+          "label": "A whole day of nobody asking me for anything",
+          "outcomeWeights": {
+            "rumi": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐯",
+          "label": "A big, blue, kind of goofy pet",
+          "outcomeWeights": {
+            "jinu": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧥",
+          "label": "A jacket",
+          "outcomeWeights": {
+            "mira": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎟️",
+          "label": "Tickets. Anywhere will do",
+          "outcomeWeights": {
+            "fa": 2,
+            "bobby": 1
+          }
+        }
+      ],
+      "image": "question-a364bcf251201700.webp"
+    },
+    {
+      "id": "q10",
+      "title": "The show's over. What do you want to hear?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💜",
+          "label": "\"I know who you are, and it's okay\"",
+          "outcomeWeights": {
+            "rumi": 2,
+            "jinu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✍️",
+          "label": "\"Your lyrics were amazing\"",
+          "outcomeWeights": {
+            "zoey": 2,
+            "rumi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👨‍👩‍👧",
+          "label": "\"You're part of the family\"",
+          "outcomeWeights": {
+            "mira": 2,
+            "zoey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "\"You can rest now\"",
+          "outcomeWeights": {
+            "jinu": 2,
+            "bobby": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔁",
+          "label": "\"One more song!\"",
+          "outcomeWeights": {
+            "fa": 2,
+            "mira": 1
+          }
+        }
+      ],
+      "image": "question-4c0d392aa4424d96.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rumi",
+      "title": "You're Rumi",
+      "description": "Leader, lead vocals, everything under control. On the outside.\n\nRumi spends almost the whole movie hiding the patterns on her skin even from the two people who love her most, because she was taught that flaws get covered up. You've got your own version: you say you're great, work twice as hard and only fall apart in the bathroom.\n\nThe best part of the story is when she stops hiding and sings anyway. Tell someone this week. One person is enough.",
+      "gif": "rQgZCb79a7WARf69Pp"
+    },
+    {
+      "key": "mira",
+      "title": "You're Mira",
+      "description": "Mira says what she thinks, and she thinks a little too fast.\n\nShe grew up as the black sheep of a proper family, became the group's dancer and looks like she doesn't care. She cares a lot. When she finds out Rumi lied, it hurts her more than anyone, because those two are the family she chose.\n\nThat's you, prickly on the outside. People who know you know the thorns are only at the start, and people who don't are scared to ask you for a pen.",
+      "gif": "viD3UbX1WmHa1GVypk"
+    },
+    {
+      "key": "zoey",
+      "title": "You're Zoey",
+      "description": "The energy of three sodas, with a notebook full of lyrics.\n\nZoey is the youngest, does the rap and writes the songs. She wants everybody to be okay and sometimes folds herself in half to fit, at other people's places and in other people's opinions. She also loves turtles, which has nothing to do with anything.\n\nYou light up any room. Just check that somebody's lighting you up too, because nobody asks about that.",
+      "gif": "aEcwIBbDy3lTqxf65u"
+    },
+    {
+      "key": "jinu",
+      "title": "You're Jinu",
+      "description": "Handsome, a singer and carrying four hundred years of guilt.\n\nJinu made a terrible deal to get out of poverty and left his family behind. He put the Saja Boys together, got the whole world singing \"Soda Pop\" and, deep down, just wanted the voice in his head to shut up. In the end he chooses right, and everybody cried, don't even try to deny it.\n\nYou've got an old regret that still bosses you around. It's not everything you are, okay? There's even a blue tiger who likes you.",
+      "gif": "S6ftIGnfyHZkxq8S9l"
+    },
+    {
+      "key": "bobby",
+      "title": "You're Bobby",
+      "description": "Lanyard on your chest and a tear in your eye.\n\nBobby is the girls' manager, has no clue about any demons and still holds it all together: schedule, food, fans, crisis. He celebrates their wins harder than his own.\n\nThat's you in your group. You get there early, bring the charger, take the picture and so you're never in one. Ask somebody to take one of you. And take a vacation, they deserve one too.",
+      "gif": "22NYvLbcSr9eHW92Rh"
+    },
+    {
+      "key": "fa",
+      "title": "You're the front-row fan",
+      "description": "You didn't even need powers. The matching shirt was enough.\n\nIn the movie the three of them do the singing, but the shield gets its strength from the people in the crowd. You scream, cry, make a sign, buy the light stick and talk three friends into coming. Without people like that there's no show, no team, not even a birthday party.\n\nDrink some water. And rest your throat till Friday.",
+      "gif": "aMgcifEE1ZDlS3wJWd"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Netflix or Sony. The GIFs from the movie come from the official Netflix channel on GIPHY and play straight from there.",
+    "works": [
+      {
+        "title": "KPop Demon Hunters GIFs",
+        "author": "Netflix, on GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#6a12d6+#ff2fa8",
+      "subject": [
+        {
+          "photo": "tiger",
+          "at": [
+            640,
+            220
+          ],
+          "wide": 430,
+          "share": [
+            850,
+            270,
+            370
+          ],
+          "tone": "hue-rotate(188deg) saturate(1.7)"
+        }
+      ],
+      "pocket": 600,
+      "pocketColour": "#3b0a8f",
+      "stickers": [
+        [
+          "note",
+          1010,
+          420,
+          230,
+          10
+        ],
+        [
+          "note",
+          200,
+          230,
+          210,
+          -12
+        ],
+        [
+          "spark",
+          1130,
+          160,
+          130,
+          0,
+          "#ffe11a"
+        ],
+        [
+          "star",
+          260,
+          470,
+          110,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHICH",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "DEMON HUNTER",
+            265,
+            200,
+            "#ffe11a"
+          ],
+          [
+            "ARE YOU?",
+            420,
+            190
+          ]
+        ],
+        "pocket": 540,
+        "stickers": [
+          [
+            "note",
+            1110,
+            130,
+            150,
+            10
+          ]
+        ],
+        "goAt": [
+          300,
+          560
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "scene": "J8DQdZISLZU0m6FT2u"
+  },
+  "cover": "cover-sd4ecd13abc22079f.webp"
+}

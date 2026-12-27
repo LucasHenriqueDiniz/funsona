@@ -2,25 +2,22 @@ import type { APIRoute } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 import { exploreCategories, getExploreCategoryUrl, isCategoryIndexable } from "@/lib/explore-categories";
+import { LANGUAGES, pathIn, type Language } from "@/lib/say";
 
 type QuizSitemapEntry = {
   slug: string;
   updated_at?: string;
 };
 
+type SitemapEntry = { path: string; changefreq: string; priority: number; lastmod?: string };
 
-export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = site?.toString().replace(/\/$/, "") || "https://funsona.com";
-  const defaultLocale = "pt";
-
-  // Only default-locale URLs are listed. Astro's `i18n` config does not by
-  // itself generate /en/* or /es/* routes, and no such pages exist under
-  // src/pages — every locale-prefixed URL returns 404 (verified against
-  // production). This sitemap used to emit all three locales for every path,
-  // so roughly two thirds of the URLs submitted to Google were dead links.
-  const quizzes = await fetchAllPublishedQuizzes<QuizSitemapEntry & { tags?: string[]; type?: string; title?: string; description?: string }>();
-  const guides = await getCollection("guides");
-  const basePaths = [
+/** What the site has in one language. */
+async function entriesOf(language: Language): Promise<SitemapEntry[]> {
+  const quizzes = await fetchAllPublishedQuizzes<QuizSitemapEntry & { tags?: string[]; type?: string; title?: string; description?: string }>("", language);
+  // With no quiz in it, the site in another language is only a frame.
+  if (language !== "pt" && !quizzes.length) return [];
+  const guides = await getCollection("guides", ({ data }: CollectionEntry<"guides">) => data.locale === language);
+  const pages: SitemapEntry[] = [
     { path: "/", changefreq: "daily", priority: 1.0 },
     { path: "/explore", changefreq: "daily", priority: 0.9 },
     // A category with too few quizzes is closed to Google, or answers 404 when it has none, so it is not listed either.
@@ -36,50 +33,37 @@ export const GET: APIRoute = async ({ site }) => {
     { path: "/contact", changefreq: "monthly", priority: 0.3 },
     { path: "/privacy", changefreq: "yearly", priority: 0.2 },
     { path: "/terms", changefreq: "yearly", priority: 0.2 },
-  ] as const;
-
-  const staticUrls = basePaths.map((entry) => ({
-    loc: `${baseUrl}${entry.path}`,
-    changefreq: entry.changefreq,
-    priority: entry.priority,
-  }));
-
-  // Quizzes are authored in a single language and never translated, so each one
-  // has exactly one URL. The locale-prefixed variants used to be listed here as
-  // well, which put ~1,500 duplicate Portuguese pages in the sitemap; they now
-  // 301 to the canonical URL (see src/middleware.ts).
-  const quizUrls = (quizzes || []).map((quiz) => ({
-    loc: `${baseUrl}/quiz/${quiz.slug}`,
-    changefreq: "weekly",
-    priority: 0.8,
-    lastmod: quiz.updated_at?.split("T")[0],
-  }));
-
-  // Guide entries carry their locale in the collection id (`<locale>/<slug>`),
-  // but /guides/[slug].astro only ever resolves the default locale, so only the
-  // pt guides are actually reachable. The en/es ones were being submitted as
-  // /en/guides/... and /es/guides/..., which 404. List just the reachable ones.
-  const guideUrls = guides
-    .filter((guide: CollectionEntry<"guides">) => guide.id.split("/")[0] === defaultLocale)
-    .map((guide: CollectionEntry<"guides">) => ({
-      loc: `${baseUrl}/guides/${guide.id.split("/")[1]}`,
+    // A quiz has one language and one address, whatever the language of the page around it.
+    ...quizzes.map((quiz) => ({
+      path: `/quiz/${quiz.slug}`,
+      changefreq: "weekly",
+      priority: 0.8,
+      lastmod: quiz.updated_at?.split("T")[0],
+    })),
+    // The id of a guide is <locale>/<slug>.
+    ...guides.map((guide: CollectionEntry<"guides">) => ({
+      path: `/guides/${guide.id.split("/")[1]}`,
       changefreq: "monthly",
       priority: 0.6,
       lastmod: (guide.data.updatedDate || guide.data.publishedDate).toISOString().split("T")[0],
-    }));
+    })),
+  ];
+  return pages.map((page) => ({ ...page, path: pathIn(language, page.path) }));
+}
 
-  const uniqueUrls = new Map<string, { loc: string; changefreq: string; priority: number; lastmod?: string }>();
-  for (const entry of [...staticUrls, ...quizUrls, ...guideUrls]) {
-    uniqueUrls.set(entry.loc, entry);
-  }
-  const urls = Array.from(uniqueUrls.values());
+export const GET: APIRoute = async ({ site }) => {
+  const baseUrl = site?.toString().replace(/\/$/, "") || "https://funsona.com";
+  const entries = (await Promise.all(LANGUAGES.map(entriesOf))).flat();
+
+  // A repeated <loc> invalidates the sitemap.
+  const urls = [...new Map(entries.map((entry) => [entry.path, entry])).values()];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
     (url) => `  <url>
-    <loc>${url.loc}</loc>
+    <loc>${baseUrl}${url.path}</loc>
     ${url.lastmod ? `<lastmod>${url.lastmod}</lastmod>` : ""}
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority.toFixed(1)}</priority>

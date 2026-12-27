@@ -1,0 +1,673 @@
+{
+  "slug": "what-type-of-student-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-aluno-voce-e",
+  "type": "PERSONALITY",
+  "title": "What type of student are you? From the back row to the front",
+  "description": "Front row, back row, the sleeper, the one asking if it's on the test… Ten questions to remember what kind of student you are or were.",
+  "tags": [
+    "Funny",
+    "Personality",
+    "School"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "You could be thirty years out of school. Put twenty people in a room with a whiteboard up front and within five minutes each one is back at their old desk.\n\nIf you're still in school, answer while looking at your seat. If you're done, remember what the hallway smelled like and go.",
+    "what_youll_learn": "Which of the six students you are, what the teachers said about you in the lounge and what that habit turned into after school ended. The back row will be surprised.",
+    "how_scoring_works": "Each answer adds 2 points to one type and 1 to the desk neighbor. Plenty of people start the year in the front row and end it in the back. We go with the average."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The bell rang. Where do you sit?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥇",
+          "label": "Front and center",
+          "outcomeWeights": {
+            "frente": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "Against the back wall",
+          "outcomeWeights": {
+            "fundao": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Where the sun doesn't hit my face",
+          "outcomeWeights": {
+            "dorme": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "By the door, I step out a lot for business",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Behind somebody tall",
+          "outcomeWeights": {
+            "prova": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖍️",
+          "label": "By the window",
+          "outcomeWeights": {
+            "artista": 2,
+            "dorme": 1
+          }
+        }
+      ],
+      "image": "question-b8064a82017692e9.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The teacher is picking someone to read aloud",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Me! Me!",
+          "outcomeWeights": {
+            "frente": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "I read, but in a sports announcer voice",
+          "outcomeWeights": {
+            "fundao": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫥",
+          "label": "I hold very, very still",
+          "outcomeWeights": {
+            "dorme": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👉",
+          "label": "I point out who hasn't read yet",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "I count paragraphs to find mine",
+          "outcomeWeights": {
+            "prova": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✏️",
+          "label": "Didn't hear it, I was shading a wing",
+          "outcomeWeights": {
+            "artista": 2,
+            "dorme": 1
+          }
+        }
+      ],
+      "image": "question-21c56dc7d46e73c4.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Group project",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✍️",
+          "label": "Did it all and put everyone's name on it",
+          "outcomeWeights": {
+            "frente": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤡",
+          "label": "I present. My favorite part",
+          "outcomeWeights": {
+            "fundao": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛌",
+          "label": "Just tell me what to memorize",
+          "outcomeWeights": {
+            "dorme": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "I split up the tasks on day one",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧾",
+          "label": "How much is it worth?",
+          "outcomeWeights": {
+            "prova": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "The cover is mine",
+          "outcomeWeights": {
+            "artista": 2,
+            "frente": 1
+          }
+        }
+      ],
+      "image": "question-c7a39ad56a0f908e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Sunday night, test on Monday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Reviewing for the third time",
+          "outcomeWeights": {
+            "frente": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎮",
+          "label": "What test?",
+          "outcomeWeights": {
+            "fundao": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "I put the book under my pillow",
+          "outcomeWeights": {
+            "dorme": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "I already sent my notes to the group",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "I only study what they said twice",
+          "outcomeWeights": {
+            "prova": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖌️",
+          "label": "I made a beautiful mind map. Just the title",
+          "outcomeWeights": {
+            "artista": 2,
+            "frente": 1
+          }
+        }
+      ],
+      "image": "question-e3de511fbac921c1.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What did the teacher write on your report card?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "“Excellent, but needs to relax”",
+          "outcomeWeights": {
+            "frente": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "“Talks too much”",
+          "outcomeWeights": {
+            "fundao": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💤",
+          "label": "“Seems tired”",
+          "outcomeWeights": {
+            "dorme": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "“Natural leader”",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📉",
+          "label": "“Does the minimum, and does it well”",
+          "outcomeWeights": {
+            "prova": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💭",
+          "label": "“Head in the clouds”",
+          "outcomeWeights": {
+            "artista": 2,
+            "dorme": 1
+          }
+        }
+      ],
+      "image": "question-b1b099e9767b0146.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Recess",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "Asking the teacher follow-up questions",
+          "outcomeWeights": {
+            "frente": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "I'm the reason for the new rule",
+          "outcomeWeights": {
+            "fundao": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "Fifteen minutes of quality sleep",
+          "outcomeWeights": {
+            "dorme": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "Selling raffle tickets for graduation",
+          "outcomeWeights": {
+            "representante": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍟",
+          "label": "Trading snacks at a profit",
+          "outcomeWeights": {
+            "prova": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎧",
+          "label": "In a corner, earbuds and a sketchbook",
+          "outcomeWeights": {
+            "artista": 2,
+            "dorme": 1
+          }
+        }
+      ],
+      "image": "question-f0fefa2c1ba45fc8.webp"
+    },
+    {
+      "id": "q7",
+      "title": "You forgot your homework",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😭",
+          "label": "Never happened. Once. I cried",
+          "outcomeWeights": {
+            "frente": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐶",
+          "label": "“My dog ate it.” I don't have a dog",
+          "outcomeWeights": {
+            "fundao": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "Didn't know there was any",
+          "outcomeWeights": {
+            "dorme": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏳",
+          "label": "I get the whole class one more day",
+          "outcomeWeights": {
+            "representante": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏎️",
+          "label": "I do it in the period before, in six minutes",
+          "outcomeWeights": {
+            "prova": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "I turn in a drawing and hope",
+          "outcomeWeights": {
+            "artista": 2,
+            "fundao": 1
+          }
+        }
+      ],
+      "image": "question-6c5aa3b92221415e.webp"
+    },
+    {
+      "id": "q8",
+      "title": "School field trip",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I read about the museum beforehand",
+          "outcomeWeights": {
+            "frente": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "Back of the bus, singing",
+          "outcomeWeights": {
+            "fundao": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "Slept there, back and a bit at the museum",
+          "outcomeWeights": {
+            "dorme": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔢",
+          "label": "Counting classmates with the teacher",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "Is there going to be a report?",
+          "outcomeWeights": {
+            "prova": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📷",
+          "label": "Spent 40 minutes on one painting and got lost",
+          "outcomeWeights": {
+            "artista": 2,
+            "dorme": 1
+          }
+        }
+      ],
+      "image": "question-fbb65eb8b657ef81.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What would you do at your 20-year reunion today?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏅",
+          "label": "Bring photos sorted by year",
+          "outcomeWeights": {
+            "frente": 2,
+            "representante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "Repeat the joke from 2006",
+          "outcomeWeights": {
+            "fundao": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥱",
+          "label": "Show up late and happy",
+          "outcomeWeights": {
+            "dorme": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "I'm the one who organized it",
+          "outcomeWeights": {
+            "representante": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "Ask if dinner is included",
+          "outcomeWeights": {
+            "prova": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖼️",
+          "label": "Sketch everyone on a napkin",
+          "outcomeWeights": {
+            "artista": 2,
+            "frente": 1
+          }
+        }
+      ],
+      "image": "question-0381bafe51878e4d.webp"
+    },
+    {
+      "id": "q10",
+      "title": "One word for your school life",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏆",
+          "label": "A-plus",
+          "outcomeWeights": {
+            "frente": 2,
+            "prova": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤪",
+          "label": "Detention",
+          "outcomeWeights": {
+            "fundao": 2,
+            "dorme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😪",
+          "label": "Huh?",
+          "outcomeWeights": {
+            "dorme": 2,
+            "artista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "Meeting",
+          "outcomeWeights": {
+            "representante": 2,
+            "frente": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧮",
+          "label": "Average",
+          "outcomeWeights": {
+            "prova": 2,
+            "fundao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌈",
+          "label": "Doodle",
+          "outcomeWeights": {
+            "artista": 2,
+            "fundao": 1
+          }
+        }
+      ],
+      "image": "question-2e82348e84887fd6.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "frente",
+      "title": "The front row",
+      "description": "Your hand was up before the question was over.\n\nA notebook with a color for everything, handwriting people asked to borrow and physical pain when you got a 95. Teachers still remember you, and so does the class, because you were the one saying “you forgot to collect the homework.”\n\nNow you run a lot of people's lives. You're allowed a C on a thing or two. Nobody's calling your parents.",
+      "image": "outcome-0f0484e81aac7f51.webp"
+    },
+    {
+      "key": "fundao",
+      "title": "The back row",
+      "description": "“I see you back there.” The teacher could not see a thing.\n\nYour subject was making the class laugh at the wrong time, and you passed with honors. You copied homework, got chewed out, saw the inside of the principal's office and made the friends who still call you.\n\nThey say the back row doesn't go far. You did, and told jokes on the way.",
+      "image": "outcome-084a6ba6f9643905.webp"
+    },
+    {
+      "key": "dorme",
+      "title": "The eyes-open sleeper",
+      "description": "The spiral notebook mark on your cheek was famous.\n\nYou weren't bad, it was just morning. You learned a lot by osmosis, woke up right on the word “test” and had a hoodie that worked as a pillow. Nobody knows how you passed chemistry.\n\nNow you drink coffee at four in the afternoon and say it's fine. Go to bed early one time. Once!",
+      "image": "outcome-1f6c0db747f49bde.webp"
+    },
+    {
+      "key": "representante",
+      "title": "Class president",
+      "description": "You collected the money for graduation, negotiated the test date and knew about the field trip before the principal.\n\nYou were the one saying “guys, let's agree on this,” and we agreed. Half thought you were bossy, the other half voted for you. A lot of them were the same people.\n\nToday the street, office or family group chat has an admin. Guess who.",
+      "image": "outcome-c0c34c8f322ce1bd.webp"
+    },
+    {
+      "key": "prova",
+      "title": "“Is this on the test?”",
+      "description": "Forty minutes of a gorgeous lesson on the French Revolution and you raised your hand to ask that.\n\nIt's energy saving. You studied what would be tested, peeked at what you didn't have time for and measured your effort with a ruler. The teacher sighed, and the whole class was secretly grateful, because they wanted to know too.\n\nYou grew up to be the person who asks “does this meeting need to exist?” Thank you.",
+      "image": "outcome-571df6ed7c525370.webp"
+    },
+    {
+      "key": "artista",
+      "title": "The notebook that became a gallery",
+      "description": "There was a dragon on the math page. It was an awesome dragon.\n\nYou drew on your eraser, your desk, your neighbor's arm and the biology project, which got half a point extra for it. Class happened somewhere far away, and sometimes you came back with a question nobody had thought of.\n\nKeep that notebook. Someday somebody will want to see it, and it might be you.",
+      "image": "outcome-3d0c584d9621a3aa.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime donkey | WHAT TYPE / OF STUDENT / ARE YOU? | 📚 ✏️ 🎒 | TAKE THE TEST"
+  },
+  "cover": "cover-s5f8a19fae0995a9f.webp"
+}

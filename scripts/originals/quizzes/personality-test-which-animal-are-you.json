@@ -1,0 +1,595 @@
+{
+  "slug": "personality-test-which-animal-are-you",
+  "language": "en",
+  "version_of": "teste-de-personalidade",
+  "type": "PERSONALITY",
+  "title": "Free personality test: which animal are you on the inside?",
+  "description": "Ten everyday questions, no sign-up, to learn if you're a capybara, crow, lion, otter, cat, meerkat, peacock or owl.",
+  "tags": [
+    "Personality",
+    "Fun Facts",
+    "Animals"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Personality tests usually ask if you're “outgoing” and call it a day. This one asks what you do when someone takes your seat. We give ourselves away way more in the little things.\n\nAnswer fast, with what you really do. What you wish you did is a different test.",
+    "what_youll_learn": "Which of the eight animals acts like you, what people love about you and what they put up with quietly. You also get one true thing about the animal, because none of them was picked out of a hat.",
+    "how_scoring_works": "Each answer gives 2 points to one animal and 1 to a similar one. Whoever adds up the most wins. It's internet fun, not a professional evaluation, and you can be a capybara at home and a lion at work."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You're at a party and don't know anyone",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍢",
+          "label": "Find the food and live peacefully next to it",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Watch 15 minutes and know who's fighting",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "In half an hour I'm introducing people",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐶",
+          "label": "I make friends with the house dog",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔢",
+          "label": "I stay by the door, counting who comes in",
+          "outcomeWeights": {
+            "suricato": 2,
+            "corvo": 1
+          }
+        }
+      ],
+      "image": "question-9e2fe0a007029380.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What's next to your bed?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "Three half-read books",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💧",
+          "label": "Water, nothing else",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧴",
+          "label": "Lotion, cologne, another lotion",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎁",
+          "label": "A gift from a friend that never moved",
+          "outcomeWeights": {
+            "lontra": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "Flashlight, batteries, the plumber's number",
+          "outcomeWeights": {
+            "suricato": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-e46194b35e727c95.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Your friend needs help moving",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥪",
+          "label": "I go, with snacks for everybody",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏷️",
+          "label": "I labeled the boxes by room",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "I showed up when it was all done",
+          "outcomeWeights": {
+            "gato": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "I run the crew and the truck leaves on time",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✉️",
+          "label": "Found an old letter in a box and filed it away",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-462b15c09306888b.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You got bad news. Now what?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "Nothing. It hits me around Thursday",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Already calling the person who fixes it",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💭",
+          "label": "I chew on it until the middle of the night",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "I need a hug right now",
+          "outcomeWeights": {
+            "lontra": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚶",
+          "label": "I step away and come back when I want to talk",
+          "outcomeWeights": {
+            "gato": 2,
+            "corvo": 1
+          }
+        }
+      ],
+      "image": "question-588e13711d07b2a9.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What are your photos like?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "Great. I picked from forty",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "I'm barely in them, I take them",
+          "outcomeWeights": {
+            "corvo": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😆",
+          "label": "Me laughing, eyes shut, with someone",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📄",
+          "label": "A document, a receipt and a street sign",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😐",
+          "label": "Same face in every single one",
+          "outcomeWeights": {
+            "gato": 2,
+            "capivara": 1
+          }
+        }
+      ],
+      "image": "question-600a8f2a94dfd164.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Somebody sat in your seat",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "I take another one. There are so many",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "I ask for it back right away",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😾",
+          "label": "I say nothing and stare",
+          "outcomeWeights": {
+            "gato": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "I'll remember this in 2031",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "Great, I'll sit with them",
+          "outcomeWeights": {
+            "lontra": 2,
+            "capivara": 1
+          }
+        }
+      ],
+      "image": "question-990dfba7459e24d0.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Group trip. What do you do without being asked?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔢",
+          "label": "Count heads every time we get on the bus",
+          "outcomeWeights": {
+            "suricato": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "Pick the restaurant and defend it to the end",
+          "outcomeWeights": {
+            "leao": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💅",
+          "label": "Fix everyone's collar before the photo",
+          "outcomeWeights": {
+            "pavao": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Sleep the whole way, smiling",
+          "outcomeWeights": {
+            "capivara": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📖",
+          "label": "Read up on the city a month ahead",
+          "outcomeWeights": {
+            "coruja": 2,
+            "suricato": 1
+          }
+        }
+      ],
+      "image": "question-47a47fe684d019b9.webp"
+    },
+    {
+      "id": "q8",
+      "title": "A stranger started chatting with you in line",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍖",
+          "label": "I left with an invite to a cookout",
+          "outcomeWeights": {
+            "lontra": 2,
+            "pavao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Earbuds in, no music",
+          "outcomeWeights": {
+            "gato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔎",
+          "label": "I answer, and I can tell they're lying about work",
+          "outcomeWeights": {
+            "corvo": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I tell one of mine, with gestures. They started it",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "We chat, no rush. The line isn't in one either",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        }
+      ],
+      "image": "question-b3c997d613830dc5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which compliment gets you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "“With you here, this'll work”",
+          "outcomeWeights": {
+            "leao": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "“How did you even remember that?”",
+          "outcomeWeights": {
+            "corvo": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "“I feel calm when you're around”",
+          "outcomeWeights": {
+            "suricato": 2,
+            "capivara": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥰",
+          "label": "“You're so easy to like”",
+          "outcomeWeights": {
+            "lontra": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✨",
+          "label": "“You walked in and I saw it”",
+          "outcomeWeights": {
+            "pavao": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-3fd40a859502a817.webp"
+    },
+    {
+      "id": "q10",
+      "title": "It's 2 a.m. What are you doing?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💭",
+          "label": "Thinking about a conversation from 2019",
+          "outcomeWeights": {
+            "coruja": 2,
+            "corvo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Asleep since ten",
+          "outcomeWeights": {
+            "capivara": 2,
+            "lontra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔒",
+          "label": "Checking if the door is locked. Again",
+          "outcomeWeights": {
+            "suricato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐾",
+          "label": "Wandering the house for no reason",
+          "outcomeWeights": {
+            "gato": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👗",
+          "label": "Picking tomorrow's outfit",
+          "outcomeWeights": {
+            "pavao": 2,
+            "leao": 1
+          }
+        }
+      ],
+      "image": "question-07ffceaf630d14fd.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "capivara",
+      "title": "Capybara: at peace with everyone",
+      "description": "Birds land on capybaras, monkeys climb on capybaras, and the capybara keeps looking at the pond. That's you in a human body.\n\nYour friends come to you when everybody's yelling, because the volume drops around you. The annoying part: sometimes you say “I don't care” and you did care. So you swallow it, and the pond keeps filling up.\n\nPick the restaurant once. Nobody's going to fall off their chair.",
+      "image": "outcome-735aabf9ac2b69ef.webp"
+    },
+    {
+      "key": "corvo",
+      "title": "Crow: notices everything and keeps it",
+      "description": "Crows recognize human faces and remember for years who did them dirty. You've got a list too. You don't show it to anyone, but it's there.\n\nYou notice who changed their hair, who stopped talking to who and who's lying about their job. You end up the advice person without applying.\n\nJust watch that memory for grudges, it's taking up room for better stuff.",
+      "image": "outcome-9406036be82aa5f8.webp"
+    },
+    {
+      "key": "leao",
+      "title": "Lion: decides first, asks later",
+      "description": "Everyone was still unsure and you'd already asked for the check. Somebody had to.\n\nYou take charge without noticing you did, you defend your people at full volume and you don't know what to do with your hands when there's nothing to fix. Little-known detail: lions spend about twenty hours a day lying down.\n\nSo lie down. The group will survive one afternoon without you, and if it doesn't, it'll call.",
+      "image": "outcome-dce8ecc98a486e38.webp"
+    },
+    {
+      "key": "lontra",
+      "title": "Otter: likes people and doesn't hide it",
+      "description": "Sea otters sleep floating and sometimes hold each other's paws so the current doesn't take them. Whoever knows you read that and thought of your name.\n\nYou send pictures of things that reminded you of someone, hug hello and goodbye and cry at strangers' weddings. The risk is holding the hand of someone who checked out a long time ago.\n\nStay this way. Just notice who holds back.",
+      "image": "outcome-7e70ffc8fe3f13e6.webp"
+    },
+    {
+      "key": "gato",
+      "title": "Cat: likes you, but on their own schedule",
+      "description": "You love your friends. You also love it when they cancel.\n\nThere's affection in there, plenty of it, but it shows up without warning, in the middle of a movie, and leaves if anyone mentions it. People who push lose, people who sit quietly nearby win. Almost every calico cat is female, and almost every visit to your place is short.\n\nEvery now and then, let people know you're good. They worry.",
+      "image": "outcome-09fea0e6eb551c23.webp"
+    },
+    {
+      "key": "suricato",
+      "title": "Meerkat: stands guard over everyone",
+      "description": "In a meerkat group there's always one standing up on something, watching the sky while the others eat. Guess who that is in yours.\n\nYou check the door, count heads on the bus and ask “did you get home?” before you go to sleep. Nobody asked and everybody depends on it.\n\nMeerkats take shifts. Just saying: you also get a turn to eat sitting down.",
+      "image": "outcome-9452c1f8a05fd712.webp"
+    },
+    {
+      "key": "pavao",
+      "title": "Peacock: showed up, and it showed",
+      "description": "Some people walk into a room. You happen to it.\n\nIt's not silly vanity: you dress up because it makes you happy, tell stories with sound effects and hand motions, and remind people to have fun. Every year peacocks lose their long tail feathers and go without for a while. You have those weeks too, and you disappear from the photos.\n\nYou can show up in sweats during those. Whoever came for the feathers will leave, and the rest stay.",
+      "image": "outcome-17f725aafcc680e5.webp"
+    },
+    {
+      "key": "coruja",
+      "title": "Owl: says little and thinks at 2 a.m.",
+      "description": "Owls can turn their heads 270 degrees. You do that with any topic: look at it from one side, the other, from behind, and only then answer. The person already left.\n\nWhen you do talk, people stop to listen, because it's rare and usually good. The price is a brain that stays on all night replaying a conversation from 2019.\n\nNobody else remembers that conversation. I swear. Go to sleep.",
+      "image": "outcome-6bfa03e0983a8bb0.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal otter | PERSONALITY / TEST | 🐾 🧠 ✨ | WHICH ANIMAL ARE YOU?"
+  },
+  "cover": "cover-sf201330e8fd90034.webp"
+}

@@ -9,18 +9,19 @@ import Layout from "@/layouts/Layout.astro";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { number, ordinal, say, to } from "@/lib/say";
 
 const tabs: { label: string; value: RankingWindow }[] = [
-  { label: "Geral", value: "all_time" },
-  { label: "Semanal", value: "weekly" },
-  { label: "Mensal", value: "monthly" },
+  { label: say("Geral"), value: "all_time" },
+  { label: say("Semanal"), value: "weekly" },
+  { label: say("Mensal"), value: "monthly" },
 ];
 const asked = Astro.url.searchParams.get("window");
 const timeWindow = tabs.find((tab) => tab.value === asked)?.value ?? "all_time";
 
 const [{ data }, user] = await Promise.all([apiFetchServer<any[]>(Astro, `/leaderboard?limit=100&window=${timeWindow}`), getProfile(Astro)]);
 const xpField = `xp_${timeWindow}`;
-const entries: RankedPlayer[] = (data ?? []).map((entry: any, i: number) => ({ rank: i + 1, xp: entry[xpField] ?? 0, player: { display_name: "Anônimo", handle: "", ...entry.profiles } }));
+const entries: RankedPlayer[] = (data ?? []).map((entry: any, i: number) => ({ rank: i + 1, xp: entry[xpField] ?? 0, player: { display_name: say("Anônimo"), handle: "", ...entry.profiles } }));
 
 // The person's own place, when it is further down than the page shows.
 const mine = user && entries.find(({ player }) => player.handle === user.handle);
@@ -33,25 +34,25 @@ const next = myRank && myRank > 1 ? entries[myRank - 2] : undefined;
 
 const places = [entries[0], entries[1], entries[2]];
 const rest = entries.slice(3);
-const PERIOD = { weekly: "da semana", monthly: "do mês", all_time: "geral" };
+const PERIOD = { weekly: say("da semana"), monthly: say("do mês"), all_time: say("geral") };
 const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow, new Date()));
 ---
 
-<Layout title="Ranking | FunSona" description="Os jogadores mais ativos do FunSona. Suba no ranking jogando quizzes!" noindex scene>
+<Layout title={say("Ranking | FunSona")} description={say("Os jogadores mais ativos do FunSona. Suba no ranking jogando quizzes!")} noindex scene>
   <section class="arena night tinted" style={`--hue:${coverHue(SCENES.stadium)}`}>
     <Scene cover={SCENES.stadium} eager />
     <div class="arena-shade"></div>
 
     <div class="arena-words">
-      <p class="font-bold text-[var(--tint-strong)]">Hall da Fama</p>
-      <h1 class="title mt-1 text-[clamp(3.6rem,min(14vw,15svh),8.5rem)]">Ranking dos jogadores</h1>
-      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">Compare desempenho, acompanhe sua evolução e mire o topo.{closes && ` A lista ${PERIOD[timeWindow]} ${closes}.`}</p>
-      <nav class="tabs mx-auto mt-6" aria-label="Período do ranking">
+      <p class="font-bold text-[var(--tint-strong)]">{say("Hall da Fama")}</p>
+      <h1 class="title mt-1 text-[clamp(3.6rem,min(14vw,15svh),8.5rem)]">{say("Ranking dos jogadores")}</h1>
+      <p class="mx-auto mt-3 max-w-md text-lg leading-snug text-[var(--color-text-secondary)]">{say("Compare desempenho, acompanhe sua evolução e mire o topo.")}{closes && say(" A lista {0} {1}.", PERIOD[timeWindow], closes)}</p>
+      <nav class="tabs mx-auto mt-6" aria-label={say("Período do ranking")}>
         {tabs.map((tab) => <a href={`?window=${tab.value}`} aria-current={timeWindow === tab.value ? "page" : undefined}>{tab.label}</a>)}
       </nav>
     </div>
 
-    <ol class="podium" aria-label={`Os três primeiros do ranking ${PERIOD[timeWindow]}`}>
+    <ol class="podium" aria-label={say("Os três primeiros do ranking {0}", PERIOD[timeWindow])}>
       {places.map((entry, i) => {
         const href = entry && profileHref(entry.player);
         const Tag = href ? "a" : "div";
@@ -61,11 +62,11 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
               {entry
                 ? <Face player={entry.player} className="podium-face" eager />
                 : <span class="frame podium-face"><span class="avatar title" aria-hidden="true"><span>?</span></span></span>}
-              {entry ? <PlayerName player={entry.player} className="podium-name" /> : <span class="podium-name">Lugar vago</span>}
+              {entry ? <PlayerName player={entry.player} className="podium-name" /> : <span class="podium-name">{say("Lugar vago")}</span>}
               <span class="podium-step">
-                <span class="title podium-place">{i + 1}<span class="sr-only">º lugar</span></span>
-                {entry && <strong>{entry.xp.toLocaleString("pt-BR")} XP</strong>}
-                {entry && <span>Nível {entry.player.level || 1}</span>}
+                <span class="title podium-place"><span class="sr-only">{say("{0} lugar", ordinal(i + 1))}</span><span aria-hidden="true">{i + 1}</span></span>
+                {entry && <strong>{number(entry.xp)} XP</strong>}
+                {entry && <span>{say("Nível")} {entry.player.level || 1}</span>}
               </span>
             </Tag>
           </li>
@@ -78,31 +79,31 @@ const closes = timeWindow === "all_time" ? null : closesIn(rankingEnd(timeWindow
     {entries.length < 3 && (
       <div class="grid items-center justify-items-start gap-x-10 gap-y-5 sm:grid-cols-[1fr_auto]">
         <div>
-          <h2 class="title text-[clamp(2.4rem,6vw,3.6rem)]">{entries.length ? "Ainda tem lugar no pódio" : `O pódio ${PERIOD[timeWindow]} está vazio`}</h2>
+          <h2 class="title text-[clamp(2.4rem,6vw,3.6rem)]">{entries.length ? say("Ainda tem lugar no pódio") : say("O pódio {0} está vazio", PERIOD[timeWindow])}</h2>
           <p class="mt-2 max-w-lg text-lg leading-snug text-[var(--color-text-secondary)]">
-            {entries.length ? "Um quiz novo já pode te pôr entre os três." : "Um quiz novo já te põe em 1º."}
-            {timeWindow === "weekly" && " A semana recomeça do zero toda segunda."}
+            {entries.length ? say("Um quiz novo já pode te pôr entre os três.") : say("Um quiz novo já te põe em 1º.")}
+            {timeWindow === "weekly" && say(" A semana recomeça do zero toda segunda.")}
           </p>
         </div>
-        <a href="/explore" class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />Explorar quizzes</a>
+        <a href={to("/explore")} class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />{say("Explorar quizzes")}</a>
       </div>
     )}
 
     {user && entries.length > 0 && (
       <div>
-        <h2 class="title mb-3 text-[2.2rem]">Seu lugar</h2>
+        <h2 class="title mb-3 text-[2.2rem]">{say("Seu lugar")}</h2>
         <RankRow rank={myRank ?? "–"} xp={myXp} player={{ ...user, ...mine?.player }} mine />
         <p class="mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
-          {!myRank && "Você ainda não pontuou neste período. Um quiz novo já te põe na lista."}
-          {myRank === 1 && "Você está na frente. Agora é segurar."}
-          {next && <>{`${missingXp(next.xp, myXp).verb} `}<strong class="text-[var(--color-text-primary)]">{missingXp(next.xp, myXp).amount}</strong> para passar {nameOf(next.player)}.</>}
+          {!myRank && say("Você ainda não pontuou neste período. Um quiz novo já te põe na lista.")}
+          {myRank === 1 && say("Você está na frente. Agora é segurar.")}
+          {next && <>{`${missingXp(next.xp, myXp).verb} `}<strong class="text-[var(--color-text-primary)]">{missingXp(next.xp, myXp).amount}</strong>{" "}{say("para passar")}{" "}{nameOf(next.player)}.</>}
         </p>
       </div>
     )}
 
     {rest.length > 0 && (
       <div>
-        <h2 class="title mb-3 text-[clamp(2.4rem,6vw,3.6rem)]">Demais posições</h2>
+        <h2 class="title mb-3 text-[clamp(2.4rem,6vw,3.6rem)]">{say("Demais posições")}</h2>
         <ol class="grid grid-cols-1 gap-1.5" start="4">
           {rest.map((entry) => <li><RankRow {...entry} mine={entry === mine} /></li>)}
         </ol>

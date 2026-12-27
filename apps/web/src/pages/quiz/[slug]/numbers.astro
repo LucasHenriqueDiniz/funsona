@@ -14,12 +14,13 @@ import { SCENES } from "@/lib/scenes";
 import type { LandingQuiz } from "@/lib/quiz-landing";
 import type { QuizTally } from "@funsona/shared";
 import "@/styles/premium.css";
+import { say, to } from "@/lib/say";
 
 // What happened with a quiz, for whoever wrote it. The totals of a poll are for everybody who votes, so its author needs no Premium.
 const quiz = await apiFetchServer<LandingQuiz>(Astro, `/quizzes/${Astro.params.slug}`);
 if (isApiUnavailable(quiz)) return apiUnavailableResponse(Astro.url.pathname, quiz);
 const user = await getProfile(Astro);
-if (!user) return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
+if (!user) return Astro.redirect(to(`/login?redirect=${encodeURIComponent(to(Astro.url.pathname))}`));
 const premium = await premiumNow(Astro, user);
 const poll = quiz.data?.type === "DUEL";
 if (quiz.data?.author_id !== user.id || !(poll || premium.has || premium.onSale)) return Astro.rewrite("/404");
@@ -31,37 +32,37 @@ const people = votersOf(totals);
 const cover = placeOf(quiz.data) ?? SCENES.table;
 ---
 
-<Layout title={poll ? "Votos da enquete | FunSona" : "Números do quiz | FunSona"} description="O que aconteceu com o seu quiz no FunSona." noindex scene hue={hueOf(quiz.data)}>
-  <EditorHead cover={cover} label={poll ? "Votos" : "Números"} title={quiz.data.title} />
+<Layout title={poll ? say("Votos da enquete | FunSona") : say("Números do quiz | FunSona")} description={say("O que aconteceu com o seu quiz no FunSona.")} noindex scene hue={hueOf(quiz.data)}>
+  <EditorHead cover={cover} label={poll ? say("Votos") : say("Números")} title={quiz.data.title} />
   <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
     <div class="-mx-3 mb-6 flex flex-wrap">
-      <a href="/profile/me" class="act"><Icon name="back" className="h-5 w-5" />Seus quizzes</a>
-      <a href={`/quiz/${quiz.data.slug}`} class="act">{poll ? "Ver a enquete" : "Ver o quiz"}</a>
-      <a href={`/quiz/${quiz.data.slug}/edit`} class="act"><Icon name="edit" className="h-5 w-5" />Editar</a>
+      <a href={to("/profile/me")} class="act"><Icon name="back" className="h-5 w-5" />{say("Seus quizzes")}</a>
+      <a href={`/quiz/${quiz.data.slug}`} class="act">{poll ? say("Ver a enquete") : say("Ver o quiz")}</a>
+      <a href={to(`/quiz/${quiz.data.slug}/edit`)} class="act"><Icon name="edit" className="h-5 w-5" />{say("Editar")}</a>
     </div>
     {poll && (
-      <section class="mb-14" aria-label="Votos">
-        {!tally ? <p class="note max-w-xl">Não deu para carregar os votos agora. Tente de novo em alguns minutos.</p>
-          : people === 0 ? <p class="mb-5 text-lg">Ninguém votou ainda. Mande o link para alguém e volte aqui.</p>
-          : <p class="mb-5 text-lg"><strong>{voters(people)}</strong> {people === 1 ? "votou" : "votaram"}. Os votos não têm nome.</p>}
+      <section class="mb-14" aria-label={say("Votos")}>
+        {!tally ? <p class="note max-w-xl">{say("Não deu para carregar os votos agora. Tente de novo em alguns minutos.")}</p>
+          : people === 0 ? <p class="mb-5 text-lg">{say("Ninguém votou ainda. Mande o link para alguém e volte aqui.")}</p>
+          : <p class="mb-5 text-lg"><strong>{voters(people)}</strong> {people === 1 ? say("votou") : say("votaram")}{say(". Os votos não têm nome.")}</p>}
         {tally && <PollTotals all={totals} />}
       </section>
     )}
     {numbers ? (
       numbers.started > 0 ? <QuizNumbers data={numbers} className="numbers-wide" /> : (
         <div class="speech max-w-xl p-6 pt-9">
-          <span class="speech-name">Ainda sem números</span>
-          <p class="text-lg">Ninguém jogou este quiz desde que a contagem começou. Mande o link para alguém e volte aqui.</p>
+          <span class="speech-name">{say("Ainda sem números")}</span>
+          <p class="text-lg">{say("Ninguém jogou este quiz desde que a contagem começou. Mande o link para alguém e volte aqui.")}</p>
         </div>
       )
     ) : poll && !premium.onSale && !premium.has ? null : premium.has ? (
-      <p class="note max-w-xl">Não deu para carregar os números agora. Tente de novo em alguns minutos.</p>
+      <p class="note max-w-xl">{say("Não deu para carregar os números agora. Tente de novo em alguns minutos.")}</p>
     ) : (
       <div class="speech max-w-2xl p-6 pt-9">
-        <span class="speech-name">Do Premium</span>
-        <p class="title text-[2.2rem]">Veja onde as pessoas param</p>
-        <p class="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">Quem assina vê quantas pessoas começaram e terminaram cada quiz, qual resultado mais sai e em qual pergunta elas desistem.</p>
-        <a href="/premium" class="btn mt-5 bg-[#ffc24d] text-[#2a1a00] hover:bg-[#ffd27d]"><Icon name="star" className="h-5 w-5" />Ver o Premium</a>
+        <span class="speech-name">{say("Do Premium")}</span>
+        <p class="title text-[2.2rem]">{say("Veja onde as pessoas param")}</p>
+        <p class="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">{say("Quem assina vê quantas pessoas começaram e terminaram cada quiz, qual resultado mais sai e em qual pergunta elas desistem.")}</p>
+        <a href={to("/premium")} class="btn mt-5 bg-[#ffc24d] text-[#2a1a00] hover:bg-[#ffd27d]"><Icon name="star" className="h-5 w-5" />{say("Ver o Premium")}</a>
       </div>
     )}
   </div>

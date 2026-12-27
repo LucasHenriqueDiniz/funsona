@@ -12,6 +12,7 @@ import {
   NO_STREAK,
   playOn,
   publishProblems,
+  QuizLanguageSchema,
   type Credits,
   type PlayedDay,
   type PlayerLook,
@@ -104,12 +105,12 @@ const piecesAfter = (env: Env["Bindings"], userId: string) =>
   });
 
 /** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
- *  shows again if they come back. Only the platform makes a quiz keep no result, credits its pictures or shows the right answers at
- *  the end, straight in the database, and an edit leaves them. */
+ *  shows again if they come back. Only the platform makes a quiz keep no result, credits its pictures, shows the right answers at
+ *  the end or says which quiz is the same one in another language, straight in the database, and an edit leaves them. */
 async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unknown, before?: string | null) {
   const { theme } = (sent ?? {}) as { theme?: QuizTheme | null };
   const premium = (await getProfileById(env, authorId))?.is_premium;
-  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean }>(before, {});
+  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean; versions?: Record<string, string> }>(before, {});
   const kept = premium && theme !== undefined ? theme : had.theme;
   return {
     ...normalizeSettings(sent),
@@ -117,6 +118,7 @@ async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unkn
     ...(keepsNoResult({ settings: had }) && { private_result: true }),
     ...(had.credits && { credits: had.credits }),
     ...(had.show_correct_answers && { show_correct_answers: true }),
+    ...(had.versions && { versions: had.versions }),
   };
 }
 const DEFAULT_SETTINGS = {
@@ -221,6 +223,9 @@ function normalizeSettings(settings: unknown) {
   return isDefault ? undefined : normalized;
 }
 
+/** The language of the page that asks. Without one, or with one that no quiz can have, it is Portuguese. */
+const languageOf = (c: Context<Env>) => QuizLanguageSchema.catch("pt").parse(c.req.query("lang"));
+
 // List / Search quizzes
 quizzesApp.get("/", async (c) => {
   const { search, tag, page = "1", limit = "20", sort, min_attempts } = c.req.query();
@@ -230,6 +235,7 @@ quizzesApp.get("/", async (c) => {
   const minAttemptsNum = Math.max(0, parseInt(min_attempts || "0") || 0);
 
   const { data, total } = await listQuizzes(c.env, {
+    language: languageOf(c),
     search,
     tag,
     page: pageNum,
@@ -273,6 +279,7 @@ quizzesApp.get("/:slug", async (c) => {
 // Recommended quizzes for authenticated users
 quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => {
   const userId = currentUserId(c);
+  const language = languageOf(c);
 
   const db = getDb(c.env);
 
@@ -305,14 +312,15 @@ quizzesApp.get("/recommended/for-me", authMiddleware, requireAuth, async (c) => 
     // instr(), not LIKE: D1 refuses a LIKE pattern over 50 bytes, and a tag has no length limit.
     const tagClauses = preferredTags.map(() => "instr(lower(tags), ?) > 0").join(" OR ");
     const { results } = await db
-      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
-      .bind(...preferredTags.map((t) => JSON.stringify(t)))
+      .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} AND language = ? AND (${tagClauses}) ORDER BY attempts_count DESC LIMIT 48`)
+      .bind(language, ...preferredTags.map((t) => JSON.stringify(t)))
       .all<QuizSummary & { tags: string }>();
     personalized = results.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
   }
 
   const { results: popularData } = await db
-    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} ORDER BY attempts_count DESC LIMIT 80`)
+    .prepare(`SELECT ${baseSelect} FROM quizzes WHERE ${LISTED} AND language = ? ORDER BY attempts_count DESC LIMIT 80`)
+    .bind(language)
     .all<QuizSummary & { tags: string }>();
   const popular = popularData.map((r) => ({ ...r, tags: JSON.parse((r as unknown as { tags: string }).tags || "[]") }));
 

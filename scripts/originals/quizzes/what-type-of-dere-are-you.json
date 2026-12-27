@@ -1,0 +1,673 @@
+{
+  "slug": "what-type-of-dere-are-you",
+  "language": "en",
+  "version_of": "que-dere-voce-e",
+  "type": "PERSONALITY",
+  "title": "What type of dere are you? Tsundere, yandere, kuudere...",
+  "description": "Tsundere, yandere, kuudere, dandere, deredere or himedere? Ten questions to see which anime character you turn into when you like someone.",
+  "tags": [
+    "Personality",
+    "Anime",
+    "Love"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In Japan, \"deredere\" means going all mushy over someone. Anime fans stuck that word onto others and out came the types: tsundere, yandere, kuudere and friends. Every school romance has at least three of them in one classroom.\n\nHere you're the one in the script. Think of the last person you liked and answer without putting on an act. The tsundere will put on an act anyway.",
+    "what_youll_learn": "Which of the six deres you are when you like someone, where the name comes from and how people notice, even when you swear you hid it.",
+    "how_scoring_works": "Each answer gives 2 points to one dere and 1 to a close neighbor. The names work for characters of any gender. Anime yandere are fiction cranked way up: in real life, jealousy that controls and threatens isn't cute and calls for help."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The person you like sat down next to you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "\"It's a public seat, I guess\"",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😊",
+          "label": "I got here early so this would happen",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "I keep reading. Same page, three times",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "I stop breathing",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "\"HI! Sit closer!\"",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💅",
+          "label": "I'll allow it",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-286b4b7260ad4867.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Chocolate-giving day. How do you hand it over?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Toss it at them, say it was headed for the trash",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📦",
+          "label": "Homemade, with both our initials",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤲",
+          "label": "\"Here.\"",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Leave it in their locker, no name, and hide",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎀",
+          "label": "A hug, a card and a box for their friends too",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👑",
+          "label": "Other people give chocolate to me",
+          "outcomeWeights": {
+            "himedere": 2,
+            "tsundere": 1
+          }
+        }
+      ],
+      "image": "question-8faf42c06f5bb724.webp"
+    },
+    {
+      "id": "q3",
+      "title": "They're talking to someone else",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "\"Go ahead, I don't care.\" I care",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📓",
+          "label": "Who is that, from where, and leaving when?",
+          "outcomeWeights": {
+            "yandere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧊",
+          "label": "I watch. I take notes in my head",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "I go back behind the plant",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "I walk up and make friends with both",
+          "outcomeWeights": {
+            "deredere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "I stroll past, slowly, hair down",
+          "outcomeWeights": {
+            "himedere": 2,
+            "deredere": 1
+          }
+        }
+      ],
+      "image": "question-880e8047a75aee79.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You got a compliment",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍅",
+          "label": "\"Shut up!!\" (happy)",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📔",
+          "label": "I'll remember the date and time",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "\"Right.\"",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫣",
+          "label": "I let out a tiny squeak and leave the room",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥹",
+          "label": "\"AWW, you too!\"",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😌",
+          "label": "I know",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-f1b9331d9e9caf61.webp"
+    },
+    {
+      "id": "q5",
+      "title": "It started raining and only you have an umbrella",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "\"Get under, I'm not driving you to the doctor\"",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "I know where they live, I walk them to the door",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☂️",
+          "label": "I hand it over and leave in the rain",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💧",
+          "label": "I stick my arm out without a word",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌈",
+          "label": "We ditch it and jump in puddles",
+          "outcomeWeights": {
+            "deredere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌂",
+          "label": "They hold it. I don't hold umbrellas",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-3b5f87fdce58a6a3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Which of these is your text?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥱",
+          "label": "\"not that i care, but did u get home ok?\"",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📍",
+          "label": "\"saw you just came online ❤️\"",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👌",
+          "label": "\"ok\"",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⌨️",
+          "label": "\"typing...\" (for twenty minutes)",
+          "outcomeWeights": {
+            "dandere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💖",
+          "label": "\"GOOD MORNING SUNSHINE OF MY LIFE\"",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕐",
+          "label": "I only answer their second one",
+          "outcomeWeights": {
+            "himedere": 2,
+            "tsundere": 1
+          }
+        }
+      ],
+      "image": "question-b012c315b6487398.webp"
+    },
+    {
+      "id": "q7",
+      "title": "At the movies, what are your hands doing?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍟",
+          "label": "Bumped theirs by accident. BY ACCIDENT",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔗",
+          "label": "Already been holding since the ticket line",
+          "outcomeWeights": {
+            "yandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📚",
+          "label": "One on the armrest. If they want it, it's there",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "Inside my jacket, sweating",
+          "outcomeWeights": {
+            "dandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙌",
+          "label": "Hugging their whole arm",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💍",
+          "label": "I hold mine out and wait",
+          "outcomeWeights": {
+            "himedere": 2,
+            "kuudere": 1
+          }
+        }
+      ],
+      "image": "question-8d298e66f7a683a4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You two had a fight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "Slam the door, come back to see they're okay",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "I'm not leaving until we work this out",
+          "outcomeWeights": {
+            "yandere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "Explain in three sentences who messed up where",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "I write a letter and don't send it",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😭",
+          "label": "I cry, apologize and offer cake",
+          "outcomeWeights": {
+            "deredere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👠",
+          "label": "They know where to find me",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-29adc61071a82594.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What's in your diary?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚫",
+          "label": "\"I do NOT like them,\" written eleven times",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗺️",
+          "label": "Their daily routine, in bullet points",
+          "outcomeWeights": {
+            "yandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📅",
+          "label": "The weather and what I had for lunch",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "dandere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💭",
+          "label": "Everything I wish I'd said",
+          "outcomeWeights": {
+            "dandere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌟",
+          "label": "Stickers",
+          "outcomeWeights": {
+            "deredere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪞",
+          "label": "The list of people who've confessed to me",
+          "outcomeWeights": {
+            "himedere": 2,
+            "yandere": 1
+          }
+        }
+      ],
+      "image": "question-10cd080ebf6544e0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "It's the final episode. How does it end?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "\"I like you, okay?!\" and I'm red on the poster",
+          "outcomeWeights": {
+            "tsundere": 2,
+            "deredere": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "♾️",
+          "label": "Together forever. FOREVER",
+          "outcomeWeights": {
+            "yandere": 2,
+            "himedere": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤏",
+          "label": "I hold their hand and smile, a series first",
+          "outcomeWeights": {
+            "kuudere": 2,
+            "tsundere": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌸",
+          "label": "I say the whole sentence without stuttering",
+          "outcomeWeights": {
+            "dandere": 2,
+            "kuudere": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎆",
+          "label": "Wedding, fireworks and the whole cast dancing",
+          "outcomeWeights": {
+            "deredere": 2,
+            "yandere": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏰",
+          "label": "They get on one knee. I think, then accept",
+          "outcomeWeights": {
+            "himedere": 2,
+            "deredere": 1
+          }
+        }
+      ],
+      "image": "question-e3e33a8ae860693a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tsundere",
+      "title": "Tsundere: \"it's not like I like you or anything\"",
+      "description": "\"Tsun\" comes from \"tsuntsun,\" turning your nose up, and \"dere\" from \"deredere,\" going all mushy. You do both in the same sentence.\n\nYou brought them a snack and said it was leftovers. It wasn't. You got up early to make it. When they said thanks, you turned tomato red and told them to hurry up and eat.\n\nEveryone already knows except you. One day say \"I made it for you\" and run away, that's already progress.",
+      "image": "outcome-f4b090a9f7419d4a.webp"
+    },
+    {
+      "key": "yandere",
+      "title": "Yandere: loves too much, has a spreadsheet",
+      "description": "\"Yan\" comes from \"yanderu,\" being sick. In anime it's the one with the sweet smile that scares the whole class.\n\nYou don't go that far, of course. But you know what time their bus comes, what shampoo they use and who liked their photo from April. When you like someone, you like them with your whole body and no brakes.\n\nBreathe. They're allowed to have friends, passwords and an afternoon alone. Good love doesn't need a security guard.",
+      "image": "outcome-ba1054fe793588e0.webp"
+    },
+    {
+      "key": "kuudere",
+      "title": "Kuudere: ice outside, hot tea inside",
+      "description": "\"Kuu\" comes from the English word \"cool.\" You confessed your feelings with the same face you use to order a plain bagel.\n\nYou don't yell, don't run and don't send little hearts. You just show up with an umbrella the exact minute it starts raining. It took them eight months to realize that was affection.\n\nGive them a heads-up. An \"I like you,\" even in that customer service voice, fixes a lot.",
+      "image": "outcome-9a94b1e322d2f79f.webp"
+    },
+    {
+      "key": "dandere",
+      "title": "Dandere: silent in class, a whole novel by text",
+      "description": "\"Dan\" comes from \"danmari,\" keeping quiet. You rehearsed \"hi\" for the hallway and what came out was a noise.\n\nOver text you're another person: funny, quick, full of voice memos you deleted. When someone's patient enough to wait, they find out you notice everything and remember everything.\n\nThe first \"hi\" always comes out crooked. From the twentieth on it gets better, promise from someone who made it to twenty.",
+      "image": "outcome-7ef2151ea05befb5.webp"
+    },
+    {
+      "key": "deredere",
+      "title": "Deredere: mushy from eight to eight",
+      "description": "It's the \"dere\" with nothing mixed in. You like someone, you say you like them, you make a poster and introduce them to your mom.\n\nNobody has to guess anything with you, and that's rare. You hug, you compliment, you send good morning with a little sun. Sometimes the other person takes longer, and you think you did something wrong. You didn't.\n\nJust save a bit of that joy for when you're on your own. It's yours too.",
+      "image": "outcome-2b8405ddf1fdc3c2.webp"
+    },
+    {
+      "key": "himedere",
+      "title": "Himedere: likes you, but wants a red carpet",
+      "description": "\"Hime\" means princess. There's a male version, \"oujidere,\" for prince.\n\nYou let them carry your backpack, and it was an honor for them, according to you. Under the crown is someone who sat holding their phone waiting for the text and replied forty minutes later, on purpose.\n\nStep down from the throne once and carry their backpack. No kingdom ever fell over that.",
+      "image": "outcome-0ca2590c5023b6bc.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot kitten | WHAT / DERE / ARE YOU? | 😤 🔪 🧊 | TAKE THE TEST"
+  },
+  "cover": "cover-s3e7ce8deb29fa224.webp"
+}

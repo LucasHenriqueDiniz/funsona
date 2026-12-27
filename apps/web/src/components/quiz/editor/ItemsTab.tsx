@@ -7,6 +7,7 @@ import { IMAGE_TYPES, uploadImage } from "@/lib/use-image-upload";
 import PictureRights from "@/components/ui/PictureRights";
 import PictureField from "./PictureField";
 import { changed, changedById, fieldId, without, type TabProps } from "./parts";
+import { say } from "@/lib/say";
 
 /** "sal-e_vinagre (2).png" becomes "Sal e vinagre". */
 function nameOf(file: File) {
@@ -36,7 +37,7 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
         sent.push({ ...newItem(), text: nameOf(file), image_url: await uploadImage(file) });
       }
     } catch (failure) {
-      setError(`${(failure as Error).message} ${sent.length} de ${chosen.length} foram enviadas.`);
+      setError(say("{0} {1} de {2} foram enviadas.", (failure as Error).message, sent.length, chosen.length));
     } finally {
       if (sent.length) add(sent);
       setSending(null);
@@ -46,16 +47,16 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
 
   return (
     <div className="mt-7">
-      <h2 className="title text-[2.6rem]">Itens</h2>
+      <h2 className="title text-[2.6rem]">{say("Itens")}</h2>
       <p className="mt-1 max-w-2xl text-lg text-[var(--color-text-secondary)]">
-        O que a pessoa vai arrumar de S (o melhor) a D (o pior). Entre 8 e 20 itens fica bom. A imagem é opcional.
+        {say("O que a pessoa vai arrumar de S (o melhor) a D (o pior). Entre 8 e 20 itens fica bom. A imagem é opcional.")}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => files.current?.click()} disabled={sending !== null} className="btn btn-quiet">
-          {sending ? <><span className="spin" aria-hidden="true" />Enviando {sending.done + 1} de {sending.of}...</> : <><Icon name="image" />Enviar várias imagens</>}
+          {sending ? <><span className="spin" aria-hidden="true" />{say("Enviando")} {sending.done + 1} {say("de")} {sending.of}...</> : <><Icon name="image" />{say("Enviar várias imagens")}</>}
         </button>
-        <button type="button" onClick={() => setListing(!listing)} aria-expanded={listing} className="btn btn-quiet"><Icon name="edit" />Colar uma lista</button>
+        <button type="button" onClick={() => setListing(!listing)} aria-expanded={listing} className="btn btn-quiet"><Icon name="edit" />{say("Colar uma lista")}</button>
         <input
           ref={files}
           type="file"
@@ -74,7 +75,7 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
       <PictureRights />
       {listing && (
         <div className="mt-3 max-w-xl">
-          <textarea aria-label="Um item por linha" rows={6} value={list} onChange={(e) => setList(e.target.value)} className="input" placeholder={"Um item por linha\nSal e vinagre\nChurrasco"} />
+          <textarea aria-label={say("Um item por linha")} rows={6} value={list} onChange={(e) => setList(e.target.value)} className="input" placeholder={say("Um item por linha\nSal e vinagre\nChurrasco")} />
           <button
             type="button"
             className="btn btn-play mt-2"
@@ -85,7 +86,7 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
               setListing(false);
             }}
           >
-            Adicionar os itens
+            {say("Adicionar os itens")}
           </button>
         </div>
       )}
@@ -94,25 +95,25 @@ export default function ItemsTab({ draft, change, onUploading }: TabProps) {
       <ol className="item-grid">
         {items.map((item, i) => (
           <li key={item.id}>
-            <PictureField className="picture-square" label={`imagem do item ${i + 1}`} url={item.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => ({ items: changedById(now.items, item.id, { image_url }) }))}>Imagem</PictureField>
+            <PictureField className="picture-square" label={say("imagem do item {0}", i + 1)} url={item.image_url} onUploading={onUploading} onChange={(image_url) => change((now) => ({ items: changedById(now.items, item.id, { image_url }) }))}>{say("Imagem")}</PictureField>
             <div className="item-name">
               <input
                 id={fieldId("content", "items", i, "text")}
                 type="text"
                 required
                 maxLength={80}
-                aria-label={`Nome do item ${i + 1}`}
+                aria-label={say("Nome do item {0}", i + 1)}
                 value={item.text}
                 onChange={(e) => change({ items: changed(items, i, { text: e.target.value }) })}
-                placeholder={`Item ${i + 1}`}
+                placeholder={say("Item {0}", i + 1)}
               />
-              {items.length > 1 && <button type="button" onClick={() => change({ items: without(items, i) })} aria-label={`Remover item ${i + 1}`} title="Remover" className="act !px-2.5"><Icon name="trash" /></button>}
+              {items.length > 1 && <button type="button" onClick={() => change({ items: without(items, i) })} aria-label={say("Remover item {0}", i + 1)} title={say("Remover")} className="act !px-2.5"><Icon name="trash" /></button>}
             </div>
           </li>
         ))}
         {items.length < MOST_ITEMS && (
           <li>
-            <button id={fieldId("content", "items")} type="button" onClick={() => change({ items: [...items, newItem()] })} className="item-add"><Icon name="plus" className="h-7 w-7" />Adicionar item</button>
+            <button id={fieldId("content", "items")} type="button" onClick={() => change({ items: [...items, newItem()] })} className="item-add"><Icon name="plus" className="h-7 w-7" />{say("Adicionar item")}</button>
           </li>
         )}
       </ol>

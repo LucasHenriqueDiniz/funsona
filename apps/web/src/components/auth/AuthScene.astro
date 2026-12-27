@@ -3,6 +3,7 @@ import Scene from "@/components/quiz/Scene.astro";
 import Layout from "@/layouts/Layout.astro";
 import { apiFetch } from "@/lib/api";
 import { coverHue } from "@/lib/picture";
+import { say, to } from "@/lib/say";
 
 // Login and sign-up: a place that fills the screen, no more and no less, and the form in a box over it, with its name on
 // the edge. Where the form does not fit, it scrolls inside the box and the page stays still. Somebody who came from a
@@ -39,7 +40,7 @@ const cover: string = quiz?.cover_url || scene;
     <Scene cover={cover} eager />
     <div class="auth-shade"></div>
 
-    <a href="/" class="auth-logo">
+    <a href={to("/")} class="auth-logo">
       <img src="/android-chrome-192x192.png" alt="" width="44" height="44" />
       FunSona
     </a>
@@ -57,7 +58,7 @@ const cover: string = quiz?.cover_url || scene;
           <div class="auth-intro">
             <h1 class="title">{heading}</h1>
             {quiz
-              ? <p class="auth-back" title={quiz.title}>Depois você volta para <b>{quiz.title}</b></p>
+              ? <p class="auth-back" title={quiz.title}>{say("Depois você volta para")} <b>{quiz.title}</b></p>
               : <p class="auth-lead">{intro}</p>}
           </div>
           <slot />

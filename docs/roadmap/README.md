@@ -29,7 +29,7 @@ Goal: a playable platform, indexable by Google, with auth and basic gamification
   - [ ] AdSense integration
   - [ ] Premium gates
 - [ ] F5: Polish
-  - [ ] Complete i18n (pt/en/es)
+  - [x] The site in English, with its own quizzes (2026-12-27). Spanish has no page yet
   - [ ] OG image generation
   - [ ] SEO audit
   - [ ] Migrate old quizzes

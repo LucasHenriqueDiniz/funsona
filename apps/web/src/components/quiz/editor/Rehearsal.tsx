@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, type CSSProperties } from "react";
 import { hueOf } from "@/lib/quiz-look";
 import type { QuizPayload } from "../play/quiz-content";
+import { say } from "@/lib/say";
 
 // Each game comes only when its author wants to try it.
 const GAMES = {
@@ -17,8 +18,8 @@ export default function Rehearsal({ quiz, onLeave }: { quiz: QuizPayload; onLeav
   useEffect(() => dialog.current?.showModal(), []);
   const Game = GAMES[quiz.type];
   return (
-    <dialog ref={dialog} aria-label="Testar o quiz" className="rehearsal night tinted" style={{ "--hue": hueOf(quiz), "--page-hue": hueOf(quiz) } as CSSProperties} onClose={onLeave}>
-      <Suspense fallback={<p className="grid min-h-dvh place-content-center"><span className="spin" aria-hidden="true" /><span className="sr-only">Abrindo…</span></p>}>
+    <dialog ref={dialog} aria-label={say("Testar o quiz")} className="rehearsal night tinted" style={{ "--hue": hueOf(quiz), "--page-hue": hueOf(quiz) } as CSSProperties} onClose={onLeave}>
+      <Suspense fallback={<p className="grid min-h-dvh place-content-center"><span className="spin" aria-hidden="true" /><span className="sr-only">{say("Abrindo…")}</span></p>}>
         <Game quiz={quiz} onLeave={onLeave} />
       </Suspense>
     </dialog>

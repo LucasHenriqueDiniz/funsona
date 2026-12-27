@@ -1,0 +1,442 @@
+{
+  "slug": "harry-potter-trivia-quiz",
+  "language": "en",
+  "version_of": "quiz-de-harry-potter",
+  "type": "TRIVIA",
+  "others_work": true,
+  "title": "Harry Potter quiz: 15 questions, from easy to impossible",
+  "description": "It starts with the owl's name and ends on a trick question for people who swear they know the books. How many of the 15 can you get? Spoilers.",
+  "tags": [
+    "Movies",
+    "Books",
+    "Trivia"
+  ],
+  "settings": {
+    "show_correct_answers": true
+  },
+  "intro_content": {
+    "context": "Even someone who just walked through the room while the movie was on can get the first five. The middle five separate people who watched from people who paid attention. The last five were built to start fights.\n\nWhat's in the books counts. When a question is about the movies, it says so. And if you're only now showing up because of the show, careful: from question six on there are spoilers.",
+    "what_youll_learn": "How many of the 15 you get right. The answer key comes at the end, next to what you picked, so you can see exactly where the guessing started. The questions go from Harry's wand to who got left out of all eight movies. There are four images of the castle, taken from the game Hogwarts Legacy.",
+    "how_scoring_works": "Each right answer is one point and there's no timer, so take a second to think. Just don't look it up, or the score belongs to Google. The last one is mean on purpose: it was made for people who think they remember every single word."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What's the name of Harry's owl?",
+      "gif": "A9FvsmxugPH4CKCjXq",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Errol",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Hedwig",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Pigwidgeon",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Hermes",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Who tells Harry he's a wizard?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dumbledore",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Aunt Petunia",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Professor McGonagall",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Hagrid",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-325ba74119ced326.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The Great Hall ceiling is bewitched to show what?",
+      "gif": "ab1bhpUtrS8x8kncHd",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "The sky outside",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Who's winning the House Cup",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "The dreams of whoever fell asleep at the table",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "The stars from the day the school opened",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Which house did the Sorting Hat almost pick for Harry?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ravenclaw",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Hufflepuff",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Slytherin",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "None, it went straight to Gryffindor",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-ab71b96b583ba39d.webp"
+    },
+    {
+      "id": "q5",
+      "title": "How many points is catching the Golden Snitch worth?",
+      "gif": "GSztXR7S4sDxy9qazD",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "50",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "100",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "200",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "150",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "What does Harry see the first time he stops at the Mirror of Erised?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "His family",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "The Quidditch Cup in his hands",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Voldemort's face",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Himself, much older",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-a2947b0cde9b43d3.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Moony, Wormtail, Padfoot and Prongs made what?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dumbledore's Army",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "The Whomping Willow",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "The Marauder's Map",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "The first Firebolt",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-6355f15e68f8803d.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Which spot at Hogwarts only shows up when you really need it?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "The Chamber of Secrets",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "The Room of Requirement",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "The Restricted Section",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "The Trophy Room",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-cbbb580d704aa7d1.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What shape is Hermione's Patronus?",
+      "gif": "GV3h6gd47LWrmpS9sz",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "An otter",
+          "isCorrect": true,
+          "sticker": "🦦"
+        },
+        {
+          "id": "a2",
+          "label": "A hare",
+          "isCorrect": false,
+          "sticker": "🐇"
+        },
+        {
+          "id": "a3",
+          "label": "A horse",
+          "isCorrect": false,
+          "sticker": "🐴"
+        },
+        {
+          "id": "a4",
+          "label": "A dog",
+          "isCorrect": false,
+          "sticker": "🐕"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What do Hermione's parents do for a living?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "They're teachers",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "They own a bookstore",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "They're lawyers",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "They're dentists",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-638a9939e557e8b6.webp"
+    },
+    {
+      "id": "q11",
+      "title": "What's inside Harry's wand?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Dragon heartstring",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Phoenix feather",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Unicorn hair",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Veela hair",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-766669137258e7ba.webp"
+    },
+    {
+      "id": "q12",
+      "title": "In book one, how many staircases is Hogwarts said to have?",
+      "gif": "YS0CHXMM04IdDRa7UR",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "77",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "200",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "142",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "394",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "title": "Counting the accidental one, how many Horcruxes did Voldemort make?",
+      "gif": "d8cDrteWOs7ZFnQ4k4",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "7",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "5",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "6",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "8",
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "title": "Which of these never showed up in the eight movies?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Moaning Myrtle",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Peeves the poltergeist",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Kreacher, the Black family's elf",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Nearly Headless Nick",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-ef9631318a568586.webp"
+    },
+    {
+      "id": "q15",
+      "title": "Which word is NOT in Dumbledore's few words before the first feast?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nitwit",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Oddment",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Twiddle",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Tweak",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-9f34275afda1e3bf.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Warner Bros. or J.K. Rowling. The GIFs come from the official Harry Potter and WB Games channels on GIPHY and play straight from there.",
+    "works": []
+  },
+  "art": {
+    "cover": "indigo snowy-owl | HARRY / POTTER / QUIZ | ⚡ 🪄 🧙 | 15 QUESTIONS",
+    "scene": "VBGoqEIX0TWX5Kl0i0"
+  },
+  "cover": "cover-s48b169461374fc4d.webp"
+}

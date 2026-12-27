@@ -1,0 +1,582 @@
+{
+  "slug": "what-kind-of-person-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-pessoa-voce-e",
+  "type": "PERSONALITY",
+  "title": "What kind of person are you? The little things test",
+  "description": "Do you return the shopping cart? Keep bags inside bags? Ten silly questions that say a lot about what kind of person you are.",
+  "tags": [
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody gets to know themselves by answering “what's your biggest dream?” You get to know yourself in the grocery store parking lot, with an empty cart, forty yards to go and nobody watching.\n\nThese are ten situations that don't matter at all. Pick what you did last time, not what your mom taught you.",
+    "what_youll_learn": "Which of these six people you are: the cart one, the bag one, the “almost there” one, the fine print one, the dessert one or the forty-minute goodbye one. And what that does to the people who live with you.",
+    "how_scoring_works": "Each answer adds 2 points to one type and 1 to another. Ties are common, because plenty of people return the cart and still show up late. If you got the bag inside the bag, call your mom over to see."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The shopping cart, after you load your groceries",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "I return it and nest it nicely",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧺",
+          "label": "I return it and grab a good box that was there",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏃",
+          "label": "I leave it close by. I'm in a rush, I swear",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "I check I didn't forget anything under it",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Ran into someone I know, my ice cream melted",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-e8bd884a1100ca65.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The toilet paper ran out and you saw it",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔄",
+          "label": "I swap the roll right away, facing the right way",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗄️",
+          "label": "I grab one from my stash. I have a stash",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "I'll change it. Later",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📉",
+          "label": "I buy whatever has the most feet per dollar",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "I yell to the whole house that it's out",
+          "outcomeWeights": {
+            "porta": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-8bc34348cec3780e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "When do you leave for something at eight?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕢",
+          "label": "7:30. I get there early and wait in the car",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Early, but I go back twice for stuff",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕗",
+          "label": "Eight",
+          "outcomeWeights": {
+            "chegando": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "After checking traffic on two apps",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "After I eat a little something",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-d7057f911f492052.webp"
+    },
+    {
+      "id": "q4",
+      "title": "A package arrived. What do you do with the box?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "♻️",
+          "label": "Break it down and recycle it",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗃️",
+          "label": "Keep it. It's a really good box",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚶",
+          "label": "It's been in the hallway since Christmas",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📃",
+          "label": "I read the manual before touching the product",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐈",
+          "label": "What box? I'm already using what was in it",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-3a0009a87e7c9d6b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Packed elevator. You got on and…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫱",
+          "label": "Held the door for the lady running to catch it",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Squeeze my bags to my chest to fit",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Text “coming up” while I'm still in the lobby",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "Read the weight limit and did the math",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "By the fourth floor we were friends",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-4c098899923d2882.webp"
+    },
+    {
+      "id": "q6",
+      "title": "New restaurant. What do you check first?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💺",
+          "label": "If the server's swamped, so I don't ask for much",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫙",
+          "label": "If you can take leftovers home",
+          "outcomeWeights": {
+            "sacola": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "The bread basket, I've been starving since three",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "chegando": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⭐",
+          "label": "The ratings, the photos and the owner's replies",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍮",
+          "label": "Dessert. Then I work back to the entree",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "bula": 1
+          }
+        }
+      ],
+      "image": "question-87e9383f6c52cd0b.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your friends planned a trip",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧾",
+          "label": "Already paid my share and sent the receipt",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩹",
+          "label": "I bring meds, tape, scissors, umbrella and a towel",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😅",
+          "label": "I was the last one into the van",
+          "outcomeWeights": {
+            "chegando": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📊",
+          "label": "I made a chart comparing seven rentals",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💃",
+          "label": "I befriended the host, she sent over a cake",
+          "outcomeWeights": {
+            "porta": 2,
+            "sobremesa": 1
+          }
+        }
+      ],
+      "image": "question-3c5282c725ac5ac7.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What's at the bottom of your bag or backpack?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Trash I held onto until I found a can",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "A bag. With another one inside",
+          "outcomeWeights": {
+            "sacola": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔌",
+          "label": "The charger I was looking for",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "Receipts in date order",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍬",
+          "label": "A melted candy, still good",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "porta": 1
+          }
+        }
+      ],
+      "image": "question-e4d3c42b706cc5a8.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone's leaving your place",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔦",
+          "label": "I walk them down and wait till the car turns",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍱",
+          "label": "They're not leaving without food. Bring the tub back",
+          "outcomeWeights": {
+            "sacola": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥱",
+          "label": "I thought they were the one waiting on me",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sobremesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚦",
+          "label": "I send the best route and the last bus time",
+          "outcomeWeights": {
+            "bula": 2,
+            "carrinho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "We agreed they'd go at ten. It's midnight",
+          "outcomeWeights": {
+            "porta": 2,
+            "chegando": 1
+          }
+        }
+      ],
+      "image": "question-559e256abdcbeccc.webp"
+    },
+    {
+      "id": "q10",
+      "title": "You found twenty bucks on the ground",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "I ask out loud whose it is",
+          "outcomeWeights": {
+            "carrinho": 2,
+            "porta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐷",
+          "label": "Straight into the coin jar",
+          "outcomeWeights": {
+            "sacola": 2,
+            "bula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍕",
+          "label": "Great, I didn't have bus fare",
+          "outcomeWeights": {
+            "chegando": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔬",
+          "label": "I hold it to the light to see if it's real",
+          "outcomeWeights": {
+            "bula": 2,
+            "sacola": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍦",
+          "label": "Ice cream for everybody",
+          "outcomeWeights": {
+            "sobremesa": 2,
+            "porta": 1
+          }
+        }
+      ],
+      "image": "question-d9e0b9b4db302014.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "carrinho",
+      "title": "The person who returns the shopping cart",
+      "description": "It was raining, the car was far, nobody was looking. You took it back, and nested someone else's cart while you were at it.\n\nPeople like you are why things work: you tell someone they dropped money, you let people merge, you separate the glass from the cardboard. You also let out some very loud sighs when you see who doesn't.\n\nNot everyone will notice. The lady at the store noticed.",
+      "image": "outcome-6fd456bd07ab9b7b.webp"
+    },
+    {
+      "key": "sacola",
+      "title": "The person who keeps bags inside bags",
+      "description": "You have a stuffed bag holder, a drawer of containers with no lids and the box from your 2017 phone. “You might need it.”\n\nAnd one day you do! Nobody has ever seen you as happy as the afternoon someone asked for a rubber band. You take care of things and people the same way: you don't throw them out over a scratch.\n\nJust the containers, though. The ones with no lids can go.",
+      "image": "outcome-d7f470ea631bc4f1.webp"
+    },
+    {
+      "key": "chegando",
+      "title": "The person who's almost there",
+      "description": "“Five more minutes.” You were in a towel.\n\nTo you, time is a suggestion. Some days it all works out and you think it always will, you leave the house at the time you're supposed to arrive and blame the red lights. People already give you a time half an hour earlier than the real one, you know that?\n\nThe upside is that when you get there, the party starts.",
+      "image": "outcome-d47c1ff17a0da883.webp"
+    },
+    {
+      "key": "bula",
+      "title": "The person who reads all the fine print",
+      "description": "Terms of service, shampoo labels, the little plaque in the elevator. You read it. And found a typo.\n\nYou research for three weeks before buying a fan and then you buy the best fan in existence. People laugh right up until theirs catches fire.\n\nTry one restaurant without checking its rating. Just one. See if you can.",
+      "image": "outcome-b80ea4bf1b5bb0cf.webp"
+    },
+    {
+      "key": "sobremesa",
+      "title": "The person who asks about dessert first",
+      "description": "The server brought the menu and you flipped straight to the last page.\n\nYou know what you were put on this earth to do. You're up for last-minute plans, you praise food out loud, with sound effects, and you turn a Tuesday into an occasion. Saving money isn't really your department.\n\nPeople who hang out with you eat better. That's a fact, and it's also why the card bill looks like that.",
+      "image": "outcome-dd9682f7e15d5503.webp"
+    },
+    {
+      "key": "porta",
+      "title": "The person with the forty-minute goodbye",
+      "description": "“Okay, I'm heading out.” That was at ten. It's ten forty and you're on the sidewalk talking about your cousin.\n\nYou don't leave anyone halfway. You call to see if they got home, say hi to other people's grandmas and know the doorman by name. The real good conversation happens at the door, everybody knows that.\n\nWhoever rode with you knows it too, and they're sleepy.",
+      "image": "outcome-e056d5ed0206b3c1.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow quokka | WHAT KIND / OF PERSON / ARE YOU? | 🛒 🛍️ 🍰 | TAKE THE TEST"
+  },
+  "cover": "cover-s1635d632605b6853.webp"
+}

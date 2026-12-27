@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { apiFetchRaw } from "@/lib/auth-fetch";
 import { PICTURE_TYPES, shrinkPicture } from "@/lib/shrink-picture";
+import { say } from "@/lib/say";
 
 export const IMAGE_TYPES = PICTURE_TYPES;
 /** A cover fills the screen of a computer. */
@@ -12,9 +13,9 @@ export async function uploadImage(file: File): Promise<string> {
   body.append("file", await shrinkPicture(file, LONGEST));
   // apiFetchRaw so FormData keeps its own multipart boundary.
   const answer = await apiFetchRaw("/media/quiz-images/upload", { method: "POST", auth: "required", body });
-  if (!answer) throw new Error("Sua sessão expirou. Entre novamente.");
+  if (!answer) throw new Error(say("Sua sessão expirou. Entre novamente."));
   const json = await answer.json();
-  if (!answer.ok || !json.success) throw new Error(json.error || "Falha no upload.");
+  if (!answer.ok || !json.success) throw new Error(json.error || say("Falha no upload."));
   return json.data.publicUrl;
 }
 
@@ -41,7 +42,7 @@ export function useImageUpload({ current, onUpload, onUploading }: Options) {
     try {
       onUpload(await uploadImage(file));
     } catch (failure) {
-      setError((failure as Error).message || "Falha no upload. Tente novamente.");
+      setError((failure as Error).message || say("Falha no upload. Tente novamente."));
     } finally {
       URL.revokeObjectURL(address);
       setLocal(null);

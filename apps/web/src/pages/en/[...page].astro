@@ -1,0 +1,5 @@
+---
+// /en/explore is /explore in English: middleware.ts takes the prefix off before the page is chosen. This file only makes /en an address
+// that the site has, and answers what the middleware left alone.
+return Astro.rewrite("/404");
+---

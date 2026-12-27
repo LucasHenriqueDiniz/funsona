@@ -1,0 +1,760 @@
+{
+  "slug": "who-is-your-naruto-rival",
+  "language": "en",
+  "version_of": "qual-personagem-de-naruto-seria-seu-arqui-inimigo-descubra-seu-rival-ninja",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Who is your Naruto rival? Somebody's already at the gate",
+  "description": "Naruto, Sasuke, Neji, Kakashi, Shikamaru or Rock Lee? Ten questions to learn who'd challenge you at six a.m., and why you'd say yes.",
+  "tags": [
+    "Anime",
+    "Series",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In Naruto everybody has a rival, and half the friendships started with someone getting thrown into a tree stump. Yours was missing.\n\nTen questions about pride, lateness, training and ramen. At the end you find out who'd annoy you for the rest of your life, the way only a good rival can.",
+    "what_youll_learn": "Who'd spot your weak point first, what the fight would look like and at what point you two would end up splitting the check. Naruto rivals usually end up that way.",
+    "how_scoring_works": "Each answer gives 2 points to one rival and 1 to another. Whoever totals the most waits for you at the village gate. We don't know what time, so bring a jacket."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What kind of person gets on your nerves?",
+      "still": "12JlkvloE_4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "Someone loud who never gives up",
+          "outcomeWeights": {
+            "naruto": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😒",
+          "label": "Someone great who acts like they didn't hear",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔮",
+          "label": "Someone who thinks they know how I'll end up",
+          "outcomeWeights": {
+            "neji": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏰",
+          "label": "Someone who shows up late and still smiles",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "Someone who wins lying down",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏋️",
+          "label": "Someone who trains on holidays",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "neji": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Training today. How do you show up?",
+      "still": "-5DdPk2KwKI.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤸",
+          "label": "Five minutes early, already stretched",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📋",
+          "label": "With a list of goals",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥱",
+          "label": "Feeling lazy. I'll wing it",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👕",
+          "label": "In new clothes. Did anyone notice?",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚿",
+          "label": "With an idea I had in the shower",
+          "outcomeWeights": {
+            "neji": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤫",
+          "label": "Silent, so I can focus",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "You lost",
+      "still": "GGYNV_Nhxss.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌑",
+          "label": "I trained in secret for three months",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏰",
+          "label": "I asked for a rematch first thing tomorrow",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📓",
+          "label": "I wrote down every step to figure it out",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍀",
+          "label": "I said it was luck",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✊",
+          "label": "I said this story's not over yet",
+          "outcomeWeights": {
+            "neji": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📖",
+          "label": "I kept wondering how he did that while reading",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "neji": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Someone's staring at you from across the street",
+      "still": "jYAVIslC9A8.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "I stared back until my eyes burned",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "It's like they can see my bones",
+          "outcomeWeights": {
+            "neji": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "Waving with both arms. So embarrassing",
+          "outcomeWeights": {
+            "naruto": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☁️",
+          "label": "Nah, they're watching a cloud behind me",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👍",
+          "label": "Gave a thumbs-up, and the teeth sparkled",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👁️",
+          "label": "You can only see one eye",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "shikamaru": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "What's your weak point?",
+      "still": "ff5wRF0r9bE.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦚",
+          "label": "Pride",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏩",
+          "label": "Rushing",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "Laziness",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📏",
+          "label": "Taking everything seriously",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎭",
+          "label": "Hiding what I feel",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌈",
+          "label": "Thinking it'll all work out in the end",
+          "outcomeWeights": {
+            "neji": 2,
+            "shikamaru": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Pick where the duel happens",
+      "still": "1NKBruhXn-8.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌧️",
+          "label": "Under a waterfall, in the rain",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌲",
+          "label": "In a forest full of shadows",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "In the yard, with people cheering",
+          "outcomeWeights": {
+            "naruto": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏟️",
+          "label": "In a round arena, no corner to hide in",
+          "outcomeWeights": {
+            "neji": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📚",
+          "label": "Near a bookstore",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛰️",
+          "label": "Uphill, running",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "kakashi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Your rival brought backup",
+      "still": "QNkk-0rgX-E.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐸",
+          "label": "A toad the size of a building",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐍",
+          "label": "A snake. Of course it's a snake",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐕",
+          "label": "Eight dogs in little vests",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😭",
+          "label": "His teacher, looking just like him, crying",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👁️",
+          "label": "His whole family, giving me the stink eye",
+          "outcomeWeights": {
+            "neji": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍟",
+          "label": "Two friends. One of them is eating",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "rock_lee": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Mid-fight, you realize something",
+      "still": "vb96jf5QBh8.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😄",
+          "label": "He's fallen six times and he's laughing",
+          "outcomeWeights": {
+            "naruto": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦶",
+          "label": "I can't move my foot",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😮",
+          "label": "That was my move!",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏋️",
+          "label": "He still had the leg weights on",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "He knew where I was going to step",
+          "outcomeWeights": {
+            "neji": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😶",
+          "label": "He didn't even look at me",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "kakashi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "You got a piece of advice",
+      "still": "PaNOnOgz8sI.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💚",
+          "label": "Yelled, with tears and a sunset",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧡",
+          "label": "\"I never go back on my word!\" Okay, but me?",
+          "outcomeWeights": {
+            "naruto": 2,
+            "rock_lee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😮‍💨",
+          "label": "A big sigh, then \"go lie down a while\"",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "\"Get out of my sight.\" Is that advice?",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "\"Give up\"",
+          "outcomeWeights": {
+            "neji": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📖",
+          "label": "\"Teamwork,\" while turning the page",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "shikamaru": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Ten years later, you two run into each other",
+      "still": "ARY1yUx5D6o.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍜",
+          "label": "He's buying ramen. Kidding, forgot his wallet",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "He nods, from far away",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "neji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "♟️",
+          "label": "A board game that eats the whole afternoon",
+          "outcomeWeights": {
+            "shikamaru": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Race you to the gate, right now",
+          "outcomeWeights": {
+            "rock_lee": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤝",
+          "label": "He introduces me as \"the one who proved me wrong\"",
+          "outcomeWeights": {
+            "neji": 2,
+            "shikamaru": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌫️",
+          "label": "He shows up after I've left",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "naruto",
+      "title": "Your rival is Naruto",
+      "description": "You won. He got up. You won again. He got up.\n\nYou have a plan and a schedule, you hate messes, and this kid is a mess with legs. He yells the name of his move, misses, tries, misses better. What really gets you is something else: he believes in you more than you do.\n\nHow it ends: one speech, one punch, two bowls of ramen. You're paying.",
+      "still": "QczGoCmX-pI.2"
+    },
+    {
+      "key": "sasuke",
+      "title": "Your rival is Sasuke",
+      "description": "He showed up, won, left and didn't even ask your name.\n\nYou work hard and like it when people notice. He doesn't notice. He gets good grades without talking to anyone, leans on the wall like he owns it, and has you training three years just to hear a different \"hmph.\"\n\nHow it ends: one day he says \"that wasn't half bad.\" You keep that sentence forever.",
+      "still": "urRh_gyzmwQ.3"
+    },
+    {
+      "key": "neji",
+      "title": "Your rival is Neji",
+      "description": "\"You're destined to lose.\" That's how he opened the conversation.\n\nYou improvise, believe anything can change, show up at the last minute. He can see behind his own back and already knew. He thinks everyone is born with an assigned seat, and looks at you like he's read the last page. It makes you want so badly to write a different one.\n\nHow it ends: you prove him wrong, and nobody's happier about it than him.",
+      "still": "b2v339Xkqhw.2"
+    },
+    {
+      "key": "kakashi",
+      "title": "Your rival is Kakashi",
+      "description": "He fought you while reading a book. He even turned the page.\n\nYou take it seriously. You're on time, you stretch, you follow the rules. He shows up two hours late, with an excuse about a cat, and copies your move better than you do it. Didn't break a sweat.\n\nHow it ends: you find out he trained all week, in the middle of the night, to act like he didn't care.",
+      "still": "GcgDuB6ShyY.2"
+    },
+    {
+      "key": "shikamaru",
+      "title": "Your rival is Shikamaru",
+      "description": "\"What a drag.\" And he beat you in eight moves.\n\nYou're pure energy, you make lists, get up early, grind it out. He was lying down watching clouds. He got up, sighed, predicted your next two hundred steps and pinned your shadow to the ground so he wouldn't have to run.\n\nHow it ends: he forfeits at the finish because winning is work. That's the worst of all.",
+      "still": "K_FmDruLb6Y.3"
+    },
+    {
+      "key": "rock_lee",
+      "title": "Your rival is Rock Lee",
+      "description": "Five hundred push-ups. If he loses count, it's a thousand with one arm.\n\nYou've got talent, you know it, and sometimes you only half try. He has never half done anything. He shows up before sunrise, all in green, calls you a worthy opponent with his eyes full of tears, and then takes off the leg weights.\n\nHow it ends: a sunset hug you did not request. Train with him. It'll hurt and it'll be great.",
+      "still": "yeUpnIKt6k4.2"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with VIZ Media, Bandai Namco, Shueisha or the author Masashi Kishimoto. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy hosted here.",
+    "works": [
+      {
+        "title": "Sasuke vs. Naruto's Shadow Clones | Naruto, Set 5 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=vb96jf5QBh8"
+      },
+      {
+        "title": "ROAD OF NARUTO | NARUTO 20th Anniversary Trailer | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=QczGoCmX-pI"
+      },
+      {
+        "title": "Sasuke Misses Itachi | Naruto, Set 4 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=urRh_gyzmwQ"
+      },
+      {
+        "title": "Naruto vs. Neji | Naruto, Set 3 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=b2v339Xkqhw"
+      },
+      {
+        "title": "Naruto | Opening 1 - R★O★C★K★S | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=GcgDuB6ShyY"
+      },
+      {
+        "title": "Asuma's Beatdown | Naruto, Set 3 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=K_FmDruLb6Y"
+      },
+      {
+        "title": "Official English Trailer | Naruto, Set 1 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=yeUpnIKt6k4"
+      },
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm 4 - Naruto, Sasuke, Sakura Trailer",
+        "author": "Bandai Namco Entertainment America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=12JlkvloE_4"
+      },
+      {
+        "title": "One Day | Naruto, Set 8 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=-5DdPk2KwKI"
+      },
+      {
+        "title": "Naruto vs. Sasuke - Naruto's Strength | Naruto, Set 5 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=GGYNV_Nhxss"
+      },
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm 4 - Shikamaru's Tale | PS4, XB1, PC",
+        "author": "Bandai Namco Entertainment America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=jYAVIslC9A8"
+      },
+      {
+        "title": "If Only Sakura Was Able to Hit Kabuto’s Punchable Face I NARUTO I VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ff5wRF0r9bE"
+      },
+      {
+        "title": "Naruto Shippuden Ultimate Ninja Storm Revolution Trailer",
+        "author": "Bandai Namco Entertainment America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=1NKBruhXn-8"
+      },
+      {
+        "title": "Naruto Ultimate Ninja Storm Legacy - Announcement Trailer | PS4, XB1, PC",
+        "author": "Bandai Namco Entertainment America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=QNkk-0rgX-E"
+      },
+      {
+        "title": "Rock Lee's Iconic Moment | Naruto, Set 2 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=PaNOnOgz8sI"
+      },
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm 4 - Kakashi Gameplay",
+        "author": "Bandai Namco Entertainment America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ARY1yUx5D6o"
+      }
+    ]
+  },
+  "art": {
+    "cover": "red 🥷 | NARUTO / WHO IS / YOUR RIVAL? | ⚡ 👊 | FIND OUT",
+    "scene": "vb96jf5QBh8.2"
+  },
+  "cover": "cover-seab083399d7220b4.webp"
+}

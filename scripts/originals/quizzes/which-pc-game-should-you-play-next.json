@@ -1,0 +1,719 @@
+{
+  "slug": "which-pc-game-should-you-play-next",
+  "language": "en",
+  "version_of": "qual-jogo-de-pc-voce-deve-jogar-a-seguir",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "What PC game should you play next? Close the store and answer",
+  "description": "Skyrim, Stardew Valley, The Witcher 3, Among Us, Civilization VI, or Hades? Ten questions to pull one game out of your pile of sale buys.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "You've got eighty games you bought on sale, you've opened four, and you went back to the usual one. No judgment here, our list looks the same.\n\nTen questions about sleep, neighbors, animals, and meetings. At the end you get one game, plus a warning about what it'll do to your nights.",
+    "what_youll_learn": "Which of the six matches the way you like to burn time: vanishing into a map, tending a garden, hunting monsters, lying to your friends, ruling the world, or trying again.",
+    "how_scoring_works": "Each answer gives 2 points to one game and 1 to another, and whoever collects the most wins. If you get one you already have installed, we'll act like we didn't see."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A distant cousin's wedding. Where are you?",
+      "gif": "U7nOBl4DPGru6C2WHA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕺",
+          "label": "On the dance floor, teaching a move I made up",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "Eating quietly, one eye on the door",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "Helping serve the food",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Haggling over some land with the bride's dad",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥾",
+          "label": "Stepped out for air and now I'm on a hiking trail",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "Arguing with my dad, lovingly",
+          "outcomeWeights": {
+            "hades": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "What pet would you have?",
+      "still": "Bz8l935Bv0Y.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "A dog with three heads. Three chins to scratch",
+          "outcomeWeights": {
+            "hades": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐎",
+          "label": "A horse that shows up when I whistle",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐔",
+          "label": "Chickens. About twelve",
+          "outcomeWeights": {
+            "stardew": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "One nobody can say for sure is mine",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐘",
+          "label": "A war elephant",
+          "outcomeWeights": {
+            "civ6": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐺",
+          "label": "Found a wolf by the road and now he lives with me",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "witcher3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "What did you get better at this year?",
+      "gif": "kEX61jJgpvCyFMBBFX",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Lying with a smile",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤕",
+          "label": "Falling down and getting back up",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍞",
+          "label": "Baking bread",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "Saving money",
+          "outcomeWeights": {
+            "civ6": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧭",
+          "label": "Starting new things without finishing the old ones",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👂",
+          "label": "Hearing the whole story before I talk",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "HOA meeting",
+      "still": "sxIxOZnkPoc.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👉",
+          "label": "It was the guy in 302. I saw him",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📈",
+          "label": "I have a five-year plan for the building",
+          "outcomeWeights": {
+            "civ6": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍯",
+          "label": "I brought everyone some jam",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "I'll deal with the basement noise. What's it pay?",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Showed up late and left through the window",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫥",
+          "label": "Didn't go. Didn't know there was one",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Headache. What do you take?",
+      "gif": "M8QSmoO5CwNbrDqF8m",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧪",
+          "label": "Some green stuff I brewed myself",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "Tea from the backyard",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎒",
+          "label": "I've saved a potion for years. I might need it more",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Nothing, I power through",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💧",
+          "label": "Water, and early to bed. That's a lie",
+          "outcomeWeights": {
+            "civ6": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👉",
+          "label": "I blame somebody",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Ten days of vacation",
+      "still": "IOT9T15mkX0.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗓️",
+          "label": "A printed itinerary, with margin for error",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏔️",
+          "label": "No itinerary, no map, no signal",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎣",
+          "label": "A little cabin, a hammock, and a fishing pole",
+          "outcomeWeights": {
+            "stardew": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Ten friends, and three come home not speaking",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Went to see someone I hadn't seen in ages",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏃",
+          "label": "Ran away. Got back for dinner. Ran away again",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "You got blamed for something you didn't do",
+      "still": "bqibX3lW6_4.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "Accused them right back, louder",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "Explained it with a chart",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Stared until they apologized",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎃",
+          "label": "It's fine, water under the bridge. Want a pumpkin?",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐎",
+          "label": "Moved to another town",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙃",
+          "label": "This time it wasn't me. The other times it was",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "The building shook and a shadow crossed the sky",
+      "gif": "U3n3hOE1mFVeulmpnf",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐉",
+          "label": "A dragon. Finally",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💰",
+          "label": "What's the bounty on its head?",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛸",
+          "label": "Everybody in the meeting room, now",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐎",
+          "label": "I already sent the cavalry",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐔",
+          "label": "Went to round up the chickens",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "Ran upstairs to get a closer look",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Monday, 7 a.m.",
+      "still": "IcAZXEZQgRw.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌱",
+          "label": "Water, feed, harvest, good morning",
+          "outcomeWeights": {
+            "stardew": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📋",
+          "label": "A list of goals through December",
+          "outcomeWeights": {
+            "civ6": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦶",
+          "label": "Left foot first, for the ninetieth time",
+          "outcomeWeights": {
+            "hades": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛁",
+          "label": "A long bath, no rush",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏚️",
+          "label": "Left for work and stopped to check out some ruins",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📱",
+          "label": "Said I just woke up, but I was already in the chat",
+          "outcomeWeights": {
+            "among_us": 2,
+            "skyrim": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What do they say about you at work?",
+      "still": "trNUE32O-do.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✨",
+          "label": "\"Disappears and comes back with something shiny\"",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗡️",
+          "label": "\"Doesn't say much, gets it done, charges a lot\"",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪴",
+          "label": "\"Even waters other people's plants\"",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♟️",
+          "label": "\"Always two meetings ahead\"",
+          "outcomeWeights": {
+            "civ6": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😇",
+          "label": "\"Super nice. Suspicious\"",
+          "outcomeWeights": {
+            "among_us": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔁",
+          "label": "\"Never gives up, and we've asked\"",
+          "outcomeWeights": {
+            "hades": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "skyrim",
+      "title": "Go play Skyrim",
+      "description": "You're totally going to save the world as soon as you finish stashing these cheese wheels.\n\nYou're an explorer. You say you're heading to town, and two hours later you're in a cave, in new clothes, running a guild you don't even remember joining. The dragon can wait. It's been waiting since 2011 and hasn't complained once.\n\nPick a direction and go. If you change your mind at the first signpost, you're doing it right.",
+      "gif": "l1IBigonxrdhk7WyQ"
+    },
+    {
+      "key": "stardew",
+      "title": "Go play Stardew Valley",
+      "description": "Go to bed, those strawberries need water tomorrow.\n\nYou're tired of things that flash. Here your grandpa left you a farm, the neighbors say good morning, and the biggest problem all week is rain, which helps. Before long you'll have a chicken with a name and strong opinions on cauliflower.\n\nJust watch out for \"one more day.\" It's 3 a.m. out here.",
+      "still": "IcAZXEZQgRw.2"
+    },
+    {
+      "key": "witcher3",
+      "title": "Go play The Witcher 3",
+      "description": "Hmm.\n\nYou like conversations with a hidden agenda, choices that hurt both ways, and a good horse, even when it shows up on a roof. You'll head out to find a missing person and spend nine hours playing cards with a dwarf.\n\nThe person can wait. It's just one quick match. (It isn't.)",
+      "gif": "RlxcyVZj971I8emABn"
+    },
+    {
+      "key": "among_us",
+      "title": "Go play Among Us",
+      "description": "Red went in the vent. I mean, I didn't see it, I was doing tasks.\n\nYou want people. You want to accuse your best friend with total conviction and find out you lie way better than your mom thinks. The round lasts ten minutes and the argument lasts until Sunday dinner.\n\nGet about seven more. Whoever invites first is sus.",
+      "still": "sxIxOZnkPoc.3"
+    },
+    {
+      "key": "civ6",
+      "title": "Go play Civilization VI",
+      "description": "Just one more turn. You said that at ten, and now there's daylight in the window.\n\nYou like being in charge, making plans, and watching a four-thousand-year scheme work out. You'll start with a hut, fight France over a hill, and launch a rocket into space without having eaten dinner.\n\nSet an alarm. Two. Put one in the kitchen so you have to get up.",
+      "still": "IOT9T15mkX0.2"
+    },
+    {
+      "key": "hades",
+      "title": "Go play Hades",
+      "description": "Fell, got up, got chewed out by dad, tried again.\n\nYou've got short bursts of energy and a long stubborn streak. Every run takes half an hour, goes wrong in a new way, and still gets you some family gossip, because your house is the Underworld and every relative has an opinion. Losing is half the fun here.\n\nAnd you can pet the three-headed dog. Worth it right there.",
+      "still": "Bz8l935Bv0Y.2"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with the studios that made these games. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Bethesda, on GIPHY",
+        "source": "https://giphy.com/bethesda"
+      },
+      {
+        "title": "Stardew Valley Trailer (Old Version)",
+        "author": "ConcernedApe, on YouTube",
+        "source": "https://www.youtube.com/watch?v=IcAZXEZQgRw"
+      },
+      {
+        "title": "GIFs",
+        "author": "The Witcher, on GIPHY",
+        "source": "https://giphy.com/witchergame"
+      },
+      {
+        "title": "Among Us Animated Show 📺 SGF Launch Trailer",
+        "author": "Innersloth, on YouTube",
+        "source": "https://www.youtube.com/watch?v=sxIxOZnkPoc"
+      },
+      {
+        "title": "Civilization VI: Rise and Fall Expansion Announcement Trailer",
+        "author": "Sid Meier's Civilization, on YouTube",
+        "source": "https://www.youtube.com/watch?v=IOT9T15mkX0"
+      },
+      {
+        "title": "Hades - v1.0 Launch Trailer",
+        "author": "Supergiant Games, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Bz8l935Bv0Y"
+      },
+      {
+        "title": "Among Us Roles Trailer (Standalone)",
+        "author": "Innersloth, on YouTube",
+        "source": "https://www.youtube.com/watch?v=bqibX3lW6_4"
+      },
+      {
+        "title": "Civilization VI: Gathering Storm Announce Trailer (NEW EXPANSION)",
+        "author": "Sid Meier's Civilization, on YouTube",
+        "source": "https://www.youtube.com/watch?v=trNUE32O-do"
+      }
+    ]
+  },
+  "art": {
+    "cover": "teal 🖥️ | PC GAMES / WHICH ONE / IS YOURS? | 🐉 🌱 | TAKE THE TEST",
+    "scene": "l1IBigonxrdhk7WyQ"
+  },
+  "cover": "cover-sc54b6570998fb295.webp"
+}

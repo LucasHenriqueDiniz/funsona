@@ -1,4 +1,5 @@
 import { hasPointOptions, type CreateQuiz, type Credits, type QuizTheme, type QuizType, type Reveal, type StoredQuizContent } from "@funsona/shared";
+import { language } from "@/lib/say";
 
 /** A quiz as the API sends it to the page that edits it. */
 export type SavedQuiz = {
@@ -13,6 +14,7 @@ export type SavedQuiz = {
   content: StoredQuizContent;
   settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits } | null;
   others_work?: boolean | null;
+  language?: CreateQuiz["language"];
 };
 
 export interface Option {
@@ -63,6 +65,8 @@ export interface Draft {
   theme: QuizTheme | null;
   /** Whether it is about a work or a brand of somebody else. Null until the author answers, and it counts as a yes. */
   othersWork: boolean | null;
+  /** The one it is written in. The lists of the site in that language are the ones that show it. */
+  language: CreateQuiz["language"];
   /** TRIVIA and PERSONALITY. */
   questions: Question[];
   outcomes: Outcome[];
@@ -89,7 +93,7 @@ export const isEmptyItem = ({ text, image_url }: { text: string; image_url?: str
 const many = <T,>(n: number, make: () => T) => Array.from({ length: n }, make);
 
 export const emptyDraft = (type: QuizType): Draft => ({
-  type, title: "", description: "", context: "", coverUrl: "", tags: "", theme: null, othersWork: null,
+  type, title: "", description: "", context: "", coverUrl: "", tags: "", theme: null, othersWork: null, language: language(),
   questions: [newQuestion()], outcomes: [],
   duels: [newQuestion()],
   ask: "", pictures: many(4, newPicture), reveal: "tiles",
@@ -185,6 +189,7 @@ export function draftOf(quiz: SavedQuiz): { draft: Draft; contentLocked: boolean
       tags: quiz.tags.join(", "),
       theme: quiz.settings?.theme ?? null,
       othersWork: quiz.others_work ?? null,
+      language: quiz.language ?? "pt",
       ...content,
     },
   };
@@ -260,7 +265,7 @@ export function quizToSave(draft: Draft, quiz?: SavedQuiz): CreateQuiz {
     content: contentToSave(draft),
     // Null takes the look off. Without the key, the API leaves what the quiz has.
     settings: { show_correct_answers: true, randomize_questions: false, theme: draft.theme },
-    language: "pt",
+    language: draft.language,
     tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
     others_work: draft.othersWork ?? undefined,
   };

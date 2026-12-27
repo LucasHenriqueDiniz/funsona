@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { categoryHue, categoryIcon, EVERY_CATEGORY_ICON } from "@/lib/categories";
 import { EXPLORE_PAGE_SIZE, exploreCategories, getCategoryText, getExploreCategoryFromAnySlug, getExploreCategoryUrl, quizMatchesCategory, sortOptions, type ExploreCategory } from "@/lib/explore-categories";
 import { matchesSearch } from "@funsona/shared";
+import { language, number, say, to } from "@/lib/say";
 
 interface Props {
   /** Every listed quiz, in the order of `sort`. The page loads it, to answer 503 when the API is down. */
@@ -16,15 +17,14 @@ interface Props {
   page?: number;
   search?: string;
   category?: ExploreCategory;
-  locale?: string;
 }
 
-const { catalogue, tag = null, sort = "", page = 1, search = "", category, locale = "pt" } = Astro.props;
+const { catalogue, tag = null, sort = "", page = 1, search = "", category } = Astro.props;
 const selectedCategory = category || getExploreCategoryFromAnySlug(tag);
-const basePath = selectedCategory ? getExploreCategoryUrl(selectedCategory.slug) : "/explore";
-const categoryText = selectedCategory ? getCategoryText(selectedCategory, locale) : null;
-const headline = categoryText?.headline || "Explore quizzes para qualquer mood.";
-const description = categoryText?.description || "Busque por tema, filtre por categoria e encontre o próximo quiz para jogar ou compartilhar.";
+const basePath = to(selectedCategory ? getExploreCategoryUrl(selectedCategory.slug) : "/explore");
+const categoryText = selectedCategory ? getCategoryText(selectedCategory) : null;
+const headline = categoryText?.headline || say("Explore quizzes para qualquer mood.");
+const description = categoryText?.description || say("Busque por tema, filtre por categoria e encontre o próximo quiz para jogar ou compartilhar.");
 const limit = EXPLORE_PAGE_SIZE;
 const pageNum = Math.max(1, page || 1);
 
@@ -40,7 +40,7 @@ function withParams(path: string, params: Record<string, string | undefined>) {
 const isCategoryMode = !!selectedCategory;
 // A tag that is not a category stays in the links, or sorting and paging would leave it.
 const tagParam = isCategoryMode ? undefined : tag || undefined;
-const params = new URLSearchParams();
+const params = new URLSearchParams({ lang: language() });
 if (sort) params.set("sort", sort);
 if (!isCategoryMode && tag) params.set("tag", tag);
 if (!isCategoryMode && search) params.set("search", search);
@@ -67,13 +67,13 @@ const totalPages = Math.max(1, Math.ceil(total / limit));
 // "Todos" and the categories. A phone shows two rows of three and opens the rest; the chosen one is always in sight.
 const PHONE_TILES = 6;
 const tiles = [
-  { name: "Todos", count: catalogue.length, icon: EVERY_CATEGORY_ICON, hue: undefined as number | undefined, href: withParams("/explore", { sort, search }), current: !selectedCategory },
+  { name: say("Todos"), count: catalogue.length, icon: EVERY_CATEGORY_ICON, hue: undefined as number | undefined, href: withParams(to("/explore"), { sort, search }), current: !selectedCategory },
   ...populatedCategories.map(({ cat, count }) => ({
-    name: getCategoryText(cat, locale).name,
+    name: getCategoryText(cat).name,
     count,
     icon: categoryIcon(cat),
     hue: categoryHue(cat),
-    href: withParams(getExploreCategoryUrl(cat.slug), { sort, search }),
+    href: withParams(to(getExploreCategoryUrl(cat.slug)), { sort, search }),
     current: selectedCategory?.slug === cat.slug,
   })),
 ];
@@ -103,11 +103,11 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
         type="search"
         name="search"
         value={search}
-        aria-label="Buscar quizzes"
-        placeholder={selectedCategory && categoryText ? `Buscar em ${categoryText.name.toLowerCase()}...` : "Buscar por tema, fandom ou assunto..."}
+        aria-label={say("Buscar quizzes")}
+        placeholder={selectedCategory && categoryText ? say("Buscar em {0}...", categoryText.name.toLowerCase()) : say("Buscar por tema, fandom ou assunto...")}
       />
-      {search && <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined })} class="act !px-2.5" aria-label="Limpar a busca" title="Limpar a busca"><Icon name="close" className="h-6 w-6" /></a>}
-      <button type="submit" class="btn btn-play min-h-12">Buscar</button>
+      {search && <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined })} class="act !px-2.5" aria-label={say("Limpar a busca")} title={say("Limpar a busca")}><Icon name="close" className="h-6 w-6" /></a>}
+      <button type="submit" class="btn btn-play min-h-12">{say("Buscar")}</button>
     </form>
   </div>
 </div>
@@ -116,7 +116,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
 
 <div class="beside">
 <div class="min-w-0">
-<nav id="categorias" aria-label="Categorias" class="scroll-mt-20 px-4 sm:px-6 lg:px-10">
+<nav id="categorias" aria-label={say("Categorias")} class="scroll-mt-20 px-4 sm:px-6 lg:px-10">
   <ul class="cats" data-folded={folded ? "" : undefined}>
     {tiles.map((tile, i) => (
       <li data-extra={folded && i >= inSight && !tile.current ? "" : undefined}>
@@ -132,7 +132,7 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
       <li class="cat-more">
         <button type="button" class="cat" aria-expanded="false">
           <Icon name="down" className="cat-icon" />
-          <span class="cat-name">Mais {tiles.length - PHONE_TILES + 1}</span>
+          <span class="cat-name">{say("Mais {0}", tiles.length - PHONE_TILES + 1)}</span>
         </button>
       </li>
     )}
@@ -144,20 +144,20 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   <p class="bar-count">
     {!apiError && (
       <>
-        <strong class="font-bold text-[var(--color-text-primary)]">{total.toLocaleString("pt-BR")}</strong>
-        {total === 1 ? " quiz" : " quizzes"}<span class="max-sm:sr-only">{total === 1 ? " encontrado" : " encontrados"}{search && <> para "<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}</span>
+        <strong class="font-bold text-[var(--color-text-primary)]">{number(total)}</strong>
+        {total === 1 ? " quiz" : " quizzes"}<span class="max-sm:sr-only">{total === 1 ? say(" encontrado") : say(" encontrados")}{search && <>{" "}{say("para \"")}<strong class="font-bold text-[var(--color-text-primary)]">{search}</strong>"</>}</span>
       </>
     )}
   </p>
-  <a href="#categorias" class="bar-back act -ml-3" aria-label={`Categoria: ${chosen.name}. Trocar`}>
+  <a href="#categorias" class="bar-back act -ml-3" aria-label={say("Categoria: {0}. Trocar", chosen.name)}>
     <span class="tinted contents" style={chosen.hue === undefined ? undefined : `--hue:${chosen.hue}`}><CategoryIcon d={chosen.icon} className="h-6 w-6 shrink-0 text-[var(--tint)]" /></span>
     <span class="font-bold text-[var(--color-text-primary)] max-sm:sr-only">{chosen.name}</span>
     <Icon name="up" className="h-4 w-4 shrink-0" />
   </a>
-  <ul class="-mr-3 flex" aria-label="Ordem">
-    {sortOptions.map((option) => (
+  <ul class="-mr-3 flex" aria-label={say("Ordem")}>
+    {sortOptions.map(({ label, value }) => ({ label: say(label), value })).map((option) => (
       <li>
-        <a href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })} aria-current={sort === option.value ? "true" : undefined} aria-label={option.label} class="sort"><span class="max-sm:hidden">Mais&nbsp;</span><span class="sort-word">{option.label.replace("Mais ", "")}</span></a>
+        <a href={withParams(basePath, { tag: tagParam, sort: option.value || undefined, search: search || undefined })} aria-current={sort === option.value ? "true" : undefined} aria-label={option.label} class="sort"><span class="max-sm:hidden">{option.label.split(" ")[0]}&nbsp;</span><span class="sort-word">{option.label.split(" ")[1]}</span></a>
       </li>
     ))}
   </ul>
@@ -171,36 +171,33 @@ const pageNumbers = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
   ) : (
     <div class="speech mx-auto mt-14 max-w-xl p-6 pt-9 text-center sm:p-9 sm:pt-11">
       <span class="speech-name">FunSona</span>
-      <p class="title text-[clamp(2.4rem,9vw,3.4rem)]">{apiError ? "Não conseguimos carregar os quizzes agora." : "Nenhum quiz encontrado."}</p>
-      <p class="mt-3 text-lg text-[var(--color-text-secondary)]">{apiError ? "Tente de novo em alguns minutos." : "Tente outro termo ou limpe os filtros."}</p>
+      <p class="title text-[clamp(2.4rem,9vw,3.4rem)]">{apiError ? say("Não conseguimos carregar os quizzes agora.") : say("Nenhum quiz encontrado.")}</p>
+      <p class="mt-3 text-lg text-[var(--color-text-secondary)]">{apiError ? say("Tente de novo em alguns minutos.") : say("Tente outro termo ou limpe os filtros.")}</p>
       {apiError
-        ? <a href={Astro.url.pathname + Astro.url.search} class="btn btn-play mt-6">Tentar de novo</a>
-        : <a href="/explore" class="btn btn-play mt-6">Ver todos os quizzes</a>}
+        ? <a href={to(Astro.url.pathname + Astro.url.search)} class="btn btn-play mt-6">{say("Tentar de novo")}</a>
+        : <a href={to("/explore")} class="btn btn-play mt-6">{say("Ver todos os quizzes")}</a>}
     </div>
   )}
 
   {totalPages > 1 && (
-    <nav aria-label="Páginas" class="mt-14 flex items-center justify-center gap-1">
+    <nav aria-label={say("Páginas")} class="mt-14 flex items-center justify-center gap-1">
       {pageNum > 1 && (
-        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })} class="page" aria-label="Página anterior"><Icon name="back" className="h-5 w-5" /></a>
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum - 1) })} class="page" aria-label={say("Página anterior")}><Icon name="back" className="h-5 w-5" /></a>
       )}
       {pageNumbers.map((p) => (
-        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })} class="page" aria-label={`Página ${p}`} aria-current={p === pageNum ? "page" : undefined}>{p}</a>
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(p) })} class="page" aria-label={say("Página {0}", p)} aria-current={p === pageNum ? "page" : undefined}>{p}</a>
       ))}
       {pageNum < totalPages && (
-        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })} class="page" aria-label="Próxima página"><Icon name="next" className="h-5 w-5" /></a>
+        <a href={withParams(basePath, { tag: tagParam, sort: sort || undefined, search: search || undefined, page: String(pageNum + 1) })} class="page" aria-label={say("Próxima página")}><Icon name="next" className="h-5 w-5" /></a>
       )}
     </nav>
   )}
 
   <!-- Editorial content — below the fold, crawlable, non-intrusive -->
   <div class="mt-20 max-w-3xl">
-    <h2 class="title text-[clamp(2.2rem,5vw,3.2rem)]">{categoryText?.longDescription ? `Sobre os quizzes de ${categoryText.name}` : "Sobre o catálogo de quizzes do FunSona"}</h2>
+    <h2 class="title text-[clamp(2.2rem,5vw,3.2rem)]">{categoryText?.longDescription ? say("Sobre os quizzes de {0}", categoryText.name) : say("Sobre o catálogo de quizzes do FunSona")}</h2>
     <p class="reading mt-4">
-      {categoryText?.longDescription || `Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens
-      próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais
-      curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a
-      descrição, o que ele mede, como a pontuação funciona e o link para jogar.`}
+      {categoryText?.longDescription || say("Esta página reúne o catálogo editorial do FunSona: quizzes de personalidade, cada um com imagens\n      próprias. Você pode filtrar por categoria, ordenar por mais recentes, mais\n      curtidos ou mais jogados, e pesquisar por palavra-chave. Cada quiz leva para a própria página, com a\n      descrição, o que ele mede, como a pontuação funciona e o link para jogar.")}
     </p>
   </div>
 

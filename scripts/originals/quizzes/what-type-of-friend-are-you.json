@@ -1,0 +1,673 @@
+{
+  "slug": "what-type-of-friend-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-amiga-voce-e",
+  "type": "PERSONALITY",
+  "title": "What type of friend are you? From the mom friend to the ghost",
+  "description": "The mom, the ghost, the fighter, the therapist, the photographer or the late one? Ten questions to find out who you are in your friend group.",
+  "tags": [
+    "Friendship",
+    "Funny",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every friend group has the same six. New names, new town, but there's always one carrying medicine in their bag and another one who just now replied to the message from March.\n\nAnswer thinking about your real group, the one whose chat has been renamed eleven times. Works for any crew, even if it's just you and two other people.",
+    "what_youll_learn": "Which of the six friends you are, why the group doesn't work without you and what they say when you leave the table. With love. Mostly.",
+    "how_scoring_works": "Each answer adds 2 points to one friend and 1 to another. The best part is dropping it in the group chat, everybody takes it and then you fight over who's the fighter."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The group is making plans to go out",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗓️",
+          "label": "I lock in day, time and who rides with who",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Saw it. I'll reply later. Was it last Friday?",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "That one place? Manager knows me, we've fought",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "I ask if the quiet one is okay",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📍",
+          "label": "I pick by the lighting",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😅",
+          "label": "Already confirmed. I'll get there at ten",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "barraqueira": 1
+          }
+        }
+      ],
+      "image": "question-89dabcf49611e51b.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A friend just got dumped",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "I'm at their door with food",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "Sent a seven-minute voice memo three days later",
+          "outcomeWeights": {
+            "sumida": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚗",
+          "label": "Give me that ex's address",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "I listen. I saw it coming from day one",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "They'll post a gorgeous pic today, taken by me",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕐",
+          "label": "Went to comfort them, they were already back",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-85d21b389ec2f536.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What's in your bag?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💊",
+          "label": "Meds, needle, thread, crackers",
+          "outcomeWeights": {
+            "mae": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍂",
+          "label": "A wedding invitation from last year",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔑",
+          "label": "A screwdriver. You never know",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "Tissues and a little notebook",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔋",
+          "label": "Three batteries and every color of lip balm",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪮",
+          "label": "The hair dryer, because I ran out the door",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-37a515ed67df9a0a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Somebody gave one of you a dirty look",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛑",
+          "label": "I get everybody out of there",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "I wasn't there. Somebody told me",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👊",
+          "label": "They had to hold my arm",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "I look at them for three seconds, they apologize",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📹",
+          "label": "I filmed the whole thing",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚕",
+          "label": "I got there at the end and needed the backstory",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-e4893cf30224b000.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Your nickname in the group would be",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐔",
+          "label": "“Mama”",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "“Urban legend”",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧨",
+          "label": "“Lawsuit”",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "“Therapy”",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📸",
+          "label": "“Turn to your good side”",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐢",
+          "label": "“On my way”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-36035059ac513323.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Friend trip. What ends up being your job?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "Putting sunscreen on six backs",
+          "outcomeWeights": {
+            "mae": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏝️",
+          "label": "I joined last minute, no clue who paid",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "Complaining at the front desk",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Deciding who sleeps with who, no drama",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "Waking everyone at five for the sunrise",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛬",
+          "label": "We almost missed the flight over me. Almost",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "barraqueira": 1
+          }
+        }
+      ],
+      "image": "question-fc4182c2c1815845.webp"
+    },
+    {
+      "id": "q7",
+      "title": "One of them showed up with someone new",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍝",
+          "label": "I invited them to dinner and asked about onions",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "Someone new? Since when?",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "Found their court records in nine minutes",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤨",
+          "label": "I liked them. But I noted one little thing",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👫",
+          "label": "They take crooked pictures. Tough",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙋",
+          "label": "I met them in month three, I missed the others",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-2a5f11a24361f4b3.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Group chat with 300 unread messages",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📌",
+          "label": "I read them all and reply one by one",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧹",
+          "label": "Three hundred? It's two thousand",
+          "outcomeWeights": {
+            "sumida": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "I skip straight to the drama",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "I read, then DM whoever sounded off",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖼️",
+          "label": "I check if anyone posted my picture",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "barraqueira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏩",
+          "label": "“Guys, sum it up”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-690808d574db14ab.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What do you say to them the most?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "“Text me when you get home”",
+          "outcomeWeights": {
+            "mae": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💌",
+          "label": "“I miss you, we need to hang out”",
+          "outcomeWeights": {
+            "sumida": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥊",
+          "label": "“They said WHAT?”",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "“And what do you think that means?”",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "fotografa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "“Stay right there, don't move”",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙏",
+          "label": "“Sorry, sorry, sorry”",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "sumida": 1
+          }
+        }
+      ],
+      "image": "question-3890c994c4315eb9.webp"
+    },
+    {
+      "id": "q10",
+      "title": "One of you has a birthday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧁",
+          "label": "I baked the cake",
+          "outcomeWeights": {
+            "mae": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗓️",
+          "label": "I said happy birthday a day late, beautifully",
+          "outcomeWeights": {
+            "sumida": 2,
+            "conselheira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "I started a “who's your crush” chant, chaos",
+          "outcomeWeights": {
+            "barraqueira": 2,
+            "atrasada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💐",
+          "label": "I wrote a letter by hand",
+          "outcomeWeights": {
+            "conselheira": 2,
+            "sumida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎥",
+          "label": "I made a video with photos since 2012",
+          "outcomeWeights": {
+            "fotografa": 2,
+            "mae": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎁",
+          "label": "Showed up with the gift still in the store bag",
+          "outcomeWeights": {
+            "atrasada": 2,
+            "fotografa": 1
+          }
+        }
+      ],
+      "image": "question-e4de68b618b79d59.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "mae",
+      "title": "The mom friend",
+      "description": "“Did you bring a jacket?” They're thirty with their own business, and you asked if they brought a jacket.\n\nYour bag is home to a pharmacy, a snack and a charger that fits everybody. You know who's allergic to shrimp and who's still crying over that loser. The whole group sleeps better because you exist.\n\nAnd who asks if YOU got home okay? Send them this so they see.",
+      "image": "outcome-ed58fb6e067171a1.webp"
+    },
+    {
+      "key": "sumida",
+      "title": "The ghost",
+      "description": "Last seen: Carol's birthday. In 2025.\n\nYou love your friends and you don't answer texts, and both are true at once. Then one day you pop up out of nowhere, with a seven-minute voice memo, and the conversation picks up like you hung out yesterday.\n\nThey don't even blink anymore. But one little heart on a random Wednesday, for no reason, works miracles.",
+      "image": "outcome-43a4c71219422f84.webp"
+    },
+    {
+      "key": "barraqueira",
+      "title": "The fighter with a good heart",
+      "description": "Somebody gave your friend a dirty look. Your friend didn't even see it. You already took your earrings out.\n\nYou fight in lines, at the bank, in the comments and with everyone's ex, in alphabetical order. Half the time you were right. The other half you all switched bars.\n\nNobody in the world feels as defended as your friends. Just let them win a fight on their own once in a while.",
+      "image": "outcome-0aaeab373f785e1f.webp"
+    },
+    {
+      "key": "conselheira",
+      "title": "The therapist friend",
+      "description": "They tell you the whole thing, you listen to the end, take a sip of tea and say one sentence. Silence. Someone cries.\n\nYou see far and talk low. You warned them about three partners, two jobs and one set of bangs, and never said “I told you so,” you just raised an eyebrow.\n\nOne thing: your own life has been a little short on advice. Sit on the other side of the table today.",
+      "image": "outcome-576dea96221d888e.webp"
+    },
+    {
+      "key": "fotografa",
+      "title": "The official photographer",
+      "description": "“One more. For real this time. Now laughing.”\n\nThe group only has memories because of you. You find the light, move the table, make Carol stand on a chair, and the result is that everybody has a decent profile picture. You're barely in any of them.\n\nHand someone your phone. It'll come out blurry, and in ten years that's the one you'll want.",
+      "image": "outcome-7c8c3593adfd2ac7.webp"
+    },
+    {
+      "key": "atrasada",
+      "title": "The one who's “leaving now”",
+      "description": "The plan said eight. At 8:20 you texted “guys what are you wearing?”\n\nYou arrive when dessert is already ordered, looking amazing, with a great story about why, and in five minutes the table is crying laughing. They're cussing you out right up until you walk in.\n\nThere's a group chat without you where the meeting time is different. Now you know.",
+      "image": "outcome-6d3169bd144b5fea.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink macaws | WHAT TYPE / OF FRIEND / ARE YOU? | 💅 📱 ❤️ | TAKE THE TEST"
+  },
+  "cover": "cover-sfd43332bb40aa748.webp"
+}

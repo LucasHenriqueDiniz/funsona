@@ -89,9 +89,11 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
 - **Pages reads the `wrangler.toml` at the repo root**, not `apps/web/wrangler.toml`.
 - **Security headers and the CSP are set in `apps/web/src/middleware.ts`.** Cloudflare ignores
   `public/_headers` for routes the Worker handles. A new third-party script needs its host there.
-- **Only `pt` pages exist.** Astro's i18n config lists `pt` (no prefix), `en` and `es`, but no page is
-  built under `/en/` or `/es/`, so those answer 404. A quiz exists in one language, and `/en/quiz/*` and
-  `/es/quiz/*` redirect to `/quiz/*`.
+- **The site speaks Portuguese and English, and a quiz speaks one language.** Every page answers under `/en`
+  too, from the same file, and lists only the quizzes in English. A quiz keeps `/quiz/<slug>` in both, and in
+  English it is another quiz, with the same pictures (`scripts/originals/versions.mjs`). Write a text of the
+  interface as `say("em português")`, a list made once as `text("…")`, and its English in `lib/words/en/`:
+  `words.test.ts` and the types fail without them. An address of the site goes through `to("/explore")`.
 - **Quiz slugs and outcome keys are stable.** A renamed slug loses its Search history; a renamed
   outcome key loses its image.
 

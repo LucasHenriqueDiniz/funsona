@@ -43,7 +43,12 @@ The stack before July 2026, and why it changed, is in `docs/research/README.md` 
 - **Adapter**: `@astrojs/cloudflare` with `output: "server"` for SSR on the edge.
 - **Data**: only through the API. Server-rendered pages call it through the `API` service binding (`apps/web/src/lib/api-transport.ts`), not over the internet, where Bot Fight Mode challenged them.
 - **Images**: uploaded to the API (`POST /media/quiz-images/upload`, `POST /api/users/me/media`), which stores them in R2 and serves them from `/media/*`. No transforms.
-- **i18n**: Astro's i18n config lists `pt`, `en` and `es`, with no prefix for `pt`, but only `pt` pages exist: `/en/*` and `/es/*` answer 404, and `/en/quiz/*` and `/es/quiz/*` redirect to `/quiz/*` (`apps/web/src/middleware.ts`).
+- **Languages**: Portuguese with no prefix and English under `/en`, since 2026-12-27. A quiz has one language (`quizzes.language`) and one address, `/quiz/<slug>`; the lists, the search and the home of a language show only its quizzes.
+  - One file makes both pages. `pages/en/[...page].astro` rewrites `/en/explore` to `/explore`, and `lib/speaking.ts` keeps the language of each request in an `AsyncLocalStorage`, so two visitors at the same time do not mix.
+  - A text is written in Portuguese where it is used, `say("Jogar agora")`, and `lib/words/en/` has the English by that text: `islands.ts` goes to the browser as `/words/en.js`, only on English pages, and `pages.ts` stays on the server. Not Astro's i18n: it routes, and it translates nothing.
+  - The same quiz in English is another row with the same pictures on R2. `settings.versions` has the addresses of the two, for the `hreflang` and for the switch of language. A quiz with no version sends the reader to the home of the other language.
+  - A page that exists in both has `hreflang` for each and `x-default` for the English one. Nobody is redirected by the language of the browser: a note offers the other page.
+  - The daily challenge is only in Portuguese.
 
 ### Hono + Cloudflare Worker (API)
 

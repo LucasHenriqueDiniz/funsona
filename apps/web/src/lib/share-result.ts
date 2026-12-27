@@ -1,4 +1,5 @@
 import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { say } from "@/lib/say";
 
 /** A result ready to send: the words, the link and, when the browser could draw it, the picture. */
 export interface SharedResult {
@@ -9,7 +10,7 @@ export interface SharedResult {
 
 export function resultMessage(quiz: { title: string; slug: string }, resultTitle: string): Pick<SharedResult, "text" | "url"> {
   return {
-    text: `Joguei "${quiz.title}" no FunSona e meu resultado foi: ${resultTitle}`,
+    text: say("Joguei \"{0}\" no FunSona e meu resultado foi: {1}", quiz.title, resultTitle),
     url: `${window.location.origin}/quiz/${quiz.slug}`,
   };
 }
@@ -68,7 +69,7 @@ export async function drawShareImage(
     await document.fonts.ready;
     await draw(context, canvas.width, canvas.height);
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
-    return blob && new File([blob], "meu-resultado-funsona.jpg", { type: "image/jpeg" });
+    return blob && new File([blob], say("meu-resultado-funsona.jpg"), { type: "image/jpeg" });
   } catch {
     return null;
   }

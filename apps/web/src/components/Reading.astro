@@ -1,6 +1,7 @@
 ---
 import Icon from "@/components/ui/Icon";
 import { coverHue, coverPicture } from "@/lib/picture";
+import { say } from "@/lib/say";
 
 // A page to read: the title, the date, an index of the text and one comfortable column. The legal pages and the guides
 // use it. The index is made from the text's own h2, so it cannot disagree with it.
@@ -41,7 +42,7 @@ const text = (await Astro.slots.render("default")).replace(/<h2([^>]*)>([\s\S]*?
 
   {parts.length > 2 && (
     <details class="index">
-      <summary>Neste texto<Icon name="down" className="h-5 w-5" /></summary>
+      <summary>{say("Neste texto")}<Icon name="down" className="h-5 w-5" /></summary>
       <ol>
         {parts.map((part) => <li><a href={`#${part.id}`} set:html={part.name} /></li>)}
       </ol>

@@ -1,0 +1,669 @@
+{
+  "slug": "what-does-2027-have-in-store-for-you",
+  "language": "en",
+  "version_of": "o-que-2027-reserva-pra-voce",
+  "type": "PERSONALITY",
+  "title": "What does 2027 have in store for you? A quiz with eight predictions",
+  "description": "Money, love, a move, a trip or a pet you didn't ask for. Ten questions and one prediction for your 2027, no psychic fee.",
+  "tags": [
+    "Funny",
+    "Personality",
+    "New Year"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "We can't see the future. But we see very clearly what people answer when asked about their sock drawer, and that says more than any tea leaves.\n\nThese are ten questions about what you've been up to at the end of 2026. Next year is usually more of that, just with newer phones.",
+    "what_youll_learn": "One prediction out of eight: money, love, a new place, a new job, a trip, rest, a friendship coming back or a pet. It comes with the month things should heat up, which we guessed with tons of confidence.",
+    "how_scoring_works": "Each answer gives 2 points to one prediction and 1 to another. Didn't happen by December? Complain to us in December, the site's right here. This is for fun, so don't quit your job or buy plane tickets because of your result."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "How's your sock drawer?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌈",
+          "label": "Sorted by color",
+          "outcomeWeights": {
+            "casa": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "Lots of socks with no partner",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧺",
+          "label": "Half of it's on the floor",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩴",
+          "label": "I don't wear socks, I live in slides",
+          "outcomeWeights": {
+            "viagem": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-ce53e61b5fc54498.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What tab's been open on your phone for over a month?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏢",
+          "label": "Apartments",
+          "outcomeWeights": {
+            "casa": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✈️",
+          "label": "Cheap flights",
+          "outcomeWeights": {
+            "viagem": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "A job listing",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👤",
+          "label": "One person's profile",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "Baby animal videos",
+          "outcomeWeights": {
+            "bicho": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-a9cc7705261d09b7.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Sunday, 6 p.m. What do you feel?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😰",
+          "label": "Chest gets tight. Monday's coming",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Like calling someone",
+          "outcomeWeights": {
+            "amizade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Sleepy, I'm always sleepy",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "Hungry",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Like getting in the car and not coming back",
+          "outcomeWeights": {
+            "viagem": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-9a58376f266e4f93.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You found $20 in your coat pocket",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍔",
+          "label": "Already spent it, on a snack and another snack",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏺",
+          "label": "Put it in the trip jar",
+          "outcomeWeights": {
+            "viagem": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Bought something for somebody",
+          "outcomeWeights": {
+            "amizade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪴",
+          "label": "Bought a plant",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔍",
+          "label": "Checked every other pocket",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-b6e6eff78590b83e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Who called you last?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👩",
+          "label": "My mom",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏦",
+          "label": "The bank",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "A number I didn't know, still thinking about it",
+          "outcomeWeights": {
+            "amor": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "A friend, and I didn't pick up",
+          "outcomeWeights": {
+            "amizade": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-f85c5df42d5587f6.webp"
+    },
+    {
+      "id": "q6",
+      "title": "You have a free Saturday. Actually free.",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "I don't get up",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "I rearrange the living room",
+          "outcomeWeights": {
+            "casa": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧭",
+          "label": "I head out with no idea where",
+          "outcomeWeights": {
+            "viagem": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "I handle a thing that makes a few bucks",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "I round up those people who can never make it",
+          "outcomeWeights": {
+            "amizade": 2,
+            "viagem": 1
+          }
+        }
+      ],
+      "image": "question-3187bde3a10862a6.webp"
+    },
+    {
+      "id": "q7",
+      "title": "A dog followed you for three blocks",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "He's right here next to me",
+          "outcomeWeights": {
+            "bicho": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💧",
+          "label": "Gave him water and looked for the owner",
+          "outcomeWeights": {
+            "amizade": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌟",
+          "label": "I took it as a sign",
+          "outcomeWeights": {
+            "amor": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "I talked to him about my job",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-63c45a5f7ee77edc.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What did you say most in 2026?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "\"I'm so tired\"",
+          "outcomeWeights": {
+            "descanso": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "\"We should hang out\"",
+          "outcomeWeights": {
+            "amizade": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "\"How much is it?\"",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧳",
+          "label": "\"I gotta get out of here\"",
+          "outcomeWeights": {
+            "casa": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥹",
+          "label": "\"Aww\"",
+          "outcomeWeights": {
+            "bicho": 2,
+            "amor": 1
+          }
+        }
+      ],
+      "image": "question-950df2c917ec7aaf.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Pick a place to sit",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌴",
+          "label": "The hammock",
+          "outcomeWeights": {
+            "descanso": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪟",
+          "label": "The window seat on a plane",
+          "outcomeWeights": {
+            "viagem": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "The couch corner that's already my shape",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Next to whoever's alone at the party",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👑",
+          "label": "The head of the table",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-cb02bfbdc351cb3f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Today's fortune says \"someone is thinking of you.\" Who?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👔",
+          "label": "My manager",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "Someone I haven't talked to in years",
+          "outcomeWeights": {
+            "amizade": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "Hopefully who I think it is",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈",
+          "label": "The neighbor's cat",
+          "outcomeWeights": {
+            "bicho": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏡",
+          "label": "The real estate lady",
+          "outcomeWeights": {
+            "casa": 2,
+            "dinheiro": 1
+          }
+        }
+      ],
+      "image": "question-4e7ac522b7a46f5e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "dinheiro",
+      "title": "2027 brings money",
+      "description": "It's coming in. We saw it come in. What we couldn't see was it staying.\n\nSome extra cash you weren't expecting shows up around May: a settlement, a sale, somebody who owed you and remembered. You'll have two great weeks, you'll buy a round, you'll say \"I got this.\"\n\nStash half the day it lands. Seriously, same day, because by the next one it's already an air fryer.",
+      "image": "outcome-01dbd466219ab9c2.webp"
+    },
+    {
+      "key": "amor",
+      "title": "2027 brings love",
+      "description": "And it comes from the most boring place possible. A line, your apartment building, a kid's birthday party.\n\nYou're looking the wrong way, at the pretty profile and the chat going nowhere. The one who shows up is someone you've already seen and didn't notice, with some silly topic that lasts two hours.\n\nIf you're already with someone, the prediction still counts, because there's a side of them you haven't seen in a while. Take them to dinner.",
+      "image": "outcome-8e918e5d821a9c6e.webp"
+    },
+    {
+      "key": "casa",
+      "title": "2027 brings a new place",
+      "description": "Start collecting cardboard boxes.\n\nCould be a new neighborhood, a new city or just a new room, but that wall you're staring at has given all it's got. There'll be a week in July when you eat off a box and it's the best pizza of your life.\n\nTip from someone who's moved: the screwdriver and the toilet paper ride with you in the car.",
+      "image": "outcome-4e2a1435f65b4a42.webp"
+    },
+    {
+      "key": "trabalho",
+      "title": "2027 brings a new job",
+      "description": "You already quit. You just haven't told the company.\n\nIt's all in your answers: the Sunday sigh, the resume open in a tab, that \"morning all\" getting shorter in the work chat. The offer comes from someone you helped once and forgot about.\n\nDon't slam the door on the way out. Whoever's on the other side of it sometimes turns out to be your next boss.",
+      "image": "outcome-d6076c86eb39f88d.webp"
+    },
+    {
+      "key": "viagem",
+      "title": "2027 brings a trip",
+      "description": "It's not the one you've been planning for three years. That one stays on Pinterest.\n\nIt's one that pops up suddenly, badly explained, with a flight at a horrible hour and a person you barely know. It'll rain two of the five days and you'll tell this story until you're seventy.\n\nCheck that your ID hasn't expired. Do it today.",
+      "image": "outcome-8b97bae6f63e8230.webp"
+    },
+    {
+      "key": "descanso",
+      "title": "2027 brings rest",
+      "description": "The easy way or the hard way.\n\nYou're running on coffee and \"I'll sleep later,\" and your body has sent the first warning. The forecast is a slower year, and at first you'll think something's wrong. You'll get in bed at nine thirty and stare at the ceiling, waiting for someone to ask you for something.\n\nNobody will. Go to sleep.",
+      "image": "outcome-d9dbc5c12bae75a3.webp"
+    },
+    {
+      "key": "amizade",
+      "title": "2027 brings someone back",
+      "description": "There's a person you think of every time you pass a certain place. You two didn't even fight, life just kept shoving stuff in between.\n\nThey come back. They text, or appear at a wedding, or you finally grow a spine and write first. In ten minutes you'll be laughing at the same dumb thing as before.\n\nDon't wait for a wedding, those are expensive.",
+      "image": "outcome-42741ee2bb48d013.webp"
+    },
+    {
+      "key": "bicho",
+      "title": "2027 brings a pet",
+      "description": "You said you didn't want one. Everyone says that.\n\nIt'll be a Tuesday, it'll be raining and it'll be under a car. Or a friend will call saying it's just for two weeks. You've already got the name, we know, because the quiz asked you one thing and you answered another.\n\nBuy a lint roller. Two, actually.",
+      "image": "outcome-8d9cd70bea1e8a55.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "grape",
+      "subject": [
+        {
+          "photo": "owl-angry",
+          "at": [
+            640,
+            200
+          ],
+          "wide": 380,
+          "share": [
+            850,
+            210,
+            340
+          ]
+        }
+      ],
+      "pocket": 575,
+      "pocketColour": "#2a0560",
+      "stickers": [
+        [
+          "ball",
+          640,
+          660,
+          330,
+          0
+        ],
+        [
+          "2027",
+          1080,
+          260,
+          210,
+          8
+        ],
+        [
+          "star",
+          190,
+          200,
+          150,
+          -12
+        ],
+        [
+          "star",
+          290,
+          440,
+          90,
+          14
+        ],
+        [
+          "spark",
+          1130,
+          520,
+          120,
+          0,
+          "#ffe11a"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "2027:",
+            160,
+            260
+          ],
+          [
+            "WHAT'S",
+            330,
+            165,
+            "#ffe11a"
+          ],
+          [
+            "COMING?",
+            465,
+            165,
+            "#fff"
+          ]
+        ],
+        "pocket": 500,
+        "stickers": [
+          [
+            "ball",
+            850,
+            510,
+            210,
+            0
+          ],
+          [
+            "star",
+            1110,
+            120,
+            110,
+            12
+          ]
+        ],
+        "go": "SEE THE FUTURE",
+        "goAt": [
+          300,
+          575
+        ]
+      }
+    },
+    "q6": "yellow 📅 ☀️ \"FREE!\""
+  },
+  "cover": "cover-s5d33bddb862714ea.webp"
+}

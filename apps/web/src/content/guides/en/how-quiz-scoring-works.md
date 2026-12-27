@@ -1,50 +1,66 @@
 ---
 title: "How quiz scoring works on FunSona"
-description: "Understand the difference between trivia and personality quizzes, how each answer is counted, and how your final result is calculated on FunSona."
+description: "One point per right answer in trivia, points per result in personality quizzes, and what happens in a tie. With the math of the Hogwarts quiz, all 5,242,880 ways to answer it."
 locale: "en"
-publishedDate: 2026-07-16
+publishedDate: 2026-12-27
 tags: ["scoring", "trivia", "personality", "how-it-works"]
 ---
 
-If you've played more than one quiz on FunSona, you've probably noticed they don't all work the same way. Some end with a score, like "you got 7 out of 10 right." Others end with a result, like "you're the Adventurer type." That's not random — it's two completely different scoring systems, built for two different kinds of experience. This guide explains how each one works under the hood, so you understand what's happening while you play (and, if you create quizzes, so you can design better questions and results).
+You finish a quiz and the screen says "Your color is blue", or "7/10". Something counted your answers to get there. This page is how the counting works, tie rule included. It's the same rule that runs in your browser when you tap the last answer.
 
-## The two quiz types
+## Trivia: one point each
 
-Every quiz on FunSona belongs to one of two types: **Trivia** or **Personality**. That choice is made by the creator when they build the quiz, and it completely determines how answers get processed afterward.
+In a trivia quiz one answer per question is right and the others aren't. Right is worth one point. Wrong is worth zero, and nobody takes a point away from you.
 
-**Trivia** quizzes have right and wrong answers. Think knowledge questions about pop culture, history, science, or trivia about a specific fandom — things like "which of these countries is in South America?" or "what year was this movie released?" Every question has one option marked correct by the creator, and the game simply counts how many you got right.
+The title at the end depends on that number and nothing else:
 
-**Personality** quizzes don't have a right or wrong answer. Think of questions like "how do you react when a friend cancels plans last minute?" — there's no "correct" answer to that, just an answer that fits you best. Every answer option in this type of quiz is linked to a possible result (say, "Adventurer," "Homebody," "Strategist"), and at the end the quiz looks at which result showed up most often across your choices.
+- **Perfect!** if you got every single one.
+- **Great job!** if you got more than half.
+- **Keep practicing** for everything below that.
 
-## How Trivia scoring works
+More than half means more than half. In a quiz with 16 questions, like our [flag quiz](/quiz/flag-quiz), 9 gets you "Great job!" and 8 doesn't. Our trivia quizzes also show the answer key at the end, with what you picked next to what was right, so you can go argue with it.
 
-Behind the scenes, every answer option in a Trivia question carries a simple flag: it's either marked correct or it isn't. When you answer and pick the option marked correct, that adds one point to your score. If you pick a wrong option, no point is added — but the quiz moves on to the next question with no extra penalty.
+## Personality: every answer is a vote
 
-At the end of the quiz, FunSona adds up your total points and compares it to the total number of questions. That number — points earned out of points possible — is your final score, something like "8 out of 10 correct." There's no partial credit within a single question: you either pick the right option, or you don't score on that one. This keeps the system simple and transparent — you always know exactly why you ended up with the score you got, and can even mentally review which questions you missed.
+There's no right answer here. Each answer hands out points to one or more results, the site adds them up, and the result with the most points is yours.
 
-Some creators configure Trivia quizzes to show the correct answers at the end (this is actually the default setting), which helps a lot if you want to learn from your mistakes, not just chase the highest score.
+Most of our quizzes give 2 points to one result and 1 to another. In [Which Magic color are you?](/quiz/which-magic-the-gathering-color-are-you), the first question says somebody gave you a sealed deck. "Looked up every single card before showing anyone" gives 2 points to blue, the color that wants to know everything, and 1 to black, which also likes knowing things, for other reasons.
 
-## How Personality scoring works
+Some answers are too obvious to split. In [Does my situationship like me?](/quiz/does-my-situationship-like-me), if the conversation always starts with them asking for your Netflix password, that's 3 points for the Wi-Fi and none for you.
 
-Personality quizzes use a very different logic, called result "tallying." Instead of every answer being worth a generic point, each option is linked to a specific result the creator defined while building the quiz. For example, in a quiz about "which element matches you," the option "I prefer to handle everything calmly and patiently" might be linked to the result "Water," while "I like to act fast and fearlessly" might be linked to "Fire."
+That's why a result can win without being your main pick in most questions. The single points pile up.
 
-As you answer, FunSona counts how many times each possible result was "chosen" through your answers. At the end of the questions, whichever result accumulated the most picks is the one that shows up as yours — literally the result most voted for by your own answers. If there's a tie between two results, the system uses the order the results were registered by the quiz creator as a tiebreaker, so there's normally no ambiguity about which result you get.
+## Ties
 
-This means the quality of a personality quiz depends a lot on how the creator distributed the links between answers and results. A good personality quiz tries to make sure every possible result has a real chance of showing up — no result should be "hidden" behind near-impossible combinations of choices, and none should dominate just because it's linked to overly obvious answers.
+Two results can end with the same total. When that happens, the one that scored first wins. If both scored in the same answer, the main one goes first.
 
-## Why the two systems are kept separate
+So the order only matters in a tie, and then the first questions weigh more than the last ones.
 
-It might seem like you could use the same system for everything, but mixing the two would break the experience of both formats. If a knowledge quiz used result tallying instead of right/wrong, there'd be no way to know how many questions you actually got right — you'd only know what "type" of wrong-answerer you are, which doesn't make sense for a knowledge test. Likewise, if a personality quiz tried to mark answers as right or wrong, it would be saying there's a "wrong" way to be yourself, which goes against the whole point of the format.
+How often does that happen? We ran the numbers on the [Hogwarts house quiz](/quiz/which-hogwarts-house-are-you-in). It has ten questions with four answers and a last one with five, so there are 5,242,880 different ways to fill it in. We computed every one of them:
 
-That's why, when you create a quiz on FunSona, the first decision you make — Trivia or Personality — isn't just a visual category. It completely changes how the system interprets every answer players give afterward.
+| House | Wins | Wins with no tie |
+|---|---|---|
+| Gryffindor | 27.49% | 23.65% |
+| Slytherin | 25.10% | 21.74% |
+| Hufflepuff | 24.15% | 21.19% |
+| Ravenclaw | 23.26% | 19.53% |
 
-## What this means if you're playing
+About 14% of all the combinations end in a tie for first place. The four houses land close to 25% each, which is what you want from a quiz where nobody is supposed to have an advantage.
 
-In practice, if you just want to play, here's what matters:
+That table is for someone answering at random, and you don't answer at random. A person who loses at board games and wants a rematch right now is going to keep picking Gryffindor answers, and gets there without needing any tie rule.
 
-- In **Trivia** quizzes, your score reflects exactly how many questions you got right — there's no "half right" and no extra penalty for a wrong answer, and you can try again to improve your score.
-- In **Personality** quizzes, your result reflects the dominant pattern in your answers — there's no "score," just a reflection of how you answered most of the questions, and playing again with different answers can (and should) give you a different result.
+## The Hogwarts quiz lets you ask
 
-Understanding this difference helps you get more out of each type of quiz: in Trivia, it's worth paying attention and trying to get as many right as possible; in Personality, it's worth answering honestly rather than trying to "win" a specific result — after all, there's no wrong result.
+The last question of that one is a request. In the books, Harry asked the Hat not to put him in Slytherin, and it listened. In the quiz your request is worth 3 points. If two houses were close, it decides. If ten answers dragged you somewhere else, ten answers win.
 
-Want to understand how to build your own quizzes using these two systems? See our guide on [how to create a good personality quiz](/en/guides/how-to-create-a-good-personality-quiz), or browse [FunSona's most popular quiz categories](/en/guides/most-popular-quiz-categories-explained) for topic ideas.
+## What we keep
+
+The math happens in your browser. When you finish, the site gets the outcome and never the answers one by one.
+
+If you're not logged in, the quiz adds one to its play count and that's it. If you are, your account also keeps which result you got and the XP that came with it. [How gay are you?](/quiz/how-gay-are-you) keeps even less. It counts that somebody played and forgets the result, logged in or not.
+
+## Can I cheat?
+
+Sure. It's a quiz about which wizard house you belong to, there's no referee. The page of each quiz lists every possible result with the full text, so if you got Hufflepuff and you're still upset, go read the other three and pick a fight with us.
+
+If you'd rather build one, [here's how we write ours](/en/guides/how-to-create-a-good-personality-quiz).

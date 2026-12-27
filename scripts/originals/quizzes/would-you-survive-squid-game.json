@@ -1,0 +1,902 @@
+{
+  "slug": "would-you-survive-squid-game",
+  "language": "en",
+  "version_of": "voce-sobreviveria-ao-round-6",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Would you survive Squid Game? Find out which game gets you",
+  "description": "Red Light, Green Light, sugar honeycombs, the glass bridge. Ten questions tell you how far you'd get in Squid Game. Season one spoilers.",
+  "tags": [
+    "Series",
+    "Funny",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everyone who watched Squid Game said \"I'd breeze through the first one.\" There are 456 people in green tracksuits and more than half of them said the same thing.\n\nThere's no giant doll here, just ten questions about how you act in lines, at board games and when someone asks you to trust them. The games are the six from season one, in the order they show up.",
+    "what_youll_learn": "Which of the six games takes you out: Red Light, Green Light, the sugar honeycombs, tug of war, marbles, the glass bridge or the Squid Game itself. Or whether you walk out with the giant piggy bank.",
+    "how_scoring_works": "There are six stages. Each answer adds the most to one of them and a little to its neighbors, and your result is the stage with the highest total. It doesn't measure courage or brains. It measures whether you sneeze when you can't."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A man in a suit asks you to play at the station",
+      "gif": "tcO763QEwhasuLXyp0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "I don't talk to strangers at train stations",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍦",
+          "label": "I played for the ice cream money",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "I played, lost, played again",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤨",
+          "label": "I asked what he gets out of it",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📇",
+          "label": "I took the card and tossed it at home",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👯",
+          "label": "I played, and brought a friend",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "At the DMV you're number 212, they're calling 87",
+      "gif": "XbHSptPtq7ib5i9Tox",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "I already left",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "I chatted with four people",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "I'm sitting still, playing a game on my phone",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦵",
+          "label": "My leg would not stop bouncing",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👵",
+          "label": "I traded numbers with an old lady",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏱️",
+          "label": "I figured out when it'd be and came back then",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Which kids' game was yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙈",
+          "label": "Hide-and-seek, and I giggled in my hiding spot",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪢",
+          "label": "Jump rope",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏐",
+          "label": "Dodgeball, with the whole team",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "Marbles, and I gave back the ones I won",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦶",
+          "label": "Hopscotch",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📜",
+          "label": "Any game where I made the rules",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-e90353e5b1fa25b4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Family board game night. How does it end?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦵",
+          "label": "I flipped the board by accident, with my knee",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "I quit, it was taking forever",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👭",
+          "label": "I teamed up with my sister",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "I let my grandma win",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😩",
+          "label": "I lost by one point",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏆",
+          "label": "I won. Nobody wants to play with me anymore",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-9dcc955a4eed49c8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Someone you just met says \"trust me\"",
+      "gif": "NTEyfNzEmOSlEmiVVM",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "I trusted them",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "I trusted them, and introduced them around",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥰",
+          "label": "I trusted them, and liked them too",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫵",
+          "label": "\"You go first\"",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "I smiled and did not trust them",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐕",
+          "label": "I was already gone, I saw a dog",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Pick a shape",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☂️",
+          "label": "Umbrella, it's the prettiest",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⭐",
+          "label": "Star",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⭕",
+          "label": "Circle",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔺",
+          "label": "Triangle",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😋",
+          "label": "Whatever. Can I eat it?",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "Whichever one is left",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ],
+      "image": "question-48b9c813f16126db.webp"
+    },
+    {
+      "id": "q7",
+      "title": "456 people sleeping in one room. Which bed is yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧗",
+          "label": "Top bunk, it's more fun",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💪",
+          "label": "Next to whoever looks strong",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😭",
+          "label": "Next to whoever's crying",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "The corner one, back against the wall",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "The one closest to the door",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥱",
+          "label": "The first one I saw, I was sleepy",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        }
+      ],
+      "image": "question-551a5d4e64e239ab.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Dinner is one boiled egg and a bottle of soda",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😋",
+          "label": "Ate it before sitting down",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "Complained to a guard",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Got with the group and we shared",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤲",
+          "label": "Gave half to someone",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐢",
+          "label": "Ate it slowly",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍾",
+          "label": "Ate it and saved the bottle",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        }
+      ],
+      "image": "question-022a588d859f7840.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You can quit now and go home. Voting's open.",
+      "gif": "50mQCYtgIHCX27MQSr",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "I've been here five minutes and I'm already done",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "I vote to leave and talk others into it",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "I vote however my group votes",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💸",
+          "label": "I leave, and then keep thinking about the money",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔢",
+          "label": "I count the votes before I vote",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😤",
+          "label": "I'm staying. I came this far",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Last question. Don't move.",
+      "gif": "vYgA05wKXUtudv6lVe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😉",
+          "label": "I blinked",
+          "outcomeWeights": {
+            "j1": 5,
+            "j2": 3,
+            "j3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "I moved when I read \"don't move\"",
+          "outcomeWeights": {
+            "j1": 3,
+            "j2": 4,
+            "j3": 3,
+            "j4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I'm holding someone's hand",
+          "outcomeWeights": {
+            "j2": 1,
+            "j3": 3,
+            "j4": 4,
+            "j5": 3,
+            "j6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I checked who's next to me",
+          "outcomeWeights": {
+            "j1": 1,
+            "j2": 3,
+            "j3": 4,
+            "j4": 3,
+            "j5": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧍",
+          "label": "I'm behind a tall person",
+          "outcomeWeights": {
+            "j4": 1,
+            "j5": 3,
+            "j6": 5
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐜",
+          "label": "I'm frozen, but it itches",
+          "outcomeWeights": {
+            "j3": 1,
+            "j4": 3,
+            "j5": 4,
+            "j6": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "j1",
+      "title": "You're out at Red Light, Green Light",
+      "description": "You lasted forty seconds.\n\nThe doll turned around and you were scratching your nose. Or you let out a nervous laugh. Or the person next to you fell and you went to see if they were okay, which is a lovely thing to do anywhere else.\n\nThe good news is you didn't have to spend another night in that bunk bed or eat that potato. In real life, people who can't sit still are the ones who get up when the doorbell rings.",
+      "gif": "gMayS1vx4gYeV1cvoX"
+    },
+    {
+      "key": "j2",
+      "title": "You're out at the sugar honeycombs",
+      "description": "You picked the umbrella. It looked cute.\n\nAnyone who watched knows you were supposed to get the triangle, and you even thought about it, but you were too embarrassed to switch lines. Your hand shook on the first point.\n\nYou're great with people and terrible at delicate stuff, like threading a needle and putting on a screen protector. If you ever end up there, lick the back of the candy. That's how Gi-hun got through.",
+      "gif": "tFDqKkxuBKfOUWOWOA"
+    },
+    {
+      "key": "j3",
+      "title": "You're out at tug of war",
+      "description": "It was the team's fault, and you're going to say that forever.\n\nYou picked your friends over the strong guys. You went with the old man, the girl who didn't talk to anyone and a dude who swore he worked out. On the show a team like that won, because they had a strategy. Yours had a chant.\n\nYou'd go out hugging everybody, which is very you.",
+      "gif": "Lkcl88lA1U3dMga3ih"
+    },
+    {
+      "key": "j4",
+      "title": "You're out at marbles",
+      "description": "It's the episode nobody can rewatch.\n\nYou get this far because you're smart, calm and people trust you. Then they tell you to pick a partner, you pick who you like most, and only then do they explain the rules.\n\nThat was it. You couldn't bring yourself to take the last marble out of their hand. Some people will call that weakness, and those people aren't going to be anybody's best man.",
+      "gif": "nCcIH9LBcdm350Gtbu"
+    },
+    {
+      "key": "j5",
+      "title": "You're out at the glass bridge",
+      "description": "You got far. It was the vest number that did you in.\n\nYou keep a cool head, you count other people's steps and you already figured out that going first is a terrible deal. But when it was time to pick a number, 3 was what was left, and no strategy saves you from going third on a bridge with eighteen pairs of glass panels.\n\nYou do everything right and sometimes you just get unlucky. That happens off the island too.",
+      "gif": "eIG0HfouRQJQr1wBzz"
+    },
+    {
+      "key": "j6",
+      "title": "You win Squid Game",
+      "description": "Congrats?\n\nYou can take the pressure, you know when to help and when to keep quiet, and that's a little scary. You get to the last game in a tux, exhausted and remembering everybody's name.\n\nGi-hun won 45.6 billion won, let it sit in the bank and dyed his hair red. You'd do the same, or blow it all on therapy, which is a better investment.",
+      "gif": "UmtW6BVToNM6pvoXx7"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Netflix. The GIFs from the show come from the official Netflix channels on GIPHY and play straight from there.",
+    "works": [
+      {
+        "title": "Squid Game GIFs",
+        "author": "Netflix, on GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#ff1f7d+#ff5fa2",
+      "stickers": [
+        [
+          "circle",
+          190,
+          240,
+          230,
+          0
+        ],
+        [
+          "triangle",
+          1095,
+          235,
+          250,
+          0
+        ],
+        [
+          "square",
+          1060,
+          600,
+          220,
+          8
+        ],
+        [
+          "dalgona",
+          640,
+          285,
+          480,
+          -6
+        ],
+        [
+          "456",
+          230,
+          590,
+          210,
+          -8,
+          "#19e6c1"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WOULD YOU",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "SURVIVE",
+            260,
+            185
+          ],
+          [
+            "SQUID GAME?",
+            415,
+            180,
+            "#19e6c1"
+          ]
+        ],
+        "stickers": [
+          [
+            "dalgona",
+            880,
+            250,
+            400,
+            -6
+          ],
+          [
+            "circle",
+            700,
+            540,
+            110,
+            0
+          ],
+          [
+            "triangle",
+            880,
+            540,
+            118,
+            0
+          ],
+          [
+            "square",
+            1060,
+            540,
+            108,
+            0
+          ]
+        ],
+        "goAt": [
+          300,
+          556
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "scene": "eIG0HfouRQJQr1wBzz"
+  },
+  "cover": "cover-s89dc53e616c1abb8.webp"
+}

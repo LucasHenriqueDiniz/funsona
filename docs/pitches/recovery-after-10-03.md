@@ -138,6 +138,7 @@ name them:
 | 2026-12-27 | the home opens with the quizzes of the season and the newest drawn covers, and not with the five most liked. The 66 pages do not change, but four of them lose their link from the home: `qual-personagem-overwatch-e-voce`, `qual-classe-de-rpg-combina-melhor-com-voce-descubra-sua-classe-ideal` and `qual-jogo-de-pc-voce-deve-jogar-a-seguir` (control), and `que-tipo-de-queijo-malcheiroso-voce-e-descubra-agora` (treatment). The six of "Em alta" keep theirs |
 | 2026-12-27 | the cards of drawn covers show their category again, and the 52 new quizzes about nobody else's work say "Oficial", on the card and beside the author. Not the 20 about brands, where the word would look like the brand's, nor the 66. On every card narrower than 192 px the category is a little smaller. "Trivia" and "Conhecimentos" take only quizzes with a right answer: eight personality tests left them. The 66 pages, and the 198 cards on them, say what they said |
 | 2026-12-27 | 34 of the 66 are other quizzes at the same address (below, D10). On a computer, a long title on a drawn cover is smaller: Play was under the first screen of a 1366 x 768 laptop on 40 of 54 pages about brands, and now on none of 106. The other 32 pages do not change |
+| 2026-12-27 | the site in English, under `/en`, with 89 quizzes of its own (below). The pages in Portuguese gain a link to the other language in the header and in the menu, and `hreflang` when the page exists in both. In a few places a space that the compiler dropped between two words is back. Title, description and text of the 32 other pages do not change |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -218,6 +219,7 @@ same counts:
 | 14:38–14:42 | 32 quizzes in, and then open | 698 / 14 / 83 → 698 / 46 / 83 → 698 / 14 / 115 | `2026-12-27-before-32-quizzes.sql` | `0000c5dc-00000000-0000514e-7daba2280d95eeb4bae67e6b37575c21` |
 | 15:41–15:46 | the 17 older quizzes of `scripts/originals/` get the new look (the words stay, and the credits say where the pictures are from now), and 23 quizzes go in and open | 698 / 14 / 115 → 698 / 37 / 115 → 698 / 14 / 138 | `2026-12-27-before-second-wave.sql` | `0000c5eb-00000000-0000514e-1f5abd273a90a8ec98628144ae93d2eb` |
 | 16:01 | three quizzes get the tag `Ano Novo`, which the home looks for | 698 / 14 / 138, no change | `2026-12-27-before-new-year-tag.sql` | `0000c5f2-00000000-0000514e-8ab0b14c9dad1f56530f5ac951d727b4` |
+| 18:26 | the 34 quizzes of the core about brands (above, D10), after the deploy of #143 | 698 / 14 / 138, no change; `others_work` goes from 66 empty / 52 no / 20 yes to 32 / 52 / 54 | `2026-12-27-before-34-brand-quizzes.sql` | `0000c613-00000000-0000514e-f1422d152e3672451e2fc6ba0902a2a5` |
 
 After them every row equals its file, the pages answer 200 with no `noindex` and no broken picture, the pages about brands have no ads
 script, the sitemap has the 138 quizzes of the database, and Bing was told of the new addresses. To undo a look, write the row back
@@ -232,6 +234,7 @@ channels on GIPHY and YouTube, and with `others_work = 1`, so they carry no ads 
   that a verdict asks for, so it reads "inconclusive" whatever the numbers. Whether a rewrite for value helps will not be known.
 - **Q1, the site, can still be read**, over the 66 addresses. The 34 had 803 of the 1,316 impressions of the baseline month, so a return
   would be of the new pages as much as of the old.
+- The other 32 pages say what they said, but for one card of their related quizzes: the 34 have their tags in Portuguese now, and left it.
 - Ten results are gone, most of them for another character, because no official picture of the first one was found. A count kept under an
   old key is not shown (`outcomesOf` in `quiz-counts.ts` lists the results that the quiz has now).
 

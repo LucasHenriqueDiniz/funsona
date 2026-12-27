@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { HANDLE } from "@funsona/shared";
 import { Field, FormError, SubmitButton, type FormSubmitEvent } from "@/components/ui/Form";
-import { HANDLE_INPUT, saveHandle } from "@/lib/handle";
+import { handleInput, saveHandle } from "@/lib/handle";
+import { say, translate } from "@/lib/say";
 
 /** The first time somebody comes from Google, who could not choose at the sign-up. */
 export default function ChooseHandle({ next }: { next: string }) {
@@ -24,10 +25,10 @@ export default function ChooseHandle({ next }: { next: string }) {
 
   return (
     <form onSubmit={save} className="auth-form">
-      <Field id="welcome-handle" label="Nome de usuário" hint={HANDLE.rules} value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="ex: maria_quiz" {...HANDLE_INPUT} />
+      <Field id="welcome-handle" label={say("Nome de usuário")} hint={translate(HANDLE.rules)} value={handle} onChange={(e) => setHandle(e.target.value)} placeholder={say("ex: maria_quiz")} {...handleInput()} />
       <FormError>{error}</FormError>
-      <SubmitButton busy={saving} busyLabel="Salvando...">Salvar e continuar</SubmitButton>
-      <a href={next} className="btn btn-quiet">Agora não</a>
+      <SubmitButton busy={saving} busyLabel={say("Salvando...")}>{say("Salvar e continuar")}</SubmitButton>
+      <a href={next} className="btn btn-quiet">{say("Agora não")}</a>
     </form>
   );
 }

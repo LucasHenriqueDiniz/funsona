@@ -1,6 +1,7 @@
 import { FRIENDS, friendsFrom, type FriendsQuestion, type StoredQuizContent } from "@funsona/shared";
 import { apiFetch } from "@/lib/auth-fetch";
 import { DEFAULT_TITLE, readyQuestions } from "@/lib/friends-ready";
+import { say, text, to } from "@/lib/say";
 
 // What this browser keeps about the quizzes for friends: who it is, what it answered and what its owner is still writing.
 
@@ -56,11 +57,11 @@ export function keepMyPlay(code: string, play: MyPlay | null) {
 export async function deleteMyPlay(code: string, id: string): Promise<string | null> {
   const res = await apiFetch(`/friends/${code}/plays/${id}`, { method: "DELETE", auth: "none", body: JSON.stringify({ browser: browserCode() }) });
   // 404: the author or the 90 days got there first.
-  if (res.error && res.status !== 404) return NOT_NOW;
+  if (res.error && res.status !== 404) return say(NOT_NOW);
   keepMyPlay(code, null);
   return null;
 }
-export const NOT_NOW = "Não deu certo agora. Veja a sua conexão e tente de novo.";
+export const NOT_NOW = text("Não deu certo agora. Veja a sua conexão e tente de novo.");
 
 /** Questions about the author, written and not published. `right` is empty until the author answers. */
 export interface FriendsDraft {
@@ -81,9 +82,9 @@ export function goToFriends({ title, content }: { title: string; content: Stored
     const kept = friendsDraft();
     // Who came this way before has the same questions there already.
     const others = (kept?.questions ?? readyQuestions()).filter(({ id }) => !written.some((question) => question.id === id));
-    keepFriendsDraft({ title: title.trim().slice(0, FRIENDS.title) || kept?.title || DEFAULT_TITLE, questions: [...written, ...others] });
+    keepFriendsDraft({ title: title.trim().slice(0, FRIENDS.title) || kept?.title || say(DEFAULT_TITLE), questions: [...written, ...others] });
   }
-  window.location.href = "/amigos/novo";
+  window.location.href = to("/amigos/novo");
 }
 
 /** A colour that is always the same for the same nickname. */

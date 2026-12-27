@@ -17,6 +17,7 @@ import TypePicker from "./editor/TypePicker";
 import { fieldId } from "./editor/parts";
 import type { QuizPayload } from "./play/quiz-content";
 import "@/styles/editor.css";
+import { say, translate } from "@/lib/say";
 
 /** How many missing things the page lists at once. */
 const PROBLEMS_SHOWN = 5;
@@ -104,9 +105,9 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
   const ofContent = ({ path }: QuizProblem) => path[0] === "content";
   const invalid: QuizProblem[] = [
     ...issues.filter((issue) => !ofContent(issue)),
-    ...(!quiz && draft.othersWork === null ? [{ path: ["others_work"], message: "Responda se o quiz é sobre uma obra ou marca que não é sua." }] : []),
+    ...(!quiz && draft.othersWork === null ? [{ path: ["others_work"], message: say("Responda se o quiz é sobre uma obra ou marca que não é sua.") }] : []),
     ...issues.filter(ofContent),
-    ...(draft.theme && !premium.has ? [{ path: ["settings", "theme"], message: "Este visual é do Premium. Volte ao padrão ou assine." }] : []),
+    ...(draft.theme && !premium.has ? [{ path: ["settings", "theme"], message: say("Este visual é do Premium. Volte ao padrão ou assine.") }] : []),
   ];
   const missing = invalid.filter(({ path }) => !quiz || path[0] in changes);
   // A quiz from before these rules opens with what to fix in it. That does not stop who only changes the rest.
@@ -153,7 +154,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
       body: JSON.stringify(quiz ? changes : quizData),
     });
     if (!res.data) {
-      setError(res.unauthenticated ? "Sua sessão expirou. Entre novamente." : res.error || (quiz ? "Erro ao salvar o quiz" : "Erro ao criar quiz"));
+      setError(res.unauthenticated ? say("Sua sessão expirou. Entre novamente.") : res.error || (quiz ? say("Erro ao salvar o quiz") : say("Erro ao criar quiz")));
       setLoading(false);
       // The button is fixed at the bottom of the screen and the message is at the top of the form.
       window.scrollTo({ top: 0 });
@@ -189,11 +190,11 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
   const content = (contentLocked ? quiz!.content : quizData.content) as QuizPayload["content"];
   const count = { TRIVIA: draft.questions.length, PERSONALITY: draft.questions.length, DUEL: draft.duels.length, GUESS: draft.pictures.length, TIER: draft.items.length }[type];
   const tabs: { id: Tab; label: string; count: number | null }[] = [
-    { id: "basic" as const, label: "Básico", count: null },
+    { id: "basic" as const, label: say("Básico"), count: null },
     // Before the questions, because each option leads to one of them.
-    ...(type === "PERSONALITY" && !contentLocked ? [{ id: "results" as const, label: "Resultados", count: draft.outcomes.length }] : []),
-    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: "Perguntas", PERSONALITY: "Perguntas", DUEL: "Perguntas", GUESS: "Imagens", TIER: "Itens" }[type], count }]),
-    ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: "Visual", count: null }] : []),
+    ...(type === "PERSONALITY" && !contentLocked ? [{ id: "results" as const, label: say("Resultados"), count: draft.outcomes.length }] : []),
+    ...(contentLocked ? [] : [{ id: "content" as const, label: { TRIVIA: say("Perguntas"), PERSONALITY: say("Perguntas"), DUEL: say("Perguntas"), GUESS: say("Imagens"), TIER: say("Itens") }[type], count }]),
+    ...(premium.has || premium.onSale || draft.theme ? [{ id: "look" as const, label: say("Visual"), count: null }] : []),
   ];
   const tab = { draft, change, onUploading };
   const better = contentLocked || keepsType || (type !== "TRIVIA" && type !== "PERSONALITY") ? null : typeByTitle(draft.title, friends);
@@ -215,28 +216,27 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
         {problems.length > 0 && (
           <div ref={problemsRef} tabIndex={-1} role="group" aria-labelledby="quiz-problems-title" className="note note-warn !block">
             <p id="quiz-problems-title" className="font-bold">
-              {triedToTest && !triedToPublish ? "Antes de testar:" : missing.length === 0 ? "Este quiz precisa de correção:" : quiz ? "Antes de salvar:" : "Antes de publicar:"}
+              {triedToTest && !triedToPublish ? say("Antes de testar:") : missing.length === 0 ? say("Este quiz precisa de correção:") : quiz ? say("Antes de salvar:") : say("Antes de publicar:")}
             </p>
             <ul>
               {problems.slice(0, PROBLEMS_SHOWN).map((problem) => (
                 <li key={problem.message}>
-                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4">{problem.message}</button>
+                  <button type="button" onClick={() => goToField(problem.path)} className="min-h-11 text-left underline underline-offset-4">{translate(problem.message)}</button>
                 </li>
               ))}
             </ul>
-            {problems.length > PROBLEMS_SHOWN && <p>E mais {problems.length - PROBLEMS_SHOWN} depois destes.</p>}
+            {problems.length > PROBLEMS_SHOWN && <p>{say("E mais {0} depois destes.", problems.length - PROBLEMS_SHOWN)}</p>}
           </div>
         )}
 
         {leavesListings && (
           <p className="note note-warn">
-            Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua
-            funcionando.
+            {say("Este quiz aparece nas listas do site. Quando você salvar uma mudança, ele sai das listas até a gente ler de novo. O link continua funcionando.")}
           </p>
         )}
         {contentLocked && (
           <p className="note">
-            As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.
+            {say("As perguntas e os resultados deste quiz são de um formato antigo, que esta página ainda não sabe mudar. O resto você pode editar.")}
           </p>
         )}
       </div>
@@ -260,17 +260,17 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
       {activeTab === "look" && <LookTab {...tab} premium={premium.has} />}
 
       <div className="editor-bar">
-        {keeping === "yes" && !quiz && <p role="status" className="editor-kept">Rascunho guardado neste aparelho</p>}
-        <button type="button" onClick={test} disabled={uploading} className="btn btn-quiet h-14 px-6 text-xl">Testar</button>
+        {keeping === "yes" && !quiz && <p role="status" className="editor-kept">{say("Rascunho guardado neste aparelho")}</p>}
+        <button type="button" onClick={test} disabled={uploading} className="btn btn-quiet h-14 px-6 text-xl">{say("Testar")}</button>
         <button type="submit" disabled={loading || uploading} className="btn btn-play h-14 px-8 text-xl max-sm:flex-1">
           {loading ? (
-            <><span className="spin" aria-hidden="true" />{quiz ? "Salvando..." : "Publicando..."}</>
+            <><span className="spin" aria-hidden="true" />{quiz ? say("Salvando...") : say("Publicando...")}</>
           ) : uploading ? (
-            "Enviando a imagem..."
+            say("Enviando a imagem...")
           ) : quiz ? (
-            "Salvar mudanças"
+            say("Salvar mudanças")
           ) : (
-            "Publicar Quiz"
+            say("Publicar Quiz")
           )}
         </button>
       </div>
@@ -278,7 +278,7 @@ export default function QuizEditor({ quiz, leavesListings = false, start = null,
       {testing && (
         <Rehearsal
           onLeave={() => setTesting(false)}
-          quiz={{ id: "", slug: quiz?.slug ?? "", title: draft.title.trim() || "Seu quiz", description: draft.description, cover_url: draft.coverUrl || SCENES.table, type, content, settings: { theme: draft.theme } }}
+          quiz={{ id: "", slug: quiz?.slug ?? "", title: draft.title.trim() || say("Seu quiz"), description: draft.description, cover_url: draft.coverUrl || SCENES.table, type, content, settings: { theme: draft.theme } }}
         />
       )}
     </form>

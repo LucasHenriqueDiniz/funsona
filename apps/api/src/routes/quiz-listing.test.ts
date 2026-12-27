@@ -58,3 +58,24 @@ test("a quiz about somebody else's work, or of a user who did not answer, is in 
     expect([isListed({ ...data, ads_eligible: false }), showsAds({ ...data, ads_eligible: false })]).toEqual([false, false]);
   }
 });
+
+test("a list has the quizzes of one language, and Portuguese when nobody says which", async () => {
+  const ana = await api.createUser();
+  for (const [slug, language, plays] of [["praia", "pt", 1], ["serra", "pt", 9], ["beach", "en", 5], ["mountain", "en", 0], ["playa", "es", 7]] as const) {
+    const { id } = await api.createQuiz(ana);
+    await api.env.DB.prepare("UPDATE quizzes SET slug = ?, title = ?, tags = '[\"viagem\"]', language = ?, attempts_count = ?, ads_eligible = 1 WHERE id = ?").bind(slug, `Quiz ${slug}`, language, plays, id).run();
+  }
+  const list = async (path: string, as?: typeof ana) => {
+    const { data, meta } = (await (await api.request(path, { as })).json()) as Listing;
+    return [data.map(({ slug }) => slug).sort(), meta.total];
+  };
+  for (const [asked, slugs] of [["", ["praia", "serra"]], ["lang=pt", ["praia", "serra"]], ["lang=en", ["beach", "mountain"]], ["lang=es", ["playa"]], ["lang=xx", ["praia", "serra"]]] as const) {
+    expect([asked, ...(await list(`/api/quizzes?${asked}`))]).toEqual([asked, slugs, slugs.length]);
+    expect([asked, ...(await list(`/api/quizzes?tag=viagem&search=quiz&${asked}`))]).toEqual([asked, slugs, slugs.length]);
+    expect([asked, (await list(`/api/quizzes/recommended/for-me?${asked}`, ana))[0]]).toEqual([asked, slugs]);
+  }
+  expect(await list("/api/quizzes?lang=en&min_attempts=1&sort=plays")).toEqual([["beach"], 1]);
+
+  // Its own address opens it for everybody.
+  expect((await api.request("/api/quizzes/beach")).status).toBe(200);
+});

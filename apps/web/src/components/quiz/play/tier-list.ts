@@ -3,6 +3,7 @@ import { balanceText, loadForCanvas } from "@/lib/share-result";
 import { hueOf } from "@/lib/quiz-look";
 import { drawAddress, drawCover, drawPlace } from "./share-card";
 import type { GameResult, Item, QuizPayload } from "./quiz-content";
+import { say } from "@/lib/say";
 
 /** The ids of the items of each row, in order. What is in none of them was not placed yet. */
 export type Board = Record<Tier, string[]>;
@@ -52,14 +53,14 @@ export function tierResult(list: Compared[]): GameResult {
   const counted = list.some(({ crowd }) => crowd);
   return {
     type: "game",
-    value: best ? `${best.item.text} no topo` : "Lista vazia",
-    name: "Sua tier list",
-    title: best ? `${best.item.text} no topo` : "Lista vazia",
+    value: best ? say("{0} no topo", best.item.text) : say("Lista vazia"),
+    name: say("Sua tier list"),
+    title: best ? say("{0} no topo", best.item.text) : say("Lista vazia"),
     description: furthest && furthest.apart > 1
-      ? `Onde você mais discorda de todo mundo: ${furthest.item.text}. Você pôs em ${furthest.mine}, e a maioria põe em ${furthest.crowd}.`
+      ? say("Onde você mais discorda de todo mundo: {0}. Você pôs em {1}, e a maioria põe em {2}.", furthest.item.text, furthest.mine, furthest.crowd)
       : counted
-        ? "Você pensa quase igual a todo mundo que já fez esta lista."
-        : "Você é uma das primeiras pessoas a fazer esta lista. Mande para alguém que vai discordar.",
+        ? say("Você pensa quase igual a todo mundo que já fez esta lista.")
+        : say("Você é uma das primeiras pessoas a fazer esta lista. Mande para alguém que vai discordar."),
   };
 }
 

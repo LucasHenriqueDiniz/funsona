@@ -1,0 +1,608 @@
+{
+  "slug": "which-magic-the-gathering-color-are-you",
+  "language": "en",
+  "version_of": "o-questionario-de-cores-do-gathering-qual-a-cor-do-mtg-que-eu-sou",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Magic color are you? White, blue, black, red, or green",
+  "description": "Plains, island, swamp, mountain, or forest? Ten questions to find your Magic color, even if you've never tapped a card in your life.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In Magic, every color has its own way of handling life. One makes rules, one makes plans, one makes deals, one makes noise, and one just grows until nobody argues.\n\nTen questions, zero game rules. If you play, you'll spot your friends. If you don't, you'll spot your family.",
+    "what_youll_learn": "Which of the five colors runs you, and which one comes second, the one that shows up when you're sleepy or hungry. In Magic you can mix them. In life too.",
+    "how_scoring_works": "Each answer gives 2 points to one color and 1 to another, and the biggest pile wins. If two come out close, congrats: you're a two-color deck."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Somebody gave you a sealed deck as a present",
+      "gif": "7J26p5qMw6egKxLnNq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Ripped it open with everyone watching",
+          "outcomeWeights": {
+            "branco": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📘",
+          "label": "Looked up every single card before showing anyone",
+          "outcomeWeights": {
+            "azul": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "Wanted to know which ones are worth money",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦷",
+          "label": "Tore it open with my teeth",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦖",
+          "label": "Kept the one with the biggest creature",
+          "outcomeWeights": {
+            "verde": 2,
+            "vermelho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "It's 3 a.m. and you're wide awake",
+      "gif": "cxNvfKtWPXzFnPT61o",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Ran through tomorrow's to-do list",
+          "outcomeWeights": {
+            "branco": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛗",
+          "label": "Lay there wondering how elevators work",
+          "outcomeWeights": {
+            "azul": 2,
+            "vermelho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😒",
+          "label": "Remembered an insult from 2014",
+          "outcomeWeights": {
+            "preto": 2,
+            "vermelho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "Texted somebody, with a heart",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "Rolled over",
+          "outcomeWeights": {
+            "verde": 2,
+            "branco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "A stranger on the street needs help",
+      "still": "b5W9t62t10I.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "I went, and got the gawkers organized",
+          "outcomeWeights": {
+            "branco": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Asked three questions and called the right number",
+          "outcomeWeights": {
+            "azul": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Helped. Now they owe me one",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛑",
+          "label": "I was already in the road stopping traffic",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "I picked them up and carried them",
+          "outcomeWeights": {
+            "verde": 2,
+            "vermelho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "You found a baby dragon",
+      "gif": "TJgNkIJQUftqOkRsZR",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪪",
+          "label": "Registered it properly, name and address",
+          "outcomeWeights": {
+            "branco": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📐",
+          "label": "Measured it, sketched it, logged what it eats",
+          "outcomeWeights": {
+            "azul": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "In ten years it'll be huge, and mine",
+          "outcomeWeights": {
+            "preto": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐉",
+          "label": "DRAGON!",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "Let it go in the woods and visit every Sunday",
+          "outcomeWeights": {
+            "verde": 2,
+            "branco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Someone cut in front of you in line",
+      "still": "bC6hoV1EW9s.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☝️",
+          "label": "Explained how a line works",
+          "outcomeWeights": {
+            "branco": 2,
+            "vermelho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧐",
+          "label": "Asked a question they couldn't answer",
+          "outcomeWeights": {
+            "azul": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📷",
+          "label": "Memorized their face",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Yelled",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐻",
+          "label": "Stood there, large, breathing nearby",
+          "outcomeWeights": {
+            "verde": 2,
+            "preto": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "What's inside your safe?",
+      "still": "bC6hoV1EW9s.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👨‍👩‍👧",
+          "label": "The birthday cards and family photos",
+          "outcomeWeights": {
+            "branco": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❓",
+          "label": "The answer to a question nobody's asked yet",
+          "outcomeWeights": {
+            "azul": 2,
+            "vermelho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Other people's secrets, numbered",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔑",
+          "label": "No idea. Lost the key on day one",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌱",
+          "label": "Seeds",
+          "outcomeWeights": {
+            "verde": 2,
+            "branco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "There's one slice of pizza left",
+      "gif": "nhnvULq9CqjcVSJ4gc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📏",
+          "label": "Cut it into five, with a ruler",
+          "outcomeWeights": {
+            "branco": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "Convinced the table nobody wanted it",
+          "outcomeWeights": {
+            "azul": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💳",
+          "label": "I paid for the pizza, the slice is mine",
+          "outcomeWeights": {
+            "preto": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Grabbed it and ran off laughing",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😋",
+          "label": "Ate it without noticing it was the last one",
+          "outcomeWeights": {
+            "verde": 2,
+            "vermelho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What's your dream party?",
+      "gif": "67Ta0erevFdHWDj6lw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "Long table, whole family, a set start time",
+          "outcomeWeights": {
+            "branco": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎲",
+          "label": "Six people and a board game with a new house rule",
+          "outcomeWeights": {
+            "azul": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "You're on the list or you're not getting in",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Nobody remembers much and there's a couch on the roof",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Cookout in the woods, barefoot",
+          "outcomeWeights": {
+            "verde": 2,
+            "vermelho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Group project",
+      "still": "NRHvARONqzk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "I split up the work, and it's fair",
+          "outcomeWeights": {
+            "branco": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "I do the hard part alone so it's done right",
+          "outcomeWeights": {
+            "azul": 2,
+            "preto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏅",
+          "label": "I take the credit and make sure everyone passes",
+          "outcomeWeights": {
+            "preto": 2,
+            "branco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💡",
+          "label": "I get the wild idea at 2 a.m.",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "I bring snacks and calm down the two who fought",
+          "outcomeWeights": {
+            "verde": 2,
+            "branco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Something enormous is coming through the fog",
+      "gif": "aHcLf7ve1pwmrLyg9a",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "Everybody get behind me",
+          "outcomeWeights": {
+            "branco": 2,
+            "vermelho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗺️",
+          "label": "I already know what it is and where it steps",
+          "outcomeWeights": {
+            "azul": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I'm gonna make it an offer",
+          "outcomeWeights": {
+            "preto": 2,
+            "azul": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "I walk right at it, no plan, with fire",
+          "outcomeWeights": {
+            "vermelho": 2,
+            "verde": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌲",
+          "label": "Pretty, huh? Let it pass",
+          "outcomeWeights": {
+            "verde": 2,
+            "azul": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "branco",
+      "title": "Your color is white",
+      "description": "You have a spreadsheet for the trip and a plan B for rain.\n\nPeople showing up, promises kept, and a table where everybody eats: that's your thing. You stick up for the little guy without making a speech, but the speech is ready. Your flaw is thinking the world would work if everyone followed your six little rules.\n\nThey're good rules, we read them. Forget number six and dance a little.",
+      "gif": "2deuIpRg2Q5dvpTepm"
+    },
+    {
+      "key": "azul",
+      "title": "Your color is blue",
+      "description": "\"No.\" That's how your favorite kind of magic starts.\n\nYou think three moves ahead, read manuals for fun, and had the answer before the question showed up. You like knowing things, poking at things, and politely taking apart other people's ideas. It takes folks a while to notice you were laughing.\n\nOne day, play without knowing the ending. Just one. Then you can go back to the plan.",
+      "gif": "30pF7Hkex89WWkerNL"
+    },
+    {
+      "key": "preto",
+      "title": "Your color is black",
+      "description": "Everything has a price, and you asked for a discount.\n\nYou know what you want and you say it, which makes plenty of people squirm. You'll make a sacrifice that scares everyone else, you file your grudges alphabetically, and you're loyal to very few people. For them you'd even raise the ones who already fell.\n\nWanting a lot doesn't make you the villain. You can drop the laugh at the end of your sentences.",
+      "gif": "TkCXb1z1FmflOTA2ov"
+    },
+    {
+      "key": "vermelho",
+      "title": "Your color is red",
+      "description": "Said it, did it, singed an eyebrow, loved it.\n\nYou feel first and get it later. You change your mind mid-sentence, sing while driving, pick a fight, and ten minutes later you're offering that person a corn dog. When you believe in something you go in chest first, and everybody runs after you to watch.\n\nTake a breath before you send that voice memo. Then send it, because we love those.",
+      "gif": "MEcckyLh5uezDhvY3j"
+    },
+    {
+      "key": "verde",
+      "title": "Your color is green",
+      "description": "Ate, grew, slept, won.\n\nYou don't make it complicated: hungry, you eat; sleepy, you sleep; got a problem, you get bigger than the problem. You trust your gut, chat with plants, and have the patience of a tree. People who try to rush you learn fast.\n\nKeep it up. Just get your foot off the table, company's here.",
+      "gif": "cRNfzC275BipGQ4ddk"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Wizards of the Coast. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Theros Trailer - Chinese Traditional",
+        "author": "Magic: The Gathering, on YouTube",
+        "source": "https://www.youtube.com/watch?v=wXCHg1_pnu4"
+      },
+      {
+        "title": "GIFs",
+        "author": "Magic: The Gathering, on GIPHY",
+        "source": "https://giphy.com/wizardsmagic"
+      },
+      {
+        "title": "War of the Spark Official Trailer – Magic: The Gathering",
+        "author": "Magic: The Gathering, on YouTube",
+        "source": "https://www.youtube.com/watch?v=b5W9t62t10I"
+      },
+      {
+        "title": "Aether Revolt Trailer",
+        "author": "Magic: The Gathering, on YouTube",
+        "source": "https://www.youtube.com/watch?v=bC6hoV1EW9s"
+      },
+      {
+        "title": "Kaladesh Trailer",
+        "author": "Magic: The Gathering, on YouTube",
+        "source": "https://www.youtube.com/watch?v=NRHvARONqzk"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🐉 | MAGIC / WHAT'S / YOUR COLOR? | 🔥 🌊 | TAKE THE TEST",
+    "scene": "wXCHg1_pnu4.2"
+  },
+  "cover": "cover-s353e0fd2c85243c1.webp"
+}

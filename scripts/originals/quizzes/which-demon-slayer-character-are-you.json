@@ -1,0 +1,703 @@
+{
+  "slug": "which-demon-slayer-character-are-you",
+  "language": "en",
+  "version_of": "que-personagem-do-demon-slayer-e-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Demon Slayer character are you? Breathe, then answer",
+  "description": "Tanjiro, Nezuko, Zenitsu, Inosuke, Rengoku or Shinobu? Ten questions to answer before sunrise, boar head optional.",
+  "tags": [
+    "Anime",
+    "Series",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Half the internet thinks they're Rengoku. The other half is crying over him. The truth is almost everybody is Zenitsu until the scare wears off.\n\nTen questions about trains, training, family and a demon who wants to chat. Spoilers for the train arc. If you haven't seen it, go watch and come back, with tissues.",
+    "what_youll_learn": "Which of the six is you on a bad night, and which breathing style fits the way you push through. One result has bamboo in its mouth. It's one of the good ones.",
+    "how_scoring_works": "Each answer adds 2 points to one character and 1 to another. Whoever racks up the most points by dawn, or by question ten, sticks."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Night mission in a city full of lights",
+      "gif": "0ZpmhQGEnBaYopd8KE",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "There's a weird smell coming from that alley",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎎",
+          "label": "Lights! Noise! CANDY!",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😱",
+          "label": "Let's leave. Guys. Seriously. Let's leave",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐗",
+          "label": "I climbed up on a roof and lost the others",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍢",
+          "label": "Where's good food here? And where's the demon?",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦋",
+          "label": "Already chatted with six locals. So friendly",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "rengoku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The train went dark and everyone fell asleep",
+      "still": "oMXvVF6mV8g.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚂",
+          "label": "Woke up with a jolt and went car by car",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💤",
+          "label": "I stayed asleep and cleared three cars",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "Five cars are mine. You can have the other three",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "THE TRAIN IS ALIVE! I KNEW IT!",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥢",
+          "label": "Climbed out of the box and poked everybody",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "tanjiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "They took you to the hospital",
+      "still": "t6MXHczeEqc.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩹",
+          "label": "I'm in charge here. Open your mouth",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "The medicine's bitter! How often? HOW OFTEN?",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😭",
+          "label": "I'm already training out back",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙃",
+          "label": "I slept in my little box, it was great",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍠",
+          "label": "I had lunch four times",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤸",
+          "label": "I can't move at all. Sorry for being so weak",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "tanjiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "A demon wants to talk before the fight",
+      "still": "HFAzgHHITVM.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👂",
+          "label": "I listened. He used to be a person",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙅",
+          "label": "He invited me to become a demon. Absurd",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "I asked, smiling, how many people it's been",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐗",
+          "label": "Why talk? Go, go, go!",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦵",
+          "label": "I kicked him mid-sentence",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏳️",
+          "label": "Happy to talk for hours, truly, no need to fight",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "tanjiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "To you, family is...",
+      "gif": "duLZLWynbI8IRSQkZ7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "The reason for everything, from early on",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Who I'll protect, even if I forget the words",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "One I wish I'd had, so I borrow other people's",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦋",
+          "label": "My sister, and what she wanted me to be",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐗",
+          "label": "My dad won't talk to me. My brother will",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👴",
+          "label": "Family? A boar raised me and it worked out",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "zenitsu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Someone's screaming out on the road",
+      "still": "6_DdGFIOliU.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😫",
+          "label": "That's me",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "I went to check. Brought rice balls",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤕",
+          "label": "I yelled louder, to win",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "Got there before you did. Already bandaged them",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "I patted the person on the head",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "shinobu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Today's training",
+      "gif": "Cz1yJPoHKgvUWPuWo3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪨",
+          "label": "Until I slice the rock. Could take two years",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☕",
+          "label": "The same move, six thousand times",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Run down the mountain naked to get sharper",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐽",
+          "label": "Willpower, breakfast and yelling",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📏",
+          "label": "Something no one's tried, in the right dose",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "zenitsu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Two coworkers obviously like each other",
+      "still": "jERDWz6UX5Y.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥹",
+          "label": "How sweet! He smells happy",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😭",
+          "label": "AND ME? Why doesn't anybody like ME?",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "I made a comment. They both turned red",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "I congratulated them, loudly, way too early",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥊",
+          "label": "Is liking like fighting? Then I like everybody",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌸",
+          "label": "I gave each of them a flower",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "shinobu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "The lunch boxes are here",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "DELICIOUS! DELICIOUS! DELICIOUS!",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "inosuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "I shared with whoever didn't get one",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍤",
+          "label": "Ate mine and my neighbor's, with my hands",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎋",
+          "label": "Can't. Bamboo",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💛",
+          "label": "Saved half for a girl who doesn't even know me",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥬",
+          "label": "I'll trade mine for something with ginger",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "nezuko": 1
+          }
+        }
+      ],
+      "image": "question-f41494e912ad2776.webp"
+    },
+    {
+      "id": "q10",
+      "title": "The sun's coming up",
+      "still": "SS_JMQQYCjA.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "Is it over? We did it? Is everyone alive?",
+          "outcomeWeights": {
+            "zenitsu": 2,
+            "tanjiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📦",
+          "label": "I ran for the shade with the box on my back",
+          "outcomeWeights": {
+            "tanjiro": 2,
+            "nezuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "I did my duty. What a beautiful morning",
+          "outcomeWeights": {
+            "rengoku": 2,
+            "shinobu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "I WON! I'M THE ONE WHO WON!",
+          "outcomeWeights": {
+            "inosuke": 2,
+            "rengoku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "Good morning",
+          "outcomeWeights": {
+            "nezuko": 2,
+            "zenitsu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦋",
+          "label": "Now I can finally rest a teeny bit",
+          "outcomeWeights": {
+            "shinobu": 2,
+            "nezuko": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tanjiro",
+      "title": "You're Tanjiro",
+      "description": "You apologized to the enemy. And meant it.\n\nYou can smell other people's sadness from a mile off and you can't just walk past it. You work a ton, give compliments that take people apart and have a hard head, in more ways than one. People think kindness means soft until they watch you get up for the twelfth time.\n\nCount yourself on the list of people who deserve care. Now. Write your name down.",
+      "still": "mufPWqFMpmU.2"
+    },
+    {
+      "key": "nezuko",
+      "title": "You're Nezuko",
+      "description": "Hmm! Hm hm hmm. (You got that.)\n\nYou don't need a speech. You say it all with a look, a shove or a kick that goes through a wall. Everyone wants to protect you, and by the end of the night you're the one out front, smaller than the problem and way angrier. Then you sleep for three days.\n\nSleeping like that is a power too. Use it, guilt-free.",
+      "gif": "ggR8oaGvhUbtndQSR4"
+    },
+    {
+      "key": "zenitsu",
+      "title": "You're Zenitsu",
+      "description": "WE'RE GOING TO DIE. There, it's out. Now let's go.\n\nYou suffer before, during and after. You complain on the way, cry at the door, cling to somebody's leg. And then, at the worst second, you do one single thing, perfectly, and don't even remember it. You learned one move in your life and drilled that one until it turned into lightning.\n\nOne day you'll see the footage and won't believe it's you. We've seen it. It is.",
+      "gif": "22m0hcKkUyz8nLGC3j"
+    },
+    {
+      "key": "inosuke",
+      "title": "You're Inosuke",
+      "description": "OUT OF THE WAY! PIG COMING THROUGH!\n\nYou come in through the window when the door's open. You get everybody's name wrong, race to see who chews fastest, and nobody ever taught you how to be cared for, so when you get a warm plate of food you short-circuit. You go quiet. Little sparkles float around you.\n\nTake the tempura. They like you, you bonehead.",
+      "still": "ObMmEpOg6yM.2"
+    },
+    {
+      "key": "rengoku",
+      "title": "You're Rengoku",
+      "description": "DELICIOUS!\n\nYou do everything wide open: eating, working, complimenting, defending. You talk loud because you feel loud. You heard early on that people born strong have to look after others and never let go of it, even at home, where nobody clapped for you.\n\nYour flame has lit up more people than you think. And yes, we're crying. It's the steam from the train.",
+      "still": "6_DdGFIOliU.3"
+    },
+    {
+      "key": "shinobu",
+      "title": "You're Shinobu",
+      "description": "What a cute answer. Which question made you mad?\n\nYou smile so delicately that smart people take a step back. You don't have everyone else's strength, so you studied, invented your own way and now solve with precision what they solve by yelling. Under the smile there's an old anger that you keep nice and tidy.\n\nYou can be mad out loud. No ceiling will fall.",
+      "still": "eP_ebTYZzU0.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Shueisha, Aniplex, Crunchyroll, SEGA or the author Koyoharu Gotouge. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy hosted here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle | Dub Trailer | Crunchyroll",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=mufPWqFMpmU"
+      },
+      {
+        "title": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc  |  Post-Credit Clip 1",
+        "author": "Aniplex USA, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ObMmEpOg6yM"
+      },
+      {
+        "title": "Rengoku's Secret | Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=6_DdGFIOliU"
+      },
+      {
+        "title": "Shinobu vs Doma | Demon Slayer: Kimetsu no Yaiba Infinity Castle I",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=eP_ebTYZzU0"
+      },
+      {
+        "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train | RE-RELEASE TRAILER",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=oMXvVF6mV8g"
+      },
+      {
+        "title": "Demon Slayer: Kimetsu no Yaiba | OFFICIAL TRAILER",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=t6MXHczeEqc"
+      },
+      {
+        "title": "Tanjiro and Giyu vs Akaza | Demon Slayer: Kimetsu no Yaiba Infinity Castle I",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=HFAzgHHITVM"
+      },
+      {
+        "title": "Iguro and Mitsuri Enter Infinity Castle | Demon Slayer: Kimetsu no Yaiba Infinity Castle I",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=jERDWz6UX5Y"
+      },
+      {
+        "title": "From Begging Giyu to Challenging Akaza | Demon Slayer: Kimetsu no Yaiba Infinity Castle I",
+        "author": "Crunchyroll, on YouTube",
+        "source": "https://www.youtube.com/watch?v=SS_JMQQYCjA"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 👹 | DEMON SLAYER / WHICH ARE YOU? | 🔥 ⚡ | TAKE THE TEST",
+    "scene": "ggR8oaGvhUbtndQSR4"
+  },
+  "cover": "cover-sc3021b2b9bc019b1.webp"
+}

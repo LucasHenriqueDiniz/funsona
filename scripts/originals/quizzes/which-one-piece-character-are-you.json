@@ -1,0 +1,616 @@
+{
+  "slug": "which-one-piece-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-one-piece-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which One Piece character are you?",
+  "description": "Road trip, dead fridge, group chat fight. 10 questions to find out which Straw Hat you'd be in Luffy's crew. Spoilers inside.",
+  "tags": [
+    "Personality",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every friend group has someone who handles the money, someone who gets lost going to the bathroom and someone who only thinks about food. One Piece is that with a ship. The difference is they're past a thousand episodes and your group can't schedule one cookout.\n\nHere are 10 real-life questions to see who you'd be in the crew. No ending spoilers, since even they haven't gotten there, but the results give away stuff from along the way, mostly about Robin.",
+    "what_youll_learn": "Whether you're Luffy, Zoro, Nami, Usopp, Sanji, Chopper, Robin, Franky or Brook. Jinbe's in the crew too and we love him, but he got left out because we couldn't find an official image we could use. The other nine are from the trailer for the game One Piece Odyssey.",
+    "how_scoring_works": "Each answer gives 2 points to one crew member and 1 to another. The most points wins, and the result also shows who came right behind. If you get Chopper and it makes you mad, that means it worked."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Road trip in a van with nine people. Your job?",
+      "gif": "vvF8GWji3cisdX1Omt",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Saying \"I'm hungry\" every ten minutes",
+          "outcomeWeights": {
+            "luffy": 2,
+            "chopper": 1
+          },
+          "sticker": "🍖"
+        },
+        {
+          "id": "a2",
+          "label": "Handling the route, tolls and everyone's money",
+          "outcomeWeights": {
+            "nami": 2,
+            "robin": 1
+          },
+          "sticker": "💰"
+        },
+        {
+          "id": "a3",
+          "label": "Fell asleep before we left the garage",
+          "outcomeWeights": {
+            "zoro": 2,
+            "robin": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a4",
+          "label": "Music is mine and nobody touches it",
+          "outcomeWeights": {
+            "brook": 2,
+            "franky": 1
+          },
+          "sticker": "🎻"
+        },
+        {
+          "id": "a5",
+          "label": "Brought food for nine. For eighteen, really",
+          "outcomeWeights": {
+            "sanji": 2,
+            "usopp": 1
+          },
+          "sticker": "🍱"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "\"Turn right,\" they said",
+      "gif": "5SZbP8aVgl35XeGCHJ",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Turned left with total confidence",
+          "outcomeWeights": {
+            "zoro": 2,
+            "luffy": 1
+          },
+          "sticker": "😤"
+        },
+        {
+          "id": "a2",
+          "label": "I'm the one who said it. Three warnings in",
+          "outcomeWeights": {
+            "nami": 2,
+            "sanji": 1
+          },
+          "sticker": "🗺️"
+        },
+        {
+          "id": "a3",
+          "label": "Already took off running before they said where",
+          "outcomeWeights": {
+            "luffy": 2,
+            "zoro": 1
+          },
+          "sticker": "🏃"
+        },
+        {
+          "id": "a4",
+          "label": "Stopped to read a plaque. This street is from 1800",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          },
+          "sticker": "🏛️"
+        },
+        {
+          "id": "a5",
+          "label": "Turned, but made it clear this would end badly",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          },
+          "sticker": "😨"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "The fridge died on Saturday morning",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I fix it. It comes back doing more than before",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a2",
+          "label": "Nothing gets tossed! Lunch is gonna be huge",
+          "outcomeWeights": {
+            "sanji": 2,
+            "luffy": 1
+          },
+          "sticker": "🍲"
+        },
+        {
+          "id": "a3",
+          "label": "How much is it and who broke it?",
+          "outcomeWeights": {
+            "nami": 2,
+            "zoro": 1
+          },
+          "sticker": "💸"
+        },
+        {
+          "id": "a4",
+          "label": "I write it a sad song",
+          "outcomeWeights": {
+            "brook": 2,
+            "chopper": 1
+          },
+          "sticker": "🎻"
+        },
+        {
+          "id": "a5",
+          "label": "I open it, look inside and act like I get it",
+          "outcomeWeights": {
+            "usopp": 2,
+            "brook": 1
+          },
+          "sticker": "🤔"
+        }
+      ],
+      "image": "question-0b7b468b54db0022.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You got praised in front of everybody",
+      "gif": "665F3yDeLjSNnSOqby",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Stop, I don't even care,\" grinning ear to ear",
+          "outcomeWeights": {
+            "chopper": 2,
+            "sanji": 1
+          },
+          "sticker": "😊"
+        },
+        {
+          "id": "a2",
+          "label": "I tell it again, now with a monster in it",
+          "outcomeWeights": {
+            "usopp": 2,
+            "brook": 1
+          },
+          "sticker": "🐉"
+        },
+        {
+          "id": "a3",
+          "label": "I strike a pose",
+          "outcomeWeights": {
+            "franky": 2,
+            "luffy": 1
+          },
+          "sticker": "😎"
+        },
+        {
+          "id": "a4",
+          "label": "I say thanks and go back to my book",
+          "outcomeWeights": {
+            "robin": 2,
+            "zoro": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a5",
+          "label": "Here we go. How much do they want to borrow?",
+          "outcomeWeights": {
+            "nami": 2,
+            "robin": 1
+          },
+          "sticker": "🧐"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Which of these has come out of your mouth?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"I'll die if I do that.\" And I did it",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          },
+          "sticker": "😱"
+        },
+        {
+          "id": "a2",
+          "label": "\"Eat first, then tell me\"",
+          "outcomeWeights": {
+            "sanji": 2,
+            "chopper": 1
+          },
+          "sticker": "🍽️"
+        },
+        {
+          "id": "a3",
+          "label": "\"I didn't get lost, the street moved\"",
+          "outcomeWeights": {
+            "zoro": 2,
+            "franky": 1
+          },
+          "sticker": "🧭"
+        },
+        {
+          "id": "a4",
+          "label": "\"Did you know there's a cemetery under here?\"",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          },
+          "sticker": "⚰️"
+        },
+        {
+          "id": "a5",
+          "label": "\"Done, you're one of us now\"",
+          "outcomeWeights": {
+            "luffy": 2,
+            "franky": 1
+          },
+          "sticker": "🤝"
+        }
+      ],
+      "image": "question-06c57f47f7cc5f8b.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Weekend away. What has to be in the bag?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Medicine, bandages and more medicine",
+          "outcomeWeights": {
+            "chopper": 2,
+            "nami": 1
+          },
+          "sticker": "💊"
+        },
+        {
+          "id": "a2",
+          "label": "Pliers, tape and a can of soda",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a3",
+          "label": "A book. Two, in case I finish the first",
+          "outcomeWeights": {
+            "robin": 2,
+            "chopper": 1
+          },
+          "sticker": "📚"
+        },
+        {
+          "id": "a4",
+          "label": "Food. That's it, it's a bag of food",
+          "outcomeWeights": {
+            "luffy": 2,
+            "sanji": 1
+          },
+          "sticker": "🍖"
+        },
+        {
+          "id": "a5",
+          "label": "Something that makes noise",
+          "outcomeWeights": {
+            "brook": 2,
+            "luffy": 1
+          },
+          "sticker": "🥁"
+        }
+      ],
+      "image": "question-eb064077fe2467ff.webp"
+    },
+    {
+      "id": "q7",
+      "title": "A fight broke out in the group chat",
+      "gif": "txcF5ISMyqpSpamY1Z",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I nap. Wake me if it gets serious",
+          "outcomeWeights": {
+            "zoro": 2,
+            "robin": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a2",
+          "label": "I fine whoever started it",
+          "outcomeWeights": {
+            "nami": 2,
+            "zoro": 1
+          },
+          "sticker": "💸"
+        },
+        {
+          "id": "a3",
+          "label": "I drop a joke at the worst possible time",
+          "outcomeWeights": {
+            "brook": 2,
+            "sanji": 1
+          },
+          "sticker": "💀"
+        },
+        {
+          "id": "a4",
+          "label": "I cry for both sides",
+          "outcomeWeights": {
+            "franky": 2,
+            "chopper": 1
+          },
+          "sticker": "😭"
+        },
+        {
+          "id": "a5",
+          "label": "Everybody sit down, I'm serving food",
+          "outcomeWeights": {
+            "sanji": 2,
+            "franky": 1
+          },
+          "sticker": "🍛"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What are you really afraid of?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ending up with nobody",
+          "outcomeWeights": {
+            "luffy": 2,
+            "brook": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a2",
+          "label": "Almost everything. I go anyway",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          },
+          "sticker": "🫣"
+        },
+        {
+          "id": "a3",
+          "label": "Bugs, and I don't want to hear laughing",
+          "outcomeWeights": {
+            "sanji": 2,
+            "nami": 1
+          },
+          "sticker": "🐛"
+        },
+        {
+          "id": "a4",
+          "label": "Losing the old family photos",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          },
+          "sticker": "📷"
+        },
+        {
+          "id": "a5",
+          "label": "Breaking a promise",
+          "outcomeWeights": {
+            "zoro": 2,
+            "luffy": 1
+          },
+          "sticker": "🤞"
+        }
+      ],
+      "image": "question-4fdeadbe78b9d617.webp"
+    },
+    {
+      "id": "q9",
+      "title": "The perfect Sunday",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Building something nobody asked for",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          },
+          "sticker": "🛠️"
+        },
+        {
+          "id": "a2",
+          "label": "Working out until someone makes me stop",
+          "outcomeWeights": {
+            "zoro": 2,
+            "franky": 1
+          },
+          "sticker": "🏋️"
+        },
+        {
+          "id": "a3",
+          "label": "Anything with live music",
+          "outcomeWeights": {
+            "brook": 2,
+            "luffy": 1
+          },
+          "sticker": "🎶"
+        },
+        {
+          "id": "a4",
+          "label": "Finding an insane deal and telling everyone",
+          "outcomeWeights": {
+            "nami": 2,
+            "usopp": 1
+          },
+          "sticker": "🏷️"
+        },
+        {
+          "id": "a5",
+          "label": "Candy, cartoons and a nap on someone's couch",
+          "outcomeWeights": {
+            "chopper": 2,
+            "zoro": 1
+          },
+          "sticker": "🍭"
+        }
+      ],
+      "image": "question-fc9a030e0ddb5131.webp"
+    },
+    {
+      "id": "q10",
+      "title": "The night out went wrong. What do they need you for?",
+      "gif": "PfBkt2GsYHs2tcPdNN",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "To decide. Even if it's wrong",
+          "outcomeWeights": {
+            "luffy": 2,
+            "nami": 1
+          },
+          "sticker": "👉"
+        },
+        {
+          "id": "a2",
+          "label": "To find out whose idea it was",
+          "outcomeWeights": {
+            "robin": 2,
+            "nami": 1
+          },
+          "sticker": "🔎"
+        },
+        {
+          "id": "a3",
+          "label": "To take care of whoever got hurt",
+          "outcomeWeights": {
+            "chopper": 2,
+            "sanji": 1
+          },
+          "sticker": "🩹"
+        },
+        {
+          "id": "a4",
+          "label": "To come up with the excuse",
+          "outcomeWeights": {
+            "usopp": 2,
+            "zoro": 1
+          },
+          "sticker": "🤥"
+        },
+        {
+          "id": "a5",
+          "label": "To rig up whatever broke",
+          "outcomeWeights": {
+            "franky": 2,
+            "nami": 1
+          },
+          "sticker": "🔧"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "luffy",
+      "title": "Monkey D. Luffy",
+      "description": "You act first and understand later. If the plan's complicated, you don't even hear the end of it, you're already outside waiting for everyone.\n\nLuffy doesn't want to be King of the Pirates to boss anybody around. To him, the king is whoever has the most freedom on the sea. And he collects people the simplest way there is: liked you, get on the boat. You do the same, just with birthday parties, and people show up that you don't even remember where you know from.\n\nThe flip side is that being alone scares you more than any fight. It's okay to say that out loud now and then. And share that meat, we saw it.",
+      "image": "outcome-68f6189456cfd4c1.webp"
+    },
+    {
+      "key": "zoro",
+      "title": "Roronoa Zoro",
+      "description": "They sent you the location pin, a landmark and a photo of the storefront. You're in a different neighborhood.\n\nZoro fights with three swords, one in his mouth, and gets lost walking in a straight line. But promises he keeps in a kind of scary way: he took the worst beating of his life, swore to Luffy he'd never lose again and hasn't stopped training since. You're similar. Start times are suggestions, a promise is a promise.\n\nYou fall asleep anywhere, don't say much and show up right when things get ugly. People complain about you being late, but nobody dreams of going without you. Share your live location and carry on.",
+      "image": "outcome-22e711dad721cc12.webp"
+    },
+    {
+      "key": "nami",
+      "title": "Nami",
+      "description": "If the group still has money on the 20th, it's because of you. And they know, because you make sure to remind them.\n\nNami is the navigator: she feels the weather change before anyone and wants to draw a map of the whole world. She also collects debts, with interest, from people who could knock down a building. You've got that same talent for looking at a mess and knowing exactly what it's going to cost.\n\nLots of people think it's about loving money. Anyone who knows her story knows it started as a way to save others, and yours might be similar. But you can forgive that five bucks from March now.",
+      "image": "outcome-701efcf91fcdef4c.webp"
+    },
+    {
+      "key": "usopp",
+      "title": "Usopp",
+      "description": "Your story started with one mean dog and now it's three dogs and one of them could fly. Nobody corrects you, because your version is better.\n\nUsopp is scared of everything and says so. He claims he has a disease that won't let him set foot on that island, shakes all over and goes in. Then he tells it like he never shook at all. And notice: a lot of his lies ended up coming true down the line.\n\nYou do the same with tests, job interviews and roaches. You announce it'll go wrong, you go, and you come back telling how it went. Next time skip the \"I can't\" part. We've seen this episode and you can.",
+      "image": "outcome-ac7a0a90a0429a09.webp"
+    },
+    {
+      "key": "sanji",
+      "title": "Sanji",
+      "description": "Nobody leaves your place hungry. It's almost a threat.\n\nSanji really starved as a kid, stuck on a rock in the middle of the sea, so he won't deny food to anyone, not even an enemy, and won't let anyone throw it out. He fights with his feet, because his hands are for cooking. It's the kind of rule that seems like a quirk until you know where it came from, and you have about three of those.\n\nYour love comes in a plastic container with a lid. When someone says they're fine, you check their plate. All that's left is letting somebody cook for you without coaching from beside the stove.",
+      "image": "outcome-5a24209cb278e57e.webp"
+    },
+    {
+      "key": "chopper",
+      "title": "Tony Tony Chopper",
+      "description": "They call you cute and you get mad, smiling. You're not fooling anybody.\n\nChopper is a reindeer who ate a Devil Fruit and became the crew's doctor. He takes care of everyone while crying, yelling and looking for a doctor, until he remembers the doctor is him. Some of the crew are worth over a billion. His first bounty was fifty berries, because the Marines thought he was the pet.\n\nHappens to you all the time: people underestimate you because you're nice. Then someone gets sick and you're the one who knows what to do. And you still take payment in cotton candy.",
+      "image": "outcome-6d44efbb03099468.webp"
+    },
+    {
+      "key": "robin",
+      "title": "Nico Robin",
+      "description": "You heard the whole conversation, figured out who was lying and said one sentence, at the end. It was the darkest possible sentence and everybody laughed nervously.\n\nRobin is an archaeologist and one of the few people in the world who can read the Poneglyphs, the stones that tell the history the government erased. She spent twenty years on the run with nobody to trust, until the day the crew declared war on the world for her and she screamed that she wanted to live. If you didn't cry at that part, we're worried.\n\nAt parties you're in the corner with a book. Somebody sits next to you to be polite, you tell them how the previous owner of the house died, and they stay till the end to hear the rest.",
+      "image": "outcome-67aee1d931a4ebaa.webp"
+    },
+    {
+      "key": "franky",
+      "title": "Franky",
+      "description": "You heard \"don't touch that, it works\" and touched it. Now it works louder and has a light.\n\nFranky is a cyborg who repaired himself and runs on soda. The Sunny, the crew's ship, is his design, and it has an aquarium, a swing and a cannon that fires out of the lion's mouth. Any normal person would've just built the ship. You also don't know how to do only what was asked.\n\nAnd for someone that big, he cries over anything. Weddings, commercials, a dog finding its owner again: we know that's you in the back with your hand over your face. No need to say something got in your eye.",
+      "image": "outcome-ff821bd9041e612d.webp"
+    },
+    {
+      "key": "brook",
+      "title": "Brook",
+      "description": "Your joke was terrible and badly timed. Dead silence, then one person laughed, then everyone did. That's how you work.\n\nBrook is a skeleton with an afro who plays violin and makes puns about his own bones. But he also spent fifty years adrift, with nobody else left on the ship, and only held on because of a promise he made to a whale. He's the funniest one in the crew and the one who knows the most about loneliness.\n\nWhen someone's down you're who they call, even in the middle of the night. You give zero advice, just sit there going \"mm-hm\" until they run out, and then drop an awful joke. It works, nobody knows why.",
+      "image": "outcome-8bff4d5b5a958c45.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Eiichiro Oda, Shueisha, Netflix or Bandai Namco. The GIFs are from the live-action series, on Netflix's official GIPHY channel, and play straight from there. The result images are frames from the official game trailer, cropped to fit here.",
+    "works": [
+      {
+        "title": "One Piece Odyssey, System Trailer",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=N4J8RR_XRFM",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 🏴‍☠️ | WHICH ONE PIECE / CHARACTER / ARE YOU? | 👒 🍖 ⚓ | TAKE THE TEST",
+    "scene": "sY4vdK2z8dlocLW7uB"
+  },
+  "cover": "cover-s36634b7565243647.webp"
+}

@@ -1,0 +1,438 @@
+{
+  "slug": "color-analysis-quiz",
+  "language": "en",
+  "version_of": "teste-de-coloracao-pessoal",
+  "type": "PERSONALITY",
+  "title": "Free color analysis quiz: what's your color season?",
+  "description": "Nine questions with a mirror and daylight for a clue: Spring, Summer, Autumn or Winter, and which colors to wear near your face.",
+  "tags": [
+    "Personality",
+    "Fun Facts",
+    "Fashion"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "There's one top in your closet that everybody compliments and another that makes people ask if you slept. It's almost always the color.\n\nColor analysis looks at three things: whether your skin leans warm or cool, whether it wants light or dark colors, and whether bright or muted looks better. Do this by a window, in daytime, with no makeup and no filter. Yellow bulbs lie.",
+    "what_youll_learn": "Which of the four seasons you're most likely to land in, which colors to try near your face, which metal goes with you and which color to save for pants. You can use it the next time you open your closet.",
+    "how_scoring_works": "Each answer gives points to the seasons that share that trait. A real analysis is done in person, with fabric held up to your face, and these days it splits each season into three, twelve total. This is a free first guess, so you hit the mirror knowing what to look for."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Check the veins on your wrist in daylight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💚",
+          "label": "Greenish, pretty light",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "Bluish and faint",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫒",
+          "label": "Green, kind of olive",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💜",
+          "label": "Purple or dark blue",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-9817b42a1ff04570.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Gold or silver near your face?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✨",
+          "label": "Light gold, and my skin lights up",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤍",
+          "label": "Matte silver or pearl",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥉",
+          "label": "Old gold, copper, bronze",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💎",
+          "label": "Really shiny silver",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-f7603b67ace04ebd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What happens when you get some sun?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😊",
+          "label": "I turn golden, or freckle",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦐",
+          "label": "I turn pink before anything else",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥮",
+          "label": "I tan easily, a caramel shade",
+          "outcomeWeights": {
+            "outono": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌰",
+          "label": "I barely change, or go a deep brown",
+          "outcomeWeights": {
+            "inverno": 2,
+            "outono": 1
+          }
+        }
+      ],
+      "image": "question-217c526e36c57e11.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your hair, in the color you were born with",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍯",
+          "label": "Honey blonde, strawberry, brown that shines gold",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌾",
+          "label": "Ash blonde, brown with no golden shine",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍁",
+          "label": "Warm brown, dark red, with a reddish glint",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "Black, very dark brown or already white",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-bf7da971abe75b33.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Pure white near your face",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥛",
+          "label": "I'd take a creamy white",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "Too harsh, a pale gray sits better",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "I look yellowish, off-white works",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⭐",
+          "label": "Looks gorgeous, like someone turned a light on me",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-4d2ed65c88a743dc.webp"
+    },
+    {
+      "id": "q6",
+      "title": "And black?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌚",
+          "label": "It's heavy, you see the outfit more than me",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩶",
+          "label": "It brings out my under-eyes. Navy is better",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟤",
+          "label": "I'd trade it for brown in a heartbeat",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "It's my uniform",
+          "outcomeWeights": {
+            "inverno": 2,
+            "outono": 1
+          }
+        }
+      ],
+      "image": "question-7418200d2f8928e2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Which lipstick, tee or scarf color gets you compliments?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍑",
+          "label": "Coral, peach, salmon",
+          "outcomeWeights": {
+            "primavera": 2,
+            "verao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Dusty rose, mauve",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "Brick, terracotta, mustard",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍒",
+          "label": "Cherry red, hot pink, cool wine",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-b28b977201b49da1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Which of these makes you look sick?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚫",
+          "label": "Black and charcoal",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍊",
+          "label": "Bright orange",
+          "outcomeWeights": {
+            "verao": 2,
+            "inverno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩷",
+          "label": "Baby pink and icy blue",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏜️",
+          "label": "Beige, mustard, sandy tones",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-5ae598870142051a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Your eyes",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍯",
+          "label": "Light and golden: honey, green-yellow, bright blue",
+          "outcomeWeights": {
+            "primavera": 2,
+            "outono": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Soft: gray-blue, gray-green, gentle brown",
+          "outcomeWeights": {
+            "verao": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌿",
+          "label": "Warm brown, hazel, olive green",
+          "outcomeWeights": {
+            "outono": 2,
+            "primavera": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Near-black brown, or very light with bright whites",
+          "outcomeWeights": {
+            "inverno": 2,
+            "verao": 1
+          }
+        }
+      ],
+      "image": "question-c67fa2300c7a9017.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "primavera",
+      "title": "Spring: warm, light and lit up",
+      "description": "Your skin looks like late afternoon. Warm, bright color wakes up your face, and dull shades make you look like you're coming down with something.\n\nTry these near your face: coral, peach, egg-yolk yellow, leaf green, turquoise. Swap pure white for off-white. Swap black for light brown or a bright navy.\n\nGold usually beats silver. And that black top you love can turn into pants, away from your face, where nobody will fight it.",
+      "image": "outcome-5fca3e30069d66a8.webp"
+    },
+    {
+      "key": "verao",
+      "title": "Summer: cool, light and soft",
+      "description": "Sounds backwards, but in color analysis Summer is cool. Picture the ocean in mist.\n\nTry these near your face: dusty rose, lavender, powder blue, mauve, seafoam, light gray. A really strong color walks in before you do. Orange is usually not your friend.\n\nSilver, white gold and pearls suit you. If you want something dark, go navy or charcoal in place of black.",
+      "image": "outcome-cc66369cdaa46d85.webp"
+    },
+    {
+      "key": "outono",
+      "title": "Autumn: warm, deep and earthy",
+      "description": "You and a rust-colored shirt were made for each other.\n\nTry these near your face: terracotta, mustard, olive, caramel, brick, warm burgundy. Baby pink and icy blue tend to wash you out. Chocolate brown does for you what black does for everyone else.\n\nAntique gold, copper and bronze look gorgeous. And you're one of the few people who can wear beige without looking like you forgot to get dressed.",
+      "image": "outcome-962842908c753f9d.webp"
+    },
+    {
+      "key": "inverno",
+      "title": "Winter: cool, intense and high contrast",
+      "description": "Black next to white, both pure, and you looking great in the middle. That's rare.\n\nTry these near your face: cherry red, royal blue, hot pink, emerald, purple, true black and true white. Earth tones and beige tend to fade you out.\n\nSilver and a cool shine are yours. When you're torn between two colors, take the stronger one. Your face can handle it.",
+      "image": "outcome-0503b7b7797d78f2.webp"
+    }
+  ],
+  "art": {
+    "cover": "rainbow chameleon | WHAT'S / YOUR COLOR? | 🎨 🌸 ❄️ | COLOR ANALYSIS"
+  },
+  "cover": "cover-s2ea5fc2ccdc96cd5.webp"
+}

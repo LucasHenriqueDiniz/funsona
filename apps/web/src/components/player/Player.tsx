@@ -4,13 +4,14 @@ import type { CSSProperties } from "react";
 import { COLOURS, colourOf, DEFAULT_OUTFIT, type CosmeticSlot, type PlayerLook } from "@funsona/shared";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
+import { number, say, to } from "@/lib/say";
 
 // A person, dressed. The look of each item is in styles/cosmetics.css, and who may wear what is answered by the API:
 // what arrives here is only shown.
 
 export const worn = (player: Pick<PlayerLook, "outfit">, slot: CosmeticSlot) => player.outfit?.[slot] || DEFAULT_OUTFIT[slot];
-export const nameOf = (player: Pick<PlayerLook, "display_name" | "handle">) => player.display_name || player.handle || "Anônimo";
-export const profileHref = (player: Pick<PlayerLook, "handle">) => (player.handle ? `/profile/${player.handle}` : undefined);
+export const nameOf = (player: Pick<PlayerLook, "display_name" | "handle">) => player.display_name || player.handle || say("Anônimo");
+export const profileHref = (player: Pick<PlayerLook, "handle">) => (player.handle ? to(`/profile/${player.handle}`) : undefined);
 
 type Coloured = Pick<PlayerLook, "handle" | "outfit">;
 /** The person's own colour, for the pieces that use it. */
@@ -71,7 +72,7 @@ export function RankRow({ rank, xp, player, mine, tight, still, style }: RankRow
   const banner = worn(player, "banner");
   const href = still ? undefined : profileHref(player);
   const Tag = href ? "a" : "div";
-  const points = xp === undefined ? null : <><strong>{xp.toLocaleString("pt-BR")}</strong> XP</>;
+  const points = xp === undefined ? null : <><strong>{number(xp)}</strong> XP</>;
   return (
     <Tag href={href} className={`rank-row wakes ${banner === "cena" ? "" : "night"} ${mine ? "lively" : ""}`} data-tight={tight ? "" : undefined} data-mine={mine ? "" : undefined} data-place={typeof rank === "number" && rank <= 3 ? rank : undefined} style={style}>
       {banner !== "cena" && <Banner id={banner} mine={mineHue(player)} />}
@@ -79,10 +80,10 @@ export function RankRow({ rank, xp, player, mine, tight, still, style }: RankRow
       <Face player={player} className="rank-face" />
       <span className="rank-who">
         <PlayerName player={player} />
-        <span className="rank-note">{tight ? points : <>{player.handle && `@${player.handle} · `}Nível {player.level || 1}</>}</span>
+        <span className="rank-note">{tight ? points : <>{player.handle && `@${player.handle} · `}{say("Nível")} {player.level || 1}</>}</span>
       </span>
       {!tight && <span className="rank-xp">{points}</span>}
-      {mine && <span className="rank-you">Você</span>}
+      {mine && <span className="rank-you">{say("Você")}</span>}
     </Tag>
   );
 }

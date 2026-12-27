@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { language } from "@/lib/say";
 
 // The API clamps `limit` to 50 (see apps/api/src/routes/quizzes.ts), so asking for
 // more silently returns 50. The sitemap was capped at 50 quizzes by exactly that, and
@@ -9,14 +10,14 @@ const MAX_PAGES = 400;
 
 /**
  * Every quiz the public listing returns (curated and published, since slice 2 of the
- * AdSense plan), across all pages.
+ * AdSense plan) in one language, across all pages.
  *
  * Walking the pages one after another took 10-13s in production, long enough for
  * Search Console to give up on the sitemap. The first response carries `meta.total`,
  * so only that call has to happen first; the remaining pages are fetched at once.
  */
-export async function fetchAllPublishedQuizzes<T extends { slug?: string }>(sort = ""): Promise<T[]> {
-  const query = (page: number) => `/quizzes?limit=${PAGE_SIZE}&page=${page}${sort ? `&sort=${encodeURIComponent(sort)}` : ""}`;
+export async function fetchAllPublishedQuizzes<T extends { slug?: string }>(sort = "", lang = language()): Promise<T[]> {
+  const query = (page: number) => `/quizzes?lang=${lang}&limit=${PAGE_SIZE}&page=${page}${sort ? `&sort=${encodeURIComponent(sort)}` : ""}`;
   const firstResponse = await apiFetch(query(1));
   const firstPage = (firstResponse?.data || []) as T[];
   if (!Array.isArray(firstPage) || firstPage.length === 0) return [];

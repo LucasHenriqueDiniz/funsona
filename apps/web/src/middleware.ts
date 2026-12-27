@@ -2,6 +2,8 @@ import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
 import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
+import { pageAt, pathIn, to } from "@/lib/say";
+import { speakingIn } from "@/lib/speaking";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
 // "Advanced Mode" — Cloudflare then ignores public/_headers entirely for any
@@ -113,12 +115,12 @@ const auth = defineMiddleware((context, next) => {
 
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
-      const path = ctx.url.pathname;
+      const { path } = pageAt(ctx.url.pathname);
       const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
       if (isProtected && !authFn().userId) {
         // The login page is counted with its address, and the one of a quiz for friends is a secret.
         const back = path.startsWith("/amigos/") && path !== "/amigos/novo" ? "/profile/me" : path;
-        return ctx.redirect(`/login?redirect=${encodeURIComponent(back)}`);
+        return ctx.redirect(to(`/login?redirect=${encodeURIComponent(to(back))}`));
       }
       return nextFn();
     },
@@ -143,18 +145,24 @@ const canonicalHost = defineMiddleware((context, next) => {
   return next();
 });
 
-// A quiz is authored in exactly one language (quizzes.language) and is never
-// translated, so it has no locale variants — yet Astro's i18n routing happily
-// served /en/quiz/x and /es/quiz/x as byte-identical copies of /quiz/x. That
-// tripled every quiz URL and reads as scaled/duplicate content. Collapse them
-// onto the single canonical URL. Static pages are genuinely translated, so
-// this deliberately only covers /quiz/*.
-const canonicalQuizUrl = defineMiddleware((context, next) => {
-  const localizedQuizPath = context.url.pathname.match(/^\/(?:en|es)(\/quiz\/.+)$/);
-  if (localizedQuizPath) {
-    return context.redirect(`${localizedQuizPath[1]}${context.url.search}`, 301);
-  }
-  return next();
+// The site speaks the language of its address: /explore in Portuguese and /en/explore in English (lib/say.ts). A quiz has one language
+// (quizzes.language) and is never translated, so it has one address too. /en/quiz/x and /es/quiz/x used to be copies of /quiz/x, which
+// tripled every quiz for Google.
+const language = defineMiddleware((context, next) => {
+  const { pathname, search } = context.url;
+  const { language, path } = pageAt(pathname);
+  const alone = pathname.match(/^\/es(\/quiz\/.+)$/)?.[1] ?? (language !== "pt" && (pathIn(language, path) === path || /^\/desafio(\/|$)/.test(path)) ? path : null);
+  if (alone) return context.redirect(alone + search, 301);
+  return speakingIn(language, () => next());
+});
+
+// The page of /en/explore is the one of /explore. It comes after the login, which brings people back to the address that they asked for.
+const page = defineMiddleware((context, next) => {
+  const { language, path } = pageAt(context.url.pathname);
+  if (language === "pt") return next();
+  const url = new URL(context.url);
+  url.pathname = path;
+  return next(url);
 });
 
 // Server-side API calls go Worker to Worker through the API service binding,
@@ -188,4 +196,4 @@ const securityHeaders = defineMiddleware(async (context, next) => {
   return response;
 });
 
-export const onRequest = sequence(apiBinding, canonicalHost, auth, canonicalQuizUrl, securityHeaders);
+export const onRequest = sequence(apiBinding, canonicalHost, language, auth, page, securityHeaders);

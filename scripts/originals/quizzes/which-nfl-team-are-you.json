@@ -1,0 +1,697 @@
+{
+  "slug": "which-nfl-team-are-you",
+  "language": "en",
+  "version_of": "qual-time-da-nfl-voce-e-descubra-seu-time-ideal-da-nfl",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which NFL team should you root for? Pick before the Super Bowl",
+  "description": "Bears, Cowboys, Steelers, Patriots, Packers, Dolphins, Seahawks, or Chiefs? Ten questions if you just got here and have nobody to yell for.",
+  "tags": [
+    "Sports",
+    "NFL",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everyone who starts watching football hits the same wall: there are 32 teams and you need one by Sunday.\n\nTen questions about cold, cookouts, family, and losing. You don't need to know what counts as a catch. Nobody does, and the group chat will fight about it later.",
+    "what_youll_learn": "Which of the eight teams matches how you cheer and how you suffer. Your result comes with the reason to love them and the reason for the jokes, because every team has both.",
+    "how_scoring_works": "Each answer gives 2 points to one team and 1 to another, and you root for whoever totals the most. Switching teams later is tacky. Retaking the quiz is fine."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Game day. What goes on your head?",
+      "gif": "qXG8M8fUiuog63fX35",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐻",
+          "label": "An entire bear",
+          "outcomeWeights": {
+            "bears": 2,
+            "seahawks": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "Cheese",
+          "outcomeWeights": {
+            "packers": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤠",
+          "label": "A cowboy hat, with sparkles",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧢",
+          "label": "The same cap since 1998, never washed",
+          "outcomeWeights": {
+            "steelers": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🟢",
+          "label": "Green paint up to my ears",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙂",
+          "label": "Nothing. I did my hair",
+          "outcomeWeights": {
+            "patriots": 2,
+            "steelers": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Fourteen degrees and snowing",
+      "gif": "RlP4oSfQxAD3uqWfR5",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥶",
+          "label": "Perfect. Shirt off",
+          "outcomeWeights": {
+            "bears": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧣",
+          "label": "I live here. This is a breeze",
+          "outcomeWeights": {
+            "packers": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙅",
+          "label": "No. No, no, no",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "cowboys": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏟️",
+          "label": "My team's stadium has a roof",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "I yell louder, warms me up",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📐",
+          "label": "I already studied the wind",
+          "outcomeWeights": {
+            "patriots": 2,
+            "chiefs": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "The coach is screaming. What did you hear?",
+      "gif": "9Aq8wXBJZT2bLM3PG9",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☝️",
+          "label": "\"Do your job\"",
+          "outcomeWeights": {
+            "patriots": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "\"Make something up!\"",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "\"Nobody gets through\"",
+          "outcomeWeights": {
+            "bears": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📺",
+          "label": "\"Smile, you're on TV\"",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔁",
+          "label": "\"Again, from the top\"",
+          "outcomeWeights": {
+            "steelers": 2,
+            "patriots": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙉",
+          "label": "Nothing. The crowd was louder",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "bears": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "What's to eat at your place on Sunday?",
+      "gif": "m5fBTDhZ9X12JcFebb",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍖",
+          "label": "Ribs. They've been on since yesterday",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "cowboys": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "Cheese. Four kinds. Five",
+          "outcomeWeights": {
+            "packers": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐟",
+          "label": "Fish and lime",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "seahawks": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥡",
+          "label": "Meal prep, already packed for the week",
+          "outcomeWeights": {
+            "steelers": 2,
+            "patriots": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥂",
+          "label": "Nothing. Sundays I eat in the luxury suite",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌭",
+          "label": "Hot dogs, and don't you dare put ketchup on them",
+          "outcomeWeights": {
+            "bears": 2,
+            "packers": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Your team got destroyed",
+      "gif": "IEitz7GqpKDH6pIuTH",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📅",
+          "label": "Next year is ours. Write it down",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😮‍💨",
+          "label": "I've seen worse. I've seen worse many times",
+          "outcomeWeights": {
+            "bears": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📓",
+          "label": "Rewatched the whole game, with a notebook",
+          "outcomeWeights": {
+            "patriots": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☀️",
+          "label": "It was sunny, barely even hurt",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Sang until they closed the stadium",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍲",
+          "label": "We all had lunch together and nobody brought it up",
+          "outcomeWeights": {
+            "packers": 2,
+            "steelers": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Touchdown! Let's see the celebration",
+      "gif": "bPn6vzZ1bRL0LMcIR0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫂",
+          "label": "Jump in the stands, into a stranger's lap",
+          "outcomeWeights": {
+            "packers": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕺",
+          "label": "A choreographed dance with four other people",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "seahawks": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟡",
+          "label": "Spin my towel until my arm falls off",
+          "outcomeWeights": {
+            "steelers": 2,
+            "seahawks": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Hand the ball back and head to the bench",
+          "outcomeWeights": {
+            "patriots": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎥",
+          "label": "Point at the camera. Which camera? All of them",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙈",
+          "label": "Didn't even see it. Threw it behind my back",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "cowboys": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "What's your oldest friendship like?",
+      "gif": "lCm0lFzeBohcDapQD1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛠️",
+          "label": "We rarely meet and always help each other",
+          "outcomeWeights": {
+            "steelers": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏘️",
+          "label": "We still live on the same street",
+          "outcomeWeights": {
+            "packers": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "We only ever fight about games",
+          "outcomeWeights": {
+            "bears": 2,
+            "cowboys": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏝️",
+          "label": "A travel group chat with a dumb name",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "They can hear me from across town",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤝",
+          "label": "We've got a pact and nobody breaks it",
+          "outcomeWeights": {
+            "patriots": 2,
+            "packers": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What do you do at halftime?",
+      "gif": "1ds1hoNdZtFkJxFBrC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Stay for the show, obviously",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "dolphins": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📋",
+          "label": "Redo the whole game plan",
+          "outcomeWeights": {
+            "patriots": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍖",
+          "label": "Go check on the meat",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪟",
+          "label": "Yell at the neighbor, window to window",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧴",
+          "label": "Put more sunscreen on",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "cowboys": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧹",
+          "label": "Clean the house in twelve minutes",
+          "outcomeWeights": {
+            "steelers": 2,
+            "patriots": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What really gets to you?",
+      "gif": "IubeE05TSCgqHaS63l",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤐",
+          "label": "A quiet crowd",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "chiefs": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏅",
+          "label": "People who show up at the end and take the credit",
+          "outcomeWeights": {
+            "steelers": 2,
+            "patriots": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧥",
+          "label": "Coats",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "cowboys": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏙️",
+          "label": "People trash-talking my city",
+          "outcomeWeights": {
+            "packers": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "People trash-talking my defense",
+          "outcomeWeights": {
+            "bears": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏳️",
+          "label": "Quitting before it's over",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "patriots": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Thirteen seconds left and you're losing",
+      "gif": "J3hNhBQXA6MdMUVKyU",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👟",
+          "label": "Thirteen? I've got time to tie my shoe",
+          "outcomeWeights": {
+            "chiefs": 2,
+            "patriots": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📓",
+          "label": "We've rehearsed this one",
+          "outcomeWeights": {
+            "patriots": 2,
+            "steelers": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Throw it up and pray",
+          "outcomeWeights": {
+            "cowboys": 2,
+            "bears": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Run, run, run",
+          "outcomeWeights": {
+            "dolphins": 2,
+            "seahawks": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Get the whole place on its feet and yell",
+          "outcomeWeights": {
+            "seahawks": 2,
+            "packers": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💪",
+          "label": "The whole city's gonna push",
+          "outcomeWeights": {
+            "packers": 2,
+            "steelers": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "bears",
+      "title": "Your team is the Chicago Bears",
+      "description": "Wind, a frozen lake, and you in shorts on principle.\n\nYou're a defense person. You protect your family, hold the door, and talk about 1985 like it was yesterday. Hope has hurt you plenty and you're still buying tickets. There's a big grizzly side that comes out when someone messes with your people.\n\nReason to love them: this team hugs back. Reason for the jokes: \"okay, NOW we found our quarterback.\"",
+      "gif": "RX2ToRPMNzez6w0lg5"
+    },
+    {
+      "key": "cowboys",
+      "title": "Your team is the Dallas Cowboys",
+      "description": "One star on the helmet, another on your forehead.\n\nYou walk in and people have an opinion. Some love it, some root against you, nobody's neutral. You like bright lights, nice clothes, being the topic at family dinner, and you work to earn it. By August you've already announced it.\n\nReason to love them: everything is huge. Reason for the jokes: \"this is our year.\"",
+      "gif": "f8TxqxVTKIeD1O9VPL"
+    },
+    {
+      "key": "steelers",
+      "title": "Your team is the Pittsburgh Steelers",
+      "description": "A Terrible Towel spinning and the face of someone who worked the holiday.\n\nYou don't talk much, you get up early, and you deliver. You trust people with calluses, can't stand drama, and have the loyalty of an old dog. When everyone quits, you're still there, pushing, with the same lunch pail.\n\nReason to love them: you can count on them. Reason for the jokes: you're about to answer this with stats.",
+      "gif": "ANsjZydFkfcw7g4cJN"
+    },
+    {
+      "key": "patriots",
+      "title": "Your team is the New England Patriots",
+      "description": "Down 28 to 3 and calmly checking the clock.\n\nYou do your job and expect everybody else to do theirs. You study the opponent and keep a plan for every plan. You've won so much at certain things that you had to learn to lose politely, and it's going okay.\n\nReason to love them: they came back and won that one. Reason for the jokes: the rest of the country still hasn't forgiven them.",
+      "gif": "gyFLEVoiroRa3u7NIF"
+    },
+    {
+      "key": "packers",
+      "title": "Your team is the Green Bay Packers",
+      "description": "Cheese on your head and zero shame.\n\nYou're a small-town person, even if you live in a big city. You know the baker, split the check, and drop off soup for whoever's sick. Up there the fans own the team, with paperwork and everything, and that's so you: what belongs to everyone, you treat even better.\n\nReason to love them: it's the real thing. Reason for the jokes: the hat. Did we mention the hat?",
+      "gif": "wIh9OoLUdSDnKR86hu"
+    },
+    {
+      "key": "dolphins",
+      "title": "Your team is the Miami Dolphins",
+      "description": "Sunscreen and one perfect season, in 1972.\n\nYou're light, quick, and at peace with life above 77 degrees. You plan the trip Thursday and leave Friday. In the cold you wilt, lose your keys, lose the game. In your weather, nobody can catch you.\n\nReason to love them: the beach. Reason for the jokes: December.",
+      "gif": "sWkGlAhXprXlnqAdEI"
+    },
+    {
+      "key": "seahawks",
+      "title": "Your team is the Seattle Seahawks",
+      "description": "Noise that has actually shown up on seismographs. Really.\n\nYou cheer with your whole body. You scream for your friend at the school play, cry at strangers' videos, and make people believe. You like rain, coffee, and a shade of green that goes with nothing. With you in the stands, any team gets an extra player.\n\nReason to love them: the fans basically start. Reason for the jokes: nobody understands a word you say, because you only yell.",
+      "gif": "e29P2AVHwAPgjTwVhT"
+    },
+    {
+      "key": "chiefs",
+      "title": "Your team is the Kansas City Chiefs",
+      "description": "Thirteen seconds left? That's plenty.\n\nYou improvise beautifully. You throw no-look passes, make dinner out of whatever's in the fridge, and show up at the last minute with the fix and a slab of ribs. You've won a few, and now some people are sick of your face. You get it, and you smile.\n\nReason to love them: the endings. Reason for the jokes: \"them AGAIN?\"",
+      "gif": "eulZVSA3bTiCApuPeX"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with the NFL or its teams. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Pittsburgh Steelers, on GIPHY",
+        "source": "https://giphy.com/nfl"
+      }
+    ]
+  },
+  "art": {
+    "cover": "green 🏈 | WHICH NFL / TEAM IS / YOURS? | 🏆 🧀 | TAKE THE TEST",
+    "scene": "eulZVSA3bTiCApuPeX"
+  },
+  "cover": "cover-s2cbe04c9f07f672f.webp"
+}

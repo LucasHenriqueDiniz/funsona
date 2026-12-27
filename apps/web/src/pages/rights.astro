@@ -1,6 +1,7 @@
 ---
 import RightsForm from "@/components/contact/RightsForm";
 import Layout from "@/layouts/Layout.astro";
+import { language, say, to } from "@/lib/say";
 
 // The report window of a quiz sends its slug, so nobody has to copy the address.
 const slug = Astro.url.searchParams.get("quiz");
@@ -9,54 +10,51 @@ const link = slug && /^[\w-]+$/.test(slug) ? `https://funsona.com/quiz/${slug}` 
 
 {/* Out of the index and of the sitemap while the recovery experiment is measured. Whoever needs it comes from the footer, /terms,
     /about or the report window. */}
-<Layout title="Direitos autorais e remoção (DMCA) | FunSona" description="Para quem é dono de uma obra, marca ou imagem usada num quiz do FunSona sem autorização." canonical="/rights" noindex>
+<Layout title={say("Direitos autorais e remoção (DMCA) | FunSona")} description={say("Para quem é dono de uma obra, marca ou imagem usada num quiz do FunSona sem autorização.")} canonical="/rights" noindex>
   <div class="mx-auto max-w-2xl px-4 pb-20 pt-10 sm:px-6 lg:pt-16">
-    <h1 class="title text-[clamp(3.2rem,10vw,6rem)]">Direitos autorais e remoção</h1>
+    <h1 class="title text-[clamp(3.2rem,10vw,6rem)]">{say("Direitos autorais e remoção")}</h1>
     <p class="mt-4 text-xl leading-snug text-[var(--color-text-secondary)]">
-      Um quiz usa uma obra, uma marca ou uma imagem sua sem autorização? Conte aqui. Não precisa de conta.
+      {say("Um quiz usa uma obra, uma marca ou uma imagem sua sem autorização? Conte aqui. Não precisa de conta.")}
     </p>
-    <p class="mt-2"><a href="#english" class="link inline-flex min-h-11 items-center" lang="en">Copyright notice in English</a></p>
+    {language() === "pt" && <p class="mt-2"><a href="#english" class="link inline-flex min-h-11 items-center" lang="en">Copyright notice in English</a></p>}
 
     <div class="mt-7"><RightsForm link={link} client:load /></div>
 
     <div class="rights">
-      <h2>O que acontece depois</h2>
+      <h2>{say("O que acontece depois")}</h2>
       <ul>
-        <li>Quem mantém o site lê o pedido e, se for o caso, tira a imagem ou o quiz do ar.</li>
-        <li>Seu nome e seu e-mail não aparecem no site. Eles são apagados 180 dias depois da decisão, como diz a <a href="/privacy" class="link">Política de Privacidade</a>.</li>
-        <li>Quem publica várias vezes o que não é seu perde a conta, como dizem os <a href="/terms" class="link">Termos de Uso</a>.</li>
-        <li>Para outro tipo de problema, use o botão Denunciar, na página do quiz.</li>
+        <li>{say("Quem mantém o site lê o pedido e, se for o caso, tira a imagem ou o quiz do ar.")}</li>
+        <li>{say("Seu nome e seu e-mail não aparecem no site. Eles são apagados 180 dias depois da decisão, como diz a")}{" "}<a href={to("/privacy")} class="link">{say("Política de Privacidade")}</a>.</li>
+        <li>{say("Quem publica várias vezes o que não é seu perde a conta, como dizem os")}{" "}<a href={to("/terms")} class="link">{say("Termos de Uso")}</a>.</li>
+        <li>{say("Para outro tipo de problema, use o botão Denunciar, na página do quiz.")}</li>
       </ul>
 
-      <h2>Notificação formal por e-mail (DMCA)</h2>
+      <h2>{say("Notificação formal por e-mail (DMCA)")}</h2>
       <p>
-        Se você prefere mandar uma notificação formal, no modelo da lei americana de direitos autorais (DMCA, 17 U.S.C. § 512), escreva para
-        <!--email_off--><a href="mailto:support@funsona.com?subject=DMCA" class="link">support@funsona.com</a><!--/email_off--> com:
+        {say("Se você prefere mandar uma notificação formal, no modelo da lei americana de direitos autorais (DMCA, 17 U.S.C. § 512), escreva para")}{" "}
+        <!--email_off--><a href="mailto:support@funsona.com?subject=DMCA" class="link">support@funsona.com</a><!--/email_off-->{" "}{say("com:")}
       </p>
       <ol>
-        <li>seu nome completo, como assinatura, e por quem você fala;</li>
-        <li>qual é a obra, de preferência com um link do original;</li>
-        <li>o link do quiz ou da imagem no FunSona;</li>
-        <li>seu endereço, telefone e e-mail;</li>
-        <li>a declaração de que você acredita, de boa-fé, que o uso não foi autorizado pelo dono, por quem o representa nem pela lei;</li>
-        <li>a declaração, sob pena de perjúrio, de que as informações são corretas e de que você pode falar pelo dono.</li>
+        <li>{say("seu nome completo, como assinatura, e por quem você fala;")}</li>
+        <li>{say("qual é a obra, de preferência com um link do original;")}</li>
+        <li>{say("o link do quiz ou da imagem no FunSona;")}</li>
+        <li>{say("seu endereço, telefone e e-mail;")}</li>
+        <li>{say("a declaração de que você acredita, de boa-fé, que o uso não foi autorizado pelo dono, por quem o representa nem pela lei;")}</li>
+        <li>{say("a declaração, sob pena de perjúrio, de que as informações são corretas e de que você pode falar pelo dono.")}</li>
       </ol>
 
-      <h2>Seu quiz saiu do ar por engano?</h2>
+      <h2>{say("Seu quiz saiu do ar por engano?")}</h2>
       <p>
-        Escreva para <!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off--> com o link que ele
-        tinha e o motivo de a remoção ser um erro. Numa contranotificação formal, inclua sua assinatura, seu endereço e telefone, a declaração, sob
-        pena de perjúrio, de que você acredita que foi engano, e a de que aceita responder na Justiça se o dono da obra contestar.
+        {say("Escreva para")}{" "}<!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off-->{" "}{say("com o link que ele tinha e o motivo de a remoção ser um erro. Numa contranotificação formal, inclua sua assinatura, seu endereço e telefone, a declaração, sob pena de perjúrio, de que você acredita que foi engano, e a de que aceita responder na Justiça se o dono da obra contestar.")}
       </p>
 
-      <h2>Marcas, personagens e imagens</h2>
+      <h2>{say("Marcas, personagens e imagens")}</h2>
       <p>
-        O FunSona é independente. O nome de uma obra ou de uma marca aparece só para dizer do que o quiz fala, e continua sendo do dono dela. Quando
-        um quiz da equipe mostra imagens de uma marca ou de uma pessoa famosa, a origem e a licença de cada uma ficam no fim da página dele. Cena de
-        filme, série ou jogo vem do canal oficial do dono, no GIPHY ou no YouTube, e aparece direto de lá, sem cópia aqui.
+        {say("O FunSona é independente. O nome de uma obra ou de uma marca aparece só para dizer do que o quiz fala, e continua sendo do dono dela. Quando um quiz da equipe mostra imagens de uma marca ou de uma pessoa famosa, a origem e a licença de cada uma ficam no fim da página dele. Cena de filme, série ou jogo vem do canal oficial do dono, no GIPHY ou no YouTube, e aparece direto de lá, sem cópia aqui.")}
       </p>
 
-      <section id="english" lang="en" class="scroll-mt-28">
+      {/* The page in English says it already. */}
+      {language() === "pt" && <section id="english" lang="en" class="scroll-mt-28">
         <h2>Copyright notice in English</h2>
         <p>
           If something on funsona.com infringes your copyright, use the form above or write to
@@ -71,7 +69,7 @@ const link = slug && /^[\w-]+$/.test(slug) ? `https://funsona.com/quiz/${slug}` 
           <li>a statement, under penalty of perjury, that the notice is accurate and that you may act for the owner.</li>
         </ol>
         <p>The person who runs the site reads every notice and takes down what should not be here.</p>
-      </section>
+      </section>}
     </div>
   </div>
 </Layout>

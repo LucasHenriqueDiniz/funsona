@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ProfileQuiz } from "./ProfileSections";
+import { say } from "@/lib/say";
 
 type State = { at: "offered" | "busy" | "undone" } | { at: "done"; undo: (() => Promise<string | null>) | null };
 
@@ -31,18 +32,18 @@ export default function PollOffer({ quiz, onDismiss }: { quiz: ProfileQuiz; onDi
   }
 
   return (
-    <div ref={box} tabIndex={-1} role="group" aria-label={`Sugestão para o quiz ${quiz.title}`} className="note mt-2 !block !p-3 outline-none">
+    <div ref={box} tabIndex={-1} role="group" aria-label={say("Sugestão para o quiz {0}", quiz.title)} className="note mt-2 !block !p-3 outline-none">
       <div role="status">
         {state.at === "done" ? (
-          <p><strong>Pronto, agora é uma enquete.</strong> O link é o mesmo.</p>
+          <p><strong>{say("Pronto, agora é uma enquete.")}</strong> {say("O link é o mesmo.")}</p>
         ) : state.at === "undone" ? (
-          <p>O quiz voltou a ser como era.{quiz.ads_eligible ? " Ele aparece nas listas de novo depois que a gente ler." : ""}</p>
+          <p>{say("O quiz voltou a ser como era.")}{quiz.ads_eligible ? say(" Ele aparece nas listas de novo depois que a gente ler.") : ""}</p>
         ) : (
           <>
-            <p className="font-bold">Parece uma enquete</p>
+            <p className="font-bold">{say("Parece uma enquete")}</p>
             <p className="text-[var(--color-text-secondary)]">
-              Quem vota vê a porcentagem de cada opção, e não existe resposta certa. As perguntas, as opções e o link ficam iguais.
-              {quiz.ads_eligible ? " O quiz sai das listas do site até a gente ler de novo." : ""}
+              {say("Quem vota vê a porcentagem de cada opção, e não existe resposta certa. As perguntas, as opções e o link ficam iguais.")}
+              {quiz.ads_eligible ? say(" O quiz sai das listas do site até a gente ler de novo.") : ""}
             </p>
           </>
         )}
@@ -52,13 +53,13 @@ export default function PollOffer({ quiz, onDismiss }: { quiz: ProfileQuiz; onDi
         <div className="mt-2.5 grid gap-1.5">
           {state.at === "done" ? (
             <>
-              <a href={`/quiz/${quiz.slug}`} className="btn btn-play !px-3 !no-underline">Ver a enquete</a>
-              {state.undo && <button type="button" onClick={() => void undo(state.undo!)} className="act justify-center">Desfazer</button>}
+              <a href={`/quiz/${quiz.slug}`} className="btn btn-play !px-3 !no-underline">{say("Ver a enquete")}</a>
+              {state.undo && <button type="button" onClick={() => void undo(state.undo!)} className="act justify-center">{say("Desfazer")}</button>}
             </>
           ) : (
             <>
-              <button type="button" onClick={() => void change()} disabled={state.at === "busy"} className="btn btn-play !px-3">{state.at === "busy" ? "Mudando…" : "Virar enquete"}</button>
-              <button type="button" onClick={onDismiss} disabled={state.at === "busy"} className="act justify-center">Deixar como está</button>
+              <button type="button" onClick={() => void change()} disabled={state.at === "busy"} className="btn btn-play !px-3">{state.at === "busy" ? say("Mudando…") : say("Virar enquete")}</button>
+              <button type="button" onClick={onDismiss} disabled={state.at === "busy"} className="act justify-center">{say("Deixar como está")}</button>
             </>
           )}
         </div>
