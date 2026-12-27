@@ -1,0 +1,103 @@
+---
+name: new-quizzes
+description: Make new FunSona quizzes in bulk and for few tokens - one short text per quiz with the questions, the results and the sticker art of the cover, of every question, answer and result, which scripts draw, check and publish. Use for "mais quizzes", "faz um quiz de X", "faz a capa", a picture in the sticker style (the S2 and S4 sheets), a brand quiz with the brand's own scenes, or to redo the pictures of a quiz of scripts/originals/. Not for the 66 core quizzes (quiz-authoring).
+---
+
+# New quizzes
+
+One text file has the whole batch. Everything else is a script. A quiz of ten questions costs about 2,500 tokens, pictures
+included, and most of that is its jokes.
+
+## Spending little
+
+- Write the text once, for all the quizzes of the batch, in one file outside the repo.
+- Do not open what the scripts write (JSON, PNG, HTML) nor the scripts. The commands say what is wrong and where.
+- Look at pictures twice at most: one contact sheet of the covers, one of the questions. Fix the lines that need it and draw only those.
+- No agents to write or to review jokes. One agent for a whole batch, at most, to check facts on the web, and only for trivia and
+  for what a quiz says of somebody else's work.
+- Use the photos, shapes and emoji that exist. A new photo is for a cover that has no other way.
+
+## The text
+
+```
+=== sera-que-voce-e-corno | SCALE
+title: Será que você é corno? Teste pra fazer longe do seu amor
+desc: up to 160 letters
+tags: Humor, Relacionamento, Amor
+context: what this is, 120 letters or more // the second paragraph
+learn: what the person finds out, 120 or more
+score: how the points work, 120 or more
+cover: red bull | VOCÊ É / CORNO? | 💔 ❓ 💔 | FAZ O TESTE
+R p0 | 0,5% corno {cyan seal} | The text of the result. // Another paragraph.
+R p100 | 100% corno {red bull} | …
+Q Chegou mensagem pro seu amor à meia-noite. De quem era? {indigo 📱 "00:00" 🔔 | 👵 ⚽ 😴 📢 📵}
+> Da mãe, perguntando se chegou bem @ 1
+> Do grupo do futebol, ou das meninas @ 2
+```
+
+| kind | answers |
+|---|---|
+| `SCALE` | `> answer @ 3`: the step of the scale, 1 is the first `R` |
+| `PERSONALITY` | `> answer @ a b`: two points for the result `a`, one for `b` |
+| `TRIVIA` | `* the right one`, `- the others`. The script draws the order |
+| `DUEL` | `- side`, two to a question, 32 letters at most. No results |
+
+Marks after the kind: `private` (sexuality, health: the result is not kept) and `others` (somebody else's work: it never has ads,
+and asks for `notice:`). Tags in Portuguese; the first one decides the category: Humor, Personalidade, Amor, Curiosidades,
+Conhecimentos, Jogos, Filmes, Séries, Música.
+
+### The art
+
+One line: **colour, subject, up to four small pieces**. In a question, after `|`, one emoji for each answer in the order of the text
+(`-` for none).
+
+- **Colours**: red pink hot orange yellow gold lime green teal cyan blue indigo purple grape black brown ice grey, `rainbow`, or
+  two hex colours `#6a12d6+#ff2fa8`. Change it from one question to the next.
+- **Photos** (animals and things, already cut out): the names in `scripts/originals/stickers/photos.json`
+  (`node -p 'Object.keys(require("./scripts/originals/stickers/photos.json")).join(" ")'`). `bull~` is the photo in a mirror.
+- **Emoji**: any, they are drawn in 3D. **Shapes**: heart broken flag bolt star crown flame clock coin rose tear ball phone cd moon eye
+  trophy dalgona, with a colour as in `flag:#ffe11a`.
+- **Words**: `"00:00"`, `say"oi, sumida"` in a balloon (`sayl` turns the tail). `*1.3` at the end of anything makes it larger.
+
+The cover is `colour subject | WORDS / OF THE COVER | stickers | BUTTON`: one to three lines of one to three words, the strongest in
+the second. The title of the page is not repeated whole.
+
+## What makes people click
+
+- The cover is one animal (or thing) with a face, the loudest colours, huge words, a button. It is the look the owner chose. No film
+  frame, no trailer, no scenery, no drawing made by an AI.
+- The title is a question about the person, and a second half that surprises. The best themes send the person to a friend: ex,
+  corno, red flags, the family group, the job.
+- Answers are small scenes somebody lived, with a detail (the pan, the hour, the bus stop), and not adjectives. Results tease and
+  then say one kind thing. Spoken Portuguese, short sentences of different sizes.
+- Nothing sexual, no real person's private life, nobody mocked for what they are. The public includes people of 13.
+- A picture of a trivia question never gives the answer away. Emoji in the answers go in all of them or in none.
+- Check that the theme is not in the core (`scripts/adsense-core/core.csv`) nor in `scripts/originals/quizzes/`.
+
+## Quizzes about a brand
+
+The same style, with the brand's own pictures: official GIFs, played from GIPHY and never copied to our server.
+
+- `{g:ID}` in the place of the art of a question or a result, and `scene: ID` in the head for the one that goes on the cover. The
+  `cover:` line still says the colour and the words, and its subject is what a shared link shows.
+- Only the verified channel of whoever owns the work (Netflix, Disney, Pokémon, the studio). Search `giphy.com/<channel>`.
+- `| others` in the head, `notice:` with whose work it is and that the GIFs come from GIPHY from the channel of the owner.
+- A name or a fact of the work is checked on the web before it is published.
+
+## Steps
+
+```bash
+node scripts/originals/compile.mjs <text file>                     # writes quizzes/<slug>.json
+node scripts/originals/publish.mjs check                           # every reason a quiz may not go
+node scripts/originals/stickers/draw.mjs <folder> <slug> [...]     # or slug.q3, slug.cover, slug.<result>
+node scripts/originals/stickers/draw.mjs --sheet <folder> <sheet.jpg> [.q]
+node scripts/originals/pictures.mjs <folder> --upload              # copies, names in the JSON, R2
+```
+
+Then commit, open the PR and merge it when the checks are green: the colours of the covers go out with the site. After the deploy
+follow the `d1-write` skill with `publish.mjs insert --target remote <slugs>` and `publish.mjs open --target remote <slugs>`, the most
+clickable last, because the home shows the newest first. Record the write in `docs/pitches/recovery-after-10-03.md`.
+
+A change in the text or in one picture is the same steps with `update` in the place of `insert`.
+
+New photo: `node scripts/originals/stickers/photo.mjs` says how. Only CC0.
