@@ -91,10 +91,14 @@ export const normalizeTag = (value: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .trim();
 
+/** "Trivia" and "Conhecimentos" are for what has a right answer: a personality test with the tag "Curiosidades" is neither. */
+const NO_RIGHT_ANSWER = ["PERSONALITY", "DUEL", "TIER"];
+export const fitsCategory = (quiz: { type?: string }, slug: string) => !["trivia", "knowledge"].includes(slug) || !NO_RIGHT_ANSWER.includes(quiz.type ?? "");
+
 /** The one category a card shows. Every personality quiz is in "Personalidade", so a more specific one wins. */
 export function categoryOf(quiz: { type?: string; tags?: string[] | null }): CategoryMark {
   for (const tag of quiz.tags ?? []) {
-    const mark = categoryMarks.find(({ slug, aliases }) => slug !== "personality" && aliases.includes(normalizeTag(tag)));
+    const mark = categoryMarks.find(({ slug, aliases }) => slug !== "personality" && fitsCategory(quiz, slug) && aliases.includes(normalizeTag(tag)));
     if (mark) return mark;
   }
   return categoryMarks.find(({ slug }) => slug === (quiz.type === "TRIVIA" ? "trivia" : "personality"))!;

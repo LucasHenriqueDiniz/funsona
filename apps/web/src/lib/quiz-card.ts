@@ -1,9 +1,10 @@
+import { isOfficial } from "@funsona/shared";
 import { categoryOf } from "@/lib/categories";
 import { publicCount } from "@/lib/public-count";
 import { partsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
 
 /** A quiz as the listings return it. */
-export interface ListedQuiz extends Pick<QuizPayload, "id" | "slug" | "title" | "description" | "cover_url" | "tags"> {
+export interface ListedQuiz extends Pick<QuizPayload, "id" | "slug" | "title" | "description" | "cover_url" | "tags" | "author_id" | "others_work"> {
   /** The profile lists leave it out. */
   content?: QuizPayload["content"];
   type: string;
@@ -18,6 +19,7 @@ export function cardFacts(quiz: ListedQuiz) {
   const plays = publicCount(quiz.attempts_count);
   return {
     category: categoryOf(quiz),
+    official: isOfficial(quiz),
     hot: (quiz.likes_count ?? 0) > 50 || (quiz.attempts_count ?? 0) > 100,
     facts: [
       parts.count > 0 && `${parts.count} ${parts.name}`,

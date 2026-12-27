@@ -28,6 +28,10 @@ export const KEEPS_NO_RESULT_SQL = "json_extract(settings, '$.private_result') I
  *  asked, and stays as it is. */
 const isOthersWork = ({ others_work, author_id }: Quiz) => others_work ?? author_id !== SEED_AUTHOR_ID;
 
+/** Made by the FunSona team, with nothing of anybody else in it: beside somebody's characters the word would say that they made the
+ *  quiz. The first catalogue was never asked, so its quizzes do not say it. */
+export const isOfficial = ({ author_id, others_work }: Quiz) => author_id === SEED_AUTHOR_ID && others_work === false;
+
 /** Ads beside somebody else's characters or brand are what their owners do not allow, so approval does not open them. */
 export const showsAds = (quiz: Quiz) => Boolean(quiz.ads_eligible) && !isOthersWork(quiz) && !keepsNoResult(quiz);
 

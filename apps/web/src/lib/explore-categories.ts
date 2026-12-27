@@ -1,4 +1,4 @@
-import { categoryMarks, normalizeTag, type CategoryMark, type CategorySlug } from "@/lib/categories";
+import { categoryMarks, fitsCategory, normalizeTag, type CategoryMark, type CategorySlug } from "@/lib/categories";
 
 export type ExploreLocale = "pt" | "en" | "es";
 
@@ -236,6 +236,8 @@ export interface CategorizableQuiz {
  */
 export function quizMatchesCategory(quiz: CategorizableQuiz, category: ExploreCategory): boolean {
   if (category.slug === "personality" && quiz.type === "PERSONALITY") return true;
+  if (category.slug === "trivia" && quiz.type === "TRIVIA") return true;
+  if (!fitsCategory(quiz, category.slug)) return false;
   const aliases = new Set(category.aliases.map(normalizeTag));
   const tags = (quiz.tags || []).map((tag) => normalizeTag(String(tag)));
   if (tags.length > 0) return tags.some((tag) => aliases.has(tag));

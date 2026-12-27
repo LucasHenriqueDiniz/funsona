@@ -1,5 +1,6 @@
 ---
 import CategoryIcon from "@/components/ui/CategoryIcon";
+import Icon from "@/components/ui/Icon";
 import { categoryHue, categoryIcon } from "@/lib/categories";
 import { cardGif, cardPicture, coverHue, coverPicture, coverScene, hasCards } from "@/lib/picture";
 import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { quiz, large = false, brief = false, class: className = "", style = "" } = Astro.props;
-const { category, hot, facts } = cardFacts(quiz);
+const { category, official, hot, facts } = cardFacts(quiz);
 // The title is on the picture of a drawn card: the words of the page are there for who cannot see it.
 const drawn = hasCards(quiz.cover_url) ? quiz.cover_url! : null;
 const scene = coverScene(quiz.cover_url);
@@ -31,6 +32,7 @@ const Title = brief ? "p" : "h3";
     {hot && <span class="poster-hot">HOT</span>}
     <Title class="poster-title">{quiz.title}</Title>
     <span class="poster-category tinted" style={`--hue:${categoryHue(category)}`}><CategoryIcon d={categoryIcon(category)} />{category.name}</span>
+    {official && <span class="poster-official"><Icon name="official" className="h-[1.15em] w-[1.15em]" /><span>Oficial</span></span>}
     <p class="poster-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
     {!brief && quiz.description && <div class="poster-about"><p><span class="block pt-2">{quiz.description}</span></p></div>}
   </a>

@@ -1,4 +1,4 @@
-import { isListed, SEED_AUTHOR_ID, showsAds } from "@funsona/shared";
+import { isListed, isOfficial, SEED_AUTHOR_ID, showsAds } from "@funsona/shared";
 import { expect, test } from "vitest";
 import { useTestApi } from "../test/api.js";
 
@@ -34,25 +34,27 @@ test("a quiz about somebody else's work, or of a user who did not answer, is in 
   const ana = await api.createUser();
   await api.env.DB.prepare("INSERT INTO profiles (id, clerk_user_id, handle, display_name) VALUES (?1, 'seed', 'seed', 'Equipe')").bind(SEED_AUTHOR_ID).run();
   const quizzes = [
-    { slug: "dela", others_work: false, author_id: ana.id, ads: true },
-    { slug: "de-outro", others_work: true, author_id: ana.id, ads: false },
-    { slug: "sem-resposta", others_work: null, author_id: ana.id, ads: false },
-    { slug: "catalogo", others_work: null, author_id: SEED_AUTHOR_ID, ads: true },
+    { slug: "dela", others_work: false, author_id: ana.id, ads: true, official: false },
+    { slug: "de-outro", others_work: true, author_id: ana.id, ads: false, official: false },
+    { slug: "sem-resposta", others_work: null, author_id: ana.id, ads: false, official: false },
+    { slug: "catalogo", others_work: null, author_id: SEED_AUTHOR_ID, ads: true, official: false },
+    { slug: "nosso", others_work: false, author_id: SEED_AUTHOR_ID, ads: true, official: true },
+    { slug: "nosso-de-marca", others_work: true, author_id: SEED_AUTHOR_ID, ads: false, official: false },
   ];
   for (const { slug, others_work, author_id } of quizzes) {
     const { id } = await api.createQuiz(ana);
     await api.env.DB.prepare("UPDATE quizzes SET slug = ?, ads_eligible = 1, others_work = ?, author_id = ? WHERE id = ?").bind(slug, others_work, author_id, id).run();
   }
   const slugs = async (path: string, as?: typeof ana) => ((await (await api.request(path, { as })).json()) as Listing).data.map(({ slug }) => slug).sort();
-  const all = ["catalogo", "de-outro", "dela", "sem-resposta"];
+  const all = ["catalogo", "de-outro", "dela", "nosso", "nosso-de-marca", "sem-resposta"];
   expect(await slugs("/api/quizzes")).toEqual(all);
   expect(await slugs("/api/quizzes?search=caf%C3%A9")).toEqual(all);
   expect(await slugs("/api/quizzes/recommended/for-me", ana)).toEqual(all);
 
   // The page still opens, and what the API sends is enough for it to know.
-  for (const { slug, others_work, ads } of quizzes) {
+  for (const { slug, others_work, ads, official } of quizzes) {
     const { data } = (await (await api.request(`/api/quizzes/${slug}`)).json()) as { data: { others_work: boolean | null; ads_eligible: boolean; author_id: string } };
-    expect([slug, data.others_work, isListed(data), showsAds(data)]).toEqual([slug, others_work, true, ads]);
+    expect([slug, data.others_work, isListed(data), showsAds(data), isOfficial(data)]).toEqual([slug, others_work, true, ads, official]);
     expect([isListed({ ...data, ads_eligible: false }), showsAds({ ...data, ads_eligible: false })]).toEqual([false, false]);
   }
 });
