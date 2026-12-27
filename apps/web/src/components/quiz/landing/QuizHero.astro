@@ -34,7 +34,7 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
   )}
   <div class="hero-shade"></div>
 
-  <div class="relative px-4 sm:px-6 lg:px-10">
+  <div class="hero-words relative px-4 sm:px-6 lg:px-10">
     <h1 class="title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]">{quiz.title}</h1>
     {quiz.description && (
       <p class="mt-4 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl lg:leading-snug">{quiz.description}</p>
@@ -77,18 +77,38 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
     paint-order: stroke fill;
     -webkit-text-stroke: 0.13em #1b1030;
   }
+  /* On a phone the picture and the title are loud enough: Play comes right after them, and what the quiz is about later. */
+  @media (max-width: 63.99rem) {
+    .hero[data-drawn]:not([data-scene]) {
+      padding-top: min(17rem, 40svh);
+    }
+    .hero[data-drawn] h1 {
+      max-width: 18ch;
+      font-size: clamp(2.4rem, min(11.8vw, 7.4svh), 3.6rem);
+    }
+    .hero[data-drawn] .hero-words {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero[data-drawn] .hero-words > p {
+      order: 1;
+    }
+    .hero[data-drawn] .hero-words > :global(:last-child) {
+      order: 2;
+    }
+  }
   /* The scene is a photo stuck on the rays: over the title on a phone, and beside it on a computer. */
   .hero-scene {
     position: absolute;
     left: 50%;
     top: 5.25rem;
     z-index: -1;
-    width: min(86vw, 24rem);
+    width: min(76vw, 24rem);
     rotate: -2deg;
     translate: -50%;
   }
   .hero[data-scene] {
-    padding-top: calc(7rem + min(86vw, 24rem) * 0.625);
+    padding-top: calc(6.75rem + min(76vw, 24rem) * 0.625);
   }
   .hero-scene img {
     width: 100%;
