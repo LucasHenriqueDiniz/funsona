@@ -1,8 +1,8 @@
 import type { Context, MiddlewareHandler } from "hono";
-import { createClerkClient } from "@clerk/backend";
 import type { Env } from "../index.js";
 import { findProfileIdByClerkUserId, resolveProfileIdForClerkUser } from "../db/client.js";
 import { authorizedPartiesFor } from "../lib/origins.js";
+import { clerkClient, identityOf, ifUserExists } from "../lib/clerk.js";
 import { secret } from "../lib/env.js";
 
 // Verifies the Clerk session for the incoming request (cookie or Bearer
@@ -31,18 +31,13 @@ const PROFILE_CACHE_TTL_SECONDS = 3600;
 
 const profileCacheKey = (clerkUserId: string) => `clerk:profile:${clerkUserId}`;
 
-/** Exported so the user.deleted webhook can drop a stale mapping. */
+/** Exported so that deleting an account can drop a stale mapping. */
 export async function invalidateProfileCache(env: Env["Bindings"], clerkUserId: string) {
   await env.FUNSONA_CACHE.delete(profileCacheKey(clerkUserId));
 }
 
-type ClerkIdentity = Parameters<typeof resolveProfileIdForClerkUser>[2];
-
 export const authMiddleware: MiddlewareHandler<Env> = async (c, next) => {
-  const clerk = createClerkClient({
-    secretKey: secret(c.env, "CLERK_SECRET_KEY"),
-    publishableKey: secret(c.env, "CLERK_PUBLISHABLE_KEY"),
-  });
+  const clerk = clerkClient(c.env);
 
   const bearer = c.req.header("Authorization")?.startsWith("Bearer ") ?? false;
   const sessionCookie = (c.req.header("Cookie") ?? "").includes("__session");
@@ -104,21 +99,13 @@ export const authMiddleware: MiddlewareHandler<Env> = async (c, next) => {
     }
 
     if (!profileId) {
-      const user = await clerk.users.getUser(userId);
-      const primaryEmail = user.primaryEmailAddress ?? user.emailAddresses[0] ?? null;
-      const email = primaryEmail?.emailAddress ?? null;
-      const identity: ClerkIdentity = {
-        handleSeed: user.username || email?.split("@")[0] || `user_${userId.slice(-8)}`,
-        displayName:
-          [user.firstName, user.lastName].filter(Boolean).join(" ") ||
-          user.username ||
-          email?.split("@")[0] ||
-          "user",
-        email,
-        emailVerified: primaryEmail?.verification?.status === "verified",
-        avatarUrl: user.imageUrl || null,
-      };
-      profileId = await resolveProfileIdForClerkUser(c.env, userId, identity);
+      const user = await ifUserExists(clerk.users.getUser(userId));
+      if (!user) {
+        // The session of a deleted account still verifies for about a minute.
+        c.set("authState", { state: "anonymous" });
+        return next();
+      }
+      profileId = await resolveProfileIdForClerkUser(c.env, userId, identityOf(user));
     }
 
     c.executionCtx.waitUntil(

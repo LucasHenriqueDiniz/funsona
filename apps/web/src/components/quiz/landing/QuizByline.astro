@@ -1,39 +1,36 @@
 ---
 import LikeButton from "@/components/quiz/LikeButton";
 import QuizReportButton from "@/components/quiz/QuizReportButton";
+import Icon from "@/components/ui/Icon";
 import type { LandingAuthor } from "@/lib/quiz-landing";
 
-// Who made the quiz, like it, report it. One row under the banner on a phone; from lg the same
-// content is the card at the top of the right column.
+// Who made the quiz, and what a reader can do about it: like it, talk about it, report it.
 interface Props {
-  quizId: string;
+  quiz: { id: string; slug: string; title: string };
   author: LandingAuthor | null | undefined;
   likesCount: number;
-  currentUserId: string | null;
   class?: string;
 }
 
-const { quizId, author, likesCount, currentUserId, class: className = "" } = Astro.props;
+const { quiz, author, likesCount, class: className = "" } = Astro.props;
 const name = author?.display_name || author?.handle || "?";
 ---
 
-<div class={`flex items-center gap-3 lg:flex-col lg:items-stretch lg:gap-4 lg:rounded-3xl lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-surface-elevated)] lg:p-5 ${className}`}>
-  <a href={`/profile/${author?.handle}`} class="group flex min-w-0 items-center gap-2.5">
+<div class={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 py-2 ${className}`}>
+  <a href={`/profile/${author?.handle}`} class="group flex min-h-11 min-w-0 items-center gap-3">
     {author?.avatar_url ? (
-      <img src={author.avatar_url} alt="" class="h-9 w-9 shrink-0 rounded-xl object-cover lg:h-11 lg:w-11" />
+      <img src={author.avatar_url} alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-xl object-cover" />
     ) : (
-      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-black text-white lg:h-11 lg:w-11 lg:text-base">
-        {name[0].toUpperCase()}
-      </span>
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--tint)] text-lg font-bold text-[var(--tint-ink)]">{name[0].toUpperCase()}</span>
     )}
-    <span class="flex min-w-0 flex-col leading-tight">
-      <span class="truncate text-sm font-extrabold text-[var(--color-text-primary)] transition group-hover:text-brand-500 lg:text-[15px]">{name}</span>
-      {author?.handle && <span class="truncate text-xs font-semibold text-[var(--color-text-muted)] lg:text-[13px]">@{author.handle}</span>}
+    <span class="flex min-w-0 flex-col leading-snug">
+      <span class="truncate font-bold transition-colors group-hover:text-[var(--tint)]">{name}</span>
+      {author?.handle && <span class="truncate text-[0.95rem] text-[var(--color-text-secondary)]">@{author.handle}</span>}
     </span>
   </a>
-  <span class="flex-1 lg:hidden"></span>
-  <div class="flex items-center gap-2">
-    <LikeButton quizId={quizId} initialLikes={likesCount} client:load />
-    <QuizReportButton quizId={quizId} currentUserId={currentUserId} client:load />
+  <div class="-mx-3 flex flex-wrap items-center">
+    <LikeButton quizId={quiz.id} initialLikes={likesCount} client:load />
+    <a href="#comentarios" class="act"><Icon name="comment" className="h-6 w-6" />Comentar</a>
+    <QuizReportButton quizId={quiz.id} title={quiz.title} client:load />
   </div>
 </div>

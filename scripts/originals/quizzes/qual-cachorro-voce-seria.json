@@ -1,0 +1,509 @@
+{
+  "slug": "qual-cachorro-voce-seria",
+  "type": "PERSONALITY",
+  "title": "Qual cachorro você seria? Do caramelo ao pinscher",
+  "description": "Responde aí com sinceridade e descobre se você é o caramelo que todo mundo ama ou o pinscher que todo mundo respeita (de longe).",
+  "tags": [
+    "Personalidade",
+    "Animais",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Toda rua tem um caramelo que manda em tudo, todo prédio tem um pinscher que odeia o elevador e toda família tem uma pessoa que é igualzinha a um dos dois. Esse quiz é pra descobrir qual é o seu, e já avisando que a gente não aceita reclamação de pinscher.",
+    "what_youll_learn": "São 7 cachorros: vira-lata caramelo, pinscher, salsicha, golden, shih-tzu, border collie e pitbull. Em cada resultado tem uma curiosidade de verdade sobre o bicho, que a gente foi atrás pra conferir, e um manual rápido pra quem convive com você.",
+    "how_scoring_works": "São 10 perguntas e cada resposta puxa pra um ou dois cachorros. Responde o que você fez da última vez, não o que você acha bonito. Se der empate, ganha o cachorro que pontuou primeiro, então se quiser brigar com o resultado é só jogar de novo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Tocaram a campainha 8 da noite e você não tá esperando ninguém",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Já tô no portão batendo papo. Era engano, mas o cara é gente boa",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "QUEM É??? QUEM É???",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Abaixo a TV e finjo que não tem ninguém",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Olho na câmera. Eu que instalei",
+          "outcomeWeights": {
+            "border": 2,
+            "pinscher": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Sobrou UM pedaço de pizza e tem quatro pessoas na mesa",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Que pedaço? (boca cheia)",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "salsicha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Corto em quatro e tá resolvido",
+          "outcomeWeights": {
+            "border": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ofereço pra todo mundo e durmo com fome",
+          "outcomeWeights": {
+            "golden": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico olhando pro pedaço até os outros desistirem",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Enrolo no papel-alumínio com o nome de quem não veio",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "border": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "7 da manhã, o chuveiro queimou e a água tá um gelo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Entro gritando e saio gritando",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "pinscher": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Hoje eu vou assim mesmo",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Tomo banho na vizinha e levo um bolo pra agradecer",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já troquei, tinha resistência guardada na gaveta",
+          "outcomeWeights": {
+            "border": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Aviso que hoje não tenho condições",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "salsicha": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Falaram mal de um amigo seu na sua frente",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fico em silêncio, só olhando. Geralmente resolve",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "shihtzu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Já respondi e só depois descobri que era outro com o mesmo nome",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Defendo, mas antes preciso contar uma coisa que aconteceu em 2014",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tento fazer os dois conversarem",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Anoto",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Fala a verdade sobre você e o sofá",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ele já tem o formato do meu corpo",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Qualquer sofá serve, já dormi até em um de loja",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "salsicha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Entro embaixo da coberta e só saio com negociação",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "shihtzu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Se tiver alguém nele eu tô em cima da pessoa",
+          "outcomeWeights": {
+            "golden": 1,
+            "pitbull": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Sento na pontinha porque daqui a pouco tenho que fazer um negócio",
+          "outcomeWeights": {
+            "border": 2,
+            "pinscher": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "A casa é só sua o dia inteiro. O que acontece?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Arrumo um armário que não precisava ser arrumado",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Saio. Em casa não tem ninguém pra me dar comida",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Fico perto da porta esperando alguém voltar, mas se perguntarem eu tava lendo",
+          "outcomeWeights": {
+            "golden": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Durmo em três cômodos diferentes",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Escuto um barulho e passo a tarde investigando",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como você termina uma discussão?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Com a última palavra, nem que seja lá do corredor",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "border": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Eu não termino, eu volto no assunto quatro dias depois",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "pinscher": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Com um abraço que ninguém pediu",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vou comer alguma coisa e quando volto já passou",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "shihtzu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fico na minha até passar",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "shihtzu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você saiu da sala. O que falam de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Que pessoa boa, meu deus”",
+          "outcomeWeights": {
+            "golden": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Quase não fala, né? É um amorzinho”",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Como é que essa pessoa conhece todo mundo?”",
+          "outcomeWeights": {
+            "caramelo": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Já foi? Então pode falar”",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "salsicha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Ninguém mexe naquela gaveta”",
+          "outcomeWeights": {
+            "border": 2,
+            "shihtzu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual barulho acaba com a sua paz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Moto",
+          "outcomeWeights": {
+            "pinscher": 2,
+            "caramelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Gente mastigando",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pinscher": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Notificação que a pessoa não abre",
+          "outcomeWeights": {
+            "border": 2,
+            "salsicha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Alguém chorando baixinho no quarto do lado",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Depois eu te conto”",
+          "outcomeWeights": {
+            "salsicha": 2,
+            "border": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fim de festa, cadê você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Na cozinha com o pote de sobremesa",
+          "outcomeWeights": {
+            "caramelo": 1,
+            "salsicha": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Levando pra casa quem passou da conta",
+          "outcomeWeights": {
+            "pitbull": 2,
+            "golden": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "No quarto dos casacos, de cobertor",
+          "outcomeWeights": {
+            "shihtzu": 2,
+            "pitbull": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ainda explicando por que eu tinha razão às nove",
+          "outcomeWeights": {
+            "pinscher": 1,
+            "salsicha": 2
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Já lavei metade da louça",
+          "outcomeWeights": {
+            "border": 2,
+            "golden": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "caramelo",
+      "title": "Vira-lata caramelo",
+      "description": "Ninguém sabe direito de onde você veio e ninguém consegue te mandar embora. Você chega na festa sem convite e sai com marmita e com convite pro batizado.\n\nSeu dom é estar no lugar certo, principalmente se o lugar certo tem comida. Dorme em qualquer canto, faz amizade com o porteiro, some uns dias, volta com uma coleira que ninguém comprou e todo mundo fica feliz do mesmo jeito. Dá uma inveja.\n\nCuriosidade: em 2020 teve abaixo-assinado com dezenas de milhares de assinaturas pra colocar o caramelo na nota de 200 reais. O Banco Central ficou com o lobo-guará mesmo, mas chamou um caramelo pra fazer a propaganda da nota. Ou seja, até o Banco Central sabe.\n\nManual pra quem convive com você: não adianta marcar com seis meses de antecedência. Deixa o portão encostado que uma hora aparece."
+    },
+    {
+      "key": "pinscher",
+      "title": "Pinscher",
+      "description": "Três quilos de puro ódio, e a gente fala isso com carinho.\n\nVocê não começa briga nenhuma, só responde. Responde alto, responde antes de terminarem a frase e responde de novo no dia seguinte porque lembrou de um argumento melhor na fila do pão. Já discutiu com a gravação do telemarketing, e a gravação desligou primeiro. E treme, de frio, de raiva, de café, ninguém sabe e ninguém tem coragem de perguntar.\n\nCuriosidade: todo mundo acha que pinscher é um doberman que encolheu na lavagem. É o contrário, o pinscher já existia muito antes, o doberman só foi aparecer lá por 1890. Quem copiou foi o grandão.\n\nManual pra quem convive com você: avisar antes de tocar a campainha. E nunca, em hipótese nenhuma, falar “calma”."
+    },
+    {
+      "key": "salsicha",
+      "title": "Salsicha",
+      "description": "Você começa a contar uma história pelo meio, lembra que precisa explicar quem é a Sandra, aí pra explicar a Sandra tem que voltar pra 2014, e quando chega no final a pizza esfriou e ninguém lembra qual era a pergunta. Mas foi uma história boa, vai.\n\nE a teimosia? Tem pra dar e vender. Se você decidiu que o cupom vencido ainda vale, coitada da moça do caixa.\n\nCuriosidade: o nome de verdade é dachshund, que em alemão é cachorro de texugo, porque ele foi criado pra entrar na toca do bicho e não sair de lá sem resolver (explica MUITA coisa). E o primeiro mascote oficial das Olimpíadas foi um salsicha, o Waldi, em Munique, 1972. O percurso da maratona daquele ano foi desenhado no formato dele. Quarenta e dois quilômetros de salsicha.\n\nManual pra quem convive com você: não pedir pra resumir."
+    },
+    {
+      "key": "golden",
+      "title": "Golden retriever",
+      "description": "Você gosta de todo mundo e o pior é que é de verdade. Faz amizade em fila de cartório, chora em casamento de quem nem conhece, já defendeu o ex da sua amiga porque “ah, ele também tava mal” e quase perdeu a amiga.\n\nSó tem um jeito de acabar com o seu dia, que é descobrir que alguém não foi com a sua cara. Aí você passa uma semana investigando o que fez. Não fez nada. Tem gente que é pinscher.\n\nCuriosidade: a raça foi criada na Escócia, no século 19, pra buscar na água os patos que os caçadores derrubavam e entregar inteirinhos, sem morder. Hoje você busca parente no aeroporto às 5 da manhã e ainda leva um cafezinho, então o instinto tá lá.\n\nManual pra quem convive com você: perguntar o que você quer comer e não aceitar “tanto faz”. Lá pela terceira vez sai a verdade."
+    },
+    {
+      "key": "shihtzu",
+      "title": "Shih-tzu",
+      "description": "Você nasceu pra ficar no ar-condicionado e a gente respeita demais isso.\n\nBrigar você não briga, você suspira. E é cada suspiro que a casa inteira para pra perguntar o que foi (nada, não foi nada). Sabe qual é o lado bom do sofá, sabe quando trocam o cozinheiro do restaurante e no acampamento foi a única pessoa que perguntou onde é que liga o secador.\n\nMas também é quem percebe que cortaram dois dedos do cabelo quando ninguém mais percebeu, e quem guarda o último pedaço de bolo pra pessoa que chega mais tarde. Com paninho em cima.\n\nCuriosidade: a raça era criada nos palácios da China e o nome vem de “leão” em chinês. De leão mesmo ficou só a cara quando acorda.\n\nManual pra quem convive com você: nada de piada antes das dez da manhã."
+    },
+    {
+      "key": "border",
+      "title": "Border collie",
+      "description": "Você já fez planilha de churrasco. Com aba. E mandou no grupo, e cobrou quem não preencheu.\n\nO povo ainda tá decidindo se vai sair e você já viu o cardápio, já ligou pra saber se tem mesa e já calculou quanto dá o carro dividido por quatro. Quando ninguém te dá nada pra fazer você arruma, e foi assim que a gaveta de talher da casa da sua amiga amanheceu em ordem de tamanho.\n\nCuriosidade: uma border collie americana chamada Chaser aprendeu o nome de 1.022 brinquedos, um por um, e isso saiu em revista científica. Você faria igual, só que com etiqueta.\n\nManual pra quem convive com você: ter sempre um problema pequeno pra te entregar. Um armário, uma viagem, qualquer coisa."
+    },
+    {
+      "key": "pitbull",
+      "title": "Pitbull",
+      "description": "Cara de poucos amigos, mas chora com vídeo de soldado voltando pra casa. Quem só te viu de longe não faz ideia do que tá perdendo.\n\nEm grupo grande você fala pouco e o povo acha que você tá com raiva. Não tá, tá ouvindo (tá com sono também). E quando um amigo fala que tá bem você olha na cara dele e pergunta de novo, e aí ele conta. Quase ninguém faz isso, sabia?\n\nCuriosidade: o cachorro dos filmes antigos dos Batutinhas, aquele com um círculo em volta do olho, era pitbull, e parte do círculo era maquiagem. E se você tem um ou pensa em ter, confere a regra da sua cidade: em São Paulo tem lei desde 2003 que manda passear com guia curta, enforcador e focinheira.\n\nManual pra quem convive com você: ter paciência nos primeiros dez minutos. Depois disso ninguém mais levanta do sofá porque você deitou em cima."
+    }
+  ],
+  "cover": "cover-c390b31d28ca6af1.webp"
+}

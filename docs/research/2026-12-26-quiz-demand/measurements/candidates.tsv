@@ -1,0 +1,182 @@
+id	main_query	demand	competition	score	kept	why_left_out	trends_rel	trends_weeks_with_data	portals	quizur_total	quizur_since_2025	own_impressions	own_position	own_page	trends_expression	quizur_pattern
+o-que-e	quiz o que é o que é com resposta	high	low	6	yes		89.7907	53	open	275	8				o que é o que é quiz + o que é o que é com resposta + perguntas o que é o que é	o-que-(e|eh)-o-que|charada|(^|-)adivinhas(-|$)
+geracao	quiz qual geração eu sou	medium	high	3	yes		0.5814	25	crowded	109	4	22	14.5	de-que-geracao-eu-sou-descubra-sua-geracao-com-nosso-quiz	qual geração eu sou + geração eu pertenço + qual é a minha geração	(qual|que)-geracao|geracao-(z|y|x|alpha)
+mae	teste que tipo de mãe eu sou	high	medium	5	yes		3.9535	53	light	371	18				tipo de mãe eu sou + tipo de mãe você é + tipo de mãe eu seria + quiz mãe	tipo-de-mae|(boa|seria-uma)-mae
+aluno	quiz que tipo de aluno eu sou	medium	medium	4	yes		1.4419	41	light	579	22				tipo de aluno eu sou + tipo de aluno você é + tipo de estudante você é	tipo-de-(aluno|estudante|alun)
+amiga	quiz que tipo de amiga eu sou	high	high	4	yes		3.6173	51	contested	1198	15				tipo de amiga eu sou + tipo de amiga você é + tipo de amigo você é + tipo de amigo eu sou	tipo-de-amig|(boa|bom)-amig
+tipo-pessoa	quiz que tipo de pessoa eu sou	high	high	4	yes		9.4259	53	contested	1688	17				que tipo de pessoa eu sou + que tipo de pessoa você é	tipo-de-pessoa
+santo	quiz qual santo combina comigo	high	low	6	yes		3.2911	53	open	22	5				santo combina comigo + qual meu santo + qual é o meu santo	(qual|que)-(tipo-de-)?sant[oa](-|$)
+cor-roupa	quiz qual cor de roupa combina comigo	high	low	6	yes		7.1375	53	open	252	3				cor de roupa combina + paleta de cores combina comigo + coloração pessoal teste	cor-de-roupa|paleta|coloracao|qual-cor-combina|cores-combina
+pai	quiz você seria um bom pai	high	low	6	yes		2.4218	51	open	97	4				tipo de pai eu sou + tipo de pai você é + tipo de pai eu seria + bom pai quiz	tipo-de-pai|bom-pai
+saude	qual area da saude combina comigo	low			no	no measurable interest	0.0	0							área da saúde combina + area da saude combina	
+voz	que tipo de voz eu tenho	low	low	4	yes		0.2982	14	light	5	0				que tipo de voz eu tenho + qual meu tipo de voz + qual é o meu tipo de voz	tipo-de-voz|(sua|tua)-voz
+biblico	quiz bíblico nível difícil	high	high	4	yes		7.8327	53	contested	3059	577				quiz bíblico + quiz biblico + perguntas bíblicas	biblic|biblia
+luta	quiz qual luta combina comigo	high	low	6	yes		2.1277	53	open	113	5				luta combina comigo + arte marcial combina + qual luta fazer + qual arte marcial fazer	(qual|que)-(tipo-de-)?(luta|arte-marcial)|arte-marcial
+portugues	quiz certo ou errado de português	high	high	4	yes		3.3567	53	contested	2139	250				quiz português + quiz portugues + quiz língua portuguesa	certo-ou-errado.*portugues|portugues.*(certo|errado)|lingua-portuguesa|ortografia|gramatica|quiz-(de-)?portugues
+raca-cachorro-seria	qual raça de cachorro eu sou quiz	medium	high	3	no	repeats raca-cachorro-ideal	0.4453	23	contested	1242	28				qual cachorro eu seria + qual raça de cachorro eu sou + que cachorro eu seria	(^|-)(qual|que)-(raca-de-|tipo-de-)?(cachorro|cao)(-|$)
+moto	qual moto combina comigo	low	low	4	yes		0.0817	6	light	49	0				moto combina comigo + qual moto combina	(qual|que)-(tipo-de-)?moto(-|$)
+temperamento	descubra seu temperamento quiz	high	medium	5	yes		4.5499	53	contested	197	36				teste temperamento + teste de temperamento + quiz temperamento	temperamento
+tecnologia	qual area da tecnologia combina comigo	low	low	4	yes		0.0655	5	open	7	2				área da tecnologia combina + área da ti combina + area da ti combina	area.*(tecnologia|ti)$|area-(da|de)-(tecnologia|ti)
+futebol-vf	quiz verdadeiro ou falso futebol	high	high	4	yes		4.4188	53	contested	3133	366				quiz futebol + quiz de futebol + perguntas de futebol	(quiz|verdadeiro|sobre|sabe|conhecimento).*futebol|futebol.*(verdadeiro|quiz|sabe)
+estilo-roupa	quiz qual estilo de roupa combina comigo	high	high	4	no	19,681 of them on Quizur	4.3276	53	contested	19681	321				estilo de roupa quiz + quiz estilo + qual meu estilo + estilo combina comigo + teste de estilo	(estilo|look|roupa).*(combina|seu|voce)|seu-estilo
+idade-mental	descubra sua idade mental quiz	high	high	4	no	crowded, and the site sat at position 67 for the head term	4.0749	53	crowded	238	2	4	7.5	quantos-anos-eu-realmente-tenho-descubra-sua-idade-interior	idade mental	idade-mental
+ingles	teste para saber qual meu nivel de ingles	medium			no	a language test, not a quiz	1.7996	52							teste nível de inglês + teste nivel de ingles	
+planta	quiz qual planta eu seria	low	medium	3	no	weak demand, contested	0.0749	5	contested	97	10				planta eu seria + planta combina comigo + quiz plantas	(qual|que)-(tipo-de-)?planta
+quem-mais	quiz quem é mais provavel	high	medium	5	yes		3.8458	53	open	660	9				quem é mais provável + quem e mais provavel	mais-provavel|quem-(e|eh)-mais
+taro	quiz qual carta de tarot eu sou	medium	medium	5	yes		0.5959	28	contested	11	1	12	6.0	que-carta-de-taro-sou-eu-descubra-sua-carta-de-taro	carta de tarot eu sou + minha carta de tarot + carta do tarot eu sou + quiz tarot	(^|-)tarot?(-|$)
+raca-cachorro-ideal	quiz qual raça de cachorro combina comigo	high	high	4	yes		3.7968	53	contested	443	3				raça de cachorro combina + raça de cachorro ideal + cachorro combina comigo + cachorro ideal	(^|-)(cachorro|cao|raca)(-|$).*(combina|ideal|perfeit|para-voce|deve(ria)?-ter|adotar)
+sol-lua	eu sou o sol ou a lua quiz	low	low	4	yes		0.0271	2	open	86	3				sol ou lua quiz + sou o sol ou a lua + sou sol ou lua	sol-ou-(a-)?lua|(sol|lua)-e-voce
+gamer	quiz que tipo de jogador eu sou	medium	high	3	no	crowded	0.4492	21	crowded	1041	21				que tipo de jogador eu sou + que tipo de gamer + jogo combina comigo	tipo-de-(gamer|jogador)|(qual|que)-(genero-de-|tipo-de-)?jogo
+cor-cabelo	quiz qual cor de cabelo combina comigo	high	high	4	yes		3.2473	53	contested	689	6				cor de cabelo combina comigo + cor de cabelo combina + cor de cabelo quiz	cor-de-cabelo|cor-do-(seu-)?cabelo
+humanas	como saber se sou de exatas ou humanas quiz	low	high	2	no	crowded	0.0024	1	crowded	101	9				sou de exatas ou humanas + sou de humanas ou exatas + humanas ou exatas teste	humanas|exatas
+pais-adivinhe	adivinhe o pais	high	high	4	yes		3.2318	53	contested	460	43				adivinhe o país + adivinhe o pais + quiz países + quiz paises	(adivinhe|descubra|acerte).*(^|-)(o-|os-)?pais(es)?(-|$)|(^|-)que-pais-e
+eu-nunca	perguntas de eu nunca	high	medium	5	yes		3.1434	53	light	629	1				eu nunca perguntas + perguntas eu nunca + perguntas para eu nunca	eu-nunca
+gato	quiz que tipo de gato eu seria	low	medium	3	yes		0.0236	3	open	625	19				qual gato eu seria + que tipo de gato eu seria + raça de gato combina	(qual|que)-(raca-de-|tipo-de-)?gato
+conhecimentos	quiz de conhecimentos gerais	high	high	4	no	crowded	4.1993	53	crowded	1360	186				quiz conhecimentos gerais + perguntas de conhecimentos gerais	conhecimentos?-gera
+esporte	quiz qual esporte combina comigo	high	medium	5	yes		2.9982	53	contested	170	9				esporte combina comigo + esporte ideal + qual esporte praticar + qual esporte fazer	(qual|que)-(tipo-de-)?esporte
+lider	teste para saber que tipo de lider eu sou	high	high	4	no	crowded	2.9221	53	crowded	207	54				que tipo de líder + que tipo de lider + teste de liderança + perfil de liderança teste	(tipo-de|bom|boa)-lider|lideranca
+hobby	qual hobby combina comigo quiz	high	low	6	yes		2.7964	53	open	25	5				hobby combina comigo + quiz hobby + qual hobby + teste hobby	(^|-)hobb(y|ies)
+genero-musical	qual música combina comigo quiz	low	high	3	no	crowded	0.0842	6	crowded	416	18	11	7.6	que-tipo-de-musica-combina-melhor-com-sua-personalidade-teste-de-personalidade-musical	música combina comigo + musica combina comigo + gênero musical quiz	(genero|estilo)-musical|musica-combina
+irma	quiz que tipo de irmã eu sou	high	medium	5	yes		2.5358	50	light	69	0				quiz irmãos + quiz de irmãos + que tipo de irmã	tipo-de-irma|(boa|bom)-irm
+pedra	quiz qual pedra preciosa eu seria	high	low	6	yes		2.4664	53	open	148	5				pedra preciosa eu seria + qual pedra combina + qual cristal combina + qual minha pedra	(qual|que)-(tipo-de-)?(pedra|cristal|joia-preciosa)
+dere	que tipo de dere eu sou quiz	high	medium	5	yes		2.4545	37	light	425	19				tipo de dere + qual dere + dere quiz + dere teste	dere(-|$)|tsundere|yandere|kuudere
+bandeiras	quiz bandeiras do mundo dificil	high	high	4	no	crowded	2.2414	51	crowded	1774	100				quiz bandeiras + quiz de bandeiras + bandeiras quiz + adivinhe a bandeira	bandeira
+casal	quiz para casal	high	medium	5	yes		2.2257	53	light	118	1				quiz para casal + quiz de casal + quiz casal + quiz namorados + quiz para namorados	(quiz|perguntas|teste|para)-(de-|para-|pra-)?casa(l|is)|quem-conhece-mais.*(namorad|casal)
+corte-cabelo	quiz qual corte de cabelo combina comigo	high	low	6	yes		2.21	53	open	40	2				corte de cabelo combina comigo + corte de cabelo combina + corte de cabelo quiz	corte-(de-)?(seu-)?cabelo|qual-corte-(combina|voce)
+signo	quiz qual o meu signo	high	high	4	no	crowded	2.033	53	crowded	334	2				qual signo eu sou + qual signo eu seria + quiz signo + signo quiz + quiz signos	(qual|que)-(seria-o-seu-|e-o-seu-|o-seu-|seu-)?signo
+verdadeiro-falso	quiz verdadeiro ou falso conhecimentos gerais	medium	high	3	yes		0.8014	35	light	1658	114				verdadeiro ou falso quiz + perguntas verdadeiro ou falso	verdadeiro-ou-falso
+encontro	quiz monte seu encontro	low	medium	3	no	weak demand, contested	0.0024	1	contested	243	7				monte seu encontro + encontro perfeito quiz	(monte|crie)-(o-)?seu-encontro|encontro-(perfeito|ideal|dos-sonhos)
+perfume	quiz para saber qual perfume combina comigo	medium	medium	4	yes		1.7261	52	contested	119	19				perfume combina comigo + perfume ideal + quiz perfume + teste perfume ideal	perfume
+faculdade	quiz para saber qual faculdade devo fazer	medium	high	3	no	crowded	1.6508	52	crowded	279	26				faculdade combina comigo + quiz faculdade + qual faculdade devo fazer + qual curso combina comigo	faculdade|qual-curso
+humor	quiz qual seu tipo de humor	low	medium	3	no	weak demand, contested	0.0951	7	contested	50	2				meu tipo de humor + seu tipo de humor + tipo de humor quiz	(tipo-de|seu)-humor
+animal	quiz qual animal eu seria	medium	medium	4	yes		1.5953	52	open	5188	106				qual animal eu seria + qual animal eu sou + que animal eu seria + qual animal me representa	(qual|que)-(tipo-de-)?animal
+prefere	o que você prefere perguntas difíceis	low	medium	3	no	repeats prefere-casal	0.0362	3	open	2970	48				o que você prefere perguntas + o que você prefere quiz + o que você prefere jogo	prefere
+princesa	quiz que tipo de princesa eu seria	medium	high	3	no	means the Disney princesses	1.4718	49	crowded	2676	103				que tipo de princesa + qual princesa eu seria + qual princesa eu sou	tipo-de-princesa|qual-princesa|que-princesa
+licenciatura	qual licenciatura combina comigo	medium	low	5	yes		1.444	45	open	3	0				licenciatura combina comigo + qual licenciatura fazer	licenciatura
+casar	quiz estou pronta para casar	medium	low	5	yes		1.4052	48	open	11	0				devo casar + pronta para casar + pronto para casar	(pront[ao]|hora|deve|devo)-(para-|pra-|de-)?(se-)?casar
+empreendedor	quiz perfil empreendedor	medium	high	3	no	crowded	1.3774	48	crowded	192	38				perfil empreendedor + teste empreendedor	empreendedor
+monte-vida	quiz monte sua vida	medium	high	3	no	7,168 of them on Quizur	1.2601	44	contested	7168	496				monte sua vida + quiz monte sua vida	(monte|crie)-(a-)?sua-vida
+pet	qual animal combina comigo quiz	low	high	2	no	contested	0.0	0	contested	319	17				animal combina comigo + animal de estimação combina	(animal-de-estimacao|(^|-)pet)(-|$).*(combina|ideal|perfeit|deve|voce)
+idioma	quiz qual idioma devo aprender	medium	medium	4	yes		1.0898	46	contested	26	0				qual idioma aprender + qual idioma devo aprender + qual idioma combina	(^|-)(idioma|lingua)-(voce-)?(deve|devo|combina|estrangeira|aprender)|(^|-)qual-(idioma|lingua)-.*(aprender|combina|falar|deveria)
+animais-vf	quiz verdadeiro ou falso sobre animais	medium	high	3	no	crowded	1.0056	40	crowded	527	50				quiz animais + quiz sobre animais + perguntas sobre animais	(curiosidade|verdadeiro|mundo|reino|quiz|sobre).*animais
+heroi-vilao	quiz heroi vilao ou anti heroi	medium	high	4	yes		1.7454	49	crowded	424	7	6	9.0	voce-e-um-super-heroi-vilao-ou-anti-heroi-descubra-com-nosso-quiz	herói ou vilão + heroi ou vilao	hero(i|ina)-(ou|vila)|vila(o|a)-ou-(um-|uma-)?hero|anti-?-?heroi
+nome	qual nome combina comigo quiz	low	low	4	yes		0.1366	9	open	236	1				nome combina comigo + nome combina com você	(qual|que)-(seria-o-seu-|deveria-ser-o-seu-|e-o-seu-|o-)?nome.*(combina|voce|seu)|nome-combina
+livro	teste para saber qual livro devo ler	low	high	2	no	contested	0.0908	7	contested	324	29				qual livro devo ler + livro combina comigo + gênero de livro combina	(qual|que)-(genero-de-|tipo-de-)?livro
+logica	quiz de raciocínio lógico	low	high	2	no	crowded	0.2046	11	crowded	299	29				raciocínio lógico quiz + raciocinio logico quiz + perguntas de raciocínio lógico	raciocinio|(^|-)logica
+isso-aquilo	isso ou aquilo comidas brasileiras	medium	low	5	yes		0.3	16	open	205	10				isso ou aquilo perguntas + isso ou aquilo quiz + jogo isso ou aquilo	isso-ou-aquilo
+doce	quiz qual doce eu seria	medium	medium	4	yes		0.9149	38	open	638	7				doce eu seria + quiz doce + sobremesa eu seria + sorvete eu seria	(qual|que)-(tipo-de-)?(doce|sobremesa)
+profissao	quiz qual profissão combina comigo	medium	high	3	no	crowded	0.975	40	crowded	1131	69				profissão combina comigo + profissao combina comigo + quiz profissão + teste de profissão	profiss(ao|oes)
+idioma-adivinhe	adivinhe o idioma	medium	low	5	yes		0.9587	39	light	9	1				adivinhe o idioma + quiz idiomas + que idioma é esse	(adivinhe|qual|que).*(^|-)(idioma|lingua)-(e-ess|esta|ess|e-este)|adivinhe-(o-|a-)?(idioma|lingua)|idiomas-do-mundo
+arquetipo	quiz qual arquétipo combina comigo	medium	medium	4	yes		0.8937	37	contested	125	39				arquétipo teste + arquetipo teste + teste de arquétipo + arquétipos femininos teste + quiz arquétipo	arquetipo
+elemento	teste qual elemento da natureza eu sou	medium	high	4	yes		0.829	34	contested	856	49	6	8.0	fogo-agua-terra-ou-ar	elemento da natureza teste + elemento da natureza quiz + qual meu elemento + qual elemento eu sou	(qual|que)-(e-o-seu-|seu-|e-seu-)?elemento(?!.*(avatar|genshin|ordem|paranormal|narut))
+flor	qual flor combina comigo quiz	medium	medium	4	yes		0.7917	34	light	434	15				qual flor eu sou + flor combina comigo + qual flor eu seria + que flor eu seria + qual a minha flor	(qual|que)-(tipo-de-)?flor
+curiosidades	quiz curiosidades do mundo	medium	medium	4	yes		0.7064	33	open	1377	154				quiz curiosidades + quiz de curiosidades + perguntas curiosidades	curiosidade
+natal	quiz de natal	medium	high	3	no	crowded	0.6454	10	crowded	1146	64				quiz natal + quiz de natal + perguntas de natal	natal(?!-(e|ia))
+tipo-ideal	quiz descubra seu tipo ideal	medium	medium	4	yes		0.6051	30	light	320	7				meu tipo ideal quiz + tipo de homem quiz + tipo de homem ideal + meu homem ideal	tipo-ideal(?!-(do|da|de))|(homem|garot[ao]|namorad[ao])-ideal
+emprego	teste para saber se devo sair do emprego	medium	medium	4	yes		0.4756	23	contested	2	0				devo sair do emprego + devo pedir demissão + sair do emprego teste	(sair|demitir|largar|mudar|pedir).*(emprego|demissao|trabalho)
+comida-brasileira	quiz comidas brasileiras	medium	medium	4	yes		0.4331	18	contested	21	1				comidas brasileiras quiz + comida eu seria + qual comida eu seria + que comida eu seria	comida-(brasileira|tipica)|prato-(brasileiro|tipico)
+fantasia-carnaval	quiz fantasia de carnaval	medium	low	5	no	merged into fantasia-halloween	0.4164	11	open	43	1				fantasia combina comigo + fantasia de carnaval quiz + qual fantasia de carnaval	fantasia.*carnaval|carnaval.*fantasia
+corpo	quiz corpo humano dificil	medium	high	3	no	crowded	0.4164	22	crowded	876	203				quiz corpo humano + corpo humano quiz + perguntas corpo humano	corpo-humano|anatomia
+tier-frutas	tier list de frutas	medium	low	5	yes		0.4019	21	light	5	0				tier list frutas + tier list de frutas + ranking de frutas	(rank|tier|melhor).*fruta
+fruta	quiz qual fruta eu seria	medium	medium	5	yes		0.3833	20	open	480	24	8	8.0	que-fruto-sou-eu-descubra-com-nosso-quiz-de-frutas	qual fruta eu seria + que fruta eu seria + fruta quiz + qual fruta eu sou	(qual|que)-(tipo-de-)?fruta
+pegadinha	quiz perguntas pegadinhas	medium	medium	4	yes		0.3129	17	light	67	3	56	35.8	perguntas-com-truques-e-desafios	perguntas pegadinhas + perguntas com pegadinhas + perguntas de pegadinha + quiz pegadinha	pegadinha
+vestido-noiva	quiz vestido de noiva ideal	medium	high	3	no	contested by wedding portals	0.3626	20	contested	891	0				vestido de noiva quiz + vestido de noiva combina + vestido de noiva ideal	vestido-de-(noiva|casamento)
+namorar	quiz estou pronto para namorar	medium			no	repeats casar	0.3468	18							pronto para namorar + pronta para namorar + devo namorar	
+fada	que tipo de fada eu seria	medium	medium	4	yes		0.3426	18	open	837	29				que tipo de fada + qual fada eu seria + qual fada eu sou	tipo-de-fada|qual-fada|que-fada
+placas	quiz placas de transito	medium	medium	4	yes		0.3282	15	light	224	36				placas de trânsito quiz + placas de transito quiz + simulado placas de trânsito + quiz placas	placas?-(de-)?(transito|sinaliz)|transito|detran
+bruxa	teste que tipo de bruxa eu sou	low	low	4	yes		0.2746	13	open	194	6				que tipo de bruxa + qual bruxa eu sou + qual bruxa eu seria	tipo-de-brux|qual-brux|que-brux
+bandeiras-estados	quiz bandeiras dos estados brasileiros	low	medium	3	yes		0.254	14	light	78	4				bandeiras dos estados quiz + bandeiras dos estados brasileiros	bandeiras?.*estado
+planeta	quiz qual planeta eu seria	low	medium	4	yes		0.2372	11	contested	195	9	8	7.9	que-planeta-e-voce-descubra-seu-planeta-no-sistema-solar	qual planeta eu seria + qual planeta eu sou + planeta quiz	(qual|que)-(tipo-de-)?planeta
+capitais-brasil	quiz capitais do brasil	low	medium	3	no	contested school trivia	0.2173	12	contested	115	9				capitais do brasil quiz + quiz capitais + quiz estados e capitais	capita(l|is).*(brasil|estado)
+ser-mae	quiz estou pronta para ser mãe	low			no	a decision too serious for a quiz	0.2004	10							pronta para ser mãe + devo ter filhos + pronta para ser mae	
+voltar-ex	quiz devo voltar com meu ex	low	low	4	yes		0.0547	4	open	1	0				devo voltar com meu ex + devo voltar com ex + voltar com ex quiz	voltar-(com|para)-(o-|a-)?(meu|minha|seu|sua|seu-sua)?-?ex|voltar-com-(ele|ela)
+ele-gosta	quiz sera que ele gosta de mim	medium	medium	4	yes		1.3178	45	open	1158	10				ele gosta de mim teste + ele gosta de mim quiz + saber se ele gosta de mim	(ele|ela|crush|ele-a)-(realmente-|ainda-)?(gosta|me-ama|te-ama|ama)-?(de-)?(mim|voce|vc)?
+carencia	como saber se gosto dele ou é carência quiz	low	medium	3	yes		0.0052	2	light	256	7				estou apaixonada quiz + estou apaixonada teste + gosto dele quiz + gosto dele ou é carência	carencia|(voce|eu)-(esta|estou)-apaixonad|gosto-dele|gosta-(mesmo-)?dele
+pessoa-relac	que tipo de pessoa eu sou em um relacionamento	low	low	4	yes		0.0419	3	open	37	2				tipo de pessoa eu sou no relacionamento + tipo de pessoa eu sou no amor	tipo-de-pessoa.*(relacionamento|namoro|amor)|(voce|seria|seu-papel)-(em-um|num)-relacionamento
+namorada	quiz que tipo de namorada eu sou	high	low	6	yes		2.1824	49	open	268	8				que tipo de namorada + sou uma boa namorada + sou um bom namorado	tipo-de-namorad|(boa|bom)-namorad
+ciumes	quiz sou ciumenta	low	medium	3	no	weak demand, close to controlling relationships	0.0052	2	light	190	2				sou ciumenta quiz + sou ciumenta teste + teste de ciúmes + quiz ciúmes	(^|-)cium(e|en)
+relac-toxico	quiz meu relacionamento é toxico	low			no	needs a professional's review	0.0	0							relacionamento tóxico teste + relacionamento toxico teste + relacionamento abusivo teste	
+pessoa-toxica	quiz sou uma pessoa toxica	low	low	4	no	needs a professional's review	0.002	1	light	16	0				sou uma pessoa tóxica + sou tóxica quiz + sou toxica teste + sou tóxico teste	(pessoa|voce-e|sou|vc-e|relacionamento)-(uma-pessoa-)?toxic
+medicina	qual área da medicina combina comigo quiz	low	medium	3	no	weak demand, contested	0.002	1	contested	89	21				especialidade médica combina + área da medicina combina + teste especialidade médica	(especialidade|area).*(medic)|medicina
+engenharia	qual engenharia combina comigo quiz	high	low	6	yes		5.5929	53	light	49	13				engenharia combina comigo + qual engenharia fazer + teste engenharia	engenharia
+direito	qual área do direito combina comigo quiz	low	medium	3	no	weak demand, contested	0.0015	1	contested	8	2				área do direito combina + area do direito combina + área do direito quiz	area-do-direito|direito.*(area|carreira)|ramo-do-direito
+psicologia	qual abordagem da psicologia combina comigo	low	low	4	yes		0.0015	1	open	18	8				abordagem da psicologia combina + abordagem psicologia teste + abordagem da psicologia quiz	(abordagem|area|linha).*psicolog
+financeiro	quiz perfil financeiro	low	high	2	no	crowded	0.0015	1	crowded	140	29				perfil financeiro teste + perfil financeiro quiz + quiz financeiro	perfil-financeiro|(gastador|poupador)|perfil.*(dinheiro|investidor)
+inteligencia	quiz descubra seu tipo de inteligência	low	low	4	yes		0.2702	14	light	58	8				meu tipo de inteligência + tipo de inteligência teste + inteligências múltiplas teste	tipo-de-inteligencia|inteligencias-multiplas
+talento	quiz descobrir meu talento	low			no	too vague to answer	0.0112	2							descobrir meu talento + qual meu talento + qual o meu talento	
+criatura	quiz qual criatura magica eu seria	low	high	2	no	crowded	0.0926	6	crowded	765	25				criatura mágica quiz + ser mágico eu seria + criatura eu seria + ser místico eu seria	(criatura|ser)-(magic|mistic|mitologic|fantastic|sobrenatural)
+dragao	quiz qual dragão eu seria	low	medium	3	no	weak demand	0.0901	6	open	533	24				qual dragão eu seria + qual dragão você teria + quiz dragão	(tipo-de-|qual-(seria-(o-)?seu-|seu-)?|que-|seu-)dragao(?!.*(treinar|bola|casa-do))
+vilao	quiz que tipo de vilão eu seria	medium	high	3	no	repeats heroi-vilao	0.6392	24	contested	1335	26				que tipo de vilão + qual vilão eu seria	tipo-de-vila|qual-vila|que-vila
+poder	quiz qual seria meu poder	medium	high	3	no	crowded	0.4357	19	crowded	1423	41				qual seria meu poder + qual superpoder eu teria + superpoder quiz	(qual|que)-(seria-(o-)?|e-(o-)?)?(seu-)?(super-?)?poder
+deus-grego	quiz qual deus grego eu seria filho	low	medium	3	no	near two live quizzes about gods and mythologies	0.2306	10	light	298	19				filho de qual deus grego + deus grego quiz + qual deus grego eu	deus(es|a)?-(grego|grega|do-olimpo|olimpian)|filh[oa]-de-qual-deus
+zumbi	quiz você sobreviveria a um apocalipse zumbi	medium	high	4	yes		0.4752	21	crowded	650	17	12	8.9	estas-10-perguntas-podem-determinar-se-voce-sobreviveria-ao-apocalipse-zumbi,por-quanto-tempo-voce-sobreviveria-a-um-apocalipse-zumbi	apocalipse zumbi quiz + sobreviveria apocalipse zumbi + em um apocalipse zumbi	apocalipse.*(zumbi|zombie)|(zumbi|zombie).*(sobreviv|apocalipse)|sobreviv.*(zumbi|zombie)
+terror	quem eu seria em um filme de terror	low	high	2	no	crowded	0.073	5	crowded	340	10				em um filme de terror quem + sobreviveria filme de terror + filme de terror quiz	filme-de-terror
+tatuagem	quiz qual tatuagem combina comigo	high	low	6	yes		3.9181	53	open	112	3				tatuagem combina comigo + quiz tatuagem + qual tatuagem fazer	tatuagem|tattoo
+maquiagem	qual tipo de maquiagem combina comigo quiz	low	high	2	no	1,316 of them on Quizur	0.0095	2	light	1316	19				maquiagem combina comigo + quiz maquiagem + tipo de maquiagem combina	maquiagem|(^|-)make(-|$)
+unha	quiz qual unha combina comigo	low	medium	3	no	weak demand	0.0053	2	open	424	7				unha combina comigo + formato de unha combina + quiz unhas	(^|-)unhas?(-|$)
+oculos	quiz qual oculos combina comigo	low	low	4	yes		0.0767	5	open	45	0				óculos combina comigo + oculos combina comigo + óculos combina com meu rosto	oculos
+fantasia-halloween	quiz qual fantasia de halloween combina comigo	low	medium	3	yes		0.1975	7	contested	61	1				fantasia de halloween combina + fantasia de halloween quiz + qual fantasia de halloween	fantasia.*halloween|halloween.*fantasia
+decoracao	quiz para saber meu estilo de decoração	low	medium	3	no	no measurable interest, contested	0.0	0	contested	275	10				estilo de decoração quiz + estilo de decoração teste + meu estilo de decoração	decoracao
+cidade-brasil	quiz qual cidade do brasil combina comigo	medium	low	6	yes		0.6955	33	open	47	3	8	5.8	em-qual-cidade-voce-deveria-morar-descubra-com-nosso-quiz	cidade do brasil combina + cidade combina comigo + qual cidade morar no brasil	cidade-(do-brasil|brasileira)|estado-(do-brasil|brasileiro).*(voce|combina)|qual-estado(-do-brasil|-brasileiro|-voce)
+regiao-fala	de qual região do brasil eu sou	low	low	4	yes		0.092	7	open	44	3				quiz sotaque + de qual região eu sou + teste de sotaque + quiz gírias	sotaque|regiao-(do-brasil|voce)|dialeto
+instrumento	quiz qual instrumento musical combina comigo	medium	medium	5	yes		1.215	45	light	125	9	14	10.6	qual-instrumento-musical-devo-tocar-descubra-com-este-questionario,que-instrumento-musical-voce-e-descubra-com-este-questionario	instrumento combina comigo + instrumento musical combina + qual instrumento tocar	instrumento
+posicao-futebol	quiz qual minha posição no futebol	low	low	4	yes		0.0096	2	open	85	6				posição no futebol quiz + minha posição no futebol + qual posição jogar futebol	posicao.*(futebol|campo)|futebol.*posicao
+posicao-volei	quiz qual minha posição no volei	low	low	4	yes		0.0	0	open	13	3				posição no vôlei quiz + minha posição no vôlei + qual posição jogar vôlei	posicao.*volei|volei.*posicao
+nome-bebe	quiz qual vai ser o nome do meu filho	low	medium	3	yes		0.0	0	open	616	3				nome de bebê quiz + quiz nome de bebe + nome do meu filho quiz	nome-(do|da|de|para)-?(seu|sua|meu|minha|o)?-?(bebe|filh)
+filme	quiz que filme devo assistir	low			no	recommends other people's works	0.1297	8							qual filme assistir quiz + filme combina comigo + que filme devo assistir	
+serie	quiz qual serie combina comigo	high	high	4	no	recommends other people's works, crowded	9.9316	53	crowded	564	12				série combina comigo + serie combina comigo + que série assistir	(qual|que)-serie|serie-combina
+reciclagem	quiz de reciclagem verdadeiro ou falso	low			no	school test, no measurable interest	0.0	0							quiz reciclagem + quiz sobre reciclagem	
+prefere-casal	o que você prefere versão casal	high	low	6	yes		2.816	53	open	7	0				o que você prefere casal + perguntas para casal	prefere.*casal|casal.*prefere
+apego	quiz tipo de apego	low	low	4	yes		0.1766	10	open	11	3				teste de apego + tipo de apego + estilo de apego	apego
+vida-passada	teste para saber quem fui na vida passada	low	medium	4	yes		0.1483	8	light	144	0	6	10.0	quem-foi-voce-em-sua-vida-passada-descubra-com-este-quiz	vida passada teste + vida passada quiz + fui na vida passada + vidas passadas teste	vidas?-passada
+nerd	quiz você é nerd	low	high	2	no	crowded	0.1111	7	crowded	361	7				sou nerd + nerd quiz + teste nerd	(^|-)nerd(-|$)
+yin-yang	teste para saber se sou yin ou yang	low	low	4	yes		0.0953	6	open	35	0				yin ou yang	(^|-)yin(-|$)
+folclore	quiz folclore brasileiro	low	high	2	no	contested school trivia	0.0995	2	contested	346	31				quiz folclore + folclore brasileiro quiz + perguntas folclore	folclor
+introvertido	quiz introvertido extrovertido ou ambivertido	low	medium	3	yes		0.0897	6	open	337	18				introvertido teste + introvertido quiz + introvertido ou extrovertido + ambivertido teste	introvertid|extrovertid|ambivertid
+mimada	quiz sou mimada	low			no	weak demand	0.0735	5							sou mimada + sou mimado	
+girias	quiz girias nordestinas	low	low	4	yes		0.0741	5	open	147	16				quiz gírias + quiz girias + gírias nordestinas + girias nordestinas	giria
+vibe	quiz qual a minha vibe	low			no	too vague to answer	0.0734	5							qual a minha vibe + qual minha vibe + qual sua vibe	
+sereia	que tipo de sereia eu seria	low	medium	3	no	repeats fada-bruxa-sereia	0.0677	5	open	359	15				sereia quiz + que tipo de sereia + qual sereia eu seria	(tipo-de-|qual-|que-|uma-)sereia
+biblico-quem	quiz bíblico quem sou eu	low	low	4	yes		0.0617	4	light	19	3				quem sou eu bíblico + quem sou eu biblico	quem-(sou|e|disse).*(biblic|biblia)
+chata	quiz sou chata ou legal	low	low	4	yes		0.0508	4	open	204	0				sou chata quiz + sou chata teste + sou chato teste + sou uma pessoa chata	(chat[ao])-(ou|e|para)|(sou|voce-e|vc-e)-(uma-pessoa-)?chat[ao]
+aura	qual a cor da minha aura quiz	low	medium	3	yes		0.0497	4	light	65	25				cor da minha aura + cor da aura teste + quiz aura	(^|-)auras?(-|$)(?!.*(hxh|nen|roblox))
+historia-brasil	quiz história do brasil difícil	low	high	2	no	crowded	0.0467	4	crowded	128	0				quiz história do brasil + quiz historia do brasil + perguntas história do brasil	historia-do-brasil
+quarto	quiz monte seu quarto	low			no	weak demand	0.0327	4							monte seu quarto + quarto dos sonhos quiz	
+barba	qual estilo de barba combina comigo	low	low	4	no	weak demand	0.0271	3	open	11	1				barba combina comigo + estilo de barba combina + barba combina com meu rosto + qual barba combina	(^|-)barba(-|$)
+pizza	quiz qual pizza eu seria	low			no	weak demand, repeats salgado and doce	0.0312	4							pizza eu seria + sabor de pizza eu seria + quiz pizza	
+dorama	quem eu seria em um dorama	low	high	2	no	crowded	0.0218	3	crowded	418	47				seria em um dorama + quiz dorama + quiz doramas	dorama
+dinossauro	quiz qual dinossauro eu seria	low	medium	4	yes		0.0184	2	open	434	25	6	6.7	que-dinossauro-sou-eu	qual dinossauro eu seria + dinossauro quiz + que dinossauro eu seria	dinossauro
+festa-junina	quiz monte sua festa junina	low	medium	3	yes		0.0166	1	open	345	25				quiz festa junina + monte sua festa junina + festa junina quiz	junina|sao-joao
+selva	quiz você sobreviveria na selva	low	medium	3	no	repeats zumbi	0.0102	2	contested	114	3				sobreviveria na selva + sobrevivência quiz + quiz sobrevivência + você sobreviveria	(selva|floresta|ilha-deserta).*(sobreviv)|sobreviv.*(selva|floresta|ilha|natureza)
+mae-filha	quiz mae e filha	low			no	weak demand	0.0132	2							quiz mãe e filha + perguntas mãe e filha + quiz mae e filha	
+raca-adivinhe	adivinhe a raça do cachorro	low	medium	3	yes		0.0105	2	open	511	8				adivinhe a raça + quiz raças de cachorro + quiz de cachorro	racas-de-c|adivinhe-a-raca|raca-(do|desse|deste)-
+mitologia	quiz mitologia grega difícil	low	high	2	no	near a live quiz	0.0102	2	contested	708	41				quiz mitologia grega + quiz mitologia + mitologia grega quiz	mitologia
+estacao	quiz qual estação do ano eu seria	low			no	weak demand	0.009	2							estação do ano quiz + qual estação do ano eu + qual estação do ano combina	
+viagem	quiz para onde viajar	low	high	2	no	weak demand, contested	0.0102	2	contested	556	17				para onde viajar quiz + para onde viajar teste + quiz viagem + destino de viagem quiz	(para-onde|pra-onde|qual).*(viajar|viagem)|viagem-(ideal|perfeita|dos-sonhos)|destino-(de-viagem|ideal|combina)|proximo-destino
+capitais-mundo	quiz capitais do mundo difícil	low			no	school trivia, weak demand	0.0064	2							capitais do mundo quiz + quiz capitais do mundo	
+fada-bruxa-sereia	quiz fada bruxa ou sereia	low	low	4	yes		0.006	2	open	118	10				fada ou bruxa + fada bruxa ou sereia + sereia ou fada + fada ou sereia	(fada|bruxa|sereia|vampira).*-ou-.*(fada|bruxa|sereia|vampira)
+animal-adivinhe	adivinhe o animal	low			no	repeats raca-adivinhe	0.0064	2							adivinhe o animal + adivinhe um animal + qual é o animal quiz	
+casa-sonhos	quiz monte sua casa dos sonhos	low	high	2	no	crowded	0.0056	2	crowded	3786	51				monte sua casa dos sonhos + casa dos sonhos quiz + monte sua casa quiz + quiz monte sua casa	casa-dos-sonhos|(monte|crie)-(a-)?sua-casa
+monte-casamento	quiz monte seu casamento	low	medium	3	no	weak demand	0.0053	2	light	942	44				monte seu casamento + casamento dos sonhos quiz	(monte|crie|planeje|organize)-(o-)?seu-casamento|casamento-dos-sonhos
+guarda-roupa	quiz monte seu guarda roupa	low	medium	3	no	weak demand	0.0049	2	open	355	17				monte seu guarda roupa + monte seu look + monte seu guarda-roupa	guarda-roupa
+volei	quiz voleibol regras	low			no	school test of rules, weak demand	0.0041	1							quiz vôlei + quiz volei + quiz voleibol + perguntas vôlei	
+amizade-verdadeira	como saber se a amizade é verdadeira teste quiz	low	low	4	yes		0.0023	1	open	275	1				amizade verdadeira teste + amizade verdadeira quiz + amizade falsa quiz + amigos falsos quiz	amiz?ade-(e-|eh-)?(verdadeira|falsa)|amig[oa]s?-(e-)?(verdadeir|fals)
+material	quiz monte seu material escolar 2027	low			no	no measurable interest	0.0026	1							monte seu material escolar	
+signo-amor	qual signo combina comigo quiz	low	low	5	yes		0.0019	1	open	159	1	5	7.0	qual-e-o-signo-do-zodiaco-do-seu-verdadeiro-amor	signo combina comigo	signo.*(combina|par|amor|namorar)
+distancia	quiz namoro a distância	low			no	no measurable interest	0.0	0							namoro a distância quiz + namoro a distancia teste + namoro a distância dá certo	
+gato-cachorro	quiz sou gato ou cachorro	low			no	weak demand	0.0	0							gato ou cachorro quiz + gato preto ou golden + gato ou cachorro teste	
+epoca	quiz qual época você deveria ter nascido	low	high	2	no	crowded	0.0	0	crowded	78	9				época deveria ter nascido + epoca deveria ter nascido	(epoca|seculo|decada).*(nasc|viv|pertenc|combina)
+cronotipo	cronotipo teste online	low	medium	3	no	close to health advice	0.0	0	contested	12	0				cronotipo teste + teste de cronotipo + qual meu cronotipo	cronotipo|matutin|noturn[ao]-ou
+romance	quem eu seria em um filme de romance	low			no	weak demand	0.0015	1							seria em um filme de romance + filme de romance quiz	
+ditado	adivinhe o ditado com emoji	low	low	4	yes		0.0	0	open	18	0				ditado popular emoji + adivinhe o ditado + ditados populares com emoji + ditados com emoji	ditados?(-popular|-com|-pel|$)|proverbios?-popular
+festa15	quiz monte sua festa de 15 anos	low	medium	3	no	3,606 of them on Quizur	0.0	0	open	3606	33				monte sua festa de 15 anos + festa de 15 anos quiz	festa-de-(seus-)?15|15-anos.*festa|festa.*15-anos|debutante|festa-de-quinze
+intercambio	quiz monte seu intercambio	low			no	no measurable interest	0.0	0							monte seu intercâmbio + monte seu intercambio + intercâmbio quiz	
+salgado	quiz qual salgado eu seria	not measured	medium	3	yes				light	98	4				salgado eu seria + salgadinho eu seria + quiz salgado	(qual|que)-(tipo-de-)?salgad(o|inho)
+urso	quiz qual urso eu seria	not measured	low	5	yes				open	60	0	18	6.7	que-tipo-de-urso-sou-eu-descubra-seu-urso-interior	urso eu seria + quiz qual urso + que tipo de urso eu seria	(qual|que)-(tipo-de-)?urso
+arvore	quiz qual árvore eu seria	low	low	5	yes		0.1068	6	open	28	2	6	7.8	que-arvore-sou-eu-descubra-seu-tipo-de-arvore	árvore eu seria + arvore eu seria + quiz árvore	(qual|que)-(tipo-de-)?arvore
+passaro	quiz qual pássaro eu seria	low	low	5	yes		0.009	2	open	157	8	10	7.6	que-tipo-de-passaro-voce-e-descubra-com-nosso-divertido-quiz-online	pássaro eu seria + passaro eu seria + quiz pássaros	(qual|que)-(tipo-de-)?(passaro|ave|passarinho)(-|$)
+perfeccionista	teste para saber se sou perfeccionista	not measured	low	4	yes				open	9	1	8	56.2	este-quiz-revela-se-voce-e-um-perfeccionista-ou-orientadoa-ao-progresso	sou perfeccionista + perfeccionista teste + perfeccionista quiz	perfeccionis
+solteira	quiz porque estou solteira	not measured	medium	4	yes				light	124	1	7	9.1	por-que-estou-solteiroa-descubra-as-razoes-do-seu-status	porque estou solteira + por que estou solteira + quiz solteira	solteir
+tabela-periodica	qual elemento da tabela periódica eu sou	low	low	5	yes		0.0	0	open	18	0	12	6.9	qual-elemento-da-tabela-periodica-combina-com-o-seu-carater	elemento da tabela periódica eu sou + quiz tabela periódica	elemento-(da-tabela|quimico)|tabela-periodica
+eletrodomestico	quiz qual eletrodoméstico eu seria	low	low	5	yes		0.0	0	open	17	1	12	6.8	qual-eletrodomestico-voce-e-descubra-seu-aparelho-interno	eletrodoméstico eu seria + eletrodomestico eu seria	eletrodomestico
+boa-ruim	quiz sou uma pessoa boa ou ruim	not measured	medium	3	no	repeats a live quiz			open	325	2					pessoa-(boa|ruim|ma)|boa-pessoa|boa-ou-(ma|ruim)

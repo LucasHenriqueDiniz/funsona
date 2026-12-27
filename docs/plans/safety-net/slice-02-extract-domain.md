@@ -1,5 +1,5 @@
 ---
-status: todo
+status: doing
 kanban: b91520f9-6685-40aa-9c26-d07e4fdfeb74
 ---
 
@@ -107,3 +107,10 @@ If `insertQuizResult` turns out to depend on `yesterday` being recomputed mid-fu
 resists a pure signature, extract `calculateLevel` alone and stop. One function moved with a test that
 kills a mutant is a finished slice; two functions moved with a test that passes regardless is not.
 Open `slice-02b` for the streak rule with what was learned.
+
+## Half done 2026-12-22
+
+`nextStreak` moved to `apps/api/src/domain/streak.ts` with its tests while #63 was being fixed, and the gate
+above prints `mutant-planted=yes suite-clean=0 suite-mutated=1`. The days it compares are Brasília's now, from
+`apps/api/src/domain/brazil-day.ts`. `calculateLevel` is still in `client.ts`, tested there by
+`apps/api/src/db/client.test.ts`.

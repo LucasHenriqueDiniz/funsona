@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { ROOT, query, executeFile, sqlString, wrangler } from "./lib.mjs";
 
 const DIR = join(ROOT, "scripts/adsense-core/images");
+const COPIES = "now make the smaller copies, or the site asks for pictures that do not exist: node scripts/media/make-variants.mjs <folder> --upload";
 const ENDPOINT = "fal-ai/nano-banana-2";
 const PRICE_PER_IMAGE = 0.08; // fal model page, 2026-10-20; get_pricing confirmed it
 const STYLE = " Painterly cinematic illustration, rich saturated colors with deep shadows, soft volumetric light, " +
@@ -158,6 +159,7 @@ function uploadOutcomes() {
   writeFileSync(join(DIR, "outcomes.sql"), sql);
   executeFile("remote", sql); // takes SQL text, not a path
   console.log(`d1  ${updates.length} image_url updates`);
+  console.log(COPIES);
 }
 
 // Upload only after the owner approved the contact sheet and the D1 backup is taken (slice 5b).
@@ -182,6 +184,7 @@ function uploadCovers() {
   writeFileSync(join(DIR, "covers.sql"), sql); // kept next to the manifest as the record of what was written
   executeFile("remote", sql); // takes SQL text, not a path
   console.log(`d1  ${updates.length} cover_url updates`);
+  console.log(COPIES);
 }
 
 const [cmd, arg] = process.argv.slice(2);

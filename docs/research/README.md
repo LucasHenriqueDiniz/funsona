@@ -20,14 +20,6 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - `client:*` directives control hydration precisely.
 - **Decision**: Astro is better for content-heavy, SEO-first apps. Do not revisit unless we need something exclusive to Next.js.
 
-## Supabase Auth on Workers
-
-- `supabase-js` works on Cloudflare Workers.
-- OAuth flow: callback handled by the Worker → exchange code → set httpOnly cookie.
-- JWT verification in the Worker with `jose` (Web Crypto API).
-- No need for `next/headers` or `cookies()`.
-- **Decision**: keep auth in the Worker with cookies. Do not revisit.
-
 ## Cloudflare KV Limits
 
 - Max key: 512 bytes
@@ -39,24 +31,19 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 
 ## Stripe on Workers
 
-- The `stripe` package works with the Node.js compat flag on Workers.
-- Webhook verification needs the raw body (`c.req.raw.text()` in Hono).
+- The `stripe` package runs on Workers without the Node.js compat flag, on `fetch` and Web Crypto.
+- Webhook verification needs the raw body (`c.req.raw.text()` in Hono) and `constructEventAsync`.
+  Web Crypto has no synchronous API, so `constructEvent` throws on Workers before it reads the
+  signature: found on 2026-12-13, when the live endpoint answered 400 to every event.
 - Checkout sessions are created in the Worker, redirecting to the Stripe hosted page.
 - **Decision**: keep Stripe in the Worker. Do not revisit.
 
 ## Alternatives Evaluated and Rejected
 
-### D1 (Cloudflare) instead of Supabase Postgres
-- Rejected: SQLite has no native full-text search, limited JSONB, no complex triggers, single-writer.
-- **Status**: do not revisit unless Supabase becomes indisputably expensive.
-
 ### Remix instead of Astro
 - Rejected: Remix hydrates the whole page. Astro is leaner for content.
 - **Status**: do not revisit unless we need something exclusive to Remix.
 
-### Clerk instead of Supabase Auth
-- Rejected: Clerk is paid and adds another vendor. Supabase Auth is free and integrated.
-- **Status**: do not revisit.
 
 ## Open Research Notes
 
@@ -98,8 +85,44 @@ Investigations and benchmarks already done. Do not repeat research listed here u
 - Full note, the per-page inventory and the bet's read script: `2026-12-02-recovery-inventory/research.md`.
   The pitch it feeds is `../pitches/recovery-after-10-03.md`.
 
+## Search: which quizzes Brazilians look for, and 100 the site can make as its own (2026-12-26)
+
+- 181 themes measured with Google's suggestions, Trends for Brazil, one search each and Quizur's sitemap. The 100 kept are
+  in `2026-12-26-quiz-demand/quiz-themes.csv`, in ten batches; none is about somebody else's work.
+- They wait for the read of the recovery experiment, never before 2027-02-06. The three guides of 10-22 had still not been
+  fetched by Google on 12-26, so a new page would most likely wait too.
+- "Quiz sobre mim" is searched more than most themes, and the friends mode that answers it is closed to Google.
+- Full note, the scores and the scripts: `2026-12-26-quiz-demand/research.md`.
+
+## Does our quiz text read as written by AI? (2026-12-26)
+
+- Yes. Blind judges put people at 2 to 42 and the model at 49 to 96, in 319 scores with no overlap. No style of the model
+  passed. A person's words, tidied by the model, did: 6 of 6.
+- Four ready-made detectors do no better than a coin flip on quiz results in Portuguese.
+- It says nothing about Google, whose policy is on value and volume, not on who wrote.
+- Full note and the scores: `2026-12-26-does-it-read-as-ai/research.md`.
+
 ## Quiz page: can the outcomes be folded? (2026-10-20)
 
 - For Search, yes, if the text is in the server HTML: Google documents accordions as indexed and as
   not hidden-text spam. Text fetched on click is not indexed. No source covers the AdSense reviewer.
 - Full note and sources: `2026-10-20-folded-content-indexing/research.md`.
+
+## Superseded
+
+Decisions that the July 2026 move to D1, R2 and Clerk reversed. Kept as history; the stack on disk is
+in `../architecture/ARCHITECTURE.md`.
+
+### D1 (Cloudflare) instead of Supabase Postgres
+- Rejected at first: SQLite has no native full-text search, limited JSONB, no complex triggers,
+  single-writer.
+- Reversed in July 2026: the database is D1 `funsona-db`, and the XP and streak triggers became code
+  in `apps/api/src/db/client.ts`.
+
+### Clerk instead of Supabase Auth
+- Rejected at first: Clerk is paid and adds another vendor. Supabase Auth is free and integrated.
+- Reversed in July 2026: auth is Clerk, verified by the Worker (`apps/api/src/middleware/auth.ts`).
+
+### Supabase Auth on Workers
+- `supabase-js` ran on Workers; the Worker handled the OAuth callback, set an httpOnly cookie and
+  verified JWTs with `jose`. Retired with the move to Clerk.

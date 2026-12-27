@@ -1,0 +1,30 @@
+---
+import { isNeutralHandle } from "@funsona/shared";
+import AuthScene from "@/components/auth/AuthScene.astro";
+import ChooseHandle from "@/components/auth/ChooseHandle";
+import { afterLoginUrl } from "@/lib/after-login";
+import { getProfile } from "@/lib/api-server";
+import { SCENES } from "@/lib/scenes";
+
+// Where a new account from Google lands: sso-callback.astro. Who has an address of their own has nothing to choose here.
+const next = afterLoginUrl(Astro.url);
+const profile = await getProfile(Astro);
+if (!profile || !isNeutralHandle(profile.handle)) return Astro.redirect(next);
+---
+
+<AuthScene
+  canonical="/welcome"
+  title="Escolha seu nome de usuário | FunSona"
+  description="Escolha o endereço do seu perfil no FunSona."
+  noindex
+  scene={SCENES.ship}
+  plate="Conta criada"
+  heading="Escolha seu nome"
+  intro="Ele aparece no seu perfil, no ranking e nos comentários."
+  headline="Como vão te achar por aqui?"
+  lead="Seu nome de usuário é o endereço do seu perfil. Ele aparece no ranking e nos comentários."
+  facts={["Dá para trocar depois"]}
+>
+  <ChooseHandle client:load next={next} />
+  <Fragment slot="terms">Se pular, seu perfil fica em funsona.com/profile/{profile.handle}. Dá para trocar depois em Editar.</Fragment>
+</AuthScene>

@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 kanban: af9622ba-ab12-4def-943d-1978e84fa424
 ---
 
@@ -50,3 +50,13 @@ If the current auth flow cannot be described confidently from the code in under 
 it: replace the wrong paragraph with a one-line pointer to `apps/api/src/middleware/auth.ts` and a
 `TODO` naming what is unknown. A doc that says "read the code here" is worse than a good doc and much
 better than a confident lie, which is what is there now.
+
+## Record — 2026-12-13
+
+`ARCHITECTURE.md`, `production-readiness.md`, `docs/product/README.md`, `docs/roadmap/README.md` and
+`docs/research/README.md` describe D1, R2 and Clerk. The two reversed decisions and the old auth note
+sit under "Superseded" in `docs/research/README.md`.
+
+The done grep prints `AGENTS.md` as well as `docs/research/README.md`. That is on purpose: since this
+slice was written, `AGENTS.md` was rewritten for the current stack, and it names Supabase only to say
+that `supabase/migrations/` is history and that `pnpm release:ready` still checks it (slice 2).

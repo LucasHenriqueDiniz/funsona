@@ -1,201 +1,50 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Field, FormError, FormSent, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
+import { apiFetch } from "@/lib/auth-fetch";
 
+const CONTACT_EMAIL = "support@funsona.com";
+const MAX_MESSAGE = 2000;
+
+/** Straight to whoever keeps the site: no mail app in between. */
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  // For robots, as in ReportDialog.
+  const [trap, setTrap] = useState("");
+  const openedAt = useRef(0);
+  const [state, setState] = useState<"writing" | "sending" | "sent">("writing");
+  const [error, setError] = useState("");
+  useEffect(() => void (openedAt.current = Date.now()), []);
 
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  async function submit(event: FormSubmitEvent) {
+    event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Escreva um e-mail válido, para a resposta chegar.");
+    if (message.trim().length < 10) return setError("Escreva a mensagem.");
+    setError("");
+    setState("sending");
+    const res = await apiFetch("/contact", { method: "POST", auth: "none", body: JSON.stringify({ email: email.trim(), message: message.trim(), website: trap, took_ms: Date.now() - openedAt.current }) });
+    if (!res.error) return setState("sent");
+    setState("writing");
+    setError(res.status === 429 ? "Você já mandou várias mensagens hoje. Tente de novo amanhã." : `Não deu para enviar agora. Tente de novo ou escreva para ${CONTACT_EMAIL}.`);
+  }
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const validateForm = (): boolean => {
-    if (!formData.name.trim()) {
-      setErrorMessage("Por favor, insira seu nome");
-      return false;
-    }
-    if (!formData.email.trim()) {
-      setErrorMessage("Por favor, insira seu email");
-      return false;
-    }
-    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-      setErrorMessage("Por favor, insira um email válido");
-      return false;
-    }
-    if (!formData.subject.trim()) {
-      setErrorMessage("Por favor, insira um assunto");
-      return false;
-    }
-    if (!formData.message.trim()) {
-      setErrorMessage("Por favor, insira sua mensagem");
-      return false;
-    }
-    if (formData.message.length < 10) {
-      setErrorMessage("A mensagem deve ter pelo menos 10 caracteres");
-      return false;
-    }
-    return true;
-  };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setErrorMessage("");
-
-    if (!validateForm()) {
-      return;
-    }
-
-    setStatus("loading");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (!response.ok) {
-        throw new Error("Erro ao enviar mensagem");
-      }
-
-      setStatus("success");
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-
-      // Auto-reset success message after 5 seconds
-      setTimeout(() => {
-        setStatus("idle");
-      }, 5000);
-    } catch (error) {
-      setStatus("error");
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Erro ao enviar mensagem. Tente novamente."
-      );
-    }
-  };
+  if (state === "sent") {
+    return (
+      <FormSent title="Mensagem enviada">
+        <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">A resposta vai para {email.trim()}. Quem responde é a pessoa que mantém o site.</p>
+        <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>Escrever outra</button>
+      </FormSent>
+    );
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Name Input */}
-      <div>
-        <label htmlFor="name" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Nome *
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Seu nome completo"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-          disabled={status === "loading"}
-        />
-      </div>
-
-      {/* Email Input */}
-      <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Email *
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="seu@email.com"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-          disabled={status === "loading"}
-        />
-      </div>
-
-      {/* Subject Input */}
-      <div>
-        <label htmlFor="subject" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Assunto *
-        </label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleChange}
-          placeholder="Ex: Dúvida sobre um quiz"
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-          disabled={status === "loading"}
-        />
-      </div>
-
-      {/* Message Textarea */}
-      <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-[var(--color-text-primary)] mb-2">
-          Mensagem *
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          placeholder="Conte-nos tudo sobre sua dúvida ou sugestão..."
-          rows={5}
-          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-          disabled={status === "loading"}
-        />
-        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-          {formData.message.length} caracteres
-        </p>
-      </div>
-
-      {/* Error Message */}
-      {errorMessage && (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-          <p className="text-sm text-red-600 dark:text-red-400">{errorMessage}</p>
-        </div>
-      )}
-
-      {/* Success Message */}
-      {status === "success" && (
-        <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-3">
-          <p className="text-sm text-green-600 dark:text-green-400">
-            ✓ Mensagem enviada com sucesso! Responderemos em breve.
-          </p>
-        </div>
-      )}
-
-      {/* Submit Button */}
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="w-full rounded-lg bg-brand-500 px-4 py-2.5 font-bold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {status === "loading" ? "Enviando..." : "Enviar Mensagem"}
-      </button>
-
-      {/* Required Fields Note */}
-      <p className="text-xs text-[var(--color-text-muted)]">
-        * Campos obrigatórios
-      </p>
+    // method: as in RightsForm.
+    <form method="post" onSubmit={submit} noValidate className="space-y-4">
+      <Field label="Seu e-mail" type="email" name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@email.com" hint="Só para responder. A mensagem é apagada depois de 6 meses." />
+      <TextField label="Mensagem" name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={6} maxLength={MAX_MESSAGE} aside={message.length > MAX_MESSAGE - 300 ? `${message.length}/${MAX_MESSAGE}` : undefined} />
+      <input type="text" name="website" value={trap} onChange={(event) => setTrap(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
+      <FormError>{error}</FormError>
+      <SubmitButton busy={state === "sending"} busyLabel="Enviando…">Enviar</SubmitButton>
     </form>
   );
 }

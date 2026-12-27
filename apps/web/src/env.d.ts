@@ -29,6 +29,7 @@ interface UserProfile {
   id: string;
   handle: string;
   display_name: string;
+  email?: string | null;
   avatar_url?: string;
   avatar_path?: string;
   avatar_source?: "external" | "storage";
@@ -39,7 +40,11 @@ interface UserProfile {
   xp: number;
   level: number;
   is_premium: boolean;
+  /** Set from the first time they open the checkout. */
+  stripe_customer_id?: string | null;
   is_admin: boolean;
+  /** What they wear: packages/shared/src/cosmetics.ts. */
+  outfit?: Partial<import("@funsona/shared").Outfit> | null;
 }
 
 declare namespace App {

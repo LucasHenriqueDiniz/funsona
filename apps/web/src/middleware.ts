@@ -1,7 +1,7 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 import { clerkMiddleware } from "@clerk/astro/server";
 import { setApiBinding, type ApiBinding } from "@/lib/api-transport";
-import { PUBLIC_API_ORIGIN } from "@/lib/public-env";
+import { PUBLIC_API_ORIGIN, readsThroughOwnServer } from "@/lib/public-env";
 
 // Astro's Cloudflare adapter builds a custom _worker.js, which puts Pages in
 // "Advanced Mode" — Cloudflare then ignores public/_headers entirely for any
@@ -41,7 +41,9 @@ const CSP = [
   [
     `connect-src 'self' ${PUBLIC_API_ORIGIN}`,
     "https://clerk.funsona.com https://*.clerk.com https://*.clerk.accounts.dev",
-    "https://*.protect.clerk.com https://challenges.cloudflare.com",
+    // ":*" because Clerk's protection hosts answer on ports other than 443, and
+    // a source without a port allows 443 only.
+    "https://*.protect.clerk.com:* https://challenges.cloudflare.com",
     "https://cloudflareinsights.com https://static.cloudflareinsights.com",
     "https://www.google-analytics.com https://*.google-analytics.com",
     "https://analytics.google.com https://www.googletagmanager.com",
@@ -76,6 +78,9 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-XSS-Protection": "1; mode=block",
   "Referrer-Policy": "no-referrer-when-downgrade",
+  // Off for the page and for every frame in it, ads included: nothing here uses them, and choosing a picture is an
+  // <input type="file">. What ads and Clerk ask for (browsing-topics, publickey-credentials-*) keeps its default.
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 // Protected routes are gated by Clerk directly. They used to be gated by
@@ -83,7 +88,8 @@ const SECURITY_HEADERS: Record<string, string> = {
 // cross-origin round-trip on every render whose failure logged the user out.
 // clerkMiddleware also populates locals.authToken, which lib/api-server.ts
 // sends as a Bearer token.
-const PROTECTED_PATHS = ["/profile/me", "/quiz/new", "/settings"];
+const PROTECTED_PATHS = ["/profile/me", "/profile/customize", "/quiz/new", "/amigos/novo", "/settings", "/welcome"];
+const OWN_QUIZ_PATH = /^\/(quiz\/[^/]+\/(edit|numbers)|amigos\/[^/]+\/edit)\/?$/;
 
 // Cloudflare's environment injection prepends a UTF-8 BOM (U+FEFF) to the
 // values it hands the Worker. Clerk then holds a secret key that isn't a key,
@@ -108,8 +114,11 @@ const auth = defineMiddleware((context, next) => {
   return clerkMiddleware(
     (authFn, ctx, nextFn) => {
       const path = ctx.url.pathname;
-      if (PROTECTED_PATHS.some((p) => path.startsWith(p)) && !authFn().userId) {
-        return ctx.redirect(`/login?redirect=${encodeURIComponent(path)}`);
+      const isProtected = PROTECTED_PATHS.some((p) => path === p || path.startsWith(`${p}/`)) || OWN_QUIZ_PATH.test(path);
+      if (isProtected && !authFn().userId) {
+        // The login page is counted with its address, and the one of a quiz for friends is a secret.
+        const back = path.startsWith("/amigos/") && path !== "/amigos/novo" ? "/profile/me" : path;
+        return ctx.redirect(`/login?redirect=${encodeURIComponent(back)}`);
       }
       return nextFn();
     },
@@ -160,11 +169,22 @@ const apiBinding = defineMiddleware((context, next) => {
   return next();
 });
 
-const securityHeaders = defineMiddleware(async (_context, next) => {
+// The address of a quiz for friends is a secret between who has it: components/friends. No cache keeps the page, no search engine takes
+// it, and no page that somebody goes to from there is told where they came from.
+const CLOSED_HEADERS = {
+  "Cache-Control": "private, no-store",
+  "X-Robots-Tag": "noindex, nofollow",
+  "Referrer-Policy": "no-referrer",
+};
+
+const securityHeaders = defineMiddleware(async (context, next) => {
   const response = await next();
+  // A preview deploy is a whole copy of the site on another address. Cloudflare marks no page of it as noindex.
+  if (readsThroughOwnServer(context.url.hostname)) response.headers.set("X-Robots-Tag", "noindex");
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }
+  if (context.url.pathname.startsWith("/amigos/")) for (const [name, value] of Object.entries(CLOSED_HEADERS)) response.headers.set(name, value);
   return response;
 });
 

@@ -1,104 +1,32 @@
 ---
-import { publicCount } from "@/lib/public-count";
+import CategoryIcon from "@/components/ui/CategoryIcon";
+import { categoryHue, categoryIcon } from "@/lib/categories";
+import { coverHue, coverPicture } from "@/lib/picture";
+import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 
+// A quiz as a poster: the place, and the question over it.
 interface Props {
-  slug: string;
-  title: string;
-  description?: string;
-  cover_url?: string;
-  type: string;
-  likes_count: number;
-  attempts_count: number;
+  quiz: ListedQuiz;
+  /** The larger copy of the cover, for a poster wider than 400 px. */
+  large?: boolean;
+  /** Inside another quiz's page: the title is no heading there, and the description stays out of its text. */
+  brief?: boolean;
+  class?: string;
+  style?: string;
 }
 
-const { slug, title, description, cover_url, type, likes_count, attempts_count } = Astro.props;
-
-const isHot = likes_count > 50 || attempts_count > 100;
-const plays = publicCount(attempts_count);
-const likes = publicCount(likes_count);
-const typeLabel = type === "TRIVIA" ? "🧠 Trivia" : "✨ Personalidade";
-
-const fallbackGradients: Record<string, string> = {
-  TRIVIA: "from-sky-800 to-indigo-800",
-  PERSONALITY: "from-brand-800 to-violet-800",
-};
-const gradient = fallbackGradients[type] ?? "from-slate-700 to-slate-800";
+const { quiz, large = false, brief = false, class: className = "", style = "" } = Astro.props;
+const { category, hot, facts } = cardFacts(quiz);
+const Title = brief ? "p" : "h3";
 ---
 
-<article class="group relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-400/30 hover:shadow-2xl hover:shadow-brand-500/10">
-  <a href={`/quiz/${slug}`} class="block">
-
-    <!-- Cover image area -->
-    <div class="relative aspect-[16/10] overflow-hidden">
-      {cover_url ? (
-        <img
-          src={cover_url}
-          alt={title}
-          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
-      ) : (
-        <div class={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradient}`}>
-          <span class="text-5xl drop-shadow-lg">{type === "TRIVIA" ? "🧠" : "✨"}</span>
-        </div>
-      )}
-
-      <!-- Gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-      <div class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-gradient-to-br from-brand-500/15 via-transparent to-accent-500/15"></div>
-
-      <!-- Top badges -->
-      <div class="absolute left-3 top-3 flex gap-2">
-        <span class="rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-          {typeLabel}
-        </span>
-        {isHot && (
-          <span class="flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-[11px] font-black text-white shadow-lg shadow-amber-500/40">
-            🔥 HOT
-          </span>
-        )}
-      </div>
-
-      <!-- Play button on hover -->
-      <div class="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
-        <div class="flex h-14 w-14 scale-90 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-sm transition-transform group-hover:scale-100">
-          <svg class="ml-1 h-6 w-6 text-brand-600" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Plays badge bottom-right -->
-      {plays !== null && (
-        <div class="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-          {plays.toLocaleString("pt-BR")} jogadas
-        </div>
-      )}
-    </div>
-
-    <!-- Card body -->
-    <div class="p-5">
-      <h3 class="mb-1.5 line-clamp-1 font-extrabold text-[var(--color-text-primary)] transition-colors group-hover:text-brand-500">
-        {title}
-      </h3>
-      {description && (
-        <p class="mb-4 line-clamp-2 text-sm text-[var(--color-text-secondary)]">{description}</p>
-      )}
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3 text-xs font-semibold text-[var(--color-text-muted)]">
-          {likes !== null && (
-            <span class="flex items-center gap-1.5">
-              <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-              {likes.toLocaleString("pt-BR")}
-            </span>
-          )}
-        </div>
-        <span class="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-500 transition-colors group-hover:bg-brand-500 group-hover:text-white">
-          Jogar
-        </span>
-      </div>
-    </div>
+<article class:list={["poster night tinted", className]} style={`--hue:${coverHue(quiz.cover_url)};${style}`}>
+  <a href={`/quiz/${quiz.slug}`} class="poster-link">
+    {quiz.cover_url && <img src={coverPicture(quiz.cover_url, large ? 1280 : 640)} alt={brief ? "" : quiz.title} loading="lazy" decoding="async" />}
+    {hot && <span class="poster-hot">HOT</span>}
+    <Title class="poster-title">{quiz.title}</Title>
+    <span class="poster-category tinted" style={`--hue:${categoryHue(category)}`}><CategoryIcon d={categoryIcon(category)} />{category.name}</span>
+    <p class="poster-facts facts">{facts.map((fact) => <span>{fact}</span>)}</p>
+    {!brief && quiz.description && <div class="poster-about"><p><span class="block pt-2">{quiz.description}</span></p></div>}
   </a>
 </article>

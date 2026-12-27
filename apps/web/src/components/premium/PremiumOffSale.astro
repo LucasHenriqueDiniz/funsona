@@ -1,0 +1,46 @@
+---
+import Place from "@/components/quiz/Place.astro";
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+
+// While nobody can buy it, this page has no price and no list of what Premium gives: only what everybody already has.
+const free = [
+  { href: "/explore", scene: SCENES.islands, name: "Jogar", text: "Todos os quizzes, com o resultado explicado e uma imagem para compartilhar." },
+  { href: "/quiz/new", scene: SCENES.table, name: "Criar", text: "Cinco tipos de quiz, com as suas perguntas e as suas imagens." },
+  { href: "/leaderboard", scene: SCENES.stadium, name: "Subir no ranking", text: "XP a cada quiz novo, e conquistas que abrem banners e molduras." },
+];
+---
+
+<Place cover={SCENES.castle}>
+  <h1 class="title text-[clamp(4.2rem,17vw,11rem)]">FunSona Premium</h1>
+  <div class="speech mt-9 max-w-[44rem] px-5 pb-6 pt-9 text-lg leading-relaxed lg:px-8 lg:pb-8 lg:pt-11">
+    <p class="speech-name">Em breve</p>
+    <p>
+      O Premium não está à venda no momento. A assinatura só volta quando tudo o que ela oferecer estiver
+      pronto, e com cancelamento aqui mesmo, no site.
+    </p>
+    <p class="mb-5 mt-3">Até lá, todos os quizzes continuam gratuitos.</p>
+    <a href="/explore" class="btn btn-play max-sm:w-full"><Icon name="play" className="h-5 w-5" />Explorar quizzes</a>
+  </div>
+</Place>
+
+<section class="px-4 pb-20 pt-20 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">O que já é de graça</h2>
+  <ul class="yours">
+    {free.map(({ href, scene, name, text }) => (
+      <li>
+        <a href={href}>
+          <span class="yours-view night tinted" style={`--hue:${coverHue(scene)}`}><Scene cover={scene} drift={false} dust={false} /></span>
+          <strong class="title">{name}</strong>
+          <span>{text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-14 text-lg text-[var(--color-text-secondary)]">
+    Já assinou e quer cancelar ou tirar uma dúvida? Escreva para
+    <!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off-->.
+  </p>
+</section>

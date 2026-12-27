@@ -5,6 +5,7 @@
     "build": "pnpm -r build",
     "dev": "pnpm -r --parallel dev",
     "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
     "release:ready": "node scripts/release/check-readiness.mjs",
     "typecheck": "pnpm --filter @funsona/shared build && pnpm -r typecheck",
     "prepare": "git config --get core.hooksPath >/dev/null 2>&1 || git config core.hooksPath .githooks 2>/dev/null || true"

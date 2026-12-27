@@ -1,258 +1,79 @@
-import { useState, useCallback, useEffect } from "react";
-import QuizProgressBar from "./QuizProgressBar";
-import QuizQuestionCard from "./QuizQuestionCard";
-import QuizOptionButton from "./QuizOptionButton";
-import QuizResultScreen from "./QuizResultScreen";
-import QuizExitControl from "./QuizExitControl";
+import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
+import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
-import { apiFetch } from "@/lib/auth-fetch";
+import { FormError } from "@/components/ui/Form";
+import Icon from "@/components/ui/Icon";
+import { DAILY_PATH } from "@/lib/daily";
+import { placeOf } from "@/lib/quiz-look";
+import Cast from "./play/Cast";
+import ExitDialog from "./play/ExitDialog";
+import { bareStage, Place } from "./play/Place";
+import { outcomePictures, type Answers, type Option, type QuizPayload } from "./play/quiz-content";
+import { useQuizPlay } from "./play/use-quiz-play";
+import { useReveal } from "./play/use-reveal";
+import QuizResultScreen from "./QuizResultScreen";
 
-// Support both old imported data format and new schema format
-interface RawOption {
-  id: string;
-  text?: string;
-  label?: string;
-  image_url?: string;
-  imageUrl?: string;
-  is_correct?: boolean;
-  outcome_key?: string;
-  outcomeWeights?: Record<string, number>;
+const LETTERS = "ABCDEFGH";
+
+function Choice({ option, asked, index, picked, fresh, onPick }: { option: Option; asked: string; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
+  return (
+    <button type="button" data-option onClick={onPick} aria-pressed={picked} className={`choice ${option.imageUrl ? "choice-picture" : ""}`} style={{ "--i": index } as CSSProperties}>
+      {option.imageUrl && <img src={option.imageUrl} alt="" />}
+      <span className="choice-letter" aria-hidden="true">{LETTERS[index] ?? index + 1}</span>
+      <span key={asked} className="choice-label">{option.label}</span>
+      {picked && fresh && <span className="sparks" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--s": i } as CSSProperties} />)}</span>}
+    </button>
+  );
 }
 
-interface RawQuestion {
-  id: string;
-  text?: string;
-  title?: string;
-  image_url?: string;
-  imageUrl?: string;
-  options?: RawOption[];
-  answers?: RawOption[];
-}
-
-interface QuizPlayProps {
+export interface PlayProps {
   quiz: QuizPayload;
+  currentUserId?: string | null;
+  /** The author trying the quiz before it is published: what to do to leave. Nothing is saved, and there is no ad. */
+  onLeave?: () => void;
+  /** It was opened as the challenge of the day. The API knows by itself which quiz that is: this is only what the screen says. */
+  daily?: boolean;
 }
 
-interface NormalizedQuestion {
-  id: string;
-  title: string;
-  imageUrl?: string;
-  options: { id: string; label: string; imageUrl?: string }[];
+/** A quiz whose answers go somewhere else: nothing is saved as a play of the site, and the end is another screen. */
+export interface SentAnswers {
+  /** Where "Sair do quiz" goes. */
+  exit: string;
+  send: (answers: Answers) => void;
+  sending: boolean;
+  error: string;
 }
 
-interface QuizOutcome {
-  key?: string;
-  title?: string;
-  description?: string;
-  imageUrl?: string;
-  image_url?: string;
-}
+export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: PlayProps & { sent?: SentAnswers }) {
+  const play = useQuizPlay(quiz, Boolean(onLeave || sent));
+  const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
+  const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
+  const pictured = questions.some(({ options }) => options.some(({ imageUrl }) => imageUrl));
+  const stage = useRef<HTMLDivElement>(null);
+  const quizUrl = sent?.exit ?? (daily ? DAILY_PATH : `/quiz/${quiz.slug}`);
+  const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
+  const light = useReveal(revealing, pictures.length, winner, play.endReveal);
 
-interface QuizContent {
-  questions?: RawQuestion[];
-  outcomes?: QuizOutcome[];
-}
-
-export interface QuizPayload {
-  id: string;
-  slug: string;
-  title: string;
-  description?: string;
-  type: "TRIVIA" | "PERSONALITY";
-  content: QuizContent;
-  tags?: string[];
-  // Community quizzes publish instantly with no review, so ads are gated
-  // separately from publishing — only quizzes an admin has vetted (or the
-  // platform's own editorial catalog) render AdSlot. See migration
-  // 0004_ads_eligible.sql for why.
-  ads_eligible?: boolean;
-}
-
-interface TriviaResult {
-  type: "score";
-  value: string;
-  title: string;
-  description: string;
-  xpGained: number;
-}
-
-interface PersonalityResult {
-  type: "outcome";
-  value: string;
-  title: string;
-  description: string;
-  imageUrl?: string;
-  xpGained: number;
-}
-
-type QuizResult = TriviaResult | PersonalityResult;
-
-function normalizeQuestions(quiz: QuizPayload): NormalizedQuestion[] {
-  const rawQuestions = quiz?.content?.questions || [];
-  return rawQuestions.map((q: RawQuestion): NormalizedQuestion => {
-    const rawOpts = q.options || q.answers || [];
-    return {
-      id: q.id,
-      title: q.title || q.text || "Pergunta",
-      imageUrl: q.imageUrl || q.image_url,
-      options: rawOpts.map((o: RawOption) => ({
-        id: o.id,
-        label: o.label || o.text || "Opção",
-        imageUrl: o.imageUrl || o.image_url,
-      })),
-    };
-  });
-}
-
-const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
-
-export default function QuizPlay({ quiz }: QuizPlayProps) {
-  const questions = normalizeQuestions(quiz);
-  const quizType: "TRIVIA" | "PERSONALITY" = quiz.type === "TRIVIA" ? "TRIVIA" : "PERSONALITY";
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [showResult, setShowResult] = useState(false);
-  const [result, setResult] = useState<QuizResult | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [animating, setAnimating] = useState(false);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-
-  const question = questions[currentQuestion];
-  const isLast = currentQuestion === questions.length - 1;
-
-  const selectAnswer = useCallback((optionId: string) => {
-    if (!question) return;
-    setSelectedOption(optionId);
-    setAnswers((prev) => ({ ...prev, [question.id]: optionId }));
-  }, [question]);
-
-  // Warm the browser cache for the current and next question's images so
-  // navigating between questions doesn't show a blank/stale image while the
-  // new one downloads.
-  useEffect(() => {
-    const toPreload = [questions[currentQuestion], questions[currentQuestion + 1]]
-      .filter((q): q is NormalizedQuestion => Boolean(q))
-      .flatMap((q) => [q.imageUrl, ...q.options.map((o) => o.imageUrl)])
-      .filter((src): src is string => Boolean(src));
-    toPreload.forEach((src) => {
-      const img = new window.Image();
-      img.src = src;
-    });
-  }, [currentQuestion, questions]);
-
-  function calculateTriviaResult(): TriviaResult {
-    const rawQuestions = quiz.content.questions || [];
-    let score = 0;
-    rawQuestions.forEach((q) => {
-      const selectedId = answers[q.id];
-      const allOpts = q.options || q.answers || [];
-      const selected = allOpts.find((o) => o.id === selectedId);
-      if (selected?.is_correct) score++;
-    });
-    const xpGained = score * 10 + questions.length * 2;
-    let title = "Continue praticando";
-    if (score === questions.length) title = "Perfeito!";
-    else if (score > questions.length / 2) title = "Muito bem!";
-    return {
-      type: "score",
-      value: `${score}/${questions.length}`,
-      title,
-      description: `Você acertou ${score} de ${questions.length} perguntas.`,
-      xpGained,
-    };
+  // On a computer the depths move apart a little under the pointer.
+  function look(event: PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    stage.current?.style.setProperty("--px", String((event.clientX / window.innerWidth) * 2 - 1));
+    stage.current?.style.setProperty("--py", String((event.clientY / window.innerHeight) * 2 - 1));
   }
 
-  function calculatePersonalityResult(): PersonalityResult {
-    const rawQuestions = quiz.content.questions || [];
-    const tally: Record<string, number> = {};
-    rawQuestions.forEach((q) => {
-      const selectedId = answers[q.id];
-      const allOpts = q.options || q.answers || [];
-      const selected = allOpts.find((o) => o.id === selectedId);
-      if (selected?.outcome_key) {
-        tally[selected.outcome_key] = (tally[selected.outcome_key] || 0) + 1;
-      }
-      // Also check outcomeWeights for imported data
-      if (selected?.outcomeWeights) {
-        Object.entries(selected.outcomeWeights).forEach(([key, weight]) => {
-          tally[key] = (tally[key] || 0) + (weight as number);
-        });
-      }
-    });
-
-    const topKey = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0];
-    const outcomes = quiz.content.outcomes || [];
-    const outcome = outcomes.find((o) => o.key === topKey || o.title === topKey);
-    const xpGained = questions.length * 5;
-
-    return {
-      type: "outcome",
-      value: topKey || "unknown",
-      title: outcome?.title || "Seu resultado",
-      description: outcome?.description || "Obrigado por jogar!",
-      imageUrl: outcome?.imageUrl || outcome?.image_url,
-      xpGained,
-    };
-  }
-
-  async function finishQuiz() {
-    setLoading(true);
-    const quizResult = quizType === "TRIVIA" ? calculateTriviaResult() : calculatePersonalityResult();
-    try {
-      // Auth is optional here on purpose: anonymous plays are still recorded,
-      // they just don't earn XP for anyone.
-      await apiFetch(`/quizzes/${quiz.id}/results`, {
-        method: "POST",
-        body: JSON.stringify({
-          result_type: quizType === "TRIVIA" ? "TRIVIA_SUM" : "PERSONALITY_TALLY",
-          result_value: quizResult.value,
-          xp_gained: quizResult.xpGained,
-        }),
-      });
-    } catch (err) {
-      console.error("Failed to save quiz result:", err);
-    }
-    setResult(quizResult);
-    setShowResult(true);
-    setLoading(false);
-  }
-
-  function restart() {
-    setCurrentQuestion(0);
-    setAnswers({});
-    setShowResult(false);
-    setResult(null);
-    setSelectedOption(null);
-  }
-
-  function shareResult() {
-    const text = `Joguei "${quiz.title}" no FunSona e meu resultado foi: ${result?.title}`;
-    const url = `${window.location.origin}/quiz/${quiz.slug}`;
-    if (navigator.share) {
-      navigator.share({ title: quiz.title, text, url });
-    } else {
-      navigator.clipboard.writeText(`${text}\n${url}`);
-      alert("Link copiado para a área de transferência!");
-    }
-  }
-
-  // Result screen
-  if (showResult && result) {
+  if (result && !revealing) {
     return (
-      <div className="mx-auto w-full max-w-6xl">
+      <div ref={play.cardRef}>
         <QuizResultScreen
-          title={result.title}
-          description={result.description}
-          imageUrl={result.type === "outcome" ? result.imageUrl : undefined}
-          xpGained={result.xpGained}
-          quizType={quizType}
-          resultValue={result.value}
-          quizId={quiz.id}
-          tags={quiz.tags}
-          adsEligible={quiz.ads_eligible}
-          onRestart={restart}
-          onShare={shareResult}
-          onBackToQuiz={() => window.location.href = `/quiz/${quiz.slug}`}
+          quiz={quiz}
+          result={result}
+          revealed={given.id > 0 && pictures.length > 2}
+          saved={play.saved}
+          titleRef={play.titleRef}
+          currentUserId={currentUserId}
+          onRestart={play.restart}
+          onLeave={onLeave}
+          daily={daily}
         />
       </div>
     );
@@ -260,168 +81,101 @@ export default function QuizPlay({ quiz }: QuizPlayProps) {
 
   if (!question) {
     return (
-      <div className="mx-auto w-full max-w-6xl">
-        <QuizExitControl href={`/quiz/${quiz.slug}`} />
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] px-6 py-16 text-center shadow-2xl shadow-black/20 backdrop-blur-xl">
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-white/10">
-            <svg className="h-10 w-10 text-white/55" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-            </svg>
-          </div>
-          <p className="mb-2 text-lg font-bold text-white">Este quiz não possui perguntas.</p>
-          <a href={`/quiz/${quiz.slug}`} className="text-sm font-bold text-cyan-300 transition hover:text-cyan-200">
-            Voltar ao quiz
-          </a>
+      <div className="px-4 pt-40">
+        <div className="speech mx-auto max-w-xl p-6 pt-10 text-center">
+          <span className="speech-name">FunSona</span>
+          <p className="title text-[2.8rem]">Este quiz não possui perguntas.</p>
+          {onLeave ? <button type="button" onClick={onLeave} className="btn btn-play mt-6">Voltar a editar</button> : <a href={quizUrl} className="btn btn-play mt-6">Voltar ao quiz</a>}
         </div>
       </div>
     );
   }
 
+  const withPictures = question.options.some((option) => option.imageUrl);
+  // Every place on the screen has the size of the longest text that goes in it, so from one question to the next only
+  // the words change. Pictures have a size of their own.
+  const places = pictured ? null : Array.from({ length: Math.max(...questions.map(({ options }) => options.length)) }, (_, i) => i);
+  const choice = (option: Option, i: number) => (
+    <Choice key={i} option={option} asked={question.id} index={i} picked={picked === option.id} fresh={play.fresh} onPick={() => play.pick(option.id)} />
+  );
+  const lit = (current + (picked ? 1 : 0)) / questions.length;
+
   return (
-    <div className="mx-auto w-full max-w-6xl">
-      <QuizExitControl href={`/quiz/${quiz.slug}`} />
-      {/* DOM order is the phone's order: progress, question, answers, controls, then the aside
-          with the ad, so the ad sits under the answers and nothing on a phone is sticky. From lg
-          the question spans both rows on the left; the progress bar pins at the top of the right
-          column and the aside (title card and the ad, 300 px at most) pins right under it. AdSense
-          allows sticky units on desktop only, one in view. */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:items-start">
-      <div className="lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1">
-        <QuizProgressBar
-          current={currentQuestion}
-          total={questions.length}
-          quizType={quizType}
-        />
-      </div>
+    <>
+      <div ref={stage} className="stage night tinted" data-reveal={revealing ? "" : undefined} {...bareStage(placeOf(quiz) ?? pictures[0], questions.map(({ title }) => title))} onPointerMove={look}>
+        <Place cover={placeOf(quiz)} at={0.5} up={0.5} lit={lit} />
+        <div className="stage-shade" />
+        {/* The light passes over the scene from the side of the answer. */}
+        {given.id > 0 && !revealing && <div key={given.id} className="stage-flash" style={{ "--from": given.from } as CSSProperties} aria-hidden="true" />}
 
-      <section className="space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-        <QuizQuestionCard
-          title={question.title}
-          imageUrl={question.imageUrl}
-          isAnimating={animating}
-        />
+        <div className="stage-top" inert={revealing}>
+          <ExitDialog href={quizUrl} answered={play.answered} onLeave={onLeave} />
+          {/* The page's own title: on screen the question is what matters. */}
+          <h1 className={daily ? "sr-only" : "stage-title max-sm:sr-only"}>{quiz.title}</h1>
+          {daily && <p className="daily-mark"><Icon name="star" className="h-5 w-5" />Desafio do dia</p>}
+        </div>
 
-        {(() => {
-          const hasAnyImages = question.options.some(opt => opt.imageUrl);
-          const count = question.options.length;
-          // Keep columns evenly filled instead of jumping breakpoints mid-grid
-          // (e.g. 4 options briefly becoming a 3-col grid with an orphan row).
-          const gridCols =
-            count === 3 ? "grid-cols-1 sm:grid-cols-3" :
-            count <= 4 ? "grid-cols-2" :
-            "grid-cols-2 sm:grid-cols-3";
+        <Cast pictures={pictures} answer={given} lit={lit} ring={revealing ? light : null} />
 
-          return (
-            <div
-              className={hasAnyImages ? `grid ${gridCols} gap-3 sm:gap-4` : "space-y-3"}
-            >
-              {question.options.map((option, idx) => {
-                const letter = letters[idx] || String(idx + 1);
-                const isSelected = selectedOption === option.id || answers[question.id] === option.id;
-                return (
-                  <QuizOptionButton
-                    key={option.id}
-                    letter={letter}
-                    label={option.label}
-                    imageUrl={option.imageUrl}
-                    isSelected={isSelected}
-                    isDisabled={animating}
-                    onClick={() => selectAnswer(option.id)}
-                  />
-                );
-              })}
+        {revealing ? (
+          <section ref={play.cardRef} className="reveal-talk">
+            <h2 ref={play.titleRef} tabIndex={-1} className="title">E você é…</h2>
+          </section>
+        ) : (
+          <section ref={play.cardRef} className="stage-talk" data-said={current > 0 ? "" : undefined} data-leaving={leaving ?? undefined}>
+            <div className="min-w-0">
+              {play.said
+                ? <p key={question.id} className="said"><b>Você<span className="sr-only">:</span></b> <span>{play.said}</span></p>
+                : <p className="said reserve" aria-hidden="true"><b>Você</b></p>}
+              <div className="speech question">
+                <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
+                {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
+                <div className="same-place">
+                  <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="question-text">
+                    {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+                  </h2>
+                  {questions.map(({ id, title }) => <span key={id} className="question-text reserve" aria-hidden="true">{title}</span>)}
+                </div>
+                <div className="question-steps" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
+                  {questions.map((item, i) => <span key={item.id} data-done={i < current || (i === current && picked) ? "" : undefined} />)}
+                </div>
+              </div>
             </div>
-          );
-        })()}
 
-        <div className="flex gap-3 pt-2">
-          <button
-            onClick={() => {
-              if (currentQuestion > 0) {
-                setAnimating(true);
-                setTimeout(() => {
-                  setCurrentQuestion(prev => prev - 1);
-                  setSelectedOption(null);
-                  setAnimating(false);
-                }, 200);
-              }
-            }}
-            disabled={currentQuestion === 0 || animating}
-            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 text-sm font-black text-white/65 shadow-xl shadow-black/10 backdrop-blur-xl transition hover:border-white/25 hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Anterior
-          </button>
+            <div className={withPictures ? "choices choices-pictures" : "choices"}>
+              {places
+                ? places.map((i) => (
+                    <div key={i} className="same-place">
+                      {question.options[i] && choice(question.options[i], i)}
+                      {questions.map(({ id, options }) => options[i] && <span key={id} className="choice reserve" aria-hidden="true"><span className="choice-letter">A</span><span className="choice-label">{options[i].label}</span></span>)}
+                    </div>
+                  ))
+                : question.options.map(choice)}
+            </div>
 
-          {isLast ? (
-            <button
-              onClick={finishQuiz}
-              disabled={!answers[question.id] || loading || animating}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 via-brand-500 to-accent-500 px-6 py-4 text-sm font-black text-white shadow-2xl shadow-brand-500/25 transition hover:-translate-y-0.5 hover:shadow-brand-500/35 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
-            >
-              {loading ? (
-                <>
-                  <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
-                  Salvando...
-                </>
-              ) : (
-                <>
-                  Ver resultado
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                </>
-              )}
-            </button>
-          ) : (
-            <button
-              onClick={() => {
-                if (currentQuestion < questions.length - 1 && answers[question.id]) {
-                  setAnimating(true);
-                  setTimeout(() => {
-                    setCurrentQuestion(prev => prev + 1);
-                    setSelectedOption(null);
-                    setAnimating(false);
-                  }, 200);
-                }
-              }}
-              disabled={animating || !answers[question.id]}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-300 via-brand-500 to-accent-500 px-6 py-4 text-sm font-black text-white shadow-2xl shadow-brand-500/25 transition hover:-translate-y-0.5 hover:shadow-brand-500/35 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
-            >
-              Próxima
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* The sticky offset clears the pinned progress bar above, so the two never overlap. */}
-      <aside className="space-y-5 lg:sticky lg:top-[14.25rem] lg:col-start-2 lg:row-start-2 lg:self-start">
-        <div className="hidden rounded-[2rem] border border-white/10 bg-white/[0.05] p-5 shadow-2xl shadow-black/15 backdrop-blur-xl lg:block">
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-white/40">Quiz</p>
-          <h1 className="mt-2 line-clamp-3 text-2xl font-black leading-tight text-white">{quiz.title}</h1>
-          {quiz.description && (
-            <p className="mt-3 line-clamp-3 text-sm font-medium leading-relaxed text-white/55">{quiz.description}</p>
-          )}
-        </div>
-        {quiz.ads_eligible && (
-          // On a phone this column stacks under the answer buttons. The margin keeps the
-          // ad at least 150 px below "Próxima", which the player presses ten times: the
-          // 2026-10-22 audit measured 41 px, an accidental-click placement. On desktop the
-          // ad sits in its own column and needs no margin.
-          <div className="mx-auto mt-36 w-full lg:mt-0 lg:max-w-[300px]">
-            <AdSlot slot="quiz-play-interval" />
-          </div>
+            <div className="stage-controls">
+              {current > 0 ? (
+                <button type="button" onClick={play.back} className="act -ml-1 text-white"><Icon name="back" />Anterior</button>
+              ) : <span />}
+              <p className="stage-keys" aria-hidden="true">
+                {question.options.map((option, i) => <kbd key={option.id}>{LETTERS[i] ?? i + 1}</kbd>)} respondem pelo teclado
+              </p>
+              {isLast ? (
+                <button type="button" onClick={sent ? () => sent.send(play.answers) : play.finish} disabled={!picked || sent?.sending} className="btn btn-play h-14 flex-1 text-xl sm:flex-none sm:px-10">{sent?.sending ? "Enviando…" : "Ver resultado"}</button>
+              ) : picked && !leaving ? (
+                <button type="button" onClick={play.next} className="act -mr-1 text-white">Próxima<Icon name="next" /></button>
+              ) : <span />}
+            </div>
+            {sent && <div className="lg:col-span-2"><FormError>{sent.error}</FormError></div>}
+          </section>
         )}
-      </aside>
       </div>
-    </div>
+
+      {showsAds(quiz) && !onLeave && (
+        // Under the scene, at least 150 px below the last button: the 2026-10-22 audit measured 41 px, an
+        // accidental-click placement.
+        <aside className="play-ad"><AdSlot slot="quiz-play-interval" /></aside>
+      )}
+    </>
   );
 }

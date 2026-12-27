@@ -1,95 +1,130 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { REPORT_REASONS, RIGHTS_REASON } from "@funsona/shared";
+import { FormError } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
 
-// target_type and target arrive as separate columns, so neither narrows the other
-// on its own. Pairing them in a discriminated union is what lets report.target
-// resolve to the right shape once target_type has been checked.
-type Report = {
-  id: string;
+type Report = { id: string; reason: string | null; details: string | null; created_at: string; signed_in: boolean; owner: { link: string; who: string; email: string | null } | null };
+type Item = {
+  target_type: "comment" | "quiz";
   target_id: string;
-  reason: string | null;
-  created_at: string;
-  reporter: { handle: string; display_name: string } | null;
-} & (
-  | {
-      target_type: "comment";
-      target: { content: string; quiz_id: string; hidden: boolean; deleted_at: string | null } | null;
-    }
-  | { target_type: "quiz"; target: { title: string; slug: string; status: string } | null }
-);
+  content: string | null;
+  hidden: boolean;
+  catalogue: boolean;
+  /** `friends`: it only opens by its link, at another address. */
+  quiz: { slug: string; title: string; friends?: boolean } | null;
+  // Missing while the API is older than this page.
+  down?: { by: "admin" | "agent" | null; agent: string | null; note: string | null; reasons: string[]; at: string | null } | null;
+  reports: Report[];
+};
+type Action = "hide" | "dismiss" | "restore";
 
+// Older reports hold what was typed instead of the id of a reason.
+const reasonOf = (reason: string | null) => reason === RIGHTS_REASON ? "Pedido do dono dos direitos" : REPORT_REASONS.find(({ id }) => id === reason)?.label ?? reason ?? "Sem motivo";
+const when = (value: string) => new Date(value).toLocaleDateString("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+/** Who took it down, when and why, as far as it was written down. */
+function whyDown({ down }: Item): string {
+  if (!down) return "";
+  if (!down.by) return `Não foi por esta tela, e ninguém anotou o motivo.${down.at ? ` Última mudança no quiz: ${when(down.at)}.` : ""}`;
+  const who = down.by === "admin" ? "um administrador" : `o agente ${down.agent ?? ""}`.trim();
+  const why = down.reasons.length > 0 ? ` Motivo das denúncias: ${down.reasons.map((reason) => reasonOf(reason).toLowerCase()).join(", ")}.` : down.note ? "" : " Sem motivo anotado.";
+  return `Quem tirou foi ${who}${down.at ? `, em ${when(down.at)}` : ""}.${why}${down.note ? ` Nota: “${down.note}”` : ""}`;
+}
+
+/** What waits for a decision. Each content is one card, with everything that was said about it. */
 export default function ModerationQueue() {
-  const [reports, setReports] = useState<Report[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState("");
-  const [actingId, setActingId] = useState<string | null>(null);
+  const [acting, setActing] = useState<{ id: string; action: Action } | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
+  const [restoredId, setRestoredId] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchReports();
-  }, []);
-
-  async function fetchReports() {
-    setLoading(true);
+  const load = useCallback(async () => {
     setError("");
-    const res = await apiFetch<Report[]>("/moderation/reports", { auth: "required" });
-    if (res.data) {
-      setReports(res.data);
-    } else {
-      setError(res.error || "Erro ao carregar denúncias");
+    const res = await apiFetch<Item[]>("/moderation/queue", { auth: "required" });
+    if (res.data) setItems(res.data);
+    else setError(res.error || "Erro ao carregar denúncias");
+  }, []);
+  useEffect(() => void load(), [load]);
+
+  async function act(item: Item, action: Action) {
+    setActing({ id: item.target_id, action });
+    setFailedId(null);
+    const { target_type, target_id, reports } = item;
+    const res = await apiFetch("/moderation/actions", { method: "POST", auth: "required", body: JSON.stringify({ action, target_type, target_id, report_ids: reports.map(({ id }) => id) }) });
+    setActing(null);
+    if (res.error) return setFailedId(target_id);
+    if (action === "restore") {
+      // Its reports are still open: the card stays, now as something that is online.
+      setRestoredId(target_id);
+      return setItems((all) => all && all.map((one) => (one === item ? { ...one, hidden: false, down: null } : one)));
     }
-    setLoading(false);
+    const left = (items ?? []).filter((one) => one !== item);
+    setItems(left);
+    // The API sends the first 100: there may be more.
+    if (left.length === 0) await load();
   }
 
-  async function handleHide(report: Report) {
-    setActingId(report.id);
-    try {
-      const path =
-        report.target_type === "comment"
-          ? `/quizzes/_/comments/${report.target_id}/hide`
-          : `/quizzes/${report.target_id}/hide`;
-      const res = await apiFetch(path, { method: "POST", auth: "required" });
-      if (!res.error) {
-        setReports((prev) => prev.filter((r) => r.id !== report.id));
-      }
-    } finally {
-      setActingId(null);
-    }
+  if (error) {
+    return (
+      <div className="space-y-4">
+        <FormError>{error}</FormError>
+        <button type="button" onClick={() => void load()} className="btn btn-quiet">Tentar de novo</button>
+      </div>
+    );
   }
-
-  if (loading) return <p className="text-[var(--color-text-muted)]">Carregando…</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
-  if (reports.length === 0) return <p className="text-[var(--color-text-muted)]">Nenhuma denúncia pendente.</p>;
+  if (!items) {
+    return (
+      <div className="space-y-9" role="status" aria-label="Carregando…">
+        <span className="bone block h-36 rounded-[1.25rem]" />
+        <span className="bone block h-36 rounded-[1.25rem]" />
+      </div>
+    );
+  }
+  if (items.length === 0) return <p className="text-xl text-[var(--color-text-secondary)]">Nenhuma denúncia pendente.</p>;
 
   return (
-    <div className="space-y-4">
-      {reports.map((report) => (
-        <div
-          key={report.id}
-          className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-5"
-        >
-          <div className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-            <span>{report.target_type === "comment" ? "Comentário" : "Quiz"}</span>
-            <span>{new Date(report.created_at).toLocaleString("pt-BR")}</span>
-          </div>
-          <p className="mb-2 font-medium text-[var(--color-text-primary)]">
-            {report.target_type === "comment"
-              ? report.target?.content || "(conteúdo não encontrado)"
-              : report.target?.title || "(quiz não encontrado)"}
-          </p>
-          {report.reason && (
-            <p className="mb-3 text-sm text-[var(--color-text-secondary)]">Motivo: {report.reason}</p>
-          )}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => handleHide(report)}
-              disabled={actingId === report.id}
-              className="rounded-lg bg-red-500/10 px-4 py-2 text-sm font-bold text-red-500 transition hover:bg-red-500/20 disabled:opacity-50"
-            >
-              {actingId === report.id ? "Ocultando…" : "Ocultar"}
+    <ul className="space-y-10">
+      {items.map((item) => (
+        <li key={item.target_id} className="speech px-5 pb-5 pt-8">
+          <p className="speech-name">{item.target_type === "comment" ? "Comentário" : item.catalogue ? "Quiz do catálogo" : item.quiz?.friends ? "Quiz entre amigos" : "Quiz"}</p>
+          <p className="whitespace-pre-wrap break-words text-xl font-medium leading-snug">{item.content ?? "(conteúdo não encontrado)"}</p>
+          {item.quiz && !item.hidden && <a href={`/${item.quiz.friends ? "amigos" : "quiz"}/${item.quiz.slug}`} target="_blank" className="link mt-1 inline-flex min-h-11 items-center">{item.target_type === "comment" ? `Em “${item.quiz.title}”` : "Abrir o quiz"}</a>}
+          {item.hidden && <p className="mt-2 break-words leading-snug"><strong className="text-[var(--color-earned)]">Já está fora do ar.</strong> {whyDown(item)}</p>}
+          <p role="status" className="mt-2 leading-snug empty:mt-0">{restoredId === item.target_id && !item.hidden && `Voltou ao ar. ${item.reports.length === 1 ? "A denúncia continua aberta." : "As denúncias continuam abertas."}`}</p>
+          <ul className="mt-3 grid gap-1.5 border-t border-[var(--line)] pt-3">
+            {item.reports.map((report) => (
+              <li key={report.id} className="leading-snug">
+                <strong>{reasonOf(report.reason)}</strong>{report.details && `: ${report.details}`}{" "}
+                <span className="text-[var(--color-text-muted)]">{when(report.created_at)}{report.signed_in || report.owner ? "" : ", sem conta"}</span>
+                {report.owner && (
+                  <span className="block break-words text-[var(--color-text-secondary)]">
+                    Quem pediu: {report.owner.who}<br />
+                    Link enviado: {report.owner.link}<br />
+                    {report.owner.email && <a href={`mailto:${report.owner.email}?subject=${encodeURIComponent("Seu pedido ao FunSona")}`} className="link inline-flex min-h-11 items-center">{report.owner.email}</a>}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {!item.hidden && item.content !== null && (
+              <button type="button" onClick={() => void act(item, "hide")} disabled={acting !== null} className="btn btn-bad">
+                {acting?.id === item.target_id && acting.action === "hide" ? "Ocultando…" : "Ocultar"}
+              </button>
+            )}
+            <button type="button" onClick={() => void act(item, "dismiss")} disabled={acting !== null} className="btn btn-quiet">
+              {acting?.id === item.target_id && acting.action === "dismiss" ? "Descartando…" : item.reports.length === 1 ? "Descartar denúncia" : `Descartar as ${item.reports.length} denúncias`}
             </button>
+            {item.hidden && (
+              <button type="button" onClick={() => void act(item, "restore")} disabled={acting !== null} className="btn btn-quiet">
+                {acting?.id === item.target_id && acting.action === "restore" ? "Voltando…" : "Voltar ao ar"}
+              </button>
+            )}
           </div>
-        </div>
+          {failedId === item.target_id && <div className="mt-4"><FormError>Não deu certo. Recarregue a página e tente de novo.</FormError></div>}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

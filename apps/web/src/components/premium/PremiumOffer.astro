@@ -1,0 +1,143 @@
+---
+import "@/styles/player.css";
+import { COSMETICS, type PlayerLook } from "@funsona/shared";
+import { Banner, Face } from "@/components/player/Player";
+import QuizNumbers, { type QuizNumbersData } from "@/components/quiz/QuizNumbers";
+import Scene from "@/components/quiz/Scene.astro";
+import Icon from "@/components/ui/Icon";
+import { coverHue } from "@/lib/picture";
+import { SCENES } from "@/lib/scenes";
+import PremiumCheckout from "./PremiumCheckout";
+import PremiumStage from "./PremiumStage";
+
+// The page of a Premium on sale, for whoever does not have it. It promises only what exists: take a line out before taking the feature out.
+interface Props {
+  user: UserProfile | null;
+}
+const { user } = Astro.props;
+const player: PlayerLook & { xp: number } = {
+  handle: "",
+  display_name: user?.display_name || "Você",
+  avatar_url: user?.avatar_url,
+  level: user?.level || 1,
+  xp: user?.xp || 260,
+};
+
+const pieces = (slot: string) => COSMETICS.filter((item) => item.slot === slot && item.unlock.by === "premium");
+const themes = [
+  { id: "ilhas", name: "Ilhas", cover: SCENES.islands },
+  { id: "rua", name: "Rua", cover: SCENES.street },
+  { id: "vila", name: "Vila", cover: SCENES.village },
+  { id: "navio", name: "Navio", cover: SCENES.ship },
+].map((theme) => ({ ...theme, hue: coverHue(theme.cover) }));
+
+const example: QuizNumbersData = {
+  started: 412,
+  finished: 337,
+  outcomes: [{ title: "Noite", count: 162 }, { title: "Tarde", count: 111 }, { title: "Manhã", count: 64 }],
+  questions: [
+    { text: "O despertador tocou. E agora?", reached: 412 },
+    { text: "Onde você rende mais?", reached: 401 },
+    { text: "Qual convite você aceita na hora?", reached: 394 },
+    { text: "Descreva o seu domingo perfeito, em detalhes.", reached: 389 },
+    { text: "Que luz combina com a sua mesa?", reached: 343 },
+  ],
+};
+
+const everyone = ["Jogar todos os quizzes, com resultado explicado", "Criar e publicar quizzes, de todos os tipos", "Curtir, comentar e aparecer no ranking", "Peças na sua cor desde o começo, e outras que abrem com conquistas"];
+const premium = ["Banners, molduras e nomes que se mexem", "Comentários com estilo", "Selo dourado ao lado do nome", "Cor e cenário próprios nos seus quizzes", "Números dos seus quizzes"];
+const questions = [
+  ["O Premium dá XP ou posição no ranking?", "Não. XP só se ganha jogando, e a conta é a mesma para todo mundo. O Premium muda como você aparece, não onde."],
+  ["Como eu cancelo?", "Em Configurações, no botão “Cancelar assinatura”. É na hora, sem e-mail e sem pergunta. Você continua Premium até o fim do período que já pagou e não é cobrado de novo. O mês em andamento não volta em parte."],
+  ["E se eu me arrepender?", "Nos primeiros 7 dias você pede o dinheiro de volta em Configurações, e ele volta inteiro. Depois disso o pagamento não é devolvido. Se aconteceu algo fora do comum, escreva pelo Contato: a gente avalia caso a caso."],
+  ["O que acontece com o que eu equipei se eu cancelar?", "Fica guardado. Seu perfil volta para as peças grátis e, se você assinar de novo, tudo volta como estava."],
+  ["Preciso do Premium para jogar?", "Não. Todos os quizzes são gratuitos, e dá para jogar sem criar conta."],
+];
+---
+
+<PremiumStage client:load player={player} />
+
+<section class="px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Tudo isto se mexe</h2>
+  <p class="mt-3 max-w-xl text-lg leading-relaxed text-[var(--color-text-secondary)]">Combine como quiser e troque quando quiser. No meio de uma lista as peças ficam paradas, para ninguém gritar mais que ninguém.</p>
+  <ul class="offer-banners">
+    {pieces("banner").map((item) => <li class="lively"><Banner id={item.id} /><span class="title">{item.name}</span></li>)}
+  </ul>
+  <ul class="offer-frames">
+    {pieces("frame").map((item) => <li class="lively"><Face player={{ ...player, outfit: { frame: item.id } }} className="offer-face" /><span>{item.name}</span></li>)}
+  </ul>
+  <div class="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.7fr]">
+    <ul class="offer-names">
+      {pieces("name").map((item) => <li class="lively"><span class="title worn-name cosmetic" data-name={item.id}>{item.name}</span></li>)}
+    </ul>
+    <ul class="grid gap-5 sm:grid-cols-3">
+      {pieces("comment").map((item) => <li class="lively"><div class="bubble cosmetic h-full" data-comment={item.id}><p class="text-lg leading-snug">Comentário em estilo {item.name.toLowerCase()}.</p></div></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="grid gap-x-16 gap-y-14 px-4 pt-20 sm:px-6 lg:grid-cols-2 lg:px-10 lg:pt-28">
+  <div>
+    <h2 class="title text-[clamp(2.8rem,6vw,5rem)]">Seu quiz, no seu lugar</h2>
+    <p class="mt-3 max-w-lg text-lg leading-relaxed text-[var(--color-text-secondary)]">Escolha a cor e o cenário em que o seu quiz acontece, da capa até o resultado.</p>
+    <div class="theme">
+      {themes.map((theme, i) => <input type="radio" name="tema" id={`tema-${theme.id}`} checked={i === 0} class="sr-only" />)}
+      {themes.map((theme) => (
+        <div class="theme-view night tinted" data-theme={theme.id} style={`--hue:${theme.hue}`}>
+          <Scene cover={theme.cover} drift={false} />
+          <p class="title text-[clamp(1.9rem,4vw,2.8rem)]">Qual convite você aceita na hora?</p>
+          <p class="theme-choice"><b>A</b>Café na padaria</p>
+          <p class="theme-choice"><b>B</b>Show que começa tarde</p>
+        </div>
+      ))}
+      <div class="theme-picks">
+        {themes.map((theme) => <label for={`tema-${theme.id}`} class="tinted" style={`--hue:${theme.hue}`}><i></i>{theme.name}</label>)}
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2 class="title text-[clamp(2.8rem,6vw,5rem)]">Veja o que acontece nele</h2>
+    <p class="mt-3 max-w-lg text-lg leading-relaxed text-[var(--color-text-secondary)]">Quantos jogaram, o que mais sai e em que pergunta as pessoas desistem. Um exemplo, com números inventados:</p>
+    <div class="mt-6 rounded-[1.5rem] bg-[var(--box)] p-5 sm:p-7"><QuizNumbers data={example} level={3} /></div>
+  </div>
+</section>
+
+<section class="grid gap-x-16 gap-y-6 px-4 pt-20 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:px-10 lg:pt-28">
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Grátis e Premium, lado a lado</h2>
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">Grátis</th><th scope="col">Premium</th></tr></thead>
+    <tbody>
+      {[...everyone.map((name) => [name, true] as const), ...premium.map((name) => [name, false] as const)].map(([name, free]) => (
+        <tr>
+          <th scope="row">{name}</th>
+          <td class={free ? "" : "no"}>{free ? <><Icon name="check" className="h-6 w-6" /><span class="sr-only">Sim</span></> : "Não"}</td>
+          <td><Icon name="check" className="h-6 w-6" /><span class="sr-only">Sim</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<section id="preco" class="scroll-mt-24 px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+  <div class="offer-price">
+    <div>
+      <h2 class="title text-[clamp(3.4rem,9vw,7.5rem)]">Menos que um café</h2>
+      <ul class="mt-6 grid gap-2.5 text-lg font-semibold leading-snug">
+        {["Ajuda o FunSona a continuar no ar, de graça para todo mundo.", "Cancele quando quiser, em Configurações. Você continua Premium até o fim do que já pagou.", "XP e ranking iguais para todo mundo."].map((line) => <li class="flex gap-3"><Icon name="check" className="mt-0.5 h-6 w-6 shrink-0" />{line}</li>)}
+      </ul>
+    </div>
+    <PremiumCheckout client:idle signedIn={Boolean(user)} />
+  </div>
+</section>
+
+<section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:px-10 lg:py-28">
+  <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Dúvidas</h2>
+  <div>
+    {questions.map(([question, answer]) => (
+      <details class="fold">
+        <summary>{question}<Icon name="down" className="h-5 w-5" /></summary>
+        <div class="fold-body"><p>{answer}</p></div>
+      </details>
+    ))}
+  </div>
+</section>
