@@ -44,8 +44,8 @@ Q Chegou mensagem pro seu amor à meia-noite. De quem era? {indigo 📱 "00:00" 
 | `ART` | dresses a quiz that exists: only `cover:`, `scene:`, `R key \| {art}` and one `Q {art \| stickers}` for each of its questions, in order (`Q -` leaves one as it is) |
 
 Six answers to a question at most: more do not fit in a phone. Marks after the kind: `private` (sexuality, health: the result is not kept) and `others` (somebody else's work: it never has ads,
-and asks for `notice:`). Tags in Portuguese; the first one decides the category: Humor, Personalidade, Amor, Curiosidades,
-Conhecimentos, Jogos, Filmes, Séries, Música.
+and asks for `notice:`). Tags in Portuguese; the first one that is a category goes on the card: Amor, Jogos, Filmes, Séries, Música and, for `TRIVIA` only,
+Curiosidades or Conhecimentos. With none of them it is Personalidade, or Trivia. A quiz that is not `others` says "Oficial" by itself.
 
 ### The art
 

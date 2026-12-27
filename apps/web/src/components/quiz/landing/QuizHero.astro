@@ -2,6 +2,7 @@
 import Scene from "@/components/quiz/Scene.astro";
 import QuizByline from "@/components/quiz/landing/QuizByline.astro";
 import Icon from "@/components/ui/Icon";
+import { isOfficial } from "@funsona/shared";
 import type { LandingQuiz } from "@/lib/quiz-landing";
 import { coverScene, hasCards, stillGif } from "@/lib/picture";
 import { placeOf, TYPE_NAMES } from "@/lib/quiz-look";
@@ -43,7 +44,7 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
       <a href={`/quiz/${quiz.slug}/play`} class="btn btn-play h-16 px-9 text-xl"><Icon name={quiz.type === "DUEL" ? "check" : "play"} className="h-7 w-7" />{quiz.type === "DUEL" ? "Votar agora" : "Jogar agora"}</a>
       <p class="font-semibold text-[var(--tint-strong)] lg:text-lg">{meta}</p>
     </div>
-    <QuizByline quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title }} author={quiz.author} likesCount={quiz.likes_count || 0} class="mt-5 lg:mt-8" />
+    <QuizByline quiz={{ id: quiz.id, slug: quiz.slug, title: quiz.title }} author={quiz.author} official={isOfficial(quiz)} likesCount={quiz.likes_count || 0} class="mt-5 lg:mt-8" />
   </div>
 </section>
 

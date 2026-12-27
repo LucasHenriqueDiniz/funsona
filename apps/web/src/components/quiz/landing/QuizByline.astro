@@ -8,11 +8,12 @@ import type { LandingAuthor } from "@/lib/quiz-landing";
 interface Props {
   quiz: { id: string; slug: string; title: string };
   author: LandingAuthor | null | undefined;
+  official?: boolean;
   likesCount: number;
   class?: string;
 }
 
-const { quiz, author, likesCount, class: className = "" } = Astro.props;
+const { quiz, author, official = false, likesCount, class: className = "" } = Astro.props;
 const name = author?.display_name || author?.handle || "?";
 ---
 
@@ -24,7 +25,10 @@ const name = author?.display_name || author?.handle || "?";
       <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--tint)] text-lg font-bold text-[var(--tint-ink)]">{name[0].toUpperCase()}</span>
     )}
     <span class="flex min-w-0 flex-col leading-snug">
-      <span class="truncate font-bold transition-colors group-hover:text-[var(--tint)]">{name}</span>
+      <span class="flex min-w-0 items-center gap-2">
+        <span class="truncate font-bold transition-colors group-hover:text-[var(--tint)]">{name}</span>
+        {official && <span class="flex shrink-0 items-center gap-1 text-[0.95rem] font-semibold text-[#8fd8ff]"><Icon name="official" className="h-5 w-5" />Oficial</span>}
+      </span>
       {author?.handle && <span class="truncate text-[0.95rem] text-[var(--color-text-secondary)]">@{author.handle}</span>}
     </span>
   </a>

@@ -1051,6 +1051,55 @@ button.slot-letter:hover,
   font-weight: 750;
   line-height: 1.2;
 }
+/* A quiz of ours: the same label, on the other corner. */
+.poster-official {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: inline-flex;
+  height: 2.1rem;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0 0 0 0.9rem;
+  background: #1b1030;
+  padding-inline: 0.65rem 0.6rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.poster-official svg {
+  color: #5cc8ff;
+}
+.poster:has(.poster-official) .poster-hot {
+  top: 2.6rem;
+}
+/* On a small poster the two labels share one line: the name of the category stays, and of this one only the seal. */
+@container (width < 12.5rem) {
+  .poster-official > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .poster-official svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+@container (width < 12rem) {
+  .poster-category {
+    max-width: calc(100% - 2.1rem);
+    overflow: hidden;
+    gap: 0.3rem;
+    padding: 0.38rem 0.6rem 0.38rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  .poster-official {
+    height: 2rem;
+    padding-inline: 0.5rem 0.4rem;
+  }
+}
 .poster-title {
   font-family: var(--font-display);
   /* A wide poster asks for a smaller share, or the title covers the picture. */
@@ -1111,7 +1160,7 @@ button.slot-letter:hover,
 .poster[data-drawn] .poster-link::before {
   display: none;
 }
-.poster[data-drawn] :is(.poster-title, .poster-category, .poster-facts, .poster-about) {
+.poster[data-drawn] :is(.poster-title, .poster-facts, .poster-about) {
   position: absolute;
   width: 1px;
   height: 1px;
