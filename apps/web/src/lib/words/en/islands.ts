@@ -234,7 +234,7 @@ export const ISLANDS: Words = {
   "Confirmar código": "Confirm code",
   "Cadastrar": "Sign up",
   "Nome de exibição": "Display name",
-  "ex: Maria Silva": "ex: Mary Smith",
+  "ex: Maria Silva": "e.g. Mary Smith",
   "Mínimo 8 caracteres": "At least 8 characters",
   "Criando conta...": "Creating account...",
   "A senha foi trocada, mas não deu para entrar. Volte para o login e use a senha nova.": "Your password was changed, but we couldn't log you in. Go back to login and use the new password.",
