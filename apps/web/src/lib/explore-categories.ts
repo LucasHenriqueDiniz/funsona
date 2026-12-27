@@ -242,3 +242,11 @@ export function quizMatchesCategory(quiz: CategorizableQuiz, category: ExploreCa
   const text = normalizeTag(`${quiz.title || ""} ${quiz.description || ""}`);
   return category.aliases.some((alias) => text.includes(normalizeTag(alias)));
 }
+
+/**
+ * Whether Google may list the page of a category. With one or two quizzes it is mostly our own text about the category,
+ * so visitors can open it and it stays out of Google. The page and the sitemap both ask here.
+ */
+export function isCategoryIndexable(catalogue: CategorizableQuiz[], category: ExploreCategory): boolean {
+  return catalogue.filter((quiz) => quizMatchesCategory(quiz, category)).length >= 3;
+}

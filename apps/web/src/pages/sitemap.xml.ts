@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
-import { exploreCategories, getExploreCategoryUrl, quizMatchesCategory } from "@/lib/explore-categories";
+import { exploreCategories, getExploreCategoryUrl, isCategoryIndexable } from "@/lib/explore-categories";
 
 type QuizSitemapEntry = {
   slug: string;
@@ -23,8 +23,8 @@ export const GET: APIRoute = async ({ site }) => {
   const basePaths = [
     { path: "/", changefreq: "daily", priority: 1.0 },
     { path: "/explore", changefreq: "daily", priority: 0.9 },
-    // A category with no curated quiz answers 404, so it is not listed either.
-    ...exploreCategories.filter((category) => quizzes.some((quiz) => quizMatchesCategory(quiz, category))).map((category) => ({
+    // A category with too few quizzes is closed to Google, or answers 404 when it has none, so it is not listed either.
+    ...exploreCategories.filter((category) => isCategoryIndexable(quizzes, category)).map((category) => ({
       path: getExploreCategoryUrl(category.slug),
       changefreq: "daily",
       priority: 0.8,
