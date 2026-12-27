@@ -1,0 +1,553 @@
+{
+  "slug": "qual-personagem-de-naruto-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Naruto você é?",
+  "description": "Você se atrasa que nem o Kakashi, guarda mágoa que nem o Sasuke ou grita que nem a Kushina? 10 perguntas de vida real e zero sobre jutsu. Tem spoiler.",
+  "tags": [
+    "Personalidade",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo que fez a corrida com os braços pra trás no recreio já decidiu que é o Naruto. A gente respeita, mas tem 10 perguntas pra ver se é isso mesmo.\n\nNão tem pergunta de elemento de chakra nem de qual vila você queria. É atraso, segredo, comida, sábado sem plano e aquele amigo que some. Ah, e tem spoiler: se você ainda não terminou a história, volta depois.",
+    "what_youll_learn": "Qual destes oito bate com você: Naruto, Sasuke, Sakura, Kakashi, Itachi, Obito, Iruka ou Kushina. Os resultados misturam o que o personagem faz na história com o que você anda fazendo no grupo da família. As imagens são de trailers oficiais dos jogos Ultimate Ninja Storm.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro, e ganha quem juntar mais. Pode dar um personagem que você não esperava, principalmente se você respondeu do jeito que queria ser. Responde do jeito que foi na semana passada."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Deu tudo errado no trabalho (ou na escola). E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Chamo todo mundo pra comer. Depois a gente vê quem paga",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fico com a culpa e não explico o motivo",
+          "outcomeWeights": {
+            "itachi": 2,
+            "iruka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Entrego o relatório atrasado com uma desculpa ruim",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico até tarde fazendo de novo, sem falar com ninguém",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Dou bronca em geral e depois ajudo um por um",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você chegou com 40 minutos de atraso. Qual é a história?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Me perdi no caminho da vida”",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Parei pra ajudar uma senhora com as sacolas. Juro",
+          "outcomeWeights": {
+            "obito": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não me atraso. Eu que fico esperando os outros",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não explico",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "itachi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "A fila do lámen não andava",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Mexeram com alguém que você ama",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sinto até o cabelo levantar",
+          "outcomeWeights": {
+            "kushina": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Resolvo, e a pessoa nem fica sabendo que fui eu",
+          "outcomeWeights": {
+            "itachi": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Entro na frente antes de pensar",
+          "outcomeWeights": {
+            "iruka": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vou atrás gritando, e a rua inteira fica sabendo",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Guardo. Um dia a conta chega",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "obito": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Na escola você era (ou é) quem...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fazia a turma rir, às vezes sem querer",
+          "outcomeWeights": {
+            "naruto": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tirava dez no fundão e não contava como",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sabia a resposta e levantava a mão",
+          "outcomeWeights": {
+            "sakura": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já parecia ter uns 40 anos",
+          "outcomeWeights": {
+            "itachi": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Ganhou um apelido e resolveu isso no braço",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Sábado à noite sem plano nenhum",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um livro que eu prefiro não mostrar a capa",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "itachi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Casa cheia, panela no fogo e gente falando alto",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Adianto as coisas da semana e durmo cedo",
+          "outcomeWeights": {
+            "iruka": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico relendo conversa antiga",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Um doce, um banco e ninguém falando comigo",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Te contaram um segredo pesado",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Levo pro túmulo, nem que fiquem com raiva de mim",
+          "outcomeWeights": {
+            "itachi": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Eu tento, mas a minha cara entrega",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sento com a pessoa e escuto até o fim",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Guardo, mas fico anos pensando naquilo",
+          "outcomeWeights": {
+            "obito": 2,
+            "itachi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Já tô pensando em como resolver",
+          "outcomeWeights": {
+            "sakura": 2,
+            "iruka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu defeito de estimação?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Não sei a hora de parar de falar",
+          "outcomeWeights": {
+            "kushina": 2,
+            "naruto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Não sei pedir ajuda",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "itachi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não sei superar",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Não sei chegar no horário",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Não sei parar de me preocupar com os outros",
+          "outcomeWeights": {
+            "iruka": 2,
+            "sakura": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Escolhe pela comida, sem pensar muito",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Lámen. E mais um lámen",
+          "outcomeWeights": {
+            "naruto": 2,
+            "kushina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tomate, do jeito que vier",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "obito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Bolinho doce no espeto",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Peixe na brasa e uma sopa, comida de quem tá com sono",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "O que tiver, desde que seja com a turma toda",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kushina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Alguém do grupo tá se afastando",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vou atrás. Quantas vezes precisar",
+          "outcomeWeights": {
+            "naruto": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Espero na porta com comida",
+          "outcomeWeights": {
+            "iruka": 2,
+            "kushina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Eu que saí, e ainda olho as fotos do grupo",
+          "outcomeWeights": {
+            "obito": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Dou um puxão de orelha com muito amor",
+          "outcomeWeights": {
+            "kushina": 2,
+            "sakura": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fico de longe, vendo se tá tudo bem",
+          "outcomeWeights": {
+            "kakashi": 2,
+            "itachi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fim da história. O que vão falar de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Que acreditou em alguém antes de todo mundo",
+          "outcomeWeights": {
+            "naruto": 1,
+            "iruka": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Que errou feio e voltou pra consertar",
+          "outcomeWeights": {
+            "obito": 2,
+            "kakashi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que salvou mais gente do que contou",
+          "outcomeWeights": {
+            "sakura": 2,
+            "itachi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que a casa vivia cheia",
+          "outcomeWeights": {
+            "kushina": 2,
+            "iruka": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Que ninguém sabia a metade",
+          "outcomeWeights": {
+            "itachi": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "naruto",
+      "title": "Naruto Uzumaki",
+      "description": "Você fala primeiro, pensa no meio e dá certo mais vezes do que devia. Quem te conhece já desistiu de tentar te segurar e agora só vai junto.\n\nO Naruto começou a história pichando o rosto dos Hokages na montanha e terminou com o rosto dele lá em cima, do lado dos outros. No meio disso, quase a vila inteira apostou contra. Com você é igual: falam “isso aí não é pra você” e você já tá fazendo a inscrição.\n\nSó repara numa coisa: ele passou anos correndo atrás de um amigo que foi embora. Deu certo, mas foram anos. Você pode começar mandando uma mensagem. E almoça hoje uma coisa que não venha em copinho.",
+      "image": "outcome-96d038aa58b2e47d.webp"
+    },
+    {
+      "key": "sasuke",
+      "title": "Sasuke Uchiha",
+      "description": "“Tanto faz”, você respondeu, e às três da manhã ainda tava pensando no assunto.\n\nEle passou anos atrás de uma vingança, descobriu que a história era outra e arrumou uma vingança nova. É talento demais junto com orgulho demais. No seu caso a vingança costuma ser menor: parar de curtir as fotos, responder com ponto final, tirar nota maior só pra não comentar que tirou.\n\nSeus amigos sabem que você gosta deles. Sabem porque deduziram, já que você nunca falou. Experimenta falar um dia, de surpresa. O susto deles vai valer a pena.",
+      "image": "outcome-499d222be58763f2.webp"
+    },
+    {
+      "key": "sakura",
+      "title": "Sakura Haruno",
+      "description": "O grupo ainda tá discutindo de quem é a culpa e você já resolveu, limpou e mandou mensagem perguntando se todo mundo chegou bem.\n\nA Sakura treinou com a Tsunade e aprendeu duas coisas que parecem opostas: curar gente e rachar o chão no soco. É bem você. Uma hora tá fazendo curativo, na outra tá explicando com muita calma por que vai dar um tapa na mesa.\n\nNo começo ela sabia tudo na prova e travava na hora da briga. Treinou até virar uma das mais fortes da turma, e tem gente falando mal dela na internet até hoje. Você conhece a sensação. Cuida da saúde de todo mundo, e metade nem bebe a água que você mandou beber.",
+      "image": "outcome-12b3b7c7910a73ce.webp"
+    },
+    {
+      "key": "kakashi",
+      "title": "Kakashi Hatake",
+      "description": "Você vai chegar tarde, com uma desculpa que não convence ninguém, e vai resolver em cinco minutos o que o grupo tentou a manhã inteira. É irritante e funciona.\n\nChamam ele de Ninja que Copia, e a fama é de ter copiado mais de mil jutsus. Você faz isso com receita, com sotaque e com o jeito de falar do seu chefe. Parece preguiça, mas é que você só gasta energia quando vale.\n\nPor trás da cara de sono tem alguém que lembra de quem perdeu e vai visitar. Ele demorou pra deixar gente nova chegar perto. Quando deixou, virou o professor preferido de meio mundo.",
+      "image": "outcome-454fdd197342793e.webp"
+    },
+    {
+      "key": "itachi",
+      "title": "Itachi Uchiha",
+      "description": "Fala baixo, observa tudo e carrega um peso que ninguém pediu pra você carregar. Quando perguntam se tá tudo bem você responde “tá” de um jeito tão calmo que a pessoa acredita.\n\nO Itachi fez uma coisa terrível, escondeu o motivo e deixou o irmão mais novo crescer com aquilo. Deu no que deu. Então, com todo o carinho: se tem uma história mal contada entre você e alguém, conta logo. No caso dele quem contou foi outra pessoa, e do pior jeito.\n\nEssa cara da imagem, aliás, é dele na cozinha, num trailer, encarando uma panela. A panela ficou fora do corte, mas existe. Dá pra viver no drama e também fazer o almoço.",
+      "image": "outcome-0421b867d3d76ddd.webp"
+    },
+    {
+      "key": "obito",
+      "title": "Obito Uchiha",
+      "description": "Você não supera. Pode ter sido ontem, pode ter sido na quinta série. Alguém fala o nome e volta tudo, com trilha sonora.\n\nAntes da máscara, o Obito era o garoto que chegava atrasado porque parava pra ajudar os mais velhos na rua. E é dele aquela frase que o Kakashi repete a vida toda: quem quebra as regras é lixo, mas quem abandona os amigos é pior que lixo.\n\nEle errou num tamanho que você não vai errar nunca, e ainda assim voltou a tempo de fazer uma coisa certa. Pra você deve bastar apagar aquela conversa antiga. Ou pelo menos silenciar.",
+      "image": "outcome-35d9d08e90542b49.webp"
+    },
+    {
+      "key": "iruka",
+      "title": "Iruka Umino",
+      "description": "De longe você dá medo, de perto você dá comida. É aquela bronca que termina com “mas você já almoçou?”.\n\nFoi o Iruka que entrou na frente de uma shuriken gigante pelo Naruto, logo no primeiro capítulo, quando a vila inteira virava a cara pro menino. Depois pagou o lámen. Ele nunca foi o mais forte de nada, e sem ele não tinha história.\n\nTem alguém por aí que só foi pra frente porque você acreditou primeiro. Provavelmente essa pessoa nunca te falou, então a gente fala: valeu. E pode dormir, que ninguém vai colocar fogo em nada até amanhã. Provavelmente.",
+      "image": "outcome-59e72f12b2cd60d4.webp"
+    },
+    {
+      "key": "kushina",
+      "title": "Kushina Uzumaki",
+      "description": "Você avisa que é uma pessoa calma e a mesa inteira ri.\n\nNa academia ninja chamavam a Kushina de tomate, por causa do cabelo vermelho e do rosto redondo. Ela foi resolvendo isso no braço, um por um, até o apelido virar pimenta, que já impõe mais respeito. Quando ela fica brava o cabelo levanta sozinho. O seu não levanta, mas o tom de voz sobe, e já é suficiente.\n\nE mesmo assim todo mundo quer ir pra sua casa, porque a comida é boa, a risada é alta e ninguém sai de lá sem ouvir uma verdade. O Naruto puxou dela até o jeito de falar. Na sua casa também já tem alguém falando igual a você, pode reparar.",
+      "image": "outcome-12006d1578e4dbbe.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com o Masashi Kishimoto, a Shueisha nem a Bandai Namco. As imagens são quadros de trailers oficiais dos jogos, recortados pra caber aqui, e a da Sakura foi clareada.",
+    "works": [
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm 4, trailer da E3 2015",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=T2mqnUrQCzA",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Naruto Shippuden: Ultimate Ninja Storm Revolution, trailer da Anime Expo 2014",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=DKvqnH9r4B0",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "cover": "cover-6eb206924441e60d.webp"
+}

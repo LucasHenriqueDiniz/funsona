@@ -1,5 +1,6 @@
 // Quizzes written for FunSona, from quizzes/<slug>.json to D1. The owner asked for them on 2026-12-26: jokes to send to
-// friends, with new themes and four themes of the core done again with another idea, at a new address.
+// friends, with new themes and four themes of the core done again with another idea, at a new address. The ones about brands, with
+// the brands' own pictures and `others_work`, came on 2026-12-27.
 //
 // A quiz goes in published and closed (ads_eligible = 0): the link opens and plays, and it is out of the lists, the sitemap and
 // Google, with no ads. `open` is for the ones the owner played and approved, by name. It never touches a quiz that is not in
@@ -54,15 +55,15 @@ if (command !== "insert") {
   if (missing.length) stop(`not published on ${target}: ${missing.join(", ")}`);
 }
 
+const value = (v) => (v === null ? "NULL" : typeof v === "number" ? String(v) : sqlString(v));
 const statement = {
   insert: (quiz) => {
-    const row = { id: randomUUID(), ...toRow(quiz), status: "PUBLISHED", author_id: SEED_AUTHOR_ID, language: "pt", ads_eligible: 0, others_work: 0 };
-    const value = (v) => (v === null ? "NULL" : typeof v === "number" ? String(v) : sqlString(v));
+    const row = { id: randomUUID(), ...toRow(quiz), status: "PUBLISHED", author_id: SEED_AUTHOR_ID, language: "pt", ads_eligible: 0 };
     return `INSERT INTO quizzes (${Object.keys(row).join(", ")}, created_at, updated_at) VALUES (${Object.values(row).map(value).join(", ")}, ${NOW}, ${NOW});`;
   },
   update: (quiz) => {
     const { slug, ...row } = toRow(quiz);
-    const sets = Object.entries(row).map(([column, v]) => `${column} = ${v === null ? "NULL" : sqlString(v)}`);
+    const sets = Object.entries(row).map(([column, v]) => `${column} = ${value(v)}`);
     return `UPDATE quizzes SET ${sets.join(", ")}, updated_at = ${NOW} WHERE slug = ${sqlString(slug)} AND author_id = ${seed} AND status = 'PUBLISHED';`;
   },
   open: ({ slug }) => `UPDATE quizzes SET ads_eligible = 1, updated_at = ${NOW} WHERE slug = ${sqlString(slug)} AND author_id = ${seed} AND status = 'PUBLISHED';`,

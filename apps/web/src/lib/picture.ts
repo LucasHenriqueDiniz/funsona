@@ -9,7 +9,7 @@ const copy = (url: string, name: string) => (url.includes(EDITORIAL) ? url.repla
 export const coverPicture = (url: string, width: 640 | 1280) => copy(url, `w${width}`);
 
 /** A cover of an original quiz has its subject at the top, over the title, so a shared link shows another crop of the picture
- *  (scripts/originals/covers.mjs makes both). */
+ *  (scripts/originals/pictures.mjs makes both). */
 export const sharedCover = (url: string) => (url.includes(`${EDITORIAL}originals/`) ? copy(url, "share") : url);
 
 /** An outcome, cut so that the medal in it fills a round frame. */

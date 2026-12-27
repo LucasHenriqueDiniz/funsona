@@ -1,0 +1,521 @@
+{
+  "slug": "qual-casa-de-hogwarts-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual casa de Hogwarts você é? Teste do Chapéu Seletor",
+  "description": "11 perguntas sobre fila furada, trabalho em grupo e bicho de estimação. No fim dá pra fazer um pedido pro Chapéu, igual o Harry fez. Tem spoiler.",
+  "tags": [
+    "Personalidade",
+    "Filmes",
+    "Livros"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O Chapéu Seletor olha dentro da sua cabeça e grita o nome da casa pro salão inteiro ouvir. A gente não tem o Chapéu, então fez 11 perguntas sobre furar fila, dor de cabeça em trabalho de grupo e perder no jogo de tabuleiro, que entregam a pessoa do mesmo jeito.\n\nNinguém aqui vai perguntar se você prefere coragem ou inteligência. Todo mundo sabe pra onde vai cada uma e acaba respondendo o que quer ouvir. Se você chegou agora pela série, um aviso: os resultados contam coisa do último livro.",
+    "what_youll_learn": "Se você vai pra Grifinória, Sonserina, Corvinal ou Lufa-Lufa, e o que essa casa ia aguentar de você no dia a dia. Cada resultado também conta como se entra na sala comunal dela: tem senha, tem charada e tem uma que dá banho de vinagre em quem erra.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma casa e 1 pra outra. A última pergunta é diferente. Nos livros o Harry pediu pra não ir pra Sonserina e o Chapéu ouviu, então aqui você também pode pedir, e o pedido vale 3. Se tava quase empatado, o pedido decide. Se as outras respostas puxaram forte pra outra casa, elas ganham."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Trabalho em grupo. Cinco nomes na capa, duas pessoas sumiram",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Faço a parte das duas e reclamo só na minha cabeça",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Cobro no grupo, com nome e sobrenome",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Tiro os dois nomes da capa. Sem avisar",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Refaço tudo. Eu já ia refazer mesmo",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você achou uma passagem secreta na escola",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Entro. Como sair eu vejo depois",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Volto com lanterna, lanche e mais três pessoas",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Não conto pra ninguém, isso vale ouro",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quero saber quem fez, quando e por que fecharam",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Furaram a fila na sua frente",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Falo na hora. E alto",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Deixo, vai que a pessoa tá com pressa",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A pessoa piscou, eu já passei de volta",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fico calculando quantos minutos aquilo me custou",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Que tipo de gente te tira do sério?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Quem vê coisa errada e finge que não viu",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Quem fala com certeza do que não sabe",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Quem some quando a coisa aperta",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Quem tem tudo pra dar certo e não se mexe",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Onze da noite e a prova é amanhã cedo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Terminei de estudar na terça, tô lendo o que não cai",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Vou dormir. Na hora eu resolvo",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Tenho o resumo de quem estudou. Me custou um lanche",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tô numa chamada explicando a matéria pra três pessoas",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Hogwarts deixa levar um bicho. Qual vai com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Coruja, que pelo menos trabalha",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Gato, que também não obedece ninguém",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sapo. Ninguém escolhe o coitado",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Algum que a escola proibiu",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Te chamam quando precisam de quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "De alguém pra ir junto falar com o chefe",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De um plano",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "De uma resposta às duas da manhã",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "De carona, colo e ajuda na mudança",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "sonserina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Uma capa da invisibilidade só sua, por um dia",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Descubro o que falam de mim quando eu saio da sala",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Entro na biblioteca depois que fecha",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Vou em todo lugar que tem placa de “não entre”",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Empresto pra quem tá precisando sumir um pouco",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual desses micos é mais a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comprar briga por alguém que tava errado",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "lufa-lufa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Corrigir o professor, e o professor tava certo",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Chorar na despedida do estagiário, que ficou duas semanas",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "grifinoria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Falar que conhece alguém importante, e a pessoa tá do lado",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "lufa-lufa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Perdeu no jogo de tabuleiro por um ponto",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Revanche. Agora",
+          "outcomeWeights": {
+            "grifinoria": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sei em qual rodada eu errei",
+          "outcomeWeights": {
+            "corvinal": 2,
+            "sonserina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Tanto faz, eu vim pela pizza",
+          "outcomeWeights": {
+            "lufa-lufa": 2,
+            "corvinal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Perdi, mas guardei o nome de quem me atrapalhou",
+          "outcomeWeights": {
+            "sonserina": 2,
+            "grifinoria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "O Chapéu tá na sua cabeça e perguntou se você quer pedir alguma coisa",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Grifinória, por favor",
+          "outcomeWeights": {
+            "grifinoria": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Sonserina, e pode falar alto",
+          "outcomeWeights": {
+            "sonserina": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Corvinal. Já li sobre as quatro",
+          "outcomeWeights": {
+            "corvinal": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Lufa-Lufa, que é perto da cozinha",
+          "outcomeWeights": {
+            "lufa-lufa": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Nada, ele que se vire",
+          "outcomeWeights": {
+            "grifinoria": 1,
+            "sonserina": 1,
+            "corvinal": 1,
+            "lufa-lufa": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "grifinoria",
+      "title": "Grifinória",
+      "description": "Vermelho, dourado e zero paciência pra esperar a vez. Você fala na hora, entra em briga que não é sua e às vezes descobre no meio do caminho que quem você tava defendendo tinha culpa. Acontece. Pelo menos ninguém precisa adivinhar de que lado você tá.\n\nA sala comunal fica numa torre, atrás do quadro da Mulher Gorda, que só abre com senha. O Neville vivia esquecendo. Uma vez anotou as da semana num papel, um gato roubou o papel, e mesmo assim ele terminou a história cortando a cabeça da cobra do Voldemort com a espada da casa. Então não precisa ter memória boa, nem cara de herói.\n\nSó conta até cinco antes de responder no grupo da família. Cinco já ajuda bastante.",
+      "image": "outcome-fc1394600aae5416.webp"
+    },
+    {
+      "key": "sonserina",
+      "title": "Sonserina",
+      "description": "Calma, isso não quer dizer que você é do mal. Quer dizer que você lê o regulamento procurando a brecha, e acha.\n\nA entrada da sala comunal é um pedaço de parede igual a todos os outros, que só abre com senha. Lá dentro você tá embaixo do lago e a luz é meio verde. O Harry quase foi parar lá: o Chapéu achou que ele ia longe na Sonserina e só mudou de ideia porque ele pediu muito. E o Merlin era de lá, então dá pra ser da casa e ser do bem. Sem plano é que não dá.\n\nVocê lembra quem ajudou, quem atrapalhou e quem disse que não ia dar certo. Usa isso com carinho. E de vez em quando conta o plano pra alguém antes, que o susto é menor.",
+      "image": "outcome-0660440c338f5d51.webp"
+    },
+    {
+      "key": "corvinal",
+      "title": "Corvinal",
+      "description": "Azul e bronze nos livros, azul e prata nos filmes. Se você já foi conferir, a gente nem precisava do resto do teste.\n\nPra entrar na sala comunal da Corvinal não tem senha. Tem uma águia de bronze na porta, dessas de bater, que faz uma pergunta, e quem erra espera do lado de fora até alguém acertar. Você ia perder a primeira aula discutindo com a águia.\n\nÉ a casa da Luna, que lia revista de cabeça pra baixo e acreditava em bicho que ninguém nunca tinha visto. Ali ninguém larga uma dúvida, nem pra dormir, e nota boa é outra conversa. Seus amigos já olham pra você antes de falar em que ano foi a história, pra não ter que ouvir a correção depois.",
+      "image": "outcome-4d98eb44c364805b.webp"
+    },
+    {
+      "key": "lufa-lufa",
+      "title": "Lufa-Lufa",
+      "description": "Tem gente que trata a Lufa-Lufa como prêmio de consolação. Essa gente nunca reparou que ela fica no porão, do lado da cozinha.\n\nPra entrar você batuca num barril no ritmo de “Helga Hufflepuff”. Quem bate no barril errado toma um banho de vinagre. É uma casa simpática com uma armadilha na porta, mais ou menos como você, que lembra do aniversário de todo mundo e também lembra de quem não apareceu no seu.\n\nO Cedrico e a Tonks eram de lá. E no último livro foi um aluno da casa que levantou da mesa e perguntou se quem quisesse podia ficar e lutar. Ficou um monte. Você ia ficar também, e ainda ia perguntar se alguém queria um sanduíche.",
+      "image": "outcome-4551d7fbbae5ce22.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Warner Bros. nem com a J.K. Rowling. As imagens foram recortadas pra caber aqui, e a cor do brasão da Lufa-Lufa foi corrigida.",
+    "works": [
+      {
+        "title": "Brasão da Grifinória, no estúdio dos filmes em Londres",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2538_(8066401778).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Brasão da Sonserina, no estúdio dos filmes em Londres",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2525_(8066410572).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Brasão da Corvinal, no estúdio dos filmes em Londres",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2520_(8066398657).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Brasão da Lufa-Lufa, no estúdio dos filmes em Londres",
+        "author": "Robert Clarke",
+        "source": "https://commons.wikimedia.org/wiki/File:HIMG_2513_(8066398624).jpg",
+        "licence": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "title": "Hogwarts Legacy, Official 4K Reveal Trailer",
+        "author": "Hogwarts Legacy (Warner Bros. Games)",
+        "source": "https://www.youtube.com/watch?v=BsC-Rl9GYy0",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "cover": "cover-9d5239d7916fb893.webp"
+}

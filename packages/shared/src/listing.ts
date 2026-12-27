@@ -4,9 +4,10 @@
 /** The account that authored the editorial catalogue. */
 export const SEED_AUTHOR_ID = "00000000-0000-0000-0000-000000000000";
 
-/** Whether AdSense accepted the site. Until then a quiz about somebody else's work stays out of Google and of the lists, even
- *  approved: they are what a reviewer reads. The day it does, this line is the whole change. */
-export const ADSENSE_ACCEPTED: boolean = false;
+/** Whether an approved quiz about somebody else's work is in the lists and open to Google. The owner decided on 2026-12-27 to
+ *  look for readers first and to ask AdSense for ads only once the site has them. These pages are what a reviewer turns down, so
+ *  this goes to false before that request, and back once AdSense accepts the site. It is the whole change. */
+export const LISTS_OTHERS_WORK: boolean = true;
 
 interface Quiz {
   ads_eligible?: boolean | null;
@@ -31,7 +32,7 @@ const isOthersWork = ({ others_work, author_id }: Quiz) => others_work ?? author
 export const showsAds = (quiz: Quiz) => Boolean(quiz.ads_eligible) && !isOthersWork(quiz) && !keepsNoResult(quiz);
 
 /** In the lists, in the sitemap and open to Google. */
-export const isListed = (quiz: Quiz) => Boolean(quiz.ads_eligible) && (ADSENSE_ACCEPTED || !isOthersWork(quiz));
+export const isListed = (quiz: Quiz) => Boolean(quiz.ads_eligible) && (LISTS_OTHERS_WORK || !isOthersWork(quiz));
 
 /** isListed() over the table of quizzes, without what depends on the quiz being published. */
-export const LISTED_SQL = `ads_eligible = 1${ADSENSE_ACCEPTED ? "" : ` AND NOT COALESCE(others_work, author_id <> '${SEED_AUTHOR_ID}')`}`;
+export const LISTED_SQL = `ads_eligible = 1${LISTS_OTHERS_WORK ? "" : ` AND NOT COALESCE(others_work, author_id <> '${SEED_AUTHOR_ID}')`}`;

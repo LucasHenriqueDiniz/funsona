@@ -6,6 +6,7 @@ import QuizAbout from "@/components/quiz/landing/QuizAbout.astro";
 import QuizOutcomes from "@/components/quiz/landing/QuizOutcomes.astro";
 import QuizRelated from "@/components/quiz/landing/QuizRelated.astro";
 import CommentSection from "@/components/quiz/CommentSection";
+import PictureCredits from "@/components/quiz/PictureCredits.astro";
 import { partsOf } from "@/components/quiz/play/quiz-content";
 import AdSlot from "@/components/ads/AdSlot";
 import { apiFetch } from "@/lib/api";
@@ -100,5 +101,6 @@ const ads = showsAds(quiz);
     <QuizRelated quizzes={related} class="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-start" />
   </div>
 
+  <PictureCredits credits={quiz.settings?.credits} />
   <p class="px-4 pb-10 text-sm leading-relaxed text-[var(--color-text-muted)] sm:px-6 lg:px-10">{BRAND_DISCLAIMER}</p>
 </Layout>

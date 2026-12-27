@@ -132,6 +132,7 @@ name them:
 | 2026-12-24 | the whole visual of the site (#91): layout, colours, type, header and footer of every page. Title, description, headings, JSON-LD and quiz text are the same on the 66. The header gains a link to `/leaderboard`, which stays `noindex`, and the interface gains a few words (like, report, the comment box) |
 | 2026-12-27 | ten more quizzes in the lists and in the related quizzes, in both groups (below). The page's own head and text are the same |
 | 2026-12-27 | a `Permissions-Policy` response header turns off camera, microphone and location (#47). Nothing in the HTML changes |
+| 2026-12-27 | quizzes about brands enter the lists, seven of them new (below). The 66 pages are the same with and without them: 0 of 66 differ, related quizzes included |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -140,7 +141,7 @@ Four of them redo a theme of the core with another idea, at another address.
 **All ten were opened the same night**, by the owner's word and without waiting for the read: they are in the lists, in the sitemap
 (94 addresses) and open to Google, and they enter the related quizzes of pages that share a tag, in both groups. Four pairs now
 have a rival on the same theme, two on each side, so **the read gives Q2 twice: over the 19 pairs, and over the 15 without pairs
-2, 3, 4 and 16**. If the two disagree, the 15 decide.
+2, 3, 4 and 16**. If the two disagree, the 15 decide (14 since the seven below).
 
 | pair | page of the core | group | new page on the theme |
 |---|---|---|---|
@@ -149,13 +150,28 @@ have a rival on the same theme, two on each side, so **the read gives Q2 twice: 
 | 4 | `quem-sao-voces-entre-os-quatro-cavaleiros-do-apocalipse` | treatment | `quatro-cavaleiros-do-apocalipse-do-role` |
 | 16 | `qual-pecado-mortal-voce-e-descubra-seu-lado-sombrio` | control | `qual-pecado-capital-voce-cometeu-essa-semana` |
 
-Written on 2026-12-27 between 02:00 and 02:02 UTC with `publish.mjs insert --target remote`. The counts by `status` and
+**Seven more on 2026-12-27, about brands and with the brands' own pictures**, by the owner's decision of that day: AdSense waits
+until the site has readers, and traffic comes first
+([2026-12-27-brand-images](../research/2026-12-27-brand-images/research.md)). Their tags are in Portuguese, and the 66 have theirs
+in English, so none of the seven enters the related quizzes of a page of the core. Three themes meet the core again:
+
+| pair | page of the core | group | new page on the theme |
+|---|---|---|---|
+| 4 | `qual-personagem-de-naruto-seria-seu-arqui-inimigo-descubra-seu-rival-ninja` | control | `qual-personagem-de-naruto-voce-e` |
+| 19 | `qual-personagem-de-naruto-e-a-sua-alma-gemea` | control | the same |
+| 23, 32 | `qual-personagem-de-harry-potter-e-sua-alma-gemea-descubra-aqui`, `qual-personagem-de-harry-potter-e-o-seu-arqui-inimigo` | control | `qual-casa-de-hogwarts-voce-e`, `quiz-de-harry-potter` |
+| 31 | `a-qual-divindade-voce-deve-rezar` | treatment | `qual-e-o-seu-pai-divino` |
+
+Pairs 23, 31 and 32 were already out of the read, with fewer than 5 impressions in the baseline. Pair 19 is in it, so the second
+reading of Q2 loses it too: **the 14 pairs without 2, 3, 4, 16 and 19 decide when the two disagree.**
+
+The first ten were written on 2026-12-27 between 02:00 and 02:02 UTC with `publish.mjs insert --target remote`. The counts by `status` and
 `ads_eligible` went from 698 / 14 / 66 to 698 / 24 / 66, as in the dry run. The ten rows equal the files, the ten pages answer
 200 with `noindex`, the sitemap still has 84 addresses with none of them, and the 66 pages serve the same head and text as before
 the deploy. The export before the write is `2026-12-26-before-original-quizzes.sql` on the owner's machine, restored and compared.
 The bookmark is `0000c517-00000000-0000514e-068fbb89a4dba69e2978ef2618d21680`. The undo is in the header of `publish.mjs`.
 
-Opened on 2026-12-27 at 02:40 UTC with `publish.mjs open --target remote`: 698 / 24 / 66 became 698 / 14 / 76, as in the dry run,
+They were opened on 2026-12-27 at 02:40 UTC with `publish.mjs open --target remote`: 698 / 24 / 66 became 698 / 14 / 76, as in the dry run,
 and only the ten rows changed. The ten pages have no `noindex`, and the 66 serve the same head and text. The export before it is
 `2026-12-26-before-open-originals.sql`, restored and compared, and the bookmark is
 `0000c521-00000000-0000514e-c89b72a70ae4dae40061fb06ffd3d111`.

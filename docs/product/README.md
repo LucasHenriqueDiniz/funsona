@@ -65,9 +65,12 @@ FunSona is the fastest and most SEO-friendly quiz platform on the internet. Crea
 - Reports of quizzes and comments, and a moderation queue
 - A page where the owner of a work, a brand or a picture asks for a quiz to be taken down (`/rights`), with no account. The
   request comes first in the same queue, only an admin reads it, and nobody gets an e-mail
-- Whoever publishes a quiz says whether it is about a work or a brand that is not theirs. One that is never carries ads, and
-  stays out of Google and of the lists until AdSense accepts the site (`ADSENSE_ACCEPTED`). A user's quiz with no answer, from
-  before the question, counts as one
+- Whoever publishes a quiz says whether it is about a work or a brand that is not theirs. One that is never carries ads. Once
+  approved it is in the lists and in Google, until the owner asks AdSense for ads again (`LISTS_OTHERS_WORK`). A user's quiz with
+  no answer, from before the question, counts as one
+- A quiz of the platform with a brand's own pictures says whose they are and under which licence, on its page and where it is
+  played
+- A trivia of the platform shows the right answers after the result. A user's does not: who shares a test may want to use it again
 
 ### Monetization
 - AdSense ready (slots defined, GDPR/LGPD Consent Mode)

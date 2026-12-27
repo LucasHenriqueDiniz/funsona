@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import GuessPlay from "@/components/quiz/play/GuessPlay";
 import PollPlay from "@/components/quiz/play/PollPlay";
 import TierPlay from "@/components/quiz/play/TierPlay";
+import PictureCredits from "@/components/quiz/PictureCredits.astro";
 import QuizPlay from "@/components/quiz/QuizPlay";
 import { apiFetch } from "@/lib/api";
 import { getProfile } from "@/lib/api-server";
@@ -48,4 +49,5 @@ const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
     : quiz.type === "GUESS" ? <GuessPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : quiz.type === "TIER" ? <TierPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : <QuizPlay quiz={quiz} currentUserId={currentUserId} client:load />}
+  <PictureCredits credits={quiz.settings?.credits} />
 </Layout>

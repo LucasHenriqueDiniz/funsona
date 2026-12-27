@@ -1,0 +1,93 @@
+// The pictures of the original quizzes, from a folder of PNG files to the copies that the site asks for:
+//
+//   <slug>.png         the cover, 1280 x 960, or wider with the same height. A phone shows the 35% in the middle, and the title
+//                      covers what is under a third of the height: the subject goes in the middle and at the top
+//   <slug>.share.png   the shared link, 1200 x 630, with the subject in the middle
+//   <slug>.<id>.png    what belongs to a result (its key), a question or an item of a tier list (its id). A result is a square of
+//                      640 or more that the page cuts round, a question is 1024 x 576 and an item is a square of 240
+//
+// It writes the webp copies in the folder, the name of each in quizzes/<slug>.json and the colour of the cover in
+// cover-hues.json: the strongest of the picture, or the `hue` of covers.json. With --upload it adds the files to R2. A name comes
+// from what is in the file, so another picture has another name and nothing on R2 is replaced. Where a cover is from, and its
+// licence, is in covers.json. What needs a credit on the page is in the `credits` of the quiz.
+//
+// Needs cwebp and ImageMagick (brew install webp imagemagick).
+//   node scripts/originals/pictures.mjs <folder> [--upload]
+
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
+import { ROOT } from "../adsense-core/rewrite/lib.mjs";
+import { hueOf } from "../media/hue.mjs";
+
+const run = promisify(execFile);
+const [given, ...flags] = process.argv.slice(2);
+if (!given) throw new Error("Say where the pictures are: pictures.mjs <folder> [--upload]");
+const folder = resolve(given);
+const HUES = join(ROOT, "apps/web/src/lib/cover-hues.json");
+/** The end of the name, the height and the quality of each copy. The page asks for the ends of apps/web/src/lib/picture.ts. */
+const COPIES = {
+  cover: [["", 960, 70], [".w1280", 960, 68], [".w640", 480, 70]],
+  share: [[".share", 630, 72]],
+  outcomes: [["", 640, 78], [".m640", 640, 78], [".m240", 240, 74]],
+  questions: [["", 576, 72]],
+  items: [["", 240, 80]],
+};
+
+const sources = JSON.parse(await readFile(join(ROOT, "scripts/originals/covers.json"), "utf8"));
+const hues = JSON.parse(await readFile(HUES, "utf8"));
+const files = [];
+
+async function copies(kind, name, from) {
+  await Promise.all(COPIES[kind].map(async ([suffix, height, quality]) => {
+    const file = `${name}${suffix}.webp`;
+    await run("cwebp", ["-quiet", "-q", String(quality), "-resize", "0", String(height), from, "-o", join(folder, file)]);
+    files.push({ key: `editorial/originals/${file}`, file: join(folder, file) });
+  }));
+}
+const idOf = async (...paths) => {
+  const hash = createHash("sha256");
+  for (const path of paths) hash.update(await readFile(path));
+  return hash.digest("hex").slice(0, 16);
+};
+
+const names = await readdir(folder);
+for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-z0-9-]+\.)?png$/)?.[1]).filter(Boolean))) {
+  const path = join(ROOT, "scripts/originals/quizzes", `${slug}.json`);
+  const quiz = JSON.parse(await readFile(path, "utf8"));
+
+  if (names.includes(`${slug}.png`)) {
+    if (!sources[slug]) throw new Error(`${slug} has no line in covers.json: a cover needs its source and licence`);
+    const [picture, shared] = [join(folder, `${slug}.png`), join(folder, `${slug}.share.png`)];
+    const id = await idOf(picture, shared);
+    await copies("cover", `cover-${id}`, picture);
+    await copies("share", `cover-${id}`, shared);
+    hues[id] = sources[slug].hue ?? (await hueOf(picture));
+    quiz.cover = `cover-${id}.webp`;
+  }
+
+  const own = names.map((name) => name.match(new RegExp(`^${slug}\\.([a-z0-9-]+)\\.png$`))?.[1]).filter((id) => id && id !== "share");
+  for (const id of own) {
+    const kind = ["outcomes", "questions", "items"].find((part) => quiz[part]?.some((entry) => (entry.key ?? entry.id) === id));
+    if (!kind) throw new Error(`${slug} has no result, question or item named ${id}`);
+    const picture = join(folder, `${slug}.${id}.png`);
+    const name = `${kind.slice(0, -1)}-${await idOf(picture)}`;
+    await copies(kind, name, picture);
+    quiz[kind].find((entry) => (entry.key ?? entry.id) === id).image = `${name}.webp`;
+  }
+  await writeFile(path, `${JSON.stringify(quiz, null, 2)}\n`);
+  console.log(`${slug}: ${quiz.cover ?? "no cover"}, and ${own.length} pictures inside`);
+}
+await writeFile(HUES, `${JSON.stringify(Object.fromEntries(Object.entries(hues).sort()), null, 2)}\n`);
+
+if (flags.includes("--upload")) {
+  // One wrangler for the whole list, as in scripts/media/make-variants.mjs.
+  const list = join(folder, "upload.json");
+  await writeFile(list, JSON.stringify(files));
+  await run("pnpm", ["dlx", "wrangler@4", "r2", "bulk", "put", "funsona-quiz-images", "--filename", list, "--remote", "--concurrency", "6",
+    "--content-type", "image/webp", "--cache-control", "public, max-age=31536000, immutable"], { cwd: tmpdir(), maxBuffer: 1e8 });
+  console.log(`${files.length} files on R2`);
+}

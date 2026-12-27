@@ -8,6 +8,7 @@ import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
 import { bareStage, Place } from "./play/Place";
+import RightAnswers from "./play/RightAnswers";
 import { outcomePictures, type Answers, type Option, type QuizPayload } from "./play/quiz-content";
 import { useQuizPlay } from "./play/use-quiz-play";
 import { useReveal } from "./play/use-reveal";
@@ -74,7 +75,9 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
           onRestart={play.restart}
           onLeave={onLeave}
           daily={daily}
-        />
+        >
+          {result.type === "score" && quiz.settings?.show_correct_answers && <RightAnswers questions={questions} answers={play.answers} />}
+        </QuizResultScreen>
       </div>
     );
   }
