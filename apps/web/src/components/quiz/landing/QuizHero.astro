@@ -35,7 +35,7 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
   <div class="hero-shade"></div>
 
   <div class="hero-words relative px-4 sm:px-6 lg:px-10">
-    <h1 class="title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]">{quiz.title}</h1>
+    <h1 class:list={["title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]", drawn && "title-loud"]}>{quiz.title}</h1>
     {quiz.description && (
       <p class="mt-4 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl lg:leading-snug">{quiz.description}</p>
     )}
@@ -70,12 +70,6 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
   }
   .hero[data-drawn] .hero-shade {
     background: linear-gradient(to top, var(--ground) 6%, oklch(0.155 0.035 var(--hue) / 0.8) 30%, transparent 62%);
-  }
-  .hero[data-drawn] h1 {
-    filter: drop-shadow(0 0.05em 0 oklch(0.13 0.05 300 / 0.55));
-    line-height: 0.94;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 0.13em #1b1030;
   }
   /* On a phone the picture and the title are loud enough: Play comes right after them, and what the quiz is about later. */
   @media (max-width: 63.99rem) {

@@ -134,6 +134,8 @@ name them:
 | 2026-12-27 | a `Permissions-Policy` response header turns off camera, microphone and location (#47). Nothing in the HTML changes |
 | 2026-12-27 | quizzes about brands enter the lists, seven of them new (below). The 66 pages are the same with and without them: 0 of 66 differ, related quizzes included |
 | 2026-12-27 | the note about brands, at the end of the page and in the footer, has new words, and the footer gains a link to `/rights`, which stays `noindex`. The same on every page |
+| 2026-12-27 | 32 more quizzes in the lists, and then 23 (below). A cover drawn in the sticker look has its own card in the lists and its own first screen; the covers of the 66 are photos and keep theirs. The 66 pages are the same after each write: 66 of 66 with the same head and text |
+| 2026-12-27 | the home opens with the quizzes of the season and the newest drawn covers, and not with the five most liked. The 66 pages do not change, but four of them lose their link from the home: `qual-personagem-overwatch-e-voce`, `qual-classe-de-rpg-combina-melhor-com-voce-descubra-sua-classe-ideal` and `qual-jogo-de-pc-voce-deve-jogar-a-seguir` (control), and `que-tipo-de-queijo-malcheiroso-voce-e-descubra-agora` (treatment). The six of "Em alta" keep theirs |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -184,9 +186,40 @@ no broken picture, and the 66 serve the same head and text as before the deploy.
 `2026-12-27-before-brand-quizzes.sql` and `2026-12-27-before-open-brand-quizzes.sql`, both restored and compared. The bookmarks are
 `0000c560-00000000-0000514e-e583a67275dd46ff2fd0af2f9baecf94` and `0000c560-0000002a-0000514e-80709b2a29fb8c91abf5a13a8e18ceef`.
 
-They brought back two category pages that had no quiz and answered 404, `/explore/trivia` and `/explore/music`, with one quiz each
+The seven brought back two category pages that had no quiz and answered 404, `/explore/trivia` and `/explore/music`, with one quiz each
 under a long text of ours. A category is offered to Google from three quizzes on: with fewer, visitors can open the page, and it is
 `noindex` and out of the sitemap (101 addresses).
+
+**55 more on the same day, to pull clicks**, by the owner's word ("pode fazer quiz a rodo que puxe clicks"): he is close to giving up on
+AdSense and wants readers first. All have Portuguese tags, so none enters the related quizzes of a page of the core. They have one
+look, the one he chose: an animal cut out with a white edge, rays, huge words, a picture in every question. The `new-quizzes` skill
+has the look and the steps. Themes that meet the core again:
+
+| pair | page of the core | group | new page on the theme |
+|---|---|---|---|
+| 5 | `ainda-amo-meu-ex-teste-para-descobrir-seus-sentimentos` | treatment | `que-tipo-de-ex-voce-e` |
+| 6 | `qual-vingador-voce-e-descubra-seu-vingador-marvel` | treatment | `qual-personagem-da-marvel-voce-e` |
+| 17 | `qual-pokemon-voce-deve-jogar-como` | treatment | `qual-pokemon-voce-e` |
+| 25 | `qual-personagem-disney-e-sua-alma-gemea` | control | `qual-princesa-da-disney-voce-e` |
+| 30 | `teste-de-personalidade-divertido-e-revelador-3` | control | `teste-de-personalidade`, `verdade-ou-desafio`, `que-tipo-de-pessoa-voce-e` |
+
+Pairs 25 and 30 were already out of the read. Pairs 5, 6 and 17 leave the second reading of Q2, so **the 11 pairs without 2, 3, 4, 5, 6,
+16, 17 and 19 decide when the two disagree.** A verdict asks for eight pairs that are not ties, so with 11 an inconclusive read is now
+the most likely one.
+
+The writes of that day, all with `publish.mjs`, each with an export restored and compared with production and a dry run that gave the
+same counts:
+
+| UTC | what | `ARCHIVED` / closed / open | export, on the owner's machine | bookmark |
+|---|---|---|---|---|
+| 12:22 | `qual-e-o-seu-pai-divino` gets the film's official GIFs | 698 / 14 / 83, no change | `2026-12-27-before-percy-gifs.sql` | `0000c5bb-00000000-0000514e-fe405e7c2c4f705562085a99c6ef8157` |
+| 14:38–14:42 | 32 quizzes in, and then open | 698 / 14 / 83 → 698 / 46 / 83 → 698 / 14 / 115 | `2026-12-27-before-32-quizzes.sql` | `0000c5dc-00000000-0000514e-7daba2280d95eeb4bae67e6b37575c21` |
+| 15:41–15:46 | the 17 older quizzes of `scripts/originals/` get the new look (the words stay, and the credits say where the pictures are from now), and 23 quizzes go in and open | 698 / 14 / 115 → 698 / 37 / 115 → 698 / 14 / 138 | `2026-12-27-before-second-wave.sql` | `0000c5eb-00000000-0000514e-1f5abd273a90a8ec98628144ae93d2eb` |
+| 16:01 | three quizzes get the tag `Ano Novo`, which the home looks for | 698 / 14 / 138, no change | `2026-12-27-before-new-year-tag.sql` | `0000c5f2-00000000-0000514e-8ab0b14c9dad1f56530f5ac951d727b4` |
+
+After them every row equals its file, the pages answer 200 with no `noindex` and no broken picture, the pages about brands have no ads
+script, the sitemap has the 138 quizzes of the database, and Bing was told of the new addresses. To undo a look, write the row back
+from the export.
 
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.

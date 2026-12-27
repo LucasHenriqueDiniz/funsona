@@ -97,6 +97,8 @@ node scripts/originals/stickers/draw.mjs --sheet <folder> <sheet.jpg> [.q]
 node scripts/originals/pictures.mjs <folder> --upload              # copies, names in the JSON, R2
 ```
 
+A quiz about a date gets the tag of its season as the last one (`apps/web/src/lib/season.ts`): the home opens with it in those weeks.
+
 Then commit, open the PR and merge it when the checks are green: the colours of the covers go out with the site. After the deploy
 follow the `d1-write` skill with `publish.mjs insert --target remote <slugs>` and `publish.mjs open --target remote <slugs>`, the most
 clickable last, because the home shows the newest first. Record the write in `docs/pitches/recovery-after-10-03.md`.
