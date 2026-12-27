@@ -4,7 +4,7 @@ import AdSlot from "@/components/ads/AdSlot";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { DAILY_PATH } from "@/lib/daily";
-import { isGif, stillGif } from "@/lib/picture";
+import { isGif, isSticker, stillGif } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
@@ -17,10 +17,13 @@ import QuizResultScreen from "./QuizResultScreen";
 
 const LETTERS = "ABCDEFGH";
 
+/** The answer is the picture, and not words with a sticker beside them. */
+const isPictured = ({ imageUrl }: Option) => Boolean(imageUrl) && !isSticker(imageUrl);
+
 function Choice({ option, asked, index, picked, fresh, onPick }: { option: Option; asked: string; index: number; picked: boolean; fresh: boolean; onPick: () => void }) {
   return (
-    <button type="button" data-option onClick={onPick} aria-pressed={picked} className={`choice ${option.imageUrl ? "choice-picture" : ""}`} style={{ "--i": index } as CSSProperties}>
-      {option.imageUrl && <img src={option.imageUrl} alt="" />}
+    <button type="button" data-option onClick={onPick} aria-pressed={picked} className={`choice ${isPictured(option) ? "choice-picture" : ""}`} style={{ "--i": index } as CSSProperties}>
+      {option.imageUrl && <img key={option.imageUrl} src={option.imageUrl} alt="" className={isPictured(option) ? undefined : "choice-sticker"} />}
       <span className="choice-letter" aria-hidden="true">{LETTERS[index] ?? index + 1}</span>
       <span key={asked} className="choice-label">{option.label}</span>
       {picked && fresh && <span className="sparks" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--s": i } as CSSProperties} />)}</span>}
@@ -62,7 +65,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
   const play = useQuizPlay(quiz, Boolean(onLeave || sent));
   const { questions, question, current, isLast, picked, leaving, given, result, revealing } = play;
   const pictures = useMemo(() => outcomePictures(quiz), [quiz]);
-  const pictured = questions.some(({ options }) => options.some(({ imageUrl }) => imageUrl));
+  const pictured = questions.some(({ options }) => options.some(isPictured));
   const stage = useRef<HTMLDivElement>(null);
   const quizUrl = sent?.exit ?? (daily ? DAILY_PATH : `/quiz/${quiz.slug}`);
   const winner = result?.type === "outcome" ? pictures.indexOf(result.imageUrl ?? "") : -1;
@@ -107,7 +110,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
     );
   }
 
-  const withPictures = question.options.some((option) => option.imageUrl);
+  const withPictures = question.options.some(isPictured);
   // Every place on the screen has the size of the longest text that goes in it, so from one question to the next only
   // the words change. Pictures have a size of their own.
   const places = pictured ? null : Array.from({ length: Math.max(...questions.map(({ options }) => options.length)) }, (_, i) => i);
@@ -163,7 +166,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
                 ? places.map((i) => (
                     <div key={i} className="same-place">
                       {question.options[i] && choice(question.options[i], i)}
-                      {questions.map(({ id, options }) => options[i] && <span key={id} className="choice reserve" aria-hidden="true"><span className="choice-letter">A</span><span className="choice-label">{options[i].label}</span></span>)}
+                      {questions.map(({ id, options }) => options[i] && <span key={id} className="choice reserve" aria-hidden="true">{options[i].imageUrl && <span className="choice-sticker" />}<span className="choice-letter">A</span><span className="choice-label">{options[i].label}</span></span>)}
                     </div>
                   ))
                 : question.options.map(choice)}

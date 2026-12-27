@@ -371,12 +371,26 @@ h6 {
   overflow: hidden;
   background: var(--box);
 }
-.scene > img {
+:is(.scene, .scene > picture) > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* A drawn cover is an animal with a loud background, and both have to show: a phone takes the upper part of the screen for it, and
+   the words go under. */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene[data-drawn] > picture > img {
+    top: 3.25rem;
+    height: min(64%, 40rem);
+    mask-image: linear-gradient(#000 72%, transparent);
+  }
+}
+@media (min-aspect-ratio: 1 / 1) {
+  .scene[data-drawn] > picture > img {
+    object-position: 50% 15%;
+  }
 }
 .scene-dust {
   position: absolute;
@@ -392,7 +406,7 @@ h6 {
   background-size: 40rem 40rem;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scene-drift > img {
+  :is(.scene-drift, .scene-drift > picture) > img {
     animation: scene-drift 26s ease-in-out infinite alternate;
   }
   .scene-dust {
@@ -1083,6 +1097,51 @@ button.slot-letter:hover,
   font-size: 0.9rem;
   font-weight: 800;
 }
+/* A cover drawn as a sticker has the title on it, and one card for each shape of place. */
+.poster[data-drawn] .poster-link {
+  container-type: size;
+}
+.poster[data-drawn] .poster-link::before {
+  display: none;
+}
+.poster[data-drawn] :is(.poster-title, .poster-category, .poster-facts, .poster-about) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (min-aspect-ratio: 1 / 1) {
+  .card-tall {
+    display: none;
+  }
+}
+@container (max-aspect-ratio: 999 / 1000) {
+  .card-wide {
+    display: none;
+  }
+}
+/* The scene of somebody else's work, as a photo stuck on the card: at the right of the words, or over them. */
+.poster-link > .card-scene {
+  inset: 15% 3.5% auto auto;
+  z-index: -1;
+  width: 41%;
+  height: 58%;
+  border: 1.6cqw solid #fff;
+  border-radius: 3.4cqw;
+  box-shadow: 0 1.4cqw 0 oklch(0.13 0.05 300 / 0.35);
+  rotate: 3deg;
+}
+@container (max-aspect-ratio: 999 / 1000) {
+  .poster-link > .card-scene {
+    inset: 5.5% 8% auto;
+    width: 84%;
+    height: 45%;
+    border-width: 2.4cqw;
+    border-radius: 5cqw;
+    rotate: -2.5deg;
+  }
+}
 @media (hover: hover) {
   .poster:hover .poster-link > img {
     transform: scale(1.07);
@@ -1627,6 +1686,18 @@ img[src*="giphy.com"] {
   font-size: 1.75rem;
   font-weight: 900;
   line-height: 1;
+}
+/* A phone has no keys to press, so the sticker takes the place of the letter there. */
+.choice-sticker {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin: -0.35rem -0.2rem -0.35rem -0.35rem;
+}
+@media (hover: none) {
+  .choice-sticker + .choice-letter {
+    display: none;
+  }
 }
 .choice[aria-pressed="true"] {
   background: var(--tint);

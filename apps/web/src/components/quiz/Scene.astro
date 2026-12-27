@@ -1,5 +1,5 @@
 ---
-import { coverPicture } from "@/lib/picture";
+import { cardPicture, coverPicture, hasCards } from "@/lib/picture";
 
 // The place a quiz happens in: its cover, full bleed. What goes over it brings its own shade.
 interface Props {
@@ -10,19 +10,21 @@ interface Props {
 }
 
 const { cover, drift = true, dust = true, eager = false } = Astro.props;
+const drawn = cover && hasCards(cover) ? cover : null;
+const picture = cover && {
+  src: coverPicture(cover, 1280),
+  srcset: `${coverPicture(cover, 640)} 640w, ${coverPicture(cover, 1280)} 1280w`,
+  sizes: drawn ? "90vh" : "(max-aspect-ratio: 3/4) 135vh, 100vw",
+  alt: "",
+  loading: eager ? "eager" as const : "lazy" as const,
+  fetchpriority: eager ? "high" as const : undefined,
+  decoding: "async" as const,
+};
 ---
 
-<div class:list={["scene", drift && "scene-drift"]} aria-hidden="true">
-  {cover && (
-    <img
-      src={coverPicture(cover, 1280)}
-      srcset={`${coverPicture(cover, 640)} 640w, ${coverPicture(cover, 1280)} 1280w`}
-      sizes="(max-aspect-ratio: 3/4) 135vh, 100vw"
-      alt=""
-      loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : undefined}
-      decoding="async"
-    />
-  )}
+<div class:list={["scene", drift && "scene-drift"]} data-drawn={drawn ? "" : undefined} aria-hidden="true">
+  {picture && (drawn
+    ? <picture><source media="(min-aspect-ratio: 1/1)" srcset={cardPicture(drawn, "desk")} /><img {...picture} /></picture>
+    : <img {...picture} />)}
   {dust && <div class="scene-dust"></div>}
 </div>
