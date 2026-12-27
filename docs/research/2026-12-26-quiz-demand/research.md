@@ -12,6 +12,9 @@ decided:
 >
 > **They are a stock of themes, not a publishing queue.** New addresses are out of scope until the recovery experiment
 > is read, never before 2027-02-06, and one of its outcomes is to stop working on the site.
+>
+> **2026-12-27:** the owner chose not to wait. Ten joke quizzes are open, and none came from this list
+> ([pitch](../../pitches/recovery-after-10-03.md)).
 
 ## What was blocking
 

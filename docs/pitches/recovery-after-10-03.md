@@ -130,17 +130,34 @@ name them:
 | 2026-12-22 | `og:image` and the JSON-LD `image` point at the quiz's cover instead of a generated SVG that no network draws (#59). Head only: no visible text, title or layout |
 | 2026-12-23 | the Google Fonts stylesheet comes from a link in the head instead of an `@import` in the CSS (#87). Loads sooner; same fonts, no text or layout change |
 | 2026-12-24 | the whole visual of the site (#91): layout, colours, type, header and footer of every page. Title, description, headings, JSON-LD and quiz text are the same on the 66. The header gains a link to `/leaderboard`, which stays `noindex`, and the interface gains a few words (like, report, the comment box) |
+| 2026-12-27 | ten more quizzes in the lists and in the related quizzes, in both groups (below). The page's own head and text are the same |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
-Four of them redo a theme of the core with another idea, at another address. Those four stay closed until the read. When the
-owner opens one of the other six, it enters the related quizzes of pages that share a tag, in both groups: log it in the table.
+Four of them redo a theme of the core with another idea, at another address.
+
+**All ten were opened the same night**, by the owner's word and without waiting for the read: they are in the lists, in the sitemap
+(94 addresses) and open to Google, and they enter the related quizzes of pages that share a tag, in both groups. Four pairs now
+have a rival on the same theme, two on each side, so **the read gives Q2 twice: over the 19 pairs, and over the 15 without pairs
+2, 3, 4 and 16**. If the two disagree, the 15 decide.
+
+| pair | page of the core | group | new page on the theme |
+|---|---|---|---|
+| 2 | `quem-voce-teria-sido-na-idade-media-quiz-interativo` | control | `o-que-voce-seria-na-idade-media` |
+| 3 | `voce-e-um-lobisomem-ou-um-vampiro-descubra-com-este-questionario` | treatment | `lobisomem-ou-vampiro-versao-brasileira` |
+| 4 | `quem-sao-voces-entre-os-quatro-cavaleiros-do-apocalipse` | treatment | `quatro-cavaleiros-do-apocalipse-do-role` |
+| 16 | `qual-pecado-mortal-voce-e-descubra-seu-lado-sombrio` | control | `qual-pecado-capital-voce-cometeu-essa-semana` |
 
 Written on 2026-12-27 between 02:00 and 02:02 UTC with `publish.mjs insert --target remote`. The counts by `status` and
 `ads_eligible` went from 698 / 14 / 66 to 698 / 24 / 66, as in the dry run. The ten rows equal the files, the ten pages answer
 200 with `noindex`, the sitemap still has 84 addresses with none of them, and the 66 pages serve the same head and text as before
 the deploy. The export before the write is `2026-12-26-before-original-quizzes.sql` on the owner's machine, restored and compared.
 The bookmark is `0000c517-00000000-0000514e-068fbb89a4dba69e2978ef2618d21680`. The undo is in the header of `publish.mjs`.
+
+Opened on 2026-12-27 at 02:40 UTC with `publish.mjs open --target remote`: 698 / 24 / 66 became 698 / 14 / 76, as in the dry run,
+and only the ten rows changed. The ten pages have no `noindex`, and the 66 serve the same head and text. The export before it is
+`2026-12-26-before-open-originals.sql`, restored and compared, and the bookmark is
+`0000c521-00000000-0000514e-c89b72a70ae4dae40061fb06ffd3d111`.
 
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
