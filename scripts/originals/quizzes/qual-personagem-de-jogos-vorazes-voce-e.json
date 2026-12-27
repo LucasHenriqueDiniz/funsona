@@ -1,0 +1,693 @@
+{
+  "slug": "qual-personagem-de-jogos-vorazes-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Jogos Vorazes você é? Katniss ou Effie?",
+  "description": "Katniss, Peeta, Effie, Haymitch, Maysilee ou o Presidente Snow. Dez perguntas pra saber quem você seria em Panem. Vale pra quem viu o filme novo.",
+  "tags": [
+    "Filmes",
+    "Livros",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "“Amanhecer na Colheita” botou todo mundo pra chorar pelo Haymitch de novo, e agora metade do cinema quer ser do Distrito 12. A gente avisa que o Distrito 12 não tem aquecedor.\n\nO teste não pergunta se você ia ganhar os Jogos, porque quase ninguém ia. Pergunta quem você é antes, durante e principalmente depois, quando chega a hora de dar entrevista sorrindo. Tem spoiler dos livros.",
+    "what_youll_learn": "Quem você é entre seis: Katniss, Peeta, Effie, Haymitch, Maysilee ou Snow. Se der Snow, os outros moradores da casa têm o direito de saber.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro. Ninguém tira Snow sem querer. Precisa responder umas quatro vezes com a mesma frieza."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Faltou comida em casa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏹",
+          "label": "Fui no mato e voltei com o jantar",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤲",
+          "label": "Dividi o meu e falei que já tinha comido",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍴",
+          "label": "Faltou o quê? Meu Deus, e os talheres?",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍾",
+          "label": "Troquei uma garrafa por um pão",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "Não na minha casa",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        }
+      ],
+      "image": "question-ad6a6999c15f7660.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Falaram o seu nome no microfone",
+      "gif": "N6QBgJfTRlNWE",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "Subi com a cara fechada",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💅",
+          "label": "Arrumei a postura e sorri",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✂️",
+          "label": "Fiz um comentário que cortaram na edição",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Acenei. Eu que organizei",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧",
+          "label": "Procurei a minha família na multidão",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Uma pessoa que você não suporta precisa de ajuda",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😒",
+          "label": "Ajudo, reclamando",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "Ajudo. Nem penso",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📒",
+          "label": "Ajudo e ela passa a me dever",
+          "outcomeWeights": {
+            "snow": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Primeiro ela pede direito",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪢",
+          "label": "Fico olhando de longe e jogo uma corda na última hora",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-b7a7c9e6b5a59aeb.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Hora de escolher a roupa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎒",
+          "label": "A que tiver bolso",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💐",
+          "label": "A que ela gostou da outra vez",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👠",
+          "label": "São sete provas e uma peruca",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥱",
+          "label": "A mesma de ontem",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌹",
+          "label": "Branca, impecável, com uma flor",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗡️",
+          "label": "A que faça as outras se sentirem mal",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "snow": 1
+          }
+        }
+      ],
+      "image": "question-4980e9dca34b1da9.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Como você convence as pessoas?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Não convenço, eu faço e elas vêm atrás",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Conto uma história e todo mundo chora",
+          "outcomeWeights": {
+            "peeta": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "Com um olhar e um silêncio de oito segundos",
+          "outcomeWeights": {
+            "snow": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "Com educação, um lanche e um cronograma",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "Falo a verdade do pior jeito possível",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-937bea971c77974b.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Você descobriu que a regra é injusta",
+      "gif": "xT0BKMXfdN05gTC1XO",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "Quebrei na frente de todo mundo",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔎",
+          "label": "Achei uma brecha e usei contra quem escreveu",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✒️",
+          "label": "Eu escrevi a regra",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😳",
+          "label": "Fiquei constrangida, depois fiquei com raiva",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕊️",
+          "label": "Não deixo ela mudar quem eu sou",
+          "outcomeWeights": {
+            "peeta": 2,
+            "maysilee": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "O que você faz com um presente feio?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧣",
+          "label": "Uso no dia seguinte, com carinho",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😒",
+          "label": "“Que coragem”, e olho pra pessoa",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏹",
+          "label": "Troco por flecha",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗓️",
+          "label": "Esqueci em cima da mesa em 2019",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗃️",
+          "label": "Guardo. Nunca se sabe",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-dbd06f9a8456f2d6.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Não consegue dormir. Por quê?",
+      "gif": "d4bn7bQpySATvQbe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😢",
+          "label": "Sonho com quem eu não consegui ajudar",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎨",
+          "label": "Fico pintando o que eu vi no sonho",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "Tô repassando a agenda de amanhã",
+          "outcomeWeights": {
+            "effie": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔪",
+          "label": "Durmo de dia, com uma faca na mão",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👂",
+          "label": "Alguém falou uma coisa de mim e eu quero saber quem",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "snow": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual frase falam de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "“Parece brava, mas não é”",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍞",
+          "label": "“É bom demais pra esse lugar”",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏰",
+          "label": "“Se você chegar atrasado, ela morre”",
+          "outcomeWeights": {
+            "effie": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥃",
+          "label": "“Ele tava certo, mas podia ter falado de outro jeito”",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "Falam baixo",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-b1bde9df84339051.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Acabou. Você tá numa casa no campo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👪",
+          "label": "Com as mesmas pessoas de sempre, em silêncio",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌼",
+          "label": "Plantei umas flores na frente",
+          "outcomeWeights": {
+            "peeta": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦆",
+          "label": "Criando ganso. Mal",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Redecorei em dois dias",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌹",
+          "label": "Sozinho. Eu e as rosas",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📌",
+          "label": "Uso o meu broche até pra ir na padaria",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "katniss": 1
+          }
+        }
+      ],
+      "image": "question-ab3735f24d27f31a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "katniss",
+      "title": "Você é a Katniss",
+      "description": "Não queria ser símbolo de nada. Queria que a sua irmã jantasse.\n\nVocê resolve primeiro e sente depois, às vezes anos depois. É péssima em festa, em discurso e em perceber que alguém gosta de você. Mas na hora que apertam quem você ama, o arco já tá na mão e ninguém viu de onde saiu.\n\nVocê não precisa se oferecer toda vez. Deixa outra pessoa levantar a mão, só pra ver como é.",
+      "gif": "3oEduSukjhWJYJSPm0"
+    },
+    {
+      "key": "peeta",
+      "title": "Você é o Peeta",
+      "description": "Queimou o pão, levou a bronca e jogou pra ela mesmo assim.\n\nO Peeta é forte, sabe falar com plateia e escolheu ser bom num lugar que pagava pra ele não ser. Você tem essa teimosia mansa. As pessoas confundem com ingenuidade, até perceberem que você sabia de tudo e foi gentil assim mesmo.\n\nSó não faz a declaração na televisão antes de avisar a pessoa. Isso rende um vaso quebrado.",
+      "gif": "3o7TKPBoFJ4N1HX1VS"
+    },
+    {
+      "key": "effie",
+      "title": "Você é a Effie",
+      "description": "Isso é mogno!\n\nVocê se importa com o guardanapo porque é o jeito que você achou de se importar com as pessoas. Cronograma, peruca, sapato que machuca, tudo no lugar enquanto o mundo cai. Demorou pra enxergar o que tava errado em volta. Quando enxergou, ficou do lado certo, e continuou pontual.\n\nPode desmontar um pouco. A gente ainda te reconhece sem o cílio.",
+      "gif": "14jzNduVEwJDDq"
+    },
+    {
+      "key": "haymitch",
+      "title": "Você é o Haymitch",
+      "description": "Você faz piada porque a outra opção é contar a história inteira.\n\nAntes de ser o bêbado do Distrito 12, ele era um garoto esperto que amava uma menina e usou a arena contra quem mandava nela. Pagou caro. Você também já foi mais leve do que é hoje, e quem chegou agora acha que você sempre foi assim.\n\nVocê cuida dos outros resmungando. Eles sabem que é cuidado. Bebe uma água entre uma resposta e outra.",
+      "gif": "8ZwOZVuDyLGd5bbHNX"
+    },
+    {
+      "key": "maysilee",
+      "title": "Você é a Maysilee",
+      "description": "A língua mais afiada do distrito, com o melhor acessório.\n\nA Maysilee parecia só a menina rica e metida, e na arena foi a mais corajosa da sala. Aquele broche do tordo era dela antes de ser da Katniss. Você também passa uma primeira impressão ruim e nem corrige, porque diverte. Quem fica até a segunda descobre uma lealdade absurda.\n\nGuarda o broche. Um dia ele vai parar em quem precisa.",
+      "gif": "W8JGlx2iCC0QCV4W6k"
+    },
+    {
+      "key": "snow",
+      "title": "Você é o Presidente Snow",
+      "description": "Snow cai como a neve, sempre por cima de tudo. Você já falou alguma coisa desse tipo sobre a fila do mercado.\n\nVocê observa, anota e devolve no momento em que mais dói, com voz baixa e uma rosa na lapela. Não levanta a voz porque não precisa. Tem uma mágoa de juventude que você transformou em método.\n\nA gente não vai te dar conselho, por medo. Só repara que ninguém ri perto de você já faz um tempo.",
+      "gif": "7oSgK3NtoKVqn83rUU"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Suzanne Collins nem com a Lionsgate. Os GIFs são dos canais oficiais da Lionsgate e de Jogos Vorazes no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs dos filmes",
+        "author": "The Hunger Games, no GIPHY",
+        "source": "https://giphy.com/thehungergames"
+      },
+      {
+        "title": "Outros GIFs dos filmes",
+        "author": "Lionsgate, no GIPHY",
+        "source": "https://giphy.com/lionsgate"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#ff7a00+#ffa21a",
+      "subject": [
+        {
+          "photo": "mockingbird",
+          "at": [
+            660,
+            200
+          ],
+          "wide": 230,
+          "share": [
+            920,
+            190,
+            200
+          ]
+        }
+      ],
+      "pocket": 690,
+      "pocketColour": "flames",
+      "stickers": [
+        [
+          "flame",
+          200,
+          260,
+          230,
+          -8
+        ],
+        [
+          "flame",
+          1100,
+          250,
+          190,
+          8
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUEM É VOCÊ EM",
+            115,
+            130
+          ],
+          [
+            "JOGOS",
+            250,
+            200,
+            "#ffe11a"
+          ],
+          [
+            "VORAZES?",
+            400,
+            200,
+            "#ffe11a"
+          ]
+        ],
+        "pocket": 520,
+        "stickers": [
+          [
+            "flame",
+            1110,
+            130,
+            140,
+            8
+          ]
+        ],
+        "goAt": [
+          300,
+          548
+        ]
+      }
+    },
+    "q1": "orange 🍞 🏠 🌲",
+    "q3": "green 🤝 🙄 🆘",
+    "q4": "pink 👗 ✂️ ✨",
+    "q5": "indigo 🗣️ 👥 ✨",
+    "q7": "yellow 🎁 😬 🎀",
+    "q9": "teal 💬 👥 👂",
+    "q10": "lime 🏡 🌻 🌾",
+    "scene": "3oEduSukjhWJYJSPm0"
+  },
+  "cover": "cover-s048df83e0ca19a72.webp"
+}

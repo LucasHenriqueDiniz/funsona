@@ -1,0 +1,698 @@
+{
+  "slug": "qual-pokemon-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual Pokémon você é? Do Pikachu ao Snorlax que não levanta",
+  "description": "Pikachu, Eevee, Gengar, Snorlax, Psyduck, Umbreon, Ditto ou Vaporeon. Dez perguntas pra saber qual Pokémon você seria na vida real.",
+  "tags": [
+    "Games",
+    "TV",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo tem um amigo Snorlax e um amigo Psyduck, e quase ninguém percebe quando é um deles. A gente botou oito Pokémon e dez perguntas sobre sono, comida, dor de cabeça e o que você faz quando a visita não vai embora.\n\nOs oito são bem diferentes um do outro e bem conhecidos, até por quem só jogou Pokémon GO no ônibus. Se o seu preferido não tá aqui, desculpa. São mais de mil, não coube.",
+    "what_youll_learn": "Qual dos oito é você e o que isso tem a ver com o seu jeito de acordar, de brigar e de sumir da festa sem dar tchau pra ninguém.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um Pokémon e 1 pra outro que faria parecido. Não tem lendário escondido no meio, porque Mewtwo não responde quiz."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O despertador tocou",
+      "gif": "tDSDrDLs4Pj6670Z0T",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Já tava de pé, elétrico",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Que despertador?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "Deitei agora faz pouco",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😐",
+          "label": "Fiquei sentado na cama, olhando a parede",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚿",
+          "label": "Banho, no escuro, sem falar com ninguém",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A visita não vai embora",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤪",
+          "label": "Virei a pessoa mais chata do mundo de propósito",
+          "outcomeWeights": {
+            "gengar": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Dormi no sofá, na frente dela",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍕",
+          "label": "Tô adorando, pede mais uma pizza",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Concordei com tudo durante quatro horas",
+          "outcomeWeights": {
+            "ditto": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥷",
+          "label": "Sumi. Acho que ela ainda tá lá",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        }
+      ],
+      "image": "question-b2664493f4f3a562.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Escolhe um lanche",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍱",
+          "label": "Um de cada",
+          "outcomeWeights": {
+            "eevee": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤤",
+          "label": "Todos",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "Um que faça barulho no cinema",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "O mesmo que você",
+          "outcomeWeights": {
+            "ditto": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "Esqueci que eu tava com fome",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "umbreon": 1
+          }
+        }
+      ],
+      "image": "question-71d37a8638412276.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Te pediram pra fazer uma apresentação amanhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤹",
+          "label": "Fiz três versões e não escolhi",
+          "outcomeWeights": {
+            "eevee": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Hoje à noite sai",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Vou na hora e falo, eu tenho carisma",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Copiei o jeito daquele professor que todo mundo gosta",
+          "outcomeWeights": {
+            "ditto": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌊",
+          "label": "Fiquei tranquilo, o que tiver que ser flui",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "snorlax": 1
+          }
+        }
+      ],
+      "image": "question-15e55a3d634abb53.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O que te tira do sério?",
+      "gif": "JP0iM8KDMt2hNY8CBC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Me acordarem",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Barulho",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "Alguém mexer com um amigo meu",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "Muita pergunta ao mesmo tempo",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👻",
+          "label": "Não rirem do susto",
+          "outcomeWeights": {
+            "gengar": 2,
+            "ditto": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Festa à fantasia",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "Fui de fantasma, que é o clássico",
+          "outcomeWeights": {
+            "gengar": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "Troquei de fantasia no meio",
+          "outcomeWeights": {
+            "eevee": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Fui igual a um amigo, e ninguém sabia quem era quem",
+          "outcomeWeights": {
+            "ditto": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛌",
+          "label": "De pijama. Era o pijama mesmo",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧜‍♀️",
+          "label": "De sereia, dá pra ficar perto da piscina",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "pikachu": 1
+          }
+        }
+      ],
+      "image": "question-fd0e8048a00e9d0f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Escolhe um lugar pra passar a tarde",
+      "gif": "pUh8KWBxCjMeMI3S3y",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💧",
+          "label": "Rio, cachoeira, banheira, eu aceito poça",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "Um parque cheio de gente",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏚️",
+          "label": "Uma casa abandonada",
+          "outcomeWeights": {
+            "gengar": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌴",
+          "label": "Embaixo da árvore, na sombra, depois do almoço",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧭",
+          "label": "Um lugar que eu nunca fui",
+          "outcomeWeights": {
+            "eevee": 2,
+            "pikachu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você foi elogiado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Fiquei vermelho e soltei faísca",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "“Quem, eu?” Olhei pra trás",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪞",
+          "label": "Elogiei de volta com as mesmas palavras",
+          "outcomeWeights": {
+            "ditto": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Agradeci e fiquei pensando nisso três dias, de noite",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😝",
+          "label": "Fiz uma careta",
+          "outcomeWeights": {
+            "gengar": 2,
+            "snorlax": 1
+          }
+        }
+      ],
+      "image": "question-0db567cfe88d7b52.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual é o seu tipo de amigo?",
+      "gif": "tDJfaLVF0gHV90lxZj",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "O que topa tudo",
+          "outcomeWeights": {
+            "eevee": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌑",
+          "label": "O que aparece à noite quando dá ruim",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "O que faz a gente rir e se arrepender",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍱",
+          "label": "O que traz comida",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "O que se dá bem com o grupo todo",
+          "outcomeWeights": {
+            "ditto": 2,
+            "vaporeon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se te jogassem uma pokébola agora",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Eu não entro. Vou no ombro",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❄️",
+          "label": "Entro, tem ar-condicionado?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚪",
+          "label": "Eu viro uma pokébola também",
+          "outcomeWeights": {
+            "ditto": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤕",
+          "label": "Ela bateu na minha testa",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤔",
+          "label": "Depende de quem jogou",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "eevee": 1
+          }
+        }
+      ],
+      "image": "question-303128ac1f32c2a5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pikachu",
+      "title": "Pikachu",
+      "description": "Pequeno, famoso e com um choque pronto.\n\nVocê é fofo até o minuto em que alguém passa do limite, e aí solta um Choque do Trovão numa frase só. Não gosta de ficar guardado: o Pikachu do desenho se recusa a entrar na pokébola, e você se recusa a ficar em casa sexta.\n\nTodo mundo te conhece e pouca gente sabe que você precisa recarregar. Avisa quando a bateria tá baixa, antes de alguém levar o choque sem merecer.",
+      "gif": "xx0JzzsBXzcMK542tx"
+    },
+    {
+      "key": "eevee",
+      "title": "Eevee",
+      "description": "Ainda não decidiu. E tem oito opções.\n\nO Eevee pode virar água, fogo, raio, gelo, planta, fada, noite ou dia, e enquanto não vira ele é só uma graça. Você já quis ser três profissões diferentes este ano. Seus amigos perguntam “e aquele curso?” e você precisa perguntar qual.\n\nNão tem pressa. Tem Eevee que nunca evolui e é o preferido de muita gente.",
+      "gif": "td02jbtsXIxpBv45rJ"
+    },
+    {
+      "key": "gengar",
+      "title": "Gengar",
+      "description": "A risada no escuro é você.\n\nVocê se esconde atrás da porta pra dar susto, manda mensagem “precisamos conversar” e some por uma hora. É tipo fantasma e venenoso, e as duas coisas aparecem no seu senso de humor. Só que quem te conhece sabe que você faz isso com quem você gosta.\n\nDe vez em quando avisa que é brincadeira. Sua mãe ainda não se recuperou da última.",
+      "gif": "GApnU5gAeInj1wR7Xe"
+    },
+    {
+      "key": "snorlax",
+      "title": "Snorlax",
+      "description": "Você tá bloqueando o caminho e não vai sair.\n\nPesa 460 quilos, come 400 quilos de comida por dia e dorme. O Snorlax não tem inimigo porque não tem disposição pra inimizade. A sua paz é parecida: você já ganhou discussão só por ter deitado no meio dela.\n\nPra te acordar precisa de uma flauta, ou de alguém falando “pediram pizza”. Quando você levanta, aí sai de baixo.",
+      "gif": "chRvigyS19uruQ6gYh"
+    },
+    {
+      "key": "psyduck",
+      "title": "Psyduck",
+      "description": "Mão na cabeça, olhar no nada, e a pergunta foi “qual o seu CPF?”.\n\nO Psyduck vive com dor de cabeça e, quando ela aperta, ele faz coisas incríveis e não lembra depois. Você trabalha igual. Passa a semana inteira confuso e na sexta às cinco resolve tudo em quarenta minutos, sem saber explicar pro chefe como foi.\n\nBebe água. Sério. Metade dessa dor de cabeça é isso, a outra metade são as abas abertas.",
+      "gif": "3oz8xTJXSZE2ciPwJi"
+    },
+    {
+      "key": "umbreon",
+      "title": "Umbreon",
+      "description": "Você melhora depois das dez da noite.\n\nDe dia é uma pessoa que responde “aham”. De noite aparecem as ideias, as mensagens compridas e a vontade de arrumar o armário. O Umbreon é o Eevee que evoluiu com muita amizade e na hora certa do escuro, e isso descreve bem as suas amizades: poucas, antigas e de madrugada.\n\nMarca as coisas importantes pra tarde. De manhã você não é você.",
+      "gif": "YDvXxGxYWWnLHfdz8x"
+    },
+    {
+      "key": "ditto",
+      "title": "Ditto",
+      "description": "Cuidado com a risada. É ela que derruba o disfarce do Ditto.\n\nVocê muda de sotaque dependendo de com quem tá falando. Com o pessoal da academia vira atleta, com a sua avó vira santo, e nas duas versões você é bem convincente. Não é falsidade, você gosta mesmo de todo mundo e quer que a conversa dê certo.\n\nSó repara se sobra tempo pra ficar na sua forma normal, que é meio gosmenta e ótima.",
+      "gif": "04VLwShnuVVRHXLavF"
+    },
+    {
+      "key": "vaporeon",
+      "title": "Vaporeon",
+      "description": "Calma por fora, calma por dentro e o cabelo sempre meio úmido.\n\nO Vaporeon se mistura na água e desaparece, e você faz isso em festa: ninguém viu você ir embora, e você já tá em casa de banho tomado. É a pessoa que os outros procuram pra falar baixo sobre um problema.\n\nCuidado pra não virar o aquário de todo mundo. Você também pode ficar bravo, faz onda e tudo.",
+      "gif": "JEe6u0SJE89o9bazKG"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a The Pokémon Company, a Nintendo ou a Game Freak. Os GIFs são do canal oficial de Pokémon no GIPHY, e um é do canal da Netflix. Eles tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Pokémon",
+        "author": "The Pokémon Company, no GIPHY",
+        "source": "https://giphy.com/pokemon"
+      },
+      {
+        "title": "GIF do Psyduck",
+        "author": "Netflix, no GIPHY",
+        "source": "https://giphy.com/netflixlat"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "blue",
+      "subject": [
+        {
+          "photo": "duckling",
+          "at": [
+            600,
+            225
+          ],
+          "wide": 260,
+          "share": [
+            800,
+            230,
+            230
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "bolt",
+          200,
+          240,
+          230,
+          -14
+        ],
+        [
+          "bolt",
+          1110,
+          190,
+          170,
+          16
+        ],
+        [
+          "bolt",
+          280,
+          560,
+          130,
+          10
+        ],
+        [
+          "?",
+          1110,
+          640,
+          250,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUAL",
+            120,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "POKÉMON",
+            275,
+            205,
+            "#ffe11a"
+          ],
+          [
+            "VOCÊ É?",
+            430,
+            175
+          ]
+        ],
+        "stickers": [
+          [
+            "bolt",
+            1120,
+            110,
+            140,
+            16
+          ]
+        ],
+        "goAt": [
+          290,
+          560
+        ]
+      }
+    },
+    "q2": "yellow 🚪 🛋️ 😬",
+    "q3": "orange 🍔 🍟 🍪",
+    "q4": "blue 📊 🎤 😰",
+    "q6": "purple 🎃 👻 🎭",
+    "q8": "pink 🏆 😊 ⭐",
+    "q10": "red ⚾ ✨ ❓",
+    "scene": "tDSDrDLs4Pj6670Z0T"
+  },
+  "cover": "cover-s47877239e5d5df52.webp"
+}

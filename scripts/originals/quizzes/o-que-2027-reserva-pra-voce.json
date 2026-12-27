@@ -1,0 +1,683 @@
+{
+  "slug": "o-que-2027-reserva-pra-voce",
+  "type": "PERSONALITY",
+  "title": "O que 2027 reserva pra você? Teste com oito previsões",
+  "description": "Dinheiro, amor, mudança, viagem ou um cachorro que você não pediu. Dez perguntas e uma previsão pro seu 2027, sem cobrar consulta.",
+  "tags": [
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A gente não vê o futuro. Mas vê muito bem o que a pessoa responde quando perguntam da gaveta de meias dela, e isso conta mais do que mapa de borra de café.\n\nSão dez perguntas sobre o que você anda fazendo no fim de 2026. O ano que vem costuma ser isso aí, só que com mais calor.",
+    "what_youll_learn": "Uma previsão entre oito: dinheiro, amor, casa nova, trabalho novo, viagem, descanso, uma amizade que volta ou um bicho. Vem com o mês em que a coisa deve apertar, que a gente chutou com muita convicção.",
+    "how_scoring_works": "Cada resposta puxa 2 pontos pra uma previsão e 1 pra outra. Deu errado em dezembro? Reclama com a gente em dezembro, o site tá aqui. Isso é brincadeira, então não larga o emprego nem compra passagem por causa do resultado."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como tá a sua gaveta de meias?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌈",
+          "label": "Separada por cor",
+          "outcomeWeights": {
+            "casa": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "Meia sem par, várias",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧺",
+          "label": "Metade tá no chão",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩴",
+          "label": "Não uso meia, moro de chinelo",
+          "outcomeWeights": {
+            "viagem": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-ce53e61b5fc54498.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Que aba tá aberta no seu celular faz mais de um mês?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏢",
+          "label": "Apartamento",
+          "outcomeWeights": {
+            "casa": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✈️",
+          "label": "Passagem barata",
+          "outcomeWeights": {
+            "viagem": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "Vaga de emprego",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👤",
+          "label": "O perfil de uma pessoa",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "Vídeo de filhote",
+          "outcomeWeights": {
+            "bicho": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-a9cc7705261d09b7.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Domingo, seis da tarde. O que você sente?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😰",
+          "label": "O peito aperta. Segunda tá chegando",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Vontade de ligar pra alguém",
+          "outcomeWeights": {
+            "amizade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Sono, eu sempre sinto sono",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "Fome",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Vontade de pegar o carro e não voltar",
+          "outcomeWeights": {
+            "viagem": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-9a58376f266e4f93.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Achou cinquenta reais no bolso do casaco",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍔",
+          "label": "Já gastei, nessa ordem: lanche e outro lanche",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏺",
+          "label": "Botei no pote da viagem",
+          "outcomeWeights": {
+            "viagem": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Paguei uma coisa pra alguém",
+          "outcomeWeights": {
+            "amizade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪴",
+          "label": "Comprei uma planta",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔍",
+          "label": "Olhei em todos os outros bolsos",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-b6e6eff78590b83e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Quem te ligou por último?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👩",
+          "label": "Minha mãe",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏦",
+          "label": "O banco",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Um número que eu não conhecia, e fiquei pensando nisso",
+          "outcomeWeights": {
+            "amor": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "Um amigo, e eu não atendi",
+          "outcomeWeights": {
+            "amizade": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-f85c5df42d5587f6.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Você tem um sábado livre. Livre mesmo.",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "Não levanto",
+          "outcomeWeights": {
+            "descanso": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Arrasto os móveis da sala",
+          "outcomeWeights": {
+            "casa": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧭",
+          "label": "Saio sem saber pra onde",
+          "outcomeWeights": {
+            "viagem": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "Resolvo um negócio que dá um dinheirinho",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "Chamo aquele pessoal que nunca pode",
+          "outcomeWeights": {
+            "amizade": 2,
+            "viagem": 1
+          }
+        }
+      ],
+      "image": "question-3776090b47837499.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um cachorro te seguiu na rua por três quarteirões",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "Ele tá aqui do meu lado",
+          "outcomeWeights": {
+            "bicho": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💧",
+          "label": "Dei água e procurei o dono",
+          "outcomeWeights": {
+            "amizade": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌟",
+          "label": "Achei um sinal",
+          "outcomeWeights": {
+            "amor": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "Conversei com ele sobre o meu trabalho",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "descanso": 1
+          }
+        }
+      ],
+      "image": "question-63c45a5f7ee77edc.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que você mais falou em 2026?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "“Tô cansado”",
+          "outcomeWeights": {
+            "descanso": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "“Vamos marcar”",
+          "outcomeWeights": {
+            "amizade": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "“Quanto é?”",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧳",
+          "label": "“Tô indo embora daqui”",
+          "outcomeWeights": {
+            "casa": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥹",
+          "label": "“Own”",
+          "outcomeWeights": {
+            "bicho": 2,
+            "amor": 1
+          }
+        }
+      ],
+      "image": "question-950df2c917ec7aaf.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Escolhe um lugar pra sentar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌴",
+          "label": "A rede",
+          "outcomeWeights": {
+            "descanso": 2,
+            "viagem": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪟",
+          "label": "A janela do avião",
+          "outcomeWeights": {
+            "viagem": 2,
+            "trabalho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "O canto do sofá que já tem o meu formato",
+          "outcomeWeights": {
+            "casa": 2,
+            "bicho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Do lado de quem tá sozinho na festa",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👑",
+          "label": "A cabeceira",
+          "outcomeWeights": {
+            "dinheiro": 2,
+            "trabalho": 1
+          }
+        }
+      ],
+      "image": "question-cb02bfbdc351cb3f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "A previsão de hoje diz: “alguém pensa em você”. Quem é?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👔",
+          "label": "Meu gerente",
+          "outcomeWeights": {
+            "trabalho": 2,
+            "dinheiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "Uma pessoa que não falo faz uns anos",
+          "outcomeWeights": {
+            "amizade": 2,
+            "casa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "Tomara que seja quem eu tô pensando",
+          "outcomeWeights": {
+            "amor": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈",
+          "label": "O gato da vizinha",
+          "outcomeWeights": {
+            "bicho": 2,
+            "descanso": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏡",
+          "label": "A moça da imobiliária",
+          "outcomeWeights": {
+            "casa": 2,
+            "dinheiro": 1
+          }
+        }
+      ],
+      "image": "question-4e7ac522b7a46f5e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "dinheiro",
+      "title": "2027 traz dinheiro",
+      "description": "Vai entrar. A gente viu entrando. O que não deu pra ver foi ele ficando.\n\nAparece um extra que você não esperava lá por maio, um acerto, uma venda, alguém que devia e lembrou. Você vai ter duas semanas ótimas, vai pagar rodada, vai falar “deixa comigo”.\n\nGuarda metade no dia que cair. Sério, no mesmo dia, porque no outro ela já virou air fryer.",
+      "image": "outcome-01dbd466219ab9c2.webp"
+    },
+    {
+      "key": "amor",
+      "title": "2027 traz um amor",
+      "description": "E ele vem do lugar mais sem graça possível. Fila, condomínio, aniversário de criança.\n\nVocê tá olhando pro lado errado, pro perfil bonito e pra conversa que não anda. Quem vai aparecer é uma pessoa que você já viu e não reparou, com um assunto bobo que dura duas horas.\n\nSe você já tem alguém, a previsão continua valendo, porque tem uma versão da pessoa que você não vê faz tempo. Chama ela pra jantar.",
+      "image": "outcome-8e918e5d821a9c6e.webp"
+    },
+    {
+      "key": "casa",
+      "title": "2027 traz casa nova",
+      "description": "Começa a juntar caixa de papelão.\n\nPode ser outro bairro, outra cidade ou só trocar de quarto, mas a parede que você olha hoje já deu o que tinha que dar. Vai ter uma semana de julho em que você come em cima de uma caixa e acha a melhor pizza da vida.\n\nDica de quem já mudou: a chave de fenda e o papel higiênico vão com você no carro.",
+      "image": "outcome-4e2a1435f65b4a42.webp"
+    },
+    {
+      "key": "trabalho",
+      "title": "2027 traz outro trabalho",
+      "description": "Você já saiu. Só falta avisar a firma.\n\nTá tudo aí nas respostas: o suspiro no domingo, o currículo aberto numa aba, aquele “bom dia a todos” cada vez mais curto no grupo. O convite chega de alguém que você ajudou uma vez e já esqueceu.\n\nNão sai batendo a porta. Quem fica do outro lado dela às vezes vira o seu próximo chefe.",
+      "image": "outcome-d6076c86eb39f88d.webp"
+    },
+    {
+      "key": "viagem",
+      "title": "2027 traz uma viagem",
+      "description": "Não é aquela que você vem planejando há três anos. Essa continua no Pinterest.\n\nÉ uma que aparece de repente, mal explicada, com passagem num horário horrível e uma pessoa que você conhece pouco. Vai chover em dois dos cinco dias e você vai contar essa história até os setenta anos.\n\nVê se o seu documento tá na validade. Faz isso hoje.",
+      "image": "outcome-8b97bae6f63e8230.webp"
+    },
+    {
+      "key": "descanso",
+      "title": "2027 traz descanso",
+      "description": "Por bem ou por mal.\n\nVocê tá funcionando à base de café e “depois eu durmo”, e o corpo já mandou o primeiro aviso. A previsão é de um ano mais lento, e no começo você vai achar que tem alguma coisa errada. Vai deitar às nove e meia e ficar olhando pro teto, esperando alguém te cobrar.\n\nNinguém vai cobrar. Pode dormir.",
+      "image": "outcome-d9dbc5c12bae75a3.webp"
+    },
+    {
+      "key": "amizade",
+      "title": "2027 traz alguém de volta",
+      "description": "Tem uma pessoa que você pensa toda vez que passa num certo lugar. Vocês nem brigaram, foi a vida que foi enfiando coisa no meio.\n\nEla volta. Ou manda mensagem, ou aparece num casamento, ou é você que toma vergonha na cara e escreve primeiro. Em dez minutos vão estar rindo da mesma bobagem de antes.\n\nNão espera casamento, que tá caro.",
+      "image": "outcome-42741ee2bb48d013.webp"
+    },
+    {
+      "key": "bicho",
+      "title": "2027 traz um bicho",
+      "description": "Você falou que não queria. Todo mundo fala.\n\nVai ser numa terça, vai estar chovendo e ele vai estar embaixo de um carro. Ou uma amiga vai ligar dizendo que é só por duas semanas. O nome você já até tem, a gente sabe, porque o teste perguntou uma coisa e você respondeu outra.\n\nCompra um rolo tira-pelo. Dois, na verdade.",
+      "image": "outcome-8d9cd70bea1e8a55.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "grape",
+      "subject": [
+        {
+          "photo": "owl-angry",
+          "at": [
+            640,
+            200
+          ],
+          "wide": 380,
+          "share": [
+            850,
+            210,
+            340
+          ]
+        }
+      ],
+      "pocket": 575,
+      "pocketColour": "#2a0560",
+      "stickers": [
+        [
+          "ball",
+          640,
+          660,
+          330,
+          0
+        ],
+        [
+          "2027",
+          1080,
+          260,
+          210,
+          8
+        ],
+        [
+          "star",
+          190,
+          200,
+          150,
+          -12
+        ],
+        [
+          "star",
+          290,
+          440,
+          90,
+          14
+        ],
+        [
+          "spark",
+          1130,
+          520,
+          120,
+          0,
+          "#ffe11a"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "2027",
+            160,
+            260
+          ],
+          [
+            "RESERVA",
+            330,
+            165,
+            "#ffe11a"
+          ],
+          [
+            "O QUÊ?",
+            465,
+            165,
+            "#fff"
+          ]
+        ],
+        "pocket": 500,
+        "stickers": [
+          [
+            "ball",
+            850,
+            510,
+            210,
+            0
+          ],
+          [
+            "star",
+            1110,
+            120,
+            110,
+            12
+          ]
+        ],
+        "go": "VÊ A PREVISÃO",
+        "goAt": [
+          300,
+          575
+        ]
+      }
+    },
+    "dinheiro": "green piggy-bank coin coin",
+    "amor": "hot lovebirds heart",
+    "casa": "orange snail",
+    "trabalho": "yellow bee",
+    "viagem": "cyan goose-flying",
+    "descanso": "lime capybara-lying",
+    "amizade": "teal otter-lying",
+    "bicho": "pink puppy-blue-eyes",
+    "q1": "purple 🧦 🗄️ ❓",
+    "q2": "cyan 📱 🔎 ⏳",
+    "q3": "orange 🌇 😩 \"18:00\"",
+    "q4": "green 💵 🧥 🤑",
+    "q5": "red 📞 🔔 ❓",
+    "q6": "yellow 📅 ☀️ \"LIVRE!\"",
+    "q7": "lime caramelo 🐾 ❤️",
+    "q8": "pink 💬 📢 \"2026\"",
+    "q9": "teal 🛋️ 🪑 ✈️",
+    "q10": "grape ball 💭 ✨"
+  },
+  "cover": "cover-s767b9fdc6120bd42.webp"
+}

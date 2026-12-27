@@ -1,0 +1,677 @@
+{
+  "slug": "qual-personagem-de-friends-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Friends você é? Teste com as cenas da série",
+  "description": "Rachel, Monica, Phoebe, Joey, Chandler ou Ross? Dez perguntas pra saber quem você é no sofá laranja, e quem você acha que é.",
+  "tags": [
+    "Séries",
+    "TV",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo responde quiz de Friends torcendo pra dar Chandler e com medo de dar Ross. A gente entende. O problema é que a pessoa que mais reclama do Ross costuma ser o Ross.\n\nSão dez perguntas sobre comida, dinheiro, briga e sofá, com cenas da série no meio. Se você tiver um grupo de seis, façam todos e depois resolvam quem fica com o apartamento da varanda.",
+    "what_youll_learn": "Quem você é dos seis, com o que tem de bom e com a parte que os seus amigos já perceberam. A gente não fala do Gunther. Se você se sentiu mal por isso, talvez você seja o Gunther.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro. No fim dá pra ver a segunda pessoa que mais puxou, que às vezes explica melhor do que a primeira."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você chegou e tem gente no seu lugar do sofá",
+      "gif": "XHAIMuXxjlzuwjRo3Y",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "“Esse lugar é meu.” Já falei, já tirei a almofada",
+          "outcomeWeights": {
+            "monica": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Sentei no braço do sofá e contei uma coisa",
+          "outcomeWeights": {
+            "rachel": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Sentei no colo de alguém",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍕",
+          "label": "Tem comida? Então eu fico em pé mesmo",
+          "outcomeWeights": {
+            "joey": 2,
+            "chandler": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤡",
+          "label": "Fiz uma piada e ninguém levantou",
+          "outcomeWeights": {
+            "chandler": 2,
+            "ross": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Alguém pegou a sua comida da geladeira do trabalho",
+      "gif": "dAuumiq85i5evf5UVY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "Gritei tanto que me mandaram pra casa",
+          "outcomeWeights": {
+            "ross": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍗",
+          "label": "Ninguém pega comida do Joey. Quer dizer, minha",
+          "outcomeWeights": {
+            "joey": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏷️",
+          "label": "Tinha etiqueta, data e meu nome completo",
+          "outcomeWeights": {
+            "monica": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕊️",
+          "label": "Deve ter precisado mais que eu",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📝",
+          "label": "Deixei um bilhete muito engraçado e muito triste",
+          "outcomeWeights": {
+            "chandler": 2,
+            "phoebe": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quanto você tem na conta até o fim do mês?",
+      "gif": "ZYPZTnUxlX4it0V4Ix",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📊",
+          "label": "Uma planilha me responde",
+          "outcomeWeights": {
+            "monica": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👢",
+          "label": "Comprei uma bota. Pergunta outra coisa",
+          "outcomeWeights": {
+            "rachel": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Tenho o suficiente, e ninguém entende como",
+          "outcomeWeights": {
+            "chandler": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💸",
+          "label": "Tô devendo pro Chandler que eu tenho na minha vida",
+          "outcomeWeights": {
+            "joey": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏦",
+          "label": "Conta em banco? Eu desconfio de banco",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "joey": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "A mudança do sofá pela escada do prédio",
+      "gif": "L2HCO7avkR5H9MvS9Y",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📐",
+          "label": "Eu fiz um desenho",
+          "outcomeWeights": {
+            "ross": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "Tô segurando a ponta e rindo tanto que soltei",
+          "outcomeWeights": {
+            "chandler": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "“Pivô! Pivô! PIVÔ!”",
+          "outcomeWeights": {
+            "ross": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥪",
+          "label": "Comi um lanche em cima dele, no terceiro andar",
+          "outcomeWeights": {
+            "joey": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙄",
+          "label": "Falei desde o começo que não passava",
+          "outcomeWeights": {
+            "monica": 2,
+            "chandler": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Como é a sua cantada?",
+      "gif": "ciqTi4jMFrvvSfIzZS",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😏",
+          "label": "Três palavras e uma levantada de cabeça",
+          "outcomeWeights": {
+            "joey": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦕",
+          "label": "Falei sobre fósseis durante quarenta minutos",
+          "outcomeWeights": {
+            "ross": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤡",
+          "label": "Uma piada, outra piada, tropecei",
+          "outcomeWeights": {
+            "chandler": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "Não canto ninguém, a pessoa vem",
+          "outcomeWeights": {
+            "rachel": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔮",
+          "label": "Li a mão dela e era verdade",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "monica": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "A pessoa que você gosta te viu de cabelo molhado e pijama",
+      "gif": "VhXKWqghv1kvbKBnwH",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💁",
+          "label": "Ela que lute, eu fico ótima até assim",
+          "outcomeWeights": {
+            "rachel": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧺",
+          "label": "Pijama passado, por sinal",
+          "outcomeWeights": {
+            "monica": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👴",
+          "label": "Esse não é o meu pijama, é o de um senhor que eu conheci",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤵",
+          "label": "“Isso é um pijama? Eu achei que era um terno.”",
+          "outcomeWeights": {
+            "chandler": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Expliquei o contexto",
+          "outcomeWeights": {
+            "ross": 2,
+            "monica": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Jogo valendo um apartamento",
+      "gif": "VI98nuY49ksQUKIqzD",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏆",
+          "label": "Eu nasci pra isso",
+          "outcomeWeights": {
+            "monica": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "Perdi o apartamento de todo mundo",
+          "outcomeWeights": {
+            "rachel": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤯",
+          "label": "Eu nem sabia a regra e acertei tudo",
+          "outcomeWeights": {
+            "joey": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "Não sei no que eles trabalham!",
+          "outcomeWeights": {
+            "chandler": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📋",
+          "label": "Eu fiz as perguntas",
+          "outcomeWeights": {
+            "ross": 2,
+            "phoebe": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você tá com raiva. Como os outros percebem?",
+      "gif": "ehrlf3clv0b6TxfnlF",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📈",
+          "label": "A minha voz fica fininha",
+          "outcomeWeights": {
+            "ross": 2,
+            "chandler": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧽",
+          "label": "Tô limpando o que já tá limpo",
+          "outcomeWeights": {
+            "monica": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧊",
+          "label": "Falo com calma uma coisa muito, muito cruel",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "Não fico. Eu tava com fome",
+          "outcomeWeights": {
+            "joey": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Bato a porta e volto porque esqueci a bolsa",
+          "outcomeWeights": {
+            "rachel": 2,
+            "monica": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Chegou o Dia de Ação de Graças. Ou o Natal, vai.",
+      "gif": "IeuVOcscFiWuTiSItj",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👩‍🍳",
+          "label": "Eu cozinho e ninguém entra na cozinha",
+          "outcomeWeights": {
+            "monica": 2,
+            "rachel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍗",
+          "label": "Vou comer o peru inteiro sozinho e com a calça certa",
+          "outcomeWeights": {
+            "joey": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎸",
+          "label": "Eu não como isso, mas fiz uma música sobre o peru",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "joey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😭",
+          "label": "Não comemoro, tenho um trauma e vou contar ele de novo",
+          "outcomeWeights": {
+            "chandler": 2,
+            "ross": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍰",
+          "label": "Fiz a sobremesa. Uma página da receita grudou na outra",
+          "outcomeWeights": {
+            "rachel": 2,
+            "phoebe": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Seus amigos brigaram e pediram a sua opinião",
+      "gif": "U23WekMlGy6cImpMim",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📊",
+          "label": "“Vocês dois tão errados”, com uma apresentação",
+          "outcomeWeights": {
+            "ross": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥪",
+          "label": "“Eu amo vocês. Tem sanduíche?”",
+          "outcomeWeights": {
+            "joey": 2,
+            "phoebe": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Escolhi um lado em meio segundo",
+          "outcomeWeights": {
+            "rachel": 2,
+            "monica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "Inventei uma história com a minha avó morta e resolveu",
+          "outcomeWeights": {
+            "phoebe": 2,
+            "chandler": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚌",
+          "label": "Saí de fininho dizendo que o meu ônibus chegou, e eu nem moro longe",
+          "outcomeWeights": {
+            "chandler": 2,
+            "joey": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rachel",
+      "title": "Você é a Rachel",
+      "description": "Entrou de vestido de noiva numa cafeteria e saiu dali com uma vida.\n\nA Rachel começou sem saber lavar roupa e terminou com uma carreira que ela construiu servindo café errado pra mesa errada. Você também já recomeçou do zero, mesmo que ninguém tenha chamado assim. Gosta de coisa bonita, chora de raiva e já achou uma lista de prós e contras com o seu nome em cima.\n\nQuem fez a lista pediu desculpa na chuva. Você demorou pra perdoar, e com razão.",
+      "gif": "JqDeI2yjpSRgdh35oe"
+    },
+    {
+      "key": "monica",
+      "title": "Você é a Monica",
+      "description": "Tem onze categorias de toalha e um armário que ninguém pode abrir.\n\nA sua casa é o lugar onde todo mundo vai parar, porque tem comida, tem ordem e tem você perguntando se a pessoa vai usar porta-copo. Você ganha até em jogo que não tem vencedor. O seu amor vem com instrução de uso, e quem fica descobre que é o amor mais confiável que tem.\n\nDeixa um copo na pia hoje. Um. Vai dormir e vê o que acontece.",
+      "gif": "j5hlloKxwcF6lFhCCk"
+    },
+    {
+      "key": "phoebe",
+      "title": "Você é a Phoebe",
+      "description": "A letra não fazia sentido e a gente cantou junto.\n\nA Phoebe morou na rua, teve uma família que dá um organograma e mesmo assim é a pessoa mais leve daquele sofá. Você tem isso. Fala umas verdades horríveis com voz de passarinho e acredita em coisas que ninguém consegue provar nem desmentir.\n\nAs pessoas te acham avoada. Deixa elas acharem, dá muito menos trabalho.",
+      "gif": "jpyxmfrjroIbF76N6s"
+    },
+    {
+      "key": "joey",
+      "title": "Você é o Joey",
+      "description": "Você não divide comida. Todo o resto você divide.\n\nO Joey é o amigo que não entendeu a piada, que ri depois, e que aparece na sua porta quando você mais precisa sem ninguém ter chamado. Você é direto, tem fome o tempo inteiro e uma lealdade que não tem fundo.\n\nJá te subestimaram bastante. Funciona a seu favor, porque ninguém desconfia quando some a última fatia.",
+      "gif": "YTDZakyAorkLDYqN0q"
+    },
+    {
+      "key": "chandler",
+      "title": "Você é o Chandler",
+      "description": "Podia estar mais na cara?\n\nVocê faz piada em velório, em reunião e em declaração de amor, principalmente em declaração de amor. Ninguém sabe direito com o que você trabalha. O humor começou como defesa e virou o seu jeito, e por trás dele tem uma pessoa muito mais romântica do que ela gostaria que soubessem.\n\nNa próxima vez que alguém falar “eu gosto de você”, conta até cinco antes da piada. Pode fazer a piada depois.",
+      "gif": "kcaPuGBLcoaHfcNz3o"
+    },
+    {
+      "key": "ross",
+      "title": "Você é o Ross",
+      "description": "A gente sabe que vocês estavam dando um tempo.\n\nVocê lê muito, corrige a pronúncia dos outros e leva a sério coisas que ninguém mais leva, tipo dinossauro, calça de couro e girar um sofá na escada. Quando ama, ama por dez temporadas. Também é ciumento e não admite, e isso aqui conta como aviso.\n\nVocê erra muito e continua aparecendo, com flor e com um discurso comprido demais. Encurta o discurso.",
+      "gif": "MZM94AfS0jSG4dZhjf"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Warner Bros. nem com o elenco. Os GIFs são do canal oficial de Friends no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Friends",
+        "author": "Friends, no GIPHY",
+        "source": "https://giphy.com/friends"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#7434c9+#8b4fde",
+      "subject": [
+        {
+          "photo": "coffee",
+          "at": [
+            628,
+            262
+          ],
+          "wide": 230,
+          "share": [
+            870,
+            245,
+            240
+          ]
+        }
+      ],
+      "behind": [
+        [
+          "frame",
+          640,
+          262,
+          470,
+          0
+        ]
+      ],
+      "stickers": [
+        [
+          "sofa",
+          640,
+          730,
+          560,
+          0
+        ],
+        [
+          "heart",
+          200,
+          260,
+          170,
+          -12
+        ],
+        [
+          "star",
+          1090,
+          240,
+          190,
+          12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUAL",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "FRIENDS",
+            270,
+            210,
+            "#ffcf1a"
+          ],
+          [
+            "VOCÊ É?",
+            430,
+            175
+          ]
+        ],
+        "behind": [
+          [
+            "frame",
+            870,
+            240,
+            460,
+            0
+          ]
+        ],
+        "goAt": [
+          290,
+          562
+        ]
+      }
+    },
+    "scene": "XHAIMuXxjlzuwjRo3Y"
+  },
+  "cover": "cover-sb063748e3d6905f8.webp"
+}

@@ -1,0 +1,774 @@
+{
+  "slug": "qual-princesa-da-disney-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual princesa da Disney você é? Teste com cenas dos filmes",
+  "description": "Ariel, Bela, Mulan, Jasmine, Rapunzel, Tiana, Merida, Moana, Cinderela ou Branca de Neve. Onze perguntas pra saber qual é a sua.",
+  "tags": [
+    "Filmes",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Metade das pessoas que faz esse teste quer que dê Mulan. A outra metade tem uma toalha da Ariel de 1998 e não vai aceitar outra resposta.\n\nAqui ninguém pergunta qual é a sua cor de vestido. As perguntas são sobre trabalho, sono, mentira, bicho e aquela pessoa da família que fala que é pro seu bem.",
+    "what_youll_learn": "Qual das dez princesas é você, com a parte da história que mais se parece com a sua vida e a parte que você devia parar de repetir. A Elsa ficou fora porque já foi rainha, e ela mesma ia achar um absurdo entrar na lista.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma princesa e 1 pra outra. São dez resultados, então é normal duas ficarem coladas. Se der uma que você não gosta, vê o filme de novo antes de reclamar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Acordou. E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Já tô de pé faz duas horas",
+          "outcomeWeights": {
+            "tiana": 2,
+            "cinderela": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💇‍♀️",
+          "label": "Meu cabelo levantou antes de mim",
+          "outcomeWeights": {
+            "merida": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "Cantei no chuveiro e um passarinho respondeu",
+          "outcomeWeights": {
+            "branca": 2,
+            "cinderela": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Li um capítulo antes de levantar",
+          "outcomeWeights": {
+            "bela": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌊",
+          "label": "Fui ver o mar, ou o trânsito, o que tiver",
+          "outcomeWeights": {
+            "moana": 2,
+            "ariel": 1
+          }
+        }
+      ],
+      "image": "question-06cf266aa9b85085.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Falaram “isso é pro seu bem”",
+      "gif": "l2JhyKzmpx29kL0dO",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗼",
+          "label": "Obedeci. Dezoito anos.",
+          "outcomeWeights": {
+            "rapunzel": 2,
+            "cinderela": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "Saí da sala no meio da frase",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "merida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤨",
+          "label": "“Pro meu ou pro seu?”",
+          "outcomeWeights": {
+            "bela": 2,
+            "jasmine": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Concordei e fiz escondido",
+          "outcomeWeights": {
+            "ariel": 2,
+            "moana": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👵",
+          "label": "Deve ser mesmo, a pessoa parecia tão boazinha",
+          "outcomeWeights": {
+            "branca": 2,
+            "cinderela": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Tem uma festa hoje",
+      "gif": "NJsZhjMD9wdj2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👗",
+          "label": "Não ia, aí me ajudaram com a roupa",
+          "outcomeWeights": {
+            "cinderela": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "Tô trabalhando nela",
+          "outcomeWeights": {
+            "tiana": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌲",
+          "label": "Festa? Eu tava indo pro mato",
+          "outcomeWeights": {
+            "merida": 2,
+            "moana": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥷",
+          "label": "Fui de penetra",
+          "outcomeWeights": {
+            "ariel": 2,
+            "jasmine": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📚",
+          "label": "Fiquei no canto conversando com a estante",
+          "outcomeWeights": {
+            "bela": 2,
+            "branca": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Um cara chegou se achando",
+      "gif": "3AX0qLpmu4OP3X7jIw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Agradeci e fechei a porta. Na cara",
+          "outcomeWeights": {
+            "bela": 2,
+            "jasmine": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏆",
+          "label": "Ganhei dele na frente de todo mundo",
+          "outcomeWeights": {
+            "merida": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥸",
+          "label": "Fingi que era homem pra ouvir o que ele fala quando não tem mulher perto",
+          "outcomeWeights": {
+            "mulan": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "Ele que carregue a minha bandeja",
+          "outcomeWeights": {
+            "tiana": 2,
+            "cinderela": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥰",
+          "label": "Achei ele fofo. Deve estar com fome",
+          "outcomeWeights": {
+            "branca": 2,
+            "rapunzel": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual bicho anda com você?",
+      "gif": "1YJismN6v3iCnhEDT2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐓",
+          "label": "Um galo sem um pingo de juízo",
+          "outcomeWeights": {
+            "moana": 2,
+            "merida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐯",
+          "label": "Um bem grande, que rosna pra visita",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "merida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐭",
+          "label": "Uns ratinhos",
+          "outcomeWeights": {
+            "cinderela": 2,
+            "branca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐠",
+          "label": "Um peixe medroso",
+          "outcomeWeights": {
+            "ariel": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦎",
+          "label": "Um camaleão que me julga",
+          "outcomeWeights": {
+            "rapunzel": 2,
+            "jasmine": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Você mentiu. Sobre o quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "Sobre quem eu sou, por um motivo ótimo",
+          "outcomeWeights": {
+            "mulan": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "Falei que tava ótima",
+          "outcomeWeights": {
+            "cinderela": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏰",
+          "label": "Falei que ia voltar cedo",
+          "outcomeWeights": {
+            "moana": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎨",
+          "label": "Falei que não fui eu, com a tinta na mão",
+          "outcomeWeights": {
+            "rapunzel": 2,
+            "merida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Não minto. Deviam tentar",
+          "outcomeWeights": {
+            "bela": 2,
+            "branca": 1
+          }
+        }
+      ],
+      "image": "question-cb3f527c6d91b925.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Te ofereceram um atalho",
+      "gif": "gBgcXfdr6N6Qo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✍️",
+          "label": "Assinei",
+          "outcomeWeights": {
+            "ariel": 2,
+            "branca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💪",
+          "label": "Não existe atalho, existe hora extra",
+          "outcomeWeights": {
+            "tiana": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐻",
+          "label": "Foi o que eu fiz com a minha mãe, e deu urso",
+          "outcomeWeights": {
+            "merida": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Perguntei quem ganha com isso",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "bela": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍎",
+          "label": "Dei uma mordida só",
+          "outcomeWeights": {
+            "branca": 2,
+            "rapunzel": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Sua casa precisa de você e o mundo também",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👀",
+          "label": "Fui, mas olhando pra trás",
+          "outcomeWeights": {
+            "moana": 2,
+            "bela": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚔️",
+          "label": "Fui no lugar do meu pai",
+          "outcomeWeights": {
+            "mulan": 2,
+            "bela": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏡",
+          "label": "Fiquei. Alguém tem que ficar",
+          "outcomeWeights": {
+            "cinderela": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧗",
+          "label": "Pulei o muro",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏮",
+          "label": "Fiquei na janela contando as luzes",
+          "outcomeWeights": {
+            "rapunzel": 2,
+            "moana": 1
+          }
+        }
+      ],
+      "image": "question-4b8402bf98b00f4c.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que presente te ganha?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "Uma biblioteca",
+          "outcomeWeights": {
+            "bela": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍲",
+          "label": "Uma panela que era de alguém que eu amo",
+          "outcomeWeights": {
+            "tiana": 2,
+            "branca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍴",
+          "label": "Um garfo, uma escova, qualquer coisa esquisita",
+          "outcomeWeights": {
+            "ariel": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏹",
+          "label": "Um arco novo",
+          "outcomeWeights": {
+            "merida": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚶",
+          "label": "Um passeio sem ninguém me seguindo",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "moana": 1
+          }
+        }
+      ],
+      "image": "question-2e6455b83ccc6934.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Deu tudo errado",
+      "gif": "Ypqx7556UkNqg",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✂️",
+          "label": "Cortei o cabelo",
+          "outcomeWeights": {
+            "mulan": 2,
+            "rapunzel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😭",
+          "label": "Chorei no jardim uns quinze minutos",
+          "outcomeWeights": {
+            "cinderela": 2,
+            "bela": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌊",
+          "label": "Devolvi pro mar",
+          "outcomeWeights": {
+            "moana": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧹",
+          "label": "Comecei a arrumar a casa de outra pessoa",
+          "outcomeWeights": {
+            "branca": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😡",
+          "label": "Gritei com a minha mãe",
+          "outcomeWeights": {
+            "merida": 2,
+            "jasmine": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "O seu final feliz tem o quê?",
+      "gif": "oE6imi9BVQptxULiWc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "Um restaurante com fila na porta",
+          "outcomeWeights": {
+            "tiana": 2,
+            "cinderela": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛵",
+          "label": "Um barco",
+          "outcomeWeights": {
+            "moana": 2,
+            "mulan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪄",
+          "label": "Um tapete que voa e zero reunião",
+          "outcomeWeights": {
+            "jasmine": 2,
+            "ariel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Silêncio e um livro comprido",
+          "outcomeWeights": {
+            "bela": 2,
+            "branca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧",
+          "label": "A minha família de verdade em volta da mesa",
+          "outcomeWeights": {
+            "mulan": 2,
+            "rapunzel": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "ariel",
+      "title": "Ariel",
+      "description": "Você quer estar onde o povo está, e quer agora.\n\nA Ariel tinha um palácio, seis irmãs, uma gruta cheia de tralha de humano e achava pouco. Trocou a voz por duas pernas com uma bruxa que ela conheceu naquele dia. Você também assina primeiro e lê o contrato depois.\n\nA curiosidade é a melhor coisa que você tem. Só mostra o papel pra alguém antes, pode ser até pro caranguejo.",
+      "gif": "QP3psYn7kY5CPljYNg"
+    },
+    {
+      "key": "bela",
+      "title": "Bela",
+      "description": "O bairro inteiro te acha estranha e você nem percebeu, tava lendo.\n\nA Bela disse não pro cara mais disputado da cidade com a banda do casamento na porta, e quem foi parar na lama foi ele. Você tem essa firmeza calma de quem não precisa explicar. Também tem uma queda por gente difícil.\n\nDá pra enxergar o lado bom da pessoa sem morar no castelo dela. Leva isso em consideração.",
+      "gif": "kMwfDopfuVufUcVBiJ"
+    },
+    {
+      "key": "jasmine",
+      "title": "Jasmine",
+      "description": "“Eu não sou um prêmio!” Falou e saiu da sala.\n\nA Jasmine tem um tigre, um jardim e nenhuma paciência pra homem falando dela na terceira pessoa. Você detesta que decidam no seu lugar, até o restaurante. Se alguém mente pra você, você descobre pelo jeito de responder uma pergunta boba.\n\nUm dia você ainda pula o muro. O tigre dá o empurrão.",
+      "gif": "oZt5V2IIs3bxxzd9JW"
+    },
+    {
+      "key": "mulan",
+      "title": "Mulan",
+      "description": "Fez o que ninguém mandou e deu certo, com um bom tanto de improviso.\n\nA Mulan foi no lugar do pai com uma armadura maior que ela e um dragão que mais atrapalhava. Você é a pessoa que segura a casa quando a coisa aperta e que só depois, sozinha, percebe o tamanho do que fez.\n\nVocê não precisa provar nada pra ninguém essa semana. Se já estiver com a espada na mão, então vai.",
+      "gif": "Acfgbm04rHWsawoRrZ"
+    },
+    {
+      "key": "rapunzel",
+      "title": "Rapunzel",
+      "description": "Melhor dia da minha vida! Eu sou a pior filha do mundo! Melhor dia da minha vida!\n\nA Rapunzel sai da torre e surta de alegria e de culpa a cada quarenta segundos. Você é assim com qualquer decisão, até com pedir demissão ou cortar a franja. Tem dez hobbies, sabe pintar parede e bateu em alguém com uma frigideira, pelo menos em pensamento.\n\nSe tem alguém que só te quer bem quando você fica quieta, isso aí não é cuidado. Olha direito.",
+      "gif": "IoN96AXZkuEjE9XhQK"
+    },
+    {
+      "key": "tiana",
+      "title": "Tiana",
+      "description": "Dois empregos, um sonho e nenhum tempo pra beijar sapo.\n\nA Tiana junta gorjeta em lata e não acredita em estrela sem trabalho junto. Você é a amiga que já tá de pé quando os outros tão voltando da festa. O restaurante dela saiu, e o seu também vai sair.\n\nMas o pai dela trabalhou muito e tinha uma mesa cheia de gente. Essa parte você vive pulando.",
+      "gif": "TexCnkHmzq13Qs3CXy"
+    },
+    {
+      "key": "merida",
+      "title": "Merida",
+      "description": "Você não quer casar, quer acertar a flecha.\n\nA Merida transformou a mãe num urso porque não conseguiu ter uma conversa. Você já deve ter feito alguma coisa parecida, só que por mensagem. É teimosa, tem um cabelo que não obedece e razão em quase tudo.\n\nO quase é o que dá trabalho. Pede desculpa pra ela primeiro, que ela tá esperando do outro lado da porta.",
+      "gif": "QFypAZbq5lz3i"
+    },
+    {
+      "key": "moana",
+      "title": "Moana",
+      "description": "Falaram pra você não passar do recife. Você já tava com o remo na mão.\n\nA Moana não brigou com a ilha, ela amava a ilha. Só não cabia inteira ali. Se você saiu da sua cidade, ou se pensa nisso toda vez que vê uma estrada, você entende. O caminho veio com um galo burro e um semideus vaidoso, e o seu também tem os dois.\n\nLiga pra sua avó. Sempre começa com ela.",
+      "gif": "0dKHpamGLycEt3Ffyg"
+    },
+    {
+      "key": "cinderela",
+      "title": "Cinderela",
+      "description": "Chegou, brilhou, foi embora na primeira badalada da meia-noite e deixou todo mundo perguntando quem era.\n\nVocê trabalha muito, reclama pouco e às vezes conversa com bicho. Tem gente na sua vida que só lembra do seu nome quando a louça acumula, e você continua educada. A educação dela nunca foi fraqueza, foi o que ela tinha pra se segurar.\n\nJá dá pra parar de lavar a louça dos outros. O sapato serviu em você.",
+      "gif": "uBQNLeszLtiNO"
+    },
+    {
+      "key": "branca",
+      "title": "Branca de Neve",
+      "description": "Entrou numa casa suja que não era sua e começou a varrer.\n\nVocê acredita nas pessoas rápido, canta fazendo serviço e em dois dias tá cuidando de sete marmanjos que nem são seus parentes. Todo lugar fica melhor com você dentro, até o passarinho sabe disso.\n\nSó que a velhinha da maçã também percebe quem é bonzinho. Quando alguém insistir demais pra você provar uma coisa, não prova.",
+      "gif": "UfsXWGWfoRku3wKCsx"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Disney. Os GIFs são dos canais oficiais da Disney no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs dos filmes",
+        "author": "Disney, no GIPHY",
+        "source": "https://giphy.com/disney"
+      },
+      {
+        "title": "Outros GIFs dos filmes",
+        "author": "Disney Princess, no GIPHY",
+        "source": "https://giphy.com/disneyprincess"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#ff4fb0+#c77bff",
+      "subject": [
+        {
+          "photo": "blue-frog",
+          "at": [
+            640,
+            285
+          ],
+          "wide": 280,
+          "share": [
+            800,
+            280,
+            230
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "crown",
+          622,
+          130,
+          215,
+          -5
+        ],
+        [
+          "spark",
+          210,
+          220,
+          190,
+          0
+        ],
+        [
+          "spark",
+          1090,
+          200,
+          150,
+          0,
+          "#ffe11a"
+        ],
+        [
+          "heart",
+          250,
+          520,
+          130,
+          -10
+        ],
+        [
+          "heart",
+          1110,
+          540,
+          160,
+          12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUAL",
+            115,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "PRINCESA",
+            268,
+            195,
+            "#ffe11a"
+          ],
+          [
+            "VOCÊ É?",
+            425,
+            175
+          ]
+        ],
+        "stickers": [
+          [
+            "crown",
+            786,
+            128,
+            180,
+            -5
+          ],
+          [
+            "spark",
+            1110,
+            120,
+            130,
+            0
+          ]
+        ],
+        "goAt": [
+          290,
+          558
+        ]
+      }
+    },
+    "q1": "yellow ☀️ 🛏️ 🐦",
+    "q6": "orange 🤥 🤫 💭",
+    "q8": "teal 🏠 🌍 🧭",
+    "q9": "pink 🎁 ✨ 👑",
+    "scene": "QP3psYn7kY5CPljYNg"
+  },
+  "cover": "cover-s679de40ba11b3807.webp"
+}

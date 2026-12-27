@@ -1,0 +1,689 @@
+{
+  "slug": "qual-personagem-da-marvel-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem da Marvel você é? De Groot a Doutor Destino",
+  "description": "Thor, Loki, Homem-Aranha, Wanda, Deadpool, Groot, Homem de Ferro ou Doutor Destino. Dez perguntas pra saber quem você seria nos Vingadores.",
+  "tags": [
+    "Filmes",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Com “Vingadores: Doutor Destino” no cinema, voltou aquela briga de quem é o melhor. A gente não vai entrar nela. A pergunta aqui é outra: se a sua vida fosse um filme da Marvel, você seria quem, e em qual cena ia fazer piada na hora errada?\n\nNão precisa ter visto os trinta e tantos filmes, e o teste não conta nada do novo.",
+    "what_youll_learn": "Quem você é entre oito, do Groot que só fala uma frase até o Destino, que não erra nunca, pergunta pra ele. Cada resultado fala do poder que você tem de verdade, tipo achar vaga ou lembrar de aniversário.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro. O segundo colocado aparece no fim. Se você tirou Destino e ficou feliz, manda o teste pra alguém que mora com você."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Reunião importante às nove. Você chega como?",
+      "gif": "RXQpFsQ8ID9zsVAjyx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Pela porta errada, com um baque",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕘",
+          "label": "Nove e vinte, com uma história ótima e verdadeira",
+          "outcomeWeights": {
+            "aranha": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Já tava lá, no escuro, na cadeira que vira",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💻",
+          "label": "Por vídeo, de um lugar melhor",
+          "outcomeWeights": {
+            "ferro": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👻",
+          "label": "Cheguei. Ninguém reparou, só na hora de ir embora",
+          "outcomeWeights": {
+            "groot": 2,
+            "wanda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Quem comeu o seu lanche da geladeira?",
+      "gif": "CJaou1vSeXLP0rQnsW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "Eu senti quem foi quando entrei na cozinha",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📹",
+          "label": "Eu tinha botado uma câmera",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Fui eu, e culpei outra pessoa",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😇",
+          "label": "Tudo bem, a pessoa devia estar com fome",
+          "outcomeWeights": {
+            "groot": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "Outro lanche!",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O seu grupo vai brigar por causa do nome do grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "Já mudei o nome e a foto",
+          "outcomeWeights": {
+            "loki": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗳️",
+          "label": "Fiz uma votação, e o meu voto valia dois",
+          "outcomeWeights": {
+            "destino": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "Mandei figurinha até esquecerem",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "Fiquei triste de verdade",
+          "outcomeWeights": {
+            "wanda": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👌",
+          "label": "Tá bom",
+          "outcomeWeights": {
+            "groot": 2,
+            "thor": 1
+          }
+        }
+      ],
+      "image": "question-c28aa57f2bb5f800.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Qual poder você ia usar escondido?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕸️",
+          "label": "Teia, pra pegar o controle remoto",
+          "outcomeWeights": {
+            "aranha": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "Trovão, no churrasco do vizinho",
+          "outcomeWeights": {
+            "thor": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Me transformar no meu chefe",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧠",
+          "label": "Ler a mente. Não, melhor não",
+          "outcomeWeights": {
+            "wanda": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "Eu não uso escondido",
+          "outcomeWeights": {
+            "destino": 2,
+            "thor": 1
+          }
+        }
+      ],
+      "image": "question-999006d7cafebfb8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Seu ex apareceu na festa",
+      "gif": "YPsxi5NevgmzhqeUk7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "As luzes piscaram. Foi sem querer",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Abracei e levantei a pessoa do chão",
+          "outcomeWeights": {
+            "thor": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Fiz um comentário pra ninguém, olhando pro lado",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "Derrubei a bandeja",
+          "outcomeWeights": {
+            "aranha": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "Eu tava esperando por isso há dois anos",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O computador quebrou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "Montei outro melhor com o que sobrou",
+          "outcomeWeights": {
+            "ferro": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "Bati nele",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "Botei a mão e ele parou de sofrer",
+          "outcomeWeights": {
+            "wanda": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "Convenci alguém a me emprestar o dele",
+          "outcomeWeights": {
+            "loki": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤖",
+          "label": "Máquinas quebram. Eu não",
+          "outcomeWeights": {
+            "destino": 2,
+            "ferro": 1
+          }
+        }
+      ],
+      "image": "question-e1a51f4ee6c5d83a.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Te chamaram pra dançar",
+      "gif": "rOvNVNZhxP8U7dfdo8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪴",
+          "label": "Já tava dançando num vaso de planta",
+          "outcomeWeights": {
+            "groot": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📵",
+          "label": "Só se ninguém filmar",
+          "outcomeWeights": {
+            "ferro": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Dancei em cima da mesa",
+          "outcomeWeights": {
+            "thor": 2,
+            "deadpool": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕷️",
+          "label": "Travei, contei uma curiosidade sobre aranhas",
+          "outcomeWeights": {
+            "aranha": 2,
+            "wanda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥃",
+          "label": "Fiquei olhando a pista de longe, com um copo",
+          "outcomeWeights": {
+            "loki": 2,
+            "destino": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que você faz quando não consegue dormir?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Conserto alguma coisa que não tava quebrada",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "Dou uma volta pra ver se tá tudo bem na rua",
+          "outcomeWeights": {
+            "aranha": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📺",
+          "label": "Vejo série antiga",
+          "outcomeWeights": {
+            "wanda": 2,
+            "ferro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📱",
+          "label": "Mando meme pra todo mundo",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Como",
+          "outcomeWeights": {
+            "thor": 2,
+            "groot": 1
+          }
+        }
+      ],
+      "image": "question-74c8719bd7b9be76.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Pediram pra você ser o líder",
+      "gif": "qb0uyRvlN4tfQRiVZG",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "Pediram?",
+          "outcomeWeights": {
+            "destino": 2,
+            "loki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "Aceitei, fiz um discurso, derrubei o microfone",
+          "outcomeWeights": {
+            "thor": 2,
+            "aranha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "Lidero, mas do meu jeito e com o meu dinheiro",
+          "outcomeWeights": {
+            "ferro": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎒",
+          "label": "Prefiro ficar do lado, segurando as coisas",
+          "outcomeWeights": {
+            "groot": 2,
+            "wanda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "Chamem alguém normal",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "wanda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Última cena. O que tocam os créditos?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎸",
+          "label": "Um rock bem alto",
+          "outcomeWeights": {
+            "ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💖",
+          "label": "Uma música brega que eu amo sem ironia",
+          "outcomeWeights": {
+            "deadpool": 2,
+            "groot": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎻",
+          "label": "Um violino",
+          "outcomeWeights": {
+            "wanda": 2,
+            "destino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦸",
+          "label": "Aquele tema de herói, em ritmo de bairro",
+          "outcomeWeights": {
+            "aranha": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏭️",
+          "label": "Não acabou, tem cena depois",
+          "outcomeWeights": {
+            "loki": 2,
+            "deadpool": 1
+          }
+        }
+      ],
+      "image": "question-56aec87b03875ff3.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "thor",
+      "title": "Você é o Thor",
+      "description": "Chega fazendo barulho, quebra um copo e pede outro.\n\nO Thor perdeu o martelo, o cabelo, o olho, o irmão umas três vezes, e continuou aparecendo pra ajudar. Você tem um coração enorme e pouca noção de volume. Também já passou uma fase no sofá, com moletom e videogame, e ninguém tem nada com isso.\n\nQuem te ama já te achou digno faz tempo. O martelo é que demora pra perceber.",
+      "gif": "JVaGIHrnC4Xi9DBPwr"
+    },
+    {
+      "key": "loki",
+      "title": "Você é o Loki",
+      "description": "Ninguém sabe se você tá mentindo. Às vezes nem você.\n\nO Loki passou metade da história querendo um trono e a outra metade descobrindo que queria era que alguém ficasse. Você provoca antes que te provoquem, tem um humor que machuca de leve e se veste melhor do que a ocasião pede.\n\nAs pessoas voltam pra você mesmo assim. Já parou pra pensar por quê?",
+      "gif": "3ohhwgPxcQi7W94Z8I"
+    },
+    {
+      "key": "aranha",
+      "title": "Você é o Homem-Aranha",
+      "description": "Atrasado, sem dinheiro e ajudando uma senhora a atravessar.\n\nVocê se mete em tudo que não é da sua conta quando alguém precisa. Fala demais quando tá nervoso. Já deixou de ir numa coisa que queria muito porque deu ruim com outra pessoa, e nem contou pra ela.\n\nVocê pode descansar no domingo. O bairro aguenta um dia. A tia May ia falar a mesma coisa, e ia fazer um prato pra você levar.",
+      "gif": "3oxHQxtXKyAUshH1Ek"
+    },
+    {
+      "key": "wanda",
+      "title": "Você é a Wanda",
+      "description": "Você sente as coisas num volume que os outros não alcançam.\n\nA Wanda perdeu gente demais e, quando não coube mais nela, sobrou pra uma cidade inteira. Você é intensa, leal e perigosa quando tá sofrendo calada. O seu poder verdadeiro é perceber o clima de uma sala antes de sentar.\n\nNão transforma a dor numa série de televisão dos anos 50. Liga pra alguém e conta em cores.",
+      "gif": "CcUDn5w2fhdPUMg7tg"
+    },
+    {
+      "key": "deadpool",
+      "title": "Você é o Deadpool",
+      "description": "Seu primeiro pensamento foi uma piada e o segundo também.\n\nVocê fala com a câmera mesmo quando não tem câmera. Cai, levanta, comenta a queda. Tem mais coisa quebrada aí dentro do que parece, e quem tenta perguntar recebe um trocadilho. É um ótimo amigo pra ligar às três da manhã e um péssimo amigo pra levar em batizado.\n\nHoje responde uma pergunta séria sem graça nenhuma. Uma só, depois volta.",
+      "gif": "N1DlKzpUcCy1xMVO5D"
+    },
+    {
+      "key": "groot",
+      "title": "Você é o Groot",
+      "description": "Você fala “tá bom” e tem onze significados.\n\nPouca palavra, muita presença. Você ajuda na mudança, segura a escada, cede o último pedaço e quando precisa vira uma parede na frente dos outros. Quem te conhece entende cada “tá bom”. Quem não conhece acha que você tá bravo.\n\nDança quando ninguém tá olhando, isso todo mundo já viu. Continua.",
+      "gif": "QRav1ZIImOKC7UAt6t"
+    },
+    {
+      "key": "ferro",
+      "title": "Você é o Homem de Ferro",
+      "description": "Você já resolveu. Agora tá esperando os outros entenderem.\n\nO Tony virou a noite na garagem porque dormir dava medo e consertar as coisas não dava. Você faz isso com planilha, com motor, com a vida dos amigos. É brilhante, sabe que é, e usa o sarcasmo como capacete.\n\nEle demorou anos pra trocar “eu” por “a gente”. Tenta em menos.",
+      "gif": "VtJFOlxdY61BXTWUtS"
+    },
+    {
+      "key": "destino",
+      "title": "Você é o Doutor Destino",
+      "description": "Você não discute, você espera a pessoa perceber que tava errada.\n\nO Destino é gênio, feiticeiro, rei do próprio país e fala de si mesmo na terceira pessoa. Você ainda não chegou na terceira pessoa. Mas já refez o trabalho do grupo inteiro porque o jeito dos outros dava agonia, e ficou melhor, e você contou que ficou melhor.\n\nDeixa alguém errar perto de você hoje sem corrigir. Dói, passa.",
+      "gif": "OWtDwUz94zThj6rNyt"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Marvel nem com a Disney. Os GIFs são dos canais oficiais da Marvel Studios e do Disney+ no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs dos filmes e das séries",
+        "author": "Marvel Studios, no GIPHY",
+        "source": "https://giphy.com/marvelstudios"
+      },
+      {
+        "title": "Outros GIFs",
+        "author": "Disney+, no GIPHY",
+        "source": "https://giphy.com/disneyplus"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#e0102c+#ff3d3d",
+      "subject": [
+        {
+          "photo": "raccoon",
+          "at": [
+            640,
+            235
+          ],
+          "wide": 330,
+          "share": [
+            900,
+            250,
+            260
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "POW!",
+          1060,
+          230,
+          230,
+          10
+        ],
+        [
+          "star",
+          170,
+          170,
+          150,
+          -12,
+          "#fff"
+        ],
+        [
+          "bolt",
+          1110,
+          560,
+          190,
+          14
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUAL HERÓI",
+            120,
+            160
+          ],
+          [
+            "DA MARVEL",
+            270,
+            185,
+            "#ffe11a"
+          ],
+          [
+            "VOCÊ É?",
+            425,
+            175
+          ]
+        ],
+        "stickers": [
+          [
+            "POW!",
+            1060,
+            105,
+            130,
+            10
+          ]
+        ],
+        "goAt": [
+          290,
+          558
+        ]
+      }
+    },
+    "q3": "yellow 💬 👥 💥",
+    "q4": "indigo 🦸 ✨ 🤫",
+    "q6": "cyan 💻 💥 🔧",
+    "q8": "purple 🌙 😳 ⏰",
+    "q10": "red 🎬 🎶 🌟",
+    "scene": "N1DlKzpUcCy1xMVO5D"
+  },
+  "cover": "cover-s496bd7550ef67ad7.webp"
+}

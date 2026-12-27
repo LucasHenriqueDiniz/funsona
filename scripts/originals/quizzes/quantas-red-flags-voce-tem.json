@@ -1,0 +1,1131 @@
+{
+  "slug": "quantas-red-flags-voce-tem",
+  "type": "PERSONALITY",
+  "title": "Quantas red flags você tem? O teste é sobre você, não sobre o ex",
+  "description": "Todo mundo sabe contar as red flags dos outros. Aqui a gente conta as suas, de uma só até um desfile inteiro. Responde com sinceridade, ninguém tá vendo.",
+  "tags": [
+    "Humor",
+    "Relacionamento",
+    "Amor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "É muito fácil fazer lista de defeito de ex. Difícil é lembrar que você também é ex de alguém, e que essa pessoa conta a história dela de outro jeito numa mesa de bar.\n\nSão dez perguntas sobre coisa pequena: demorar pra responder, stalkear, prometer que tá chegando. Nada de caso de polícia. Se o que acontece aí é grito, ameaça ou medo, isso não é red flag de quiz, é violência, e o telefone é o 180.",
+    "what_youll_learn": "Quantas bandeirinhas vermelhas você anda carregando, da pessoa que é quase boa demais até quem já pode abrir uma loja de bandeira. E qual delas a gente trocaria primeiro.",
+    "how_scoring_works": "Cada resposta vale mais pra uma faixa e menos pras vizinhas, e vence a que somar mais. Se deu alto, calma. Red flag que a pessoa enxerga em si mesma já perdeu metade do tamanho."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você viu a mensagem e não respondeu. O que aconteceu?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Isso não acontece, eu respondo",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "Respondi na cabeça e achei que tinha mandado",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✍️",
+          "label": "Tava pensando numa resposta boa. Faz dois dias",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏳",
+          "label": "A pessoa demorou três horas, eu vou demorar seis",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥷",
+          "label": "Vi pela barra de cima pra ela não saber que eu vi",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-caf13831dabf953c.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Primeiro encontro. O que você já sabe da pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "O nome e o que ela me contou",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📸",
+          "label": "Dei uma olhada nas fotos",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "Sei onde ela estudou",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕵️",
+          "label": "Sei quem é a ex e tenho opinião",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "O nome do cachorro da ex, e fingi surpresa quando ela contou que tinha ex",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-96d81d596e0c1b40.webp"
+    },
+    {
+      "id": "q3",
+      "title": "“Tá tudo bem?”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "“Tá, só tô com sono”, e era sono mesmo",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "“Não, vamos conversar”",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏰",
+          "label": "“Tá”, e meia hora depois eu conto",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "“Tá.” Com ponto final",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔮",
+          "label": "“Você devia saber”",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-786ff0abd9711bf7.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Vocês marcaram às oito. São oito.",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Tô na porta desde dez pras oito",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🅿️",
+          "label": "Tô estacionando",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "Tô saindo de casa",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "“Tô chegando”, no banho",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📅",
+          "label": "Era hoje?",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-c1ef3482a2d31649.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Quantos ex seus são “loucos”?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕊️",
+          "label": "Nenhum, só não deu certo",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Um. Mas eu também não ajudei",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Dois, e tenho print",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎲",
+          "label": "Todos. Que azar, né?",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-9390cb30a044e68c.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A pessoa pediu desculpa. E você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤗",
+          "label": "Aceitei e acabou",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "Aceitei, mas fiquei com a cara fechada até a janta",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗄️",
+          "label": "Aceitei e guardei pra usar numa próxima",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "“Desculpa pelo quê, exatamente?”",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-6874386e30afe191.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Como o seu ex tá salvo no seu celular?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📇",
+          "label": "Pelo nome",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗑️",
+          "label": "Não tá mais",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛔",
+          "label": "“NÃO ATENDER”",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌶️",
+          "label": "Um emoji que só eu entendo",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📌",
+          "label": "Tá fixado no topo",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-28404edf714dacae.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Seu amor vai sair com os amigos sem você",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📺",
+          "label": "Ótimo, a televisão é minha",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Divirta-se, me avisa quando chegar",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Divirta-se. Quem vai?",
+          "outcomeWeights": {
+            "f1": 1,
+            "f3": 3,
+            "f7": 4,
+            "f12": 3,
+            "f30": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Falei que tudo bem e postei uma foto linda às onze",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍸",
+          "label": "Por coincidência eu também vou nesse bar",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-6e721da1b657cf55.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Quem tem razão nas brigas?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "Depende da briga",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "A gente esquece no meio",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Eu, mas eu deixo a pessoa achar que é ela",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Eu. Que pergunta",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-23391ed7ea3d6ea9.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Um amigo seu disse que você tá errado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "Provavelmente tô",
+          "outcomeWeights": {
+            "f1": 5,
+            "f3": 3,
+            "f7": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚿",
+          "label": "Fico quieto e penso nisso no banho",
+          "outcomeWeights": {
+            "f1": 3,
+            "f3": 4,
+            "f7": 3,
+            "f12": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Pergunto pra mais três até alguém concordar comigo",
+          "outcomeWeights": {
+            "f3": 1,
+            "f7": 3,
+            "f12": 4,
+            "f30": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "Não contei a história inteira pra ele, foi por isso",
+          "outcomeWeights": {
+            "f7": 1,
+            "f12": 3,
+            "f30": 5
+          }
+        }
+      ],
+      "image": "question-ca1cbb1f393d546a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "f1",
+      "title": "Uma red flag só, e é pequena",
+      "description": "Você avisa que vai demorar, demora o que avisou e chega com o que prometeu. Dá até medo.\n\nA sua bandeirinha é justamente essa: ninguém acredita. A pessoa sai com você, corre tudo bem e ela vai pra casa ligar pra amiga e perguntar o que tem de errado.\n\nAproveita e reclama de alguma coisa no próximo encontro. Do trânsito, que é um clássico.",
+      "image": "outcome-63ad251b381f7cef.webp"
+    },
+    {
+      "key": "f3",
+      "title": "Três red flags",
+      "description": "Normal, dentro do que o ser humano aguenta.\n\nUma delas é o “já tô saindo de casa” falado de toalha. Outra é dizer que não tem problema com a voz de quem tem problema. A terceira a gente deixa a pessoa que te namora escolher.\n\nDá pra viver bem com três. O segredo é não juntar as três no mesmo sábado.",
+      "image": "outcome-6d550251273b9c44.webp"
+    },
+    {
+      "key": "f7",
+      "title": "Sete red flags",
+      "description": "Uma pra cada dia da semana.\n\nVocê some três dias e volta mandando um meme, como se o meme explicasse. Vê o story em quatro segundos e responde a mensagem em quatro horas. E tem essa mania de testar a pessoa sem contar que era um teste, aí ela reprova e nem fica sabendo que matéria era.\n\nEscolhe uma e conserta. Se for escolher só uma, vai na dos testes.",
+      "image": "outcome-b053f290e272e24c.webp"
+    },
+    {
+      "key": "f12",
+      "title": "Doze red flags",
+      "description": "Já dá pra fechar uma rua.\n\nSeu ex tá salvo no celular com um emoji. Você sabe a rotina do atual do seu ex. Numa briga você tira da gaveta uma coisa de março do ano passado, com a data certa, e fica até bonito de ver, parece advogado.\n\nO pior é que você é legal. É por isso que o pessoal se enrola. Pede desculpa uma vez este mês sem usar a palavra “mas” no meio e vê o que acontece.",
+      "image": "outcome-7b35f52f4aa95008.webp"
+    },
+    {
+      "key": "f30",
+      "title": "Um desfile inteiro de red flags",
+      "description": "A gente parou de contar quando chegou no carro alegórico.\n\nVocê faz a pessoa perguntar “tá tudo bem?” umas nove vezes por dia. Bloqueia, desbloqueia, vê se ela viu que você bloqueou. Já terminou pra ver se a pessoa vinha atrás, e ela não veio, e você contou pra todo mundo que foi ela que terminou.\n\nNinguém aqui vai te mandar pra terapia num quiz. Mas se um amigo te mandou esse link com uma carinha rindo, ele tava falando sério.",
+      "image": "outcome-eb02e91b8a7cd57b.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "yellow",
+      "subject": [
+        {
+          "photo": "cat-startled",
+          "at": [
+            640,
+            215
+          ],
+          "wide": 400,
+          "share": [
+            850,
+            250,
+            360
+          ]
+        }
+      ],
+      "pocket": 690,
+      "pocketColour": "#ff2447",
+      "stickers": [
+        [
+          "flag",
+          170,
+          250,
+          260,
+          -12
+        ],
+        [
+          "flag",
+          1130,
+          230,
+          230,
+          12
+        ],
+        [
+          "flag",
+          1060,
+          560,
+          300,
+          -6
+        ],
+        [
+          "flag",
+          270,
+          560,
+          200,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUANTAS",
+            125,
+            165,
+            "#fff",
+            290
+          ],
+          [
+            "RED",
+            270,
+            215,
+            "#ff2447",
+            180
+          ],
+          [
+            "FLAGS?",
+            420,
+            215,
+            "#ff2447",
+            300
+          ]
+        ],
+        "stickers": [
+          [
+            "flag",
+            1110,
+            160,
+            190,
+            12
+          ],
+          [
+            "flag",
+            480,
+            255,
+            190,
+            8
+          ]
+        ],
+        "goAt": [
+          290,
+          560
+        ],
+        "pocket": 0
+      }
+    },
+    "f1": {
+      "rays": "ice",
+      "stickers": [
+        [
+          "flag",
+          320,
+          320,
+          420,
+          -4
+        ]
+      ]
+    },
+    "f3": {
+      "rays": "lime",
+      "stickers": [
+        [
+          "flag",
+          190,
+          330,
+          280,
+          -12
+        ],
+        [
+          "flag",
+          450,
+          330,
+          280,
+          12
+        ],
+        [
+          "flag",
+          320,
+          300,
+          330,
+          0
+        ]
+      ]
+    },
+    "f7": {
+      "rays": "yellow",
+      "stickers": [
+        [
+          "flag",
+          130,
+          230,
+          190,
+          -14
+        ],
+        [
+          "flag",
+          510,
+          230,
+          190,
+          14
+        ],
+        [
+          "flag",
+          230,
+          190,
+          200,
+          -6
+        ],
+        [
+          "flag",
+          410,
+          190,
+          200,
+          6
+        ],
+        [
+          "flag",
+          150,
+          440,
+          210,
+          -10
+        ],
+        [
+          "flag",
+          490,
+          440,
+          210,
+          10
+        ],
+        [
+          "flag",
+          320,
+          370,
+          300,
+          0
+        ]
+      ]
+    },
+    "f12": {
+      "rays": "orange",
+      "stickers": [
+        [
+          "flag",
+          80,
+          120,
+          180,
+          -20
+        ],
+        [
+          "flag",
+          208,
+          120,
+          180,
+          17
+        ],
+        [
+          "flag",
+          335,
+          120,
+          180,
+          14
+        ],
+        [
+          "flag",
+          463,
+          120,
+          180,
+          11
+        ],
+        [
+          "flag",
+          125,
+          285,
+          180,
+          8
+        ],
+        [
+          "flag",
+          252,
+          285,
+          180,
+          5
+        ],
+        [
+          "flag",
+          380,
+          285,
+          180,
+          2
+        ],
+        [
+          "flag",
+          507,
+          285,
+          180,
+          -1
+        ],
+        [
+          "flag",
+          80,
+          450,
+          180,
+          -4
+        ],
+        [
+          "flag",
+          208,
+          450,
+          180,
+          -7
+        ],
+        [
+          "flag",
+          335,
+          450,
+          180,
+          -10
+        ],
+        [
+          "flag",
+          463,
+          450,
+          180,
+          -13
+        ],
+        [
+          "flag",
+          330,
+          330,
+          320,
+          4
+        ]
+      ]
+    },
+    "f30": {
+      "rays": "black",
+      "stickers": [
+        [
+          "flag",
+          80,
+          120,
+          130,
+          -20
+        ],
+        [
+          "flag",
+          165,
+          120,
+          130,
+          17
+        ],
+        [
+          "flag",
+          250,
+          120,
+          130,
+          14
+        ],
+        [
+          "flag",
+          335,
+          120,
+          130,
+          11
+        ],
+        [
+          "flag",
+          420,
+          120,
+          130,
+          8
+        ],
+        [
+          "flag",
+          505,
+          120,
+          130,
+          5
+        ],
+        [
+          "flag",
+          110,
+          225,
+          130,
+          2
+        ],
+        [
+          "flag",
+          195,
+          225,
+          130,
+          -1
+        ],
+        [
+          "flag",
+          280,
+          225,
+          130,
+          -4
+        ],
+        [
+          "flag",
+          365,
+          225,
+          130,
+          -7
+        ],
+        [
+          "flag",
+          450,
+          225,
+          130,
+          -10
+        ],
+        [
+          "flag",
+          535,
+          225,
+          130,
+          -13
+        ],
+        [
+          "flag",
+          80,
+          330,
+          130,
+          -16
+        ],
+        [
+          "flag",
+          165,
+          330,
+          130,
+          -19
+        ],
+        [
+          "flag",
+          250,
+          330,
+          130,
+          18
+        ],
+        [
+          "flag",
+          335,
+          330,
+          130,
+          15
+        ],
+        [
+          "flag",
+          420,
+          330,
+          130,
+          12
+        ],
+        [
+          "flag",
+          505,
+          330,
+          130,
+          9
+        ],
+        [
+          "flag",
+          110,
+          435,
+          130,
+          6
+        ],
+        [
+          "flag",
+          195,
+          435,
+          130,
+          3
+        ],
+        [
+          "flag",
+          280,
+          435,
+          130,
+          0
+        ],
+        [
+          "flag",
+          365,
+          435,
+          130,
+          -3
+        ],
+        [
+          "flag",
+          450,
+          435,
+          130,
+          -6
+        ],
+        [
+          "flag",
+          535,
+          435,
+          130,
+          -9
+        ],
+        [
+          "flag",
+          80,
+          540,
+          130,
+          -12
+        ],
+        [
+          "flag",
+          165,
+          540,
+          130,
+          -15
+        ],
+        [
+          "flag",
+          250,
+          540,
+          130,
+          -18
+        ],
+        [
+          "flag",
+          335,
+          540,
+          130,
+          19
+        ],
+        [
+          "flag",
+          420,
+          540,
+          130,
+          16
+        ],
+        [
+          "flag",
+          505,
+          540,
+          130,
+          13
+        ],
+        [
+          "flag",
+          330,
+          330,
+          380,
+          4
+        ]
+      ]
+    },
+    "q1": "red flag 📱 👀",
+    "q2": "pink 🍷 ❤️ 🔎",
+    "q3": "cyan say\"tá tudo bem?\" 😐 flag",
+    "q4": "orange ⏰ \"20:00\" 🚿",
+    "q5": "purple 🤪 ❓ flag",
+    "q6": "yellow 🙏 💐 flag",
+    "q7": "indigo 📱 💔 \"EX\"",
+    "q8": "lime 🍻 🎉 👋",
+    "q9": "red 🥊 💥 flag:#ffe11a",
+    "q10": "teal cat-startled ❌ flag"
+  },
+  "cover": "cover-sd096a190bbaf78c6.webp"
+}

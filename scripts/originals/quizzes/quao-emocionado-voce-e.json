@@ -1,0 +1,765 @@
+{
+  "slug": "quao-emocionado-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão emocionado você é? Teste pra quem já pensou no nome dos filhos",
+  "description": "Terceiro encontro e você já sabe a cor das paredes da sala. Dez perguntas pra medir o seu nível de emocionado, de geladeira até casamento na praia.",
+  "tags": [
+    "Humor",
+    "Amor",
+    "Relacionamento"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Emocionado é quem recebeu um “bom dia” e já foi ver preço de aliança. O Brasil tá cheio, e ainda bem, porque sem emocionado não existia sertanejo, não existia novela e metade das pessoas que você conhece não tinha nascido.\n\nAs perguntas são sobre começo de namoro, que é quando o emocionado aparece. Se você já casou, responde lembrando de como foi. E se foi no terceiro mês, a gente já tem uma ideia do resultado.",
+    "what_youll_learn": "O seu nível, de 4% a 130%, e o que a pessoa do outro lado tá pensando enquanto você escolhe o padrinho. Em todos os níveis dá pra ser feliz, muda só a velocidade.",
+    "how_scoring_works": "Cinco níveis. A resposta soma mais no nível dela e menos nos do lado. Ninguém aqui acha feio gostar rápido. O feio é fazer lista de convidados sem avisar a outra pessoa."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A pessoa mandou “bom dia” com um coração",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "“Bom dia”",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "Respondi com um coração menor",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Mostrei pra minha amiga",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Tirei print pra ver de novo mais tarde",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Liguei pra minha mãe",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-779c04305de095f6.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Primeiro encontro foi bom. O que você faz no caminho de casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍞",
+          "label": "Vejo se tem pão em casa",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Ouço música olhando pela janela",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Mando “adorei hoje” antes de virar a esquina",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔎",
+          "label": "Procuro o nome dos pais dela na internet",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤔",
+          "label": "Penso se foi bom mesmo",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        }
+      ],
+      "image": "question-1e5f2a52c7bfaf1e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Quando você muda a foto de casal pra foto de perfil?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏞️",
+          "label": "Nunca. A minha é uma paisagem",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "Depois de um ano, e com calma",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏸️",
+          "label": "Quando a outra pessoa mudar",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💍",
+          "label": "No dia do pedido",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "A gente já tem foto junto, ela que não viu ainda",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-f1fc89a6def79d8e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "A pessoa falou que gosta de cachorro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "Legal",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐶",
+          "label": "Eu também",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✌️",
+          "label": "A gente vai ter dois",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏷️",
+          "label": "O nome vai ser Bento, e o outro Tapioca",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐩",
+          "label": "Perguntei a raça preferida, só por perguntar",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        }
+      ],
+      "image": "question-6c26b0300e98d33b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Faz seis horas que ela não responde",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "Nem reparei",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "Deve estar trabalhando",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟢",
+          "label": "Vi se tava online, só uma vez",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎢",
+          "label": "Já perdoei, já briguei e já perdoei de novo",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✉️",
+          "label": "Escrevi uma carta. Tá linda",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-9ddbebd083670516.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Quem sabe que vocês tão saindo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤐",
+          "label": "Ninguém perguntou",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👤",
+          "label": "Um amigo",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "O grupo todo",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧅",
+          "label": "Minha família, e minha tia já quer saber se ela come cebola",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚕",
+          "label": "O uber de ontem, a moça da farmácia e o padre",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-da21d2a8df07c813.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Tocou uma música romântica na hora em que vocês se beijaram",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔇",
+          "label": "Não ouvi música nenhuma",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "Lembro do refrão, mais ou menos",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "É a nossa música. Ela ainda não sabe",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💒",
+          "label": "Vai ser a da entrada, em versão de violino",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "Achei engraçado e contei no outro dia",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        }
+      ],
+      "image": "question-4a2550bdae8c8265.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual presente você dá no primeiro mês?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "Tem presente no primeiro mês?",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "Um chocolate",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Um livro que ela falou uma vez que queria",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Um álbum com as fotos do mês",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⭐",
+          "label": "Uma estrela com o nome dela, registrada",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-1eec96d77e3c3fbb.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Falaram pra você ir devagar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "Eu tô parado",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐌",
+          "label": "Já vou devagar",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😮‍💨",
+          "label": "Tô tentando",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💘",
+          "label": "Quem falou isso nunca amou",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎊",
+          "label": "Devagar como? Já demos sinal no salão",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-9772fb49715ee604.webp"
+    },
+    {
+      "id": "q10",
+      "title": "E se não der certo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Não deu, vida que segue",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Fico quieto uns dias",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍨",
+          "label": "Fico mal, como um pote de sorvete e passa",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✂️",
+          "label": "Tatuagem nova, cabelo novo, cidade nova",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Como assim “se”?",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-ea2265fed9108175.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "e4",
+      "title": "4% emocionado",
+      "description": "Uma geladeira. Das antigas, daquelas que duram.\n\nA pessoa falou que gosta de você e você respondeu “que legal”. Já faz sete meses que vocês saem toda sexta e, quando perguntam, você diz que tá “conhecendo”. Ela já conheceu a sua avó.\n\nFala uma coisa boa pra essa pessoa hoje, com palavras. Emoji de joinha não conta como palavra.",
+      "image": "outcome-8d98175b56d4089b.webp"
+    },
+    {
+      "key": "e27",
+      "title": "27% emocionado",
+      "description": "Você gosta, só que gosta com o freio de mão puxado.\n\nEscreveu uma mensagem enorme, leu, achou demais, apagou e mandou “hahaha”. Contou pra um amigo só, e fez ele jurar. No fundo você já sabe o que vai dar de aniversário, falta quatro meses e tá tudo certo.\n\nDa próxima vez manda a mensagem enorme. Pode dar errado, mas pelo menos rende assunto.",
+      "image": "outcome-3c79ed334028b334.webp"
+    },
+    {
+      "key": "e55",
+      "title": "55% emocionado",
+      "description": "Tá no ponto. Nem queima, nem fica cru.\n\nVocê se empolga, conta pra três amigas, ouve duas falarem pra ir devagar e fica com a opinião da terceira. Faz playlist, mas não manda. Pensou no nome do cachorro de vocês, porque filho achou que era exagero.\n\nÉ um bom lugar pra ficar. Quem anda com você não morre de tédio e também não acorda noivo.",
+      "image": "outcome-290bbdeeb050ed61.webp"
+    },
+    {
+      "key": "e83",
+      "title": "83% emocionado",
+      "description": "Segundo encontro e você já mandou “chegou bem?” pra mãe da pessoa.\n\nVocê sabe a cor das paredes, o bairro e quem não vai ser convidado. Chora em casamento de gente que não conhece. Se a pessoa demora pra responder você já viveu o término inteiro dentro da cabeça, com trilha sonora, e quando chega o “oi, tava no banho” vocês voltam mais fortes.\n\nRespira. E continua, porque quando dá certo com você, dá muito certo.",
+      "image": "outcome-f51075ba08f797b1.webp"
+    },
+    {
+      "key": "e130",
+      "title": "130% emocionado",
+      "description": "Olhou, sorriu, casou.\n\nFoi no ônibus. A pessoa ofereceu o lugar e você já tinha visto a chácara, o buffet e a banda do seu primo. Quando ela desceu na Consolação vocês já tinham dois filhos, um deles meio rebelde, e você ficou viúvo no banco do corredor.\n\nA gente não vai te pedir pra mudar. Só pede uma coisa: antes de fazer a tatuagem, pergunta o sobrenome.",
+      "image": "outcome-556a8eefa2f9d7e0.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "pink",
+      "subject": [
+        {
+          "photo": "golden-party",
+          "at": [
+            640,
+            265
+          ],
+          "wide": 270,
+          "share": [
+            800,
+            270,
+            235
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "heart",
+          180,
+          240,
+          210,
+          -14
+        ],
+        [
+          "heart",
+          1110,
+          190,
+          150,
+          16
+        ],
+        [
+          "heart",
+          250,
+          560,
+          130,
+          10
+        ],
+        [
+          "heart",
+          1140,
+          830,
+          170,
+          -12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUÃO",
+            120,
+            170,
+            "#fff",
+            270
+          ],
+          [
+            "EMOCIONADO",
+            270,
+            172,
+            "#ffe11a",
+            300
+          ],
+          [
+            "VOCÊ É?",
+            420,
+            170,
+            "#fff",
+            270
+          ]
+        ],
+        "stickers": [
+          [
+            "heart",
+            1110,
+            110,
+            140,
+            14
+          ]
+        ],
+        "goAt": [
+          270,
+          552
+        ]
+      }
+    },
+    "e4": "#4ab8ff+#7fd0ff polar-bear",
+    "e27": "lime tortoise",
+    "e55": "yellow kitten",
+    "e83": "orange puppy-brown",
+    "e130": "hot golden-party heart heart",
+    "q1": "yellow ☀️ say\"bom dia\" ❤️",
+    "q2": "indigo 🚶 🌙 ❤️",
+    "q3": "pink 📸 👫 ❤️",
+    "q4": "orange golden-party ❤️ 🦴",
+    "q5": "cyan ⏳ 📱 😶",
+    "q6": "teal 🤫 👫 📣",
+    "q7": "hot 🎶 💋 🎻",
+    "q8": "red 🎁 ❤️ \"1 MÊS\"",
+    "q9": "lime tortoise 🛑 say\"devagar!\"",
+    "q10": "grape 💔 🌧️ 🍦"
+  },
+  "cover": "cover-s5db7d7825d0879ba.webp"
+}

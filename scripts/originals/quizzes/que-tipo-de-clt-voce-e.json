@@ -1,0 +1,659 @@
+{
+  "slug": "que-tipo-de-clt-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que tipo de CLT você é? Do que resolve tudo ao rei do atestado",
+  "description": "Tem o que já tá de férias na cabeça, o da rádio corredor e o que manda e-mail às onze da noite. Dez perguntas pra saber quem você é na firma.",
+  "tags": [
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Toda empresa tem as mesmas seis pessoas. Muda o crachá, muda o café, mas sempre tem um que sabe da demissão antes do RH e um que tá “finalizando” a mesma planilha desde a Copa.\n\nResponde pensando na sua firma de verdade, não na entrevista. Se você tiver fazendo isso no horário de trabalho, a gente já sabe uma parte do resultado.",
+    "what_youll_learn": "Qual dos seis bichos da firma é você: a preguiça, a abelha, o papagaio, a coruja, a raposa ou o cavalo que já viu a porteira aberta. Tem o que os colegas falam quando você sai da sala e o que o seu chefe finge que não vê.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um tipo e 1 pra um vizinho. Dá pra ser um tipo na segunda e outro na sexta, e quase todo mundo é preguiça em dezembro. Serve pra PJ, estagiário e funcionário público também, só muda o tamanho da reclamação."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Segunda, oito da manhã. Como você chega?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕶️",
+          "label": "De óculos escuros",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✅",
+          "label": "Já tava aqui",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗞️",
+          "label": "Com uma novidade",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩺",
+          "label": "Não chego. Tô no médico",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Olhando a porta de saída",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-c2e64881d6da16a2.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Marcaram reunião às cinco e meia da tarde de sexta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "Entro com a câmera desligada e lavo a louça",
+          "outcomeWeights": {
+            "preguica": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "Eu que fiz a apresentação",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "Vou, quero ver a cara de todo mundo",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦷",
+          "label": "Justo nessa hora eu tenho dentista",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Foi nessa reunião que eu decidi",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        }
+      ],
+      "image": "question-f97ebaebcbf56ed2.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O que tem na sua mesa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "Um travesseirinho de pescoço",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧰",
+          "label": "Grampeador, remédio, carregador, tudo que os outros pedem",
+          "outcomeWeights": {
+            "abelha": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Um bolo pra dividir com quem tiver assunto",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Três canecas da mesma noite",
+          "outcomeWeights": {
+            "coruja": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📦",
+          "label": "Nada. Já levei tudo pra casa",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "raposa": 1
+          }
+        }
+      ],
+      "image": "question-44eb16f11b733b4a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O chefe perguntou: “Consegue pegar mais uma coisinha?”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😖",
+          "label": "“Consigo”, e engoli seco",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "“Pra quando?”, com cara de dor",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "Pego, mas faço de madrugada",
+          "outcomeWeights": {
+            "coruja": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "“Aumentou o salário?”",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Silêncio. Uma hora ele passa",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        }
+      ],
+      "image": "question-a88af36bc3c1d087.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Alguém foi mandado embora",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "Eu já sabia. E sei quem é o próximo",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "O serviço veio pra mim",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤑",
+          "label": "Que inveja, pegou o fundo de garantia",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Quem era?",
+          "outcomeWeights": {
+            "preguica": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-7b6fa74782fe49d5.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Que horas você almoça?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕛",
+          "label": "Meio-dia em ponto, até uma e quarenta",
+          "outcomeWeights": {
+            "preguica": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥪",
+          "label": "Um lanche em cima do teclado",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Na hora que o povo do RH desce",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "Não sinto fome aqui dentro",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-b4fdc1856bfe6cd9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Tem um grupo da firma sem o chefe. Qual é a sua parte?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Eu criei",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Respondo às onze da noite, quando leio",
+          "outcomeWeights": {
+            "coruja": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📎",
+          "label": "Mando a vaga dos outros lugares",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔕",
+          "label": "Tá silenciado desde o primeiro dia",
+          "outcomeWeights": {
+            "preguica": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙏",
+          "label": "Pergunto se alguém pode bater meu ponto",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        }
+      ],
+      "image": "question-a9ce5576236753a1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "A sua desculpa preferida",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📡",
+          "label": "“A internet caiu aqui”",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕰️",
+          "label": "Não uso desculpa, uso hora extra",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👉",
+          "label": "“Achei que era pro Cláudio fazer”",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "“Só vi agora”, à meia-noite",
+          "outcomeWeights": {
+            "coruja": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "A verdade: não quis",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-6cc7f48b0a3131a4.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Chegou o amigo secreto da empresa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Organizei, sorteei e tô cobrando o povo",
+          "outcomeWeights": {
+            "abelha": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "Sei quem tirou quem",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💊",
+          "label": "Comprei no caminho, numa farmácia",
+          "outcomeWeights": {
+            "raposa": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛒",
+          "label": "Comprei às duas da manhã pela internet",
+          "outcomeWeights": {
+            "coruja": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "Tomara que seja o último",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "preguica": 1
+          }
+        }
+      ],
+      "image": "question-4f2af28641ed6566.webp"
+    },
+    {
+      "id": "q10",
+      "title": "E se você ganhasse na loteria hoje?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧑‍💼",
+          "label": "Continuava trabalhando, vai que precisam de mim",
+          "outcomeWeights": {
+            "abelha": 2,
+            "coruja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "Nunca mais ninguém me via, nem pra buscar a caneca",
+          "outcomeWeights": {
+            "cavalo": 2,
+            "raposa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📄",
+          "label": "Pedia pra me mandarem embora, por causa da multa",
+          "outcomeWeights": {
+            "raposa": 2,
+            "cavalo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Contava pra uma pessoa só. Meio-dia a firma inteira sabia",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "abelha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "Dormia três dias e decidia depois",
+          "outcomeWeights": {
+            "preguica": 2,
+            "coruja": 1
+          }
+        }
+      ],
+      "image": "question-d60b7ed857665c46.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "preguica",
+      "title": "A preguiça: já tá de férias na cabeça",
+      "description": "Seu corpo bate ponto. A cabeça foi embora em outubro.\n\nVocê abre a planilha, olha pra ela, ela olha pra você e os dois decidem que hoje não. Só que tem um negócio: quando você faz, faz direito, e é por isso que ninguém te demite. O seu chefe já reparou e resolveu que não vai comentar.\n\nTira as férias de verdade. Vinte dias, celular desligado, aí a gente conversa.",
+      "image": "outcome-91d9749b379063fd.webp"
+    },
+    {
+      "key": "abelha",
+      "title": "A abelha: resolve tudo e não aprendeu a falar não",
+      "description": "A impressora travou e gritaram o seu nome. Você é do financeiro.\n\nTodo mundo te adora, e é bom desconfiar disso. Você cobre as férias dos outros, sabe onde fica o registro de água e no dia que faltou por causa de febre o setor parou. Recebeu um elogio na reunião e mais duas tarefas.\n\nTreina no espelho: “essa semana eu não consigo”. Só isso, sem explicar o motivo.",
+      "image": "outcome-d6076c86eb39f88d.webp"
+    },
+    {
+      "key": "papagaio",
+      "title": "O papagaio: a rádio corredor",
+      "description": "Você soube da demissão do Cláudio antes do Cláudio.\n\nNão é por maldade, a informação que te procura. Senta uma pessoa do seu lado no refeitório e em seis minutos ela contou do divórcio. Você sai com o segredo e chega na mesa seguinte sem ele.\n\nA diretoria devia te pagar por fora. Enquanto não paga, cuidado com o que escreve no chat da empresa, que aquele ali a TI lê.",
+      "image": "outcome-71b3400c15a5a067.webp"
+    },
+    {
+      "key": "coruja",
+      "title": "A coruja: manda e-mail às onze da noite",
+      "description": "“Desculpa o horário.” Você sempre pede desculpa e sempre manda.\n\nDe dia tem reunião, tem gente chamando, tem o Cláudio. À noite rende, e às onze e quarenta você tá com o cabelo preso num lápis resolvendo o que o setor inteiro não resolveu. Os outros acordam com sete mensagens suas e uma culpa que não era deles.\n\nExiste um botão de programar envio. Bota pra oito da manhã e deixa o povo achar que você madrugou.",
+      "image": "outcome-90939ee111701cf8.webp"
+    },
+    {
+      "key": "raposa",
+      "title": "A raposa: rei do atestado",
+      "description": "Segunda de chuva e você acordou com uma dor. A dor sabe a escala.\n\nVocê conhece a CLT melhor que o advogado da empresa, emenda feriado que ninguém viu no calendário e tem um dentista que não acaba nunca. E o pior é que entrega, sempre no último minuto, com cara de quem sofreu.\n\nSó presta atenção pra não matar a mesma avó duas vezes. No setor tem uma abelha que anota.",
+      "image": "outcome-20948751710eae69.webp"
+    },
+    {
+      "key": "cavalo",
+      "title": "O cavalo: vai pedir conta na segunda",
+      "description": "Vai mesmo. Dessa vez vai.\n\nVocê fala isso desde 2023, já escreveu a carta, já ensaiou no banho e já contou pra todo mundo, menos pra quem precisava. Aí cai o vale, alguém traz bolo e fica pra outra segunda.\n\nOlha a vaga primeiro, depois faz o discurso. E se um dia for sair galopando, avisa a abelha, porque o seu serviço vai cair nela.",
+      "image": "outcome-26c6e2dd02b14fc5.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "yellow",
+      "subject": [
+        {
+          "photo": "sloth",
+          "at": [
+            640,
+            225
+          ],
+          "wide": 300,
+          "share": [
+            840,
+            240,
+            250
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "17:59",
+          200,
+          220,
+          190,
+          -8,
+          "#fff"
+        ],
+        [
+          "clock",
+          1110,
+          260,
+          210,
+          8
+        ],
+        [
+          "Zzz…",
+          1110,
+          560,
+          200,
+          10,
+          "#fff"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUE TIPO",
+            125,
+            170,
+            "#fff",
+            280
+          ],
+          [
+            "DE CLT",
+            280,
+            215,
+            "#ff2447",
+            280
+          ],
+          [
+            "VOCÊ É?",
+            435,
+            170,
+            "#fff",
+            290
+          ]
+        ],
+        "stickers": [
+          [
+            "Zzz…",
+            1100,
+            130,
+            130,
+            10,
+            "#fff"
+          ]
+        ],
+        "goAt": [
+          290,
+          562
+        ]
+      }
+    },
+    "preguica": "lime sloth",
+    "abelha": "yellow bee",
+    "papagaio": "red grey-parrot",
+    "coruja": "grape owl-angry",
+    "raposa": "teal fox",
+    "cavalo": "blue horse",
+    "q1": "yellow sloth ☕ \"08:00\"",
+    "q2": "red 💻 \"17:30\" 😱",
+    "q3": "teal 🖥️ ☕ 📎",
+    "q4": "orange 👔 sayl\"só mais uma / coisinha…\" 😰",
+    "q5": "purple 📦 😢 🚪",
+    "q6": "lime 🍛 ⏰ 🍽️",
+    "q7": "cyan 📱 💬 🤫",
+    "q8": "pink 🤥 📶 💬",
+    "q9": "red 🎁 🎄 ❓",
+    "q10": "green 🤑 🎰 💰"
+  },
+  "cover": "cover-sbd9a56f38b409b57.webp"
+}

@@ -1,0 +1,579 @@
+{
+  "slug": "quiz-infantil",
+  "type": "TRIVIA",
+  "title": "Quiz infantil: 15 perguntas pra criança com respostas",
+  "description": "Quem põe ovo, quantas patas tem a aranha e de que cor fica azul com amarelo. Quinze perguntas fáceis pra ler em voz alta pra criançada.",
+  "tags": [
+    "Conhecimentos",
+    "Curiosidades"
+  ],
+  "settings": {
+    "show_correct_answers": true
+  },
+  "intro_content": {
+    "context": "Esse aqui é pra você, adulto, ler em voz alta. Funciona no carro, na sala de espera e em festa de aniversário quando o bolo atrasa.\n\nAs perguntas foram pensadas pra faixa de uns 5 a 9 anos, com bicho, cor, corpo e coisa de casa. Tem duas em que a criança costuma saber mais do que o adulto, e uma delas é a da baleia.",
+    "what_youll_learn": "Quantas das quinze a criança acerta, com todas as respostas no fim. Se ela errar, dá pra aproveitar e contar o porquê. Se você errar, fala que foi de propósito.",
+    "how_scoring_works": "Um ponto por acerto, e todo mundo ganha aplauso. Pra duas crianças, uma responde as ímpares e a outra as pares. Não precisa de conta nem de nome pra jogar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual desses bichos põe ovo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐔",
+          "label": "Galinha",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🐶",
+          "label": "Cachorro",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🐮",
+          "label": "Vaca",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐱",
+          "label": "Gato",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-90179d156b1b881c.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Se misturar azul com amarelo, que cor aparece?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🟣",
+          "label": "Roxo",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Rosa",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🟢",
+          "label": "Verde",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🟠",
+          "label": "Laranja",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-bc2a9d7490c8c0f6.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Quantas patas tem uma aranha?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "4️⃣",
+          "label": "4",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "6️⃣",
+          "label": "6",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "8️⃣",
+          "label": "8",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🔟",
+          "label": "10",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-38a5370ef2f50f6f.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Quem dá o leite que vira queijo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐮",
+          "label": "A vaca",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🌊",
+          "label": "O cavalo-marinho",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🐔",
+          "label": "A galinha",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐊",
+          "label": "O jacaré",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-251a038b629fa400.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Quantos dias tem uma semana?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "5️⃣",
+          "label": "5",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "6️⃣",
+          "label": "6",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "7️⃣",
+          "label": "7",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🔟",
+          "label": "10",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-f50456250c33e25f.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Qual bicho carrega a casa nas costas?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦒",
+          "label": "A girafa",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🐵",
+          "label": "O macaco",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🐰",
+          "label": "O coelho",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐌",
+          "label": "O caracol",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-985f1c4290cff009.webp"
+    },
+    {
+      "id": "q7",
+      "title": "O que a abelha faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥛",
+          "label": "Leite",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "Queijo",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🍯",
+          "label": "Mel",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🧵",
+          "label": "Seda",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-cb5825025d783507.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual planeta é a nossa casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🟠",
+          "label": "Júpiter",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🌍",
+          "label": "Terra",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "sticker": "🔴",
+          "label": "Marte",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🪐",
+          "label": "Saturno",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-5a605f89326d532f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual é o bicho mais alto do mundo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦒",
+          "label": "A girafa",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🐴",
+          "label": "O cavalo",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🐫",
+          "label": "O camelo",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐘",
+          "label": "O elefante",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-8b485e4eb3b70c03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Quantas cores a gente costuma contar no arco-íris?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "3",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "5",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "7",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "12",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-1ca4b4f173f80881.webp"
+    },
+    {
+      "id": "q11",
+      "title": "A baleia é um peixe?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍼",
+          "label": "Não, é um mamífero",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🔵",
+          "label": "Só a azul",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🦎",
+          "label": "Não, é um réptil",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐟",
+          "label": "Sim, o maior de todos",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-82ef4f151f4277b1.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Que bicho o girino vira quando cresce?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦎",
+          "label": "Lagartixa",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🐸",
+          "label": "Sapo",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "sticker": "🐢",
+          "label": "Tartaruga",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐟",
+          "label": "Peixe",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-1838d34271f88e2d.webp"
+    },
+    {
+      "id": "q13",
+      "title": "Com qual parte do corpo a gente sente o cheiro?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦵",
+          "label": "Joelho",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "💪",
+          "label": "Cotovelo",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "👂",
+          "label": "Orelha",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "👃",
+          "label": "Nariz",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-b74c49ecb4b99cab.webp"
+    },
+    {
+      "id": "q14",
+      "title": "Quantos lados tem um triângulo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "3️⃣",
+          "label": "3",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "4️⃣",
+          "label": "4",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "5️⃣",
+          "label": "5",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "6️⃣",
+          "label": "6",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-1f3cb3bac0954293.webp"
+    },
+    {
+      "id": "q15",
+      "title": "O que a gente faz antes de atravessar a rua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "Fecha o olho",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "Corre",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Olha pro celular",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Olha pros dois lados",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-a5e6c72c7afc141b.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "#ff3b3b+#ff9f1a+#ffe11a+#46d160+#21b7ff+#a45bff",
+      "subject": [
+        {
+          "photo": "giraffe~",
+          "at": [
+            665,
+            235
+          ],
+          "wide": 530,
+          "share": [
+            840,
+            260,
+            420
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "balloon",
+          170,
+          260,
+          260,
+          -8,
+          "#ff2447"
+        ],
+        [
+          "balloon",
+          1110,
+          230,
+          240,
+          8,
+          "#8b1fe0"
+        ],
+        [
+          "star",
+          1100,
+          560,
+          170,
+          10
+        ],
+        [
+          "sun",
+          230,
+          600,
+          200,
+          0
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUIZ",
+            160,
+            230
+          ],
+          [
+            "INFANTIL",
+            340,
+            215,
+            "#ffe11a"
+          ]
+        ],
+        "stickers": [
+          [
+            "balloon",
+            1115,
+            130,
+            170,
+            8,
+            "#ff2447"
+          ]
+        ],
+        "go": "15 PERGUNTAS",
+        "goAt": [
+          300,
+          520
+        ]
+      }
+    },
+    "q1": "yellow 🥚 🐾 ❓",
+    "q2": "cyan 🎨 🔵 🟡",
+    "q3": "purple 🕷️ 🕸️ ❓",
+    "q4": "lime 🧀 🥛 ❓",
+    "q5": "orange 📅 ☀️ 🌙",
+    "q6": "green 🏠 🐾 ❓",
+    "q7": "yellow bee 🌻 ❓",
+    "q8": "indigo 🚀 ⭐ 👩‍🚀",
+    "q9": "lime 📏 🌳 ☁️",
+    "q10": "cyan 🌈 ☀️ 🌧️",
+    "q11": "blue 🐋 🌊 ❓",
+    "q12": "teal 💧 🌿 ❓",
+    "q13": "pink 🌹 😌 🍪",
+    "q14": "orange 🔺 📐 ❓",
+    "q15": "red 🚦 🚗 🚸"
+  },
+  "cover": "cover-sa8bd0497e996b378.webp"
+}

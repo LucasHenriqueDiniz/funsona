@@ -1,0 +1,655 @@
+{
+  "slug": "que-tipo-de-ex-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que tipo de ex você é? Tem o que some e o que curte foto antiga",
+  "description": "Você já foi ex de alguém. Descubra qual: o que some do mapa, o que vira amigo, o da mensagem de madrugada ou o que ficou com o cachorro.",
+  "tags": [
+    "Humor",
+    "Relacionamento",
+    "Amor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo tem uma história com ex e todo mundo conta essa história no papel de quem sofreu. Só que a conta não fecha, porque em algum lugar tem uma pessoa contando a mesma história e o ex é você.\n\nA gente separou os seis tipos que mais aparecem. Se quiser confirmar o resultado, tem uma pessoa que sabe a resposta certa. Mas não manda o link pra ela, não. Ou manda, se você for do tipo quatro.",
+    "what_youll_learn": "Qual dos seis ex você é, do que evapora até o que já tá namorando na semana seguinte. Cada resultado vem com o que o seu ex provavelmente fala de você, e com um conselho que você não pediu.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um tipo e 1 pra outro parecido. Se empatar na sua cabeça, normal: tem gente que é um ex diferente pra cada namoro."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Terminou. O que você faz na primeira noite?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚫",
+          "label": "Bloqueio tudo e vou dormir",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🖼️",
+          "label": "Vejo as fotos desde o começo",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "Ligo pra saber se a pessoa chegou bem",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📦",
+          "label": "Separo o que é meu numa caixa",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕺",
+          "label": "Saio com os amigos e volto com um número novo",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-b5aa455939821da9.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A pessoa postou foto com alguém. E aí?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Que foto? Não sigo mais",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "Vi antes dela postar no feed",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Conheço, foi eu que apresentei",
+          "outcomeWeights": {
+            "amigo": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Mandei “tá feliz, né” e apaguei",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😎",
+          "label": "Tranquilo, eu também tô com alguém",
+          "outcomeWeights": {
+            "proximo": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-e41af0c5a59b3f4a.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Você ainda tem alguma coisa dela em casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Joguei fora na mesma semana",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "Um moletom. Eu uso",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "Tudo dela, a gente se vê sempre",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Tenho uma lista do que ela ainda tem meu",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-604e99de85742bc8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Tocou a música de vocês no mercado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍅",
+          "label": "Continuei escolhendo tomate",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "Gravei e mandei pra pessoa",
+          "outcomeWeights": {
+            "oi": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍪",
+          "label": "Parei no corredor dos biscoitos e fiquei lá",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎵",
+          "label": "Que música? Eu tenho uma com cada um",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-81f7b44bb5e9709f.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Como foi a última conversa de vocês?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "Não teve",
+          "outcomeWeights": {
+            "some": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Durou quatro horas e a gente se abraçou",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "Sobre quem fica com a panela de pressão",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Já teve umas seis últimas conversas",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Rapidinha, eu tinha um compromisso",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-11f2c56228657a97.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que os seus ex falam de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "“Nunca mais vi”",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "“Vê todos os meus stories”",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "“Gosto demais, mas não dava”",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "“Superou rápido, viu”",
+          "outcomeWeights": {
+            "proximo": 2,
+            "some": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "“Me cobrou a metade da pizza”",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "curte": 1
+          }
+        }
+      ],
+      "image": "question-7d45e84a4a37df5e.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Aniversário do seu ex",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "Nem lembrei",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "Lembrei uma semana antes e fingi que não",
+          "outcomeWeights": {
+            "curte": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Fui na festa e levei o bolo",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎙️",
+          "label": "Parabéns à meia-noite em ponto, com áudio",
+          "outcomeWeights": {
+            "oi": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "Aproveitei pra perguntar da minha furadeira",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-161ec51ab85586ae.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Quanto tempo até o próximo namoro?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥷",
+          "label": "Não faço ideia, sumi de lá também",
+          "outcomeWeights": {
+            "some": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "Uns anos. Tô bem assim. Tô, sim",
+          "outcomeWeights": {
+            "curte": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "Quando aparecer alguém legal",
+          "outcomeWeights": {
+            "amigo": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏁",
+          "label": "Já tava no próximo",
+          "outcomeWeights": {
+            "proximo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥺",
+          "label": "Depende. Você acha que ela volta?",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        }
+      ],
+      "image": "question-2565df6915a588c6.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Encontrou o ex na fila do banco",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Mudei de banco",
+          "outcomeWeights": {
+            "some": 2,
+            "cachorro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕵️",
+          "label": "Fiquei olhando de longe e contei pra seis pessoas",
+          "outcomeWeights": {
+            "curte": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☕",
+          "label": "A gente saiu pra tomar um café",
+          "outcomeWeights": {
+            "amigo": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Cumprimentei e apresentei a pessoa que tava comigo",
+          "outcomeWeights": {
+            "proximo": 2,
+            "amigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Aproveitei a fila pra resolver a conta de luz",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "amigo": 1
+          }
+        }
+      ],
+      "image": "question-bcd789b9d241f8c6.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Fala a verdade: o que você sente quando vê o nome da pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪨",
+          "label": "Nada. Juro",
+          "outcomeWeights": {
+            "some": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "Um negócio no estômago",
+          "outcomeWeights": {
+            "curte": 2,
+            "oi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤗",
+          "label": "Carinho",
+          "outcomeWeights": {
+            "amigo": 2,
+            "proximo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "Vontade de escrever “oi”",
+          "outcomeWeights": {
+            "oi": 2,
+            "curte": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😡",
+          "label": "Raiva do liquidificador",
+          "outcomeWeights": {
+            "cachorro": 2,
+            "some": 1
+          }
+        }
+      ],
+      "image": "question-7681f27c0121d3d5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "some",
+      "title": "O ex que evapora",
+      "description": "Um dia tinha, no outro não tinha mais. Nem o perfil.\n\nVocê não brigou, não chorou na frente de ninguém e não mandou áudio. Pegou a sua escova de dente e sumiu com uma eficiência que a Receita Federal queria ter. Seu ex até hoje não sabe se você mudou de cidade ou de planeta.\n\nFunciona, só que às vezes a pessoa ficou sem entender o que aconteceu, e uma mensagem de três linhas resolvia. Fica pra próxima.",
+      "image": "outcome-b292cb6fea397e05.webp"
+    },
+    {
+      "key": "curte",
+      "title": "O ex da curtida de 2019",
+      "description": "Escorregou o dedo, né? Numa foto de Porto de Galinhas de seis anos atrás. Às duas da manhã.\n\nVocê jura que superou e passa pano no próprio histórico. Não manda mensagem, não liga, não aparece. Mas vê o story em trinta segundos e sabe que ele trocou de sofá.\n\nSilencia o perfil por um mês. Não precisa deixar de seguir, a gente sabe que você não vai. Só silencia.",
+      "image": "outcome-b3efe893f373cd13.webp"
+    },
+    {
+      "key": "amigo",
+      "title": "O ex que vira amigo",
+      "description": "Vocês terminaram num sábado e no domingo você foi ajudar a carregar o guarda-roupa.\n\nSua ex-sogra te chama pra almoço, você conhece o namorado novo e achou ele gente boa, até indicou um dentista. É bonito de verdade. Também deixa todo mundo meio confuso, principalmente o namorado novo.\n\nSó confere de vez em quando se é amizade ou se é um jeito educado de não ir embora.",
+      "image": "outcome-6f69543f4c741d2d.webp"
+    },
+    {
+      "key": "oi",
+      "title": "O ex do “oi, sumida”",
+      "description": "Três da manhã. O celular da outra pessoa acende. É você.\n\n“Oi, sumida.” “Sonhei com você.” “Tocou nossa música aqui.” Nem tocou, você que colocou. O problema é que você é uma graça às três da manhã, e às nove, quando a pessoa responde, você já tá na reunião e com vergonha.\n\nDorme com o celular em outro cômodo. A saudade passa na hora do café, pode testar.",
+      "image": "outcome-47423982d577f7cc.webp"
+    },
+    {
+      "key": "proximo",
+      "title": "O ex que já tá namorando",
+      "description": "O sofá ainda tava quente.\n\nTerminou na quinta e no outro fim de semana já tinha foto de casal com legenda de “tudo no tempo certo”. Você não faz por mal: não aguenta silêncio dentro de casa e gosta de verdade, toda vez, de cada pessoa. O seu ex é que soube pela foto.\n\nTenta passar um domingo inteiro sem ninguém. Um. Leva um livro, se ajudar.",
+      "image": "outcome-b8f7832facb05fab.webp"
+    },
+    {
+      "key": "cachorro",
+      "title": "O ex que ficou com o cachorro",
+      "description": "O amor acabou e começou a negociação.\n\nVocê tem uma lista. A panela de pressão é sua, a senha do streaming é sua, metade do liquidificador é discutível. O cachorro tem guarda compartilhada, com planilha. Seu ex te descreve como uma pessoa justa e fala isso com um pouco de medo.\n\nDeixa o liquidificador ir. Você vai se sentir muito melhor e ele já tava com cheiro de vitamina velha.",
+      "image": "outcome-345899e04c5b4fc9.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "purple",
+      "subject": [
+        {
+          "photo": "opossum",
+          "at": [
+            640,
+            225
+          ],
+          "wide": 440,
+          "share": [
+            850,
+            270,
+            400
+          ]
+        }
+      ],
+      "pocket": 640,
+      "pocketColour": "#4d0b8f",
+      "stickers": [
+        [
+          "say",
+          1060,
+          210,
+          330,
+          6,
+          "oi, sumida"
+        ],
+        [
+          "broken",
+          190,
+          270,
+          210,
+          -12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUE TIPO",
+            130,
+            170,
+            "#fff",
+            280
+          ],
+          [
+            "DE EX",
+            290,
+            215,
+            "#ffe11a",
+            260
+          ],
+          [
+            "VOCÊ É?",
+            440,
+            170,
+            "#fff",
+            290
+          ]
+        ],
+        "pocket": 560,
+        "goAt": [
+          290,
+          566
+        ],
+        "stickers": [
+          [
+            "say",
+            1075,
+            110,
+            230,
+            6,
+            "oi, sumida"
+          ]
+        ]
+      }
+    },
+    "some": "lime chameleon",
+    "curte": "purple owl-angry",
+    "amigo": "yellow dog-black-white",
+    "oi": "grape opossum",
+    "proximo": "pink hummingbird",
+    "cachorro": "orange street-dog-lying",
+    "q1": "purple 🌙 💔 🛏️",
+    "q2": "pink 📸 👫 💢",
+    "q3": "orange 📦 👕 🧸",
+    "q4": "lime 🛒 🎶 🍅",
+    "q5": "indigo 💬 😢 ⏰",
+    "q6": "cyan 🗣️ 👂 💬",
+    "q7": "hot 🎂 🎈 🎁",
+    "q8": "teal ⏳ 💍 ❤️",
+    "q9": "yellow 🏦 👀 \"SENHA 47\"",
+    "q10": "grape opossum ❤️‍🩹 📱"
+  },
+  "cover": "cover-se040b9161a820b57.webp"
+}

@@ -1,0 +1,681 @@
+{
+  "slug": "quem-e-voce-no-grupo-da-familia",
+  "type": "PERSONALITY",
+  "title": "Quem é você no grupo da família? Tem sempre um que saiu e voltou",
+  "description": "O galo do bom dia, o papagaio da corrente, o que silenciou até 2040. Dez perguntas pra descobrir qual bicho você é no grupo da família.",
+  "tags": [
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O nome do grupo tem o sobrenome de vocês e três emojis de coração. Tem 34 pessoas, das quais seis falam, e uma delas é a tia que descobriu as figurinhas em 2021 e nunca mais escreveu uma palavra.\n\nSe o seu grupo tiver mais de um neste resultado, manda o teste lá. Só não manda depois das dez da noite, que a sua avó dorme com o som ligado.",
+    "what_youll_learn": "Qual dos sete você é: o galo, o papagaio, o gato, a elefanta, o ganso, o suricato ou o pato. E o que a família comenta de você no outro grupo, que existe, e em que você não tá.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um bicho e 1 pra outro. Se você ficou em dúvida em tudo, você é o suricato, porque suricato lê o grupo inteiro e não sabe explicar o que fez lá."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Que horas são as suas mensagens no grupo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐓",
+          "label": "Antes do sol",
+          "outcomeWeights": {
+            "galo": 2,
+            "elefanta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗞️",
+          "label": "Na hora que chega a notícia",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "ganso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❓",
+          "label": "Que mensagens?",
+          "outcomeWeights": {
+            "gato": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Qualquer uma, e nem sempre fui eu que mandei",
+          "outcomeWeights": {
+            "pato": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "De madrugada, quando eu tô com raiva",
+          "outcomeWeights": {
+            "ganso": 2,
+            "papagaio": 1
+          }
+        }
+      ],
+      "image": "question-1b733ded0443bf37.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Aniversário do seu primo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "Eu avisei todo mundo ontem",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "Mandei um bolo piscando com o nome errado",
+          "outcomeWeights": {
+            "pato": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Vi os parabéns dos outros e pensei “depois eu mando”",
+          "outcomeWeights": {
+            "suricato": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "Descobri em março. Era em janeiro",
+          "outcomeWeights": {
+            "gato": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💰",
+          "label": "Dei parabéns e cobrei uma coisa",
+          "outcomeWeights": {
+            "ganso": 2,
+            "elefanta": 1
+          }
+        }
+      ],
+      "image": "question-de3f9b9fa2693fe7.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Alguém escreveu “gente, sobre a ceia”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍿",
+          "label": "Lá vem. Peguei a pipoca",
+          "outcomeWeights": {
+            "suricato": 2,
+            "ganso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "Já fiz a lista de quem leva o quê",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥤",
+          "label": "Apareci no dia, com um refrigerante quente",
+          "outcomeWeights": {
+            "gato": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "“A ceia do ano passado foi na minha casa e ninguém lavou um prato”",
+          "outcomeWeights": {
+            "ganso": 2,
+            "elefanta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎥",
+          "label": "Mandei uma receita com um vídeo de oito minutos",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "galo": 1
+          }
+        }
+      ],
+      "image": "question-a9b1c9a5a199bcc6.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Qual figurinha você mais usa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌹",
+          "label": "Uma rosa com brilho",
+          "outcomeWeights": {
+            "galo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😇",
+          "label": "Um anjo dizendo amém",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "A foto do meu tio dormindo, que a família inteira usa",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👍",
+          "label": "Um joinha, e olhe lá",
+          "outcomeWeights": {
+            "gato": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙈",
+          "label": "Uma que eu mandei sem ver o que tava escrito",
+          "outcomeWeights": {
+            "pato": 2,
+            "papagaio": 1
+          }
+        }
+      ],
+      "image": "question-f1454abd966ab68f.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Chegou um áudio de 9 minutos da sua tia",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Ouvi inteiro e respondi por tópicos",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏩",
+          "label": "Ouvi em dobro, de noite, e fiquei quieto",
+          "outcomeWeights": {
+            "suricato": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "Mandei um de 11",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "ganso": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😳",
+          "label": "Apertei sem querer no meio da reunião",
+          "outcomeWeights": {
+            "pato": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-899d0183e47f005c.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Adicionaram uma pessoa nova no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💐",
+          "label": "Dei as boas-vindas com uma flor",
+          "outcomeWeights": {
+            "galo": 2,
+            "elefanta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧐",
+          "label": "Quem é? Ninguém perguntou, eu perguntei",
+          "outcomeWeights": {
+            "ganso": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔍",
+          "label": "Já olhei a foto, o status e a cidade",
+          "outcomeWeights": {
+            "suricato": 2,
+            "elefanta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "Achei que era eu",
+          "outcomeWeights": {
+            "pato": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-c7d2ec561aa762ac.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Alguém falou de política",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☕",
+          "label": "Mandei uma foto de um café pra mudar o clima",
+          "outcomeWeights": {
+            "galo": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📹",
+          "label": "Tenho um vídeo sobre isso",
+          "outcomeWeights": {
+            "papagaio": 2,
+            "ganso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "Agora vocês vão me ouvir",
+          "outcomeWeights": {
+            "ganso": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "Só fui saber no almoço",
+          "outcomeWeights": {
+            "gato": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏦",
+          "label": "Li as 212 mensagens na fila do mercado",
+          "outcomeWeights": {
+            "suricato": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-66c833374c29677f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Você saiu do grupo alguma vez?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Três, e voltei nas três",
+          "outcomeWeights": {
+            "ganso": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👍",
+          "label": "Uma vez, com o dedão, e nem vi",
+          "outcomeWeights": {
+            "pato": 2,
+            "gato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔕",
+          "label": "Sair chama atenção. Eu silencio",
+          "outcomeWeights": {
+            "gato": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Eu sou administrador. Se eu sair, acaba",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😇",
+          "label": "Nunca, imagina, é a família",
+          "outcomeWeights": {
+            "galo": 2,
+            "elefanta": 1
+          }
+        }
+      ],
+      "image": "question-a25ec359d40e9c56.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Foto de família. O que acontece?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Eu mando de novo todo mês, pra recordar",
+          "outcomeWeights": {
+            "galo": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏷️",
+          "label": "Marco o nome de cada um e o ano",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😑",
+          "label": "Reclamo que eu saí de olho fechado e postaram assim mesmo",
+          "outcomeWeights": {
+            "ganso": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦶",
+          "label": "Mandei a errada, uma do meu pé",
+          "outcomeWeights": {
+            "pato": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Salvei e não falei nada",
+          "outcomeWeights": {
+            "suricato": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-a9aa216796f7e63e.webp"
+    },
+    {
+      "id": "q10",
+      "title": "A sua avó escreveu “cadê vocês?”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "“Bom dia, vó!”, e era nove da noite",
+          "outcomeWeights": {
+            "galo": 2,
+            "pato": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Liguei pra ela",
+          "outcomeWeights": {
+            "elefanta": 2,
+            "galo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😳",
+          "label": "Fiquei com vergonha e passei lá no domingo",
+          "outcomeWeights": {
+            "gato": 2,
+            "suricato": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "“Eu tô aqui, vó. Quem não aparece é o resto”",
+          "outcomeWeights": {
+            "ganso": 2,
+            "papagaio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "Vi. Todo mundo viu. Ninguém respondeu",
+          "outcomeWeights": {
+            "suricato": 2,
+            "gato": 1
+          }
+        }
+      ],
+      "image": "question-53eaaf5fdafef110.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "galo",
+      "title": "O galo do bom dia",
+      "description": "Cinco e quarenta da manhã. Uma rosa, um pôr do sol e a frase “Que Deus abençoe o seu sábado”.\n\nVocê nunca falhou um dia. A família reclama, silencia, faz piada, mas no dia que não chegou a rosa ligaram pra saber se você tava vivo. Isso é carinho, só vem com glitter.\n\nPode continuar. Só confere o dia da semana antes de mandar, que semana passada foi “feliz sexta” numa quarta.",
+      "image": "outcome-e9be95d2d8ee84de.webp"
+    },
+    {
+      "key": "papagaio",
+      "title": "O papagaio da corrente",
+      "description": "“Repassando.”\n\nVocê não inventou a notícia, só achou importante. O remédio com limão, o golpe novo, o áudio de um médico que ninguém conhece. A sua sobrinha responde com um link desmentindo e você responde com uma figurinha de anjo.\n\nFaz um trato com ela: antes de repassar, manda só pra sobrinha. Se ela não responder em dez minutos, aí pode.",
+      "image": "outcome-71b3400c15a5a067.webp"
+    },
+    {
+      "key": "gato",
+      "title": "O gato que silenciou até 2040",
+      "description": "São 1.482 mensagens não lidas e você dorme muito bem, obrigado.\n\nAlguém morreu, alguém casou, mudaram o Natal de casa e você ficou sabendo na porta da casa errada. Quando te marcam com arroba você responde em dois dias com um “opa, vi agora”. Ninguém acredita e ninguém liga.\n\nEnsina a sua mãe a te ligar quando for importante. Ela já liga, eu sei. Mas aí atende.",
+      "image": "outcome-58f55da3ddcba587.webp"
+    },
+    {
+      "key": "elefanta",
+      "title": "A elefanta que lembra de tudo",
+      "description": "Sem você não tinha aniversário nessa família.\n\nVocê sabe o dia de cada um, o nome da namorada nova, a alergia do primo e quem ficou devendo a carne de 2019. Organiza a vaquinha e bota do seu bolso a parte de quem não pagou. A sua mensagem de parabéns tem foto antiga, e nela alguém sempre tá de franja.\n\nNo seu aniversário avisa com antecedência. Eles vão esquecer. Foi você que acostumou mal.",
+      "image": "outcome-6f94cb4709ccf663.webp"
+    },
+    {
+      "key": "ganso",
+      "title": "O ganso da briga",
+      "description": "Era sobre o amigo secreto e virou o inventário da casa da vó.\n\nVocê não começa, você “só respondeu”. Escreve um textão, apaga, e deixa ali “mensagem apagada”, que assusta mais do que o textão. Já saiu do grupo três vezes, e das três voltou porque te chamaram, ou porque você pediu pra te chamarem.\n\nQuer um conselho? Digita tudo e manda pra você mesmo. Amanhã lê. Depois a gente vê.",
+      "image": "outcome-a6c70f8805f60071.webp"
+    },
+    {
+      "key": "suricato",
+      "title": "O suricato que lê tudo e não fala nada",
+      "description": "O visto azul é seu. Sempre em quatro segundos.\n\nVocê sabe de tudo, viu a foto do exame, acompanhou a briga em tempo real com um pacote de biscoito e não deu nem um joinha. No almoço, alguém começa a contar e você fala “eu vi”. Aí cai a ficha de todo mundo que tem você ali.\n\nResponde uma vez por semana, uma figurinha que seja. A sua tia acha que você tá bravo com ela.",
+      "image": "outcome-59b1a19f2ccce131.webp"
+    },
+    {
+      "key": "pato",
+      "title": "O pato do áudio sem querer",
+      "description": "Um minuto e doze de barulho de sacola, um passarinho e, no finzinho, você falando mal da maionese da Neide.\n\nA Neide ouviu.\n\nVocê também já mandou no grupo da família uma coisa que era pra outra pessoa, ligou de vídeo do banheiro e reagiu com risada numa notícia de falecimento. É a melhor pessoa desse grupo e a única que ninguém consegue odiar. Compra uma capinha que fecha.",
+      "image": "outcome-b2392642afcee059.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "#ff7a3d+#ffb35c",
+      "subject": [
+        {
+          "photo": "rooster",
+          "at": [
+            640,
+            215
+          ],
+          "wide": 390,
+          "share": [
+            850,
+            270,
+            370
+          ]
+        }
+      ],
+      "pocket": 540,
+      "pocketColour": "#ff3d7f",
+      "stickers": [
+        [
+          "BOM DIA!",
+          1035,
+          200,
+          140,
+          8,
+          "#ffe11a"
+        ],
+        [
+          "rose",
+          170,
+          250,
+          230,
+          -14
+        ],
+        [
+          "rose",
+          1110,
+          470,
+          200,
+          12
+        ],
+        [
+          "spark",
+          330,
+          130,
+          80,
+          0
+        ],
+        [
+          "spark",
+          300,
+          430,
+          70,
+          0
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUEM É VOCÊ",
+            125,
+            150,
+            "#fff",
+            300
+          ],
+          [
+            "NO GRUPO DA",
+            260,
+            140,
+            "#fff",
+            300
+          ],
+          [
+            "FAMÍLIA?",
+            410,
+            200,
+            "#ffe11a",
+            300
+          ]
+        ],
+        "pocket": 500,
+        "stickers": [
+          [
+            "rose",
+            1110,
+            130,
+            150,
+            12
+          ]
+        ],
+        "goAt": [
+          300,
+          556
+        ]
+      }
+    },
+    "galo": "#ff7a3d+#ffb35c rooster rose",
+    "papagaio": "red grey-parrot",
+    "gato": "indigo cat-asleep \"Zzz…\"",
+    "elefanta": "pink elephant",
+    "ganso": "lime goose",
+    "suricato": "yellow meerkat",
+    "pato": "cyan ducklings",
+    "q1": "orange rooster 🌅 \"05:12\"",
+    "q2": "pink 🎂 🎈 🎉",
+    "q3": "red 🍗 🎄 📋",
+    "q4": "purple 🌹 ✨ 😇",
+    "q5": "cyan 🎙️ 👂 \"9 MIN\"",
+    "q6": "lime 👋 👤 ➕",
+    "q7": "blue 🗳️ 💥 😬",
+    "q8": "yellow 🚪 📱 👋",
+    "q9": "teal 📸 👨‍👩‍👧‍👦 😁",
+    "q10": "hot 👵 ❤️ say\"cadê vocês?\""
+  },
+  "cover": "cover-se301fbb2f637e07b.webp"
+}

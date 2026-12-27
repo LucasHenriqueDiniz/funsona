@@ -1,0 +1,674 @@
+{
+  "slug": "qual-personagem-de-stranger-things-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Stranger Things você é? Teste de Hawkins",
+  "description": "Eleven, Steve, Dustin, Max, Lucas, Nancy ou Hopper? Dez perguntas com cenas da série pra saber quem você seria em Hawkins. Tem spoiler.",
+  "tags": [
+    "Séries",
+    "TV",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Hawkins é uma cidade pequena com um laboratório horrível, um shopping que pegou fogo e as crianças mais desobedientes dos anos 80. Se fosse no Brasil, a mãe do Mike resolvia tudo na segunda temporada com um chinelo.\n\nO teste pergunta o que você faz quando a luz pisca, quem você liga primeiro e o que tem no seu walkman. Dá pra fazer antes de ver tudo, mas tem spoiler até a quarta temporada.",
+    "what_youll_learn": "Quem você é entre sete: Eleven, Steve, Dustin, Max, Lucas, Nancy ou Hopper. E o que você faria nos primeiros dez minutos com um demogorgon na sala.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro parecido. O Steve é quem mais aparece, e a gente jura que não mexeu na conta. Todo mundo quer ser a babá."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A luz da sala começou a piscar",
+      "gif": "2A4B1DpUJxSAHhc6cG",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏏",
+          "label": "Peguei o taco de beisebol",
+          "outcomeWeights": {
+            "steve": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "Fiquei olhando pra ela até parar",
+          "outcomeWeights": {
+            "eleven": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📻",
+          "label": "Peguei o rádio e chamei todo mundo",
+          "outcomeWeights": {
+            "dustin": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔦",
+          "label": "Fui descobrir de onde vem",
+          "outcomeWeights": {
+            "nancy": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💸",
+          "label": "“Eu pago essa conta pra quê?”",
+          "outcomeWeights": {
+            "hopper": 2,
+            "steve": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O que você come quando o mundo tá acabando?",
+      "gif": "3ohhwLCRptkjfHHiuY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧇",
+          "label": "Waffle congelado, sem descongelar",
+          "outcomeWeights": {
+            "eleven": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "Chocolate, guardei três na mochila",
+          "outcomeWeights": {
+            "dustin": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍦",
+          "label": "Sorvete, e em horário de trabalho",
+          "outcomeWeights": {
+            "steve": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "Nada, eu tô pensando",
+          "outcomeWeights": {
+            "nancy": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☕",
+          "label": "Café. Puro. De ontem",
+          "outcomeWeights": {
+            "hopper": 2,
+            "nancy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Um amigo sumiu. Primeiro passo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗺️",
+          "label": "Mapa, lanterna, bicicleta",
+          "outcomeWeights": {
+            "lucas": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📸",
+          "label": "Mostrei a foto dele pra cidade inteira",
+          "outcomeWeights": {
+            "nancy": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "Fecho o olho e procuro",
+          "outcomeWeights": {
+            "eleven": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚶‍♀️",
+          "label": "Vou sozinha, ninguém precisa saber",
+          "outcomeWeights": {
+            "max": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✋",
+          "label": "“Vocês ficam aqui.” Ninguém ficou",
+          "outcomeWeights": {
+            "hopper": 2,
+            "steve": 1
+          }
+        }
+      ],
+      "image": "question-f98f28b46b115f26.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Os seus amigos inventaram um plano ruim",
+      "gif": "TKdU6SJVhhbwU2B49a",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📝",
+          "label": "O plano é meu",
+          "outcomeWeights": {
+            "dustin": 2,
+            "nancy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😒",
+          "label": "É péssimo. Que horas a gente sai?",
+          "outcomeWeights": {
+            "lucas": 2,
+            "steve": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚗",
+          "label": "Eu dirijo, mas só dessa vez",
+          "outcomeWeights": {
+            "steve": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙄",
+          "label": "Falei que não ia e fui",
+          "outcomeWeights": {
+            "max": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "Proibi",
+          "outcomeWeights": {
+            "hopper": 2,
+            "nancy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Que música te salva?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Uma que eu ouço umas trinta vezes por dia",
+          "outcomeWeights": {
+            "max": 2,
+            "nancy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚗",
+          "label": "A que tava tocando no carro naquela noite",
+          "outcomeWeights": {
+            "steve": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Qualquer uma, em dueto, no pior momento",
+          "outcomeWeights": {
+            "dustin": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕺",
+          "label": "Uma antiga, que eu danço sozinho na cozinha",
+          "outcomeWeights": {
+            "hopper": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "Prefiro o silêncio",
+          "outcomeWeights": {
+            "eleven": 2,
+            "nancy": 1
+          }
+        }
+      ],
+      "image": "question-e085b2cbd35d5c19.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Chegou uma pessoa nova na turma",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧐",
+          "label": "Quem é ela, de onde veio e por que ninguém me consultou?",
+          "outcomeWeights": {
+            "lucas": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Já apresentei pra todo mundo",
+          "outcomeWeights": {
+            "dustin": 2,
+            "steve": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Observei uns dois dias",
+          "outcomeWeights": {
+            "eleven": 2,
+            "nancy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "A pessoa nova sou eu",
+          "outcomeWeights": {
+            "max": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚗",
+          "label": "Dei carona e uns conselhos sobre cabelo",
+          "outcomeWeights": {
+            "steve": 2,
+            "dustin": 1
+          }
+        }
+      ],
+      "image": "question-390385ffd1a67900.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Sua mentira mais comum",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "“Tô bem”",
+          "outcomeWeights": {
+            "max": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "“A gente só vai estudar”",
+          "outcomeWeights": {
+            "nancy": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😒",
+          "label": "“Eu não tava preocupado”",
+          "outcomeWeights": {
+            "hopper": 2,
+            "steve": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😏",
+          "label": "“Eu já sabia”",
+          "outcomeWeights": {
+            "steve": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤝",
+          "label": "Amigos não mentem",
+          "outcomeWeights": {
+            "eleven": 2,
+            "lucas": 1
+          }
+        }
+      ],
+      "image": "question-9a4bffdc1facbc91.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual fantasia você usaria no Halloween?",
+      "gif": "3o7qiZd2ORhXiqoEDe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👯",
+          "label": "Combinada com os amigos, e ficou perfeita",
+          "outcomeWeights": {
+            "dustin": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "A mesma do ano passado",
+          "outcomeWeights": {
+            "hopper": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧟",
+          "label": "A mais assustadora, e dei susto em todo mundo",
+          "outcomeWeights": {
+            "max": 2,
+            "nancy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💇",
+          "label": "Uma que deixe o cabelo livre",
+          "outcomeWeights": {
+            "steve": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👻",
+          "label": "Lençol com dois furos",
+          "outcomeWeights": {
+            "eleven": 2,
+            "hopper": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Falaram pra você ficar fora disso",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Já tô dentro",
+          "outcomeWeights": {
+            "nancy": 2,
+            "max": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "“São crianças. Alguém tem que ir junto”",
+          "outcomeWeights": {
+            "steve": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "Fiz um bico e fui escondido",
+          "outcomeWeights": {
+            "dustin": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Fiquei. Por uns quatro minutos",
+          "outcomeWeights": {
+            "lucas": 2,
+            "steve": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔒",
+          "label": "A porta deles trancou sozinha",
+          "outcomeWeights": {
+            "eleven": 2,
+            "max": 1
+          }
+        }
+      ],
+      "image": "question-dfbc43aa17104c1f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Acabou tudo. O que sobrou?",
+      "gif": "sH5P7fo4RKXNzoTN2z",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫂",
+          "label": "Um abraço no meio da rua",
+          "outcomeWeights": {
+            "dustin": 2,
+            "eleven": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥊",
+          "label": "Um olho roxo",
+          "outcomeWeights": {
+            "steve": 2,
+            "lucas": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❓",
+          "label": "Perguntas, várias",
+          "outcomeWeights": {
+            "nancy": 2,
+            "dustin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "Um bilhete que eu não vou ler agora",
+          "outcomeWeights": {
+            "max": 2,
+            "hopper": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❤️",
+          "label": "Quem importa",
+          "outcomeWeights": {
+            "hopper": 2,
+            "lucas": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "eleven",
+      "title": "Você é a Eleven",
+      "description": "Fala pouco. E quando fala, a porta abre sozinha.\n\nA Eleven, a Onze da dublagem, aprendeu a viver entre pessoas depois de grande: o que é amigo, o que é mentira, o que é waffle. Você também passou um tempo se sentindo de outro planeta e ainda ensaia ligação antes de ligar. Quem ganha a sua confiança ganha uma pessoa que atravessa parede por ela.\n\nSe o nariz sangrar, para. Se não sangrar, para também, de vez em quando.",
+      "gif": "yeGlLaAR6U3Q5XCUGo"
+    },
+    {
+      "key": "steve",
+      "title": "Você é o Steve",
+      "description": "Entrou na história como o babaca do topete e virou a mãe de seis crianças.\n\nO Steve é a prova de que dá pra melhorar em público. Você já foi metido, já foi chato, levou umas pancadas e hoje é quem pergunta se todo mundo botou o cinto. Apanha em quase toda briga e entra na próxima.\n\nO cabelo continua sendo importante. Ninguém tá te julgando por isso, a gente quer é saber o que você passa.",
+      "gif": "3oxHQjW3i4vxT6zeM0"
+    },
+    {
+      "key": "dustin",
+      "title": "Você é o Dustin",
+      "description": "“Eu tava certo.” Você fala isso com carinho, mas fala.\n\nCurioso, falante, com um plano que envolve uma bússola e um gato que sumiu. O Dustin faz amizade com qualquer um, do valentão da escola ao bicho que cresceu demais, e é por isso que metade da turma se conheceu.\n\nVocê tem energia de quem adota filhote sem perguntar pra ninguém. Da próxima vez confere a espécie.",
+      "gif": "LYshn1L5aGwCiDZEE3"
+    },
+    {
+      "key": "max",
+      "title": "Você é a Max",
+      "description": "Fone no ouvido, skate no pé e nenhuma vontade de conversar sobre isso.\n\nA Max chegou de fora, levou tempo pra confiar e carregou sozinha uma culpa que não era dela. Você faz igual, responde “tô bem” antes de a pessoa terminar a pergunta. Só que você também é quem corre na direção do problema quando os outros correm pra longe.\n\nMonta aquela lista com as suas músicas preferidas e deixa com alguém. Por garantia.",
+      "gif": "VG8p9letnh8icKgjjW"
+    },
+    {
+      "key": "lucas",
+      "title": "Você é o Lucas",
+      "description": "Alguém tinha que falar que aquilo era uma péssima ideia. Foi você.\n\nO Lucas é o amigo que desconfia primeiro, com razão, e que mesmo assim aparece com o estilingue. Na quarta temporada ele tenta ser popular e descobre que preferia o porão. Você também já quis caber num grupo em que ninguém ria das mesmas coisas que você.\n\nFica com quem fica no hospital com você. Isso aí a série ensinou direito.",
+      "gif": "N54HxnMVMfUs3feXug"
+    },
+    {
+      "key": "nancy",
+      "title": "Você é a Nancy",
+      "description": "Foi atrás da verdade com um caderno numa mão e uma espingarda na outra.\n\nRiram da Nancy no jornal, mandaram ela buscar café, e ela descobriu a história do ano. Você tem essa teimosia: ouviu “deixa isso pra lá” e aí é que não deixou. Seus amigos já aprenderam que discutir com você pede documento.\n\nDorme um pouco. O mistério tá lá amanhã, e o seu quarto tá um caos.",
+      "gif": "e5RFqMGSEtdYUHM2Yj"
+    },
+    {
+      "key": "hopper",
+      "title": "Você é o Hopper",
+      "description": "Café, cigarro que você jura que largou e uma porta que tem que ficar aberta três dedos.\n\nO Hopper resmunga porque se importa. Perdeu muito, se fechou, e uma menina com fome de waffle bagunçou tudo. Você é assim: reclama da visita e põe mais um prato, dá bronca e passa a noite acordado esperando a pessoa voltar.\n\nEscreve aquela carta que você nunca entrega. E entrega.",
+      "gif": "xUOwGkgecYOVxsRi6c"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Netflix nem com os criadores da série. Os GIFs são dos canais oficiais de Stranger Things e da Netflix no GIPHY e tocam direto de lá.",
+    "works": [
+      {
+        "title": "GIFs de Stranger Things",
+        "author": "Stranger Things, no GIPHY",
+        "source": "https://giphy.com/strangerthings"
+      },
+      {
+        "title": "Outros GIFs da série",
+        "author": "Netflix, no GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#4a0512+#7a0c22",
+      "subject": [
+        {
+          "photo": "waffles",
+          "at": [
+            640,
+            330
+          ],
+          "wide": 640,
+          "share": [
+            880,
+            370,
+            520
+          ]
+        }
+      ],
+      "glow": "rgba(255,60,60,.6)",
+      "lights": 40,
+      "stickers": [
+        [
+          "?",
+          1130,
+          640,
+          260,
+          10,
+          "#ff2447"
+        ],
+        [
+          "CORRE!",
+          230,
+          660,
+          160,
+          -8,
+          "#ffd21a"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUEM É VOCÊ EM",
+            235,
+            130,
+            "#fff",
+            290
+          ],
+          [
+            "STRANGER",
+            350,
+            190,
+            "#ff3b52"
+          ],
+          [
+            "THINGS?",
+            480,
+            180,
+            "#ff3b52"
+          ]
+        ],
+        "go": "FAZ O TESTE",
+        "goAt": [
+          300,
+          584
+        ]
+      }
+    },
+    "q3": "red 🔦 🗺️ 🚲",
+    "q5": "indigo 🎧 📼 🎶",
+    "q6": "orange 👋 🚲 🏫",
+    "q7": "grape 🤥 💬 👀",
+    "q9": "teal 🚫 🚪 👀",
+    "scene": "yeGlLaAR6U3Q5XCUGo"
+  },
+  "cover": "cover-s05e4a8e12f3e199e.webp"
+}

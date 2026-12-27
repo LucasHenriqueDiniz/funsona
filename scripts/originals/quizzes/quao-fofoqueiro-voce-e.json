@@ -1,0 +1,764 @@
+{
+  "slug": "quao-fofoqueiro-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão fofoqueiro você é? “Não me conta” e chega a cadeira mais perto",
+  "description": "Teste pra quem fala “eu odeio fofoca” e sabe o nome do amante. Dez perguntas pra medir seu nível, da tartaruga ao papagaio.",
+  "tags": [
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ninguém é fofoqueiro. As pessoas são “bem informadas”, têm “uma preocupação” ou “ficaram sabendo sem querer”. Aqui a gente chama pelo nome, com muito respeito, porque sem fofoca o elevador ia ser um lugar horrível.\n\nResponde pensando na última que você ouviu. Você lembra qual foi. Tá até com vontade de contar.",
+    "what_youll_learn": "O seu nível, de 5% a 115%, e o seu bicho, que vai da tartaruga até o papagaio. Quem passa de 80 recebe também um aviso sobre volume de voz em restaurante.",
+    "how_scoring_works": "Cinco níveis, e cada resposta puxa mais pro dela e menos pros do lado. Fofoca leve é uma coisa, inventar história que estraga a vida dos outros é outra, e essa segunda nem entra na conta porque não tem graça."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Uma amiga chegou falando “você não sabe”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "Não sei mesmo, e tudo bem",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "“O quê?”",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📺",
+          "label": "Desliguei a televisão",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😏",
+          "label": "“Sei. Mas conta, quero ver a sua versão”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "Já puxei a cadeira e pedi um café",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        }
+      ],
+      "image": "question-af0a205537ae9e90.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Tão discutindo no apartamento do lado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔊",
+          "label": "Aumentei o volume do filme",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "Torci pra acabar logo",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔉",
+          "label": "Baixei o volume do filme",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥛",
+          "label": "Copo na parede",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚰",
+          "label": "Fui beber água na cozinha, que é onde ouve melhor",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-4cd209e721a64833.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Pediram pra você guardar segredo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤔",
+          "label": "Já esqueci o que era",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Guardei",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "Contei pro meu travesseiro, que é casado comigo",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👤",
+          "label": "Contei pra uma pessoa que não conhece ninguém envolvido",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "Eu guardei, quem não guardou foi quem eu contei",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-abb152fe03cf80ee.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O casal da faculdade apagou as fotos juntos",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "❓",
+          "label": "Que casal?",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "Fiquei sabendo pelos outros",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Reparei, mas não falei nada",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔍",
+          "label": "Fui ver se eles ainda se seguem",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📲",
+          "label": "Reparei em duas horas e mandei em três grupos",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-1660bb2cdf3d6f9e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O que você faz no salão ou na barbearia?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "Fecho o olho e descanso",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Leio uma revista",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👂",
+          "label": "Fico ouvindo com cara de quem tá lendo uma revista",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎣",
+          "label": "Solto a isca e volto com três histórias",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☁️",
+          "label": "Converso sobre o tempo",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-3b214c0a432183b3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Um conhecido passou de carro com alguém que você não conhece",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Acenei",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "Achei legal",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Pensei nisso no caminho todo",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔢",
+          "label": "Olhei a placa",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Quando ele chegou em casa, a mãe dele já sabia",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-0fdb96f6ea74aab9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Você sabe de uma coisa e a roda tá contando errado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Não é problema meu",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "Deixo, vai que eu que tô errado",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😬",
+          "label": "Faço uma cara e espero alguém perguntar",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "“Gente, não. Senta que eu vou contar desde o começo”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☝️",
+          "label": "Corrijo só um detalhe",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-1c2226973035524b.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Como você começa uma fofoca?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Não começo",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "“Acho que eu nem devia falar”",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😇",
+          "label": "“Ó, não é fofoca, é preocupação”",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚰️",
+          "label": "“Morreu aqui”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "“Você ficou sabendo da Vanessa?”",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        }
+      ],
+      "image": "question-b3eb3ae556b67561.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O perfil da pessoa é trancado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "Então tá",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "Paciência",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Pedi o celular da minha irmã, que segue",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥸",
+          "label": "Eu tenho outro perfil pra isso. Ele se chama Jorge",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔎",
+          "label": "Dei uma olhada na foto, que essa dá pra ver",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-727b174e5d44d7dc.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Se a sua vida virasse fofoca, qual seria a sua reação?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏳",
+          "label": "Ia demorar uns anos pra eu saber",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😔",
+          "label": "Ia ficar chateado",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "Ia querer saber quem começou",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "Ia corrigir as datas",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Fui eu que espalhei",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-b141dbdc91236ee2.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "g5",
+      "title": "5% fofoqueiro: a tartaruga",
+      "description": "Contaram uma bomba pra você e você respondeu “ah, é?”. A pessoa ficou arrasada.\n\nVocê descobre as coisas quando chega o convite de casamento, ou quando o casal já separou e você manda um abraço pros dois. As suas amigas te contam tudo, porque é como falar com um cofre. Um cofre sem expressão nenhuma no rosto.\n\nLevanta pelo menos a sobrancelha. A pessoa merece.",
+      "image": "outcome-3c79ed334028b334.webp"
+    },
+    {
+      "key": "g30",
+      "title": "30% fofoqueiro: a coruja",
+      "description": "Você ouve, arregala o olho e guarda.\n\nNão sai de casa atrás de história, mas se ela pousar no seu galho você escuta até o fim e faz duas perguntas muito boas. Conta pra uma pessoa só, sempre a mesma, e as duas acham que isso não é fofoca.\n\nTá num nível saudável. Dá pra ir num almoço de família e voltar com assunto sem ter causado nenhum.",
+      "image": "outcome-b3efe893f373cd13.webp"
+    },
+    {
+      "key": "g57",
+      "title": "57% fofoqueiro: o gato na janela",
+      "description": "“Não que eu esteja olhando.”\n\nVocê sabe que horas o vizinho chega, que carro deixou a moça do 32 e que ela não tava com a mesma roupa. Foi sem querer, você tava regando a planta. A planta tá boiando faz uma semana.\n\nQuando o assunto esfria, você joga um “e aquele negócio lá?” e fica esperando. Sempre alguém morde.",
+      "image": "outcome-1c806da9de858405.webp"
+    },
+    {
+      "key": "g83",
+      "title": "83% fofoqueiro: o suricato",
+      "description": "Ouviu uma porta bater no outro prédio e já tava de pé.\n\nVocê tem fonte. O porteiro, a manicure, um ex-colega que mudou de cidade e continua mandando relatório. Num bar, consegue participar da sua mesa e acompanhar a do lado, e quando a mesa do lado pede a conta você fica triste.\n\nCuidado com o volume. A pessoa da história tá atrás de você em um a cada cinco restaurantes, a gente não tem dado, mas tem experiência.",
+      "image": "outcome-59b1a19f2ccce131.webp"
+    },
+    {
+      "key": "g115",
+      "title": "115% fofoqueiro: o papagaio",
+      "description": "Você conta pra pessoa a fofoca dela mesma.\n\nJá aconteceu. Ela ouviu até o final e falou “foi comigo”, e você perguntou se tinha sido em março ou em abril, pra corrigir. A sua frase de abertura é “você não ouviu isso de mim” e a de encerramento também, porque depois de você todo mundo ouviu.\n\nO país perde muito não te colocando num jornal. Um pedido só: tem uma pessoa que te contou uma coisa chorando. Essa aí não.",
+      "image": "outcome-71b3400c15a5a067.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "teal",
+      "subject": [
+        {
+          "photo": "macaws",
+          "at": [
+            640,
+            235
+          ],
+          "wide": 430,
+          "share": [
+            860,
+            270,
+            380
+          ]
+        }
+      ],
+      "pocket": 800,
+      "pocketColour": "#007f86",
+      "stickers": [
+        [
+          "say",
+          1055,
+          190,
+          320,
+          6,
+          "menina…"
+        ],
+        [
+          "sayl",
+          215,
+          260,
+          320,
+          -6,
+          "não conta<br>pra ninguém"
+        ],
+        [
+          "say",
+          1080,
+          560,
+          240,
+          -4,
+          "QUÊ?!"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "QUÃO",
+            120,
+            165,
+            "#fff",
+            270
+          ],
+          [
+            "FOFOQUEIRO",
+            270,
+            178,
+            "#ffe11a",
+            305
+          ],
+          [
+            "VOCÊ É?",
+            425,
+            170,
+            "#fff",
+            270
+          ]
+        ],
+        "pocket": 0,
+        "stickers": [
+          [
+            "say",
+            1095,
+            110,
+            200,
+            6,
+            "menina…"
+          ]
+        ],
+        "goAt": [
+          270,
+          556
+        ]
+      }
+    },
+    "g5": "lime tortoise",
+    "g30": "purple owl-angry",
+    "g57": "pink calico",
+    "g83": "yellow meerkat",
+    "g115": "red grey-parrot",
+    "q1": "teal macaws say\"você não sabe…\" ☕",
+    "q2": "red 🏢 💥 👂",
+    "q3": "purple 🤫 🔒 🤐",
+    "q4": "pink 💔 📸 👫",
+    "q5": "orange 💇 ✂️ 👂",
+    "q6": "cyan 🚗 👀 👫",
+    "q7": "lime 🗣️ ❌ 🙄",
+    "q8": "hot 💬 👄 🔥",
+    "q9": "indigo 🔒 👤 🔍",
+    "q10": "yellow 🗞️ 😱 👀"
+  },
+  "cover": "cover-s937572a87264f957.webp"
+}
