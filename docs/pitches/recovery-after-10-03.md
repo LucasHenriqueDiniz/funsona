@@ -230,8 +230,8 @@ from the export.
 língua do quiz". So a quiz has one language, and the English one is another quiz with the same pictures. 89 of the 106 in
 `scripts/originals/` have one; the other 17 only make sense in Brazil. After the write 195 of 195 rows equal their files, the 355
 addresses of the site in English answer 200 with no Portuguese in them but what users wrote, the 638 new pictures answer, and no list
-in Portuguese has an English quiz. The six agents that wrote them read their own work: the titles and covers of all 89 were read again,
-and the whole text of six. The risk: Google may take 89 pages written in one day for bulk content, and in English there is much more
+in Portuguese has an English quiz. Six agents wrote them. The titles and covers of all 89 were read again after
+them, every right answer of the six trivia quizzes, and the whole text of six others. The risk: Google may take 89 pages written in one day for bulk content, and in English there is much more
 competition. To close it: `UPDATE quizzes SET ads_eligible = 0 WHERE language = 'en'`. The sitemap drops `/en` by itself.
 
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
