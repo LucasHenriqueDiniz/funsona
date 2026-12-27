@@ -218,6 +218,7 @@ same counts:
 | 14:38–14:42 | 32 quizzes in, and then open | 698 / 14 / 83 → 698 / 46 / 83 → 698 / 14 / 115 | `2026-12-27-before-32-quizzes.sql` | `0000c5dc-00000000-0000514e-7daba2280d95eeb4bae67e6b37575c21` |
 | 15:41–15:46 | the 17 older quizzes of `scripts/originals/` get the new look (the words stay, and the credits say where the pictures are from now), and 23 quizzes go in and open | 698 / 14 / 115 → 698 / 37 / 115 → 698 / 14 / 138 | `2026-12-27-before-second-wave.sql` | `0000c5eb-00000000-0000514e-1f5abd273a90a8ec98628144ae93d2eb` |
 | 16:01 | three quizzes get the tag `Ano Novo`, which the home looks for | 698 / 14 / 138, no change | `2026-12-27-before-new-year-tag.sql` | `0000c5f2-00000000-0000514e-8ab0b14c9dad1f56530f5ac951d727b4` |
+| 18:26 | the 34 quizzes of the core about brands (above, D10), after the deploy of #143 | 698 / 14 / 138, no change; `others_work` goes from 66 empty / 52 no / 20 yes to 32 / 52 / 54 | `2026-12-27-before-34-brand-quizzes.sql` | `0000c613-00000000-0000514e-f1422d152e3672451e2fc6ba0902a2a5` |
 
 After them every row equals its file, the pages answer 200 with no `noindex` and no broken picture, the pages about brands have no ads
 script, the sitemap has the 138 quizzes of the database, and Bing was told of the new addresses. To undo a look, write the row back
@@ -232,6 +233,7 @@ channels on GIPHY and YouTube, and with `others_work = 1`, so they carry no ads 
   that a verdict asks for, so it reads "inconclusive" whatever the numbers. Whether a rewrite for value helps will not be known.
 - **Q1, the site, can still be read**, over the 66 addresses. The 34 had 803 of the 1,316 impressions of the baseline month, so a return
   would be of the new pages as much as of the old.
+- The other 32 pages say what they said, but for one card of their related quizzes: the 34 have their tags in Portuguese now, and left it.
 - Ten results are gone, most of them for another character, because no official picture of the first one was found. A count kept under an
   old key is not shown (`outcomesOf` in `quiz-counts.ts` lists the results that the quiz has now).
 
