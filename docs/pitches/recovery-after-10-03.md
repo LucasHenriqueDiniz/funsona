@@ -136,6 +136,12 @@ name them:
 Four of them redo a theme of the core with another idea, at another address. Those four stay closed until the read. When the
 owner opens one of the other six, it enters the related quizzes of pages that share a tag, in both groups: log it in the table.
 
+Written on 2026-12-27 between 02:00 and 02:02 UTC with `publish.mjs insert --target remote`. The counts by `status` and
+`ads_eligible` went from 698 / 14 / 66 to 698 / 24 / 66, as in the dry run. The ten rows equal the files, the ten pages answer
+200 with `noindex`, the sitemap still has 84 addresses with none of them, and the 66 pages serve the same head and text as before
+the deploy. The export before the write is `2026-12-26-before-original-quizzes.sql` on the owner's machine, restored and compared.
+The bookmark is `0000c517-00000000-0000514e-068fbb89a4dba69e2978ef2618d21680`. The undo is in the header of `publish.mjs`.
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 
