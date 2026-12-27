@@ -74,7 +74,7 @@ one source of people, typed by its users, and nothing here says that it would ho
 - The skill `cara-de-ia` (on the owner's machine, for every site) runs the blind test and says what to do with a text that fails.
 - A quiz that has to read as written by a person starts from what the owner dictates. Asking the model for another version is
   not a way out.
-- The ten quizzes of `scripts/originals/` went in reading as AI, by the owner's decision, and closed to Google until they are played.
+- The ten quizzes of `scripts/originals/` went in reading as AI, and the owner opened them to Google the same night, knowing it.
 
 ## What this does not establish
 

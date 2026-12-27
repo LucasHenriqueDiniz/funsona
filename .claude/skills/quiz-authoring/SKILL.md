@@ -55,10 +55,9 @@ adding addresses before the read. They live in `scripts/originals/`, outside the
 
 - **A quiz goes in closed** (`ads_eligible = 0`): the link plays, and the page is `noindex`, without ads, out of the lists and
   the sitemap. Playing it is the owner's review. `publish.mjs open … <slug>` is for the ones the owner approves, by name.
-- **A quiz that redoes a theme of the core gets another idea and another address, and stays closed until the read.** Two open
-  pages on one theme compete, and the old one belongs to a pair. Today: `o-que-voce-seria-na-idade-media`,
-  `lobisomem-ou-vampiro-versao-brasileira`, `quatro-cavaleiros-do-apocalipse-do-role`,
-  `qual-pecado-capital-voce-cometeu-essa-semana`.
+- **A quiz that redoes a theme of the core gets another idea and another address.** Two open pages on one theme compete, and until
+  the read the old one belongs to a pair, so opening it is the owner's call. The owner opened the first ten on 2026-12-27, four of
+  them on themes of the core: the pitch names the pairs.
 - **A quiz about something intimate sets `settings.private_result: true`** (`keepsNoResult` in `packages/shared`): the result is
   stored nowhere, other people do not see that somebody played it, and its pages have no ads. Its text says that no quiz tells a
   person's sexuality, and names CVV 188.
