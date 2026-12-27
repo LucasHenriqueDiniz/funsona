@@ -220,10 +220,19 @@ same counts:
 | 15:41–15:46 | the 17 older quizzes of `scripts/originals/` get the new look (the words stay, and the credits say where the pictures are from now), and 23 quizzes go in and open | 698 / 14 / 115 → 698 / 37 / 115 → 698 / 14 / 138 | `2026-12-27-before-second-wave.sql` | `0000c5eb-00000000-0000514e-1f5abd273a90a8ec98628144ae93d2eb` |
 | 16:01 | three quizzes get the tag `Ano Novo`, which the home looks for | 698 / 14 / 138, no change | `2026-12-27-before-new-year-tag.sql` | `0000c5f2-00000000-0000514e-8ab0b14c9dad1f56530f5ac951d727b4` |
 | 18:26 | the 34 quizzes of the core about brands (above, D10), after the deploy of #143 | 698 / 14 / 138, no change; `others_work` goes from 66 empty / 52 no / 20 yes to 32 / 52 / 54 | `2026-12-27-before-34-brand-quizzes.sql` | `0000c613-00000000-0000514e-f1422d152e3672451e2fc6ba0902a2a5` |
+| 20:15–20:17 | 89 quizzes in English go in closed, and open after the deploy of #144. The 89 in Portuguese they come from say where their version is (`settings.versions`) | 698 / 14 / 138 → 698 / 103 / 138 → 698 / 14 / 227 | `2026-12-27-before-89-english-quizzes.sql` | `0000c632-00000000-0000514e-f90db85eac1c063b5943e719a7e004d2` |
 
 After them every row equals its file, the pages answer 200 with no `noindex` and no broken picture, the pages about brands have no ads
 script, the sitemap has the 138 quizzes of the database, and Bing was told of the new addresses. To undo a look, write the row back
 from the export.
+
+**The site in English, since 2026-12-27 (#144).** The owner: "a ideia inicial era tipo o site ter várias línguas e daí o quiz define a
+língua do quiz". So a quiz has one language, and the English one is another quiz with the same pictures. 89 of the 106 in
+`scripts/originals/` have one; the other 17 only make sense in Brazil. After the write 195 of 195 rows equal their files, the 355
+addresses of the site in English answer 200 with no Portuguese in them but what users wrote, the 638 new pictures answer, and no list
+in Portuguese has an English quiz. The six agents that wrote them read their own work: the titles and covers of all 89 were read again,
+and the whole text of six. The risk: Google may take 89 pages written in one day for bulk content, and in English there is much more
+competition. To close it: `UPDATE quizzes SET ads_eligible = 0 WHERE language = 'en'`. The sitemap drops `/en` by itself.
 
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
 a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
@@ -389,6 +398,7 @@ own.
 | D8 | May the write script accept texts no person has reviewed, marked as such? Without it slice 04 cannot run | **Yes, for these 33 only, 2026-12-12**: "pode liberar o script para esses 33". `apply.mjs --unreviewed-experiment`, in PR #24. Any other draft is still refused |
 | D9 | 22 of the 33 drafts are light edits of the live text (slice 02). Run the experiment as it is, or rewrite those further first? | **Rewrite first, 2026-12-12.** The agent's recommendation, taken under Lucas's "vai fazendo automático o que precisa". He was not asked this one directly. Done the same day: 51% → 6% of the live wording on average, 18% at most. Limit and numbers in slice 02 |
 | D10 | Redo now the quizzes of the 66 that are about brands, with the brands' own pictures, and lose Q2? | **Yes, 2026-12-27**, after hearing that they were frozen for the read. 34 quizzes, both groups (above) |
+| D11 | One language to a quiz, and the site in English with quizzes of its own, instead of a translation of each quiz? | **Yes, 2026-12-27**, his own idea: "acho que isso seria bom para aumentar o tráfego". Out the same day (above) |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** nothing until the read. Optional: 2 minutes of
