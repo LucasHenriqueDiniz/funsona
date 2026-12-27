@@ -176,6 +176,17 @@ and only the ten rows changed. The ten pages have no `noindex`, and the 66 serve
 `2026-12-26-before-open-originals.sql`, restored and compared, and the bookmark is
 `0000c521-00000000-0000514e-c89b72a70ae4dae40061fb06ffd3d111`.
 
+The seven went in closed on 2026-12-27 between 06:36 and 06:37 UTC, and were opened at 06:49, after the deploy of #135:
+698 / 14 / 76 became 698 / 21 / 76 and then 698 / 14 / 83, as in the dry run, and only the seven rows changed. The seven rows equal
+the ones of the dry run, and the 189 picture files on R2 equal the local ones. The seven pages have no `noindex`, no ads script and
+no broken picture, and the 66 serve the same head and text as before the deploy. The exports are
+`2026-12-27-before-brand-quizzes.sql` and `2026-12-27-before-open-brand-quizzes.sql`, both restored and compared. The bookmarks are
+`0000c560-00000000-0000514e-e583a67275dd46ff2fd0af2f9baecf94` and `0000c560-0000002a-0000514e-80709b2a29fb8c91abf5a13a8e18ceef`.
+
+They brought back two category pages that had no quiz and answered 404, `/explore/trivia` and `/explore/music`, with one quiz each
+under a long text of ours. A category is offered to Google from three quizzes on: with fewer, visitors can open the page, and it is
+`noindex` and out of the sitemap (101 addresses).
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 
