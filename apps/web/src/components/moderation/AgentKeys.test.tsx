@@ -33,8 +33,8 @@ afterEach(() => act(async () => root.unmount()));
 
 test("one click creates no key: it says what the key allows, and a second button creates it", async () => {
   await click("Criar chave");
-  // A double click, and Enter in the field.
-  await click("Criar chave");
+  // The second click of a double click lands on the same button, which no longer answers. Enter in the field only asks again.
+  expect(button("Criar chave")!.disabled).toBe(true);
   await act(async () => document.querySelector("form")!.requestSubmit());
   expect(created()).toEqual([]);
   expect(document.querySelector("[role=alert]")!.textContent).toContain("sem esperar a sua aprovação");
