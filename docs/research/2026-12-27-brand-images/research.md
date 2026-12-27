@@ -37,9 +37,23 @@ YouTube lets a channel mark a video "Creative Commons Attribution (reuse allowed
 One Piece Odyssey. For a video uploaded before 2025-08-01 [the mark means CC BY 3.0](fetches/youtube-creative-commons.md): anybody
 may copy and adapt it, credit and link beside it. BTS comes from photos of the agency Dispatch, [released the same way and
 reviewed by Wikimedia Commons](fetches/commons-files.md), and the four house crests from a visitor's photos of the studio tour
-(CC BY 2.0). The gods of Percy Jackson are paintings in the public domain, since nothing of Riordan or Disney is free.
+(CC BY 2.0). Nothing of Riordan or Disney is free (3 below).
 
-### 3. Demand (measured, Google Trends, Brazil, 12 months)
+### 3. The third way in: the official video, and photos of the cast
+
+The owner asked why Percy Jackson did not have the film's pictures, and for a DMCA notice. Two answers, both of 2026-12-27:
+
+- **The notice does not cover them.** The American law protects a site from [what its users store](fetches/dmca-section-512.md),
+  not from what the site posts. A still of the film would be ours to answer for. `/rights` has the notice, for what users send and
+  so that whoever is bothered writes to us first.
+- **The trailer may stand on the page.** YouTube's terms let any site show a video [through its player](fetches/youtube-embed-terms.md),
+  so a quiz carries `settings.video` with the id, the title and the owner's channel. It works for every brand with a channel, the
+  ones with no free picture included: Disney, Netflix, HBO Max, Crunchyroll. Each video was checked to play in Brazil inside another site.
+
+The gods of Percy Jackson are now the actors who play them, in photos of events with a free licence, instead of paintings. Apollo
+is still a painting: no free photo of either of his actors was found.
+
+### 4. Demand (measured, Google Trends, Brazil, 12 months)
 
 Average interest beside "quiz de conhecimentos gerais" = 1.0, with `docs/research/2026-12-26-quiz-demand/queries/trends.py`.
 
@@ -57,11 +71,11 @@ Average interest beside "quiz de conhecimentos gerais" = 1.0, with `docs/researc
 Harry Potter peaks in the week of 2026-12-27: the series opened on HBO Max on 2026-12-25, with an episode every Sunday from
 2027-01-03 to 2027-02-07 ([dates](fetches/harry-potter-series-dates.md)).
 
-### 4. What was done to the pictures
+### 5. What was done to the pictures
 
 `cuts.json` has the source and the box of each. Cropped and resized, all but the Brawl Stars ones, which are only smaller. Sakura's
-was brightened, Hufflepuff's crest had its colour corrected (the photo has a blue cast), and the paintings of Hephaestus and of
-the cover were brightened. The page says so where a licence asks.
+was brightened, Hufflepuff's crest had its colour corrected (the photo has a blue cast), and the cover of
+Percy Jackson has more contrast. The page says so where a licence asks.
 
 ## The case against
 
@@ -88,4 +102,6 @@ the cover were brightened. The page says so where a licence asks.
 - [YouTube Help, Creative Commons](https://support.google.com/youtube/answer/2797468) and [Commons:YouTube files](https://commons.wikimedia.org/wiki/Commons:YouTube_files) — `fetches/youtube-creative-commons.md` — what the mark means, and since when
 - The seven videos — `fetches/videos-marked-cc-by.md` — the mark on each
 - The files of Wikimedia Commons — `fetches/commons-files.md` — author and licence of each photo and painting
+- [YouTube, Terms](https://www.youtube.com/t/terms) — `fetches/youtube-embed-terms.md` — a trailer may stand on another site
+- [17 U.S.C. § 512](https://www.law.cornell.edu/uscode/text/17/512) — `fetches/dmca-section-512.md` — what a DMCA notice protects, and what it does not
 - Brazilian press on the series — `fetches/harry-potter-series-dates.md` — when each episode opens

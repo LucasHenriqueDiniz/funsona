@@ -1,4 +1,4 @@
-import { keepsNoResult, type Credits, type QuizTheme, type QuizType, type Reveal } from "@funsona/shared";
+import { keepsNoResult, type Credits, type OfficialVideo, type QuizTheme, type QuizType, type Reveal } from "@funsona/shared";
 
 // What a quiz holds, read the same way for the play screen and the result. Older imported quizzes name the fields
 // differently (`title`/`answers`/`label` against `text`/`options`/`text`), so both names are read.
@@ -50,7 +50,7 @@ export interface QuizPayload {
   type: QuizType;
   content: { questions?: RawQuestion[]; outcomes?: RawOutcome[]; items?: Item[]; reveal?: Reveal };
   /** The right answers come after the result only where the platform asks for them: who shares a test may want to use it again. */
-  settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean } | null;
+  settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; video?: OfficialVideo; show_correct_answers?: boolean } | null;
   tags?: string[];
   // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
   // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.

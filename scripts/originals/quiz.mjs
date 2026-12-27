@@ -30,7 +30,7 @@ export function toRow(quiz) {
   return {
     slug: quiz.slug, title: quiz.title, description: quiz.description, cover_url: quiz.cover ? MEDIA + quiz.cover : null,
     type, game, content: JSON.stringify(content), intro_content: JSON.stringify(quiz.intro_content),
-    settings: JSON.stringify({ ...quiz.settings, ...(quiz.credits && { credits: quiz.credits }) }), tags: JSON.stringify(quiz.tags),
+    settings: JSON.stringify({ ...quiz.settings, ...(quiz.credits && { credits: quiz.credits }), ...(quiz.video && { video: quiz.video }) }), tags: JSON.stringify(quiz.tags),
     others_work: quiz.others_work ? 1 : 0,
   };
 }
@@ -54,8 +54,8 @@ export function shares({ questions, outcomes }, plays = 4000) {
 /** Every reason the quiz may not be written. An empty list is the only pass. */
 export function problemsOf(quiz) {
   const problems = [];
-  // The credits are links, and some owners give the words of the notice.
-  const { credits, ...words } = quiz;
+  // The credits are links, some owners give the words of the notice, and the title of a video is theirs.
+  const { credits, video, ...words } = quiz;
   const text = JSON.stringify(words);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(quiz.slug ?? "")) problems.push("the slug is not words with hyphens");
   if (!quiz.description || quiz.description.length > DESCRIPTION) problems.push(`the description is empty or over ${DESCRIPTION} letters`);
@@ -67,7 +67,8 @@ export function problemsOf(quiz) {
   if (/https?:\/\//.test(text)) problems.push("a link in the text");
   if (/—/.test(text)) problems.push("a long dash");
   if (FALSE_CLAIM.test(text)) problems.push(`a claim nobody can back: ${text.match(FALSE_CLAIM)[0]}`);
-  if (quiz.others_work && !(credits?.notice && credits.works?.length)) problems.push("it is about somebody else's work and does not say whose the pictures are");
+  if (quiz.others_work && !credits?.notice) problems.push("it is about somebody else's work and does not say whose it is");
+  if (video && !(/^[\w-]{11}$/.test(video.id ?? "") && video.title && video.channel)) problems.push("a video without its id on YouTube, its title or its channel");
   for (const { title, author, source } of credits?.works ?? []) if (!title || !author || !/^https:\/\//.test(source ?? "")) problems.push(`a credit without a title, an author or a source: ${title}`);
   problems.push(...publishProblems({ status: "PUBLISHED", type: quiz.type, content: JSON.parse(toRow(quiz).content) }).map(({ message }) => message));
 

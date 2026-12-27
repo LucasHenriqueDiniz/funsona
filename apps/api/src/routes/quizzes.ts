@@ -13,6 +13,7 @@ import {
   playOn,
   publishProblems,
   type Credits,
+  type OfficialVideo,
   type PlayedDay,
   type PlayerLook,
   type QuizTheme,
@@ -104,18 +105,19 @@ const piecesAfter = (env: Env["Bindings"], userId: string) =>
   });
 
 /** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
- *  shows again if they come back. Only the platform makes a quiz keep no result, credits its pictures or shows the right answers at
- *  the end, straight in the database, and an edit leaves them. */
+ *  shows again if they come back. Only the platform makes a quiz keep no result, credits its pictures, plays a video of the owner or
+ *  shows the right answers at the end, straight in the database, and an edit leaves them. */
 async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unknown, before?: string | null) {
   const { theme } = (sent ?? {}) as { theme?: QuizTheme | null };
   const premium = (await getProfileById(env, authorId))?.is_premium;
-  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean }>(before, {});
+  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; video?: OfficialVideo; show_correct_answers?: boolean }>(before, {});
   const kept = premium && theme !== undefined ? theme : had.theme;
   return {
     ...normalizeSettings(sent),
     ...(kept && { theme: kept }),
     ...(keepsNoResult({ settings: had }) && { private_result: true }),
     ...(had.credits && { credits: had.credits }),
+    ...(had.video && { video: had.video }),
     ...(had.show_correct_answers && { show_correct_answers: true }),
   };
 }

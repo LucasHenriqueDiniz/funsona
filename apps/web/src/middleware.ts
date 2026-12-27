@@ -58,6 +58,8 @@ const CSP = [
     "https://clerk.funsona.com https://*.clerk.accounts.dev https://accounts.funsona.com",
     "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
     "https://www.google.com https://*.adtrafficquality.google",
+    // The official video of a quiz: components/quiz/landing/OfficialVideo.astro.
+    "https://www.youtube-nocookie.com",
   ].join(" "),
   // Clerk spins up a Web Worker from a blob: URL for session refresh; without
   // this it silently falls back to script-src, which doesn't allow blob:.

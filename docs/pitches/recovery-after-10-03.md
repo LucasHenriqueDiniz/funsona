@@ -133,6 +133,7 @@ name them:
 | 2026-12-27 | ten more quizzes in the lists and in the related quizzes, in both groups (below). The page's own head and text are the same |
 | 2026-12-27 | a `Permissions-Policy` response header turns off camera, microphone and location (#47). Nothing in the HTML changes |
 | 2026-12-27 | quizzes about brands enter the lists, seven of them new (below). The 66 pages are the same with and without them: 0 of 66 differ, related quizzes included |
+| 2026-12-27 | the note about brands, at the end of the page and in the footer, has new words, and the footer gains a link to `/rights`, which stays `noindex`. The same on every page |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
