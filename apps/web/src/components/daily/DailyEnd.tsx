@@ -8,6 +8,7 @@ import Countdown from "./Countdown";
 import Leaf from "./Leaf";
 import Week from "./Week";
 import "@/styles/daily.css";
+import { say } from "@/lib/say";
 
 /** How long yesterday's number stays before today's comes. */
 const LOOK_MS = 650;
@@ -44,7 +45,7 @@ export default function DailyEnd({ played, quiz, xp }: { played: PlayedDay; quiz
   return (
     <section ref={root} id={STREAK_ID} aria-labelledby="titulo-da-sequencia" className="daily daily-end tinted night">
       <Leaf day={counted ? daysBefore(today, -1) : today} cover={placeOf(quiz)} tomorrow={counted} tearing={fresh ? today : undefined}>
-        <Countdown words="Próximo desafio em" ends={ends} left={0} />
+        <Countdown words={say("Próximo desafio em")} ends={ends} left={0} />
       </Leaf>
 
       <div className="daily-run">
@@ -56,12 +57,12 @@ export default function DailyEnd({ played, quiz, xp }: { played: PlayedDay; quiz
         <Week week={week} fresh={fresh} />
         <p className="daily-text">
           {streakWords(after).text}
-          {token && " Sua sequência está guardada neste aparelho, e vai junto se você criar uma conta."}
+          {token && say(" Sua sequência está guardada neste aparelho, e vai junto se você criar uma conta.")}
         </p>
       </div>
 
       <ul className="daily-gains">
-        {daily?.doubled && xp > 0 && <li data-gold=""><Icon name="star" className="h-6 w-6" /><span><strong>{xp} XP</strong> Pagou {DAILY.times === 2 ? "em dobro" : `${DAILY.times} vezes`} por ser o desafio.</span></li>}
+        {daily?.doubled && xp > 0 && <li data-gold=""><Icon name="star" className="h-6 w-6" /><span><strong>{xp} XP</strong> {say("Pagou")} {DAILY.times === 2 ? say("em dobro") : say("{0} vezes", DAILY.times)} {say("por ser o desafio.")}</span></li>}
         <li><Icon name="shield" className="h-6 w-6" /><span>{shieldWords(after)}</span></li>
       </ul>
     </section>

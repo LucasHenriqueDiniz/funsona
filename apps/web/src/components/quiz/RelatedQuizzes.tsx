@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/auth-fetch";
 import type { ListedQuiz } from "@/lib/quiz-card";
 import Poster from "./Poster";
+import { language, say } from "@/lib/say";
 
 const COUNT = 3;
 
@@ -24,7 +25,7 @@ export default function RelatedQuizzes({ quizId, tags, onLoaded }: RelatedQuizze
     setQuizzes(null);
     const query = tag ? `tag=${encodeURIComponent(tag)}&sort=plays` : "sort=likes";
     for (let attempt = 0; attempt < 3; attempt++) {
-      const { data } = await apiFetch<ListedQuiz[]>(`/quizzes?${query}&limit=${COUNT + 1}`, { auth: "none" });
+      const { data } = await apiFetch<ListedQuiz[]>(`/quizzes?lang=${language()}&${query}&limit=${COUNT + 1}`, { auth: "none" });
       if (data) {
         setQuizzes(data.filter((quiz) => quiz.id !== quizId).slice(0, COUNT));
         onLoaded?.();
@@ -42,14 +43,14 @@ export default function RelatedQuizzes({ quizId, tags, onLoaded }: RelatedQuizze
 
   return (
     <section aria-labelledby="relacionados">
-      <h2 id="relacionados" className="title text-[clamp(2.8rem,8vw,4.6rem)]">Quizzes relacionados</h2>
+      <h2 id="relacionados" className="title text-[clamp(2.8rem,8vw,4.6rem)]">{say("Quizzes relacionados")}</h2>
       {failed ? (
         <p className="mt-4 text-[var(--color-text-secondary)]">
-          Não foi possível carregar os quizzes agora.{" "}
-          <button type="button" onClick={() => void load()} className="font-bold text-[var(--tint)] underline underline-offset-4">Tentar novamente</button>
+          {say("Não foi possível carregar os quizzes agora.")}{" "}
+          <button type="button" onClick={() => void load()} className="font-bold text-[var(--tint)] underline underline-offset-4">{say("Tentar novamente")}</button>
         </p>
       ) : quizzes?.length === 0 ? (
-        <p className="mt-4 text-[var(--color-text-secondary)]">Nenhum quiz relacionado encontrado.</p>
+        <p className="mt-4 text-[var(--color-text-secondary)]">{say("Nenhum quiz relacionado encontrado.")}</p>
       ) : (
         <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:gap-4" aria-busy={!quizzes}>
           {quizzes

@@ -1,4 +1,5 @@
 import type { PlayedDay, StreakState, StreakView } from "@funsona/shared";
+import { locale, say } from "@/lib/say";
 
 // The challenge of the day on this device: the streak of who has no account, and what today's result was.
 
@@ -50,31 +51,33 @@ export const forgetDays = () => keep({ done: keptDays().done });
 // ── Words ──
 
 const noon = (day: string) => new Date(`${day}T12:00:00Z`);
-const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("pt-BR", { ...options, timeZone: "UTC" });
-const [LONG, WEEKDAY, MONTH] = [format({ day: "numeric", month: "long" }), format({ weekday: "long" }), format({ month: "long" })];
+const FORMATS = { long: { day: "numeric", month: "long" }, weekday: { weekday: "long" }, month: { month: "long" } } as const;
+/** One of each for each language: it is slow to make one. */
+const made: Record<string, Intl.DateTimeFormat> = {};
+const written = (day: string, as: keyof typeof FORMATS) => (made[as + locale()] ??= new Intl.DateTimeFormat(locale(), { ...FORMATS[as], timeZone: "UTC" })).format(noon(day));
 
 /** "25 de dezembro" */
-export const longDay = (day: string) => LONG.format(noon(day));
+export const longDay = (day: string) => written(day, "long");
 /** "sexta-feira" */
-export const weekdayOf = (day: string) => WEEKDAY.format(noon(day));
-export const monthOf = (day: string) => MONTH.format(noon(day));
+export const weekdayOf = (day: string) => written(day, "weekday");
+export const monthOf = (day: string) => written(day, "month");
 /** From 0, on Sunday. */
 export const weekdayIndex = (day: string) => noon(day).getUTCDay();
 export const dayNumber = (day: string) => Number(day.slice(8));
 
-export const inDays = (count: number) => (count === 1 ? "1 dia" : `${count} dias`);
+export const inDays = (count: number) => (count === 1 ? say("1 dia") : say("{0} dias", count));
 
 /** What to say about the streak. Nothing here speaks of a day that was missed as a fault. */
 export function streakWords({ days, best, today, held }: StreakView): { title: string; text: string } {
   if (days === 0) {
     return best > 0
-      ? { title: "Uma sequência nova", text: `Ela começa neste quiz. Seu recorde é de ${inDays(best)}.` }
-      : { title: "Sua sequência começa hoje", text: "Um quiz por dia, e ela cresce." };
+      ? { title: say("Uma sequência nova"), text: say("Ela começa neste quiz. Seu recorde é de {0}.", inDays(best)) }
+      : { title: say("Sua sequência começa hoje"), text: say("Um quiz por dia, e ela cresce.") };
   }
-  const title = days === 1 ? "dia de sequência" : "dias seguidos";
-  if (today) return { title, text: `Amanhã tem outro, e você chega a\u00a0${days + 1}.` };
-  return { title, text: held ? `O escudo segurou o dia de ontem. Jogue hoje e chegue a\u00a0${days + 1}.` : `Jogue hoje e chegue a\u00a0${days + 1}.` };
+  const title = days === 1 ? say("dia de sequência") : say("dias seguidos");
+  if (today) return { title, text: say("Amanhã tem outro, e você chega a {0}.", days + 1) };
+  return { title, text: held ? say("O escudo segurou o dia de ontem. Jogue hoje e chegue a {0}.", days + 1) : say("Jogue hoje e chegue a {0}.", days + 1) };
 }
 
 export const shieldWords = ({ shield, held }: StreakView) =>
-  shield ? "Escudo pronto: ele segura um dia sem jogar." : held ? "O escudo desta semana está em uso. Outro chega na segunda." : "O escudo desta semana já ajudou. Outro chega na segunda.";
+  shield ? say("Escudo pronto: ele segura um dia sem jogar.") : held ? say("O escudo desta semana está em uso. Outro chega na segunda.") : say("O escudo desta semana já ajudou. Outro chega na segunda.");

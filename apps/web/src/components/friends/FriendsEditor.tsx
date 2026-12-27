@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/auth-fetch";
 import { friendsDraft, keepFriendsDraft, type FriendsDraft } from "@/lib/friends";
 import { DEFAULT_TITLE, readyQuestions } from "@/lib/friends-ready";
 import "@/styles/friends.css";
+import { say, to } from "@/lib/say";
 
 const KEEP_MS = 700;
 const LETTERS = "ABCDEF";
@@ -16,9 +17,9 @@ const newQuestion = (): FriendsQuestion => ({ id: newId(), text: "", options: [{
 /** What is missing in a question that somebody answered or began to write. Null for one that can be used, or that stays out. */
 function problemOf({ text, options, right }: FriendsQuestion): string | null {
   const written = options.filter((option) => option.text.trim());
-  if (!text.trim()) return written.length > 0 || right ? "Escreva a pergunta." : null;
-  if (written.length < 2) return "Escreva pelo menos 2 opções.";
-  if (right && !written.some(({ id }) => id === right)) return "A resposta marcada está sem texto.";
+  if (!text.trim()) return written.length > 0 || right ? say("Escreva a pergunta.") : null;
+  if (written.length < 2) return say("Escreva pelo menos 2 opções.");
+  if (right && !written.some(({ id }) => id === right)) return say("A resposta marcada está sem texto.");
   return null;
 }
 /** What goes to the site: only what the author answered, without the options left blank. */
@@ -34,7 +35,7 @@ interface FriendsEditorProps {
 
 /** The author answers about themselves: one tap in each ready question, or questions of their own. */
 export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
-  const [title, setTitle] = useState((quiz ?? from)?.title ?? DEFAULT_TITLE);
+  const [title, setTitle] = useState((quiz ?? from)?.title ?? say(DEFAULT_TITLE));
   const [questions, setQuestions] = useState<FriendsQuestion[]>(() => quiz?.questions ?? [...(from?.questions ?? []), ...(from && from.questions.length >= FRIENDS.fewest ? [] : readyQuestions())]);
   /** The question that is open to be rewritten. */
   const [open, setOpen] = useState<string | null>(null);
@@ -67,13 +68,13 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
   const ready = answered(questions);
   const broken = questions.find((question) => problemOf(question));
   const missing = !title.trim()
-    ? "Escreva um título."
+    ? say("Escreva um título.")
     : broken
-      ? `Pergunta ${questions.indexOf(broken) + 1}: ${problemOf(broken)!.toLowerCase()}`
+      ? say("Pergunta {0}: {1}", questions.indexOf(broken) + 1, problemOf(broken)!.toLowerCase())
       : ready.length < FRIENDS.fewest
-        ? `Responda pelo menos ${FRIENDS.fewest} perguntas.`
+        ? say("Responda pelo menos {0} perguntas.", FRIENDS.fewest)
         : ready.length > FRIENDS.most
-          ? `São no máximo ${FRIENDS.most} perguntas.`
+          ? say("São no máximo {0} perguntas.", FRIENDS.most)
           : "";
 
   function edit(id: string) {
@@ -114,12 +115,12 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
     if (res.data) {
       published.current = true;
       if (keeps) keepFriendsDraft(null);
-      window.location.href = `/amigos/${res.data.code}${quiz ? "" : "?novo"}`;
+      window.location.href = to(`/amigos/${res.data.code}${quiz ? "" : "?novo"}`);
       return;
     }
     setSending(false);
     if (res.status === 409) return clearing.current?.showModal();
-    flushSync(() => setError(res.unauthenticated ? "Sua sessão terminou. Entre de novo em outra aba e volte aqui para salvar." : res.status === 429 ? res.error! : "Não deu para salvar agora. Tente de novo."));
+    flushSync(() => setError(res.unauthenticated ? say("Sua sessão terminou. Entre de novo em outra aba e volte aqui para salvar.") : res.status === 429 ? res.error! : say("Não deu para salvar agora. Tente de novo.")));
     top.current?.scrollIntoView({ block: "center" });
   }
 
@@ -137,8 +138,8 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
       }}
     >
       <div ref={top}><FormError>{error}</FormError></div>
-      <p className="text-lg leading-snug text-[var(--color-text-secondary)]">Toque na resposta verdadeira. Seus amigos vão tentar adivinhar. Pergunta sem resposta fica de fora.</p>
-      <div className="mt-6"><Field id="titulo" label="Título" type="text" required maxLength={FRIENDS.title} value={title} onChange={(event) => { touched.current = true; setTitle(event.target.value); }} /></div>
+      <p className="text-lg leading-snug text-[var(--color-text-secondary)]">{say("Toque na resposta verdadeira. Seus amigos vão tentar adivinhar. Pergunta sem resposta fica de fora.")}</p>
+      <div className="mt-6"><Field id="titulo" label={say("Título")} type="text" required maxLength={FRIENDS.title} value={title} onChange={(event) => { touched.current = true; setTitle(event.target.value); }} /></div>
 
       <ol className="friends-questions">
         {questions.map((question, n) => (open === question.id
@@ -146,8 +147,8 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
           : (
             <li key={question.id} className="friends-card">
               <div className="friends-card-head">
-                <h2 id={`titulo-${question.id}`} className="title text-[1.9rem]">{question.text.trim() || "Pergunta sem texto"}</h2>
-                <button id={`mudar-${question.id}`} type="button" onClick={() => edit(question.id)} className="act" aria-label={`Mudar a pergunta ${n + 1}`} title="Mudar a pergunta"><Icon name="edit" /></button>
+                <h2 id={`titulo-${question.id}`} className="title text-[1.9rem]">{question.text.trim() || say("Pergunta sem texto")}</h2>
+                <button id={`mudar-${question.id}`} type="button" onClick={() => edit(question.id)} className="act" aria-label={say("Mudar a pergunta {0}", n + 1)} title={say("Mudar a pergunta")}><Icon name="edit" /></button>
               </div>
               <div className="friends-picks" role="group" aria-labelledby={`titulo-${question.id}`}>
                 {question.options.filter(({ text }) => text.trim()).map((option) => (
@@ -159,26 +160,25 @@ export default function FriendsEditor({ quiz, from }: FriendsEditorProps) {
             </li>
           )))}
       </ol>
-      {questions.length < FRIENDS.most && <button id="nova-pergunta" type="button" onClick={add} className="btn btn-quiet mt-4 w-full"><Icon name="plus" />Escrever a minha pergunta</button>}
-      <p className="note mt-5"><Icon name="lock" className="mt-0.5 h-5 w-5 flex-none" /><span>Não pergunte endereço, escola, telefone nem senha: quem tiver o link lê as perguntas.</span></p>
+      {questions.length < FRIENDS.most && <button id="nova-pergunta" type="button" onClick={add} className="btn btn-quiet mt-4 w-full"><Icon name="plus" />{say("Escrever a minha pergunta")}</button>}
+      <p className="note mt-5"><Icon name="lock" className="mt-0.5 h-5 w-5 flex-none" /><span>{say("Não pergunte endereço, escola, telefone nem senha: quem tiver o link lê as perguntas.")}</span></p>
 
       <div className="friends-bar">
         <div>
-          <p role="status">{(tried && missing) || (ready.length < FRIENDS.fewest ? `${ready.length} de ${FRIENDS.fewest} no mínimo` : `${ready.length} respondidas`)}</p>
-          <button type="submit" disabled={sending} className="btn btn-play h-14 px-7 text-xl">{sending ? <><span className="spin" aria-hidden="true" />Salvando…</> : quiz ? "Salvar" : "Pegar o link"}</button>
+          <p role="status">{(tried && missing) || (ready.length < FRIENDS.fewest ? say("{0} de {1} no mínimo", ready.length, FRIENDS.fewest) : say("{0} respondidas", ready.length))}</p>
+          <button type="submit" disabled={sending} className="btn btn-play h-14 px-7 text-xl">{sending ? <><span className="spin" aria-hidden="true" />{say("Salvando…")}</> : quiz ? say("Salvar") : say("Pegar o link")}</button>
         </div>
       </div>
 
       <dialog ref={clearing} className="sheet" aria-labelledby="mudar-tudo">
         <div className="p-6 sm:p-8">
-          <h2 id="mudar-tudo" className="title text-[2.6rem]">Apagar as respostas?</h2>
+          <h2 id="mudar-tudo" className="title text-[2.6rem]">{say("Apagar as respostas?")}</h2>
           <p className="mb-6 mt-3 text-lg leading-snug text-[var(--color-text-secondary)]">
-            Já tem amigo que respondeu às perguntas de antes. Para mudar, os apelidos e as respostas de todos são apagados. Não
-            dá para desfazer.
+            {say("Já tem amigo que respondeu às perguntas de antes. Para mudar, os apelidos e as respostas de todos são apagados. Não dá para desfazer.")}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <button type="button" autoFocus onClick={() => clearing.current?.close()} className="btn btn-quiet">Voltar</button>
-            <button type="button" onClick={() => { clearing.current?.close(); void publish(true); }} className="btn btn-bad">Mudar e apagar</button>
+            <button type="button" autoFocus onClick={() => clearing.current?.close()} className="btn btn-quiet">{say("Voltar")}</button>
+            <button type="button" onClick={() => { clearing.current?.close(); void publish(true); }} className="btn btn-bad">{say("Mudar e apagar")}</button>
           </div>
         </div>
       </dialog>
@@ -199,23 +199,23 @@ function OpenQuestion({ question, n, problem, onChange, onRemove, onDone }: Open
   const { id, text, options, right } = question;
   return (
     <li className="friends-card">
-      <Field id={`pergunta-${id}`} label={`Pergunta ${n + 1}`} type="text" maxLength={FRIENDS.question} value={text} onChange={(event) => onChange({ text: event.target.value })} placeholder="Minha cor favorita é…" />
+      <Field id={`pergunta-${id}`} label={say("Pergunta {0}", n + 1)} type="text" maxLength={FRIENDS.question} value={text} onChange={(event) => onChange({ text: event.target.value })} placeholder={say("Minha cor favorita é…")} />
       <ul className="mt-3 grid gap-2">
         {options.map((option, i) => (
           <li key={option.id} className="slot" data-correct={right === option.id ? "" : undefined}>
-            <button type="button" onClick={() => onChange({ right: right === option.id ? "" : option.id })} aria-pressed={right === option.id} aria-label={`Marcar a opção ${LETTERS[i]} como a verdadeira`} title="Marcar como a verdadeira" className="slot-letter title">
+            <button type="button" onClick={() => onChange({ right: right === option.id ? "" : option.id })} aria-pressed={right === option.id} aria-label={say("Marcar a opção {0} como a verdadeira", LETTERS[i])} title={say("Marcar como a verdadeira")} className="slot-letter title">
               {right === option.id ? <Icon name="check" className="h-6 w-6" /> : LETTERS[i]}
             </button>
-            <input type="text" maxLength={FRIENDS.option} value={option.text} onChange={(event) => onChange({ options: options.map((one) => (one.id === option.id ? { ...one, text: event.target.value } : one)) })} placeholder={`Opção ${LETTERS[i]}`} aria-label={`Opção ${LETTERS[i]}`} />
-            {options.length > 2 ? <button type="button" onClick={() => onChange({ options: options.filter((one) => one.id !== option.id), right: right === option.id ? "" : right })} aria-label={`Remover a opção ${LETTERS[i]}`} className="act !px-3"><Icon name="close" /></button> : <span />}
+            <input type="text" maxLength={FRIENDS.option} value={option.text} onChange={(event) => onChange({ options: options.map((one) => (one.id === option.id ? { ...one, text: event.target.value } : one)) })} placeholder={say("Opção {0}", LETTERS[i])} aria-label={say("Opção {0}", LETTERS[i])} />
+            {options.length > 2 ? <button type="button" onClick={() => onChange({ options: options.filter((one) => one.id !== option.id), right: right === option.id ? "" : right })} aria-label={say("Remover a opção {0}", LETTERS[i])} className="act !px-3"><Icon name="close" /></button> : <span />}
           </li>
         ))}
       </ul>
-      <p role="status" className="field-hint">{problem ? <strong className="text-[var(--bad-text)]">{problem}</strong> : "Toque na letra da resposta verdadeira."}</p>
+      <p role="status" className="field-hint">{problem ? <strong className="text-[var(--bad-text)]">{problem}</strong> : say("Toque na letra da resposta verdadeira.")}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onDone} className="btn btn-play">Pronto</button>
-        {options.length < FRIENDS.options && <button type="button" onClick={() => onChange({ options: [...options, { id: newId(), text: "" }] })} className="act"><Icon name="plus" />Opção</button>}
-        <button type="button" onClick={onRemove} className="act ml-auto"><Icon name="trash" />Remover</button>
+        <button type="button" onClick={onDone} className="btn btn-play">{say("Pronto")}</button>
+        {options.length < FRIENDS.options && <button type="button" onClick={() => onChange({ options: [...options, { id: newId(), text: "" }] })} className="act"><Icon name="plus" />{say("Opção")}</button>}
+        <button type="button" onClick={onRemove} className="act ml-auto"><Icon name="trash" />{say("Remover")}</button>
       </div>
     </li>
   );

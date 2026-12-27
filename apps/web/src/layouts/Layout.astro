@@ -4,12 +4,18 @@ import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/share-image";
+import { language, pathIn, say, to } from "@/lib/say";
+import { SCRIPT_PATH } from "@/lib/speaking";
+import OtherLanguage from "@/components/OtherLanguage.astro";
 
 export interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** The address of the page, without the language: /explore, and not /en/explore. */
   canonical?: string;
+  /** The same page in the other language, when it is not at the same address. Null when there is none. */
+  pair?: string | null;
   /** The page opens with a picture that runs behind the header. */
   scene?: boolean;
   /** The colour of the quiz the page is about: see --hue in global.css. */
@@ -24,8 +30,7 @@ export interface Props {
    *  write the address down, and no router, which would bring the visitor back to a page that counts with that address in it.
    *  middleware.ts sends the headers that go with this. */
   closed?: boolean;
-  /** Declares the page's actual content language. Quiz pages pass the quiz's own
-   *  `language` so a Spanish quiz is not labelled lang="pt". */
+  /** The language of a quiz that the site does not speak, such as Spanish. */
   lang?: string;
   /** Whether the AdSense loader is on the page. Opt-in: Google's policy forbids
    *  ads on dead-end screens (login, settings, thank-you), and AdSense only
@@ -35,7 +40,7 @@ export interface Props {
   ads?: boolean;
 }
 
-const { title, description = "FunSona - Crie e jogue quizzes incríveis", image = DEFAULT_SHARE_IMAGE, canonical, scene = false, hue, hideNav = false, hideFooter = false, noindex = false, closed = false, lang, ads = false } = Astro.props;
+const { title, description = say("FunSona - Crie e jogue quizzes incríveis"), image = DEFAULT_SHARE_IMAGE, canonical, pair, scene = false, hue, hideNav = false, hideFooter = false, noindex = false, closed = false, lang = language(), ads = false } = Astro.props;
 const siteUrl = Astro.site || new URL(Astro.url.origin);
 const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
 // A page that names no canonical gets its own path on the production host,
@@ -45,7 +50,14 @@ const toAbsoluteUrl = (value: string) => new URL(value, siteUrl).toString();
 // preview deploy declared its own host. The slashes are collapsed before the
 // URL is built: new URL("//explore", site) would read "explore" as a host.
 const ownPath = Astro.url.pathname.replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
-const url = toAbsoluteUrl(canonical || ownPath);
+const own = canonical || ownPath;
+const url = toAbsoluteUrl(to(own));
+// The two languages of the page point at each other, so that Google shows each person the one they read.
+const here = language();
+const there = here === "pt" ? "en" : "pt";
+const twin = pair === undefined ? own : pair;
+const other = { language: there, href: pathIn(there, twin ?? "/") } as const;
+const twins = twin === null || noindex || closed ? null : { [here]: url, [there]: toAbsoluteUrl(other.href) };
 const imageUrl = toAbsoluteUrl(image);
 
 const gaId = closed ? undefined : import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
@@ -58,7 +70,7 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
 ---
 
 <!DOCTYPE html>
-<html lang={lang || Astro.currentLocale || "pt"} style={hue === undefined ? undefined : `--hue:${hue};--page-hue:${hue}`}>
+<html lang={lang} style={hue === undefined ? undefined : `--hue:${hue};--page-hue:${hue}`}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -78,9 +90,15 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   <meta name="description" content={description} />
   {(noindex || closed) && <meta name="robots" content={closed ? "noindex, nofollow" : "noindex, follow"} />}
   <link rel="canonical" href={url} />
-  {/* No hreflang cluster: Astro's `i18n` config does not generate /en/* or /es/*
-      routes on its own and no such pages exist, so every alternate this used to
-      emit pointed at a 404. Re-add once localized routes actually exist. */}
+  {twins && (
+    <>
+      <link rel="alternate" hreflang="pt-BR" href={twins.pt} />
+      <link rel="alternate" hreflang="en" href={twins.en} />
+      <link rel="alternate" hreflang="x-default" href={twins.en} />
+    </>
+  )}
+  {/* It waits for the words, or an island could start without them. A page in Portuguese has them already. */}
+  {here !== "pt" && <script is:inline src={SCRIPT_PATH}></script>}
 
   <!-- Open Graph -->
   <meta property="og:title" content={title} />
@@ -110,8 +128,8 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   ) : <ViewTransitions fallback="animate" />}
 
   <!-- Prefetch key pages -->
-  <link rel="prefetch" href="/explore" />
-  <link rel="prefetch" href="/login" />
+  <link rel="prefetch" href={to("/explore")} />
+  <link rel="prefetch" href={to("/login")} />
 
   <!-- Structured Data -->
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -161,16 +179,27 @@ const loadsAdsense = Boolean(adsenseClient) && ads && Astro.url.hostname === Ast
   )}
 </head>
 <body data-scene={scene ? "" : undefined} class="tinted flex min-h-screen flex-col bg-[var(--ground)] text-[var(--color-text-primary)]">
-  {!hideNav && <Navbar />}
+  {!hideNav && <Navbar other={other} />}
 
   <main class:list={["flex-1", !scene && !hideNav && "pt-16"]}>
     <slot />
   </main>
 
-  {!hideFooter && <Footer />}
+  {!hideFooter && <Footer other={other} />}
+  {!hideNav && !hideFooter && <OtherLanguage {...other} />}
 
   <script>
     import "@/lib/folds";
+
+    // The words of a language come in the head of its pages, and the islands ask for them right away: from one language to another the
+    // browser opens the page by itself, and not the router.
+    document.addEventListener("astro:before-preparation", (event) => {
+      const load = event.loader;
+      event.loader = async () => {
+        await load();
+        if (!event.defaultPrevented && event.newDocument.documentElement.lang !== document.documentElement.lang) event.preventDefault();
+      };
+    });
   </script>
 </body>
 </html>

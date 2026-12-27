@@ -1,10 +1,11 @@
 import type { QuizTally } from "@funsona/shared";
 import type { Answers, PollResult, Question } from "./quiz-content";
+import { number, say } from "@/lib/say";
 
-export const voters = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "pessoa" : "pessoas"}`;
+export const voters = (n: number) => (n === 1 ? say("1 pessoa") : say("{0} pessoas", number(n)));
 
 /** The name of a question that has no text of its own: "Praia ou Serra?". */
-export const askOf = ({ title, options }: Question) => title || `${options.map(({ label }) => label).join(" ou ")}?`;
+export const askOf = ({ title, options }: Question) => title || `${options.map(({ label }) => label).join(` ${say("ou")} `)}?`;
 
 /** Whole percentages. The same votes always give the same number, so with three options or more they may add up to 99 or 101. Nobody
  *  who has a vote shows 0%, and nobody shows 100% while there is another vote. */
@@ -56,12 +57,12 @@ export function pollResult(title: string, all: Voted[]): PollResult {
   // With one vote in all, it is the person's own, and there is nobody to compare with.
   const compared = all.filter(({ mine, count }) => mine && count && count.total > 1);
   const withMost = compared.filter(({ mine, count }) => count!.votes[mine!] === Math.max(...Object.values(count!.votes))).length;
-  const result = { type: "poll" as const, value: `${withMost}/${compared.length}`, title, description: "", name: people > 0 ? `${voters(people)} ${people === 1 ? "votou" : "votaram"}` : "Seu voto" };
+  const result = { type: "poll" as const, value: `${withMost}/${compared.length}`, title, description: "", name: people > 0 ? (people === 1 ? say("1 pessoa votou") : say("{0} pessoas votaram", number(people))) : say("Seu voto") };
 
   if (all.every(({ count }) => !count)) return { ...result, lead: "" };
-  if (compared.length === 0) return { ...result, lead: "Você é a primeira pessoa a votar aqui." };
-  if (all.length > 1) return { ...result, lead: `Você foi com a maioria em ${withMost} de ${compared.length}.` };
+  if (compared.length === 0) return { ...result, lead: say("Você é a primeira pessoa a votar aqui.") };
+  if (all.length > 1) return { ...result, lead: say("Você foi com a maioria em {0} de {1}.", withMost, compared.length) };
   const [{ question, mine, count }] = compared;
   const share = count!.shares[mine!];
-  return { ...result, lead: `Você escolheu ${question.options.find(({ id }) => id === mine)!.label}, como ${count!.votes[mine!] === count!.total ? "todo mundo até agora" : `${share}% das pessoas`}.` };
+  return { ...result, lead: say("Você escolheu {0}, como {1}.", question.options.find(({ id }) => id === mine)!.label, count!.votes[mine!] === count!.total ? say("todo mundo até agora") : say("{0}% das pessoas", share)) };
 }

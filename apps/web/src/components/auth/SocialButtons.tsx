@@ -1,4 +1,5 @@
 import type { OAuthProvider } from "@/lib/clerk-client";
+import { say } from "@/lib/say";
 
 // Single source of truth for which social logins the auth forms offer.
 // A provider only belongs here once its custom OAuth credentials are saved in
@@ -59,16 +60,16 @@ export default function SocialButtons({ action, disabled, onSelect }: Props) {
             type="button"
             onClick={() => onSelect(provider.strategy)}
             disabled={disabled}
-            aria-label={`${action} com ${provider.label}`}
+            aria-label={say("{0} com {1}", action, provider.label)}
             className={single ? `${buttonClass} w-full` : buttonClass}
           >
             {provider.icon}
-            {single && <span>{action} com {provider.label}</span>}
+            {single && <span>{action} {say("com")} {provider.label}</span>}
           </button>
         ))}
       </div>
 
-      <p className="flex items-center gap-4 text-[var(--color-text-muted)] before:h-px before:flex-1 before:bg-[var(--line)] after:h-px after:flex-1 after:bg-[var(--line)]">ou</p>
+      <p className="flex items-center gap-4 text-[var(--color-text-muted)] before:h-px before:flex-1 before:bg-[var(--line)] after:h-px after:flex-1 after:bg-[var(--line)]">{say("ou")}</p>
     </>
   );
 }

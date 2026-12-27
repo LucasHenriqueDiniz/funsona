@@ -5,6 +5,7 @@ import { beginOAuth, clerkErrorMessage, getClerk, type OAuthProvider } from "@/l
 import { passRobotChecks } from "@/lib/robot-check";
 import ResetPasswordForm from "./ResetPasswordForm";
 import SocialButtons from "./SocialButtons";
+import { say } from "@/lib/say";
 
 // Fully custom sign-in UI in the site's own design language; Clerk is only
 // the client SDK underneath (see lib/clerk-client.ts). The prebuilt <SignIn>
@@ -29,7 +30,7 @@ export default function LoginForm() {
     try {
       await beginOAuth(strategy);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Não foi possível iniciar o login social."));
+      setError(clerkErrorMessage(err, say("Não foi possível iniciar o login social.")));
       setLoading(false);
     }
   }
@@ -61,10 +62,10 @@ export default function LoginForm() {
 
       // Only reachable with extra factors enabled (2FA etc.), which this
       // instance doesn't use — surface something actionable just in case.
-      setError("Essa conta exige verificação adicional. Entre pelo login social.");
+      setError(say("Essa conta exige verificação adicional. Entre pelo login social."));
       setLoading(false);
     } catch (err) {
-      setError(clerkErrorMessage(err, "Não foi possível entrar. Tente de novo em instantes."));
+      setError(clerkErrorMessage(err, say("Não foi possível entrar. Tente de novo em instantes.")));
       setLoading(false);
     }
   }
@@ -86,9 +87,9 @@ export default function LoginForm() {
         window.location.href = afterLoginUrl(window.location);
         return;
       }
-      setError("Não foi possível entrar. Tente novamente.");
+      setError(say("Não foi possível entrar. Tente novamente."));
     } catch (err) {
-      setError(clerkErrorMessage(err, "Não foi possível confirmar o código. Tente de novo em instantes."));
+      setError(clerkErrorMessage(err, say("Não foi possível confirmar o código. Tente de novo em instantes.")));
     }
     setLoading(false);
   }
@@ -100,9 +101,9 @@ export default function LoginForm() {
     try {
       const clerk = await getClerk();
       await clerk.client!.signIn.prepareSecondFactor({ strategy: "email_code" });
-      if (askingCode) setNotice("Código reenviado.");
+      if (askingCode) setNotice(say("Código reenviado."));
     } catch (err) {
-      setError(clerkErrorMessage(err, "Não foi possível enviar o código. Tente de novo em instantes."));
+      setError(clerkErrorMessage(err, say("Não foi possível enviar o código. Tente de novo em instantes.")));
     }
     setLoading(false);
   }
@@ -112,16 +113,16 @@ export default function LoginForm() {
       <form onSubmit={handleCode} className="auth-form">
         <FormNote>
           <span>
-            É a sua primeira vez neste aparelho. Para confirmar que é você, enviamos um código de 6 dígitos para{" "}
+            {say("É a sua primeira vez neste aparelho. Para confirmar que é você, enviamos um código de 6 dígitos para")}{" "}
             <b className="[overflow-wrap:anywhere]">{email}</b>.
           </span>
         </FormNote>
-        <CodeField id="login-code" label="Código de verificação" autoFocus value={code} onValue={setCode} />
+        <CodeField id="login-code" label={say("Código de verificação")} autoFocus value={code} onValue={setCode} />
         <FormError>{error}</FormError>
         <p role="status" className="text-center font-semibold empty:hidden">{notice}</p>
         <div>
           <div ref={robot} className="not-empty:mb-3" />
-          <SubmitButton busy={loading} busyLabel="Confirmando..." disabled={code.length < 6}>Confirmar e entrar</SubmitButton>
+          <SubmitButton busy={loading} busyLabel={say("Confirmando...")} disabled={code.length < 6}>{say("Confirmar e entrar")}</SubmitButton>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <button
@@ -135,11 +136,11 @@ export default function LoginForm() {
             }}
             className="act -ml-3"
           >
-            Voltar para o login
+            {say("Voltar para o login")}
           </button>
           <span className="text-[var(--color-text-secondary)]">
-            Não chegou?{" "}
-            <button type="button" disabled={loading} onClick={sendCode} className="link min-h-11">Reenviar código</button>
+            {say("Não chegou?")}{" "}
+            <button type="button" disabled={loading} onClick={sendCode} className="link min-h-11">{say("Reenviar código")}</button>
           </span>
         </div>
       </form>
@@ -150,11 +151,11 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="auth-form">
-      <SocialButtons action="Entrar" disabled={loading} onSelect={handleOAuth} />
+      <SocialButtons action={say("Entrar")} disabled={loading} onSelect={handleOAuth} />
 
-      <Field id="login-email" label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" />
+      <Field id="login-email" label={say("Email")} type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={say("seu@email.com")} />
       <div className="relative">
-        <PasswordField id="login-password" label="Senha" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+        <PasswordField id="login-password" label={say("Senha")} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
         {/* Beside the label, and after the field for the keyboard. */}
         <p className="absolute -top-2.5 right-0">
           <button
@@ -165,7 +166,7 @@ export default function LoginForm() {
             }}
             className="link min-h-11"
           >
-            Esqueci minha senha
+            {say("Esqueci minha senha")}
           </button>
         </p>
       </div>
@@ -173,7 +174,7 @@ export default function LoginForm() {
       <FormError>{error}</FormError>
       <div>
         <div ref={robot} className="not-empty:mb-3" />
-        <SubmitButton busy={loading} busyLabel="Entrando...">Entrar</SubmitButton>
+        <SubmitButton busy={loading} busyLabel={say("Entrando...")}>{say("Entrar")}</SubmitButton>
       </div>
     </form>
   );

@@ -17,10 +17,12 @@ import { BRAND_DISCLAIMER } from "@/lib/legal";
 import type { ListedQuiz } from "@/lib/quiz-card";
 import { hueOf } from "@/lib/quiz-look";
 import { quizShareImage } from "@/lib/share-image";
-import { landingOutcomes, type LandingQuiz } from "@/lib/quiz-landing";
+import { authorName, landingOutcomes, versionOf, type LandingQuiz } from "@/lib/quiz-landing";
+import { isLanguage, language, say, to } from "@/lib/say";
+import { speak } from "@/lib/speaking";
 
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/");
+if (!slug) return Astro.redirect(to("/"));
 
 const { data, error, status } = await apiFetch(`/quizzes/${slug}`);
 
@@ -39,17 +41,19 @@ if (error || !data) {
 }
 
 const quiz: LandingQuiz = data;
+const lang = quiz.language || "pt";
+if (isLanguage(lang)) speak(lang);
 const title = `${quiz.title} | FunSona`;
-const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
+const description = quiz.description || say("Jogue o quiz {0} no FunSona", quiz.title);
 const image = quizShareImage(quiz.cover_url);
 
 // "Mais para jogar": curated quizzes sharing this quiz's first tag, or the most played when there
 // is no tag or nothing else carries it. Both listings are curated-only since AdSense slice 2.
 const notSelf = (list: ListedQuiz[] | null): ListedQuiz[] => (list || []).filter((q) => q.id !== quiz.id).slice(0, 3);
 const tag = quiz.tags?.[0];
-let related: ListedQuiz[] = tag ? notSelf((await apiFetch(`/quizzes?tag=${encodeURIComponent(tag)}&limit=4`)).data) : [];
+let related: ListedQuiz[] = tag ? notSelf((await apiFetch(`/quizzes?lang=${language()}&tag=${encodeURIComponent(tag)}&limit=4`)).data) : [];
 if (related.length === 0) {
-  related = notSelf((await apiFetch(`/quizzes?limit=4&sort=plays`)).data);
+  related = notSelf((await apiFetch(`/quizzes?lang=${language()}&limit=4&sort=plays`)).data);
 }
 
 // The outcomes are published as static HTML on this canonical URL: they are the text crawlers and
@@ -66,16 +70,17 @@ const currentUserId = (await getProfile(Astro))?.id ?? null;
 const ads = showsAds(quiz);
 ---
 
-<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} lang={quiz.language || "pt"} noindex={!isListed(quiz)} ads={ads} scene hue={hueOf(quiz)}>
+<Layout title={title} description={description} image={image} canonical={`/quiz/${slug}`} pair={versionOf(quiz)} lang={lang} noindex={!isListed(quiz)} ads={ads} scene hue={hueOf(quiz)}>
   <script is:inline type="application/ld+json" set:html={jsonForScript({
     "@context": "https://schema.org",
     "@type": "Quiz",
     name: quiz.title,
     description: quiz.description,
+    inLanguage: lang,
     image: new URL(image, Astro.url.origin).href,
     author: {
       "@type": "Person",
-      name: quiz.author?.display_name || quiz.author?.handle,
+      name: authorName(quiz.author),
     },
     datePublished: quiz.created_at,
   })} />
@@ -102,5 +107,5 @@ const ads = showsAds(quiz);
   </div>
 
   <PictureCredits credits={quiz.settings?.credits} />
-  <p class="px-4 pb-10 text-sm leading-relaxed text-[var(--color-text-muted)] sm:px-6 lg:px-10">{BRAND_DISCLAIMER}</p>
+  <p class="px-4 pb-10 text-sm leading-relaxed text-[var(--color-text-muted)] sm:px-6 lg:px-10">{say(BRAND_DISCLAIMER)}</p>
 </Layout>

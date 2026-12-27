@@ -11,9 +11,11 @@ import { getProfile } from "@/lib/api-server";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
 import { hueOf } from "@/lib/quiz-look";
 import { quizShareImage } from "@/lib/share-image";
+import { isLanguage, say, to } from "@/lib/say";
+import { speak } from "@/lib/speaking";
 
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/");
+if (!slug) return Astro.redirect(to("/"));
 
 const { data: quiz, error, status } = await apiFetch(`/quizzes/${slug}`);
 
@@ -31,11 +33,14 @@ if (error || !quiz) {
   return Astro.rewrite("/404");
 }
 
+const lang = quiz.language || "pt";
+if (isLanguage(lang)) speak(lang);
+
 // For the comments under the result: null for a visitor, who still plays and reads them.
 const currentUserId = (await getProfile(Astro))?.id ?? null;
 
 const title = `${quiz.title} | FunSona`;
-const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
+const description = quiz.description || say("Jogue o quiz {0} no FunSona", quiz.title);
 ---
 
 {/* The play screen is a client-rendered React shell, so there is nothing for a
@@ -43,7 +48,7 @@ const description = quiz.description || `Jogue o quiz ${quiz.title} no FunSona`;
     quiz landing page instead. It stays crawlable (robots.txt no longer blocks
     it) so AdSense can inspect the in-quiz ad slots, but is kept out of the
     index with noindex,follow. */}
-<Layout title={title} description={description} image={quizShareImage(quiz.cover_url)} canonical={`/quiz/${slug}/play`} noindex lang={quiz.language || "pt"} hideFooter ads={showsAds(quiz)} scene hue={hueOf(quiz)}>
+<Layout title={title} description={description} image={quizShareImage(quiz.cover_url)} canonical={`/quiz/${slug}/play`} noindex lang={lang} hideFooter ads={showsAds(quiz)} scene hue={hueOf(quiz)}>
   {/* Each game is an island of its own, so nobody downloads the ones they are not playing. */}
   {quiz.type === "DUEL" ? <PollPlay quiz={quiz} currentUserId={currentUserId} client:load />
     : quiz.type === "GUESS" ? <GuessPlay quiz={quiz} currentUserId={currentUserId} client:load />

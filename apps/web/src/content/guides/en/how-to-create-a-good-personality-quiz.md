@@ -1,51 +1,64 @@
 ---
-title: "How to create a good personality quiz"
-description: "Practical tips for writing questions, options, and results that make a personality quiz worth playing and sharing."
+title: "How to make a personality quiz people actually finish"
+description: "Write the results first, ask about situations, count the points before you publish. How we make ours, with real questions, and the mistakes we keep having to fix."
 locale: "en"
-publishedDate: 2026-07-16
+publishedDate: 2026-12-27
 tags: ["create-quiz", "personality", "tips", "creators"]
 ---
 
-Creating a personality quiz looks simple at first: write a few questions, give a few options, define a few results, done. But there's a big difference between a quiz people finish, comment on, and share, and one someone abandons on the third question. This guide covers what actually separates a good personality quiz from a generic one, based on how the result-tallying scoring system (explained in [How quiz scoring works](/en/guides/how-quiz-scoring-works)) actually works on FunSona.
+Ten questions take an afternoon. Getting two different people to two different results, and having both of them say "okay, rude" at the end, takes longer. This is how we do it. You can use the same steps in [our editor](/en/quiz/new) or anywhere else.
 
-## Start with the results, not the questions
+## Write the results first
 
-The most common mistake first-time quiz creators make is writing loose questions first and only thinking about the results afterward. This tends to produce unbalanced results, where one shows up constantly and another almost never appears.
+Everybody starts with the questions, because questions are the fun part. Then you get to the end, notice you need results, and one of them ends up glued to all the obvious answers.
 
-The more reliable approach is the opposite: first decide how many results your quiz will have (4 to 6 tends to be the sweet spot — enough for each to feel distinct, not so many that none of them feel special) and write a short sentence capturing the essence of each one. Only after the results are defined should you go back and write questions with the goal of giving every result an equal chance of showing up.
+Start from the end. Decide how many results there are and write one line about each. Our smallest quizzes have four, like [the Hogwarts one](/quiz/which-hogwarts-house-are-you-in), and the biggest has twelve, which is [the zodiac](/quiz/which-zodiac-sign-should-you-be) and its fault. Six to eight is comfortable.
 
-## Write questions about situations, not obvious preferences
+If you can't write that one line without using the word "unique", the result isn't there yet.
 
-Questions like "what's your favorite color?" or "which of these animals do you prefer?" are easy to write, but tend to produce shallow quizzes, because the answer doesn't reveal anything about the person — it's just an aesthetic preference with no real meaning behind it.
+## Ask about a moment
 
-Questions that work better put the person in a situation and ask them to react: "a friend cancels plans last minute with no explanation, what do you do?", "you get harsh criticism on something you made, what's your first reaction?", "you're deciding what to do on a free Saturday, what sounds most like you?" This kind of question forces the person to think about how they actually behave, which is what makes the final result feel true instead of random.
+"What's your favorite color?" fits any quiz, so it tells you nothing. Put the person somewhere and see what they do:
 
-## Distribute the answer-to-result links carefully
+- "You found a secret passage at school."
+- "You sent a 2-minute voice memo. What came back?"
+- "It's 3 a.m. and you're wide awake."
 
-Remember how tallying works: each answer option is linked to a result, and whichever result gets picked the most wins at the end. That means if, across eight questions, one result is available in seven of them and another result only appears in two, the first one will dominate almost every player — not because it fits most people better, but because the quiz's math is unbalanced.
+The last one is from [the Magic quiz](/quiz/which-magic-the-gathering-color-are-you), and one of the answers is "Remembered an insult from 2014". Nobody needs to be told which color that is. If you play the game, you already know, and if you don't, you laugh anyway.
 
-A good practice is to build a simple table before writing the actual quiz: one row per question, one column per result, marking which result each option represents. Looking at that table, it's easy to spot if a result is over-represented or nearly absent, and adjust before publishing.
+Check the answers for a goody two-shoes. If one of them is clearly the nice one and the others are flaws, people pick the nice one and your quiz measures manners.
 
-## Write results that explain, not just label
+## Keep the answers short
 
-A result like "You're the Adventurer type" with nothing else is exactly the kind of thing that makes a quiz feel shallow — it's just a label, no substance. The result text is actually the most important part of the whole quiz: it's what the person actually reads, remembers, and sometimes shares with friends.
+Four or five answers, one line each, about the same length. If one answer has a whole backstory and the others have three words, everybody picks the backstory.
 
-A good result text explains why that label fits someone who answered that way, connects it to recognizable (not overly generic) behavioral traits, and ideally ends with something that reads like a genuine compliment or an interesting observation about the person — never something generic enough to apply to any of the quiz's other results. It's worth writing at least one short, specific paragraph per result, rather than a single loose sentence.
+Answers also shouldn't name the result. "I'm brave and I run in first" is a Gryffindor form. "I go in. I'll figure out how to get out later" gets you the same person without telling them.
 
-## Give context before someone starts playing
+## Count before you publish
 
-When you create a quiz on FunSona, there's a "quiz context" field separate from the short description — that's the space to explain what inspired the quiz, what the possible results reveal, or why someone should want to play. Filling that field with an original, specific paragraph (not a generic "discover your result" summary) helps both the people playing — who understand better what to expect — and the discoverability of your quiz by others.
+Make a table with one row per question and one column per result, and mark which answers lead where. Then count each column. If one result shows up in nine questions and another in three, the first one is going to win all the time, and it has nothing to do with who's playing.
 
-## Test the quiz yourself before publishing
+In our quizzes the hardest result to reach still has nine answers pointing at it.
 
-Before publishing, take your own quiz three or four times, deliberately trying to answer differently each time — once trying to "win" a specific result, once answering neutrally, once trying to pull toward the opposite result. If, even trying, one result never shows up or always shows up, that's a sign the question-to-result links need adjusting before you publish it for others.
+Two things that help:
 
-## Think about the right length
+- **Give 2 points to one result and 1 to a neighbor.** It breaks ties and makes the results feel less random. The numbers are in [How quiz scoring works](/en/guides/how-quiz-scoring-works).
+- **Play it once as each result.** Answer like someone who is obviously that person. If you can't get there on purpose, nobody gets there by accident.
 
-Very short quizzes (three or four questions) rarely give enough signal to properly differentiate between several possible results — everything feels decided too early. Very long quizzes (more than twenty questions) risk tiring out whoever is playing before the end. A good starting point tends to be ten to fifteen questions: enough to give each result real weight, without turning into a marathon.
+## The result is the part people share
 
-## Quick summary
+A label like "You're the Adventurer" ends the conversation. People screenshot the line that caught them doing something.
 
-If you only take one thing from this guide: build your quiz backwards. Define the results first, distribute the question-to-result links evenly, write result texts that genuinely explain, and fill in the quiz context with something original before publishing. That combination — not the number of questions or the visual polish — is what makes the difference between a forgettable quiz and one people finish, comment on, and come back to play again.
+Try this: swap the titles of two results. If the texts still make sense, neither one is saying anything. Go back and add things only that person does, like asking for one fry and eating eleven.
 
-Looking for topic ideas? Check out [FunSona's most popular quiz categories](/en/guides/most-popular-quiz-categories-explained) to see what already works well on the platform.
+## Say what's inside
+
+If the quiz gives away the ending of a show, write that before the first question. If it's about something serious, say it's a joke and where the joke stops. If it's about somebody else's characters, say you're a fan and don't speak for them.
+
+In our editor there's a field for that called "Quiz background". It shows up on the quiz's page, before anyone starts.
+
+## How many questions
+
+Ten, most of the time. We've gone to eleven when the last question was too good to cut. With fewer than eight it's hard to tell six results apart, and past fifteen people start answering just to get it over with.
+
+Then send it to one friend and watch their face. If they read a result out loud, it's done.

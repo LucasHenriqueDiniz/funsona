@@ -5,11 +5,12 @@ import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { coverHue } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 ---
 
 <Layout
-  title="Contato | FunSona"
-  description="Entre em contato conosco. Estamos prontos para responder suas dúvidas, sugestões e feedback sobre o FunSona."
+  title={say("Contato | FunSona")}
+  description={say("Entre em contato conosco. Estamos prontos para responder suas dúvidas, sugestões e feedback sobre o FunSona.")}
   canonical="/contact"
   scene
   hue={coverHue(SCENES.room)}
@@ -18,47 +19,46 @@ import { SCENES } from "@/lib/scenes";
     <div class="talk-scene"><Scene cover={SCENES.room} eager /></div>
 
     <div class="talk-words">
-      <h1 class="title text-[clamp(4rem,min(17vw,17svh),9.5rem)]">Entre em Contato</h1>
-      <p class="mt-4 max-w-[30rem] text-xl font-medium leading-snug lg:text-2xl">Tem uma dúvida, sugestão ou feedback? Adoraríamos ouvir de você.</p>
+      <h1 class="title text-[clamp(4rem,min(17vw,17svh),9.5rem)]">{say("Entre em Contato")}</h1>
+      <p class="mt-4 max-w-[30rem] text-xl font-medium leading-snug lg:text-2xl">{say("Tem uma dúvida, sugestão ou feedback? Adoraríamos ouvir de você.")}</p>
     </div>
 
     <div class="speech talk-form">
-      <h2 class="speech-name text-xl">Enviar Mensagem</h2>
+      <h2 class="speech-name text-xl">{say("Enviar Mensagem")}</h2>
       <ContactForm client:load />
     </div>
 
     <div class="talk-info">
       <div>
-        <h3>Email</h3>
+        <h3>{say("Email")}</h3>
         <!--email_off--><a href="mailto:support@funsona.com" class="link title inline-flex min-h-11 items-center !normal-case text-[2.1rem] lg:text-[2.6rem]">support@funsona.com</a><!--/email_off-->
       </div>
       <div>
-        <h3>Tempo de Resposta</h3>
-        <p>Quem responde é a pessoa que mantém o site, sem prazo fixo.</p>
+        <h3>{say("Tempo de Resposta")}</h3>
+        <p>{say("Quem responde é a pessoa que mantém o site, sem prazo fixo.")}</p>
       </div>
       <div>
-        <h3>Dúvidas Comuns?</h3>
-        <p>Confira nossa página de Política de Privacidade e Termos de Uso.</p>
+        <h3>{say("Dúvidas Comuns?")}</h3>
+        <p>{say("Confira nossa página de Política de Privacidade e Termos de Uso.")}</p>
         <p class="flex flex-wrap gap-x-6">
-          <a href="/privacy" class="link inline-flex min-h-11 items-center">Política de Privacidade</a>
-          <a href="/terms" class="link inline-flex min-h-11 items-center">Termos de Uso</a>
+          <a href={to("/privacy")} class="link inline-flex min-h-11 items-center">{say("Política de Privacidade")}</a>
+          <a href={to("/terms")} class="link inline-flex min-h-11 items-center">{say("Termos de Uso")}</a>
         </p>
       </div>
     </div>
   </section>
 
   <section class="grid gap-x-16 gap-y-5 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:pb-24 lg:pt-28">
-    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Sobre o FunSona</h2>
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">{say("Sobre o FunSona")}</h2>
     <div class="reading space-y-4">
       <p>
-        O FunSona é uma plataforma independente de quizzes. Criamos um espaço seguro e divertido
-        para pessoas descobrirem mais sobre si mesmas através de testes de personalidade.
+        {say("O FunSona é uma plataforma independente de quizzes. Criamos um espaço seguro e divertido para pessoas descobrirem mais sobre si mesmas através de testes de personalidade.")}
       </p>
       <p>
-        Se deseja saber mais sobre nossa história e missão, visite nossa <a href="/about" class="link">página sobre o FunSona</a>.
+        {say("Se deseja saber mais sobre nossa história e missão, visite nossa")} <a href={to("/about")} class="link">{say("página sobre o FunSona")}</a>.
       </p>
-      <h3 class="title pt-6 text-[2.4rem] text-[var(--color-text-primary)]">Pronto para explorar?</h3>
-      <a href="/explore" class="btn btn-play"><Icon name="play" className="h-5 w-5" />Voltar aos Quizzes</a>
+      <h3 class="title pt-6 text-[2.4rem] text-[var(--color-text-primary)]">{say("Pronto para explorar?")}</h3>
+      <a href={to("/explore")} class="btn btn-play"><Icon name="play" className="h-5 w-5" />{say("Voltar aos Quizzes")}</a>
     </div>
   </section>
 </Layout>

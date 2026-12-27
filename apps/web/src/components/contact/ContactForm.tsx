@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Field, FormError, FormSent, SubmitButton, TextField, type FormSubmitEvent } from "@/components/ui/Form";
 import { apiFetch } from "@/lib/auth-fetch";
+import { say } from "@/lib/say";
 
 const CONTACT_EMAIL = "support@funsona.com";
 const MAX_MESSAGE = 2000;
@@ -18,21 +19,21 @@ export default function ContactForm() {
 
   async function submit(event: FormSubmitEvent) {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Escreva um e-mail válido, para a resposta chegar.");
-    if (message.trim().length < 10) return setError("Escreva a mensagem.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError(say("Escreva um e-mail válido, para a resposta chegar."));
+    if (message.trim().length < 10) return setError(say("Escreva a mensagem."));
     setError("");
     setState("sending");
     const res = await apiFetch("/contact", { method: "POST", auth: "none", body: JSON.stringify({ email: email.trim(), message: message.trim(), website: trap, took_ms: Date.now() - openedAt.current }) });
     if (!res.error) return setState("sent");
     setState("writing");
-    setError(res.status === 429 ? "Você já mandou várias mensagens hoje. Tente de novo amanhã." : `Não deu para enviar agora. Tente de novo ou escreva para ${CONTACT_EMAIL}.`);
+    setError(res.status === 429 ? say("Você já mandou várias mensagens hoje. Tente de novo amanhã.") : say("Não deu para enviar agora. Tente de novo ou escreva para {0}.", CONTACT_EMAIL));
   }
 
   if (state === "sent") {
     return (
-      <FormSent title="Mensagem enviada">
-        <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">A resposta vai para {email.trim()}. Quem responde é a pessoa que mantém o site.</p>
-        <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>Escrever outra</button>
+      <FormSent title={say("Mensagem enviada")}>
+        <p className="mt-2 text-lg leading-snug text-[var(--color-text-secondary)]">{say("A resposta vai para")} {email.trim()}{say(". Quem responde é a pessoa que mantém o site.")}</p>
+        <button type="button" className="btn btn-quiet mt-5" onClick={() => { setMessage(""); setState("writing"); }}>{say("Escrever outra")}</button>
       </FormSent>
     );
   }
@@ -40,11 +41,11 @@ export default function ContactForm() {
   return (
     // method: as in RightsForm.
     <form method="post" onSubmit={submit} noValidate className="space-y-4">
-      <Field label="Seu e-mail" type="email" name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@email.com" hint="Só para responder. A mensagem é apagada depois de 6 meses." />
-      <TextField label="Mensagem" name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={6} maxLength={MAX_MESSAGE} aside={message.length > MAX_MESSAGE - 300 ? `${message.length}/${MAX_MESSAGE}` : undefined} />
+      <Field label={say("Seu e-mail")} type="email" name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder={say("seu@email.com")} hint={say("Só para responder. A mensagem é apagada depois de 6 meses.")} />
+      <TextField label={say("Mensagem")} name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={6} maxLength={MAX_MESSAGE} aside={message.length > MAX_MESSAGE - 300 ? `${message.length}/${MAX_MESSAGE}` : undefined} />
       <input type="text" name="website" value={trap} onChange={(event) => setTrap(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
       <FormError>{error}</FormError>
-      <SubmitButton busy={state === "sending"} busyLabel="Enviando…">Enviar</SubmitButton>
+      <SubmitButton busy={state === "sending"} busyLabel={say("Enviando…")}>{say("Enviar")}</SubmitButton>
     </form>
   );
 }

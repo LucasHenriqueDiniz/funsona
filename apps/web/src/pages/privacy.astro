@@ -1,128 +1,117 @@
 ---
 import Reading from "@/components/Reading.astro";
 import Layout from "@/layouts/Layout.astro";
+import { say } from "@/lib/say";
 ---
 
-<Layout title="Política de Privacidade | FunSona" description="Política de Privacidade do FunSona. Saiba como tratamos seus dados pessoais." canonical="/privacy">
-  <Reading title="Política de Privacidade">
-    <Fragment slot="date">Última atualização: 27 de dezembro de 2026</Fragment>
+<Layout title={say("Política de Privacidade | FunSona")} description={say("Política de Privacidade do FunSona. Saiba como tratamos seus dados pessoais.")} canonical="/privacy">
+  <Reading title={say("Política de Privacidade")}>
+    <Fragment slot="date">{say("Última atualização: 27 de dezembro de 2026")}</Fragment>
 
-    <h2>1. Introdução</h2>
+    <h2>{say("1. Introdução")}</h2>
     <p>
-      O FunSona (&quot;nós&quot;, &quot;nosso&quot; ou &quot;plataforma&quot;) está comprometido em proteger sua privacidade.
-      Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos seus dados pessoais
-      quando você usa nossa plataforma de quizzes.
+      {say("O FunSona (\"nós\", \"nosso\" ou \"plataforma\") está comprometido em proteger sua privacidade. Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos seus dados pessoais quando você usa nossa plataforma de quizzes.")}
     </p>
 
-    <h2>2. Dados que Coletamos</h2>
-    <p>Coletamos os seguintes tipos de dados:</p>
+    <h2>{say("2. Dados que Coletamos")}</h2>
+    <p>{say("Coletamos os seguintes tipos de dados:")}</p>
     <ul>
-      <li><strong>Dados de conta:</strong> nome de usuário (handle) e os que você já usou, nome de exibição, email, foto de perfil (opcional).</li>
-      <li><strong>Dados de uso:</strong> quizzes criados, quizzes jogados, pontuações, conquistas, streaks.</li>
-      <li><strong>Jogadas sem conta:</strong> contamos quantas pessoas jogaram cada quiz, o que foi escolhido e em que pergunta pararam, sem saber quem jogou. O seu resultado fica guardado só no seu navegador, por até 7 dias, para valer se você criar uma conta. Os seus dias seguidos de jogo também ficam só no navegador, até você entrar numa conta ou limpar os dados dele.</li>
-      <li><strong>Jogada sem conexão:</strong> cada jogada leva um código aleatório, para contar uma vez só mesmo que seja enviada de novo. Se a internet cair, ela fica guardada no seu navegador, por até 30 dias, até ser salva. Sem conta, guardamos só esse código, que não diz quem você é, por até 40 dias.</li>
-      <li><strong>Enquetes:</strong> guardamos quantos votos cada opção teve, sem saber quem votou. O seu voto fica anotado só no seu navegador, para você não votar duas vezes.</li>
-      <li><strong>Quiz entre amigos:</strong> quando você joga um quiz que alguém fez sobre si, guardamos o apelido que você escreve, as suas respostas, quantas acertou e a data. Quem criou o quiz vê tudo isso, e o quiz mostra o nome do perfil de quem criou. Quem tem o link vê o apelido e os acertos. Se alguém denunciar o quiz, quem cuida do site também vê os apelidos. Não pedimos nome, email nem idade.</li>
-      <li><strong>Mensagens e denúncias:</strong> o que você escreve no Contato, com o email informado, e o que escreve ao denunciar um quiz ou um comentário.</li>
-      <li><strong>Pedidos de remoção:</strong> seu nome, o link, o motivo e, se você quiser resposta, o email.</li>
-      <li><strong>Dados técnicos:</strong> endereço IP, tipo de navegador, cookies, identificadores de dispositivo.</li>
-      <li><strong>Dados de pagamento:</strong> processados exclusivamente pelo Stripe. Não armazenamos dados de cartão de crédito.</li>
+      <li><strong>{say("Dados de conta:")}</strong> {say("nome de usuário (handle) e os que você já usou, nome de exibição, email, foto de perfil (opcional).")}</li>
+      <li><strong>{say("Dados de uso:")}</strong> {say("quizzes criados, quizzes jogados, pontuações, conquistas, streaks.")}</li>
+      <li><strong>{say("Jogadas sem conta:")}</strong> {say("contamos quantas pessoas jogaram cada quiz, o que foi escolhido e em que pergunta pararam, sem saber quem jogou. O seu resultado fica guardado só no seu navegador, por até 7 dias, para valer se você criar uma conta. Os seus dias seguidos de jogo também ficam só no navegador, até você entrar numa conta ou limpar os dados dele.")}</li>
+      <li><strong>{say("Jogada sem conexão:")}</strong> {say("cada jogada leva um código aleatório, para contar uma vez só mesmo que seja enviada de novo. Se a internet cair, ela fica guardada no seu navegador, por até 30 dias, até ser salva. Sem conta, guardamos só esse código, que não diz quem você é, por até 40 dias.")}</li>
+      <li><strong>{say("Enquetes:")}</strong> {say("guardamos quantos votos cada opção teve, sem saber quem votou. O seu voto fica anotado só no seu navegador, para você não votar duas vezes.")}</li>
+      <li><strong>{say("Quiz entre amigos:")}</strong> {say("quando você joga um quiz que alguém fez sobre si, guardamos o apelido que você escreve, as suas respostas, quantas acertou e a data. Quem criou o quiz vê tudo isso, e o quiz mostra o nome do perfil de quem criou. Quem tem o link vê o apelido e os acertos. Se alguém denunciar o quiz, quem cuida do site também vê os apelidos. Não pedimos nome, email nem idade.")}</li>
+      <li><strong>{say("Mensagens e denúncias:")}</strong> {say("o que você escreve no Contato, com o email informado, e o que escreve ao denunciar um quiz ou um comentário.")}</li>
+      <li><strong>{say("Pedidos de remoção:")}</strong> {say("seu nome, o link, o motivo e, se você quiser resposta, o email.")}</li>
+      <li><strong>{say("Dados técnicos:")}</strong> {say("endereço IP, tipo de navegador, cookies, identificadores de dispositivo.")}</li>
+      <li><strong>{say("Dados de pagamento:")}</strong> {say("processados exclusivamente pelo Stripe. Não armazenamos dados de cartão de crédito.")}</li>
     </ul>
 
-    <h2>3. Como Usamos seus Dados</h2>
-    <p>Usamos seus dados para:</p>
+    <h2>{say("3. Como Usamos seus Dados")}</h2>
+    <p>{say("Usamos seus dados para:")}</p>
     <ul>
-      <li>Fornecer e melhorar os serviços do FunSona.</li>
-      <li>Personalizar sua experiência (recomendações, leaderboard).</li>
-      <li>Processar pagamentos (via Stripe).</li>
-      <li>Exibir anúncios via Google AdSense.</li>
-      <li>Enviar comunicações importantes sobre sua conta.</li>
-      <li>Cumprir obrigações legais.</li>
+      <li>{say("Fornecer e melhorar os serviços do FunSona.")}</li>
+      <li>{say("Personalizar sua experiência (recomendações, leaderboard).")}</li>
+      <li>{say("Processar pagamentos (via Stripe).")}</li>
+      <li>{say("Exibir anúncios via Google AdSense.")}</li>
+      <li>{say("Enviar comunicações importantes sobre sua conta.")}</li>
+      <li>{say("Cumprir obrigações legais.")}</li>
     </ul>
 
-    <h2>4. Cookies e Tecnologias Semelhantes</h2>
+    <h2>{say("4. Cookies e Tecnologias Semelhantes")}</h2>
     <p>
-      Usamos cookies para: (a) manter sua sessão de login, (b) analisar tráfego (Google Analytics),
-      (c) exibir anúncios via Google AdSense. Para visitantes no Espaço Econômico Europeu e Reino Unido,
-      o consentimento para cookies de anúncios e analytics é solicitado e gerenciado através do sistema de
-      mensagens de privacidade do Google, que permite aceitar ou recusar cookies não essenciais antes que
-      sejam definidos. Você pode revisar e alterar sua escolha a qualquer momento através desse mesmo aviso.
+      {say("Usamos cookies para: (a) manter sua sessão de login, (b) analisar tráfego (Google Analytics), (c) exibir anúncios via Google AdSense. Para visitantes no Espaço Econômico Europeu e Reino Unido, o consentimento para cookies de anúncios e analytics é solicitado e gerenciado através do sistema de mensagens de privacidade do Google, que permite aceitar ou recusar cookies não essenciais antes que sejam definidos. Você pode revisar e alterar sua escolha a qualquer momento através desse mesmo aviso.")}
     </p>
 
-    <h3>Publicidade do Google</h3>
+    <h3>{say("Publicidade do Google")}</h3>
     <ul>
       <li>
-        Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas
-        anteriores do usuário a este site ou a outros sites.
+        {say("Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas anteriores do usuário a este site ou a outros sites.")}
       </li>
       <li>
-        O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios para
-        você com base nas suas visitas a este site e/ou a outros sites na Internet.
+        {say("O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios para você com base nas suas visitas a este site e/ou a outros sites na Internet.")}
       </li>
       <li>
-        Você pode desativar a publicidade personalizada nas
-        <a href="https://www.google.com/settings/ads" rel="noopener noreferrer" target="_blank">Configurações de anúncios do Google</a>.
+        {say("Você pode desativar a publicidade personalizada nas")}
+        <a href="https://www.google.com/settings/ads" rel="noopener noreferrer" target="_blank">{say("Configurações de anúncios do Google")}</a>.
       </li>
       <li>
-        Outros fornecedores e redes de anúncios também podem veicular anúncios neste site. Você pode desativar
-        os cookies de publicidade personalizada desses fornecedores em
+        {say("Outros fornecedores e redes de anúncios também podem veicular anúncios neste site. Você pode desativar os cookies de publicidade personalizada desses fornecedores em")}
         <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">www.aboutads.info/choices</a>.
       </li>
     </ul>
 
-    <h2>5. Compartilhamento de Dados</h2>
-    <p>Compartilhamos dados apenas com:</p>
+    <h2>{say("5. Compartilhamento de Dados")}</h2>
+    <p>{say("Compartilhamos dados apenas com:")}</p>
     <ul>
-      <li><strong>Stripe:</strong> para processamento de pagamentos.</li>
-      <li><strong>Google:</strong> para Analytics e AdSense (anonimizado quando possível).</li>
-      <li><strong>Cloudflare:</strong> para hospedagem, banco de dados e armazenamento de arquivos.</li>
-      <li><strong>Clerk:</strong> para autenticação e gerenciamento de contas.</li>
-      <li><strong>GIPHY e YouTube:</strong> alguns quizzes mostram GIFs do GIPHY e imagens de vídeos do YouTube, que vêm direto de lá. Quando uma delas aparece na tela, o serviço de onde ela vem recebe seu endereço IP e os dados do seu navegador.</li>
+      <li><strong>{say("Stripe:")}</strong> {say("para processamento de pagamentos.")}</li>
+      <li><strong>{say("Google:")}</strong> {say("para Analytics e AdSense (anonimizado quando possível).")}</li>
+      <li><strong>{say("Cloudflare:")}</strong> {say("para hospedagem, banco de dados e armazenamento de arquivos.")}</li>
+      <li><strong>{say("Clerk:")}</strong> {say("para autenticação e gerenciamento de contas.")}</li>
+      <li><strong>{say("GIPHY e YouTube:")}</strong> {say("alguns quizzes mostram GIFs do GIPHY e imagens de vídeos do YouTube, que vêm direto de lá. Quando uma delas aparece na tela, o serviço de onde ela vem recebe seu endereço IP e os dados do seu navegador.")}</li>
     </ul>
-    <p>Não vendemos seus dados pessoais a terceiros.</p>
+    <p>{say("Não vendemos seus dados pessoais a terceiros.")}</p>
 
-    <h2>6. Seus Direitos (LGPD/GDPR)</h2>
-    <p>Você tem os seguintes direitos:</p>
+    <h2>{say("6. Seus Direitos (LGPD/GDPR)")}</h2>
+    <p>{say("Você tem os seguintes direitos:")}</p>
     <ul>
-      <li>Acessar seus dados pessoais.</li>
-      <li>Corrigir dados incompletos ou desatualizados.</li>
-      <li>Solicitar exclusão dos seus dados (&quot;direito ao esquecimento&quot;).</li>
-      <li>Revogar consentimento de cookies a qualquer momento.</li>
-      <li>Solicitar portabilidade dos dados.</li>
+      <li>{say("Acessar seus dados pessoais.")}</li>
+      <li>{say("Corrigir dados incompletos ou desatualizados.")}</li>
+      <li>{say("Solicitar exclusão dos seus dados (\"direito ao esquecimento\").")}</li>
+      <li>{say("Revogar consentimento de cookies a qualquer momento.")}</li>
+      <li>{say("Solicitar portabilidade dos dados.")}</li>
     </ul>
     <p>
-      Para exercer seus direitos, entre em contato: <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
+      {say("Para exercer seus direitos, entre em contato:")} <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
     </p>
 
-    <h2>7. Segurança</h2>
+    <h2>{say("7. Segurança")}</h2>
     <p>
-      Adotamos medidas técnicas e organizacionais para proteger seus dados, incluindo criptografia em trânsito (TLS),
-      autenticação gerenciada pelo Clerk e acesso ao banco de dados restrito ao servidor da aplicação.
+      {say("Adotamos medidas técnicas e organizacionais para proteger seus dados, incluindo criptografia em trânsito (TLS), autenticação gerenciada pelo Clerk e acesso ao banco de dados restrito ao servidor da aplicação.")}
     </p>
 
-    <h2>8. Retenção de Dados</h2>
+    <h2>{say("8. Retenção de Dados")}</h2>
     <p>
-      Mantemos seus dados enquanto sua conta estiver ativa. Se você excluir sua conta, seus dados pessoais serão
-      removidos em até 30 dias, exceto quando houver obrigação legal de retenção.
+      {say("Mantemos seus dados enquanto sua conta estiver ativa. Se você excluir sua conta, seus dados pessoais serão removidos em até 30 dias, exceto quando houver obrigação legal de retenção.")}
     </p>
     <ul>
-      <li><strong>Mensagens do Contato:</strong> apagadas 180 dias depois do envio.</li>
-      <li><strong>Denúncias:</strong> o texto que você escreve é apagado 180 dias depois de a denúncia ser resolvida.</li>
-      <li><strong>Pedidos de remoção:</strong> o texto, o nome e o email são apagados 180 dias depois da decisão.</li>
-      <li><strong>Denúncias sem conta:</strong> guardamos só um código gerado a partir do seu endereço IP, para não repetir a mesma denúncia. Ele é apagado quando a denúncia é resolvida, ou em até 30 dias.</li>
-      <li><strong>Votos em enquetes e respostas a quizzes entre amigos:</strong> o mesmo tipo de código limita quantos saem de uma conexão. Ele é apagado em cerca de um dia.</li>
-      <li><strong>Quiz entre amigos:</strong> cada resposta é apagada 90 dias depois, ou antes, se você ou quem criou o quiz apagar. Você apaga a sua no mesmo navegador em que jogou. Para isso, e para cada pessoa responder uma vez, guardamos com ela um código aleatório do seu navegador, que não diz quem você é.</li>
+      <li><strong>{say("Mensagens do Contato:")}</strong> {say("apagadas 180 dias depois do envio.")}</li>
+      <li><strong>{say("Denúncias:")}</strong> {say("o texto que você escreve é apagado 180 dias depois de a denúncia ser resolvida.")}</li>
+      <li><strong>{say("Pedidos de remoção:")}</strong> {say("o texto, o nome e o email são apagados 180 dias depois da decisão.")}</li>
+      <li><strong>{say("Denúncias sem conta:")}</strong> {say("guardamos só um código gerado a partir do seu endereço IP, para não repetir a mesma denúncia. Ele é apagado quando a denúncia é resolvida, ou em até 30 dias.")}</li>
+      <li><strong>{say("Votos em enquetes e respostas a quizzes entre amigos:")}</strong> {say("o mesmo tipo de código limita quantos saem de uma conexão. Ele é apagado em cerca de um dia.")}</li>
+      <li><strong>{say("Quiz entre amigos:")}</strong> {say("cada resposta é apagada 90 dias depois, ou antes, se você ou quem criou o quiz apagar. Você apaga a sua no mesmo navegador em que jogou. Para isso, e para cada pessoa responder uma vez, guardamos com ela um código aleatório do seu navegador, que não diz quem você é.")}</li>
     </ul>
 
-    <h2>9. Alterações nesta Política</h2>
+    <h2>{say("9. Alterações nesta Política")}</h2>
     <p>
-      Podemos atualizar esta política periodicamente. Notificaremos você sobre mudanças significativas por email
-      ou através da plataforma.
+      {say("Podemos atualizar esta política periodicamente. Notificaremos você sobre mudanças significativas por email ou através da plataforma.")}
     </p>
 
-    <h2>10. Contato</h2>
+    <h2>{say("10. Contato")}</h2>
     <p>
-      Dúvidas sobre privacidade? Entre em contato: <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
+      {say("Dúvidas sobre privacidade? Entre em contato:")} <!--email_off--><a href="mailto:support@funsona.com">support@funsona.com</a><!--/email_off-->
     </p>
   </Reading>
 </Layout>

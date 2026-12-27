@@ -13,6 +13,8 @@
  * retries instead of deindexing. It is logged, so the cause shows up in the tail.
  */
 
+import { locale, say, to } from "@/lib/say";
+
 interface ApiResult {
   error: unknown;
   status: number;
@@ -20,12 +22,12 @@ interface ApiResult {
 
 const RETRY_AFTER_SECONDS = 300;
 
-const BODY = `<!doctype html>
-<html lang="pt-BR">
+const body = () => `<!doctype html>
+<html lang="${locale()}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Instabilidade no FunSona</title>
+    <title>${say("Instabilidade no FunSona")}</title>
     <style>
       body { box-sizing: border-box; display: grid; align-content: center; min-height: 100vh; margin: 0; padding: 2rem 1.25rem; background: #0d0b1c; color: #f7f7ff; font: 500 1.2rem/1.45 "Sofia Sans", system-ui, sans-serif; }
       main { width: min(100%, 44rem); margin: auto; }
@@ -36,9 +38,9 @@ const BODY = `<!doctype html>
   </head>
   <body>
     <main>
-      <h1>Estamos com instabilidade</h1>
-      <p>Não conseguimos carregar esta página agora. Tente de novo em alguns minutos.</p>
-      <p><a href="">Tentar de novo</a><a href="/">Voltar para o início</a></p>
+      <h1>${say("Estamos com instabilidade")}</h1>
+      <p>${say("Não conseguimos carregar esta página agora. Tente de novo em alguns minutos.")}</p>
+      <p><a href="">${say("Tentar de novo")}</a><a href="${to("/")}">${say("Voltar para o início")}</a></p>
     </main>
   </body>
 </html>
@@ -57,7 +59,7 @@ export function apiUnavailableResponse(page: string, result: ApiResult): Respons
       error: String(result.error),
     })
   );
-  return new Response(BODY, {
+  return new Response(body(), {
     status: 503,
     headers: {
       "content-type": "text/html; charset=utf-8",

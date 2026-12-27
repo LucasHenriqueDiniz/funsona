@@ -1,4 +1,5 @@
 import { keepsNoResult, type Credits, type QuizTheme, type QuizType, type Reveal } from "@funsona/shared";
+import { type Language, say, text } from "@/lib/say";
 
 // What a quiz holds, read the same way for the play screen and the result. Older imported quizzes name the fields
 // differently (`title`/`answers`/`label` against `text`/`options`/`text`), so both names are read.
@@ -50,7 +51,7 @@ export interface QuizPayload {
   type: QuizType;
   content: { questions?: RawQuestion[]; outcomes?: RawOutcome[]; items?: Item[]; reveal?: Reveal };
   /** The right answers come after the result only where the platform asks for them: who shares a test may want to use it again. */
-  settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean } | null;
+  settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits; show_correct_answers?: boolean; versions?: Partial<Record<Language, string>> } | null;
   tags?: string[];
   // Community quizzes publish instantly with no review, so ads are gated separately from publishing: only quizzes an
   // admin has vetted (or the platform's own catalog) render AdSlot. See migration 0004_ads_eligible.sql.
@@ -155,7 +156,7 @@ export function questionsOf(quiz: QuizPayload): Question[] {
     imageUrl: pictureOf(question),
     options: optionsOf(question).map((option) => ({
       id: option.id,
-      label: option.label || option.text || "Opção",
+      label: option.label || option.text || say("Opção"),
       imageUrl: pictureOf(option),
       right: option.is_correct ?? option.isCorrect,
     })),
@@ -164,9 +165,9 @@ export function questionsOf(quiz: QuizPayload): Question[] {
 
 /** How many parts a quiz has, in the words of its type. */
 export function partsOf(quiz: { type: QuizType; content?: QuizPayload["content"] | null }): { count: number; name: string } {
-  const [one, many] = { DUEL: ["pergunta", "perguntas"], GUESS: ["imagem", "imagens"], TIER: ["item", "itens"], TRIVIA: ["pergunta", "perguntas"], PERSONALITY: ["pergunta", "perguntas"] }[quiz.type] ?? ["pergunta", "perguntas"];
+  const [one, many] = { GUESS: [text("imagem"), text("imagens")], TIER: [text("item"), text("itens")], DUEL: null, TRIVIA: null, PERSONALITY: null }[quiz.type] ?? [text("pergunta"), text("perguntas")];
   const count = (quiz.type === "TIER" ? quiz.content?.items : quiz.content?.questions)?.length ?? 0;
-  return { count, name: count === 1 ? one : many };
+  return { count, name: say(count === 1 ? one : many) };
 }
 
 /** The pictures of the possible results, for the screens that show them before the end. */
@@ -188,15 +189,15 @@ function triviaResult(quiz: QuizPayload, answers: Answers): TriviaResult {
     return option?.is_correct ?? option?.isCorrect;
   }).length;
 
-  let title = "Continue praticando";
-  if (correct === total) title = "Perfeito!";
-  else if (correct > total / 2) title = "Muito bem!";
+  let title = say("Continue praticando");
+  if (correct === total) title = say("Perfeito!");
+  else if (correct > total / 2) title = say("Muito bem!");
 
   return {
     type: "score",
     value: `${correct}/${total}`,
     title,
-    description: `Você acertou ${correct} de ${total} perguntas.`,
+    description: say("Você acertou {0} de {1} perguntas.", correct, total),
     correct,
     total,
   };
@@ -221,8 +222,8 @@ function personalityResult(quiz: QuizPayload, answers: Answers): PersonalityResu
   return {
     type: "outcome",
     value: topKey || "unknown",
-    title: outcome?.title || "Seu resultado",
-    description: outcome?.description || "Obrigado por jogar!",
+    title: outcome?.title || say("Seu resultado"),
+    description: outcome?.description || say("Obrigado por jogar!"),
     imageUrl: outcome && pictureOf(outcome),
     affinities: ranking.flatMap(([key, value]) => {
       const scored = outcomeOf(key);

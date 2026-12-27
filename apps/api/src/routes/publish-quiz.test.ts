@@ -224,14 +224,14 @@ test("a public profile lists the latest quizzes, and its totals count all that a
   expect(totals).toEqual({ quizzes: 8, plays: 24, likes: 16 });
 });
 
-test("an edit leaves what the platform set: the credits of the pictures, which an author does not write, and the right answers at the end", async () => {
+test("an edit leaves what the platform set: the credits of the pictures, which an author does not write, the right answers at the end and the quiz in the other language", async () => {
   const credits = { notice: "Quiz de fã.", works: [{ title: "Trailer", author: "Estúdio", source: "https://example.com/trailer" }] };
   const sent = { ...quiz("TRIVIA"), settings: { credits } };
   const id = await created(sent);
   const kept = async () => JSON.parse(String((await api.env.DB.prepare("SELECT settings FROM quizzes WHERE id = ?").bind(id).first())!.settings));
   expect(await kept()).toEqual({});
 
-  const ours = { credits, show_correct_answers: true };
+  const ours = { credits, show_correct_answers: true, versions: { pt: "cafe-ou-cha", en: "coffee-or-tea" } };
   await api.env.DB.prepare("UPDATE quizzes SET settings = ? WHERE id = ?").bind(JSON.stringify(ours), id).run();
   expect((await patch(id, { title: "Outro nome", settings: { show_correct_answers: true, randomize_questions: false } })).status).toBe(200);
   expect(await kept()).toEqual(ours);

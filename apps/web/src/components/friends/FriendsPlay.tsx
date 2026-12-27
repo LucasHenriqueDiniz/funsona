@@ -15,9 +15,10 @@ import { shareCard } from "../quiz/play/share-card";
 import ShareResult from "../quiz/play/ShareResult";
 import { asPayload, Board, Sure } from "./pieces";
 import "@/styles/friends.css";
+import { say, to, translate } from "@/lib/say";
 
 /** What the API says is written for the person when it is about what they sent, and in English when something broke. */
-const reasonOf = ({ status, error }: { status: number; error: string | null }) => ([400, 409, 429].includes(status) && error) || NOT_NOW;
+const reasonOf = ({ status, error }: { status: number; error: string | null }) => ([400, 409, 429].includes(status) && error) || say(NOT_NOW);
 
 /** The link as a friend opens it: a nickname, the questions and the board. */
 export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
@@ -67,7 +68,7 @@ export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
   }
 
   const report = (
-    <button type="button" className="act" aria-haspopup="dialog" onClick={() => setReporting({ kind: "quiz", path: `/friends/${code}/report`, name: quiz.title })}><Icon name="flag" />Denunciar</button>
+    <button type="button" className="act" aria-haspopup="dialog" onClick={() => setReporting({ kind: "quiz", path: `/friends/${code}/report`, name: quiz.title })}><Icon name="flag" />{say("Denunciar")}</button>
   );
   const dialog = <ReportDialog target={reporting} onClose={() => setReporting(null)} />;
   const me = mine && plays.find(({ id }) => id === mine.id);
@@ -81,9 +82,9 @@ export default function FriendsPlay({ quiz }: { quiz: FriendsPage }) {
       {quiz.closed ? (
         <div className="speech">
           <p className="speech-name">{author}</p>
-          <h1 ref={invited} tabIndex={-1} className="title">Este quiz já fechou</h1>
-          <p className="mt-2 text-lg">{author} não está mais recebendo respostas.</p>
-          <a href="/amigos/novo" data-astro-reload className="btn btn-play mt-5 w-full">Fazer o meu</a>
+          <h1 ref={invited} tabIndex={-1} className="title">{say("Este quiz já fechou")}</h1>
+          <p className="mt-2 text-lg">{author} {say("não está mais recebendo respostas.")}</p>
+          <a href={to("/amigos/novo")} data-astro-reload className="btn btn-play mt-5 w-full">{say("Fazer o meu")}</a>
         </div>
       ) : (
         <Invite code={code} title={quiz.title} author={author} count={questions.length} played={plays.length} heading={invited} onReady={setName} report={report} />
@@ -109,7 +110,7 @@ function Invite({ code, title, author, count, played, heading, onReady, report }
   async function submit(event: FormSubmitEvent) {
     event.preventDefault();
     const problem = nicknameProblem(name);
-    if (problem) return refuse(problem);
+    if (problem) return refuse(translate(problem));
     if (given.current && cleanNickname(name) === given.current) return onReady(given.current);
     setChecking(true);
     const res = await apiFetch<{ name: string }>(`/friends/${code}/nickname`, { method: "POST", auth: "none", body: JSON.stringify({ name }) });
@@ -117,24 +118,24 @@ function Invite({ code, title, author, count, played, heading, onReady, report }
     if (res.data.name === cleanNickname(name)) return onReady(res.data.name);
     given.current = res.data.name;
     setName(res.data.name);
-    refuse(`Já tem “${cleanNickname(name)}” neste placar. Entre como “${res.data.name}” ou escolha outro.`, false);
+    refuse(say("Já tem “{0}” neste placar. Entre como “{1}” ou escolha outro.", cleanNickname(name), res.data.name), false);
   }
 
   return (
     <form onSubmit={submit} noValidate className="speech">
-      <p className="speech-name">{author} pergunta</p>
+      <p className="speech-name">{say("{0} pergunta", author)}</p>
       <h1 ref={heading} tabIndex={-1} className="title">{title}</h1>
-      <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{count} perguntas, sem criar conta.{played > 0 && ` ${played} ${played === 1 ? "amigo já jogou" : "amigos já jogaram"}.`}</p>
+      <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{count} {say("perguntas, sem criar conta.")}{played > 0 && ` ${played} ${played === 1 ? say("amigo já jogou") : say("amigos já jogaram")}.`}</p>
       <div className="mt-5">
-        <div className="field-head"><label htmlFor="apelido">Seu apelido</label></div>
+        <div className="field-head"><label htmlFor="apelido">{say("Seu apelido")}</label></div>
         <input ref={input} id="apelido" type="text" className="input" maxLength={FRIENDS.nickname} autoComplete="off" autoCapitalize="words" enterKeyHint="go" value={name} aria-invalid={said?.bad || undefined} aria-describedby="apelido-diz" onChange={(event) => { setName(event.target.value); setSaid(null); }} />
-        <p id="apelido-diz" role="status" className={`friends-say ${said?.bad ? "font-semibold text-[var(--bad-text)]" : ""}`}>{said?.text ?? "Um apelido basta: não precisa do seu nome."}</p>
+        <p id="apelido-diz" role="status" className={`friends-say ${said?.bad ? "font-semibold text-[var(--bad-text)]" : ""}`}>{said?.text ?? say("Um apelido basta: não precisa do seu nome.")}</p>
       </div>
       <div className="friends-warn">
-        <p><strong>{author} vai ver este apelido e cada resposta sua.</strong></p>
-        <p className="text-[var(--color-text-secondary)]">Quem tem o link vê o apelido e quantas você acertou. Some em {FRIENDS.days} dias, e você pode apagar antes.</p>
+        <p><strong>{author} {say("vai ver este apelido e cada resposta sua.")}</strong></p>
+        <p className="text-[var(--color-text-secondary)]">{say("Quem tem o link vê o apelido e quantas você acertou. Some em")} {FRIENDS.days} {say("dias, e você pode apagar antes.")}</p>
       </div>
-      <button type="submit" disabled={checking} className="btn btn-play h-14 w-full text-xl">{checking ? "Só um instante…" : "Começar"}</button>
+      <button type="submit" disabled={checking} className="btn btn-play h-14 w-full text-xl">{checking ? say("Só um instante…") : say("Começar")}</button>
       <p className="mt-1.5 text-center">{report}</p>
     </form>
   );
@@ -143,7 +144,7 @@ function Invite({ code, title, author, count, played, heading, onReady, report }
 function End({ quiz: { code, title, author, questions }, plays, mine, me, onForget, report }: { quiz: FriendsPage; plays: FriendScore[]; mine: MyPlay; me: FriendScore; onForget: () => Promise<string | null>; report: ReactNode }) {
   const total = questions.length;
   const heading = useRef<HTMLHeadingElement>(null);
-  const knows = howWellKnown(me.score, total);
+  const knows = say(howWellKnown(me.score, total));
   const wrong = questions.filter(({ id }) => mine.wrong.includes(id));
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -158,35 +159,35 @@ function End({ quiz: { code, title, author, questions }, plays, mine, me, onForg
         <div className="stage-shade" />
         <div className="result-emblem result-score">
           <span className="title text-[clamp(5rem,22vw,10rem)]">{me.score}/{total}</span>
-          <span className="text-lg font-semibold text-[var(--color-text-secondary)]">Acertos</span>
+          <span className="text-lg font-semibold text-[var(--color-text-secondary)]">{say("Acertos")}</span>
         </div>
         <div className="w-full min-w-0">
           <p className="flex flex-wrap gap-2 max-lg:justify-center" role="status"><span className="result-name">{me.name}</span></p>
           <h1 ref={heading} tabIndex={-1} className="title mt-3">{knows}</h1>
           <div className="result-actions mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-8 lg:max-w-xl">
-            <ShareResult text={`Acertei ${me.score} de ${total} em “${title}”, de ${author}. E você?`} url={`${location.origin}/amigos/${code}`} makeImage={() => drawShareImage(card)} />
-            <a href="/amigos/novo" data-astro-reload className="btn btn-quiet h-16 text-xl"><Icon name="plus" className="h-6 w-6" />Fazer o meu</a>
+            <ShareResult text={say("Acertei {0} de {1} em “{2}”, de {3}. E você?", me.score, total, title, author)} url={location.origin + to(`/amigos/${code}`)} makeImage={() => drawShareImage(card)} />
+            <a href={to("/amigos/novo")} data-astro-reload className="btn btn-quiet h-16 text-xl"><Icon name="plus" className="h-6 w-6" />{say("Fazer o meu")}</a>
           </div>
         </div>
       </div>
 
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-2 lg:gap-x-16 lg:pt-14">
         <section aria-labelledby="placar">
-          <h2 id="placar" className="title text-[clamp(2.4rem,7vw,3.4rem)]">Quem já jogou</h2>
+          <h2 id="placar" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{say("Quem já jogou")}</h2>
           <Board plays={plays} total={total} mine={mine.id} />
           <div className="mt-4 flex flex-wrap items-start justify-between gap-2">
-            <Sure label="Apagar a minha resposta" question="Apagar o seu apelido e as suas respostas? Não dá para desfazer." yes="Apagar" onYes={onForget}><Icon name="trash" />Apagar a minha resposta</Sure>
+            <Sure label={say("Apagar a minha resposta")} question={say("Apagar o seu apelido e as suas respostas? Não dá para desfazer.")} yes={say("Apagar")} onYes={onForget}><Icon name="trash" />{say("Apagar a minha resposta")}</Sure>
             {report}
           </div>
         </section>
         <section aria-labelledby="errou">
-          <h2 id="errou" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{wrong.length ? "O que você errou" : "Nenhum erro"}</h2>
-          <p className="mt-1.5 text-lg text-[var(--color-text-secondary)]">{wrong.length ? `A resposta certa fica com ${author}. Pergunte!` : `Você acertou tudo sobre ${author}.`}</p>
+          <h2 id="errou" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{wrong.length ? say("O que você errou") : say("Nenhum erro")}</h2>
+          <p className="mt-1.5 text-lg text-[var(--color-text-secondary)]">{wrong.length ? say("A resposta certa fica com {0}. Pergunte!", author) : say("Você acertou tudo sobre {0}.", author)}</p>
           <ul className="mt-4 grid gap-2">
             {wrong.map(({ id, text, options }) => (
               <li key={id} className="friends-miss">
                 <p>{text}</p>
-                <p>Você disse <b>{options.find((option) => option.id === mine.answers[id])?.text}</b></p>
+                <p>{say("Você disse")} <b>{options.find((option) => option.id === mine.answers[id])?.text}</b></p>
               </li>
             ))}
           </ul>

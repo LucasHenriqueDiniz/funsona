@@ -9,6 +9,7 @@ import type { SavedQuiz } from "@/lib/editable-quiz";
 import { coverHue } from "@/lib/picture";
 import { premiumNow } from "@/lib/premium-now";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 
 const quiz = await apiFetchServer<SavedQuiz & { author_id: string; ads_eligible: boolean }>(Astro, `/quizzes/${Astro.params.slug}`);
 if (isApiUnavailable(quiz)) {
@@ -16,7 +17,7 @@ if (isApiUnavailable(quiz)) {
 }
 const user = await getProfile(Astro);
 if (!user) {
-  return Astro.redirect(`/login?redirect=${encodeURIComponent(Astro.url.pathname)}`);
+  return Astro.redirect(to(`/login?redirect=${encodeURIComponent(to(Astro.url.pathname))}`));
 }
 // The API refuses the edit of anyone but the author, so nobody else sees the form.
 if (quiz.data?.author_id !== user.id) {
@@ -25,8 +26,8 @@ if (quiz.data?.author_id !== user.id) {
 const cover = quiz.data.cover_url || SCENES.table;
 ---
 
-<Layout title="Editar quiz | FunSona" description="Edite o seu quiz no FunSona." noindex scene hue={coverHue(cover)}>
-  <EditorHead cover={cover} label="Edição" title={quiz.data.title} />
+<Layout title={say("Editar quiz | FunSona")} description={say("Edite o seu quiz no FunSona.")} noindex scene hue={coverHue(cover)}>
+  <EditorHead cover={cover} label={say("Edição")} title={quiz.data.title} />
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <QuizEditor client:load quiz={quiz.data} leavesListings={isListed(quiz.data) && !user.is_admin} premium={await premiumNow(Astro, user)} />
   </div>

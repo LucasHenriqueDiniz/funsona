@@ -1,12 +1,13 @@
 import { MARGIN, poster, type Pictured } from "@/components/quiz/play/share-card";
 import { DAILY_PATH, dayNumber, inDays, monthOf } from "@/lib/daily";
+import { say } from "@/lib/say";
 
 /** The words that go with the picture. The link is the one of the challenge, which tomorrow is another quiz. The server writes them too,
  *  so the address does not come from the window. */
 export function dailyMessage(day: string, days: number, result?: string): { text: string; url: string } {
   const [, month, date] = day.split("-");
-  const streak = days > 1 ? ` Já são ${inDays(days)} seguidos.` : "";
-  return { text: `Desafio do dia do FunSona, ${date}/${month}: ${result ? `deu ${result}` : "já joguei"}.${streak} E você?`, url: new URL(DAILY_PATH, import.meta.env.SITE).href };
+  const streak = days > 1 ? say(" Já são {0} seguidos.", inDays(days)) : "";
+  return { text: say("Desafio do dia do FunSona, {0}/{1}: {2}.{3} E você?", date, month, result ? say("deu {0}", result) : say("já joguei"), streak), url: new URL(DAILY_PATH, import.meta.env.SITE).href };
 }
 
 interface DailyPicture {
@@ -20,7 +21,7 @@ interface DailyPicture {
 /** The poster of a result, with the day and the streak on it. */
 export function dailyCard({ quiz, day, days, title, imageUrl }: DailyPicture) {
   return poster(quiz, {
-    answer: title ?? "Já joguei o de hoje",
+    answer: title ?? say("Já joguei o de hoje"),
     emblem: imageUrl,
     at: { x: 730, y: 340, radius: 250 },
     over(canvas, hue) {
@@ -34,7 +35,7 @@ export function dailyCard({ quiz, day, days, title, imageUrl }: DailyPicture) {
 function drawStreak(canvas: CanvasRenderingContext2D, text: string, hue: number) {
   const right = canvas.canvas.width - MARGIN;
   canvas.font = '900 62px "Sofia Sans Extra Condensed"';
-  const label = `${text} de sequência`.toLocaleUpperCase("pt-BR");
+  const label = say("{0} de sequência", text).toLocaleUpperCase("pt-BR");
   const width = canvas.measureText(label).width + 56;
   canvas.fillStyle = `oklch(0.82 0.13 ${hue})`;
   canvas.beginPath();
@@ -75,6 +76,6 @@ function drawLeaf(canvas: CanvasRenderingContext2D, day: string, hue: number) {
   canvas.font = '900 330px "Sofia Sans Extra Condensed"';
   canvas.fillText(String(dayNumber(day)), 0, 118);
   canvas.font = '750 38px "Sofia Sans"';
-  canvas.fillText("Desafio do dia", 0, 188);
+  canvas.fillText(say("Desafio do dia"), 0, 188);
   canvas.restore();
 }

@@ -4,27 +4,28 @@ import Icon from "@/components/ui/Icon";
 import Layout from "@/layouts/Layout.astro";
 import { coverHue, coverPicture } from "@/lib/picture";
 import { SCENES } from "@/lib/scenes";
+import { say, to } from "@/lib/say";
 
 // The page goes from place to place, and each stop has the colour of its picture.
 const reasons = [
-  { title: "Descubra-se", text: "Testes de personalidade que revelam mais sobre você", scene: SCENES.tower },
-  { title: "Desafie-se", text: "Perguntas sobre situações do dia a dia, com resultado explicado", scene: SCENES.table },
-  { title: "Compartilhe", text: "Crie seus quizzes e compartilhe com amigos", scene: SCENES.village },
-  { title: "Divirta-se", text: "100% gratuito e sem limites de tempo", scene: SCENES.castle },
+  { title: say("Descubra-se"), text: say("Testes de personalidade que revelam mais sobre você"), scene: SCENES.tower },
+  { title: say("Desafie-se"), text: say("Perguntas sobre situações do dia a dia, com resultado explicado"), scene: SCENES.table },
+  { title: say("Compartilhe"), text: say("Crie seus quizzes e compartilhe com amigos"), scene: SCENES.village },
+  { title: say("Divirta-se"), text: say("100% gratuito e sem limites de tempo"), scene: SCENES.castle },
 ];
 
 const values = [
-  ["Inclusão", "Acreditamos que todos merecem ter acesso a conteúdo divertido e de qualidade"],
-  ["Criatividade", "Encorajamos criadores a compartilhar suas ideias únicas"],
-  ["Comunidade", "Conectamos pessoas através de experiências compartilhadas"],
-  ["Qualidade", "Mantemos padrões altos em tudo o que criamos"],
-  ["Privacidade", "Protegemos os dados e a segurança de nossos usuários"],
+  [say("Inclusão"), say("Acreditamos que todos merecem ter acesso a conteúdo divertido e de qualidade")],
+  [say("Criatividade"), say("Encorajamos criadores a compartilhar suas ideias únicas")],
+  [say("Comunidade"), say("Conectamos pessoas através de experiências compartilhadas")],
+  [say("Qualidade"), say("Mantemos padrões altos em tudo o que criamos")],
+  [say("Privacidade"), say("Protegemos os dados e a segurança de nossos usuários")],
 ];
 ---
 
 <Layout
-  title="Sobre o FunSona | Plataforma de Quizzes"
-  description="Quem faz o FunSona, como os quizzes do catálogo são escritos, e o que o site promete a quem joga."
+  title={say("Sobre o FunSona | Plataforma de Quizzes")}
+  description={say("Quem faz o FunSona, como os quizzes do catálogo são escritos, e o que o site promete a quem joga.")}
   canonical="/about"
   scene
 >
@@ -32,40 +33,33 @@ const values = [
     <Scene cover={SCENES.islands} eager />
     <div class="place-shade"></div>
     <div class="place-words">
-      <h1 class="title text-[clamp(4rem,min(19vw,17svh),11rem)]">Sobre o FunSona</h1>
+      <h1 class="title text-[clamp(4rem,min(19vw,17svh),11rem)]">{say("Sobre o FunSona")}</h1>
       <p class="mt-5 max-w-[44rem] text-xl font-medium leading-snug lg:text-2xl">
-        Bem-vindo ao FunSona, um site independente de quizzes de personalidade em português. Cada quiz do
-        catálogo foi escrito para ser jogado em poucos minutos e terminar num resultado que explica o porquê.
+        {say("Bem-vindo ao FunSona, um site independente de quizzes de personalidade em português. Cada quiz do catálogo foi escrito para ser jogado em poucos minutos e terminar num resultado que explica o porquê.")}
       </p>
     </div>
   </section>
 
   <section class="tinted px-4 pt-14 sm:px-6 lg:px-10 lg:pt-20" style={`--hue:${coverHue(SCENES.islands)}`}>
     <div class="speech px-5 pb-7 pt-10 lg:px-12 lg:pb-12 lg:pt-14">
-      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">Nossa Missão</h2>
+      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">{say("Nossa Missão")}</h2>
       <p class="max-w-[60rem] text-[1.35rem] font-medium leading-snug lg:text-[1.9rem] lg:leading-[1.35]">
-        Queremos quizzes que valham o clique: perguntas sobre situações reais, resultados com texto de verdade
-        e nenhuma promessa que o teste não cumpre. Jogar é gratuito e não exige conta. Os quizzes servem para
-        diversão e autoconhecimento leve, nunca como diagnóstico.
+        {say("Queremos quizzes que valham o clique: perguntas sobre situações reais, resultados com texto de verdade e nenhuma promessa que o teste não cumpre. Jogar é gratuito e não exige conta. Os quizzes servem para diversão e autoconhecimento leve, nunca como diagnóstico.")}
       </p>
     </div>
   </section>
 
   <section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:py-28">
-    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">Nossa História</h2>
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">{say("Nossa História")}</h2>
     <div class="reading space-y-5 lg:text-xl lg:leading-relaxed">
       <p>
-        O FunSona começou como um catálogo grande, montado depressa. Em 2026 a gente percebeu que quantidade
-        não era o que fazia alguém voltar e reduziu o catálogo aos quizzes que as pessoas de fato procuravam.
+        {say("O FunSona começou como um catálogo grande, montado depressa. Em 2026 a gente percebeu que quantidade não era o que fazia alguém voltar e reduziu o catálogo aos quizzes que as pessoas de fato procuravam.")}
       </p>
       <p>
-        Hoje o catálogo editorial tem mais de cem quizzes: testes de personalidade, perguntas e respostas,
-        enquetes e tier lists. O site está em português. Quem tem conta também pode criar e publicar o próprio
-        quiz.
+        {say("Hoje o catálogo editorial tem mais de cem quizzes: testes de personalidade, perguntas e respostas, enquetes e tier lists. O site está em português e em inglês, e cada quiz tem a sua língua. Quem tem conta também pode criar e publicar o próprio quiz.")}
       </p>
       <p>
-        O FunSona é um projeto independente e continua evoluindo a partir do retorno de quem joga e cria
-        quizzes aqui.
+        {say("O FunSona é um projeto independente e continua evoluindo a partir do retorno de quem joga e cria quizzes aqui.")}
       </p>
     </div>
   </section>
@@ -74,31 +68,29 @@ const values = [
     <Scene cover={SCENES.library} />
     <div class="place-shade"></div>
     <div class="speech relative mx-auto w-full max-w-[56rem] px-5 pb-6 pt-10 lg:px-12 lg:pb-10 lg:pt-14">
-      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">Quem Somos</h2>
+      <h2 class="speech-name text-xl lg:!left-12 lg:text-2xl">{say("Quem Somos")}</h2>
       <p class="text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
-        O FunSona é criado e mantido por Lucas Henrique Diniz Ostroski, desenvolvedor. Os quizzes do catálogo
-        editorial aparecem assinados como “Equipe FunSona” e são escritos com ferramentas de IA. Se
-        encontrar um fato errado, escreva para o email abaixo com o nome do quiz.
+        {say("O FunSona é criado e mantido por Lucas Henrique Diniz Ostroski, desenvolvedor. Os quizzes do catálogo editorial aparecem assinados como “Equipe FunSona” e são escritos com ferramentas de IA. Se encontrar um fato errado, escreva para o email abaixo com o nome do quiz.")}
       </p>
       <p class="mt-4 text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
-        Um quiz usa algo que é seu? Faça um <a href="/rights" class="link">pedido de remoção</a>.
+        {say("Um quiz usa algo que é seu? Faça um")} <a href={to("/rights")} class="link">{say("pedido de remoção")}</a>.
       </p>
       <p class="who mt-6 border-t border-[var(--line)] pt-5 leading-[2.1rem] text-[var(--color-text-secondary)]">
-        <strong>Criado e mantido por:</strong> Lucas Henrique Diniz Ostroski<br />
-        <strong>Email de contato:</strong>{" "}
+        <strong>{say("Criado e mantido por:")}</strong> {say("Lucas Henrique Diniz Ostroski")}<br />
+        <strong>{say("Email de contato:")}</strong>{" "}
         <!--email_off--><a href="mailto:support@funsona.com" class="link">support@funsona.com</a><!--/email_off-->
         <br />
-        <strong>Site:</strong>{" "}
+        <strong>{say("Site:")}</strong>{" "}
         <a href="https://lucashdo.com/" target="_blank" rel="noopener noreferrer" class="link">lucashdo.com</a>
         {" · "}
-        <strong>GitHub:</strong>{" "}
+        <strong>{say("GitHub:")}</strong>{" "}
         <a href="https://github.com/LucasHenriqueDiniz" target="_blank" rel="noopener noreferrer" class="link">@LucasHenriqueDiniz</a>
       </p>
     </div>
   </section>
 
   <section class="px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
-    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">Por que escolher FunSona?</h2>
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)]">{say("Por que escolher FunSona?")}</h2>
     <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4">
       {reasons.map((reason) => (
         <div class="reason night tinted" style={`--hue:${coverHue(reason.scene)}`}>
@@ -111,7 +103,7 @@ const values = [
   </section>
 
   <section class="grid gap-x-16 gap-y-6 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-10 lg:py-28">
-    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">Nossos Valores</h2>
+    <h2 class="title text-[clamp(3.2rem,8vw,6.5rem)] lg:sticky lg:top-28 lg:self-start">{say("Nossos Valores")}</h2>
     <ul class="border-t border-[var(--line)]">
       {values.map(([name, text]) => (
         <li class="value">
@@ -125,16 +117,16 @@ const values = [
   <section class="px-4 pb-10 sm:px-6 lg:px-10">
     <div class="grid items-end gap-x-12 gap-y-7 rounded-[1.75rem] bg-[var(--tint)] p-6 text-[var(--tint-ink)] sm:p-10 lg:grid-cols-[1fr_auto] lg:p-14">
       <div>
-        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">Pronto para começar?</h2>
-        <p class="mt-4 max-w-xl text-lg font-medium leading-snug lg:text-xl">Explore nosso catálogo de quizzes e descubra algo novo sobre você mesmo.</p>
+        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">{say("Pronto para começar?")}</h2>
+        <p class="mt-4 max-w-xl text-lg font-medium leading-snug lg:text-xl">{say("Explore nosso catálogo de quizzes e descubra algo novo sobre você mesmo.")}</p>
       </div>
       <div class="flex flex-col gap-2.5">
-        <a href="/explore" class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="play" className="h-5 w-5" />Explorar Quizzes</a>
-        <a href="/quiz/new" class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]"><Icon name="plus" className="h-5 w-5" />Criar um Quiz</a>
+        <a href={to("/explore")} class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="play" className="h-5 w-5" />{say("Explorar Quizzes")}</a>
+        <a href={to("/quiz/new")} class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]"><Icon name="plus" className="h-5 w-5" />{say("Criar um Quiz")}</a>
       </div>
     </div>
     <p class="pt-8 text-center text-lg text-[var(--color-text-secondary)]">
-      Tem dúvidas ou sugestões? Entre em contato conosco em <a href="/contact" class="link">nossa página de contato</a>.
+      {say("Tem dúvidas ou sugestões? Entre em contato conosco em")} <a href={to("/contact")} class="link">{say("nossa página de contato")}</a>.
     </p>
   </section>
 </Layout>

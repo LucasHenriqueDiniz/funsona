@@ -1,0 +1,78 @@
+---
+import Icon from "@/components/ui/Icon";
+import type { Language } from "@/lib/say";
+
+// For who reads the other language: the browser says so, and Google may have brought them to the wrong one. Nobody is sent anywhere by
+// themselves. It is written in the language of who should read it.
+interface Props {
+  language: Language;
+  href: string;
+}
+const { language, href } = Astro.props;
+const { text, go, close } = {
+  pt: { text: "O FunSona também fala português.", go: "Ver em português", close: "Fechar" },
+  en: { text: "FunSona also speaks English.", go: "See it in English", close: "Close" },
+}[language];
+---
+
+<aside id="other-language" lang={language} data-language={language} hidden>
+  <p>{text} <a href={href} hreflang={language} class="link">{go}</a></p>
+  <button type="button" aria-label={close}><Icon name="close" className="h-5 w-5" /></button>
+</aside>
+
+<style>
+  aside {
+    position: fixed;
+    inset: auto 0.75rem 0.75rem;
+    z-index: 35;
+    display: flex;
+    max-width: 30rem;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    background: var(--box-hover);
+    padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+    box-shadow: 0 12px 40px rgb(3 4 16 / 0.45);
+  }
+  aside[hidden] {
+    display: none;
+  }
+  a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.8rem;
+  }
+</style>
+
+<script>
+  const KEY = "funsona:one-language";
+  document.addEventListener("astro:page-load", () => {
+    const hint = document.getElementById("other-language");
+    if (!hint) return;
+    // The first language of the browser that the site speaks. Who has none of them reads English more often than Portuguese.
+    const reads = navigator.languages.map((one) => one.slice(0, 2)).find((one) => one === "pt" || one === "en") ?? "en";
+    try {
+      hint.hidden = reads !== hint.dataset.language || localStorage.getItem(KEY) !== null;
+    } catch {
+      return;
+    }
+    hint.querySelector("button")?.addEventListener("click", () => {
+      hint.hidden = true;
+      try {
+        localStorage.setItem(KEY, "1");
+      } catch {
+        // It comes back on the next page.
+      }
+    });
+  });
+</script>

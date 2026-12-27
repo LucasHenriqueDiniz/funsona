@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { say } from "@/lib/say";
 
 /** Placement names used across the app, mapped to the numeric ad unit IDs that
  *  AdSense actually requires in `data-ad-slot`. The names on their own were
@@ -25,7 +26,7 @@ interface AdSlotProps {
  * Auto Ads, which can place ads on low-content screens and trigger
  * "low value content" review rejections.
  */
-export default function AdSlot({ slot, format = "auto", label = "Publicidade", className = "" }: AdSlotProps) {
+export default function AdSlot({ slot, format = "auto", label = say("Publicidade"), className = "" }: AdSlotProps) {
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 

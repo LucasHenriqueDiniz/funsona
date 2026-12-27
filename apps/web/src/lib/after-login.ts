@@ -1,3 +1,5 @@
+import { to } from "@/lib/say";
+
 const PROFILE = "/profile/me";
 
 /**
@@ -15,11 +17,11 @@ export function afterLoginUrl({ origin, search }: { origin: string; search: stri
       // Not an address at all: the profile, as below. (URL.canParse would need Safari 17.)
     }
   }
-  return origin + PROFILE;
+  return origin + to(PROFILE);
 }
 
 /** Carries `?redirect=` from one auth page to the next. */
 export function keepRedirect(path: string, search: string): string {
   const target = new URLSearchParams(search).get("redirect");
-  return target ? `${path}?redirect=${encodeURIComponent(target)}` : path;
+  return to(target ? `${path}?redirect=${encodeURIComponent(target)}` : path);
 }

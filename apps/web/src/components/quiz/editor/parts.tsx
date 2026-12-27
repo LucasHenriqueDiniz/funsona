@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Icon from "@/components/ui/Icon";
 import type { Draft } from "@/lib/editable-quiz";
+import { say } from "@/lib/say";
 
 // The pieces that every tab of the editor is made of.
 
@@ -35,7 +36,7 @@ export function Part({ name, children }: { name: string; children: ReactNode }) 
 }
 
 export function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return <button type="button" onClick={onClick} aria-label={label} title="Remover" className="act shrink-0 !px-3"><Icon name="trash" /></button>;
+  return <button type="button" onClick={onClick} aria-label={label} title={say("Remover")} className="act shrink-0 !px-3"><Icon name="trash" /></button>;
 }
 
 /** Two arrows that change the order. */
@@ -43,8 +44,8 @@ export function MoveButtons({ what, at, count, onMove }: { what: string; at: num
   if (count < 2) return null;
   return (
     <span className="flex">
-      <button type="button" onClick={() => onMove(-1)} disabled={at === 0} aria-label={`Subir ${what}`} title="Subir" className="act !px-3"><Icon name="up" /></button>
-      <button type="button" onClick={() => onMove(1)} disabled={at === count - 1} aria-label={`Descer ${what}`} title="Descer" className="act !px-3"><Icon name="down" /></button>
+      <button type="button" onClick={() => onMove(-1)} disabled={at === 0} aria-label={say("Subir {0}", what)} title={say("Subir")} className="act !px-3"><Icon name="up" /></button>
+      <button type="button" onClick={() => onMove(1)} disabled={at === count - 1} aria-label={say("Descer {0}", what)} title={say("Descer")} className="act !px-3"><Icon name="down" /></button>
     </span>
   );
 }

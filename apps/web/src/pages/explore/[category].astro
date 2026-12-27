@@ -4,6 +4,7 @@ import ExploreCatalog from "@/components/explore/ExploreCatalog.astro";
 import { getCategoryText, getExploreCategoryFromAnySlug, isCategoryIndexable, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 import { apiUnavailableResponse } from "@/lib/api-unavailable";
+import { language, say, to } from "@/lib/say";
 
 const slug = Astro.params.category;
 const category = getExploreCategoryFromAnySlug(slug);
@@ -16,7 +17,7 @@ if (!category) {
 }
 
 if (slug !== category.slug) {
-  return Astro.redirect(`/explore/${category.slug}`, 301);
+  return Astro.redirect(to(`/explore/${category.slug}`), 301);
 }
 
 // A category with no curated quiz is an empty indexed page: the "screen without
@@ -24,7 +25,7 @@ if (slug !== category.slug) {
 // An empty catalogue is an outage, not an empty category (the site lists 66 quizzes):
 // answer 503 so Google retries instead of dropping every category at once.
 const sort = Astro.url.searchParams.get("sort") || "";
-const catalogue = await fetchAllPublishedQuizzes<any>(sort);
+const [catalogue, elsewhere] = await Promise.all([fetchAllPublishedQuizzes<any>(sort), fetchAllPublishedQuizzes<any>("", language() === "pt" ? "en" : "pt")]);
 if (catalogue.length === 0) {
   return apiUnavailableResponse(Astro.url.pathname, { error: "empty quiz listing", status: 0 });
 }
@@ -32,14 +33,15 @@ if (!catalogue.some((quiz) => quizMatchesCategory(quiz, category))) {
   return Astro.rewrite("/404");
 }
 
+// The two pages point at each other only when Google may list both.
+const pair = isCategoryIndexable(catalogue, category) && isCategoryIndexable(elsewhere, category) ? undefined : null;
 const page = parseInt(Astro.url.searchParams.get("page") || "1");
 const search = Astro.url.searchParams.get("search") || "";
-const locale = Astro.currentLocale || "pt";
-const text = getCategoryText(category, locale);
-const title = `Quizzes de ${text.name} | FunSona`;
-const description = `${text.description} Explore quizzes de ${text.name.toLowerCase()} no FunSona.`;
+const text = getCategoryText(category);
+const title = say("Quizzes de {0} | FunSona", text.name);
+const description = say("{0} Explore quizzes de {1} no FunSona.", text.description, text.name.toLowerCase());
 ---
 
-<Layout title={title} description={description} canonical={`/explore/${category.slug}`} noindex={!isCategoryIndexable(catalogue, category)}>
-  <ExploreCatalog catalogue={catalogue} category={category} sort={sort} page={page} search={search} locale={locale} />
+<Layout title={title} description={description} canonical={`/explore/${category.slug}`} pair={pair} noindex={!isCategoryIndexable(catalogue, category)}>
+  <ExploreCatalog catalogue={catalogue} category={category} sort={sort} page={page} search={search} />
 </Layout>

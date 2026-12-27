@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { refreshDaily } from "@/lib/use-daily";
+import { say } from "@/lib/say";
 
 const two = (n: number) => String(n).padStart(2, "0");
 const clock = (ms: number) => {
@@ -28,7 +29,7 @@ export default function Countdown({ words, ends, left }: { words: string; ends: 
     <p className="countdown">
       <Icon name="clock" className="h-5 w-5" />
       <span aria-hidden="true">{words} <b>{clock(now)}</b></span>
-      <span className="sr-only">{words} {hours > 0 ? `cerca de ${hours} ${hours === 1 ? "hora" : "horas"}` : "menos de uma hora"}</span>
+      <span className="sr-only">{words} {hours > 1 ? say("cerca de {0} horas", hours) : hours === 1 ? say("cerca de 1 hora") : say("menos de uma hora")}</span>
     </p>
   );
 }

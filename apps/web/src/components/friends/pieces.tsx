@@ -6,6 +6,7 @@ import { hueOfName } from "@/lib/friends";
 import { whatsappLink } from "@/lib/share-result";
 import { FRIENDS_PLACE } from "@/lib/scenes";
 import type { QuizPayload } from "../quiz/play/quiz-content";
+import { say } from "@/lib/say";
 
 /** The questions as the play screen reads them. */
 export const asPayload = ({ code, title, questions }: { code: string; title: string; questions: { id: string; text: string; options: { id: string; text: string }[] }[] }): QuizPayload => ({
@@ -29,9 +30,9 @@ export function Board({ plays, total, mine }: { plays: FriendScore[]; total: num
       {plays.map(({ id, name, score }) => (
         // Between two with the same score nobody is ahead.
         <li key={id} className="friend" data-me={id === mine ? "" : undefined}>
-          <span className="friend-place title"><span className="sr-only">Lugar </span>{plays.filter((other) => other.score > score).length + 1}</span>
+          <span className="friend-place title"><span className="sr-only">{say("Lugar")} </span>{plays.filter((other) => other.score > score).length + 1}</span>
           <Face name={name} />
-          <span className="friend-name">{name}{id === mine && <small>Você</small>}</span>
+          <span className="friend-name">{name}{id === mine && <small>{say("Você")}</small>}</span>
           <span className="friend-score title">{score}/{total}</span>
         </li>
       ))}
@@ -56,10 +57,10 @@ export function SendLink({ url, message, plain = false }: { url: string; message
     <div className="grid gap-2.5">
       <div className="friend-link">
         <span className="select-all">{url.replace(/^https?:\/\//, "")}</span>
-        <button type="button" onClick={() => void copy()} className="btn btn-quiet !px-4"><Icon name={copied === "yes" ? "check" : "link"} />{copied === "yes" ? "Copiado" : "Copiar"}</button>
+        <button type="button" onClick={() => void copy()} className="btn btn-quiet !px-4"><Icon name={copied === "yes" ? "check" : "link"} />{copied === "yes" ? say("Copiado") : say("Copiar")}</button>
       </div>
-      <p role="status" className={copied === "refused" ? "leading-snug" : "sr-only"}>{copied === "yes" ? "Link copiado." : copied === "refused" && "Este navegador não deixou copiar. Selecione o link acima."}</p>
-      <a href={whatsappLink({ text: message, url })} target="_blank" rel="noopener noreferrer" className={`btn ${plain ? "btn-quiet" : "btn-play"}`}><Icon name="whatsapp" className="h-6 w-6" />Mandar no WhatsApp</a>
+      <p role="status" className={copied === "refused" ? "leading-snug" : "sr-only"}>{copied === "yes" ? say("Link copiado.") : copied === "refused" && say("Este navegador não deixou copiar. Selecione o link acima.")}</p>
+      <a href={whatsappLink({ text: message, url })} target="_blank" rel="noopener noreferrer" className={`btn ${plain ? "btn-quiet" : "btn-play"}`}><Icon name="whatsapp" className="h-6 w-6" />{say("Mandar no WhatsApp")}</a>
     </div>
   );
 }
@@ -92,9 +93,9 @@ export function Sure({ label, question, yes, onYes, children }: { label: string;
           }}
           className="btn btn-bad"
         >
-          {state === "busy" ? "Apagando…" : yes}
+          {state === "busy" ? say("Apagando…") : yes}
         </button>
-        <button type="button" disabled={state === "busy"} onClick={keep} className="btn btn-quiet">Manter</button>
+        <button type="button" disabled={state === "busy"} onClick={keep} className="btn btn-quiet">{say("Manter")}</button>
       </div>
     </div>
   );

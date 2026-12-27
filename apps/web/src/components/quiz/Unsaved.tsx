@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { survivesThePage, useUnsaved } from "@/lib/pending-plays";
 import { sendPlays } from "@/lib/send-plays";
+import { say, text } from "@/lib/say";
 
 const WORDS = {
-  day: { saving: "Salvando seu dia…", not: "Seu dia ainda não foi salvo.", kept: "Está guardado neste aparelho." },
-  play: { saving: "Salvando sua jogada…", not: "Sua jogada ainda não foi salva.", kept: "Está guardada neste aparelho." },
-  vote: { saving: "Salvando seu voto…", not: "Seu voto ainda não foi salvo.", kept: "Está guardado neste aparelho." },
+  day: { saving: text("Salvando seu dia…"), not: text("Seu dia ainda não foi salvo."), kept: text("Está guardado neste aparelho.") },
+  play: { saving: text("Salvando sua jogada…"), not: text("Sua jogada ainda não foi salva."), kept: text("Está guardada neste aparelho.") },
+  vote: { saving: text("Salvando seu voto…"), not: text("Seu voto ainda não foi salvo."), kept: text("Está guardado neste aparelho.") },
 };
 
 /** What the person played and the API does not have yet, with a button to try again. `fromTheStart` speaks of the first try too, where there is
@@ -27,8 +28,8 @@ export default function Unsaved({ quizId, what, fromTheStart = false }: { quizId
     <div role="status">
       {shown && (
         <div className="unsaved">
-          <p>{shown === "first" ? <strong>{saving}</strong> : <><strong>{not}</strong> {shown === "again" ? "Tentando de novo…" : survivesThePage() ? kept : "Deixe esta página aberta."}</>}</p>
-          {shown !== "first" && <button type="button" className="btn" onClick={() => { pressed.current = true; void sendPlays(); }}>Tentar de novo</button>}
+          <p>{shown === "first" ? <strong>{say(saving)}</strong> : <><strong>{say(not)}</strong> {shown === "again" ? say("Tentando de novo…") : survivesThePage() ? say(kept) : say("Deixe esta página aberta.")}</>}</p>
+          {shown !== "first" && <button type="button" className="btn" onClick={() => { pressed.current = true; void sendPlays(); }}>{say("Tentar de novo")}</button>}
         </div>
       )}
     </div>

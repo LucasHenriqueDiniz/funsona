@@ -2,6 +2,7 @@
 import Icon from "@/components/ui/Icon";
 import { medalPicture } from "@/lib/picture";
 import type { LandingOutcome } from "@/lib/quiz-landing";
+import { say } from "@/lib/say";
 
 // The cast: one closed <details> per outcome, the picture and the title in the summary and the full text inside. The text
 // is in the server HTML, which is what Search indexes and what the AdSense review reads; what the
@@ -24,10 +25,10 @@ const paragraphs = (text: string) =>
 {outcomes.length > 0 && (
   <section class={className}>
     <h2 class="title text-[clamp(2.4rem,7vw,3.4rem)]">
-      Os {outcomes.length} resultados possíveis
+      {say("Os {0} resultados possíveis", outcomes.length)}
     </h2>
     <p class="mt-2 text-lg text-[var(--color-text-secondary)]">
-      Abra um resultado para ler o perfil. O seu aparece no fim do quiz.
+      {say("Abra um resultado para ler o perfil. O seu aparece no fim do quiz.")}
     </p>
 
     <div class="mt-5">

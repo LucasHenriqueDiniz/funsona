@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { say } from "@/lib/say";
 
 function getInitialTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
@@ -38,8 +39,8 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
           ? "bg-white/10 text-yellow-300 hover:bg-white/20"
           : "bg-[var(--color-surface-muted)] text-amber-500 hover:bg-[var(--color-border)]"
       } ${className}`}
-      aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
-      title={isDark ? "Tema claro" : "Tema escuro"}
+      aria-label={isDark ? say("Mudar para tema claro") : say("Mudar para tema escuro")}
+      title={isDark ? say("Tema claro") : say("Tema escuro")}
     >
       {isDark ? (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

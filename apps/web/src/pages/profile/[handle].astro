@@ -4,9 +4,10 @@ import ProfileHeader from "@/components/profile/ProfileHeader.astro";
 import ProfileSections from "@/components/profile/ProfileSections";
 import { apiFetch } from "@/lib/api";
 import { apiUnavailableResponse, isApiUnavailable } from "@/lib/api-unavailable";
+import { say, to } from "@/lib/say";
 
 const { handle } = Astro.params;
-if (!handle) return Astro.redirect("/");
+if (!handle) return Astro.redirect(to("/"));
 
 const profileResult = await apiFetch(`/profiles/${handle}`);
 const profile = profileResult.data;
@@ -24,14 +25,14 @@ const playedQuizzes = activity?.played_quizzes || [];
 const totals = activity?.totals ?? { quizzes: 0, plays: 0, likes: 0 };
 
 const stats = [
-  { label: "Quizzes criados", value: totals.quizzes },
-  { label: "Jogadas recebidas", value: totals.plays },
-  { label: "Curtidas recebidas", value: totals.likes },
-  { label: "XP Total", value: profile.xp || 0 },
+  { label: say("Quizzes criados"), value: totals.quizzes },
+  { label: say("Jogadas recebidas"), value: totals.plays },
+  { label: say("Curtidas recebidas"), value: totals.likes },
+  { label: say("XP Total"), value: profile.xp || 0 },
 ];
 ---
 
-<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${totals.quizzes} quizzes criados.`} scene>
+<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={say("Perfil de {0} no FunSona. {1} quizzes criados.", profile.display_name, totals.quizzes)} scene>
   <ProfileHeader profile={profile} stats={stats} />
   <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={false} client:load />
 </Layout>

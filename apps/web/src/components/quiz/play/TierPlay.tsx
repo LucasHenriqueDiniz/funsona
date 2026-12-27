@@ -13,6 +13,7 @@ import { boardCard, compared, EMPTY_BOARD, moved, TIER_HUES, tierOf, tierResult,
 import { useComeBack, useSavedPlay } from "./use-saved-play";
 import { useTally } from "./use-tally";
 import "@/styles/games.css";
+import { say } from "@/lib/say";
 
 /** How far a finger or the mouse goes before a press becomes a drag. */
 const DRAG_PX = 7;
@@ -87,7 +88,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayPr
   function put(item: Item, tier: Tier | null, at?: number) {
     setBoard((before) => moved(before, item.id, tier, at));
     setChosen(null);
-    setSaid(tier ? `${item.text} em ${tier}` : `${item.text} fora da lista`);
+    setSaid(tier ? say("{0} em {1}", item.text, tier) : say("{0} fora da lista", item.text));
   }
 
   function onKeyDown(event: KeyboardEvent, item: Item) {
@@ -163,7 +164,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayPr
       data-item={item.id}
       className="tier-item"
       aria-pressed={held?.id === item.id}
-      aria-label={`${item.text}${tierOf(board, item.id) ? `, em ${tierOf(board, item.id)}` : ""}`}
+      aria-label={tierOf(board, item.id) ? say("{0}, em {1}", item.text, tierOf(board, item.id)) : item.text}
       data-dragged={dragged === item.id ? "" : undefined}
       onClick={() => setChosen(chosen === item.id ? null : item.id)}
       onKeyDown={(event) => onKeyDown(event, item)}
@@ -196,14 +197,14 @@ export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayPr
       >
         {byDistance.length > 0 && (
           <section aria-labelledby="todos" className="lg:col-span-2">
-            <h2 id="todos" className="title text-[clamp(2.4rem,7vw,3.4rem)]">Você e todo mundo</h2>
+            <h2 id="todos" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{say("Você e todo mundo")}</h2>
             <ol className="tier-crowd">
               {byDistance.map(({ item, mine, crowd }) => (
                 <li key={item.id}>
                   {item.image_url ? <img src={item.image_url} alt="" loading="lazy" /> : <span />}
                   <span className="title text-[1.6rem]">{item.text}</span>
-                  <span className="tier-pair"><span className="sr-only">Você: </span><b style={tierHue(mine)}>{mine}</b><small>você</small></span>
-                  <span className="tier-pair"><span className="sr-only">Todo mundo: </span><b style={tierHue(crowd!)}>{crowd}</b><small>todos</small></span>
+                  <span className="tier-pair"><span className="sr-only">{say("Você:")} </span><b style={tierHue(mine)}>{mine}</b><small>{say("você")}</small></span>
+                  <span className="tier-pair"><span className="sr-only">{say("Todo mundo:")} </span><b style={tierHue(crowd!)}>{crowd}</b><small>{say("todos")}</small></span>
                 </li>
               ))}
             </ol>
@@ -236,7 +237,7 @@ export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayPr
           {TIERS.map((tier) => (
             <div key={tier} className="tier-row" data-row={tier} data-over={over === tier ? "" : undefined} style={tierHue(tier)}>
               <span className="tier-label title">{tier}</span>
-              <div className="tier-items" role="group" aria-label={`Fileira ${tier}`}>
+              <div className="tier-items" role="group" aria-label={say("Fileira {0}", tier)}>
                 {board[tier].map((id) => items.find((item) => item.id === id)).filter((item) => item !== undefined).map(chip)}
               </div>
             </div>
@@ -248,21 +249,21 @@ export default function TierPlay({ quiz, currentUserId, onLeave, daily }: PlayPr
             <div className="tier-held">
               <div key={held.id} className="tier-big" {...drag(held)}><Face item={held} /></div>
               <div className="min-w-0">
-                <p className="font-bold text-[var(--tint-strong)]">{tierOf(board, held.id) ? `Está em ${tierOf(board, held.id)}` : `${placed + 1} de ${items.length}`}</p>
+                <p className="font-bold text-[var(--tint-strong)]">{tierOf(board, held.id) ? say("Está em {0}", tierOf(board, held.id)) : say("{0} de {1}", placed + 1, items.length)}</p>
                 <h2 className="title tier-ask">{held.text}</h2>
-                <div className="tier-letters" role="group" aria-label={`Onde fica ${held.text}?`}>
+                <div className="tier-letters" role="group" aria-label={say("Onde fica {0}?", held.text)}>
                   {TIERS.map((tier) => <button key={tier} type="button" onClick={() => put(held, tier)} className="title" style={tierHue(tier)}>{tier}</button>)}
                 </div>
               </div>
             </div>
           ) : (
-            <p className="tier-all"><span className="title">Tudo no lugar</span> Toque em um item para trocar de fileira.</p>
+            <p className="tier-all"><span className="title">{say("Tudo no lugar")}</span> {say("Toque em um item para trocar de fileira.")}</p>
           )}
-          {waiting.length > 1 && <div className="tier-tray no-bar" role="group" aria-label="Faltam estes">{waiting.map(chip)}</div>}
-          <p className="tier-tip">Arraste para a fileira, ou toque na letra.</p>
+          {waiting.length > 1 && <div className="tier-tray no-bar" role="group" aria-label={say("Faltam estes")}>{waiting.map(chip)}</div>}
+          <p className="tier-tip">{say("Arraste para a fileira, ou toque na letra.")}</p>
           <div className="tier-end">
-            {waiting.length > 0 && placed >= ENOUGH && <p>Os que sobrarem ficam fora da lista.</p>}
-            <button type="button" onClick={finish} disabled={placed < Math.min(ENOUGH, items.length)} className={`btn h-14 px-8 text-xl ${waiting.length ? "btn-quiet" : "btn-play"}`}>Ver resultado</button>
+            {waiting.length > 0 && placed >= ENOUGH && <p>{say("Os que sobrarem ficam fora da lista.")}</p>}
+            <button type="button" onClick={finish} disabled={placed < Math.min(ENOUGH, items.length)} className={`btn h-14 px-8 text-xl ${waiting.length ? "btn-quiet" : "btn-play"}`}>{say("Ver resultado")}</button>
           </div>
         </div>
       </div>

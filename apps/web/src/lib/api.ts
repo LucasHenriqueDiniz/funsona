@@ -1,5 +1,6 @@
 import { apiTransport } from "@/lib/api-transport";
 import { PUBLIC_API_BASE_URL } from "@/lib/public-env";
+import { say, translate } from "@/lib/say";
 
 const API_BASE_URL = PUBLIC_API_BASE_URL;
 
@@ -22,12 +23,12 @@ export async function apiFetch(path: string, options?: RequestInit) {
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
-    return { error: data?.error || `HTTP ${res.status}`, data: null, meta: null, status: res.status };
+    return { error: data?.error ? translate(data.error) : `HTTP ${res.status}`, data: null, meta: null, status: res.status };
   }
 
   if (data === null) {
-    return { error: "Resposta inválida do servidor", data: null, meta: null, status: res.status };
+    return { error: say("Resposta inválida do servidor"), data: null, meta: null, status: res.status };
   }
 
-  return { data: data.data ?? null, error: data.error ?? null, meta: data.meta ?? null, status: res.status };
+  return { data: data.data ?? null, error: data.error ? translate(data.error) : null, meta: data.meta ?? null, status: res.status };
 }

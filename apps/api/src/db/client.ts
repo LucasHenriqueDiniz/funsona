@@ -453,6 +453,8 @@ export async function getQuizById(env: Env["Bindings"], id: string) {
 }
 
 export type ListQuizzesFilters = {
+  /** A quiz has one language, and a list has the quizzes of one. */
+  language: string;
   search?: string;
   tag?: string;
   page: number;
@@ -483,8 +485,8 @@ async function searchQuizIds(env: Env["Bindings"], search: string): Promise<stri
  *  reviewer browses. See docs/plans/adsense-low-value-content/slice-02. */
 export async function listQuizzes(env: Env["Bindings"], filters: ListQuizzesFilters) {
   const offset = (filters.page - 1) * filters.limit;
-  const where: string[] = [LISTED];
-  const params: unknown[] = [];
+  const where: string[] = [LISTED, "language = ?"];
+  const params: unknown[] = [filters.language];
 
   if (filters.tag) {
     // tags is stored as a JSON array string; match a quoted element. instr() because of LIKE's 50 bytes.

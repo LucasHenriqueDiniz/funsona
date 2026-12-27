@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Icon from "./Icon";
+import { say } from "@/lib/say";
 
 // The pieces every form of the site is made of. The styles are in global.css, under "Forms".
 
@@ -53,8 +54,8 @@ export function PasswordField({ label, hint, aside, id, ...input }: Shared & Com
     <Frame id={key} label={label} hint={hint} aside={aside}>
       <div className="relative">
         <input id={key} type={shown ? "text" : "password"} aria-describedby={hint ? `${key}-hint` : undefined} className="input !pr-24" {...input} />
-        <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={shown ? "Esconder a senha" : "Mostrar a senha"} className="act absolute inset-y-0 right-1 !min-h-0 text-[0.95rem]">
-          {shown ? "Esconder" : "Mostrar"}
+        <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={shown ? say("Esconder a senha") : say("Mostrar a senha")} className="act absolute inset-y-0 right-1 !min-h-0 text-[0.95rem]">
+          {shown ? say("Esconder") : say("Mostrar")}
         </button>
       </div>
     </Frame>

@@ -16,6 +16,7 @@ import { questionsOf, type Answers, type Question } from "./quiz-content";
 import { useComeBack, useSavedPlay } from "./use-saved-play";
 import { useTally } from "./use-tally";
 import "@/styles/games.css";
+import { say } from "@/lib/say";
 
 /** How long the votes stay on screen before the next question, and how much more for each option over two. The button skips it. */
 const SHOW_VOTES_MS = 2600;
@@ -158,18 +159,18 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
   const foot = (
     <div className="duel-next">
       <p role="status">
-        {!mine ? <span className="duel-hint">Escolha {isSplit(question) ? "um lado" : "uma opção"}</span>
-          : !voted.count ? "Voto anotado"
-            : voted.count.total > 1 ? `${voters(voted.count.total)} já votaram` : "Você é a primeira pessoa a votar aqui"}
+        {!mine ? <span className="duel-hint">{say("Escolha")} {isSplit(question) ? say("um lado") : say("uma opção")}</span>
+          : !voted.count ? say("Voto anotado")
+            : voted.count.total > 1 ? say("{0} já votaram", voters(voted.count.total)) : say("Você é a primeira pessoa a votar aqui")}
       </p>
-      {!mine && <p className="stage-keys" aria-hidden="true">{question.options.map(({ id }, i) => <kbd key={id}>{i + 1}</kbd>)} votam pelo teclado</p>}
+      {!mine && <p className="stage-keys" aria-hidden="true">{question.options.map(({ id }, i) => <kbd key={id}>{i + 1}</kbd>)} {say("votam pelo teclado")}</p>}
       {mine && (isLast
-        ? <button type="button" onClick={() => setDone(true)} className="btn btn-play h-14 px-8 text-xl">Ver o total</button>
-        : <button type="button" onClick={next} className="btn btn-quiet duel-go h-14 px-8 text-xl" data-waits={waits ? "" : undefined} style={{ "--wait": `${wait}ms` } as CSSProperties}>Próxima<Icon name="next" /></button>)}
+        ? <button type="button" onClick={() => setDone(true)} className="btn btn-play h-14 px-8 text-xl">{say("Ver o total")}</button>
+        : <button type="button" onClick={next} className="btn btn-quiet duel-go h-14 px-8 text-xl" data-waits={waits ? "" : undefined} style={{ "--wait": `${wait}ms` } as CSSProperties}>{say("Próxima")}<Icon name="next" /></button>)}
     </div>
   );
   const steps = questions.length > 1 && (
-    <div className="question-steps" role="progressbar" aria-label="Progresso da enquete" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
+    <div className="question-steps" role="progressbar" aria-label={say("Progresso da enquete")} aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={current + 1}>
       {questions.map(({ id }) => <span key={id} data-done={answers[id] ? "" : undefined} />)}
     </div>
   );
@@ -200,7 +201,7 @@ export default function PollPlay({ quiz, currentUserId, onLeave }: PlayProps) {
       <div className="stage-top">{top}</div>
       <div className="stage-talk ballot">
         <div className="speech question">
-          <p className="speech-name">{questions.length > 1 ? `Pergunta ${current + 1} de ${questions.length}` : "Enquete"}</p>
+          <p className="speech-name">{questions.length > 1 ? say("Pergunta {0} de {1}", current + 1, questions.length) : say("Enquete")}</p>
           <h2 ref={titleRef} tabIndex={-1} className="question-text">{askOf(question)}</h2>
           {steps}
         </div>
@@ -238,11 +239,11 @@ function Sides({ question: { options }, voted: { count }, mine, onPick }: AskedP
           <span className="duel-words">
             {shares && <span className="duel-share title"><Count to={shares[side.id]} />%</span>}
             <span className="duel-name title">{side.label}</span>
-            {mine === side.id && <span className="duel-mine"><Icon name="check" className="h-5 w-5" />Seu voto</span>}
+            {mine === side.id && <span className="duel-mine"><Icon name="check" className="h-5 w-5" />{say("Seu voto")}</span>}
           </span>
         </button>
       ))}
-      <span className="duel-or title" aria-hidden="true">ou</span>
+      <span className="duel-or title" aria-hidden="true">{say("ou")}</span>
     </div>
   );
 }
@@ -267,7 +268,7 @@ function Ballot({ question: { options }, voted: { count }, mine, onPick }: Asked
           {option.imageUrl && <img src={option.imageUrl} alt="" />}
           <span className="vote-words">
             <span className="choice-label">{option.label}</span>
-            <span className="vote-mine"><Icon name="check" className="h-6 w-6" /><span className="sr-only">Seu voto</span></span>
+            <span className="vote-mine"><Icon name="check" className="h-6 w-6" /><span className="sr-only">{say("Seu voto")}</span></span>
             <span className="vote-share title">{shares ? <Count to={shares[option.id]} /> : 0}%</span>
           </span>
           <i className="vote-bar" />

@@ -14,11 +14,12 @@ import { cardFacts, type ListedQuiz } from "@/lib/quiz-card";
 import { exploreCategories, quizMatchesCategory } from "@/lib/explore-categories";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 import { seasonTag } from "@/lib/season";
+import { language, say, to } from "@/lib/say";
 
 // All at once: the page waits for the slowest answer instead of for the sum of them.
 const [catalogue, { data: trendingQuizzes }] = await Promise.all([
   fetchAllPublishedQuizzes<ListedQuiz>(),
-  apiFetch("/quizzes?limit=6&sort=plays&min_attempts=1"),
+  apiFetch(`/quizzes?lang=${language()}&limit=6&sort=plays&min_attempts=1`),
 ]);
 
 // The cover of a quiz about somebody else's work is only rays: its scene, a GIF, goes over them on the page of the quiz. Alone it
@@ -58,41 +59,41 @@ const quizzesStat = totalQuizzes >= 10 ? `+${Math.floor(totalQuizzes / statStep)
 
 const faqs = [
   {
-    question: "O que é o FunSona?",
+    question: say("O que é o FunSona?"),
     answer:
-      `FunSona é uma plataforma gratuita de quizzes onde você pode jogar testes de personalidade, além de criar e publicar seus próprios quizzes para compartilhar com amigos. Os quizzes ficam organizados em categorias como personalidade, amor, games, filmes e TV.`,
+      say("FunSona é uma plataforma gratuita de quizzes onde você pode jogar testes de personalidade, além de criar e publicar seus próprios quizzes para compartilhar com amigos. Os quizzes ficam organizados em categorias como personalidade, amor, games, filmes e TV."),
   },
   {
-    question: "Preciso pagar para jogar os quizzes?",
+    question: say("Preciso pagar para jogar os quizzes?"),
     answer:
-      "Não. Jogar qualquer quiz do FunSona é 100% gratuito e não exige cadastro. Criamos uma conta opcional para quem quer salvar seu histórico, aparecer no ranking ou criar e publicar seus próprios quizzes, mas você pode jogar à vontade sem se registrar.",
+      say("Não. Jogar qualquer quiz do FunSona é 100% gratuito e não exige cadastro. Criamos uma conta opcional para quem quer salvar seu histórico, aparecer no ranking ou criar e publicar seus próprios quizzes, mas você pode jogar à vontade sem se registrar."),
   },
   {
-    question: "Como faço para criar meu próprio quiz?",
+    question: say("Como faço para criar meu próprio quiz?"),
     answer:
-      "Clique em \"Criar quiz\", escolha entre um teste de personalidade ou trivia, escreva suas perguntas e opções, defina os resultados possíveis e publique. O quiz fica disponível instantaneamente com um link que você pode compartilhar em redes sociais, grupos ou diretamente com amigos.",
+      say("Clique em \"Criar quiz\", escolha entre um teste de personalidade ou trivia, escreva suas perguntas e opções, defina os resultados possíveis e publique. O quiz fica disponível instantaneamente com um link que você pode compartilhar em redes sociais, grupos ou diretamente com amigos."),
   },
   {
-    question: "Quem cria os quizzes da plataforma?",
+    question: say("Quem cria os quizzes da plataforma?"),
     answer:
-      "Os quizzes vêm de duas fontes: o catálogo editorial do próprio FunSona, escrito com ferramentas de IA, e a comunidade, que cria e publica os próprios quizzes pelo nosso editor gratuito.",
+      say("Os quizzes vêm de duas fontes: o catálogo editorial do próprio FunSona, escrito com ferramentas de IA, e a comunidade, que cria e publica os próprios quizzes pelo nosso editor gratuito."),
   },
   {
-    question: "Meus dados e resultados ficam salvos com segurança?",
+    question: say("Meus dados e resultados ficam salvos com segurança?"),
     answer:
-      "Sim. Usamos conexão criptografada (HTTPS) em todo o site e seguimos as práticas descritas na nossa Política de Privacidade, incluindo como cookies, Google Analytics e anúncios são usados na plataforma. Você pode conferir todos os detalhes na página de Privacidade.",
+      say("Sim. Usamos conexão criptografada (HTTPS) em todo o site e seguimos as práticas descritas na nossa Política de Privacidade, incluindo como cookies, Google Analytics e anúncios são usados na plataforma. Você pode conferir todos os detalhes na página de Privacidade."),
   },
   {
-    question: "Posso sugerir melhorias ou reportar um problema?",
+    question: say("Posso sugerir melhorias ou reportar um problema?"),
     answer:
-      "Com certeza. Use nossa página de Contato para enviar sugestões, relatar bugs ou reportar um quiz que viole nossas diretrizes. Quem lê e responde é a pessoa que mantém o site.",
+      say("Com certeza. Use nossa página de Contato para enviar sugestões, relatar bugs ou reportar um quiz que viole nossas diretrizes. Quem lê e responde é a pessoa que mantém o site."),
   },
 ];
 ---
 
-<Layout title="FunSona - Crie e jogue quizzes incríveis" description="Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais." scene>
+<Layout title={say("FunSona - Crie e jogue quizzes incríveis")} description={say("Quizzes de personalidade em português: anime, games, filmes, relacionamentos e mais.")} scene>
   <!-- A quiz fills the screen. The others wait in the strip. -->
-  <section id="stage" class="night relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription="carrossel" aria-label="Quizzes em destaque">
+  <section id="stage" class="night relative isolate h-[min(100svh,58rem)] min-h-[38rem] overflow-hidden" role="group" aria-roledescription={say("carrossel")} aria-label={say("Quizzes em destaque")}>
     {heroQuizzes.map((quiz, i) => (
       <article class="stage-slide night tinted" data-slide={i} data-drawn={hasCards(quiz.cover_url) ? "" : undefined} data-on={i === 0 ? "" : undefined} inert={i !== 0} style={`--hue:${coverHue(quiz.cover_url)}`}>
         <Scene cover={quiz.cover_url} eager={i === 0} />
@@ -101,46 +102,48 @@ const faqs = [
           <h2 class:list={["title text-[clamp(3.1rem,min(15vw,9.6svh),4rem)] lg:text-[clamp(4.2rem,min(8vw,14svh),8rem)]", hasCards(quiz.cover_url) && "title-loud"]}>
             <a href={`/quiz/${quiz.slug}`}>{quiz.title}</a>
           </h2>
-          <p class="facts mt-3 font-semibold text-[var(--tint-strong)]">{[cardFacts(quiz).category.name, ...cardFacts(quiz).facts].map((fact) => <span>{fact}</span>)}</p>
+          <p class="facts mt-3 font-semibold text-[var(--tint-strong)]">{[say(cardFacts(quiz).category.name), ...cardFacts(quiz).facts].map((fact) => <span>{fact}</span>)}</p>
           {quiz.description && <p class="mt-2 line-clamp-2 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl">{quiz.description}</p>}
-          <a href={`/quiz/${quiz.slug}`} class="btn btn-play mt-5 px-8 text-xl max-sm:w-full"><Icon name="play" className="h-6 w-6" />Jogar</a>
+          <a href={`/quiz/${quiz.slug}`} class="btn btn-play mt-5 px-8 text-xl max-sm:w-full"><Icon name="play" className="h-6 w-6" />{say("Jogar")}</a>
         </div>
       </article>
     ))}
 
     <div class="absolute inset-x-0 top-[4.75rem] z-10 px-4 sm:px-6 lg:top-24 lg:flex lg:items-start lg:justify-between lg:px-10">
-      <h1 class="max-w-[22rem] font-sans text-xl font-bold leading-tight lg:max-w-none lg:text-2xl" style="font-family:var(--font-sans)">Quizzes para jogar, criar e compartilhar.</h1>
-      <DailyPill client:only="react" />
+      <h1 class="max-w-[22rem] font-sans text-xl font-bold leading-tight lg:max-w-none lg:text-2xl" style="font-family:var(--font-sans)">{say("Quizzes para jogar, criar e compartilhar.")}</h1>
+      {language() === "pt" && <DailyPill client:only="react" />}
     </div>
 
     {heroQuizzes.length > 1 && (
       <div class="stage-strip no-bar">
-        <button id="hero-prev" type="button" class="stage-arrow" aria-label="Anterior"><Icon name="back" className="h-6 w-6" /></button>
+        <button id="hero-prev" type="button" class="stage-arrow" aria-label={say("Anterior")}><Icon name="back" className="h-6 w-6" /></button>
         {heroQuizzes.map((quiz, i) => (
-          <button type="button" class="stage-thumb" data-dot={i} aria-label={`Quiz ${i + 1}: ${quiz.title}`} aria-current={i === 0 ? "true" : undefined}>
+          <button type="button" class="stage-thumb" data-dot={i} aria-label={say("Quiz {0}: {1}", i + 1, quiz.title)} aria-current={i === 0 ? "true" : undefined}>
             {quiz.cover_url && <img src={coverPicture(quiz.cover_url, 640)} alt="" fetchpriority="low" loading="lazy" decoding="async" />}
             <span></span>
           </button>
         ))}
-        <button id="hero-next" type="button" class="stage-arrow" aria-label="Próximo"><Icon name="next" className="h-6 w-6" /></button>
+        <button id="hero-next" type="button" class="stage-arrow" aria-label={say("Próximo")}><Icon name="next" className="h-6 w-6" /></button>
       </div>
     )}
   </section>
 
   {/* The challenge changes every day, and with it the HTML would change the links and the words of this page for Google. It is drawn in
-      the browser, and what the page sends is only its place. */}
-  <div class="daily-place px-3 pt-3 sm:px-6 lg:px-10 lg:pt-8">
-    <DailyCard client:only="react"><div slot="fallback" class="daily-room bone !rounded-[1.75rem]"></div></DailyCard>
-  </div>
+      the browser, and what the page sends is only its place. It is always a quiz in Portuguese. */}
+  {language() === "pt" && (
+    <div class="daily-place px-3 pt-3 sm:px-6 lg:px-10 lg:pt-8">
+      <DailyCard client:only="react"><div slot="fallback" class="daily-room bone !rounded-[1.75rem]"></div></DailyCard>
+    </div>
+  )}
 
   <section class="grid items-end gap-x-12 gap-y-6 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-16">
     <p class="max-w-3xl text-[1.35rem] font-medium leading-snug lg:text-[1.75rem]">
-      Testes de personalidade sobre anime, games, filmes e o dia a dia. Rápidos, gratuitos e com resultado explicado.
-      {quizzesStat && <span class="text-[var(--color-text-muted)]">{quizzesStat} quizzes, todos grátis.</span>}
+      {say("Testes de personalidade sobre anime, games, filmes e o dia a dia. Rápidos, gratuitos e com resultado explicado.")}
+      {quizzesStat && <span class="text-[var(--color-text-muted)]">{quizzesStat} {say("quizzes, todos grátis.")}</span>}
     </p>
     <div class="grid grid-cols-2 gap-2.5 sm:flex">
-      <a href="/explore" class="btn btn-play px-3 sm:px-6">Explorar quizzes</a>
-      <a href="/quiz/new" class="btn btn-quiet px-3 sm:px-6"><Icon name="plus" className="h-5 w-5" />Criar quiz</a>
+      <a href={to("/explore")} class="btn btn-play px-3 sm:px-6">{say("Explorar quizzes")}</a>
+      <a href={to("/quiz/new")} class="btn btn-quiet px-3 sm:px-6"><Icon name="plus" className="h-5 w-5" />{say("Criar quiz")}</a>
     </div>
   </section>
 
@@ -148,15 +151,15 @@ const faqs = [
 
   <section class="mt-16 lg:mt-24">
     <div class="section-head px-4 sm:px-6 lg:px-10">
-      <div><h2 class="title">Escolha seu mood</h2><p>Temos quizzes para todos os gostos</p></div>
-      <a href="/explore">Ver todas</a>
+      <div><h2 class="title">{say("Escolha seu mood")}</h2><p>{say("Temos quizzes para todos os gostos")}</p></div>
+      <a href={to("/explore")}>{say("Ver todas")}</a>
     </div>
     <ul class="moods no-bar">
       {categories.map((category) => (
         <li class="night tinted" style={`--hue:${coverHue(coverOf.get(category.slug))}`}>
-          <a href={`/explore/${category.slug}`}>
+          <a href={to(`/explore/${category.slug}`)}>
             <img src={coverPicture(coverOf.get(category.slug)!, 640)} alt="" loading="lazy" decoding="async" />
-            <span class="mood-name"><CategoryIcon d={categoryIcon(category)} className="mood-icon" /><span class="title">{category.name}</span></span>
+            <span class="mood-name"><CategoryIcon d={categoryIcon(category)} className="mood-icon" /><span class="title">{say(category.name)}</span></span>
           </a>
         </li>
       ))}
@@ -168,8 +171,8 @@ const faqs = [
       {displayTrending.length > 0 && (
         <section class="mt-16 lg:mt-24">
           <div class="section-head px-4 sm:px-6 lg:px-10">
-            <div><h2 class="title">Em alta</h2><p>Os mais jogados agora</p></div>
-            <a href="/explore?sort=plays">Ver todos</a>
+            <div><h2 class="title">{say("Em alta")}</h2><p>{say("Os mais jogados agora")}</p></div>
+            <a href={to("/explore?sort=plays")}>{say("Ver todos")}</a>
           </div>
           <div class="shelf no-bar">
             {displayTrending.map((quiz) => <QuizCard quiz={quiz} style="--shape:3/4.4" />)}
@@ -180,8 +183,8 @@ const faqs = [
       {displayRecent.length > 0 && (
         <section class="mt-16 px-4 sm:px-6 lg:mt-24 lg:px-10">
           <div class="section-head">
-            <div><h2 class="title">Lançamentos</h2><p>Fresquinhos do forno</p></div>
-            <a href="/explore">Ver todos</a>
+            <div><h2 class="title">{say("Lançamentos")}</h2><p>{say("Fresquinhos do forno")}</p></div>
+            <a href={to("/explore")}>{say("Ver todos")}</a>
           </div>
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {displayRecent.map((quiz) => <QuizCard quiz={quiz} style="--shape:16/11;--title-share:9" />)}
@@ -194,8 +197,8 @@ const faqs = [
 
   <section class="mt-20 grid gap-x-16 gap-y-5 px-4 sm:px-6 lg:mt-28 lg:grid-cols-[1fr_1.6fr] lg:px-10">
     <div>
-      <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">Perguntas frequentes</h2>
-      <p class="mt-2 text-lg text-[var(--color-text-muted)]">Tudo o que você precisa saber sobre o FunSona</p>
+      <h2 class="title text-[clamp(3rem,7vw,5.5rem)]">{say("Perguntas frequentes")}</h2>
+      <p class="mt-2 text-lg text-[var(--color-text-muted)]">{say("Tudo o que você precisa saber sobre o FunSona")}</p>
     </div>
     <div>
       {faqs.map((faq) => (
@@ -224,17 +227,17 @@ const faqs = [
   <section class="px-4 pb-16 pt-20 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
     <div class="grid items-end gap-x-12 gap-y-7 overflow-hidden rounded-[1.75rem] bg-[var(--tint)] p-6 text-[var(--tint-ink)] sm:p-10 lg:grid-cols-[1fr_auto] lg:p-14">
       <div>
-        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">Crie um quiz memorável ainda hoje.</h2>
-        <p class="mt-5 max-w-xl text-lg font-medium leading-snug lg:text-xl">Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.</p>
+        <h2 class="title text-[clamp(3.4rem,9vw,8rem)]">{say("Crie um quiz memorável ainda hoje.")}</h2>
+        <p class="mt-5 max-w-xl text-lg font-medium leading-snug lg:text-xl">{say("Escolha um tema, monte as perguntas e compartilhe seu link com a galera em poucos minutos.")}</p>
         <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 font-semibold">
-          {["Publicação instantânea", "Sem cadastro pra jogar", "Compartilhe em 1 clique", "Veja quantas pessoas jogaram"].map((feature) => (
+          {[say("Publicação instantânea"), say("Sem cadastro pra jogar"), say("Compartilhe em 1 clique"), say("Veja quantas pessoas jogaram")].map((feature) => (
             <li class="flex items-center gap-2"><Icon name="check" className="h-5 w-5" />{feature}</li>
           ))}
         </ul>
       </div>
       <div class="flex flex-col gap-2.5">
-        <a href="/quiz/new" class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="plus" className="h-5 w-5" />Criar quiz agora</a>
-        <a href="/explore" class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]">Ver quizzes em alta</a>
+        <a href={to("/quiz/new")} class="btn bg-[var(--tint-ink)] text-[var(--tint-strong)] hover:opacity-90"><Icon name="plus" className="h-5 w-5" />{say("Criar quiz agora")}</a>
+        <a href={to("/explore")} class="btn border-2 border-[var(--tint-ink)] hover:bg-[var(--tint-strong)]">{say("Ver quizzes em alta")}</a>
       </div>
     </div>
   </section>

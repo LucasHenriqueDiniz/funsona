@@ -4,6 +4,7 @@ import ExploreCatalog from "@/components/explore/ExploreCatalog.astro";
 import { fetchAllPublishedQuizzes } from "@/lib/published-quizzes";
 import { apiUnavailableResponse } from "@/lib/api-unavailable";
 import { getExploreCanonical } from "@/lib/explore-categories";
+import { say } from "@/lib/say";
 
 const tag = Astro.url.searchParams.get("tag");
 const sort = Astro.url.searchParams.get("sort") || "";
@@ -18,6 +19,6 @@ if (catalogue.length === 0) {
 const canonical = getExploreCanonical({ tag, sort, search, page }, catalogue.length);
 ---
 
-<Layout title="Explorar Quizzes | FunSona" description="Descubra quizzes incríveis por categoria, tema ou tag." canonical={canonical} noindex={Boolean(search)}>
-  <ExploreCatalog catalogue={catalogue} tag={tag} sort={sort} page={page} search={search} locale={Astro.currentLocale || "pt"} />
+<Layout title={say("Explorar Quizzes | FunSona")} description={say("Descubra quizzes incríveis por categoria, tema ou tag.")} canonical={canonical} pair={canonical === "/explore" ? undefined : null} noindex={Boolean(search)}>
+  <ExploreCatalog catalogue={catalogue} tag={tag} sort={sort} page={page} search={search} />
 </Layout>

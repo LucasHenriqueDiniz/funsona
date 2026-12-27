@@ -58,6 +58,17 @@ beforeEach(async () => {
 });
 
 describe("the quiz of the day", () => {
+  test("is in Portuguese", async () => {
+    const [english, portuguese] = [await listed(), await listed()];
+    await api.env.DB.prepare("UPDATE quizzes SET language = 'en' WHERE id = ?").bind(english.id).run();
+    for (const day of ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"]) {
+      at(`${day}T10:00`);
+      expect([day, (await today()).quiz.id]).toEqual([day, portuguese.id]);
+    }
+    await api.env.DB.prepare("UPDATE quizzes SET language = 'en'").run();
+    expect((await api.request("/api/daily")).status).toBe(404);
+  });
+
   test("is the same for everybody until midnight in Brasília, and says how long is left", async () => {
     await Promise.all([listed(), listed(), listed()]);
     const first = await today();

@@ -38,3 +38,10 @@ test("questions go along to a poll and back, and never over what is there", () =
   expect(asType({ ...emptyDraft("DUEL"), duels: poll.duels }, "PERSONALITY").questions[0].text).toBe("Praia ou serra?");
   expect(asType({ ...emptyDraft("DUEL"), duels: poll.duels }, "TIER").questions[0].text).toBe("");
 });
+
+test("a quiz is saved in its own language: the one of the page for a new one, and the one it has for an edit", () => {
+  expect(quizToSave(emptyDraft("TRIVIA")).language).toBe("pt");
+  const { draft } = draftOf({ ...quiz, language: "en" });
+  expect(quizToSave(draft, quiz).language).toBe("en");
+  expect(quizToSave({ ...draft, language: "pt" }, quiz).language).toBe("pt");
+});

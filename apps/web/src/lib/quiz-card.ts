@@ -1,6 +1,7 @@
 import { isOfficial } from "@funsona/shared";
 import { categoryOf } from "@/lib/categories";
 import { publicCount } from "@/lib/public-count";
+import { number, say } from "@/lib/say";
 import { partsOf, type QuizPayload } from "@/components/quiz/play/quiz-content";
 
 /** A quiz as the listings return it. */
@@ -23,8 +24,8 @@ export function cardFacts(quiz: ListedQuiz) {
     hot: (quiz.likes_count ?? 0) > 50 || (quiz.attempts_count ?? 0) > 100,
     facts: [
       parts.count > 0 && `${parts.count} ${parts.name}`,
-      plays !== null && `${plays.toLocaleString("pt-BR")} jogadas`,
-      likes !== null && `${likes.toLocaleString("pt-BR")} curtidas`,
+      plays !== null && say("{0} jogadas", number(plays)),
+      likes !== null && say("{0} curtidas", number(likes)),
     ]
       .filter((fact): fact is string => Boolean(fact))
       // A line may break between two facts, not inside one.

@@ -6,11 +6,12 @@ import Icon from "@/components/ui/Icon";
 import ProfileSections, { type ProfileQuiz } from "@/components/profile/ProfileSections";
 import { apiFetchServer, getProfile } from "@/lib/api-server";
 import { premiumNow } from "@/lib/premium-now";
+import { say, to } from "@/lib/say";
 
 // clerkMiddleware already redirected anonymous visitors away from /profile/me;
 // a missing profile here means the Clerk user has no local row yet.
 const profile = await getProfile(Astro);
-if (!profile) return Astro.redirect("/login");
+if (!profile) return Astro.redirect(to("/login"));
 
 const { data: totals } = await apiFetchServer<{
   current_streak?: number;
@@ -28,20 +29,20 @@ const playedQuizzes = activity?.played_quizzes || [];
 const { has, onSale } = await premiumNow(Astro, profile);
 
 const stats = [
-  { label: "XP Total", value: profile.xp || 0 },
-  { label: "Dias seguidos", value: totals?.current_streak || 0 },
-  { label: "Quizzes jogados", value: totals?.quizzes_played || 0 },
-  { label: "Quizzes criados", value: totals?.quizzes_created || createdQuizzes.filter(({ audience }) => !audience).length },
+  { label: say("XP Total"), value: profile.xp || 0 },
+  { label: say("Dias seguidos"), value: totals?.current_streak || 0 },
+  { label: say("Quizzes jogados"), value: totals?.quizzes_played || 0 },
+  { label: say("Quizzes criados"), value: totals?.quizzes_created || createdQuizzes.filter(({ audience }) => !audience).length },
 ];
 ---
 
-<Layout title={`${profile.display_name} | FunSona`} description={`Perfil de ${profile.display_name} no FunSona`} scene>
+<Layout title={`${profile.display_name} | FunSona`} description={say("Perfil de {0} no FunSona", profile.display_name)} scene>
   <ProfileHeader profile={profile} stats={stats}>
     <Fragment slot="actions">
-      <a href="/quiz/new" class="btn btn-play"><Icon name="plus" className="h-5 w-5" />Criar quiz</a>
-      <a href="/profile/customize" class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />Personalizar</a>
-      <a href="/settings" class="btn btn-quiet"><Icon name="edit" className="h-5 w-5" />Editar</a>
-      {isNeutralHandle(profile.handle) && <a href="/welcome" class="btn btn-quiet"><Icon name="user" className="h-5 w-5" />Escolher nome de usuário</a>}
+      <a href={to("/quiz/new")} class="btn btn-play"><Icon name="plus" className="h-5 w-5" />{say("Criar quiz")}</a>
+      <a href={to("/profile/customize")} class="btn btn-quiet"><Icon name="brush" className="h-5 w-5" />{say("Personalizar")}</a>
+      <a href={to("/settings")} class="btn btn-quiet"><Icon name="edit" className="h-5 w-5" />{say("Editar")}</a>
+      {isNeutralHandle(profile.handle) && <a href={to("/welcome")} class="btn btn-quiet"><Icon name="user" className="h-5 w-5" />{say("Escolher nome de usuário")}</a>}
     </Fragment>
   </ProfileHeader>
   <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={true} numbers={has || onSale} client:load />

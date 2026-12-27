@@ -6,6 +6,7 @@ import FriendsOffer from "@/components/profile/FriendsOffer";
 import PollOffer from "@/components/profile/PollOffer";
 import Poster from "@/components/quiz/Poster";
 import Icon from "@/components/ui/Icon";
+import { say, to, translate } from "@/lib/say";
 
 export type ProfileQuiz = {
   id: string;
@@ -43,12 +44,12 @@ export default function ProfileSections({ userId, createdQuizzes, playedQuizzes,
   return (
     <div className="grid gap-16 px-4 pb-20 pt-12 sm:px-6 lg:gap-20 lg:px-10">
       <AchievementBadges userId={userId} isOwnProfile={isOwnProfile} />
-      <Quizzes anchor="criados" title="Quizzes criados" quizzes={forAll} own={isOwnProfile} numbers={numbers}>
-        <Empty text="Nenhum quiz criado ainda." href={isOwnProfile ? "/quiz/new" : undefined} action="Criar quiz" />
+      <Quizzes anchor="criados" title={say("Quizzes criados")} quizzes={forAll} own={isOwnProfile} numbers={numbers}>
+        <Empty text={say("Nenhum quiz criado ainda.")} href={isOwnProfile ? "/quiz/new" : undefined} action={say("Criar quiz")} />
       </Quizzes>
       {forFriends.length > 0 && <ForFriends quizzes={forFriends} />}
-      <Quizzes anchor="jogados" title="Quizzes jogados" quizzes={playedQuizzes}>
-        <Empty text="Nenhum quiz jogado ainda." href={isOwnProfile ? "/explore" : undefined} action="Explorar quizzes" />
+      <Quizzes anchor="jogados" title={say("Quizzes jogados")} quizzes={playedQuizzes}>
+        <Empty text={say("Nenhum quiz jogado ainda.")} href={isOwnProfile ? "/explore" : undefined} action={say("Explorar quizzes")} />
       </Quizzes>
     </div>
   );
@@ -58,15 +59,15 @@ export default function ProfileSections({ userId, createdQuizzes, playedQuizzes,
 function ForFriends({ quizzes }: { quizzes: ProfileQuiz[] }) {
   return (
     <section id="amigos" className="scroll-mt-24" aria-labelledby="amigos-titulo">
-      <div className="part-head"><h2 id="amigos-titulo" className="title">Para os amigos</h2></div>
-      <p className="-mt-3 mb-5 text-[var(--color-text-secondary)]">Só você vê esta parte. Estes quizzes só abrem pelo link.</p>
+      <div className="part-head"><h2 id="amigos-titulo" className="title">{say("Para os amigos")}</h2></div>
+      <p className="-mt-3 mb-5 text-[var(--color-text-secondary)]">{say("Só você vê esta parte. Estes quizzes só abrem pelo link.")}</p>
       <ul className="grid gap-3 lg:grid-cols-2">
         {quizzes.map(({ id, slug, title, status, friends = 0 }) => (
           <li key={id} className="rounded-[1.25rem] bg-[var(--box)] p-4">
             <p className="title break-words text-[1.9rem]">{title}</p>
-            <p className="mb-2 mt-1 text-[var(--color-text-secondary)]">{status === "PUBLISHED" ? (friends === 0 ? "Ninguém jogou ainda." : `${friends} ${friends === 1 ? "amigo jogou" : "amigos jogaram"}.`) : "Fora do ar pela moderação."}</p>
+            <p className="mb-2 mt-1 text-[var(--color-text-secondary)]">{status === "PUBLISHED" ? (friends === 0 ? say("Ninguém jogou ainda.") : friends === 1 ? say("1 amigo jogou.") : say("{0} amigos jogaram.", friends)) : say("Fora do ar pela moderação.")}</p>
             <div className="flex flex-wrap items-center gap-x-2">
-              {status === "PUBLISHED" && <a href={`/amigos/${slug}`} data-astro-reload aria-label={`Ver quem jogou ${title}`} className="btn btn-quiet"><Icon name="ranking" />Ver quem jogou</a>}
+              {status === "PUBLISHED" && <a href={to(`/amigos/${slug}`)} data-astro-reload aria-label={say("Ver quem jogou {0}", title)} className="btn btn-quiet"><Icon name="ranking" />{say("Ver quem jogou")}</a>}
               <DeleteQuizButton friends={slug} title={title} />
             </div>
           </li>
@@ -97,7 +98,7 @@ function Quizzes({ anchor, title, quizzes, own = false, numbers = false, childre
       <div className="part-head">
         <h2 id={id} className="title">{title}</h2>
         {quizzes.length > ON_PHONE && (
-          <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:!hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Ver menos" : own ? `Ver todos os ${quizzes.length}` : "Ver mais"}</button>
+          <button type="button" className={`act ${quizzes.length > ON_COMPUTER ? "" : "lg:!hidden"}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? say("Ver menos") : own ? say("Ver todos os {0}", quizzes.length) : say("Ver mais")}</button>
         )}
       </div>
       {quizzes.length === 0 ? children : (
@@ -147,19 +148,19 @@ function OwnQuiz({ quiz, numbers }: { quiz: ProfileQuiz; numbers: boolean }) {
       {offers && (quiz.suggests === "FRIENDS" ? <FriendsOffer quiz={quiz} onDismiss={dismiss} /> : <PollOffer quiz={quiz} onDismiss={dismiss} />)}
       {offers === false && problems.length > 0 && (
         <div className="note mt-2 !block">
-          <p className="font-bold text-[var(--color-earned)]">Precisa de correção</p>
+          <p className="font-bold text-[var(--color-earned)]">{say("Precisa de correção")}</p>
           <ul className="text-[var(--color-text-secondary)]">
-            {problems.slice(0, 2).map((problem) => <li key={problem}>{problem}</li>)}
-            {problems.length > 2 && <li>E mais {problems.length - 2}.</li>}
+            {problems.slice(0, 2).map((problem) => <li key={problem}>{translate(problem)}</li>)}
+            {problems.length > 2 && <li>{say("E mais {0}.", problems.length - 2)}</li>}
           </ul>
         </div>
       )}
       <div className="flex flex-wrap">
         {quiz.status === "PUBLISHED" && (
-          <a href={`/quiz/${quiz.slug}/edit`} aria-label={`Editar o quiz ${quiz.title}`} className="act"><Icon name="edit" />Editar</a>
+          <a href={to(`/quiz/${quiz.slug}/edit`)} aria-label={say("Editar o quiz {0}", quiz.title)} className="act"><Icon name="edit" />{say("Editar")}</a>
         )}
         {(numbers || votes) && quiz.status === "PUBLISHED" && (
-          <a href={`/quiz/${quiz.slug}/numbers`} aria-label={`${votes ? "Votos da enquete" : "Números do quiz"} ${quiz.title}`} className="act"><Icon name="ranking" />{votes ? "Votos" : "Números"}</a>
+          <a href={to(`/quiz/${quiz.slug}/numbers`)} aria-label={`${votes ? say("Votos da enquete") : say("Números do quiz")} ${quiz.title}`} className="act"><Icon name="ranking" />{votes ? say("Votos") : say("Números")}</a>
         )}
         <DeleteQuizButton quizId={quiz.id} title={quiz.title} />
       </div>

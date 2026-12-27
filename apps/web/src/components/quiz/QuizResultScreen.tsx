@@ -20,6 +20,7 @@ import { castOf, inShort, type QuizPayload, type QuizResult } from "./play/quiz-
 import { shareCard } from "./play/share-card";
 import Unsaved from "./Unsaved";
 import type { SavedPlay } from "@/lib/send-plays";
+import { ordinal, say, to } from "@/lib/say";
 
 interface QuizResultScreenProps {
   quiz: QuizPayload;
@@ -43,10 +44,10 @@ interface QuizResultScreenProps {
   daily?: boolean;
 }
 
-const nameOf = (result: QuizResult) => (result.type === "score" ? "Quiz concluído" : result.type === "outcome" ? "Seu resultado" : result.name);
+const nameOf = (result: QuizResult) => (result.type === "score" ? say("Quiz concluído") : result.type === "outcome" ? say("Seu resultado") : result.name);
 const messageOf = (quiz: QuizPayload, result: QuizResult) => ({
   ...resultMessage(quiz, result.title),
-  ...(result.type === "poll" ? { text: `Veja o que a galera escolheu em “${quiz.title}” e vote também:` } : {}),
+  ...(result.type === "poll" ? { text: say("Veja o que a galera escolheu em “{0}” e vote também:", quiz.title) } : {}),
 });
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
@@ -66,7 +67,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const { profile } = useProfile();
   const xpGained = saved?.xp_gained ?? 0;
   const climb = xpGained > 0 ? saved?.climb : null;
-  const me = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: "Você" };
+  const me = climb?.around.find(({ mine }) => mine)?.player ?? profile ?? { handle: "", display_name: say("Você") };
   const affinities = result.type === "outcome" ? result.affinities : [];
   const most = affinities[0]?.points ?? 1;
   const poll = result.type === "poll";
@@ -81,7 +82,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
   const [lost, setLost] = useState(false);
   const shared = challenge && streak ? dailyMessage(challenge, streak.days, said) : messageOf(quiz, result);
   const drawing = card ?? (challenge && streak ? dailyCard({ quiz, day: challenge, days: streak.days, title: said, imageUrl: picture }) : shareCard(quiz, result));
-  const score = result.type === "score" ? { value: result.value, label: "Acertos" } : result.type === "game" ? result.score : undefined;
+  const score = result.type === "score" ? { value: result.value, label: say("Acertos") } : result.type === "game" ? result.score : undefined;
 
   return (
     <div className={tappable ? "" : "pointer-events-none"}>
@@ -101,12 +102,12 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
         <div className="w-full min-w-0">
           <p className="flex flex-wrap items-center gap-2 max-lg:justify-center" role="status">
             <span className="result-name">{nameOf(result)}</span>
-            {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP{day?.daily?.doubled && ", em dobro"}</span>}
-            {streak && <a href={`#${STREAK_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{inDays(streak.days)} de sequência<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
+            {xpGained > 0 && <span className="result-name !bg-[var(--color-earned)] !text-[#2a1a00]"><Icon name="star" className="h-5 w-5" />+{xpGained} XP{day?.daily?.doubled && say(", em dobro")}</span>}
+            {streak && <a href={`#${STREAK_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{inDays(streak.days)} {say("de sequência")}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
             {climb && (climb.from === null || climb.from > climb.to) && (
-              <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{climb.from}º<Icon name="next" className="-mx-1 h-4 w-4" /></>}{climb.to}º</a>
+              <a href="#subida" className="result-name !bg-[var(--box-hover)] !text-white"><Icon name="ranking" className="h-5 w-5 text-[#ffc24d]" />{climb.from !== null && <>{ordinal(climb.from)}<Icon name="next" className="-mx-1 h-4 w-4" /></>}{ordinal(climb.to)}</a>
             )}
-            {pieces.length > 0 && <a href={`#${PIECES_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{NEW_PIECE[pieces[0].slot]}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
+            {pieces.length > 0 && <a href={`#${PIECES_ID}`} className="result-name !bg-[var(--box-hover)] !text-white">{say(NEW_PIECE[pieces[0].slot])}<Icon name="down" className="-mr-1 h-4 w-4" /></a>}
           </p>
           {!onLeave && <Unsaved quizId={quiz.id} what={daily ? "day" : poll ? "vote" : "play"} />}
           <h1 ref={titleRef} tabIndex={-1} className="title mt-3">{result.title}</h1>
@@ -114,14 +115,14 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
           <div className="result-actions mt-5 lg:mt-8">
             <div className="grid gap-2.5 sm:grid-cols-2 lg:max-w-xl">
               {onLeave
-                ? <button type="button" onClick={onLeave} className="btn btn-play h-16 text-xl">Voltar a editar</button>
+                ? <button type="button" onClick={onLeave} className="btn btn-play h-16 text-xl">{say("Voltar a editar")}</button>
                 : // The votes of a poll may arrive after the result, and change it: the picture is drawn again.
                   <ShareResult key={poll ? result.name + result.lead : `${said} ${score?.value} ${challenge}`} {...shared} makeImage={() => drawShareImage(drawing)} />}
               {poll && !onLeave
-                ? <a href="/quiz/new?tipo=duel" className="btn btn-quiet h-16 text-xl"><Icon name="plus" className="h-6 w-6" />Fazer a minha</a>
-                : <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />{poll ? "Votar de novo" : "Jogar novamente"}</button>}
+                ? <a href={to("/quiz/new?tipo=duel")} className="btn btn-quiet h-16 text-xl"><Icon name="plus" className="h-6 w-6" />{say("Fazer a minha")}</a>
+                : <button type="button" onClick={onRestart} className="btn btn-quiet h-16 text-xl"><Icon name="again" className="h-6 w-6" />{poll ? say("Votar de novo") : say("Jogar novamente")}</button>}
             </div>
-            {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />{poll ? "Voltar à enquete" : "Voltar ao quiz"}</a>}
+            {!onLeave && <a href={`/quiz/${quiz.slug}`} className="act mt-1.5 text-white lg:-ml-3"><Icon name="back" />{poll ? say("Voltar à enquete") : say("Voltar ao quiz")}</a>}
           </div>
         </div>
       </div>
@@ -143,13 +144,13 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
         )}
         {affinities.length > 1 && (
           <section aria-labelledby="puxaram">
-            <h2 id="puxaram" className="title text-[clamp(2.4rem,7vw,3.4rem)]">Para onde suas respostas puxaram</h2>
+            <h2 id="puxaram" className="title text-[clamp(2.4rem,7vw,3.4rem)]">{say("Para onde suas respostas puxaram")}</h2>
             <ol className="mt-5 space-y-2">
               {affinities.slice(0, 5).map((item) => (
                 <li key={item.key} className="pull" style={{ "--pull": item.points / most } as CSSProperties}>
                   {item.imageUrl ? <img src={medalPicture(item.imageUrl, 240)} alt="" /> : <span />}
                   <span className="title">{item.title}</span>
-                  <span className="font-semibold">{item.points} {item.points === 1 ? "ponto" : "pontos"}</span>
+                  <span className="font-semibold">{item.points} {item.points === 1 ? say("ponto") : say("pontos")}</span>
                 </li>
               ))}
             </ol>

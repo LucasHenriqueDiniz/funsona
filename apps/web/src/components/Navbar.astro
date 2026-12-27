@@ -3,17 +3,24 @@ import AuthNav from "@/components/auth/AuthNav";
 import CategoryIcon from "@/components/ui/CategoryIcon";
 import Icon from "@/components/ui/Icon";
 import { categoryHue, categoryIcon, categoryMarks } from "@/lib/categories";
+import { LANGUAGE_NAMES, type Language, say, to } from "@/lib/say";
+
+interface Props {
+  /** This page in the other language, or the home page when there is none. */
+  other: { language: Language; href: string };
+}
+const { other } = Astro.props;
 
 const links = [
-  { label: "Explorar", href: "/explore" },
-  { label: "Criar", href: "/quiz/new" },
-  { label: "Ranking", href: "/leaderboard" },
+  { label: say("Explorar"), href: "/explore" },
+  { label: say("Criar"), href: "/quiz/new" },
+  { label: say("Ranking"), href: "/leaderboard" },
 ];
 
 const menuLinks = [
-  { label: "Explorar quizzes", href: "/explore" },
-  { label: "Criar quiz", href: "/quiz/new" },
-  { label: "Ranking", href: "/leaderboard" },
+  { label: say("Explorar quizzes"), href: "/explore" },
+  { label: say("Criar quiz"), href: "/quiz/new" },
+  { label: say("Ranking"), href: "/leaderboard" },
   { label: "Premium", href: "/premium" },
 ];
 
@@ -22,35 +29,36 @@ const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug)
 
 <header id="site-header" class="fixed inset-x-0 top-0 z-40">
   <div class="flex h-16 items-center gap-2 px-4 sm:px-6 lg:gap-5 lg:px-10">
-    <a href="/" class="flex h-11 min-w-11 shrink-0 items-center gap-2.5">
+    <a href={to("/")} class="flex h-11 min-w-11 shrink-0 items-center gap-2.5">
       <img src="/android-chrome-192x192.png" alt="" width="36" height="36" class="h-9 w-9" decoding="async" />
       {/* On the narrowest phones the name would push the button of the menu off the screen. */}
       <span class="text-xl font-extrabold tracking-[-0.02em] max-[359px]:sr-only">FunSona</span>
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center lg:flex">
+    <nav aria-label={say("Principal")} class="hidden items-center lg:flex">
       {links.map((link) => (
-        <a href={link.href} class="nav-link act">{link.label}</a>
+        <a href={to(link.href)} class="nav-link act">{link.label}</a>
       ))}
     </nav>
 
-    <form action="/explore" method="get" role="search" class="relative ml-auto hidden w-full max-w-xs md:block">
+    <form action={to("/explore")} method="get" role="search" class="relative ml-auto hidden w-full max-w-xs md:block">
       <Icon name="search" className="pointer-events-none absolute left-3.5 top-3 h-5 w-5 text-[var(--color-text-secondary)]" />
       <input
         type="search"
         name="search"
-        aria-label="Buscar quizzes"
-        placeholder="Buscar quizzes, temas, criadores..."
+        aria-label={say("Buscar quizzes")}
+        placeholder={say("Buscar quizzes, temas, criadores...")}
         class="h-11 w-full rounded-xl bg-[color-mix(in_oklab,var(--box)_72%,transparent)] pl-11 pr-4 text-base text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-secondary)] focus:bg-[var(--box)] focus:ring-2 focus:ring-[var(--color-text-primary)]"
       />
     </form>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
-      <a href="/explore" class="flex h-11 w-11 items-center justify-center rounded-xl md:hidden" aria-label="Buscar">
+      <a href={to("/explore")} class="flex h-11 w-11 items-center justify-center rounded-xl md:hidden" aria-label={say("Buscar")}>
         <Icon name="search" className="h-6 w-6" />
       </a>
+      <a href={other.href} lang={other.language} hreflang={other.language} aria-label={LANGUAGE_NAMES[other.language]} class="act max-lg:!hidden"><Icon name="globe" />{other.language.toUpperCase()}</a>
       <AuthNav client:load />
-      <button id="menu-open" type="button" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl lg:hidden" aria-label="Abrir menu" aria-haspopup="dialog">
+      <button id="menu-open" type="button" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl lg:hidden" aria-label={say("Abrir menu")} aria-haspopup="dialog">
         <Icon name="menu" className="h-6 w-6" />
       </button>
     </div>
@@ -59,37 +67,37 @@ const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug)
 
 <!-- A modal <dialog>: the browser keeps the keyboard inside it, closes it on Escape, hides the page behind it from a
      screen reader and gives the focus back to the button. Closed, none of its links can be reached. -->
-<dialog id="menu" aria-label="Menu de navegação" class="menu">
+<dialog id="menu" aria-label={say("Menu de navegação")} class="menu">
   <div class="flex h-full flex-col">
     <div class="flex h-16 shrink-0 items-center justify-between pl-6 pr-3">
-      <a href="/" class="flex items-center gap-2.5">
+      <a href={to("/")} class="flex items-center gap-2.5">
         <img src="/android-chrome-192x192.png" alt="" width="36" height="36" class="h-9 w-9" loading="lazy" decoding="async" />
         <span class="text-xl font-extrabold tracking-[-0.02em]">FunSona</span>
       </a>
-      <button id="menu-close" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-text-secondary)]" aria-label="Fechar menu">
+      <button id="menu-close" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-text-secondary)]" aria-label={say("Fechar menu")}>
         <Icon name="close" className="h-6 w-6" />
       </button>
     </div>
 
     <div class="flex-1 overflow-y-auto px-6 pb-6">
-      <form action="/explore" method="get" role="search" class="relative mt-2">
+      <form action={to("/explore")} method="get" role="search" class="relative mt-2">
         <Icon name="search" className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[var(--color-text-muted)]" />
-        <input type="search" name="search" aria-label="Buscar quizzes" placeholder="Buscar quizzes..." class="h-12 w-full rounded-2xl bg-[var(--box-hover)] pl-11 pr-4 text-base text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)] focus:ring-2 focus:ring-[var(--color-text-primary)]" />
+        <input type="search" name="search" aria-label={say("Buscar quizzes")} placeholder={say("Buscar quizzes...")} class="h-12 w-full rounded-2xl bg-[var(--box-hover)] pl-11 pr-4 text-base text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-muted)] focus:ring-2 focus:ring-[var(--color-text-primary)]" />
       </form>
 
-      <nav aria-label="Menu" class="mt-5">
+      <nav aria-label={say("Menu")} class="mt-5">
         <ul>
           {menuLinks.map((link) => (
-            <li><a href={link.href} class="nav-link title flex min-h-12 items-center text-[2.1rem]">{link.label}</a></li>
+            <li><a href={to(link.href)} class="nav-link title flex min-h-12 items-center text-[2.1rem]">{link.label}</a></li>
           ))}
         </ul>
-        <p class="mt-7 text-base font-semibold text-[var(--color-text-muted)]">Categorias</p>
+        <p class="mt-7 text-base font-semibold text-[var(--color-text-muted)]">{say("Categorias")}</p>
         <ul class="mt-1 grid grid-cols-2 gap-x-4">
           {menuCategories.map((mark) => (
             <li>
-              <a href={`/explore/${mark.slug}`} class="nav-link flex min-h-11 items-center gap-2.5 text-base font-medium text-[var(--color-text-secondary)]">
+              <a href={to(`/explore/${mark.slug}`)} class="nav-link flex min-h-11 items-center gap-2.5 text-base font-medium text-[var(--color-text-secondary)]">
                 <span class="tinted contents" style={`--hue:${categoryHue(mark)}`}><CategoryIcon d={categoryIcon(mark)} className="h-5 w-5 shrink-0 text-[var(--tint)]" /></span>
-                {mark.name}
+                {say(mark.name)}
               </a>
             </li>
           ))}
@@ -98,7 +106,8 @@ const menuCategories = ["personality", "love", "games", "movies"].flatMap((slug)
     </div>
 
     <div class="px-6 pb-6">
-      <a href="/quiz/new" class="btn btn-quiet w-full"><Icon name="plus" className="h-5 w-5" />Criar um quiz agora</a>
+      <a href={other.href} lang={other.language} hreflang={other.language} class="nav-link mb-3 flex min-h-11 items-center gap-2.5 text-base font-medium text-[var(--color-text-secondary)]"><Icon name="globe" />{LANGUAGE_NAMES[other.language]}</a>
+      <a href={to("/quiz/new")} class="btn btn-quiet w-full"><Icon name="plus" className="h-5 w-5" />{say("Criar um quiz agora")}</a>
     </div>
   </div>
 </dialog>

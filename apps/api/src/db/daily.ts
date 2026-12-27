@@ -4,8 +4,9 @@ import { getDb, LISTED } from "./client.js";
 
 // Which quiz is the challenge of a day. Nobody chooses: it is the one that was not the challenge for the longest time.
 
-/** What the public lists show. A quiz that leaves them during its day gives the place to another. */
-const OPEN = `${LISTED} AND audience IS NULL`;
+/** What the public lists in Portuguese show: the challenge is one, and whoever plays it reads Portuguese. A quiz that leaves them during its
+ *  day gives the place to another. */
+const OPEN = `${LISTED} AND audience IS NULL AND language = 'pt'`;
 /** A poll is out: people vote in it once, and it has no result to compare. A report keeps a quiz from being chosen, and does not take
  *  the challenge down in the middle of the day, or one person could change it for everybody. */
 const MAY_BE = `${OPEN} AND game IS NOT 'DUEL' AND NOT ${KEEPS_NO_RESULT_SQL} AND NOT EXISTS (SELECT 1 FROM content_reports r WHERE r.target_type = 'quiz' AND r.target_id = quizzes.id AND r.resolved_at IS NULL)`;

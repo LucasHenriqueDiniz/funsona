@@ -5,6 +5,7 @@ import { readDraft, readPlay, saveDraft } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
 import type { CastMember } from "./play/quiz-content";
 import { COMMENTS_ID, loginHereHref, MAX_COMMENT } from "./use-comments";
+import { say } from "@/lib/say";
 
 interface CommentComposerProps {
   quizSlug: string;
@@ -45,15 +46,15 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
   // Only a character or a kind of person can match somebody: a score, a vote or a list cannot.
   const matches = mine && cast.some(({ title }) => title === mine.title);
   const question = matches
-    ? `Você tirou ${mine.title}. Combina com você?`
+    ? say("Você tirou {0}. Combina com você?", mine.title)
     : canGuess
-      ? "Qual resultado você acha que vai tirar?"
-      : "O que você achou deste quiz?";
+      ? say("Qual resultado você acha que vai tirar?")
+      : say("O que você achou deste quiz?");
   const replies = matches
     ? [
-        { label: "Acertou em cheio", text: `Tirei ${mine.title}. Acertou em cheio!` },
-        { label: "Passou longe", text: `Tirei ${mine.title}, mas passou longe.` },
-        { label: "Queria outro", text: `Tirei ${mine.title}, mas queria outro resultado.` },
+        { label: say("Acertou em cheio"), text: say("Tirei {0}. Acertou em cheio!", mine.title) },
+        { label: say("Passou longe"), text: say("Tirei {0}, mas passou longe.", mine.title) },
+        { label: say("Queria outro"), text: say("Tirei {0}, mas queria outro resultado.", mine.title) },
       ]
     : [];
 
@@ -81,9 +82,9 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
   return (
     <form onSubmit={submit} className="ask" data-loud={signedIn ? undefined : ""}>
       {canGuess ? (
-        <div className="ask-cast" role="group" aria-label="Seu palpite" style={{ "--all": faces.length, "--per-row": faces.length > 6 ? Math.ceil(faces.length / 2) : faces.length } as CSSProperties}>
+        <div className="ask-cast" role="group" aria-label={say("Seu palpite")} style={{ "--all": faces.length, "--per-row": faces.length > 6 ? Math.ceil(faces.length / 2) : faces.length } as CSSProperties}>
           {faces.map((member) => (
-            <button key={member.title} type="button" aria-pressed={guess?.title === member.title} aria-label={member.title} title={member.title} onClick={() => { setGuess(member); offer(`Acho que vou tirar ${member.title}.`); }}>
+            <button key={member.title} type="button" aria-pressed={guess?.title === member.title} aria-label={member.title} title={member.title} onClick={() => { setGuess(member); offer(say("Acho que vou tirar {0}.", member.title)); }}>
               <img src={medalPicture(member.imageUrl!, 240)} alt="" width={240} height={240} loading="lazy" decoding="async" />
             </button>
           ))}
@@ -103,21 +104,21 @@ export default function CommentComposer({ quizSlug, signedIn, cast, result, subm
       </div>
 
       <div className="ask-field">
-        <label htmlFor="novo-comentario" className="sr-only">Seu comentário</label>
+        <label htmlFor="novo-comentario" className="sr-only">{say("Seu comentário")}</label>
         <textarea
           ref={field}
           id="novo-comentario"
           aria-describedby="ask-question"
           value={content}
           onChange={(event) => setContent(event.target.value)}
-          placeholder="Escreva um comentário..."
+          placeholder={say("Escreva um comentário...")}
           rows={2}
           maxLength={MAX_COMMENT}
         />
         <div className="ask-send">
-          <span>{content.length > 0 ? `${content.length}/${MAX_COMMENT}` : signedIn ? "" : "Escreva e entre depois: o texto fica guardado."}</span>
+          <span>{content.length > 0 ? `${content.length}/${MAX_COMMENT}` : signedIn ? "" : say("Escreva e entre depois: o texto fica guardado.")}</span>
           <button type="submit" disabled={submitting || (signedIn && !content.trim())} className="btn btn-play">
-            {signedIn ? (submitting ? "Enviando..." : "Comentar") : <>Entrar e comentar<Icon name="next" /></>}
+            {signedIn ? (submitting ? say("Enviando...") : say("Comentar")) : <>{say("Entrar e comentar")}<Icon name="next" /></>}
           </button>
         </div>
       </div>
