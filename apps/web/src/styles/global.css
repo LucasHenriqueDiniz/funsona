@@ -1283,6 +1283,11 @@ button.slot-letter:hover,
     mix-blend-mode: normal;
   }
 }
+/* A GIF is a scene, wider than tall, and not a drawing on black. */
+img[src*="giphy.com"] {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
 
 /* ── Playing ────────────────────────────────────────────────────────────── */
 /* The cover is wider and taller than the screen, and the camera crosses it from one side to the other during the quiz:
@@ -1549,6 +1554,12 @@ button.slot-letter:hover,
 .question {
   padding: 1.75rem 1.25rem 1.35rem;
 }
+.question-picture {
+  max-width: 100%;
+  max-height: min(28svh, 20rem);
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+}
 .question-text {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 9.4vw, 2.7rem);
@@ -1813,6 +1824,14 @@ button.slot-letter:hover,
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
+}
+/* The whole scene: what it says is often written on it. */
+.result-emblem[data-gif] {
+  width: auto;
+  max-width: min(100%, 36rem);
+  max-height: min(42svh, 26rem);
+  aspect-ratio: auto;
+  border-radius: 1.4rem;
 }
 .result-score {
   display: grid;

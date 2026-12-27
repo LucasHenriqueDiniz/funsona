@@ -1,9 +1,10 @@
-import { useMemo, useRef, type CSSProperties, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { showsAds } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import { FormError } from "@/components/ui/Form";
 import Icon from "@/components/ui/Icon";
 import { DAILY_PATH } from "@/lib/daily";
+import { isGif, stillGif } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import Cast from "./play/Cast";
 import ExitDialog from "./play/ExitDialog";
@@ -24,6 +25,18 @@ function Choice({ option, asked, index, picked, fresh, onPick }: { option: Optio
       <span key={asked} className="choice-label">{option.label}</span>
       {picked && fresh && <span className="sparks" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--s": i } as CSSProperties} />)}</span>}
     </button>
+  );
+}
+
+/** The question stands on its own: a picture that does not come leaves no hole. */
+function QuestionPicture({ url }: { url: string }) {
+  const [lost, setLost] = useState(false);
+  if (lost) return null;
+  return (
+    <picture>
+      {isGif(url) && <source media="(prefers-reduced-motion: reduce)" srcSet={stillGif(url)} />}
+      <img src={url} alt="" className="question-picture" onError={() => setLost(true)} />
+    </picture>
   );
 }
 
@@ -132,7 +145,7 @@ export default function QuizPlay({ quiz, currentUserId, onLeave, sent, daily }: 
                 : <p className="said reserve" aria-hidden="true"><b>Você</b></p>}
               <div className="speech question">
                 <p className="speech-name">Pergunta {current + 1} de {questions.length}</p>
-                {question.imageUrl && <img src={question.imageUrl} alt="" className="mb-4 max-h-72 w-full rounded-xl object-cover" />}
+                {question.imageUrl && <QuestionPicture key={question.id} url={question.imageUrl} />}
                 <div className="same-place">
                   <h2 key={question.id} ref={play.titleRef} tabIndex={-1} className="question-text">
                     {(question.title || "Pergunta").split(" ").map((word, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{word} </span>)}

@@ -39,16 +39,19 @@ may copy and adapt it, credit and link beside it. BTS comes from photos of the a
 reviewed by Wikimedia Commons](fetches/commons-files.md), and the four house crests from a visitor's photos of the studio tour
 (CC BY 2.0). Nothing of Riordan or Disney is free (3 below).
 
-### 3. The third way in: the official video, and photos of the cast
+### 3. The third way in: the owner's own GIFs, and photos of the cast
 
 The owner asked why Percy Jackson did not have the film's pictures, and for a DMCA notice. Two answers, both of 2026-12-27:
 
 - **The notice does not cover them.** The American law protects a site from [what its users store](fetches/dmca-section-512.md),
-  not from what the site posts. A still of the film would be ours to answer for. `/rights` has the notice, for what users send and
-  so that whoever is bothered writes to us first.
-- **The trailer may stand on the page.** YouTube's terms let any site show a video [through its player](fetches/youtube-embed-terms.md),
-  so a quiz carries `settings.video` with the id, the title and the owner's channel. It works for every brand with a channel, the
-  ones with no free picture included: Disney, Netflix, HBO Max, Crunchyroll. Each video was checked to play in Brazil inside another site.
+  not from what the site posts. A still of the film on our server would be ours to answer for. `/rights` has the notice, for what
+  users send and so that whoever is bothered writes to us first.
+- **The studios publish GIFs of their own films.** Fox put seven scenes of Percy Jackson on its GIPHY channel, and Netflix, Warner,
+  Lionsgate and The Pokémon Company [do the same](fetches/giphy-official-channels.md). A question or a result names one with `gif`, and it
+  plays straight from GIPHY with no copy here. Only GIFs of the owner's channel are used, checked one by one, and never on a page with ads.
+  This is the first way in for Disney, Netflix and Friends, which have no free picture.
+
+A trailer in the page was built first and taken out before it was published: the owner wants pictures and GIFs, not a video.
 
 The gods of Percy Jackson are now the actors who play them, in photos of events with a free licence, instead of paintings. Apollo
 is still a painting: no free photo of either of his actors was found.
@@ -90,6 +93,7 @@ Percy Jackson has more contrast. The page says so where a licence asks.
 ## What this does not establish
 
 - That these pictures bring visits: nothing here measured it.
+- What the user terms of GIPHY allow: the page refuses an automated browser.
 - Whether a court would accept a licensee's mark. This is not legal advice.
 - The rules of Minecraft, Rockstar, Epic and Dead by Daylight.
 
@@ -102,6 +106,6 @@ Percy Jackson has more contrast. The page says so where a licence asks.
 - [YouTube Help, Creative Commons](https://support.google.com/youtube/answer/2797468) and [Commons:YouTube files](https://commons.wikimedia.org/wiki/Commons:YouTube_files) — `fetches/youtube-creative-commons.md` — what the mark means, and since when
 - The seven videos — `fetches/videos-marked-cc-by.md` — the mark on each
 - The files of Wikimedia Commons — `fetches/commons-files.md` — author and licence of each photo and painting
-- [YouTube, Terms](https://www.youtube.com/t/terms) — `fetches/youtube-embed-terms.md` — a trailer may stand on another site
+- [GIPHY, developer docs](https://developers.giphy.com/docs/api/) — `fetches/giphy-official-channels.md` — which owners publish GIFs, and that nobody may keep a copy
 - [17 U.S.C. § 512](https://www.law.cornell.edu/uscode/text/17/512) — `fetches/dmca-section-512.md` — what a DMCA notice protects, and what it does not
 - Brazilian press on the series — `fetches/harry-potter-series-dates.md` — when each episode opens

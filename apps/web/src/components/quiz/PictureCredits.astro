@@ -12,7 +12,7 @@ const { credits } = Astro.props;
 
 {credits && (
   <section id="imagens" class="max-w-4xl px-4 pb-8 text-sm leading-relaxed text-[var(--color-text-muted)] sm:px-6 lg:px-10">
-    <h2 class="text-base font-bold text-[var(--color-text-secondary)]">{credits.works.length > 0 ? "De onde vêm as imagens" : "De quem é a obra"}</h2>
+    <h2 class="text-base font-bold text-[var(--color-text-secondary)]">De onde vêm as imagens</h2>
     <p class="mt-1.5">{credits.notice}</p>
     <ul class="mt-1.5 space-y-1">
       {credits.works.map(({ title, author, source, licence }) => (
