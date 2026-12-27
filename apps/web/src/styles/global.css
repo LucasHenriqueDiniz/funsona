@@ -1398,8 +1398,8 @@ button.slot-letter:hover,
     mix-blend-mode: normal;
   }
 }
-/* A GIF is a scene, wider than tall, and not a drawing on black. */
-img[src*="giphy.com"] {
+/* A scene of somebody else's work is wider than tall, and not a drawing on black. */
+img:is([src*="giphy.com"], [src*="i.ytimg.com"]) {
   object-fit: cover;
   mix-blend-mode: normal;
 }
@@ -1953,7 +1953,7 @@ img[src*="giphy.com"] {
   object-fit: cover;
 }
 /* The whole scene: what it says is often written on it. */
-.result-emblem[data-gif] {
+.result-emblem[data-scene] {
   width: auto;
   max-width: min(100%, 36rem);
   max-height: min(42svh, 26rem);

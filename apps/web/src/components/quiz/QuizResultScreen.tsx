@@ -6,7 +6,7 @@ import { dailyCard, dailyMessage } from "@/components/daily/daily-image";
 import Icon from "@/components/ui/Icon";
 import { inDays, STREAK_ID } from "@/lib/daily";
 import { NEW_PIECE } from "@/lib/pieces";
-import { isGif, medalPicture } from "@/lib/picture";
+import { isScene, medalPicture } from "@/lib/picture";
 import { placeOf } from "@/lib/quiz-look";
 import { drawShareImage, resultMessage } from "@/lib/share-result";
 import { useProfile } from "@/lib/use-profile";
@@ -95,7 +95,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             <span className="text-lg font-semibold text-[var(--color-text-secondary)]">{score.label}</span>
           </div>
         ) : result.type === "outcome" && result.imageUrl && (!lost || saved) ? (
-          <img key={lost ? "again" : "first"} src={medalPicture(result.imageUrl, 640)} alt="" className="result-emblem" data-gif={isGif(result.imageUrl) ? "" : undefined} onError={() => setLost(true)} />
+          <img key={lost ? "again" : "first"} src={medalPicture(result.imageUrl, 640)} alt="" className="result-emblem" data-scene={isScene(result.imageUrl) ? "" : undefined} onError={() => setLost(true)} />
         ) : null)}
 
         <div className="w-full min-w-0">

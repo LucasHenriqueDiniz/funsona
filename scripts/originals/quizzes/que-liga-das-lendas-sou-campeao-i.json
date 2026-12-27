@@ -1,0 +1,731 @@
+{
+  "slug": "que-liga-das-lendas-sou-campeao-i",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual campeão de League of Legends você é? A fila achou partida",
+  "description": "Garen, Lux, Lee Sin, Ezreal, Teemo, Yasuo, Jinx ou Thresh? Dez perguntas antes que alguém feche a tela e mande todo mundo de volta pra fila.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O League tem mais de 170 campeões e a gente escolheu oito, porque dá pra reconhecer a pessoa pelo main antes de ela abrir a boca.\n\nSão dez perguntas sobre chat, mato, cogumelo e aquele amigo que só joga numa rota. Dá pra responder no tempo de renascer.",
+    "what_youll_learn": "Quem você é na Fenda e quem as pessoas silenciam por sua causa. Serve pra quem joga, pra quem parou e jura que parou, e pra quem só viu Arcane.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um campeão e 1 pra outro. Você fica com quem somar mais. Aqui não tem ranqueada, então errar não derruba o seu elo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Faltam cinco segundos na tela de escolha",
+      "gif": "BkRPSctNLILlaEir8C",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗡️",
+          "label": "Pego o mesmo de sempre. Todo mundo já sabe",
+          "outcomeWeights": {
+            "garen": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "Escrevo “boa sorte, gente!” com coração",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌬️",
+          "label": "Travo o meu e não falo com ninguém",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💎",
+          "label": "O mais bonito, com a roupa mais cara",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "O que vai fazer alguém sair da partida",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛓️",
+          "label": "Espero todos escolherem e completo o que falta",
+          "outcomeWeights": {
+            "thresh": 2,
+            "lee_sin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Um amigo sumido reapareceu no meio da chuva",
+      "still": "D4L0OkSrsI8.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☔",
+          "label": "Dividi o guarda-chuva sem perguntar nada",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Abracei forte demais",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "Falei sem parar por duas horas",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Fiquei com raiva e com saudade, nessa ordem",
+          "outcomeWeights": {
+            "jinx": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "Acendi uma luz pra ele achar o caminho",
+          "outcomeWeights": {
+            "lux": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Barulho no mato",
+      "gif": "2T0V4g4oqimIzvmDD6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍄",
+          "label": "Sou eu",
+          "outcomeWeights": {
+            "teemo": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛡️",
+          "label": "Também sou eu, com uma espada",
+          "outcomeWeights": {
+            "garen": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚀",
+          "label": "Joguei um foguete lá pra ver",
+          "outcomeWeights": {
+            "jinx": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👂",
+          "label": "Escutei a respiração. São dois",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔆",
+          "label": "Mandei um clarão",
+          "outcomeWeights": {
+            "lux": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪝",
+          "label": "Puxei pelo pé",
+          "outcomeWeights": {
+            "thresh": 2,
+            "lee_sin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Vocês montaram uma banda. O que você faz nela?",
+      "still": "fmI_Ndrxy14.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥁",
+          "label": "Bateria, com coisas que não são bateria",
+          "outcomeWeights": {
+            "jinx": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪈",
+          "label": "Flauta, de costas pro público",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "Canto, e a capa do disco sou eu",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Segurança. Ninguém sobe no palco",
+          "outcomeWeights": {
+            "garen": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Luz e animação",
+          "outcomeWeights": {
+            "lux": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👕",
+          "label": "Vendo a camiseta e troco a ordem das músicas escondido",
+          "outcomeWeights": {
+            "teemo": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "O time tá perdendo feio e falta um minuto",
+      "gif": "jGWTjQaVB3DbJUeM9l",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "A gente vira. Já vi coisa pior",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "Agora ficou bom pra mim",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏀",
+          "label": "Arremessei do outro lado da quadra",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦶",
+          "label": "Um chute. Só preciso de um",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "Mexi no placar",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧱",
+          "label": "Defendo até o último segundo",
+          "outcomeWeights": {
+            "garen": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Domingo à tarde, sem nada pra fazer",
+      "still": "0nlJuwO0GDs.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "Desmontei a torradeira",
+          "outcomeWeights": {
+            "jinx": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "Meditei. Dormi sentado",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏺",
+          "label": "Fui dar uma volta e trouxe um vaso de dois mil anos",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏋️",
+          "label": "Academia, almoço, academia",
+          "outcomeWeights": {
+            "garen": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "Plantei uma coisinha no caminho do vizinho",
+          "outcomeWeights": {
+            "teemo": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍰",
+          "label": "Visitei três pessoas e levei bolo",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Tem uma luz verde saindo do porão",
+      "gif": "FsdBIIDRzWhLkP8jVc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏮",
+          "label": "Desci. Eu sou a luz verde",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "Desci correndo, gritando o nome da minha cidade",
+          "outcomeWeights": {
+            "garen": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏺",
+          "label": "Deve ter um artefato lá!",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Fechei a porta e pus uma armadilha na frente",
+          "outcomeWeights": {
+            "teemo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Toquei uma música triste pro fantasma",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔦",
+          "label": "Levei a minha própria luz",
+          "outcomeWeights": {
+            "lux": 2,
+            "ezreal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Vazou um vídeo seu",
+      "gif": "xgS4NwONKwJJJohMd8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😖",
+          "label": "Errando o golpe mais fácil do mundo",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "Cantando no espelho com uma escova",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤭",
+          "label": "Rindo atrás de um arbusto",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Explodindo o bolo do meu próprio aniversário",
+          "outcomeWeights": {
+            "jinx": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "Chorando em filme de cachorro",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫳",
+          "label": "Só aparece uma mão puxando a câmera",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Como você era na escola?",
+      "still": "oKt58b7AwJc.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👔",
+          "label": "Representante de turma, camisa pra dentro",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫥",
+          "label": "Nunca me achavam na hora da chamada",
+          "outcomeWeights": {
+            "teemo": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Passava de ano sem abrir o livro, me gabando",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧪",
+          "label": "Me trocaram de colégio por causa do laboratório",
+          "outcomeWeights": {
+            "jinx": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "No fundo da sala, sabendo o segredo de todo mundo",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏰",
+          "label": "Acordava às cinco pra treinar antes da aula",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "garen": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Alguém que você ama fez uma besteira enorme",
+      "still": "F5tSoaJ93ac.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫂",
+          "label": "Abracei primeiro, briguei depois",
+          "outcomeWeights": {
+            "jinx": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Falei a verdade com jeito",
+          "outcomeWeights": {
+            "lux": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪝",
+          "label": "Fui lá e tirei a pessoa pelo braço",
+          "outcomeWeights": {
+            "thresh": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌧️",
+          "label": "Já fui essa pessoa. Sentei do lado",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🃏",
+          "label": "Fiz uma piada pra quebrar o gelo",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍵",
+          "label": "Esperei a poeira baixar. Paciência eu tenho",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "garen",
+      "title": "Você é o Garen",
+      "description": "DEMACIA! Pronto, já falei tudo.\n\nVocê é direto: vai pra frente, gira, resolve. Gosta de ordem, de palavra dada e de comida na hora certa. Tem gente que acha você simples, e é a mesma gente que te liga quando a coisa aperta, porque você apanha, senta um pouco e volta inteiro.\n\nSai do mato de vez em quando. Tá assustando as visitas.",
+      "still": "oKt58b7AwJc.2"
+    },
+    {
+      "key": "lux",
+      "title": "Você é a Lux",
+      "description": "Ri até com a vida no vermelho.\n\nVocê entra num lugar e melhora a luz, às vezes ao pé da letra. É otimista de propósito, sabendo de tudo, e guarda umas coisas que acha que a família não ia entender. Quando te tiram do sério, sai um raio do tamanho de uma avenida.\n\nConta pra alguém o que você guarda. Tem mais gente brilhando escondida do que parece.",
+      "still": "aR-KAldshAE.3"
+    },
+    {
+      "key": "lee_sin",
+      "title": "Você é o Lee Sin",
+      "description": "Não enxerga nada e viu tudo antes de todo mundo.\n\nVocê tem disciplina, tem calma e um chute que as pessoas lembram por anos. Treina o que ninguém vê. Uma vez em cada dez, manda o inimigo pro lado errado e finge que era o plano. As outras nove viram vídeo.\n\nPerdoa aquele chute. Só você ainda pensa nele.",
+      "gif": "3ohzdOo2N45lelOi40"
+    },
+    {
+      "key": "ezreal",
+      "title": "Você é o Ezreal",
+      "description": "Já foi, já voltou e trouxe uma coisa que não era sua.\n\nVocê é rápido, curioso e um pouco convencido, com razão em uns setenta por cento das vezes. Some no meio da conversa e reaparece do outro lado da sala. Manda um plano atravessar o mapa inteiro só pra ver se acerta.\n\nQuando errar, conta do mesmo jeito. Suas histórias de erro são melhores que as de acerto.",
+      "still": "aR-KAldshAE.2"
+    },
+    {
+      "key": "teemo",
+      "title": "Você é o Teemo",
+      "description": "Fofinho. Mentira.\n\nVocê tem bochecha, tem chapéu e já deixou um cogumelo no caminho de cada pessoa que te irritou. Ninguém te vê chegar, ninguém prova nada. Brigar dá trabalho, então você espera, e ri sozinho, baixinho, no meio do mato.\n\nSeus amigos sabem quem você é e andam com você mesmo assim. Isso é amor, capitão.",
+      "still": "Qj48qHM1MXE.1"
+    },
+    {
+      "key": "yasuo",
+      "title": "Você é o Yasuo",
+      "description": "Zero abates, dez mortes, confiança total.\n\nVocê tem estilo, tem vento no cabelo dentro de casa e uma mágoa antiga que resolve falando pouco. Já levou culpa do que não fez. Começa mal, todo mundo desiste, e aí vem uma jogada tão bonita que a mesa inteira cala a boca.\n\nVolta pra casa um dia desses. Tem gente lá querendo pedir desculpa.",
+      "still": "D4L0OkSrsI8.1"
+    },
+    {
+      "key": "jinx",
+      "title": "Você é a Jinx",
+      "description": "Explodiu. Era pra explodir? Agora é.\n\nVocê se entedia em quarenta segundos e resolve com glitter, barulho ou foguete. É engraçada, inventa coisa com sucata, dá nome pras ferramentas. Embaixo da bagunça tem alguém que só quer que fiquem, e que testa as pessoas pra ver se elas vão embora.\n\nQuem ficou depois da terceira explosão não vai mais embora. Pode guardar o foguete.",
+      "still": "JoHRzfKrdtk.2"
+    },
+    {
+      "key": "thresh",
+      "title": "Você é o Thresh",
+      "description": "Pode vir. É só uma lanterninha.\n\nVocê tem paciência de pescador. Fica no canto, joga a isca, puxa a pessoa pra dentro da conversa, e ela só percebe quando já contou tudo. É ótimo pra tirar amigo de apuro, com um gancho, sem pedir licença.\n\nAvisa que a lanterna é pra ajudar. Faz anos que ninguém clica, e a culpa é da sua cara.",
+      "still": "Sv95nBi7ulQ.1"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Riot Games. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Jinx, the Loose Cannon (ft. Djerv) | Login Screen - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=JoHRzfKrdtk"
+      },
+      {
+        "title": "Tales of Runeterra: Demacia | “Before Glory” - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=oKt58b7AwJc"
+      },
+      {
+        "title": "Warriors | Season 2020 Cinematic - League of Legends (ft. 2WEI and Edda Hayes)",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=aR-KAldshAE"
+      },
+      {
+        "title": "GIFs",
+        "author": "League of Legends, no GIPHY",
+        "source": "https://giphy.com/leagueoflegends"
+      },
+      {
+        "title": "Teemo: Champion Spotlight | Gameplay - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Qj48qHM1MXE"
+      },
+      {
+        "title": "Kin of the Stained Blade | Spirit Blossom 2020 Cinematic - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=D4L0OkSrsI8"
+      },
+      {
+        "title": "Thresh: Champion Spotlight | Gameplay - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Sv95nBi7ulQ"
+      },
+      {
+        "title": "Warriors (ft. Imagine Dragons) | Worlds 2014 - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=fmI_Ndrxy14"
+      },
+      {
+        "title": "Get Jinxed (ft. Djerv) | Official Music Video - League of Legends",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0nlJuwO0GDs"
+      },
+      {
+        "title": "Imagine Dragons & JID - Enemy (from the series Arcane: League of Legends) | Official Music Video",
+        "author": "League of Legends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=F5tSoaJ93ac"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 💥 | LEAGUE OF LEGENDS / QUAL CAMPEÃO / É VOCÊ? | 🍄 ⚔️ | FAZ O TESTE",
+    "scene": "JoHRzfKrdtk.2"
+  },
+  "cover": "cover-s087f1f9bb9840404.webp"
+}

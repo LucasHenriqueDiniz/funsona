@@ -4,7 +4,8 @@
 //
 // A quiz goes in published and closed (ads_eligible = 0): the link opens and plays, and it is out of the lists, the sitemap and
 // Google, with no ads. `open` is for the ones the owner played and approved, by name. It never touches a quiz that is not in
-// quizzes/, so the 66 pages of the recovery experiment stay as they are.
+// quizzes/. Since 2026-12-27 that folder also has the 34 of the 66 of the core that are about brands, at the address they had
+// (docs/pitches/recovery-after-10-03.md, D10): the other 32 are not here.
 //
 //   node scripts/originals/publish.mjs check
 //   node scripts/originals/publish.mjs insert --target local|remote <slug> [...]   refuses a slug that exists

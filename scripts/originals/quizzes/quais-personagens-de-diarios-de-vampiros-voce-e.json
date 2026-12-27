@@ -1,0 +1,647 @@
+{
+  "slug": "quais-personagens-de-diarios-de-vampiros-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Diários de um Vampiro você é? Olá, irmão",
+  "description": "Elena, Stefan, Damon, Bonnie, Caroline ou Matt? Dez perguntas em Mystic Falls, a cidade com mais festa e menos sobrevivente da televisão.",
+  "tags": [
+    "Séries",
+    "TV",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Mystic Falls tem um baile por semana e um enterro por baile. Ninguém se muda. A gente resolveu descobrir quem você seria nessa cidade que não aprende.\n\nSão dez perguntas sobre porta de casa, diário, bruxaria e aqueles dois irmãos. Tem spoiler, mas a série acabou em 2017, então a culpa já prescreveu.",
+    "what_youll_learn": "Se você é a Elena, um dos Salvatore, a Bonnie, a Caroline ou o Matt, que começou servindo mesa e terminou de xerife. E o que cada um faria com o seu ex.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro, e ganha quem somar mais. Escolher sempre a resposta mais sarcástica pra dar Damon funciona. Mas ele também saberia que foi de propósito."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Entrou um aluno novo na sala, de jaqueta e sem mochila",
+      "still": "0_4K8C4jBSY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📓",
+          "label": "Esbarrei nele no corredor. Foi destino",
+          "outcomeWeights": {
+            "elena": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "O aluno novo sou eu, desculpa o susto",
+          "outcomeWeights": {
+            "stefan": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥃",
+          "label": "Esse aí é meu irmão. Cuidado",
+          "outcomeWeights": {
+            "damon": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "Encostei a mão nele e senti um frio esquisito",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📋",
+          "label": "Já sei nome, signo e onde mora",
+          "outcomeWeights": {
+            "caroline": 2,
+            "damon": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍔",
+          "label": "Perguntei se ele joga bola",
+          "outcomeWeights": {
+            "matt": 2,
+            "caroline": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Tem baile. Sempre tem baile",
+      "still": "js0mUYcYMC8.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Eu organizei, e a fita da mesa quatro tá torta",
+          "outcomeWeights": {
+            "caroline": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "Fui eleita alguma coisa sem ter me inscrito",
+          "outcomeWeights": {
+            "elena": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥃",
+          "label": "Vim pelo bar",
+          "outcomeWeights": {
+            "damon": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "Eu tô trabalhando no baile",
+          "outcomeWeights": {
+            "matt": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Fiquei perto da saída, com um pressentimento",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "stefan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Bateram à noite e a pessoa pergunta se pode entrar",
+      "still": "fkikQUM1Hqs.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Eu nunca mais convido ninguém pra lugar nenhum",
+          "outcomeWeights": {
+            "matt": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "Perguntei, pela fresta, o que ela queria comigo",
+          "outcomeWeights": {
+            "elena": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Quem bate na porta dos outros à noite costuma ser eu",
+          "outcomeWeights": {
+            "damon": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Já tinha posto uma erva na soleira",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧁",
+          "label": "Que falta de educação, sem nem mandar mensagem antes",
+          "outcomeWeights": {
+            "caroline": 2,
+            "damon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Apareceu uma pessoa idêntica a você, e má",
+      "still": "js0mUYcYMC8.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪞",
+          "label": "Perguntei o que fizeram com ela pra ficar assim",
+          "outcomeWeights": {
+            "elena": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😈",
+          "label": "Eu namorei essa pessoa. Longa história",
+          "outcomeWeights": {
+            "damon": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👗",
+          "label": "Tá usando a minha roupa melhor do que eu?",
+          "outcomeWeights": {
+            "caroline": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧯",
+          "label": "Tentei contar pra polícia. A polícia sabia",
+          "outcomeWeights": {
+            "matt": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📚",
+          "label": "Tem isso num livro da minha avó, página noventa",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "stefan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Você acordou com um poder",
+      "still": "z8fjDTZHlSg.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪶",
+          "label": "Fiz as penas do travesseiro voarem. Chorei um pouco",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦇",
+          "label": "Descobri que convenço qualquer um de qualquer coisa",
+          "outcomeWeights": {
+            "damon": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐿️",
+          "label": "Tenho medo de machucar alguém com isso",
+          "outcomeWeights": {
+            "stefan": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Acho que era só café",
+          "outcomeWeights": {
+            "matt": 2,
+            "damon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧘",
+          "label": "Virei a melhor versão de mim, e com o cabelo ótimo",
+          "outcomeWeights": {
+            "caroline": 2,
+            "matt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O telefone tocou às três da manhã",
+      "still": "isZ2qNeNa3A.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📱",
+          "label": "“Que foi agora?”, já de sapato",
+          "outcomeWeights": {
+            "damon": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "Fui sem perguntar",
+          "outcomeWeights": {
+            "stefan": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔦",
+          "label": "Era alguém chorando, e virei a noite ouvindo",
+          "outcomeWeights": {
+            "elena": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍺",
+          "label": "Era pra pedir um feitiço. É sempre um feitiço",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "damon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Já tava acordado, fechando o caixa",
+          "outcomeWeights": {
+            "matt": 2,
+            "stefan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Dois irmãos se apaixonaram pela mesma pessoa. E você?",
+      "still": "0_4K8C4jBSY.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💘",
+          "label": "A pessoa sou eu, me ajuda",
+          "outcomeWeights": {
+            "elena": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏳️",
+          "label": "Eu sou o irmão que chegou depois",
+          "outcomeWeights": {
+            "damon": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥊",
+          "label": "Abri mão. E escrevi oito páginas sobre isso",
+          "outcomeWeights": {
+            "stefan": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙄",
+          "label": "Pelo amor de Deus, tem gente morrendo lá fora",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍿",
+          "label": "Fiz uma tabela de prós e contras pra ela",
+          "outcomeWeights": {
+            "caroline": 2,
+            "bonnie": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que você escreveu no diário hoje?",
+      "still": "e7uqa1jCQBg.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📓",
+          "label": "“Hoje vai ser diferente. Eu vou sorrir”",
+          "outcomeWeights": {
+            "elena": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍂",
+          "label": "“Dia 58.310. Continuo tentando”",
+          "outcomeWeights": {
+            "stefan": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖊️",
+          "label": "Eu li o diário do outro, serve?",
+          "outcomeWeights": {
+            "damon": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "Lista de compras, atrás da comanda",
+          "outcomeWeights": {
+            "matt": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "Um sonho com um corvo e uma data",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "stefan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Um amigo pisou feio na bola",
+      "still": "2VUDDyfFhKU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤍",
+          "label": "Perdoei antes de ele terminar de falar",
+          "outcomeWeights": {
+            "elena": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥃",
+          "label": "Dei um soco e depois uma bebida",
+          "outcomeWeights": {
+            "damon": 2,
+            "matt": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗂️",
+          "label": "Eu fiz pior em 1912, quem sou eu",
+          "outcomeWeights": {
+            "stefan": 2,
+            "damon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕰️",
+          "label": "Perdoo, mas tá anotado",
+          "outcomeWeights": {
+            "caroline": 2,
+            "bonnie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Fiquei uma semana sem falar. Doeu mais em mim",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "elena": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Última cena da temporada",
+      "still": "isZ2qNeNa3A.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌅",
+          "label": "Eu e ele deitados no meio da estrada",
+          "outcomeWeights": {
+            "damon": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚗",
+          "label": "Todo mundo na mesa do bar, e eu servindo",
+          "outcomeWeights": {
+            "matt": 2,
+            "caroline": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "A formatura que eu planejei desde o jardim de infância",
+          "outcomeWeights": {
+            "caroline": 2,
+            "elena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕯️",
+          "label": "Uma vela acesa e os espíritos indo embora",
+          "outcomeWeights": {
+            "bonnie": 2,
+            "stefan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧳",
+          "label": "Eu indo embora pra eles ficarem bem",
+          "outcomeWeights": {
+            "stefan": 2,
+            "matt": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "elena",
+      "title": "Você é a Elena",
+      "description": "Querido diário, deu Elena.\n\nTem gente que atravessaria a cidade por você, e você fica sinceramente sem entender o motivo. É porque você pergunta como a pessoa tá e espera a resposta. O problema é que todo perigo da região também acha o seu endereço, e na hora de se salvar você vai lá e salva outro.\n\nQuanto aos dois irmãos: pode demorar. A gente demorou seis temporadas junto.",
+      "still": "isZ2qNeNa3A.1"
+    },
+    {
+      "key": "stefan",
+      "title": "Você é o Stefan",
+      "description": "Cento e sessenta anos de idade e ainda se culpa por uma coisa que falou ontem.\n\nVocê é a pessoa que chega cedo, avisa que chegou e leva a sopa. Escreve o que sente porque falar trava. E tem um lado que quase ninguém viu, que você mantém trancado com muito cuidado e muito cabelo arrumado.\n\nOs outros já te perdoaram faz tempo. Falta um.",
+      "still": "0_4K8C4jBSY.2"
+    },
+    {
+      "key": "damon",
+      "title": "Você é o Damon",
+      "description": "Entrou, serviu a própria bebida e insultou o anfitrião. Todo mundo gostou.\n\nVocê faz piada na hora errada porque a hora certa dá medo. Diz que não liga, e aí dirige três horas de madrugada pra buscar quem ligou chorando, reclamando o caminho inteiro. Tem um irmão, ou alguém que é como se fosse, que só você pode xingar.\n\nA pose é boa. A gente viu o que tem atrás dela e é melhor ainda.",
+      "still": "Rls3r5VW0FQ.1"
+    },
+    {
+      "key": "bonnie",
+      "title": "Você é a Bonnie",
+      "description": "Salvou todo mundo de novo e ninguém perguntou se você tinha jantado.\n\nVocê sente quando a coisa vai dar errado, geralmente numa terça, e avisa. Não te escutam. Depois ligam pedindo o feitiço, a solução, o favor, a carona. E você faz, porque prometeu pra alguém mais velho que ia cuidar deles.\n\nPróximo pedido: cobra adiantado. A vó aprovaria.",
+      "still": "DidFLJeggFw.2"
+    },
+    {
+      "key": "caroline",
+      "title": "Você é a Caroline",
+      "description": "O baile só aconteceu porque você existe.\n\nTem planilha, tem plano B e tem uma pasta com os contatos do plano C. Te chamaram de controladora até o dia em que o mundo desabou e você era a única com lista. Ficou mais forte depois da pior coisa que te aconteceu, o que não é justo, mas ficou lindo em você.\n\nDeixa alguém errar a cor da toalha. Uma vez.",
+      "still": "2VUDDyfFhKU.1"
+    },
+    {
+      "key": "matt",
+      "title": "Você é o Matt",
+      "description": "O único que levanta cedo pra trabalhar nessa cidade.\n\nEnquanto os outros têm trezentos anos e nenhum boleto, você tem turno, aluguel e uma caminhonete que pega na segunda. Não tem superpoder nenhum e tá em todas as fotos do final. Seus amigos somem, voltam, morrem, desmorrem, e você continua guardando a mesa deles.\n\nAlguém traz um prato pra esse homem, por favor.",
+      "still": "VXpE_ekShr0.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a The CW, a Warner Bros. nem com os criadores da série. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "3 Seconds From Every Episode Of The Vampire Diaries | Netflix",
+        "author": "Still Watching Netflix, no YouTube",
+        "source": "https://www.youtube.com/watch?v=isZ2qNeNa3A"
+      },
+      {
+        "title": "Stefan's Goodbye | The Vampire Diaries | Max",
+        "author": "HBO Max, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0_4K8C4jBSY"
+      },
+      {
+        "title": "Never Seen Before! | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Rls3r5VW0FQ"
+      },
+      {
+        "title": "Bonnie & Damon, Pt. 1 | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=DidFLJeggFw"
+      },
+      {
+        "title": "Klaus & Caroline, Pt. 2 | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=2VUDDyfFhKU"
+      },
+      {
+        "title": "The Vampire Diaries - The First & Last Lines Spoken by Every Major Character | Netflix",
+        "author": "Still Watching Netflix, no YouTube",
+        "source": "https://www.youtube.com/watch?v=VXpE_ekShr0"
+      },
+      {
+        "title": "Damon and Elena's Most Iconic Moments | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=js0mUYcYMC8"
+      },
+      {
+        "title": "Klaus & Caroline, Pt. 1 | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=fkikQUM1Hqs"
+      },
+      {
+        "title": "Witches, Werewolves, and Vampires | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=z8fjDTZHlSg"
+      },
+      {
+        "title": "Best Musical Moments, Pt. 1 | The Vampire Diaries",
+        "author": "Warner Bros. TV, no YouTube",
+        "source": "https://www.youtube.com/watch?v=e7uqa1jCQBg"
+      }
+    ]
+  },
+  "art": {
+    "cover": "ice 🧛 | DIÁRIOS DE / UM VAMPIRO / QUAL É VOCÊ? | 🩸 📖 | FAZ O TESTE",
+    "scene": "isZ2qNeNa3A.3"
+  },
+  "cover": "cover-s63d4e613c89f2f8a.webp"
+}

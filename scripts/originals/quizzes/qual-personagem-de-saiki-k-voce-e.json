@@ -1,0 +1,622 @@
+{
+  "slug": "qual-personagem-de-saiki-k-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Saiki K. você é? Ele já sabe a sua resposta",
+  "description": "Saiki, Nendo, Teruhashi, Kaido ou Kuboyasu? Dez perguntas pra quem só queria paz, uma gelatina de café e ninguém falando dentro da cabeça.",
+  "tags": [
+    "Anime",
+    "Séries",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Imagina poder tudo, ler mente, voar, parar o tempo, e mesmo assim não conseguir almoçar sossegado porque um colega te chamou de parceiro.\n\nDez perguntas sobre escola, sorte e gente sem noção. É rápido porque o Saiki pediu.",
+    "what_youll_learn": "Se você é quem quer sumir, quem não tem um pensamento sequer, quem brilha de propósito, quem luta contra uma organização que não existe ou quem esconde um passado com óculos.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um personagem e 1 pra outro. O que tiver mais, fica. O Saiki não aparece mais vezes que os outros porque pediu pra não aparecer."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você acordou ouvindo o pensamento de todo mundo",
+      "still": "xCsDEE11T48.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😑",
+          "label": "De novo. Fone de ouvido não resolve",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "Não ouvi nada diferente",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💁",
+          "label": "Tão todos pensando em mim. Normal",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦹",
+          "label": "Finalmente o meu poder despertou",
+          "outcomeWeights": {
+            "kaido": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😨",
+          "label": "Descobriram o que eu fiz no fundamental?",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "teruhashi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "“Bora comer lámen, parceiro?”",
+      "still": "TewiP_1y3BM.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍜",
+          "label": "Fui eu que chamei",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "Tenho compromisso. Com o meu quarto",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💅",
+          "label": "Adoraria! Mas deixo vocês me admirarem comendo salada",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐉",
+          "label": "Aceito. A organização não vai me procurar lá",
+          "outcomeWeights": {
+            "kaido": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥢",
+          "label": "Vou, e se alguém furar fila eu resolvo",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "saiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Você passou no corredor e uma pessoa não olhou",
+      "still": "ml0YnKLEb-I.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Impossível. Vou passar de novo",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😌",
+          "label": "Ótimo. Que continue assim",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "Gritei o nome dela do outro lado do pátio",
+          "outcomeWeights": {
+            "nendo": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "Ela finge que não viu pra me proteger",
+          "outcomeWeights": {
+            "kaido": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕶️",
+          "label": "Melhor assim, vai que me reconhece",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "saiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Tem uns valentões na esquina",
+      "still": "LDLB5FnEvCg.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Dei a volta por outra cidade",
+          "outcomeWeights": {
+            "saiki": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "Pedi a hora pra eles. Fugiram da minha cara",
+          "outcomeWeights": {
+            "nendo": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "Uni as mãos e pedi pra pararem. Pararam",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙏",
+          "label": "“Não me obriguem a soltar a minha mão direita”",
+          "outcomeWeights": {
+            "kaido": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌀",
+          "label": "Tirei os óculos com calma e pedi pra segurarem",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "nendo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Natal em família quando você era criança",
+      "still": "jzZ-gsz167g.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎄",
+          "label": "Descobri no berço que o Papai Noel era o meu pai",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎁",
+          "label": "Comi o enfeite",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "As fotos ficaram lindas. Eu sozinha em todas",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "Pedi uma espada. Ganhei meia",
+          "outcomeWeights": {
+            "kaido": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏍️",
+          "label": "Não tenho foto dessa época e não vou explicar",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "kaido": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Leram a sua sorte",
+      "still": "LvwikjkUPI4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔮",
+          "label": "Eu já sabia, e ela errou o dia",
+          "outcomeWeights": {
+            "saiki": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Falou um negócio. Tinha biscoito",
+          "outcomeWeights": {
+            "nendo": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💍",
+          "label": "Um grande amor que ainda não admitiu",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👁️",
+          "label": "Ela viu a escuridão em mim e pediu dez reais",
+          "outcomeWeights": {
+            "kaido": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚓",
+          "label": "Viu uma moto. Eu falei que era de um primo",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "kaido": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Pousou uma barata na sua carteira",
+      "still": "TewiP_1y3BM.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪳",
+          "label": "Me teletransportei. Moro em outro país agora",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✋",
+          "label": "Peguei com a mão. Dei um nome",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😱",
+          "label": "Oito meninos se jogaram na frente antes",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "Gritei fino e disse que foi um golpe",
+          "outcomeWeights": {
+            "kaido": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📄",
+          "label": "Um tapa. A carteira também quebrou",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "nendo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Chega um cara com música de suspense atrás",
+      "still": "OKz8IpPcBAQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎬",
+          "label": "É o irmão dela. Vou pelo telhado",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎶",
+          "label": "Que música legal, de onde vem?",
+          "outcomeWeights": {
+            "nendo": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👨",
+          "label": "É o meu irmão. Desculpa. Desculpa mesmo",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦇",
+          "label": "Meu arqui-inimigo, enfim",
+          "outcomeWeights": {
+            "kaido": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Perguntei se ele tinha algum problema",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "nendo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Trabalho em grupo",
+      "still": "sbw7QB6nrTc.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "Fiz tudo sozinho ontem à noite",
+          "outcomeWeights": {
+            "saiki": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "Tinha trabalho?",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👑",
+          "label": "Eu apresento. Nem precisa ter conteúdo",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "Escrevi trinta páginas, vinte e nove são sobre mim",
+          "outcomeWeights": {
+            "kaido": 2,
+            "teruhashi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "Fiz a minha parte e cobrei a dos outros, com educação",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "saiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O final de semana perfeito",
+      "still": "OKz8IpPcBAQ.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍮",
+          "label": "Sofá, novela e uma gelatina de café",
+          "outcomeWeights": {
+            "saiki": 2,
+            "kuboyasu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "Na casa do parceiro, sem avisar",
+          "outcomeWeights": {
+            "nendo": 2,
+            "kaido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛍️",
+          "label": "Encontrar ele por acaso. O acaso eu organizei",
+          "outcomeWeights": {
+            "teruhashi": 2,
+            "nendo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "Escrever no caderno que ninguém pode abrir",
+          "outcomeWeights": {
+            "kaido": 2,
+            "saiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌿",
+          "label": "Um dia inteiro sem ninguém me desafiar pra nada",
+          "outcomeWeights": {
+            "kuboyasu": 2,
+            "teruhashi": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "saiki",
+      "title": "Você é o Saiki",
+      "description": "Que droga, você foi notado.\n\nVocê enxerga o que vai acontecer com três dias de antecedência e gasta tudo isso tentando voltar cedo pra casa. Não gosta de festa, de surpresa, de inseto. Diz que não tem amigos com uma voz que não convence ninguém, porque toda vez que um deles se enfia em confusão adivinha quem resolve escondido.\n\nToma uma gelatina de café. Você mereceu, e ninguém precisa saber.",
+      "still": "xCsDEE11T48.3"
+    },
+    {
+      "key": "nendo",
+      "title": "Você é o Nendo",
+      "description": "Tentamos ler a sua mente e tava tudo em branco. Que paz.\n\nVocê não trama, não finge e não guarda rancor, porque pra isso teria que lembrar. Chama qualquer um pra comer lámen e chama de parceiro depois de quatro minutos. Metade das pessoas tem medo da sua cara e a outra metade já dormiu na sua casa.\n\nO mundo precisa de mais gente assim. Três, no máximo.",
+      "still": "sbw7QB6nrTc.1"
+    },
+    {
+      "key": "teruhashi",
+      "title": "Você é a Teruhashi",
+      "description": "Ai. Ai, meu Deus. Com licença, a luz mudou quando você entrou.\n\nVocê sabe o efeito que causa e trabalha pra manter: sorriso no ângulo certo, gentileza com todo mundo, nunca um fio fora do lugar. Cansa. Por isso a única pessoa que não faz “uau” quando você passa não sai da sua cabeça.\n\nQuem gosta de você de moletom gosta mais. Faz o teste.",
+      "still": "ml0YnKLEb-I.2"
+    },
+    {
+      "key": "kaido",
+      "title": "Você é o Kaido",
+      "description": "A faixa no braço direito não é enfeite. Ou é?\n\nNa sua cabeça tem trilha sonora, inimigo e destino. Na vida tem lição de casa e uma mãe que liga. Você fala difícil porque é tímido, inventa um herói porque queria ser um, e quando precisou de verdade ficou na frente do amigo com as pernas tremendo.\n\nIsso é ser herói, a propósito. Pode tirar a faixa pra tomar banho.",
+      "still": "OKz8IpPcBAQ.1"
+    },
+    {
+      "key": "kuboyasu",
+      "title": "Você é o Kuboyasu",
+      "description": "“Eu era um aluno normal na outra escola”, você disse, e o garfo entortou.\n\nVocê quer uma vida calma e tá conseguindo, tirando os três segundos em que alguém mexe com um amigo seu. Aí a voz engrossa, o óculos sai e todo mundo descobre um capítulo novo da sua biografia. Depois você pede desculpa e arruma a cadeira.\n\nNinguém vai embora por causa do seu passado. A gente só sentou um pouco mais pra lá.",
+      "still": "TewiP_1y3BM.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Shueisha, a Netflix nem com o autor Shūichi Asō. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Kusuo's Daily Disasters | The Disastrous Life of Saiki K.: Reawakened | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=xCsDEE11T48"
+      },
+      {
+        "title": "The Disastrous Life of Saiki K.: Reawakened | Official Trailer | Netflix",
+        "author": "Netflix, no YouTube",
+        "source": "https://www.youtube.com/watch?v=sbw7QB6nrTc"
+      },
+      {
+        "title": "Teruhashi's Makeover! | The Disastrous Life of Saiki K. | Clip | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=ml0YnKLEb-I"
+      },
+      {
+        "title": "Navigating Social Situations as an Introvert | The Disastrous Life of Saiki K.: Reawakened",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=OKz8IpPcBAQ"
+      },
+      {
+        "title": "Navigating Social Situations as an Introvert | The Disastrous Life of Saiki K.: Reawakened",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=TewiP_1y3BM"
+      },
+      {
+        "title": "Best Buds for Life | The Disastrous Life of Saiki K.: Reawakened | Clip | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=LDLB5FnEvCg"
+      },
+      {
+        "title": "Merry Christmas! | The Disastrous Life of Saiki K. | Clip | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=jzZ-gsz167g"
+      },
+      {
+        "title": "The Disastrous Life of Saiki K. | Multi-Audio Clip: Mikoto's Side Hustle | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=LvwikjkUPI4"
+      }
+    ]
+  },
+  "art": {
+    "cover": "hot 🍮 | SAIKI K. / QUAL É VOCÊ? | 🔮 🥄 | FAZ O TESTE",
+    "scene": "xCsDEE11T48.3"
+  },
+  "cover": "cover-s04c7236db06cb77e.webp"
+}

@@ -36,7 +36,7 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
   <div class="hero-shade"></div>
 
   <div class="hero-words relative px-4 sm:px-6 lg:px-10">
-    <h1 class:list={["title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]", drawn && "title-loud"]}>{quiz.title}</h1>
+    <h1 class:list={["title max-w-[16ch] text-[clamp(3.1rem,min(15.5vw,10svh),4.4rem)] lg:max-w-[19ch] lg:text-[clamp(4.4rem,min(8vw,14.5svh),8.5rem)]", drawn && "title-loud"]} style={`--letters: ${quiz.title.length}`}>{quiz.title}</h1>
     {quiz.description && (
       <p class="mt-4 max-w-2xl text-lg leading-snug text-[var(--color-text-secondary)] lg:text-xl lg:leading-snug">{quiz.description}</p>
     )}
@@ -130,6 +130,10 @@ const meta = [...(parts.count > 0 ? [`${parts.count} ${parts.name}`, `~${minutes
     }
     .hero[data-scene] h1 {
       max-width: min(19ch, 50vw);
+    }
+    /* The longer the title, the smaller it is: Play stays on the first screen of a laptop. */
+    .hero[data-drawn] h1 {
+      font-size: clamp(3.2rem, min(8vw, 14.5svh) * sqrt(min(1, 40 / var(--letters))), 8.5rem);
     }
   }
 </style>

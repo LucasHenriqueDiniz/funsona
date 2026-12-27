@@ -137,6 +137,7 @@ name them:
 | 2026-12-27 | 32 more quizzes in the lists, and then 23 (below). A cover drawn in the sticker look has its own card in the lists and its own first screen; the covers of the 66 are photos and keep theirs. The 66 pages are the same after each write: 66 of 66 with the same head and text |
 | 2026-12-27 | the home opens with the quizzes of the season and the newest drawn covers, and not with the five most liked. The 66 pages do not change, but four of them lose their link from the home: `qual-personagem-overwatch-e-voce`, `qual-classe-de-rpg-combina-melhor-com-voce-descubra-sua-classe-ideal` and `qual-jogo-de-pc-voce-deve-jogar-a-seguir` (control), and `que-tipo-de-queijo-malcheiroso-voce-e-descubra-agora` (treatment). The six of "Em alta" keep theirs |
 | 2026-12-27 | the cards of drawn covers show their category again, and the 52 new quizzes about nobody else's work say "Oficial", on the card and beside the author. Not the 20 about brands, where the word would look like the brand's, nor the 66. On every card narrower than 192 px the category is a little smaller. "Trivia" and "Conhecimentos" take only quizzes with a right answer: eight personality tests left them. The 66 pages, and the 198 cards on them, say what they said |
+| 2026-12-27 | 34 of the 66 are other quizzes at the same address (below, D10). On a computer, a long title on a drawn cover is smaller: Play was under the first screen of a 1366 x 768 laptop on 40 of 54 pages about brands, and now on none of 106. The other 32 pages do not change |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -222,6 +223,18 @@ After them every row equals its file, the pages answer 200 with no `noindex` and
 script, the sitemap has the 138 quizzes of the database, and Bing was told of the new addresses. To undo a look, write the row back
 from the export.
 
+**34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
+a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
+address: 14 of the treatment group and 20 of the control. They are in `scripts/originals/quizzes/`, with scenes of the owners' official
+channels on GIPHY and YouTube, and with `others_work = 1`, so they carry no ads any more. What it does to the read:
+
+- **Q2 is over.** Of the 19 pairs it uses, 15 lose a page. The four whole ones with no rival (9, 10, 13 and 18) are fewer than the eight
+  that a verdict asks for, so it reads "inconclusive" whatever the numbers. Whether a rewrite for value helps will not be known.
+- **Q1, the site, can still be read**, over the 66 addresses. The 34 had 803 of the 1,316 impressions of the baseline month, so a return
+  would be of the new pages as much as of the old.
+- Ten results are gone, most of them for another character, because no official picture of the first one was found. A count kept under an
+  old key is not shown (`outcomesOf` in `quiz-counts.ts` lists the results that the quiz has now).
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 
@@ -263,8 +276,8 @@ No new component.
 
 ### Out of scope
 
-- **Any change to the control group** until the read. A fix to a control quiz ends the experiment
-  for its pair.
+- ~~**Any change to the control group** until the read. A fix to a control quiz ends the experiment
+  for its pair.~~ Changed by D10 for the 34 quizzes about brands.
 - **Hand work of any kind.** Lucas's decision of 2026-12-02.
 - **Withholding, deleting or archiving quizzes.** The control needs to stay in Search.
 - **Renamed slugs, renamed outcome keys, new URLs in the core.** A move throws away the September baseline; a
@@ -372,6 +385,7 @@ own.
 | D7 | Four of the 33 drafts were written without reading the full live text, and PR #24 asks for a human review. Who does it? | **An AI, 2026-12-12**: "Sim, a IA revisa". Done the same day, recorded in slice 02. The drafts stay marked as unreviewed by a person |
 | D8 | May the write script accept texts no person has reviewed, marked as such? Without it slice 04 cannot run | **Yes, for these 33 only, 2026-12-12**: "pode liberar o script para esses 33". `apply.mjs --unreviewed-experiment`, in PR #24. Any other draft is still refused |
 | D9 | 22 of the 33 drafts are light edits of the live text (slice 02). Run the experiment as it is, or rewrite those further first? | **Rewrite first, 2026-12-12.** The agent's recommendation, taken under Lucas's "vai fazendo automático o que precisa". He was not asked this one directly. Done the same day: 51% → 6% of the live wording on average, 18% at most. Limit and numbers in slice 02 |
+| D10 | Redo now the quizzes of the 66 that are about brands, with the brands' own pictures, and lose Q2? | **Yes, 2026-12-27**, after hearing that they were frozen for the read. 34 quizzes, both groups (above) |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** nothing until the read. Optional: 2 minutes of

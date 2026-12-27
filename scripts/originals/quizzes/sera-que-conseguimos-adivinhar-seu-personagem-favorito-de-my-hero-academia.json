@@ -1,0 +1,704 @@
+{
+  "slug": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-my-hero-academia",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual aluno da 1-A de My Hero Academia você é? Plus Ultra, com sono",
+  "description": "Izuku, Bakugo, Todoroki, Uraraka, Iida, Tsuyu ou Kirishima? Dez perguntas pra descobrir qual herói da turma 1-A mora em você.",
+  "tags": [
+    "Anime",
+    "Séries",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nesse mundo, oito em cada dez pessoas nascem com um poder. O seu, pelo que a gente sabe, é achar a ponta da fita adesiva. Serve.\n\nSão dez perguntas sobre treino, dormitório, gritaria e marmita. Quem responder gritando provavelmente já sabe o resultado.",
+    "what_youll_learn": "Qual dos sete é você num dia de prova, num dia de folga e num dia em que dá tudo errado. No fim tem até o que a turma comenta de você na hora do almoço.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um aluno e 1 pra outro, e fica quem tiver mais. Não tem nota de corte, e ninguém é expulso no primeiro dia."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Primeiro dia de aula",
+      "still": "Ya70pdfKQic.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Falo com quem tá sozinho",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📜",
+          "label": "Explico o regulamento, com gestos",
+          "outcomeWeights": {
+            "iida": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦶",
+          "label": "Pé em cima da mesa",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪟",
+          "label": "Sento e fico olhando pela janela",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📓",
+          "label": "Anoto o poder de todo mundo",
+          "outcomeWeights": {
+            "izuku": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤜",
+          "label": "Fiz três amigos antes de achar a sala",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O seu ídolo apareceu na sua frente",
+      "gif": "82P72Z7zS8WDabs5Eo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "Esqueci como se fala",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "Um dia eu passo ele",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "Perguntei se ele tava comendo direito",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Apertei a mão e nunca mais lavei",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙇",
+          "label": "Fiz uma reverência de noventa graus",
+          "outcomeWeights": {
+            "iida": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😑",
+          "label": "Ele conhece o meu pai. Prefiro não comentar",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Grupo da turma, meia-noite",
+      "gif": "45aI9YiKOI6CdmxPhi",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤚",
+          "label": "“SILÊNCIO. AMANHÃ TEM AULA”",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤬",
+          "label": "“VAI DORMIR TODO MUNDO”",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📝",
+          "label": "Mandei sete parágrafos sem querer",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👌",
+          "label": "Respondi “ok” pra trezentas mensagens",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍚",
+          "label": "“alguém quer rachar um pacote de arroz?”",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😭",
+          "label": "“gosto muito de vocês”, do nada",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Treino surpresa. Qual é o plano?",
+      "gif": "3o7bujtrSVR0UYYGwU",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💣",
+          "label": "Explodir. É esse o plano",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌊",
+          "label": "Tirar todo mundo da água primeiro",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "Eu aguento a pancada, vocês passam",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Tenho onze planos, qual vocês preferem?",
+          "outcomeWeights": {
+            "izuku": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "Congelei a entrada. Podem sair",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎈",
+          "label": "Fazer tudo flutuar e torcer",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Fim de semana no dormitório",
+      "gif": "1gdwIiIekYSEFH33H5",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Faxina, com escala na parede",
+          "outcomeWeights": {
+            "iida": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍛",
+          "label": "Fiz comida. Não é pra vocês. Come logo",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪴",
+          "label": "Reformei o quarto inteiro numa tarde",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Academia, banho, academia",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎬",
+          "label": "Vi filme de herói pausando pra anotar",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📱",
+          "label": "Fiz chamada de vídeo com os meus irmãos",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Falaram uma coisa sem noção no almoço",
+      "still": "Ya70pdfKQic.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😐",
+          "label": "Fiquei olhando. Não entendi",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎈",
+          "label": "Fiz o sujeito flutuar até o teto",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "Expliquei por que aquilo não se fala",
+          "outcomeWeights": {
+            "iida": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😅",
+          "label": "Mudei de assunto pra ninguém ficar mal",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👅",
+          "label": "Dei com a língua na testa dele",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💢",
+          "label": "Virei a mesa",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kirishima": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Seu pai quer que você siga o caminho dele",
+      "still": "wpOhT35YtWg.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "Vou. Do meu jeito",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏡",
+          "label": "Quero é que ele descanse. Eu trabalho",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👔",
+          "label": "É uma honra, já passei o uniforme",
+          "outcomeWeights": {
+            "iida": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😠",
+          "label": "Ninguém me diz o que eu vou fazer",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥲",
+          "label": "Vou fazer outra coisa, e ele vai chorar de orgulho",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧵",
+          "label": "Minha mãe costurou a minha roupa de herói",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Qual é o seu golpe especial?",
+      "gif": "kHs3A4nlWd6BMQQcLv",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Levantar",
+          "outcomeWeights": {
+            "izuku": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "Ficar na frente",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "Chegar antes",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😄",
+          "label": "Fazer rir quem tava com medo",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "izuku": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "Manter a calma",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "Gritar o nome do golpe até virar golpe",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "izuku": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Do que você tem vergonha?",
+      "gif": "iNYPI6WZe16Z6fgXrv",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "De quando eu travei e não ajudei",
+          "outcomeWeights": {
+            "kirishima": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙊",
+          "label": "De ter dito “obrigado” em voz alta",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😡",
+          "label": "Do que eu fiz com raiva",
+          "outcomeWeights": {
+            "iida": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧾",
+          "label": "Da minha lista de compras",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "iida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚌",
+          "label": "De falar sozinho no ônibus",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "De nada, acho. Devia?",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "todoroki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Formatura. O que falam de você no discurso?",
+      "still": "oGbm6QXT_DU.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "“Quebrou três portas e nenhum horário”",
+          "outcomeWeights": {
+            "iida": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☔",
+          "label": "“Todo mundo queria do lado num dia ruim”",
+          "outcomeWeights": {
+            "tsuyu": 2,
+            "kirishima": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😨",
+          "label": "“Assustou a gente no começo e no fim também”",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "todoroki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "“Riu uma vez, em maio”",
+          "outcomeWeights": {
+            "todoroki": 2,
+            "tsuyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏅",
+          "label": "“Provou que dava”",
+          "outcomeWeights": {
+            "izuku": 2,
+            "uraraka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "“Fez a conta fechar e a gente rir”",
+          "outcomeWeights": {
+            "uraraka": 2,
+            "kirishima": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "izuku",
+      "title": "Você é o Izuku Midoriya",
+      "description": "Quebrou o dedo, anotou como quebrou, tentou de novo.\n\nVocê chora fácil e desiste difícil. Tem caderno pra tudo, fala sozinho em voz alta e corre pra ajudar antes de pensar se dá conta. Ouviu muito “não” cedo na vida e transformou em hora extra. As pessoas olham pra você e voltam a tentar.\n\nNo almoço comentam: “chama o Midoriya que ele vai”. Vai mesmo. Aprende a dizer que hoje não dá.",
+      "gif": "3oKIPipgrovqOodyYo"
+    },
+    {
+      "key": "bakugo",
+      "title": "Você é o Bakugo",
+      "description": "O QUE É QUE VOCÊ TÁ OLHANDO?\n\nVocê quer ganhar sem ajuda, sem sorte e sem discussão. Grita por hábito, cozinha muito bem, dorme cedo e tira nota alta, e nega as três últimas. Quando erra, sofre calado e treina até a mão doer. Seu maior elogio é acertar o nome da pessoa.\n\nNo almoço comentam: “ele brigou comigo porque eu tava com febre”. É carinho. Todo mundo já sacou.",
+      "gif": "g5SW7jjVccIMM"
+    },
+    {
+      "key": "todoroki",
+      "title": "Você é o Todoroki",
+      "description": "Metade gelo, metade fogo, e nenhuma metade entendeu a piada.\n\nVocê é calmo por fora e tem uma história de família que renderia umas três temporadas. Fala o que pensa com uma cara tão séria que os outros demoram pra rir. Gosta de macarrão frio, de silêncio e de gente que vai direto ao assunto.\n\nNo almoço comentam: “ele perguntou se eu tava triste e me deu gelo pro suco”. Continua usando os dois lados.",
+      "gif": "5BYHSMN2XyKMxnH0tC"
+    },
+    {
+      "key": "uraraka",
+      "title": "Você é a Uraraka",
+      "description": "Sorriso doce, conta apertada, soco no vilão.\n\nVocê sabe o preço do arroz em três mercados e faz tudo isso pelos seus pais. É leve com os outros, às vezes ao pé da letra, e competitiva de um jeito que assusta quem só viu as bochechas. Quando todo mundo pedia ajuda pro herói, foi você que perguntou se ele tava bem.\n\nNo almoço comentam: “ela dividiu o último bolinho”. Fica com o último hoje.",
+      "gif": "m49CYTvz4hMje"
+    },
+    {
+      "key": "iida",
+      "title": "Você é o Iida",
+      "description": "NÃO CORRAM NO CORREDOR! Disse você, correndo no corredor.\n\nRegra, pra você, é carinho em formato de lista. Gesticula como quem estaciona avião, chega antes, confere a saída de emergência, se preocupa com o sono dos outros. Uma vez perdeu a cabeça por causa de alguém da família, e nunca mais esqueceu o que aprendeu ali.\n\nNo almoço comentam: “ele fez uma tabela dos lugares”. E sentou todo mundo no lugar certo.",
+      "gif": "2Pyhl0fQ1sLbG"
+    },
+    {
+      "key": "tsuyu",
+      "title": "Você é a Tsuyu",
+      "description": "Posso falar uma coisa? Você tá exagerando. Kero.\n\nVocê é a pessoa mais calma do incêndio. Diz a verdade sem maldade, cuida dos irmãos menores (os seus e os dos outros) e rende mais em dia de chuva. Pouca coisa te assusta. No frio você fica meio devagar, e tudo bem.\n\nNo almoço comentam: “com ela eu não preciso fingir”. É o maior elogio da mesa.",
+      "still": "oGbm6QXT_DU.2"
+    },
+    {
+      "key": "kirishima",
+      "title": "Você é o Kirishima",
+      "description": "Cabelo em pé e coração do lado de fora.\n\nVocê elogia amigo no meio da rua, chora em desenho e se põe na frente quando vem pancada. Já se achou sem graça, já ficou parado quando queria ter ajudado, e decidiu que era a última vez. Foi mesmo.\n\nNo almoço comentam: “é o único que aguenta o Bakugo”. Aguenta e ainda acha ótimo.",
+      "gif": "l4FGJY5AptZSZUW08"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Shueisha, a Toho Animation, a Crunchyroll nem com o autor Kohei Horikoshi. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Funimation, no GIPHY",
+        "source": "https://giphy.com/funimation"
+      },
+      {
+        "title": "Final Exam: Tsuyu and Tokoyami vs Ectoplasm | My Hero Academia",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=oGbm6QXT_DU"
+      },
+      {
+        "title": "Bakugo and Todoroki Are Picking Up All the Ladies | My Hero Academia FINAL SEASON",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Ya70pdfKQic"
+      },
+      {
+        "title": "Deku vs Todoroki | My Hero Academia",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=wpOhT35YtWg"
+      }
+    ]
+  },
+  "art": {
+    "cover": "lime 💥 | MY HERO / ACADEMIA / QUAL É VOCÊ? | 🐸 🔥 | FAZ O TESTE",
+    "scene": "30pkGIPft0tGa2F759"
+  },
+  "cover": "cover-s19efc181b17e2a3f.webp"
+}

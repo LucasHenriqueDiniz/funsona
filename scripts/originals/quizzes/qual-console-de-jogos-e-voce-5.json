@@ -1,0 +1,632 @@
+{
+  "slug": "qual-console-de-jogos-e-voce-5",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual videogame combina com você? Assopra a fita e responde",
+  "description": "PlayStation, Xbox, Nintendo Switch, Mega Drive ou Game Boy? Dez perguntas sobre sofá, controle e irmão mais novo pra achar o seu.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Videogame diz muito sobre a pessoa. Tem quem empresta o controle bom, e tem quem fica com ele e jura que o outro “também é ótimo”.\n\nSão dez perguntas e cinco aparelhos, do que gastava quatro pilhas ao que se atualiza sozinho de madrugada. Briga de marca a gente deixa com você.",
+    "what_youll_learn": "Qual dos cinco tem a sua personalidade: o que conta história, o que chama todo mundo, o que vai junto na mochila, o que faz barulho ou o que nunca quebra.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um aparelho e 1 pra outro, e liga o que tiver mais. São cinco respostas por pergunta, uma pra cada um, então não tem marmelada."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Só tem um controle bom. E agora?",
+      "gif": "Qfd69wPa40NasI3FYW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "Fica comigo. Eu guardo ele no saquinho",
+          "outcomeWeights": {
+            "playstation": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎮",
+          "label": "Tenho quatro iguais",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✂️",
+          "label": "Parte no meio. Cada um fica com uma metade",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Quem perder passa",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Eu jogo sozinho, não tem esse problema",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "playstation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O que tem na sua estante?",
+      "still": "dR7X1yCypKU.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📦",
+          "label": "Edição de colecionador, ainda lacrada",
+          "outcomeWeights": {
+            "playstation": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☁️",
+          "label": "Quase nada. Tá tudo na nuvem",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "Uns bonequinhos",
+          "outcomeWeights": {
+            "switch": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📼",
+          "label": "Fita sem etiqueta. Eu sei qual é qual",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔋",
+          "label": "Um pote de pilha",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "switch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Tá carregando. O que você faz?",
+      "still": "cxXvYJyBlc4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "Admiro a tela de carregamento",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔀",
+          "label": "Abro outra coisa enquanto isso",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚽",
+          "label": "Levo comigo pro banheiro",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "Carregando? Que é isso? Liga e joga",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "Espero. Eu sei esperar",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "playstation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Chegou visita",
+      "gif": "GRV40CnSAl7tXvrObr",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎬",
+          "label": "Mostrei a cena mais bonita do jogo. Duas vezes",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👤",
+          "label": "Fiz um perfil pra cada um",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👵",
+          "label": "Em dois minutos a avó tava jogando",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥟",
+          "label": "Desafiei. Valendo o último pastel",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "Fiquei no meu canto, mas levantei a cabeça",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Quebrou",
+      "still": "CaAY-jAjm0w.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💌",
+          "label": "Mandei pro conserto, com um bilhete",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧾",
+          "label": "Tem garantia, tem nota, tem pasta com a nota",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "O controle anda sozinho pra esquerda. A gente convive",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Dei um tapa do lado",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "Isso não quebra",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Fase difícil. Como você passa?",
+      "still": "7K7iGohHpWU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Pela história. Preciso saber o que acontece",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Chamo um amigo pra me carregar",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗝️",
+          "label": "Achei um segredo no caminho e esqueci da fase",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Correndo, de olho fechado",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔂",
+          "label": "Tentativa sessenta, mesma cara",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Briga de irmãos. Qual era a sua?",
+      "gif": "Cux4Uy2hHiOoNxHtxz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "“Não pula a cena!”",
+          "outcomeWeights": {
+            "playstation": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔐",
+          "label": "“Quem mexeu no meu perfil?”",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏎️",
+          "label": "“Você me jogou pra fora da pista!”",
+          "outcomeWeights": {
+            "switch": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔌",
+          "label": "“Toma esse controle aqui.” Tava desligado",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪫",
+          "label": "“Acabou a pilha, foi você”",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "switch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Domingo de chuva, sofá e coberta",
+      "still": "ripbdd_IZXk.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎞️",
+          "label": "Um jogo que parece filme",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍿",
+          "label": "Um filme, no aplicativo do videogame",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏝️",
+          "label": "Cuidar da minha ilha",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥊",
+          "label": "Pancadaria com o volume no máximo",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "Encaixar pecinha até escurecer",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual é a sua foto de perfil?",
+      "still": "ripbdd_IZXk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌘",
+          "label": "Uma arte linda, com sombra dramática",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "Um boneco que eu montei com a minha cara",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐻",
+          "label": "Um bicho fofo de chapéu",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔤",
+          "label": "Três letras",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🟩",
+          "label": "Um desenho em quatro tons de verde",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que falam de você quando você sai da sala?",
+      "gif": "yK3NRVICSRCNacHQ6E",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍷",
+          "label": "“Tem bom gosto, mas gasta”",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "“Divide tudo e não cobra”",
+          "outcomeWeights": {
+            "xbox": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎈",
+          "label": "“Não tem idade”",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "“Fala alto, mas é gente boa”",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "“Dá pra contar sempre”",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "xbox": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "playstation",
+      "title": "Você é o PlayStation",
+      "description": "Chegou com história, trilha sonora e um lenço pra emprestar.\n\nVocê gosta de coisa bem contada. Escolhe o filme, apaga a luz, pede silêncio, chora com discrição. Tem bom gosto e sabe que tem. As pessoas reclamam que você sai caro e voltam todo fim de semana, porque com você a noite rende.\n\nDeixa outra pessoa escolher o jogo hoje. Mesmo que seja o de trator.",
+      "still": "RkC0l4iekYo.2"
+    },
+    {
+      "key": "xbox",
+      "title": "Você é o Xbox",
+      "description": "Fone na orelha, seis amigos na linha, ninguém jogando ainda.\n\nVocê é de turma. Divide tudo o que assina, aprende o nome do amigo do amigo, guarda lugar. É prático, resolve, funciona. Sente quando esquecem de te chamar, e ninguém descobre, porque você responde “de boa” com joinha.\n\nFala que sentiu. Eles vão te ligar na mesma hora.",
+      "gif": "wb6cVYEljL0XUDU2Ot"
+    },
+    {
+      "key": "switch",
+      "title": "Você é o Nintendo Switch",
+      "description": "Sala, cama, ônibus, casa da avó. Tanto faz, já tá jogando.\n\nVocê se adapta. Combina com criança, com gente de 70 anos e com aquele primo difícil. Tem cara de brincadeira e uma disciplina danada por baixo. Quando começa uma briga, você põe uma corrida de kart no meio, e em dez minutos tá todo mundo rindo, menos quem levou o casco azul.\n\nVocê também descarrega. Volta pra base um pouco.",
+      "still": "gUEhQ65FOJ8.2"
+    },
+    {
+      "key": "mega_drive",
+      "title": "Você é o Mega Drive",
+      "description": "Rápido, barulhento e com opinião forte sobre 1993.\n\nVocê é do tempo de resolver no braço. Fala alto, corre na frente, usa umas gírias que voltaram à moda e ninguém te avisou. Detesta tutorial. Emprestou uma fita, ela sumiu, e até hoje a culpa é do vizinho. E segue funcionando, coisa que muito novinho não faz.\n\nAssopra aí e vai. Sempre deu certo.",
+      "still": "dR7X1yCypKU.1"
+    },
+    {
+      "key": "game_boy",
+      "title": "Você é o Game Boy",
+      "description": "Caiu da escada, da bicicleta e da mudança. Ligou.\n\nVocê é pequeno, firme e companheiro. Gosta de coisa simples bem feita, sabe o prazer de encaixar uma peça certinha, e faz muito com quatro pilhas. As telas ficaram enormes, e mesmo assim as pessoas lembram de você com um carinho que nem elas explicam.\n\nProcura uma luz boa e senta. Só mais uma fase.",
+      "still": "Nna-zWXRjcg.1"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Sony, a Microsoft, a Nintendo nem com a SEGA. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Nintendo Switch Hardware Overview",
+        "author": "Nintendo of America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=gUEhQ65FOJ8"
+      },
+      {
+        "title": "PS5 Hardware Reveal Trailer",
+        "author": "PlayStation, no YouTube",
+        "source": "https://www.youtube.com/watch?v=RkC0l4iekYo"
+      },
+      {
+        "title": "GIFs",
+        "author": "XBOX, no GIPHY",
+        "source": "https://giphy.com/xbox"
+      },
+      {
+        "title": "『メガドライブミニ２』全収録タイトル紹介映像",
+        "author": "SEGA, no YouTube",
+        "source": "https://www.youtube.com/watch?v=dR7X1yCypKU"
+      },
+      {
+        "title": "Game Boy – March 2025 – Nintendo Switch Online",
+        "author": "Nintendo of America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Nna-zWXRjcg"
+      },
+      {
+        "title": "GIFs",
+        "author": "playstation, no GIPHY",
+        "source": "https://giphy.com/playstation"
+      },
+      {
+        "title": "Play Like Never Before | PS5",
+        "author": "PlayStation, no YouTube",
+        "source": "https://www.youtube.com/watch?v=cxXvYJyBlc4"
+      },
+      {
+        "title": "PS5 Teardown: An up-close and personal look at the console hardware",
+        "author": "PlayStation, no YouTube",
+        "source": "https://www.youtube.com/watch?v=CaAY-jAjm0w"
+      },
+      {
+        "title": "Game Boy Advance –  Nintendo Classics – October 2026 Game Updates",
+        "author": "Nintendo of America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=7K7iGohHpWU"
+      },
+      {
+        "title": "Nintendo Switch First Time Use",
+        "author": "Nintendo of America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=ripbdd_IZXk"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 🎮 | QUAL VIDEOGAME / É VOCÊ? | 🕹️ 🔋 | FAZ O TESTE",
+    "scene": "gUEhQ65FOJ8.1"
+  },
+  "cover": "cover-s92aa635a59ce9274.webp"
+}

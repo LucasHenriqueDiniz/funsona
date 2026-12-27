@@ -1,0 +1,713 @@
+{
+  "slug": "qual-jogo-de-playstation-4-voce-deve-jogar-a-seguir",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual jogo de PS4 você devia jogar agora? Seis clássicos te esperando",
+  "description": "The Last of Us Part II, God of War, Bloodborne, Spider-Man, Rocket League ou Fortnite? Dez perguntas sobre a sua semana escolhem por você.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Você liga o videogame, olha a biblioteca por quarenta minutos, não escolhe nada e vai dormir. A gente conhece.\n\nSão dez perguntas sobre o seu dia, quase nenhuma sobre jogo. No fim sai um nome só, e a única obrigação é instalar antes de abrir a loja de novo.",
+    "what_youll_learn": "Qual desses seis combina com a sua paciência, com o seu tempo livre e com o tanto que você quer chorar esse mês. Dois deles são de graça, já adianto.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um jogo e 1 pra outro, e leva a indicação o que somar mais. Se você já zerou o que saiu, fica com o segundo do coração."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quanto tempo você tem hoje?",
+      "gif": "Qfd69wPa40NasI3FYW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "A noite inteira, e amanhã eu não trabalho",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏰",
+          "label": "Uma horinha, se ninguém me chamar",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Quinze minutos entre duas coisas",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "Até o pessoal sair do áudio",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😤",
+          "label": "O que precisar até eu ganhar",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📵",
+          "label": "O fim de semana, com o celular em outro quarto",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "tlou2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Viagem de carro. Quem é você lá dentro?",
+      "gif": "9tl9BLJ7oVCiWXyyQD",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎵",
+          "label": "Quem escolhe a música triste",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧔",
+          "label": "Quem dirige calado por seis horas",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌬️",
+          "label": "Quem vai com a cabeça pra fora da janela",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏎️",
+          "label": "Quem acelera no amarelo",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍿",
+          "label": "Quem leva salgadinho pra todos e canta",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌲",
+          "label": "Quem pega o atalho pela estrada sem luz",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "tlou2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O que te faz largar um jogo?",
+      "gif": "UVvq3HMIth3xAILeoQ",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Quando me explica demais",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😐",
+          "label": "Quando eu não ligo pra ninguém da história",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐌",
+          "label": "Quando demora pra começar",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "Quando não tem ninguém pra jogar junto",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😠",
+          "label": "Quando me dá bronca",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪶",
+          "label": "Quando a pancada não tem peso",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "bloodborne": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Fogueira com os amigos",
+      "gif": "NF3zrD41FkGfLOBJhI",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎸",
+          "label": "Levei o violão",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "Contei uma história de deuses, com detalhe demais",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👻",
+          "label": "Contei a de terror, a que é verdade",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💃",
+          "label": "Fiz todo mundo dançar",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏆",
+          "label": "Inventei um campeonato de qualquer coisa",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧊",
+          "label": "Fui buscar gelo e ajudei uma senhora no caminho",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "god_of_war": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Trânsito parado e você tá atrasado",
+      "gif": "498ZwIJicTS6sQRC6G",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏢",
+          "label": "Fui a pé. Por cima, se desse",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📯",
+          "label": "Buzinei no ritmo",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏁",
+          "label": "Achei uma brecha que não existia",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😮‍💨",
+          "label": "Respirei pelo nariz, bem alto",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💭",
+          "label": "Aproveitei pra pensar na vida, e piorou",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚫",
+          "label": "Tentei a mesma rua fechada pela quinta vez",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "rocket_league": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Te deram uma notícia ruim",
+      "gif": "lz6T3bKdcKD60R9rPT",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧔",
+          "label": "Fiquei quieto. A barba ajuda",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔧",
+          "label": "Perguntei o que dava pra consertar agora",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚿",
+          "label": "Chorei no banho, com música",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚽",
+          "label": "Fui bater uma bola",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "Mandei uma figurinha e depois liguei",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌑",
+          "label": "Já esperava",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "god_of_war": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Um lugar pra passar as férias",
+      "gif": "rXfGBdpWCREoa83CvZ",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛶",
+          "label": "Um rio, uma canoa, ninguém falando",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌆",
+          "label": "Cidade grande, vista lá do alto",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛪",
+          "label": "Uma cidade antiga, com igreja e neblina",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏡",
+          "label": "Uma casa no campo, com cerca",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏟️",
+          "label": "Qualquer uma que tenha quadra",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎢",
+          "label": "Um parque que mudou inteiro desde o ano passado",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "rocket_league": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Apareceu um inimigo muito maior que você",
+      "gif": "Zni3OcpFieMSieQMw7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📓",
+          "label": "Estudei o jeito dele e perdi onze vezes",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🃏",
+          "label": "Fiz piada enquanto pensava",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪓",
+          "label": "Machado",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Passei por trás, sem barulho",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💥",
+          "label": "Bati de frente a toda velocidade",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧱",
+          "label": "Construí uma parede e subi nela",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "spider_man": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Você ganhou. Como comemora?",
+      "gif": "2wSblJnaFakthn0BM1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕺",
+          "label": "Com a dancinha que eu ensaiei",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎙️",
+          "label": "Grito no microfone e peço desculpa",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧎",
+          "label": "Sento no chão",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "Balanço a cabeça, uma vez",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "bloodborne": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦸",
+          "label": "Vou ver quem mais precisa de ajuda",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌧️",
+          "label": "Não parece vitória. Preciso pensar",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "bloodborne": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Com quem você vai jogar?",
+      "gif": "UgsW0TunaB5hm25eUf",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👦",
+          "label": "Com uma criança do lado, perguntando tudo",
+          "outcomeWeights": {
+            "god_of_war": 2,
+            "spider_man": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "Com três amigos",
+          "outcomeWeights": {
+            "fortnite": 2,
+            "rocket_league": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👉",
+          "label": "Com um amigo em quem eu vou pôr a culpa",
+          "outcomeWeights": {
+            "rocket_league": 2,
+            "fortnite": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "Sozinho, de fone, no escuro",
+          "outcomeWeights": {
+            "bloodborne": 2,
+            "tlou2": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Com alguém no sofá que só quer ver a história",
+          "outcomeWeights": {
+            "tlou2": 2,
+            "god_of_war": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎮",
+          "label": "Com quem tiver em casa. Passa o controle",
+          "outcomeWeights": {
+            "spider_man": 2,
+            "rocket_league": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tlou2",
+      "title": "Vai de The Last of Us Part II",
+      "description": "Separa o lenço, a água e uma semana sem compromisso emocional.\n\nVocê gosta de história que não subestima ninguém e aguenta ficar com raiva de quem ama. Esse jogo vai te dar um violão, vai te dar uma amizade linda e depois vai te tirar do sério umas cinco vezes. Você vai discutir com ele em voz alta.\n\nQuando acabar, fala com alguém. Teve gente que ficou três dias olhando pra parede.",
+      "gif": "oVzm4vXdmYToRbMOZc"
+    },
+    {
+      "key": "god_of_war",
+      "title": "Vai de God of War",
+      "description": "Um pai, um filho, um machado e muita coisa que ninguém tá dizendo.\n\nVocê quer pancada boa e quer que ela signifique alguma coisa. Aqui tem um homem enorme aprendendo a elogiar uma criança, e isso dá mais trabalho que qualquer monstro. O machado volta pra mão. Você vai jogar ele longe só pra sentir voltar.\n\nLiga pro seu pai depois. Ou pro seu filho. Ou só joga o machado de novo.",
+      "gif": "dXavF0qnux9vNtNHfc"
+    },
+    {
+      "key": "bloodborne",
+      "title": "Vai de Bloodborne",
+      "description": "Você vai perder pro primeiro bicho. E pro segundo. E pra escada.\n\nQuem te conhece sabe: você gosta do que resiste. Seta no chão te irrita. Você quer entender sozinho, às onze da noite, com a mão suada, e quando aquele chefe cair vai ser a melhor noite do seu mês.\n\nRespira e tenta mais uma. É sempre mais uma.",
+      "still": "iTDvYvlyPaE.1"
+    },
+    {
+      "key": "spider_man",
+      "title": "Vai de Marvel's Spider-Man",
+      "description": "Você só ia até a esquina e atravessou Manhattan pendurado.\n\nSua semana já foi pesada e você merece um jogo que te recebe bem. Passar voando entre os prédios é tão gostoso que a missão vira desculpa. Tem piada, tem a tia May cuidando de um abrigo, tem o coração no lugar.\n\nPula do prédio mais alto antes de salvar alguém. Ninguém tá olhando.",
+      "gif": "VzYQDa6cgmd7jog3R8"
+    },
+    {
+      "key": "rocket_league",
+      "title": "Vai de Rocket League",
+      "description": "Futebol, só que de carro, e o carro voa.\n\nVocê tem vinte minutos, um amigo e um espírito competitivo que a família pede pra esconder. A partida dura cinco minutos, dá pra aprender na primeira e leva umas duas mil pra ficar bom. Você vai errar a bola e culpar a física.\n\nÉ de graça. E aquele gol foi de propósito, sim, a gente acredita em você.",
+      "still": "OmMF9EDbmQQ.2"
+    },
+    {
+      "key": "fortnite",
+      "title": "Vai de Fortnite",
+      "description": "Caiu do ônibus com uma pessoa vestida de banana. Boas-vindas.\n\nVocê joga pelo pessoal. O jogo é a desculpa pra passar duas horas no áudio falando de outra coisa, com uma dancinha no meio. Muda tudo toda temporada, então ninguém fica pra trás por muito tempo. Só até aparecer alguém de onze anos.\n\nPerde rindo. É o jeito certo de jogar isso.",
+      "gif": "rJKt7kBXkESXjdI2YU"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Sony nem com os estúdios que fizeram os jogos. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "santa_monica_studio, no GIPHY",
+        "source": "https://giphy.com/santa_monica_studio"
+      },
+      {
+        "title": "GIFs",
+        "author": "Naughty Dog, no GIPHY",
+        "source": "https://giphy.com/naughty_dog"
+      },
+      {
+        "title": "Bloodborne - Official Story Trailer: The Hunt Begins | PS4",
+        "author": "PlayStation, no YouTube",
+        "source": "https://www.youtube.com/watch?v=iTDvYvlyPaE"
+      },
+      {
+        "title": "GIFs",
+        "author": "Insomniac Games, no GIPHY",
+        "source": "https://giphy.com/insomniacgames"
+      },
+      {
+        "title": "Rocket League® Free To Play Cinematic Trailer",
+        "author": "Rocket League, no YouTube",
+        "source": "https://www.youtube.com/watch?v=OmMF9EDbmQQ"
+      },
+      {
+        "title": "GIFs",
+        "author": "fortnite, no GIPHY",
+        "source": "https://giphy.com/fortnite"
+      },
+      {
+        "title": "GIFs",
+        "author": "PlayStation, no GIPHY",
+        "source": "https://giphy.com/playstation"
+      }
+    ]
+  },
+  "art": {
+    "cover": "indigo 🎮 | PS4 / QUAL JOGO / É PRA VOCÊ? | 🕷️ 🪓 | FAZ O TESTE",
+    "scene": "dXavF0qnux9vNtNHfc"
+  },
+  "cover": "cover-s6c9e8d5f4c656325.webp"
+}
