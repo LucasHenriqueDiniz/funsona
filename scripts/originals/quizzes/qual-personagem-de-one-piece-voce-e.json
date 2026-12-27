@@ -1,0 +1,550 @@
+{
+  "slug": "qual-personagem-de-one-piece-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de One Piece você é?",
+  "description": "Viagem de van, geladeira quebrada, briga no grupo. 10 perguntas pra descobrir qual Chapéu de Palha você seria no bando do Luffy. Tem spoiler.",
+  "tags": [
+    "Personalidade",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo grupo de amigos tem alguém que cuida do dinheiro, alguém que se perde indo no banheiro e alguém que só pensa em comida. One Piece é isso com navio. A diferença é que eles já passaram de mil episódios e o seu grupo não consegue marcar um churrasco.\n\nAqui tem 10 perguntas de vida real pra saber quem você seria no bando. Spoiler de final não tem, porque nem eles chegaram lá, mas os resultados contam coisa do meio do caminho, principalmente o da Robin.",
+    "what_youll_learn": "Se você é Luffy, Zoro, Nami, Usopp, Sanji, Chopper, Robin, Franky ou Brook. O Jinbe também é do bando e a gente adora ele, mas ficou de fora porque não achamos uma imagem oficial que desse pra usar. As outras nove são do trailer do jogo One Piece Odyssey.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma pessoa do bando e 1 pra outra. No fim ganha quem juntar mais, e o resultado mostra também quem ficou logo atrás. Se sair o Chopper e isso te der raiva, é porque deu certo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Viagem de van com nove pessoas. Qual é a sua função?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Falar “tô com fome” de dez em dez minutos",
+          "outcomeWeights": {
+            "luffy": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Cuidar da rota, do pedágio e do dinheiro de todo mundo",
+          "outcomeWeights": {
+            "nami": 2,
+            "robin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já dormi antes de sair da garagem",
+          "outcomeWeights": {
+            "zoro": 2,
+            "robin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A música é minha e ninguém mexe",
+          "outcomeWeights": {
+            "brook": 2,
+            "franky": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Levei comida pra nove. Pra dezoito, na verdade",
+          "outcomeWeights": {
+            "sanji": 2,
+            "usopp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "“Vira à direita”, falaram",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Virei à esquerda com toda a certeza do mundo",
+          "outcomeWeights": {
+            "zoro": 2,
+            "luffy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Fui eu que falei. E avisei três vezes",
+          "outcomeWeights": {
+            "nami": 2,
+            "sanji": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já saí correndo antes de falarem pra onde",
+          "outcomeWeights": {
+            "luffy": 2,
+            "zoro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Parei pra ler a placa. Sabia que essa rua é de 1800?",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Virei, mas deixei claro que ia dar ruim",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "A geladeira morreu no sábado de manhã",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Conserto. E ela volta fazendo mais do que antes",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Ninguém joga nada fora! O almoço vai ser enorme",
+          "outcomeWeights": {
+            "sanji": 2,
+            "luffy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Quanto custa e quem quebrou?",
+          "outcomeWeights": {
+            "nami": 2,
+            "zoro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Escrevo uma música triste pra ela",
+          "outcomeWeights": {
+            "brook": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Abro, olho pra dentro e finjo que entendi",
+          "outcomeWeights": {
+            "usopp": 2,
+            "brook": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Te elogiaram na frente de todo mundo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Para, eu nem ligo pra isso”, falo sorrindo até a orelha",
+          "outcomeWeights": {
+            "chopper": 2,
+            "sanji": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Aproveito e conto de novo, agora com um monstro",
+          "outcomeWeights": {
+            "usopp": 2,
+            "brook": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Faço uma pose",
+          "outcomeWeights": {
+            "franky": 2,
+            "luffy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Agradeço e volto pro meu livro",
+          "outcomeWeights": {
+            "robin": 2,
+            "zoro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Lá vem. Quanto tão querendo emprestado?",
+          "outcomeWeights": {
+            "nami": 2,
+            "robin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Qual dessas já saiu da sua boca?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Eu vou morrer se fizer isso.” E fiz",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Come primeiro, depois você me conta”",
+          "outcomeWeights": {
+            "sanji": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Não me perdi, foi a rua que mudou”",
+          "outcomeWeights": {
+            "zoro": 2,
+            "franky": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Vocês sabiam que aqui embaixo tem um cemitério?”",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Pronto, agora você é do grupo”",
+          "outcomeWeights": {
+            "luffy": 2,
+            "franky": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Fim de semana fora. O que não pode faltar na mala?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Remédio, curativo e mais remédio",
+          "outcomeWeights": {
+            "chopper": 2,
+            "nami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Alicate, fita e um refrigerante",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um livro. Dois, vai que eu acabo o primeiro",
+          "outcomeWeights": {
+            "robin": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Comida. É isso, é uma mala de comida",
+          "outcomeWeights": {
+            "luffy": 2,
+            "sanji": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Alguma coisa que faça barulho",
+          "outcomeWeights": {
+            "brook": 2,
+            "luffy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Começou uma discussão no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Durmo. Me chama se ficar sério",
+          "outcomeWeights": {
+            "zoro": 2,
+            "robin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Cobro multa de quem começou",
+          "outcomeWeights": {
+            "nami": 2,
+            "zoro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Solto uma piada na pior hora possível",
+          "outcomeWeights": {
+            "brook": 2,
+            "sanji": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Choro pelos dois lados",
+          "outcomeWeights": {
+            "franky": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Todo mundo sentado, que eu vou servir",
+          "outcomeWeights": {
+            "sanji": 2,
+            "franky": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Do que você tem medo de verdade?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "De ficar sem ninguém",
+          "outcomeWeights": {
+            "luffy": 2,
+            "brook": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De quase tudo. Eu vou mesmo assim",
+          "outcomeWeights": {
+            "usopp": 2,
+            "chopper": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "De inseto, e não quero ouvir risada",
+          "outcomeWeights": {
+            "sanji": 2,
+            "nami": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "De perder as fotos antigas da família",
+          "outcomeWeights": {
+            "robin": 2,
+            "brook": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "De quebrar uma promessa",
+          "outcomeWeights": {
+            "zoro": 2,
+            "luffy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Domingo perfeito",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Montar um negócio que ninguém pediu",
+          "outcomeWeights": {
+            "franky": 2,
+            "usopp": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Exercício até alguém mandar eu parar",
+          "outcomeWeights": {
+            "zoro": 2,
+            "franky": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Qualquer coisa que tenha música ao vivo",
+          "outcomeWeights": {
+            "brook": 2,
+            "luffy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Achar uma promoção absurda e contar pra todo mundo",
+          "outcomeWeights": {
+            "nami": 2,
+            "usopp": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Doce, desenho e um cochilo no sofá dos outros",
+          "outcomeWeights": {
+            "chopper": 2,
+            "zoro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Deu ruim no rolê. O que pedem pra você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Decidir. Nem que seja errado",
+          "outcomeWeights": {
+            "luffy": 2,
+            "nami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Descobrir de quem foi a ideia",
+          "outcomeWeights": {
+            "robin": 2,
+            "nami": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Cuidar de quem se machucou",
+          "outcomeWeights": {
+            "chopper": 2,
+            "sanji": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Inventar a desculpa",
+          "outcomeWeights": {
+            "usopp": 2,
+            "zoro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Dar um jeito no que quebrou",
+          "outcomeWeights": {
+            "franky": 2,
+            "nami": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "luffy",
+      "title": "Monkey D. Luffy",
+      "description": "Você resolve primeiro e entende depois. Se o plano é complicado, você nem escuta até o fim, já tá lá fora esperando os outros.\n\nO Luffy não quer ser Rei dos Piratas pra mandar em ninguém. Pra ele, o rei é quem tem mais liberdade no mar. E ele junta gente do jeito mais simples que existe: gostou, chamou pro barco. Você faz igual, só que com festa de aniversário, e no dia aparece gente que nem você lembra de onde conhece.\n\nO outro lado é que ficar sem companhia te assusta mais do que qualquer briga. Tudo bem falar isso em voz alta de vez em quando. E divide essa carne, que a gente viu.",
+      "image": "outcome-68f6189456cfd4c1.webp"
+    },
+    {
+      "key": "zoro",
+      "title": "Roronoa Zoro",
+      "description": "Te mandaram a localização, o ponto de referência e uma foto da fachada. Você tá em outro bairro.\n\nO Zoro luta com três espadas, uma delas na boca, e se perde em linha reta. Já promessa ele cumpre de um jeito meio assustador: tomou a pior surra da vida, jurou pro Luffy que não perdia mais e não parou de treinar até hoje. Com você é parecido. Horário é sugestão, promessa é promessa.\n\nVocê dorme em qualquer lugar, fala pouco e aparece na hora em que a coisa fica feia. O povo reclama do atraso, mas ninguém pensa em ir sem você. Compartilha a localização em tempo real e segue a vida.",
+      "image": "outcome-22e711dad721cc12.webp"
+    },
+    {
+      "key": "nami",
+      "title": "Nami",
+      "description": "Se o grupo ainda tem dinheiro no dia 20, é por sua causa. E eles sabem, porque você faz questão de lembrar.\n\nA Nami é a navegadora: sente o tempo mudar antes de todo mundo e quer desenhar o mapa do mundo inteiro. Também cobra dívida com juros de gente que podia derrubar um prédio. Você tem esse mesmo talento de olhar pra uma bagunça e saber exatamente quanto ela vai custar.\n\nMuita gente acha que é apego a dinheiro. Quem conhece a história dela sabe que começou como jeito de salvar os outros, e com você pode ter sido parecido. Mas aqueles cinco reais de março já dá pra perdoar.",
+      "image": "outcome-701efcf91fcdef4c.webp"
+    },
+    {
+      "key": "usopp",
+      "title": "Usopp",
+      "description": "Sua história começou com um cachorro bravo e agora já são três cachorros e um deles voava. Ninguém corrige, porque a sua versão é melhor.\n\nO Usopp tem medo de tudo e avisa. Fala que tem uma doença que não deixa ele entrar naquela ilha, treme inteiro e entra. Depois conta tudo como se nem tivesse tremido. E repara: muita mentira dele acabou virando verdade lá na frente.\n\nVocê faz igual com prova, com entrevista e com barata. Avisa que vai dar errado, vai, e volta contando como foi. Da próxima vez pula a parte do “eu não consigo”. A gente já viu esse episódio e você consegue.",
+      "image": "outcome-ac7a0a90a0429a09.webp"
+    },
+    {
+      "key": "sanji",
+      "title": "Sanji",
+      "description": "Ninguém sai da sua casa com fome. É quase uma ameaça.\n\nO Sanji passou fome de verdade quando era criança, preso numa pedra no meio do mar, e por isso não nega comida pra ninguém, nem pra inimigo, e não aceita que joguem nada fora. Luta com os pés, porque a mão é pra cozinhar. É o tipo de regra que parece mania até você saber de onde veio, e você tem umas três assim.\n\nSeu carinho vem em pote de plástico com tampa. Quando a pessoa diz que tá bem, você olha pro prato dela pra conferir. Só falta deixar alguém cozinhar pra você sem ficar dando palpite do lado do fogão.",
+      "image": "outcome-5a24209cb278e57e.webp"
+    },
+    {
+      "key": "chopper",
+      "title": "Tony Tony Chopper",
+      "description": "Te chamam de fofura e você fica com raiva, sorrindo. Não tá enganando ninguém.\n\nO Chopper é uma rena que comeu uma Akuma no Mi e virou o médico do bando. Ele cuida de todo mundo chorando, brigando e procurando um médico, até lembrar que o médico é ele. Tem gente no bando valendo mais de um bilhão. A primeira recompensa dele foi de cinquenta berries, porque a Marinha achou que era o bicho de estimação.\n\nCom você acontece direto: te subestimam porque você é gentil. Aí alguém passa mal e quem sabe o que fazer é você. E você ainda aceita pagamento em algodão-doce.",
+      "image": "outcome-6d44efbb03099468.webp"
+    },
+    {
+      "key": "robin",
+      "title": "Nico Robin",
+      "description": "Você ouviu a conversa inteira, entendeu quem tava mentindo e só falou uma frase, no fim. Foi a pior frase possível e todo mundo riu de nervoso.\n\nA Robin é arqueóloga e uma das poucas pessoas no mundo que consegue ler os Poneglyphs, as pedras que contam a história que o governo apagou. Passou vinte anos fugindo sem poder confiar em ninguém, até o dia em que o bando declarou guerra ao mundo por causa dela e ela gritou que queria viver. Se você não chorou nessa parte, a gente se preocupa.\n\nEm festa você fica no canto com um livro. Alguém senta do lado por educação, você conta de que morreu o antigo dono da casa, e a pessoa fica até o fim querendo saber o resto.",
+      "image": "outcome-67aee1d931a4ebaa.webp"
+    },
+    {
+      "key": "franky",
+      "title": "Franky",
+      "description": "Você ouviu “não mexe nisso, tá funcionando” e mexeu. Agora tá funcionando mais alto e tem uma luz.\n\nO Franky é um ciborgue que se consertou sozinho e funciona com refrigerante. O Sunny, o navio do bando, é projeto dele, e tem aquário, tem balanço e dispara um canhão pela boca do leão. Qualquer pessoa normal faria só o navio. Você também não sabe fazer só o que pediram.\n\nE com todo esse tamanho ele chora por qualquer coisa. Casamento, comercial, cachorro reencontrando o dono: a gente sabe que é você ali no fundo com a mão no rosto. Não precisa falar que foi cisco.",
+      "image": "outcome-ff821bd9041e612d.webp"
+    },
+    {
+      "key": "brook",
+      "title": "Brook",
+      "description": "Sua piada foi horrível e na hora errada. Ficou um silêncio, aí uma pessoa riu, aí riu todo mundo. É assim que você trabalha.\n\nO Brook é um esqueleto de black power que toca violino e faz trocadilho com o próprio osso. Só que ele também passou cinquenta anos à deriva, sem mais ninguém no navio, e só aguentou por causa de uma promessa que fez pra uma baleia. É a pessoa mais engraçada do bando e a que mais entende de solidão.\n\nQuando alguém tá mal é pra você que ligam, de madrugada mesmo. Você não dá conselho nenhum, fica ali no “aham” até a pessoa cansar, e aí solta uma piada péssima. Dá certo, ninguém sabe por quê.",
+      "image": "outcome-8bff4d5b5a958c45.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com o Eiichiro Oda, a Shueisha nem a Bandai Namco. As imagens são quadros do trailer oficial do jogo, recortados pra caber aqui.",
+    "works": [
+      {
+        "title": "One Piece Odyssey, System Trailer",
+        "author": "Bandai Namco Entertainment America",
+        "source": "https://www.youtube.com/watch?v=N4J8RR_XRFM",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "cover": "cover-2f92ee248cdb591c.webp"
+}

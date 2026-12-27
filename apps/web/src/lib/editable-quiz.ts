@@ -1,4 +1,4 @@
-import { hasPointOptions, type CreateQuiz, type QuizTheme, type QuizType, type Reveal, type StoredQuizContent } from "@funsona/shared";
+import { hasPointOptions, type CreateQuiz, type Credits, type QuizTheme, type QuizType, type Reveal, type StoredQuizContent } from "@funsona/shared";
 
 /** A quiz as the API sends it to the page that edits it. */
 export type SavedQuiz = {
@@ -11,7 +11,7 @@ export type SavedQuiz = {
   intro_content: { context?: string; what_youll_learn?: string; how_scoring_works?: string } | null;
   tags: string[];
   content: StoredQuizContent;
-  settings?: { theme?: QuizTheme | null; private_result?: boolean } | null;
+  settings?: { theme?: QuizTheme | null; private_result?: boolean; credits?: Credits } | null;
   others_work?: boolean | null;
 };
 

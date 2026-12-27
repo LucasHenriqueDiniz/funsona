@@ -1,0 +1,601 @@
+{
+  "slug": "qual-membro-do-bts-combina-com-voce",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual membro do BTS é mais parecido com você?",
+  "description": "Não vale responder com o nome do seu bias. São 10 perguntas sobre despertador, karaokê e mochila pra ver com quem do BTS você parece mesmo.",
+  "tags": [
+    "Personalidade",
+    "Música"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Quem é ARMY tem um bias e jura que tem o jeito dele. Na prática a gente ama um e é a cara de outro, e descobrir isso dói um pouquinho.\n\nEntão aqui não tem pergunta de música preferida nem de qual era teve o melhor cabelo. É o que você faz quando o despertador toca, quando alguém te elogia e quando uma coisa quebra na sua mão (oi, Namjoon).",
+    "what_youll_learn": "Se você tá mais pra RM, Jin, Suga, J-Hope, Jimin, V ou Jungkook no dia a dia. Cada resultado pega uma coisa que o membro já fez ou contou em público e mostra onde você faz igual. É só sobre jeito de ser, sem papo de casal.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um membro e 1 pra outro. No fim aparece com quem você mais pontuou e quem veio logo atrás. Se o seu bias nem apareceu na lista, a culpa é das respostas. Dá pra refazer, a gente não conta pra ninguém."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O despertador tocou",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Já tava de pé, com música",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Mais cinco minutos. Foram cinquenta",
+          "outcomeWeights": {
+            "suga": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Primeiro o café da manhã, depois a vida",
+          "outcomeWeights": {
+            "jin": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Li duas páginas antes de levantar",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fiquei olhando a luz na parede. Bonita",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Trabalho em grupo, cada um com a sua parte",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Eu apresento e respondo a pergunta difícil",
+          "outcomeWeights": {
+            "rm": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço a minha, faço a dos outros e falo que foi fácil",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Revisei. Agora tá bom. Espera, não tá",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Solto uma piada quando o clima pesa",
+          "outcomeWeights": {
+            "jin": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Faço de madrugada, sem ninguém ver, e entrego pronto",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quebrou na sua mão",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "De novo? Eu só encostei!",
+          "outcomeWeights": {
+            "rm": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Conserto, e fica melhor do que era",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Guardo o pedaço. Dá uma foto boa",
+          "outcomeWeights": {
+            "v": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Peço desculpa pro dono, pro irmão do dono e pro objeto",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Rio tanto que ninguém lembra mais do estrago",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Karaokê. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Danço. Com o passo certo",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Escolho uma lenta e canto de olho fechado",
+          "outcomeWeights": {
+            "jimin": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Canto bem até a que eu nunca tinha ouvido",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Rap, sem errar uma sílaba",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Torço alto e peço a comida",
+          "outcomeWeights": {
+            "jin": 2,
+            "jhope": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Viagem com os amigos. Do que você cuida?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Do roteiro, e vai ter museu",
+          "outcomeWeights": {
+            "rm": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De achar o lugar onde se come bem",
+          "outcomeWeights": {
+            "jin": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "De ninguém ficar pra trás",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "De fotografar o que ninguém reparou",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "De dormir no ônibus",
+          "outcomeWeights": {
+            "suga": 2,
+            "jin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual elogio te deixa sem saber onde enfiar a cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Tem alguma coisa que você não saiba fazer?”",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Que fofura, gente”",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Você explica tão bem”",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“É só você chegar que melhora”",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Você não existe”",
+          "outcomeWeights": {
+            "v": 2,
+            "jhope": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Dia ruim. Como você se vira?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Escrevo tudo no bloco de notas e não mando pra ninguém",
+          "outcomeWeights": {
+            "suga": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço piada antes que alguém pergunte",
+          "outcomeWeights": {
+            "jin": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pergunto pros outros se eles tão bem",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Ando sem rumo com o fone no ouvido",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Treino até esquecer o motivo",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jimin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que tem na sua mochila?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um livro pela metade",
+          "outcomeWeights": {
+            "rm": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma câmera",
+          "outcomeWeights": {
+            "v": 2,
+            "jungkook": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Leite de banana e carregador",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tênis extra e muda de roupa",
+          "outcomeWeights": {
+            "jhope": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "O fone. Precisa de mais alguma coisa?",
+          "outcomeWeights": {
+            "suga": 2,
+            "v": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Te deram um microfone e trinta segundos",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Mando beijo. Vários",
+          "outcomeWeights": {
+            "jin": 2,
+            "v": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Falo uma coisa que vira legenda dos outros",
+          "outcomeWeights": {
+            "rm": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Digo boa noite e devolvo. Sobraram vinte e cinco segundos",
+          "outcomeWeights": {
+            "suga": 2,
+            "rm": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Agradeço uma lista de gente e já tô chorando",
+          "outcomeWeights": {
+            "jimin": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Grito o nome da cidade e puxo a palma",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jungkook": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Escolhe um domingo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pescar e não pegar nada",
+          "outcomeWeights": {
+            "jin": 2,
+            "suga": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Exposição e bicicleta",
+          "outcomeWeights": {
+            "rm": 2,
+            "jimin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Jazz baixinho e um álbum de fotos antigo",
+          "outcomeWeights": {
+            "v": 2,
+            "rm": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Aprender um negócio novo num vídeo e já sair fazendo",
+          "outcomeWeights": {
+            "jungkook": 2,
+            "jhope": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Adiantar a semana, porque descansar demais dá culpa",
+          "outcomeWeights": {
+            "jhope": 2,
+            "jimin": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rm",
+      "title": "RM",
+      "description": "Você tem três livros começados, uma opinião boa sobre cada um e um copo quebrado na lixeira.\n\nO Namjoon é o líder do grupo e conta que aprendeu inglês vendo Friends. Em 2018 fez um discurso na ONU pedindo que cada pessoa falasse de si. Também é famoso entre os fãs por quebrar as coisas só de encostar e por ir a museu no dia de folga. É muita coisa pra uma pessoa só, e você conhece a sensação.\n\nQuando o grupo não sabe o que dizer, todo mundo olha pra você. E você acha as palavras. Agora segura esse prato com as duas mãos.",
+      "image": "outcome-a2ba0cc972f26327.webp"
+    },
+    {
+      "key": "jin",
+      "title": "Jin",
+      "description": "A sua piada é de tiozão e você sabe. Conta assim mesmo, ri antes do fim e no terceiro dia o grupo inteiro tá repetindo.\n\nO Jin é o mais velho do BTS, distribui beijo pro público e se apresenta sem nenhuma modéstia como Worldwide Handsome. Lançou uma música sobre atum que virou dancinha. E foi o primeiro do grupo a ir pro serviço militar, no fim de 2022, e o primeiro a voltar.\n\nVocê também é de ir na frente. Entra na água gelada, sai tremendo e fala pro resto que tá uma delícia. Depois pergunta o que tem pra comer.",
+      "image": "outcome-1daae31183d865f0.webp"
+    },
+    {
+      "key": "suga",
+      "title": "Suga",
+      "description": "Você parece que tá com sono. Aí abre a boca, fala sete palavras e resolve o assunto.\n\nO Yoongi é de Daegu e começou a fazer música ainda na escola. Hoje escreve e produz, inclusive pra outros artistas, e tem um lado inteiro chamado Agust D, onde ele bota pra fora o que não cabe no resto. Durante anos falou que o nome Suga vinha do basquete. Em 2026 contou que não: vinha de um boxeador, o Sugar Ray Leonard, e ele dizia basquete porque dava preguiça de explicar.\n\nSeu carinho não vem em discurso. Vem num arquivo pronto às quatro da manhã, num “comeu?”, num conselho de uma linha. Quem gosta de você aprendeu a ler isso. Dorme um pouco mais essa semana. Você já queria mesmo.",
+      "image": "outcome-6520d5dcf94de695.webp"
+    },
+    {
+      "key": "jhope",
+      "title": "J-Hope",
+      "description": "Você chega e alguém aumenta o som. Não tem explicação.\n\nO Hoseok é de Gwangju e já fazia dança de rua antes de entrar no grupo. O nome dele tem “esperança” e ele leva a sério. Só que no ensaio é ele que corrige a posição dos outros, e o sorriso vem depois. Em 2022 fechou um dos palcos principais do Lollapalooza, em Chicago, como artista solo.\n\nCom você também é assim. O povo vê a animação e não vê a planilha. Tem planilha até do churrasco, com quem leva o gelo e quem falou que levava e não levou.",
+      "image": "outcome-5465b73b0c50c628.webp"
+    },
+    {
+      "key": "jimin",
+      "title": "Jimin",
+      "description": "Você pergunta se tá todo mundo bem, e só depois lembra que quem não tava era você.\n\nO Jimin é de Busan e estudou dança contemporânea antes de virar cantor. É conhecido por ensaiar de novo o que já tava bom. Em 2023, com “Like Crazy”, virou o primeiro sul-coreano a chegar sozinho no topo da lista mais importante da Billboard. E mais de um no grupo já contou que corre pra ele num dia ruim.\n\nÉ a sua cara. Com os outros você é um doce, e com você é aquele professor que tira ponto por causa da margem. Se alguém falasse assim com um amigo seu, você já tinha ido lá tirar satisfação.",
+      "image": "outcome-34aee04868fbcfd4.webp"
+    },
+    {
+      "key": "v",
+      "title": "V",
+      "description": "Você parou no meio da rua porque a sombra de uma árvore tava bonita. O grupo já tá dois quarteirões na frente.\n\nFoi o Taehyung que inventou o “borahae”, o famoso “eu te roxo”, num encontro com fãs em 2016, e hoje tem ponte, prédio e estádio que ficam roxos por causa disso. Ele fotografa, ama jazz e lançou um disco solo bem calmo, o Layover.\n\nVocê faz igual: enquanto o povo corre atrás do que tá na moda, você tá montando um mundinho com trilha sonora própria. Às vezes a sua frase sai tão diferente que demoram pra entender. Explica de novo, sem pressa. Quase sempre valia a pena.",
+      "image": "outcome-4e0542f29b15efe6.webp"
+    },
+    {
+      "key": "jungkook",
+      "title": "Jungkook",
+      "description": "Você falou “nunca fiz isso na vida” e fez melhor do que quem dá aula. Seus amigos já pararam de achar graça.\n\nO Jungkook é o caçula, entrou adolescente, e o RM deu pra ele o apelido de golden maknae, o caçula de ouro, porque fazia bem o rap, o canto e a dança. Aí ele foi lá e começou a desenhar, a lutar boxe e a filmar também. Em 2022 cantou na abertura da Copa do Mundo, no Catar. Quando era trainee tinha tanta vergonha que mal conseguia cantar na frente dos outros.\n\nGuarda essa última parte. As pessoas veem você acertando e acham que saiu de graça, e você nem corrige. Conta quantas vezes deu errado antes. E tenta, só por esporte, fazer uma coisa mal feita e se divertir mesmo assim.",
+      "image": "outcome-95afe05ff1c54392.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com o BTS nem com a BigHit Music. As fotos foram publicadas pelo Dispatch em 2019 com licença livre, conferida pela Wikimedia Commons, e aparecem recortadas pra caber aqui.",
+    "works": [
+      {
+        "title": "RM, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:RM_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_03.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jin, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Jin_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_05.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Suga, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Suga_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_04.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "J-Hope, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:J-Hope_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_04.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jimin, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Park_Ji-min_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_03.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "V, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:V_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_01.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "Jungkook, no making of de “Boy With Luv”, março de 2019",
+        "author": "Min Kyung-bin, do Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:Jungkook_for_Dispatch_%22Boy_With_Luv%22_MV_behind_the_scene_shooting,_15_March_2019_07_(cropped).jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      {
+        "title": "O grupo, no especial de White Day, fevereiro de 2019",
+        "author": "Dispatch",
+        "source": "https://commons.wikimedia.org/wiki/File:BTS_for_Dispatch_White_Day_Special,_27_February_2019_02.jpg",
+        "licence": {
+          "name": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    ]
+  },
+  "cover": "cover-8b526db4a1f3cf87.webp"
+}

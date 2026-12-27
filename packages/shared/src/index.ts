@@ -1,6 +1,7 @@
 export * from "./quiz-types.js";
 export * from "./schemas.js";
 export * from "./listing.js";
+export * from "./credits.js";
 export * from "./suggest-type.js";
 export * from "./friends.js";
 export * from "./search.js";

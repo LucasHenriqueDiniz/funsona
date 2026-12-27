@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Field, TextField } from "@/components/ui/Form";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { SCENES } from "@/lib/scenes";
-import type { BetterType } from "@funsona/shared";
+import { LISTS_OTHERS_WORK, type BetterType } from "@funsona/shared";
 import { TYPE_ASKS } from "@/lib/quiz-look";
 import type { QuizPayload } from "../play/quiz-content";
 import Poster from "../Poster";
@@ -91,8 +91,8 @@ export default function BasicTab({ draft, change, onUploading, uploading, conten
           </div>
           <p id="others-work-hint" className="field-hint">Um jogo, um filme, uma série, uma banda, um time ou uma empresa, por exemplo.</p>
           <div role="status">
-            {othersWork && <p className="note mt-3">A página deste quiz nunca terá anúncio e, por enquanto, fica fora do Google e do Explorar.</p>}
-            {published && othersWork === null && <p className="note mt-3">Enquanto você não responder, a página fica sem anúncio e fora do Google e do Explorar.</p>}
+            {othersWork && <p className="note mt-3">A página deste quiz nunca terá anúncio{LISTS_OTHERS_WORK ? "." : " e, por enquanto, fica fora do Google e do Explorar."}</p>}
+            {published && othersWork === null && <p className="note mt-3">Enquanto você não responder, a página fica sem anúncio{LISTS_OTHERS_WORK ? "." : " e fora do Google e do Explorar."}</p>}
           </div>
         </fieldset>
 

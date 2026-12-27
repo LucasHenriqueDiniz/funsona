@@ -51,7 +51,7 @@ adding addresses before the read. They live in `scripts/originals/`, outside the
 | the text, one file per quiz, in git | `scripts/originals/quizzes/<slug>.json` |
 | the rules a quiz passes before it is written | `problemsOf` in `scripts/originals/quiz.mjs` |
 | write | `node scripts/originals/publish.mjs check`, then `insert` or `update --target local\|remote <slug>…` |
-| covers, with the source and licence of each | `scripts/originals/covers.json`, and `node scripts/originals/covers.mjs <folder> --upload` |
+| pictures: cover, results, questions and items | `node scripts/originals/pictures.mjs <folder> --upload`, with the source and licence of each cover in `scripts/originals/covers.json` |
 
 - **A quiz goes in closed** (`ads_eligible = 0`): the link plays, and the page is `noindex`, without ads, out of the lists and
   the sitemap. Playing it is the owner's review. `publish.mjs open … <slug>` is for the ones the owner approves, by name.
@@ -66,8 +66,16 @@ adding addresses before the read. They live in `scripts/originals/`, outside the
   dictates. The machine-level skill `cara-de-ia` runs the blind test.
 - The sensitive-content screen, the fact check and the hostile reader below hold here too. The word counts of `gate` do not: a
   joke is as long as the joke.
-- A cover is a CC0 or public-domain photo, with no generated image. The subject goes in the middle and in the top third, since
-  the title covers the rest on a phone.
+- A cover is a CC0 or public-domain photo, with no generated image, or a brand's own picture as below. The subject goes in the
+  middle and in the top third, since the title covers the rest on a phone.
+- **A quiz about a brand uses the brand's own pictures** (the owner's decision of 2026-12-27), and only where the owner of the
+  brand published a rule that allows it, or the picture has a licence that does. Which brands do, with their conditions:
+  [research](../../../docs/research/2026-12-27-brand-images/research.md). Such a quiz has `"others_work": true`, so it never has
+  ads, and a `credits` with the notice and one line per picture: title, author, source and licence. `problemsOf` refuses it
+  without them. Read what a rule forbids too: Supercell lets nobody change its pictures or make a game with its characters, so
+  that one is a list and not "which brawler are you". A photo of a real person is only cropped.
+- **Search the calendar before picking a theme.** The Harry Potter series started two days before its quizzes were written, and
+  the critic found that, not the search for themes.
 
 ## Where things are
 
@@ -174,7 +182,7 @@ only a new or renamed outcome needs one.
   1. **Find a licensed image**, for a cover. Only licences that need no on-page credit (CC0, public
      domain, or the Pexels and Unsplash licences), since the page has no credit field; `images.mjs
      fetch` accepts `pd` and `cc0` so far. Always download and rehost it on R2. Never hotlink, and
-     never use franchise character art, whatever its source. Check each source's API terms before
+     never use franchise character art in a quiz of the core, whatever its source. Check each source's API terms before
      using it: some require hotlinking or attribution, which rules them out here.
   2. **Generate what search cannot find**, with fal (`nano-banana-2`, then `gpt-image-2`). Outcome images are always generated: at their
      price, checking licences one by one is not worth it.

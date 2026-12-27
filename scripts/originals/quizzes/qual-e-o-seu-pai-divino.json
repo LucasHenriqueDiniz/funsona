@@ -1,0 +1,656 @@
+{
+  "slug": "qual-e-o-seu-pai-divino",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Quem é o seu pai divino? Teste de Percy Jackson",
+  "description": "Descubra de qual deus você seria filho ou filha e qual chalé do Acampamento Meio-Sangue é o seu. Funciona pra mãe divina também. Tem spoiler dos livros.",
+  "tags": [
+    "Personalidade",
+    "Livros",
+    "Séries",
+    "Mitologia"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Um monte de semideus passa pela mesma vergonha: chega no Acampamento Meio-Sangue sem saber de quem é filho e dorme no chão do chalé 11 até alguém no Olimpo lembrar de assumir. A gente adiantou a papelada.\n\nSão 11 perguntas e nenhuma é “qual é o seu elemento”. Tem festa de família, tem mochila, tem o que você faz quando aparece um monstro na rua, e tem captura da bandeira, claro. Os resultados têm spoiler dos livros.",
+    "what_youll_learn": "Quem é o seu pai ou a sua mãe no Olimpo e qual é o número do seu chalé. São 11 possibilidades. A Hera ficou de fora porque o chalé dela é só homenagem, e a Ártemis porque jurou não ter filho. Quem só ganhou chalé depois da guerra, tipo a Íris e a Hécate, vai reclamar, e com razão. As imagens são pinturas antigas dos deuses, então já vai se acostumando com a cara da família.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um deus e 1 pra outro, e quem somar mais assume você. Como são 11, é normal dois ficarem quase empatados. Nesse caso olha o segundo colocado também, que família é complicada mesmo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Primeiro dia no acampamento. Pra onde você vai?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pro lago, antes de falar com qualquer pessoa",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Atrás do mapa e do regulamento",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pra fogueira. Ouvi um violão",
+          "outcomeWeights": {
+            "apolo": 2,
+            "afrodite": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Pra arena, ver quem é que manda aqui",
+          "outcomeWeights": {
+            "ares": 2,
+            "hefesto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Pra plantação de morango",
+          "outcomeWeights": {
+            "demeter": 2,
+            "dioniso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Festa de família. Cadê você?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Num canto, com o cachorro",
+          "outcomeWeights": {
+            "hades": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "No karaokê, e não solto o microfone",
+          "outcomeWeights": {
+            "apolo": 2,
+            "afrodite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Discutindo regra de truco",
+          "outcomeWeights": {
+            "ares": 2,
+            "hefesto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já peguei três docinhos e ninguém viu",
+          "outcomeWeights": {
+            "hermes": 2,
+            "zeus": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Fui eu que inventei a festa",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "poseidon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Vai começar a captura da bandeira. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O plano. Tem plano B e plano C",
+          "outcomeWeights": {
+            "atena": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Linha de frente, gritando",
+          "outcomeWeights": {
+            "ares": 2,
+            "dioniso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pego a bandeira enquanto o resto briga",
+          "outcomeWeights": {
+            "hermes": 2,
+            "hefesto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Converso com o outro time até me contarem onde tá",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Comando. Ninguém votou, mas todo mundo entendeu",
+          "outcomeWeights": {
+            "zeus": 2,
+            "poseidon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Qual é o seu talento inútil?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Acertar bolinha de papel no lixo de qualquer distância",
+          "outcomeWeights": {
+            "apolo": 2,
+            "zeus": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Imitar a voz dos outros",
+          "outcomeWeights": {
+            "hermes": 2,
+            "dioniso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Saber quem gosta de quem só de olhar",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Consertar tudo com fita isolante",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Prender a respiração mais que todo mundo",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "hades": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Te ofenderam no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Respondo em áudio. De quatro minutos",
+          "outcomeWeights": {
+            "ares": 2,
+            "zeus": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Posto uma foto ótima e sigo a vida",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Vou mexer em alguma coisa até passar",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Mando a pessoa comer alguma coisa. Deve ser fome",
+          "outcomeWeights": {
+            "demeter": 2,
+            "poseidon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Não respondo. Mas lembro",
+          "outcomeWeights": {
+            "hades": 2,
+            "hermes": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que tem na sua mochila agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Coisa que não é minha",
+          "outcomeWeights": {
+            "hermes": 2,
+            "ares": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Chave de fenda, parafuso e um treco que eu ainda não sei o que é",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Lanche pra todo mundo e uma mudinha de planta",
+          "outcomeWeights": {
+            "demeter": 2,
+            "hefesto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um copo de festa e nenhum caderno",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Livro, caderno e outro livro",
+          "outcomeWeights": {
+            "atena": 2,
+            "zeus": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como é o seu “bom dia”?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sai depois de quarenta minutos de espelho",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Já abri a janela e reguei tudo",
+          "outcomeWeights": {
+            "demeter": 2,
+            "afrodite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Bom dia pra quem?",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "ares": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Vem com o cronograma do dia de todo mundo",
+          "outcomeWeights": {
+            "zeus": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Cantado. Às seis. Desculpa",
+          "outcomeWeights": {
+            "apolo": 2,
+            "hermes": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você perdeu a paciência. O que acontece?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Passo três dias consertando coisa e não falo com ninguém",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dou risada, e é aí que o povo se preocupa",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A sala inteira fica quieta",
+          "outcomeWeights": {
+            "zeus": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Passa rápido, mas enquanto não passa sai de perto",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "ares": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Que paciência?",
+          "outcomeWeights": {
+            "ares": 2,
+            "poseidon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Ganhou uma viagem. Pra onde?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sítio, rede e uma horta",
+          "outcomeWeights": {
+            "demeter": 2,
+            "dioniso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Qualquer lugar, desde que seja na cobertura",
+          "outcomeWeights": {
+            "zeus": 2,
+            "afrodite": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Praia. Nem perguntei o que mais tinha",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Caverna, ruína, cemitério antigo, essas coisas",
+          "outcomeWeights": {
+            "hades": 2,
+            "hefesto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Pra estrada. O destino eu vejo depois",
+          "outcomeWeights": {
+            "hermes": 2,
+            "ares": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Apareceu um monstro na sua rua",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Chamo pra entrar, vai que é gente boa",
+          "outcomeWeights": {
+            "dioniso": 2,
+            "afrodite": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Mangueira na cara dele",
+          "outcomeWeights": {
+            "poseidon": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ele olha pra mim, eu olho pra ele, ele vai embora",
+          "outcomeWeights": {
+            "hades": 2,
+            "zeus": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já li sobre esse. Tem um ponto fraco",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Elogio o cabelo dele. Ele não tava esperando",
+          "outcomeWeights": {
+            "afrodite": 2,
+            "apolo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "Qual elogio te derruba?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Só você pra resolver isso”",
+          "outcomeWeights": {
+            "zeus": 2,
+            "ares": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Você foi a única pessoa que me entendeu”",
+          "outcomeWeights": {
+            "hades": 2,
+            "dioniso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Você tinha razão”",
+          "outcomeWeights": {
+            "atena": 2,
+            "poseidon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Canta de novo!”",
+          "outcomeWeights": {
+            "apolo": 2,
+            "demeter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Foi você que fez? Do zero?”",
+          "outcomeWeights": {
+            "hefesto": 2,
+            "apolo": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "zeus",
+      "title": "Zeus, chalé 1",
+      "description": "Você entra e a conversa muda de assunto. Não foi de propósito, mas também não foi sem querer.\n\nO chalé 1 é o maior do acampamento, sério que nem agência de banco, e quase sempre tá vazio. É que Zeus, Poseidon e Hades juraram não ter mais filho com mortal, e o seu pai foi o primeiro a quebrar a promessa. A Thalia é sua irmã, só que ela foi embora com as Caçadoras, então o banheiro é todo seu.\n\nVocê toma a frente quando ninguém decide, o que é ótimo, e também quando já tinham decidido, o que nem tanto. Respira antes de mandar o áudio com voz de reunião. E evita ficar debaixo de árvore em dia de chuva, só por garantia.",
+      "image": "outcome-8da23a6be14d1352.webp"
+    },
+    {
+      "key": "poseidon",
+      "title": "Poseidon, chalé 3",
+      "description": "Seu humor muda igual maré, e você ainda avisa que tá tudo tranquilo com o mar batendo na janela.\n\nVocê é da família do Percy, que é o sonho de metade das pessoas que fazem esse teste, então aproveita. O chalé 3 é baixo, comprido, feito de pedra do fundo do mar e tem cheiro de maresia. Vem com o pacote completo: respirar embaixo d'água, falar com cavalo e entrar em confusão antes do café.\n\nVocê é leal de um jeito que dá trabalho. Por um amigo você larga a missão, a prova e o bom senso. O pessoal te ama por isso, e já deixou o carro ligado.",
+      "image": "outcome-168d988fe1e2bc0c.webp"
+    },
+    {
+      "key": "hades",
+      "title": "Hades, chalé 13",
+      "description": "Todo mundo achava que tinha alguma coisa errada com você, e era só vontade de ficar em casa.\n\nDurante muito tempo o acampamento nem tinha chalé pra família do Hades. O 13 só foi construído depois da guerra, e quem trabalhou na obra foram uns mortos-vivos que o Nico arrumou: pedra preta, sem janela, tocha de fogo verde. Seu tipo de decoração.\n\nVocê fala pouco, percebe muito e é a pessoa que fica do lado de alguém num dia ruim sem soltar frase de caneca. Agora, sumir na sombra no meio da festa sem dar tchau é maldade. Teve gente te procurando até no banheiro.",
+      "image": "outcome-9d1ceec016c009da.webp"
+    },
+    {
+      "key": "atena",
+      "title": "Atena, chalé 6",
+      "description": "Você já sabia o resultado, mas fez o teste até o fim pra conferir se ele tava certo.\n\nO chalé 6 é metade biblioteca, metade oficina, com as camas empurradas pro canto. É a casa da Annabeth, e o pessoal de lá tem duas marcas: sempre tem um plano e tem pavor de aranha, por causa de uma briga da mãe de vocês com a Aracne que já tem uns milhares de anos.\n\nQuando dá errado você quer entender em qual parte, e isso salva o grupo toda vez. O defeito também é de família: orgulho. Pedir ajuda não diminui a sua nota. Ninguém tá dando nota.",
+      "image": "outcome-4e16d0846a4eeb95.webp"
+    },
+    {
+      "key": "apolo",
+      "title": "Apolo, chalé 7",
+      "description": "Você acordou cantando numa casa onde tinha gente dormindo.\n\nO chalé 7 é dourado e brilha tanto no sol que fica difícil olhar. De lá sai quem atira bem de arco, quem toca na fogueira e quem cuida dos feridos, tipo o Will Solace. Tem até uma praga de família que faz a pessoa só conseguir falar rimando. Você usaria isso num grupo de condomínio sem pensar duas vezes.\n\nVocê ilumina o lugar, de verdade, e depois fica no chão do quarto ouvindo música triste sem contar pra ninguém. Pode contar. A gente faz a segunda voz.",
+      "image": "outcome-a2dc8849d57cef01.webp"
+    },
+    {
+      "key": "ares",
+      "title": "Ares, chalé 5",
+      "description": "Você leu “quem é o seu pai divino” e já respondeu “quem quer saber?”.\n\nO chalé 5 é vermelho, parece que jogaram a tinta de balde, e tem arame farpado no telhado e uma cabeça de javali na porta. É a casa da Clarisse, que começa a história querendo enfiar a cabeça do Percy na privada e termina sendo uma das pessoas mais corajosas da guerra.\n\nMexeu com amigo seu, você já levantou da cadeira, e o motivo você pergunta no caminho. No truco já teve gente pedindo pra trocar de mesa. Tenta ganhar uma discussão este mês falando baixo. Ninguém vai estar preparado.",
+      "image": "outcome-58a73096ef26c9d8.webp"
+    },
+    {
+      "key": "hermes",
+      "title": "Hermes, chalé 11",
+      "description": "Se sumiu alguma coisa na festa, vão olhar pra você. Injusto. Mas dá uma conferida no bolso.\n\nO 11 sempre foi o chalé mais cheio do acampamento, porque o seu pai é o deus dos viajantes e lá cabe quem não tem pra onde ir. Todo mundo dorme meio empilhado, os irmãos Stoll vivem pegando coisa que não é deles e ninguém fica de fora.\n\nVocê conhece gente em todo lugar, resolve no improviso e chega sem saber direito como. O que falta é passar cinco minutos com uma coisa que te incomoda sem inventar que tem compromisso. Cinco. Depois pode ir.",
+      "image": "outcome-03120953b4ba0af4.webp"
+    },
+    {
+      "key": "afrodite",
+      "title": "Afrodite, chalé 10",
+      "description": "Podem achar que você só liga pra aparência. Você deixa, porque é bem útil quando te subestimam.\n\nO chalé 10 tem cortina de renda, vaso de flor na janela e cheiro de perfume que chega antes da pessoa. De lá saíram a Silena e a Piper, que não têm nada de enfeite. Pouca gente do chalé nasce com o charme na voz: fala “me empresta o carro” e quando a pessoa percebe já entregou a chave.\n\nVocê entende gente. Sabe quem brigou, quem voltou e quem tá fingindo que não liga. É um poder enorme e meio cansativo. Agora, o seu “tá tudo ótimo” não engana ninguém aqui.",
+      "image": "outcome-66cc1bee310477ff.webp"
+    },
+    {
+      "key": "hefesto",
+      "title": "Hefesto, chalé 9",
+      "description": "Você desmontou o controle remoto com oito anos. Sobrou uma peça e ele funciona até hoje.\n\nO chalé 9 parece uma fábrica pequena, com chaminé e engrenagem, e as camas têm tanto botão que ninguém mais dorme normal. De lá saíram o Beckendorf e o Leo. O seu pai foi jogado do Olimpo por ser do jeito que era e virou o ferreiro dos deuses. Quem riu dele agora entra na fila pra pedir conserto.\n\nVocê se dá melhor com coisa quebrada do que com conversa fiada. Já teve gente te levando ventilador que funcionava, só pra ter desculpa de sentar do lado. Você abriu o ventilador mesmo assim.",
+      "image": "outcome-c8899e28b79dc7bd.webp"
+    },
+    {
+      "key": "demeter",
+      "title": "Deméter, chalé 4",
+      "description": "Sua resposta pra quase todo problema é perguntar se a pessoa comeu. E quase sempre era isso mesmo.\n\nO chalé 4 tem tomateiro subindo pela parede e grama de verdade no telhado. Nos livros a sua mãe acha que falta cereal na vida dos jovens e repete isso até no meio de uma guerra. Pode rir, mas é a plantação de morango que paga as contas do acampamento.\n\nVocê tem paciência de quem sabe que as coisas crescem no tempo delas, e perde essa paciência em dois segundos quando alguém arranca uma folha à toa. A samambaia da sala tem nome, e você já pediu desculpa pra ela.",
+      "image": "outcome-c2d6a4bd45bd8aa2.webp"
+    },
+    {
+      "key": "dioniso",
+      "title": "Dioniso, chalé 12",
+      "description": "A festa começou quando você chegou e só acabou porque alguém tinha que trabalhar.\n\nO chalé 12 tem parreira subindo pelas paredes, e o seu pai mora do lado: ele é o diretor do acampamento, de castigo, sem poder beber vinho. Por isso vive de refrigerante diet e erra o nome de todo mundo de propósito. O Percy já foi Peter, Perry e coisa pior.\n\nParece que você não leva nada a sério, mas é você que percebe quando alguém não tá bem no meio da bagunça. Seu irmão Pólux que o diga, essa família também já passou por coisa feia. Continua fazendo a festa. E fica pra arrumar depois, que nessa hora todo mundo some.",
+      "image": "outcome-d09ceca6fded67ab.webp"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com o Rick Riordan nem com a Disney. As imagens são detalhes de pinturas em domínio público.",
+    "works": [
+      {
+        "title": "Zeus: Júpiter e Tétis, 1811",
+        "author": "Jean-Auguste-Dominique Ingres",
+        "source": "https://commons.wikimedia.org/wiki/File:J%C3%BApiter_y_Tetis,_por_Dominique_Ingres.jpg"
+      },
+      {
+        "title": "Poseidon: Andrea Doria como Netuno, por volta de 1545",
+        "author": "Bronzino",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrea_Doria_as_Neptune._Bronzino_(Agnolo_di_Cosimo)_c._1545-6._Paolo_Giovo_collection._Pinacoteca_di_Brera.jpg"
+      },
+      {
+        "title": "Hades e a capa: O destino de Perséfone, 1877",
+        "author": "Walter Crane",
+        "source": "https://commons.wikimedia.org/wiki/File:Walter_Crane_-_The_Fate_of_Persephone_(1877).jpg"
+      },
+      {
+        "title": "Atena: Palas Atena, 1898",
+        "author": "Franz von Stuck",
+        "source": "https://commons.wikimedia.org/wiki/File:Pallas_Athena_-_Franz_von_Stuck_(1898).jpg"
+      },
+      {
+        "title": "Apolo: Apolo, deus da luz, 1798",
+        "author": "Charles Meynier",
+        "source": "https://commons.wikimedia.org/wiki/File:Clevelandart_2003.6.3.jpg"
+      },
+      {
+        "title": "Ares: O deus Marte, por volta de 1638",
+        "author": "Diego Velázquez",
+        "source": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Dios_Marte_(Museo_del_Prado,_1639-41).jpg"
+      },
+      {
+        "title": "Hermes: Mercúrio e Argos, por volta de 1637",
+        "author": "Peter Paul Rubens",
+        "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Mercury_and_Argos,_1636-1638.jpg"
+      },
+      {
+        "title": "Afrodite: O nascimento de Vênus, por volta de 1485",
+        "author": "Sandro Botticelli",
+        "source": "https://commons.wikimedia.org/wiki/File:Venus_botticelli_detail.jpg"
+      },
+      {
+        "title": "Hefesto: A forja de Vulcano, 1630",
+        "author": "Diego Velázquez",
+        "source": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_La_Fragua_de_Vulcano_(Museo_del_Prado,_1630).jpg"
+      },
+      {
+        "title": "Deméter: Deméter chorando por Perséfone, 1906",
+        "author": "Evelyn De Morgan",
+        "source": "https://commons.wikimedia.org/wiki/File:Demeter_mourning_Persephone_1906.jpg"
+      },
+      {
+        "title": "Dioniso: Baco, por volta de 1598",
+        "author": "Caravaggio",
+        "source": "https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg"
+      }
+    ]
+  },
+  "cover": "cover-983988a1e844ef53.webp"
+}
