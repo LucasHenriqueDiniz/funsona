@@ -1,0 +1,745 @@
+{
+  "slug": "what-car-fits-your-personality",
+  "language": "en",
+  "version_of": "que-carro-devo-comprar-baseado-na-minha-personalidade-descubra-aqui",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "What car fits your personality? Not all of them fit the spot",
+  "description": "Mustang, Huracán, Beetle, VW Bus, Jeep, or Volvo? Ten questions about roads, rain, and passengers to find the car that's so you.",
+  "tags": [
+    "Cars",
+    "Lifestyle",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Picking a car is the only time a responsible adult looks at a VW Bus and thinks \"but what if?\" This quiz is for that moment.\n\nTen questions about dirt roads, loud music, and people in the back seat. None about monthly payments, so nobody gets sad.",
+    "what_youll_learn": "Which of the six is your style: the loud one, the one almost nobody can afford, the one everybody loves, the one that hauls the crew, the hill climber, or the one that gets you there in one piece.",
+    "how_scoring_works": "Each answer gives 2 points to one car and 1 to another, and the top total rolls out of the garage. The quiz doesn't check your bank balance, and we like it that way."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You just pulled up to the party",
+      "gif": "hTU5KgCVwlb03H6hEc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔊",
+          "label": "Revved once before shutting it off",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📸",
+          "label": "People were already taking pictures",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎸",
+          "label": "Twelve people and a guitar climbed out",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌿",
+          "label": "Parked up on the embankment. It fit",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🅿️",
+          "label": "Backed into a real spot, first try",
+          "outcomeWeights": {
+            "volvo": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👴",
+          "label": "An older man came to say he used to have one",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Who's in the back seat?",
+      "still": "-MwwxS3GfPE.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤔",
+          "label": "What back seat?",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "Everybody",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Two sleeping kids",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "The tent, the rope, and a wet dog",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧥",
+          "label": "My jacket",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👵",
+          "label": "My grandma, telling stories from her day",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "The map says turn onto a dirt road",
+      "still": "CdvyI1iQseM.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤩",
+          "label": "Ooh!",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐢",
+          "label": "Turn around. Slowly. Very slowly",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "I've done worse, with less engine",
+          "outcomeWeights": {
+            "fusca": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Kicked up a movie-style dust cloud",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥘",
+          "label": "Stopped halfway, opened the door, had lunch",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗺️",
+          "label": "Doesn't happen to me. I checked the route first",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "What's the first thing you do in the car?",
+      "still": "0mcu14OIp30.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔒",
+          "label": "Buckle up and wait for everyone else to",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎵",
+          "label": "Put music on",
+          "outcomeWeights": {
+            "mustang": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Pat the dashboard and say please",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Count heads",
+          "outcomeWeights": {
+            "kombi": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧽",
+          "label": "Wipe the fingerprint off the door",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔑",
+          "label": "Dig through the mud for my keys",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Red light, and the car next to you revs at you",
+      "gif": "mCQWwu89nBhEit9XJ6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏁",
+          "label": "I'm gone",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "Looked over the top of my sunglasses",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "Waved",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥜",
+          "label": "Offered them a gummy worm",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛑",
+          "label": "Kept going at the speed limit",
+          "outcomeWeights": {
+            "volvo": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛰️",
+          "label": "Took the trail and got there first",
+          "outcomeWeights": {
+            "jeep": 2,
+            "huracan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Pouring rain, Friday night",
+      "still": "cQX-QXxwGvA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☂️",
+          "label": "Picked up the whole family, one by one",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🟤",
+          "label": "Went out to see if the mud was any good",
+          "outcomeWeights": {
+            "jeep": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "Covered the car with a silk sheet",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍲",
+          "label": "Put a little pot under the leak",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Drove around listening to sad songs",
+          "outcomeWeights": {
+            "mustang": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "We all slept inside it",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "What are you proudest of?",
+      "gif": "M9Tlj0cG9o9UZSHZKe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Starts on the first try. Second. Third",
+          "outcomeWeights": {
+            "fusca": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔊",
+          "label": "That roar",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📄",
+          "label": "Never getting a ticket",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "The line of people asking for a picture",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧷",
+          "label": "The stickers from every place I've stopped",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "The scratch on the side. Wanna hear the story?",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "A friend calls: \"Get me out of here\"",
+      "still": "B3OElKkxhdk.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪢",
+          "label": "Brought a rope, a winch, and sandwiches",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "Got there in nine minutes. It's a forty-minute drive",
+          "outcomeWeights": {
+            "huracan": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔋",
+          "label": "Showed up with a blanket, water, and a charger",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "Pulled up loud, so they'd know it was me",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Fit my friend, their couch, and their fridge",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥹",
+          "label": "Took a while, but I came. They cried when they saw me",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Forty years from now, what will people say?",
+      "still": "EVjSSWWRbeQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👴",
+          "label": "\"My grandpa had one\"",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥹",
+          "label": "\"We were happy in there\"",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖼️",
+          "label": "\"I had that one on my bedroom wall\"",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎬",
+          "label": "\"That one was in the movie\"",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "\"That thing still climbs\"",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛟",
+          "label": "\"That one saved me once\"",
+          "outcomeWeights": {
+            "volvo": 2,
+            "jeep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What's your crew like?",
+      "still": "BzAnNGKWXcY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "Big, loud, with a dog",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✨",
+          "label": "Small and hand-picked",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏫",
+          "label": "Same people since school",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌞",
+          "label": "Vanishes over the holiday and comes back sunburned",
+          "outcomeWeights": {
+            "jeep": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Calls me when they need an adult",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗣️",
+          "label": "Asks me to tell that one story again",
+          "outcomeWeights": {
+            "mustang": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "mustang",
+      "title": "Your car is the Mustang",
+      "description": "Turned the key and the whole block found out.\n\nYou like making an entrance. There's a soundtrack in your head, sunglasses in the glove box, and a road story that gets better every time you tell it. Under all the noise lives a real romantic, the kind who still drives nowhere in particular to think about life.\n\nYour neighbor asked you to leave quieter at 6 a.m. We promised you'd try.",
+      "still": "UzruyIE3_g0.2"
+    },
+    {
+      "key": "huracan",
+      "title": "Your car is the Lamborghini Huracán",
+      "description": "Low, orange, and terrified of speed bumps.\n\nYou've got expensive taste and you're not sorry. You do it fast, you do it pretty, you hate lines. People stop and stare, and you act like you didn't notice, very badly. What nobody knows is how much practice goes into making it look that easy.\n\nThere's room for you and a small backpack. Choose the passenger wisely.",
+      "still": "sOX5Xh8oI5M.3"
+    },
+    {
+      "key": "fusca",
+      "title": "Your car is the Beetle",
+      "description": "Everybody has a story with you.\n\nYou're simple folk, pure stubbornness, and three generations adore you. You arrive last and you always arrive. If you break down, anyone will help push, and then everybody goes for coffee. There are more modern options out there, and nobody talks about them with that look on their face.\n\nSlug bug! Sorry. It's stronger than us.",
+      "gif": "qT1Hie8v2W5kLf6iAs"
+    },
+    {
+      "key": "kombi",
+      "title": "Your car is the VW Bus",
+      "description": "Seats nine. Has held fourteen.\n\nYou bring people together. Wherever you park turns into a flea market, a campsite, or band practice. You go slow, you ask permission to get up the mountain, and everyone still wants to ride with you, because the drive is already the party. Friend moving? You're at the door, with rope.\n\nLet someone else drive for you one day. Go sit in the back, by the window, feet up.",
+      "gif": "3o6Ztkdojrfpuf9xjW"
+    },
+    {
+      "key": "jeep",
+      "title": "Your car is the Jeep",
+      "description": "The pavement ran out. Finally.\n\nBeing cooped up stresses you out, mud up to your knees calms you down. You pick the worse road because it has a view. You're the one pulling everyone else out of the mud, with a rope that's been in the back for six years waiting for this day.\n\nShake out the floor mats. We know that sand is from 2022.",
+      "still": "iFhSALhpJ_A.2"
+    },
+    {
+      "key": "volvo",
+      "title": "Your car is the Volvo",
+      "description": "Seatbelt? Seatbelt. Seatbelt? Seatbelt. Okay, now we're good.\n\nYou take care of people and don't advertise it. You check the tires, bring water, leave fifteen minutes early, and people only notice when there's a problem and you've already fixed it. You're elegant in a quiet way. Kids are asleep in your back seat in four minutes.\n\nYou can speed up a little today. A little. Within the limit.",
+      "still": "krxtn-ckdXw.3"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Ford, Lamborghini, Volkswagen, Jeep, or Volvo. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "The Huracán model range: Driven by Instinct",
+        "author": "Lamborghini, on YouTube",
+        "source": "https://www.youtube.com/watch?v=sOX5Xh8oI5M"
+      },
+      {
+        "title": "The All-New 2020 Ford Mustang Shelby® GT500®: The Legend Returns | Mustang | Ford",
+        "author": "Ford Motor Company, on YouTube",
+        "source": "https://www.youtube.com/watch?v=UzruyIE3_g0"
+      },
+      {
+        "title": "GIFs",
+        "author": "Volkswagen USA, on GIPHY",
+        "source": "https://giphy.com/vw"
+      },
+      {
+        "title": "Jeep® | Wrangler 4xe Tips | The Three Driving Modes: Hybrid, Electric and E-Save",
+        "author": "Jeep, on YouTube",
+        "source": "https://www.youtube.com/watch?v=iFhSALhpJ_A"
+      },
+      {
+        "title": "The Volvo XC40: Designing The Tough Little Robot",
+        "author": "Volvo Cars, on YouTube",
+        "source": "https://www.youtube.com/watch?v=krxtn-ckdXw"
+      },
+      {
+        "title": "GIFs",
+        "author": "Ford, on GIPHY",
+        "source": "https://giphy.com/ford"
+      },
+      {
+        "title": "TS X Classic Tour 2023 by Volkswagen | Volkswagen",
+        "author": "Volkswagen, on YouTube",
+        "source": "https://www.youtube.com/watch?v=-MwwxS3GfPE"
+      },
+      {
+        "title": "Jeep® Compass | Tales of the Trailhawk | Trail Rated®",
+        "author": "Jeep, on YouTube",
+        "source": "https://www.youtube.com/watch?v=CdvyI1iQseM"
+      },
+      {
+        "title": "Jeep® | Wrangler 4xe Tips | The Hybrid Electric Pages on Your Uconnect",
+        "author": "Jeep, on YouTube",
+        "source": "https://www.youtube.com/watch?v=0mcu14OIp30"
+      },
+      {
+        "title": "Meet the new Volvo EX90",
+        "author": "Volvo Cars, on YouTube",
+        "source": "https://www.youtube.com/watch?v=cQX-QXxwGvA"
+      },
+      {
+        "title": "Jeep® | Beyond the Rubicon | Rubicon Trail 2026​",
+        "author": "Jeep, on YouTube",
+        "source": "https://www.youtube.com/watch?v=B3OElKkxhdk"
+      },
+      {
+        "title": "Two VW Beetles, Two Presidents | VW Brazil",
+        "author": "Volkswagen do Brasil, on YouTube",
+        "source": "https://www.youtube.com/watch?v=EVjSSWWRbeQ"
+      },
+      {
+        "title": "ID. Treffen 2023 Locarno / Switzerland | Volkswagen",
+        "author": "Volkswagen, on YouTube",
+        "source": "https://www.youtube.com/watch?v=BzAnNGKWXcY"
+      }
+    ]
+  },
+  "art": {
+    "cover": "yellow 🚗 | WHICH CAR / IS SO YOU? | 🏁 🚐 | TAKE THE TEST",
+    "scene": "sOX5Xh8oI5M.3"
+  },
+  "cover": "cover-s60fadf5762f225c7.webp"
+}

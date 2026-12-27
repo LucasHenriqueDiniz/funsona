@@ -1,0 +1,657 @@
+{
+  "slug": "which-harry-potter-villain-is-your-nemesis",
+  "language": "en",
+  "version_of": "qual-personagem-de-harry-potter-e-o-seu-arqui-inimigo",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Harry Potter villain would be your nemesis at Hogwarts?",
+  "description": "Draco, Umbridge, Snape, Bellatrix, Lockhart... One of them couldn't stand you from day one. Ten questions to find out who, and why.",
+  "tags": [
+    "Movies",
+    "Cinema",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Being popular at Hogwarts is easy, you just have to win one match. A truly worthy enemy takes years and a whole lot of detention. We'll speed that up.\n\nYou say what you'd do, and the quiz works out which villain would lose sleep over it. There are spoilers for all eight movies, which are old enough to drive by now.",
+    "what_youll_learn": "Who'd pick you to hate and which habit of yours would be the last straw. It also tells you how to survive the school year, with varying levels of optimism.",
+    "how_scoring_works": "Each answer adds 2 points to one enemy and 1 to another. Whoever got the most annoyed with you wins. If you get Voldemort, congrats, and switch schools."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "First detention of the year. What for?",
+      "still": "-_hUC7_SGIc.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "I asked who came up with that rule",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "I laughed at the wrong time, at the wrong person",
+          "outcomeWeights": {
+            "draco": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧪",
+          "label": "My potion came out right, and still",
+          "outcomeWeights": {
+            "snape": 2,
+            "umbridge": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Nothing. Someone repeated something I said in private",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "umbridge": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "I was somewhere off limits, saving someone",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "bellatrix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A famous author wants a picture with you",
+      "still": "0L8fs156Y4E.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "I closed my eyes on purpose",
+          "outcomeWeights": {
+            "lockhart": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙄",
+          "label": "I asked him about chapter three. He had no idea",
+          "outcomeWeights": {
+            "lockhart": 2,
+            "umbridge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📚",
+          "label": "I gave the signed book to a friend who's broke",
+          "outcomeWeights": {
+            "lucius": 2,
+            "lockhart": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧍",
+          "label": "I took it. Someone in line gave me a dirty look",
+          "outcomeWeights": {
+            "draco": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "I let my quiet friend hold my backpack",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "bellatrix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Dueling Club. Your opponent is smirking",
+      "still": "0Dj2kq5Neus.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪄",
+          "label": "I smirked back. They hated that",
+          "outcomeWeights": {
+            "draco": 2,
+            "bellatrix": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😏",
+          "label": "I talked to the snake. Everyone froze",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧢",
+          "label": "I beat the teacher by accident",
+          "outcomeWeights": {
+            "lockhart": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐍",
+          "label": "I fell, got up, fell, got up",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "I shielded whoever was behind me",
+          "outcomeWeights": {
+            "bellatrix": 2,
+            "pettigrew": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "You got a tough question in front of the class",
+      "still": "hvyHtaU2k2g.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "My hand was already up",
+          "outcomeWeights": {
+            "snape": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I said the book's wrong, and gave the page",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "lockhart": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "I don't know, and I said I don't know",
+          "outcomeWeights": {
+            "snape": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "A friend whispered the answer to help me out",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "I told what really happened. Got kicked out of class",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "voldemort": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "You found the school's weak spot",
+      "still": "-_hUC7_SGIc.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📜",
+          "label": "Too many rules and not enough teachers",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "lockhart": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👨‍👩‍👧",
+          "label": "Some kids have a parent on the board",
+          "outcomeWeights": {
+            "lucius": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐀",
+          "label": "There's a rat that doesn't age",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏰",
+          "label": "There are people here nobody stands up for",
+          "outcomeWeights": {
+            "bellatrix": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔑",
+          "label": "A door on the third floor",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "snape": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Somebody was awful to a house elf",
+      "still": "8DTb-lseCdQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧦",
+          "label": "I gave him a sock, totally by \"accident\"",
+          "outcomeWeights": {
+            "lucius": 2,
+            "bellatrix": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😡",
+          "label": "I complained out loud, in the middle of lunch",
+          "outcomeWeights": {
+            "draco": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "I went and sat with him in the kitchen",
+          "outcomeWeights": {
+            "bellatrix": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "I started a petition",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "I told my best friend, who told someone",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "draco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "You're invited to a meeting at a creepy mansion",
+      "still": "ZszCm0g7pYw.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✉️",
+          "label": "I ripped it up. Another one came. I ripped it up",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "I crashed it and heard everything from the stairs",
+          "outcomeWeights": {
+            "bellatrix": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕯️",
+          "label": "I said I had practice",
+          "outcomeWeights": {
+            "draco": 2,
+            "lockhart": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "I told the person I trust most. Yeah",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "voldemort": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐍",
+          "label": "I walked in the front door and called him by name",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "lucius": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Someone offers you tea",
+      "still": "-_hUC7_SGIc.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☕",
+          "label": "I switched cups when she blinked",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎀",
+          "label": "I asked what was in it",
+          "outcomeWeights": {
+            "snape": 2,
+            "umbridge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥀",
+          "label": "He just wanted to tell another story about himself",
+          "outcomeWeights": {
+            "lockhart": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍬",
+          "label": "I drank it. It was from a friend. It wasn't",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "bellatrix": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "I said we're coffee people at home",
+          "outcomeWeights": {
+            "lucius": 2,
+            "draco": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Which compliment about you annoys others most?",
+      "still": "0ZiM_xjECCE.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "❤️",
+          "label": "\"Everybody likes them, and they don't even notice\"",
+          "outcomeWeights": {
+            "draco": 2,
+            "lockhart": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "\"They're not scared of anyone\"",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "umbridge": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎩",
+          "label": "\"Just like their dad\"",
+          "outcomeWeights": {
+            "snape": 2,
+            "bellatrix": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧹",
+          "label": "\"They don't care about money or last names\"",
+          "outcomeWeights": {
+            "lucius": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤲",
+          "label": "\"They trust everybody\"",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "bellatrix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Last night of school. What are you doing?",
+      "still": "LLdNPmJ20H8.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎆",
+          "label": "Setting off fireworks in someone's office",
+          "outcomeWeights": {
+            "umbridge": 2,
+            "snape": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✍️",
+          "label": "Sleeping with my wand in my hand",
+          "outcomeWeights": {
+            "bellatrix": 2,
+            "voldemort": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "Forgiving whoever ratted me out",
+          "outcomeWeights": {
+            "pettigrew": 2,
+            "draco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪄",
+          "label": "Writing down the story the way it really went",
+          "outcomeWeights": {
+            "lockhart": 2,
+            "lucius": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗞️",
+          "label": "Heading into the forest, alone",
+          "outcomeWeights": {
+            "voldemort": 2,
+            "bellatrix": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "draco",
+      "title": "Your nemesis is Draco Malfoy",
+      "description": "He already told his father.\n\nDraco hates you because you didn't laugh at his joke on the first day and, even worse, somebody laughed at yours. He's going to imitate how you walk, buy a better broom than yours and always sit in the front row so he can turn around.\n\nThe secret is that he wanted to sit with you on the train. You didn't hear it from us.",
+      "still": "hvyHtaU2k2g.2"
+    },
+    {
+      "key": "voldemort",
+      "title": "Your nemesis is Voldemort",
+      "description": "Look. It could've been anybody.\n\nYou don't bow your head and there are people willing to die for you, and that's something he never understood, not even with seven tries. He doesn't get your name wrong. He practices your name.\n\nUpside: nobody else at school will dare to bother you. Downside: literally everything else.",
+      "still": "ZszCm0g7pYw.1"
+    },
+    {
+      "key": "umbridge",
+      "title": "Your nemesis is Dolores Umbridge",
+      "description": "Hem, hem.\n\nYou ask \"why?\" when you're told to do something. To her that's a crime with its own decree number. She'll give you detention with a smile, a little bow in her hair and a kitten plate on the wall watching the whole thing.\n\nThis is the worst result on the quiz, and we put Voldemort on it. At least he doesn't use baby talk.",
+      "still": "uevsoFKp1Ug.1"
+    },
+    {
+      "key": "bellatrix",
+      "title": "Your nemesis is Bellatrix Lestrange",
+      "description": "She sang your name down the hallway. Run.\n\nYou love your people out in the open and she takes that personally. There's no plan, no reason anyone can explain, just a whole lot of hair and a cackle that gets there first.\n\nTip from someone who watched to the end: don't face her alone. Bring a mom.",
+      "gif": "PnsQHKyp3APailXnMO"
+    },
+    {
+      "key": "lucius",
+      "title": "Your nemesis is Lucius Malfoy",
+      "description": "He looked you up and down and polished his cane.\n\nTo Lucius, your mistake was not asking what things cost or who your father is. He won't face you. He'll have lunch with somebody important and on Monday your locker won't open anymore.\n\nBe nice to his staff. One day a sock might fix everything.",
+      "still": "8DTb-lseCdQ.1"
+    },
+    {
+      "key": "lockhart",
+      "title": "Your nemesis is Gilderoy Lockhart",
+      "description": "He already wrote a book about how he defeated you. It's selling great.\n\nYou did something actually good, in front of people, and didn't ask for a photo. That kills him. He'll praise you in public, grab your shoulder and tell the whole story with his name where yours goes.\n\nNo need to fight back. Just ask him to do the spell live.",
+      "still": "hvyHtaU2k2g.1"
+    },
+    {
+      "key": "pettigrew",
+      "title": "Your nemesis is Peter Pettigrew",
+      "description": "The enemy was in your house. At your table. Eating your cheese.\n\nHe doesn't hate you. He's scared of everything and figured out that spilling your secrets got him a cozy spot next to someone strong. You trust fast and he counted on that for years.\n\nTrusting wasn't dumb of you. But check the rat.",
+      "still": "Dmh1jWMGs_o.1"
+    },
+    {
+      "key": "snape",
+      "title": "Your nemesis is Severus Snape",
+      "description": "Page three hundred and ninety-four. Now.\n\nYou remind him of someone, and he'll never tell you who. He'll take points because you breathed, vanish your perfectly good potion and save you from a fall on the same day, without explaining.\n\nIt takes about seven years to figure this one out. And when you do, you cry on the bus.",
+      "gif": "QB44N1iwGN53hAQ46L"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Warner Bros., HBO or J.K. Rowling. The scenes come from official channels and load straight from GIPHY and YouTube, nothing is copied here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Harry Potter, on GIPHY",
+        "source": "https://giphy.com/harrypotter"
+      },
+      {
+        "title": "Harry vs. Draco | Chamber of Secrets",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=hvyHtaU2k2g"
+      },
+      {
+        "title": "Voldemort Meets with The Death Eaters | Deathly Hallows",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ZszCm0g7pYw"
+      },
+      {
+        "title": "Umbridge fires Professor Trelawney | Full Scene | Harry Potter and the Order of the Phoenix",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=uevsoFKp1Ug"
+      },
+      {
+        "title": "Dobby is a Free Elf | Harry Potter and the Chamber of Secrets",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=8DTb-lseCdQ"
+      },
+      {
+        "title": "Lupin Transforms into a Werewolf | Harry Potter and the Prisoner of Azkaban",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Dmh1jWMGs_o"
+      },
+      {
+        "title": "Detention with Umbridge | Full Scene | Harry Potter and the Order of the Phoenix",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=-_hUC7_SGIc"
+      },
+      {
+        "title": "Gilderoy Lockhart | Harry Potter and the Chamber of Secrets",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=0L8fs156Y4E"
+      },
+      {
+        "title": "Wizard Duel: Draco Malfoy vs Harry Potter | Harry Potter and the Chamber of Secrets",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=0Dj2kq5Neus"
+      },
+      {
+        "title": "Best Harry Potter Scenes | 12 Hour Livestream",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=0ZiM_xjECCE"
+      },
+      {
+        "title": "Dumbledore vs. Voldemort | Full Scene | Harry Potter and the Order of the Phoenix",
+        "author": "Harry Potter, on YouTube",
+        "source": "https://www.youtube.com/watch?v=LLdNPmJ20H8"
+      }
+    ]
+  },
+  "art": {
+    "cover": "green 🐍 | WHO HATES YOU / AT HOGWARTS? | 🧪 🐍 | FIND OUT",
+    "scene": "hvyHtaU2k2g.2"
+  },
+  "cover": "cover-s86c0157ecbcd1c2d.webp"
+}

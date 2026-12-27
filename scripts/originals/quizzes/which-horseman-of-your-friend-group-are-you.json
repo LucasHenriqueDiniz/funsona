@@ -1,0 +1,443 @@
+{
+  "slug": "which-horseman-of-your-friend-group-are-you",
+  "language": "en",
+  "version_of": "quatro-cavaleiros-do-apocalipse-do-role",
+  "type": "PERSONALITY",
+  "title": "The four horsemen of the friend group: which one are you?",
+  "description": "Late, Flake, Hungry and Cheapskate. Every friend group has all four. Find out which is yours and send it to the other three.",
+  "tags": [
+    "Friends",
+    "Funny",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In the Bible there are four horsemen, in chapter 6 of Revelation: one on a white horse, one on a red, one on a black and one on a pale one, the only one with a name, Death. Your friend group has four too, and they show up every Friday.",
+    "what_youll_learn": "You find out which of the four plan destroyers you are: the one who's late, the one who flakes, the one who only thinks about food or the one who splits the bill to the penny. Ideally all four take it and then accuse each other in the chat.",
+    "how_scoring_works": "10 questions about your last night out, from making the plan to paying up. Each answer points to one horseman, sometimes two. If you swear you're none of them, ask your friends, they know."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The plan was 8. It's 8. Where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Leaving now\" (in the shower)",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🚿"
+        },
+        {
+          "id": "a2",
+          "label": "Wondering if I'm even going",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "🤔"
+        },
+        {
+          "id": "a3",
+          "label": "Already there, ordered appetizers",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍟"
+        },
+        {
+          "id": "a4",
+          "label": "At the door, collecting from last week",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "💰"
+        }
+      ],
+      "image": "question-0623631327d5c99a.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Your most famous text in the chat",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"5 more min\"",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "⏱️"
+        },
+        {
+          "id": "a2",
+          "label": "\"guys i don't think i'm going\"",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "😬"
+        },
+        {
+          "id": "a3",
+          "label": "\"is there food there?\"",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍽️"
+        },
+        {
+          "id": "a4",
+          "label": "\"how much to get in?\"",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🎟️"
+        }
+      ],
+      "image": "question-3ce0d6848fea027b.webp"
+    },
+    {
+      "id": "q3",
+      "title": "You pick the place. It's gonna be...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Whichever has the biggest portions",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍟"
+        },
+        {
+          "id": "a2",
+          "label": "The one with no cover",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🎸"
+        },
+        {
+          "id": "a3",
+          "label": "Anywhere! (I'm not going)",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "🤷"
+        },
+        {
+          "id": "a4",
+          "label": "Somewhere right by my house",
+          "outcomeWeights": {
+            "atraso": 2,
+            "furo": 1
+          },
+          "sticker": "🏠"
+        }
+      ],
+      "image": "question-d77435a9fe1755ed.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The bill shows up",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I open the calculator",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🧮"
+        },
+        {
+          "id": "a2",
+          "label": "Can I get dessert first?",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍰"
+        },
+        {
+          "id": "a3",
+          "label": "What bill? I just got here",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "👀"
+        },
+        {
+          "id": "a4",
+          "label": "Was it a good night? Tell me tomorrow",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "💤"
+        }
+      ],
+      "image": "question-d3d11a69eb4d0d7d.webp"
+    },
+    {
+      "id": "q5",
+      "title": "It started raining an hour before",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "What a shame, guys (already in pajamas)",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a2",
+          "label": "Now I'm REALLY gonna be late",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🐌"
+        },
+        {
+          "id": "a3",
+          "label": "Rain calls for soup",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🥟"
+        },
+        {
+          "id": "a4",
+          "label": "Umbrella rentals, two bucks an hour",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "☂️"
+        }
+      ],
+      "image": "question-1aa78cdd8ba3fd98.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A friend's birthday at a restaurant",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Got the gift and sent everyone their share, cents included",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🧾"
+        },
+        {
+          "id": "a2",
+          "label": "Been getting ready for three days",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🕺"
+        },
+        {
+          "id": "a3",
+          "label": "Got there for \"Happy Birthday\"",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "👏"
+        },
+        {
+          "id": "a4",
+          "label": "Sent a beautiful voice memo",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "🎙️"
+        }
+      ],
+      "image": "question-c3779323383c8f93.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Group trip. What did you forget?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "What time the bus left",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🕐"
+        },
+        {
+          "id": "a2",
+          "label": "To say I wasn't coming",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "🙊"
+        },
+        {
+          "id": "a3",
+          "label": "Nothing, my backpack is all snacks",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🥪"
+        },
+        {
+          "id": "a4",
+          "label": "Nothing, it's all written down, with prices",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "📒"
+        }
+      ],
+      "image": "question-de84878d15ec4dae.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What annoys you most in other people?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "People who show up early",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🐓"
+        },
+        {
+          "id": "a2",
+          "label": "Making plans three weeks ahead",
+          "outcomeWeights": {
+            "furo": 2,
+            "atraso": 1
+          },
+          "sticker": "📅"
+        },
+        {
+          "id": "a3",
+          "label": "Taking my fries",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍟"
+        },
+        {
+          "id": "a4",
+          "label": "\"We'll settle up later\"",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🤝"
+        }
+      ],
+      "image": "question-dbd4862c21eacbed.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What was your last excuse?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Traffic",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🚦"
+        },
+        {
+          "id": "a2",
+          "label": "Headache",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "🤕"
+        },
+        {
+          "id": "a3",
+          "label": "My blood sugar dropped, I need food",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🍫"
+        },
+        {
+          "id": "a4",
+          "label": "Forgot my wallet",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "👛"
+        }
+      ],
+      "image": "question-5f275d0d0738b402.webp"
+    },
+    {
+      "id": "q10",
+      "title": "End of the night",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I close the place down, I just got here",
+          "outcomeWeights": {
+            "atraso": 3
+          },
+          "sticker": "🔑"
+        },
+        {
+          "id": "a2",
+          "label": "Asleep by nine thirty",
+          "outcomeWeights": {
+            "furo": 3
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a3",
+          "label": "Hot dog on the way out",
+          "outcomeWeights": {
+            "fome": 3
+          },
+          "sticker": "🌭"
+        },
+        {
+          "id": "a4",
+          "label": "Split the Uber four ways, to the penny",
+          "outcomeWeights": {
+            "maodevaca": 3
+          },
+          "sticker": "🧮"
+        }
+      ],
+      "image": "question-277ddda2f9e52c52.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "atraso",
+      "title": "Late",
+      "description": "\"Leaving now\" is the sentence you say most in life, and it's never been true. Not once. You say it in a towel.\n\nThe Late horseman doesn't mean any harm, they TRULY believe you can shower, pick an outfit, find the keys and cross town in 20 minutes. It has never worked. Everyone already tells you a time half an hour before the real one and you didn't know until now, sorry.\n\nYour horse is that little rideshare car on the map circling the block.\n\nTo save the group: text when you get in the SHOWER, not when you're \"leaving.\" With the shower we can do the math.",
+      "image": "outcome-9a143c52b3477592.webp"
+    },
+    {
+      "key": "furo",
+      "title": "Flake",
+      "description": "On Wednesday you were the most hyped person in the group. Who suggested the place? You. Who made the poll? You. Friday, 7:12 p.m.: \"guys, i don't think i can make it.\"\n\nAnd the list of reasons is solid. It's been a headache, it's been rain, it's been a family dinner nobody in your family heard about. Truth is the couch made you a better offer and you took it on the spot.\n\nYour horse is at home under a blanket, watching a show.\n\nTo save the group: nobody cares if you don't want to go, really. Just say so on Thursday. Flake on Thursday and you're a normal person, flake Friday at 7:12 and you're a horseman of the apocalypse.",
+      "image": "outcome-d1baa67d7d8ceeba.webp"
+    },
+    {
+      "key": "fome",
+      "title": "Hungry",
+      "description": "You didn't go for the movie, you went for the popcorn. You went to the birthday for the cake, and at the wedding you already asked a waiter which door the trays come out of.\n\nThe group's taking pics, sharing news, somebody's even crying, and you're on your phone checking if the kitchen closes at eleven. When the shared fries arrive, they mysteriously disappear, and you make the face of someone who also wanted more.\n\nHungry, you're a hazard: you snap at people, want to leave, fight with someone who did nothing. Ten minutes after eating you're an angel again with no memory of it.\n\nYour horse stopped at the taco truck and you went with it.\n\nTo save the group: eat a banana before you leave. That's it. One banana and nobody has to fight.",
+      "image": "outcome-73dc5d2badc0d00b.webp"
+    },
+    {
+      "key": "maodevaca",
+      "title": "Cheapskate",
+      "description": "\"I didn't have any fries.\" And there goes the party.\n\nYou know by heart what everyone owes since last New Year's. You do the math on a napkin, get the cover charge removed, find out Bree had an extra lemonade and charge Bree for the lemonade. A $1.35 Venmo request comes with a reminder and everything.\n\nNow, you have to admit one thing: thanks to you the group has never paid a wrong bill. There've been phantom appetizers and made-up fees, and the same person caught them every time.\n\nYour horse is a rental and you asked for a discount. Now, if money's truly tight, this isn't about you: tell the chat, good friends will swap the bar for the park.\n\nTo save the group: pick one day a year and say \"tonight's on me.\" It can be a day when only two people show up.",
+      "image": "outcome-3c04eb8af62038cd.webp"
+    }
+  ],
+  "art": {
+    "cover": "orange ostrich | THE FOUR / HORSEMEN OF / YOUR GROUP | ⏰ 🍟 💸 | WHICH ARE YOU?"
+  },
+  "cover": "cover-s78c98b0186cf8537.webp"
+}

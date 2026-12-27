@@ -1,0 +1,696 @@
+{
+  "slug": "which-lion-king-character-are-you",
+  "language": "en",
+  "version_of": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-o-rei-leao",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Lion King character are you? Hakuna matata has limits",
+  "description": "Simba, Nala, Mufasa, Scar, Timon and Pumbaa, Zazu or Rafiki? Ten questions to find your spot on the savanna, and whether you eat bugs.",
+  "tags": [
+    "Movies",
+    "Cartoon",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everyone cried at the same scene in 1994 and pretends to be over it. We're not going to talk about that one. Only the others.\n\nTen questions about family, running away, early morning gossip and dinner of questionable origin. You get one animal at the end, or two, because Timon goes nowhere without Pumbaa.",
+    "what_youll_learn": "Whether you're the type to rule, run, care, scheme, warn or hand out advice while hanging from a tree. There are seven results, and one of them counts as two animals.",
+    "how_scoring_works": "Each answer gives 2 points to one animal and 1 to another, and whoever collects the most roars for you. If you get Scar, breathe: somebody has to be the classiest one in the family."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Someone woke you up way too early",
+      "gif": "V6kzim6D2PChy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I've been up for two hours, report in hand",
+          "outcomeWeights": {
+            "zazu": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "I pounced on whoever woke me",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "\"Five more minutes\" turned into lunch",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌅",
+          "label": "I took them out to watch the sunrise",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👁️",
+          "label": "I opened one eye. Just one. They left",
+          "outcomeWeights": {
+            "scar": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎶",
+          "label": "I woke up singing that I run everything",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Someone offers you weird food",
+      "gif": "XQEGoW9NLVVQY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐛",
+          "label": "Slimy yet satisfying",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "I tried it to be polite",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👶",
+          "label": "I cracked it open and dabbed it on a baby",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "I asked where it came from and who's responsible",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "I made my brother try it first",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫣",
+          "label": "I made a face and then ate it in secret",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "There's gossip going around",
+      "gif": "475cg1lgn4vHa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "I'm the one who brought it. With timestamps",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "I made it up",
+          "outcomeWeights": {
+            "scar": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "I went and asked the person directly",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "I knew before it even happened",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😳",
+          "label": "Is it about me? It's about me, huh?",
+          "outcomeWeights": {
+            "simba": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "I told it wrong, it came out better",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Everything went wrong. Where do you go?",
+      "gif": "IPR9FyG0dVol2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Far away, with two strangers",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "Nowhere. If I leave, who holds it together?",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "To find someone who can help, right now",
+          "outcomeWeights": {
+            "nala": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "Up a tree, to laugh a little",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "To a cave with good lighting",
+          "outcomeWeights": {
+            "scar": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏖️",
+          "label": "To the lake, feet up",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "You're told to watch the kids",
+      "gif": "LDmFx0LoTiBMI",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😰",
+          "label": "I lost both in four minutes",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦁",
+          "label": "I taught them to roar",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧒",
+          "label": "I was the kid",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐞",
+          "label": "I taught them to eat bugs",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "I told them about a place they must never ever go",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤼",
+          "label": "We play-fought. I won",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "A friend comes back after years",
+      "gif": "eODmhVKJHDCiQ",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "I tackled them and recognized them after",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Lecture, hug, another lecture",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "I'm the one who came back",
+          "outcomeWeights": {
+            "simba": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎨",
+          "label": "I had already drawn them on the wall",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥂",
+          "label": "\"Alive? What... wonderful news\"",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "I told the whole kingdom in nine minutes",
+          "outcomeWeights": {
+            "zazu": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Clear night, everybody lying in the grass",
+      "gif": "H3u9D5n9XKaHe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Those are the old kings up there watching us",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💫",
+          "label": "Those are balls of gas burning very far away",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "I got quiet. I remembered someone",
+          "outcomeWeights": {
+            "simba": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I was watching whoever was watching the sky",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😄",
+          "label": "I laughed to myself. They'll get it tomorrow",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤧",
+          "label": "I'm allergic to grass, and it's late",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Family lunch. Who are you?",
+      "gif": "pEJ6ZwojRwnMk",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "The one at the head of the table",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎩",
+          "label": "The late one, with a gorgeous entrance",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📝",
+          "label": "The one running the food line",
+          "outcomeWeights": {
+            "zazu": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "The one who brings people nobody invited",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍌",
+          "label": "The one giving a kid advice in the kitchen",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍽️",
+          "label": "The one doing dishes and dropping some truths",
+          "outcomeWeights": {
+            "nala": 2,
+            "zazu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Something huge is chasing you",
+      "gif": "SktSHgZWLDPFF9QWsw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "I screamed and jumped into my best friend's arms",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦁",
+          "label": "I turned around and ran right at it",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "I stepped aside. It went by",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪽",
+          "label": "I flew. Warned the others. Flew some more",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐱",
+          "label": "I roared. It came out as a meow",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👉",
+          "label": "I left someone else closer to it",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What will they remember about you?",
+      "gif": "uTWmr0RRmLfGjcSUfb",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "That I got there late and there was still time",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "That nobody was ever alone around me",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "That I warned them",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥥",
+          "label": "One line, one laugh and one whack",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎬",
+          "label": "My entrance",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏃‍♀️",
+          "label": "That I went to go get them",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "simba",
+      "title": "You're Simba",
+      "description": "Ran from the problem, made great friends, and the problem found your address.\n\nYou were born in a hurry to be in charge and, when things got heavy, you vanished for a while. Everybody's vanished for a while. You're charming, you sing on the way and you carry guilt that was never yours. The day you come back, the whole family breathes.\n\nLook at your reflection a little longer. There's somebody good in there.",
+      "gif": "12KT7H4yxhQ3O8"
+    },
+    {
+      "key": "nala",
+      "title": "You're Nala",
+      "description": "Tackles you and pins you to the ground. Lovingly.\n\nYou tell the people you love the truth, even when they're lying in a hammock pretending they're great. You're brave and don't advertise it, you get it done while others are still debating, and your patience runs out exactly once. Those who saw it remember.\n\nGet some rest too. The hammock fits two.",
+      "gif": "s8rqCJ2luDXfewWiGn"
+    },
+    {
+      "key": "mufasa",
+      "title": "You're Mufasa",
+      "description": "Spoke quietly and the whole savanna sat down to listen.\n\nYou're everyone's safe place. You give the lecture and five minutes later you're rolling in the grass with the kid. You explain the hard stuff while looking at the sky, because it helps. People repeat your lines and don't even remember they're yours.\n\nLet someone take care of you for once. Lions nap too, about twenty hours a day.",
+      "gif": "2jNX89j6UV9aU"
+    },
+    {
+      "key": "scar",
+      "title": "You're Scar",
+      "description": "\"What a lovely surprise,\" you said, yawning.\n\nYou're smart, theatrical and your humor cuts. You find most people exhausting and you're often right. The trouble is that old family score you go over every night. Holding a grudge that size is a lot of work, even with all that style.\n\nSing more and scheme less. Your voice is great, everyone thinks so.",
+      "gif": "vHAf6A1kGD3Ak"
+    },
+    {
+      "key": "timon_pumbaa",
+      "title": "You're Timon and Pumbaa",
+      "description": "Both. At once. Arguing.\n\nNo rush, no boss and hungry. You adopt whoever shows up collapsed on the road, share dinner (it's grubs, but you share) and have a theory for everything. You seem to take nothing seriously until someone messes with a friend. Then you turn into a warthog at full speed.\n\nYour friends call it a philosophy. Your mom calls it Monday.",
+      "gif": "lOeoyKWjVuUus"
+    },
+    {
+      "key": "zazu",
+      "title": "You're Zazu",
+      "description": "Good morning! There are 47 announcements, and the first one is urgent.\n\nYou know everyone's schedule, warn about danger, warn about running late and warn that you warned. You're dramatic with class. Nobody thanks you in the moment, and when you take a day off the place falls apart by 10 a.m.\n\nGive one less warning today. They'll survive. Probably.",
+      "gif": "13LsjT2ZMb21BC"
+    },
+    {
+      "key": "rafiki",
+      "title": "You're Rafiki",
+      "description": "Laughed before the joke, bonked someone on the head with your stick, and they got better.\n\nYou seem nuts until the sentence makes sense, three days later. You see what others try to hide and have no problem poking at it. You disappear, reappear, know things and never say how. Your advice comes with a piece of fruit in the middle.\n\nStay weird. It's what helps the most.",
+      "gif": "fmJsJ2hUgd7W0"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Disney, on GIPHY",
+        "source": "https://giphy.com/disney"
+      },
+      {
+        "title": "GIFs",
+        "author": "Disney+, on GIPHY",
+        "source": "https://giphy.com/disneyplus"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🦁 | THE LION KING / WHICH ARE YOU? | 🐗 👑 | TAKE THE TEST",
+    "scene": "ycKlfboAj3k2s"
+  },
+  "cover": "cover-s8181d3307ac58607.webp"
+}

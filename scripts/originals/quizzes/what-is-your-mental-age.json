@@ -1,0 +1,647 @@
+{
+  "slug": "what-is-your-mental-age",
+  "language": "en",
+  "version_of": "qual-e-a-sua-idade-mental",
+  "type": "PERSONALITY",
+  "title": "What is your mental age? Anywhere from 9 to 104",
+  "description": "Your ID says one thing and the way you react to a cardboard box says another. 10 questions to settle it.",
+  "tags": [
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Some 20-year-olds ask you to turn the music down, and some 60-year-olds can't walk past a puddle. This test ignores your ID completely and looks at what matters: cardboard boxes, calls from unknown numbers and what time you leave the party.",
+    "what_youll_learn": "There are six possible ages: 9, 17, 29, 41, 68 and 104. They all have a good side, even 104, and they all come with homework for this week. We won't check, but it would be nice.",
+    "how_scoring_works": "Each answer pulls toward one age and a little toward its neighbors. Fun fact: mental age used to be serious business. In 1905 the French psychologist Alfred Binet built a test to find which kids needed extra help in school, and the idea grew out of that work. Ours only finds out who already owns a folder of medical records."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A package showed up in a HUGE box. What do you do with the box?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I get in it",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🚀"
+        },
+        {
+          "id": "a2",
+          "label": "Leave it in the hall until someone complains",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🚶"
+        },
+        {
+          "id": "a3",
+          "label": "Keep it. In case I move",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🏠"
+        },
+        {
+          "id": "a4",
+          "label": "Break it down, tie it up, recycle it",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "♻️"
+        },
+        {
+          "id": "a5",
+          "label": "Store it inside another box",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "🪆"
+        }
+      ],
+      "image": "question-805acfd614a6d902.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Unknown number calling",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I answer in a robot voice",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🤖"
+        },
+        {
+          "id": "a2",
+          "label": "I screenshot it and ask the group chat",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "📸"
+        },
+        {
+          "id": "a3",
+          "label": "Wait for it to stop, then google the number",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🔎"
+        },
+        {
+          "id": "a4",
+          "label": "I pick up. Could be the repair guy",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a5",
+          "label": "I pick up and know her life story in five minutes",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "👂"
+        },
+        {
+          "id": "a6",
+          "label": "I didn't hear it",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "🙉"
+        }
+      ],
+      "image": "question-6e760c5dab7837fb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "It's 10:40 p.m. and someone says the night is young",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "It really is, where are my sneakers",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "👟"
+        },
+        {
+          "id": "a2",
+          "label": "I'm in, but can someone confirm chairs?",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🪑"
+        },
+        {
+          "id": "a3",
+          "label": "My kid is up at six",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "👶"
+        },
+        {
+          "id": "a4",
+          "label": "I'm already in my sleep bonnet",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "🧢"
+        },
+        {
+          "id": "a5",
+          "label": "Who said that? Oh. That one",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "🙄"
+        }
+      ],
+      "image": "question-b368039ed00417f9.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You found $20 in an old coat",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Candy!!!",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🍭"
+        },
+        {
+          "id": "a2",
+          "label": "Takeout, and I'll still be $10 short",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🍔"
+        },
+        {
+          "id": "a3",
+          "label": "It's bonus income and I spend it three times",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🛍️"
+        },
+        {
+          "id": "a4",
+          "label": "Straight into the gas bill envelope",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "✉️"
+        },
+        {
+          "id": "a5",
+          "label": "I found nothing, I put it there",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "😌"
+        }
+      ],
+      "image": "question-aa729de3d98ea900.webp"
+    },
+    {
+      "id": "q5",
+      "title": "There's a puddle in the middle of the sidewalk",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I jump in",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🐸"
+        },
+        {
+          "id": "a2",
+          "label": "I try to leap over it and miss",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🤸"
+        },
+        {
+          "id": "a3",
+          "label": "I dodge it and step in another one",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🧦"
+        },
+        {
+          "id": "a4",
+          "label": "I'm in boots, I checked the forecast",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "🥾"
+        },
+        {
+          "id": "a5",
+          "label": "I wait for it to dry",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "⏳"
+        }
+      ],
+      "image": "question-bf972583b777cf3f.webp"
+    },
+    {
+      "id": "q6",
+      "title": "They're letting you pick the music",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "The same song, eleven times",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🔁"
+        },
+        {
+          "id": "a2",
+          "label": "The one that blew up yesterday",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🔥"
+        },
+        {
+          "id": "a3",
+          "label": "The one that played at my graduation",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🎓"
+        },
+        {
+          "id": "a4",
+          "label": "The radio. And I turn it down to park",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "📻"
+        },
+        {
+          "id": "a5",
+          "label": "One nobody knows, plus its backstory",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "📼"
+        }
+      ],
+      "image": "question-d42c4ca6d439ca60.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What's your cure for everything?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A kiss to make it better",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "💋"
+        },
+        {
+          "id": "a2",
+          "label": "Sleeping until two",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a3",
+          "label": "Buying a thing that arrives tomorrow",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "📦"
+        },
+        {
+          "id": "a4",
+          "label": "Drinking water and making a list",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "📝"
+        },
+        {
+          "id": "a5",
+          "label": "Tea. Depends on the tea",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "🍵"
+        },
+        {
+          "id": "a6",
+          "label": "Waiting",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "⏳"
+        }
+      ],
+      "image": "question-a3f13131cacd2cdf.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Someone started telling gossip and stopped halfway",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Tell me tell me tell me tell me tell me",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "🤩"
+        },
+        {
+          "id": "a2",
+          "label": "I'll find the person's profile in four minutes",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🔎"
+        },
+        {
+          "id": "a3",
+          "label": "I say I hate gossip and pull up a chair",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🪑"
+        },
+        {
+          "id": "a4",
+          "label": "I finish it. I knew the mother",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "👵"
+        },
+        {
+          "id": "a5",
+          "label": "Heard it in 1987 with different names",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "🕰️"
+        }
+      ],
+      "image": "question-1b16ee2aaf6dd629.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Where are your important documents?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "My mom has them",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "👩"
+        },
+        {
+          "id": "a2",
+          "label": "On my phone, which is at 3%",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "📱"
+        },
+        {
+          "id": "a3",
+          "label": "In a drawer with batteries and a pizza magnet",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🔋"
+        },
+        {
+          "id": "a4",
+          "label": "In a folder with dividers",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "🗂️"
+        },
+        {
+          "id": "a5",
+          "label": "In a plastic sleeve, in a bag, in the closet",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "👜"
+        }
+      ],
+      "image": "question-8625803ea2df2788.webp"
+    },
+    {
+      "id": "q10",
+      "title": "How do you leave a party?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Somebody carries me",
+          "outcomeWeights": {
+            "a9": 3,
+            "a17": 1
+          },
+          "sticker": "👶"
+        },
+        {
+          "id": "a2",
+          "label": "I don't go",
+          "outcomeWeights": {
+            "a9": 1,
+            "a17": 3,
+            "a29": 1
+          },
+          "sticker": "🕺"
+        },
+        {
+          "id": "a3",
+          "label": "I say bye and spend an hour at the door",
+          "outcomeWeights": {
+            "a17": 1,
+            "a29": 3,
+            "a41": 1
+          },
+          "sticker": "🚪"
+        },
+        {
+          "id": "a4",
+          "label": "Eleven o'clock, I already paid my share",
+          "outcomeWeights": {
+            "a29": 1,
+            "a41": 3,
+            "a68": 1
+          },
+          "sticker": "🕚"
+        },
+        {
+          "id": "a5",
+          "label": "With a to-go plate",
+          "outcomeWeights": {
+            "a41": 1,
+            "a68": 3,
+            "a104": 1
+          },
+          "sticker": "🍱"
+        },
+        {
+          "id": "a6",
+          "label": "By the time they notice, I'm gone",
+          "outcomeWeights": {
+            "a68": 1,
+            "a104": 3
+          },
+          "sticker": "👻"
+        }
+      ],
+      "image": "question-45f4860248c73339.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "a9",
+      "title": "9 years old",
+      "description": "9 and a half, because you make sure to mention the half.\n\nA big cardboard box is still a spaceship. You step on crunchy leaves on purpose, you pick cereal by the prize inside, and when you win at Uno you take a victory lap around the room. When you lose, it was the deck.\n\nLots of people will call that immature, but look at what you can do: ask “why?” with zero shame, make a friend in 10 minutes and sleep in the car with your mouth open. Some adults pay a therapist to get ONE of those.\n\nHomework: get help with your taxes and eat something green by Friday. Mint gum doesn't count.",
+      "image": "outcome-32743790d8e9eb07.webp"
+    },
+    {
+      "key": "a17",
+      "title": "17 years old",
+      "description": "That age where you know everything and lose your house key twice in one day.\n\nYou say “I already studied” with the textbook still in the plastic. You plan your whole life at 2 a.m., change your mind at 2:15, and there's a song that explains exactly how you feel this week (next week it's a different one). Tuesday's fight was the biggest of all time, and by Thursday nobody remembers how it started.\n\nBut you say yes to stuff, and people miss that later, just ask anyone who got 41. Concert two towns over, six hours on a bus, seat next to the bathroom? You're already at the station holding everybody's tickets.\n\nHomework: charge your phone BEFORE you leave and don't cut your own bangs while mad.",
+      "image": "outcome-ab1b65aba2fa5d48.webp"
+    },
+    {
+      "key": "a29",
+      "title": "29 years old",
+      "description": "You bought an air fryer and you haven't shut up about it since.\n\nParties are still great, as long as there's somewhere to sit. Your knee clicks on the stairs, being tired lasts two days and you've skipped good stuff because it was far. On the other hand, you learned to say “I can't make it” without inventing a dead relative, and that's huge.\n\nHalf the people think you have your life figured out. The other half has opened your cable drawer.\n\nHomework: replace the kitchen sponge. Today. You know how long it's been there.",
+      "image": "outcome-b73f7f6fb977f1d9.webp"
+    },
+    {
+      "key": "a41",
+      "title": "41 years old",
+      "description": "You're at the airport three hours early, watching the gate, feeling like you cut it close.\n\nYou own a flashlight. You own a wrench set, a rag that's only for the car windows and a pouch with a pill for every kind of pain. When the power goes out, people knock on your door, and you complain and complain and complain, but you were already on your way with candles.\n\nThe problem is “here, let me do it.” You save ten minutes and lose your whole Saturday doing other people's stuff. This week, let somebody wash a cup wrong. And don't wash it again after, we know you want to.\n\nThat was the homework, by the way.",
+      "image": "outcome-8545555fff9cf2d3.webp"
+    },
+    {
+      "key": "a68",
+      "title": "68 years old",
+      "description": "The first thing you do at a restaurant is ask to switch tables because of the draft.\n\nYour bag has mints, tissues, an umbrella and a receipt from 2016 you might still need. You think the price of tomatoes is an outrage. You think the music is loud. When somebody sneezes, you already know it's from that day they left with wet hair.\n\nNow, the people who laugh at you are the same ones who call when they stain the tablecloth, when the baby won't sleep and when the soup is too salty. And you pick up on the first ring, because the phone was right there.\n\nHomework: listen to one song that came out this year, all of it, without saying music used to be better.",
+      "image": "outcome-bd5c89be77685df5.webp"
+    },
+    {
+      "key": "a104",
+      "title": "104 years old",
+      "description": "104 years of sharp mind and zero patience.\n\nYou've seen all this happen before, with other people and worse outfits. You don't rush for anything. If someone texts “URGENT,” you reply Monday, with a period, and they spend all day thinking they did something wrong. You show up without warning, go back for seconds on dessert without explaining and forget the names of people who don't matter. It's a good life.\n\nJust be careful not to say “I've seen better” to a sunset.\n\nHomework: learn something from scratch this month, preferably something you're awful at. Dancing, drums, video games. And let a 9-year-old teach you.",
+      "image": "outcome-5310d5152f64abb4.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal tortoise | YOUR MENTAL / AGE IS / WHAT? | 🎂 👶 👴 | FIND OUT NOW"
+  },
+  "cover": "cover-s6c9e9c9bd9de66f5.webp"
+}

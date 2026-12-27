@@ -1,0 +1,666 @@
+{
+  "slug": "general-knowledge-quiz",
+  "language": "en",
+  "version_of": "quiz-de-conhecimentos-gerais",
+  "type": "TRIVIA",
+  "title": "General knowledge quiz: 20 questions, from easy to brutal",
+  "description": "Twenty general knowledge questions in order of difficulty. The first five are freebies, the last five are not. Answer key at the end.",
+  "tags": [
+    "General Knowledge",
+    "Trivia"
+  ],
+  "settings": {
+    "show_correct_answers": true
+  },
+  "intro_content": {
+    "context": "It's the classic bar trivia mix: a little geography, a little science, one about sports and one of those that makes the whole table go quiet and stare at the ceiling.\n\nThey're in order. If you miss one of the first five, blame lack of sleep. If you get one of the last five, tell somebody today.",
+    "what_youll_learn": "How many of the twenty you know and at what point you start guessing. All the answers show up at the end, with what you picked next to them.",
+    "how_scoring_works": "One point each, no timer and no help. 10 to 13 is normal, 14 to 17 means you're the friend everyone wants on their trivia team, and 20 out of 20 deserves a screenshot."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What's the biggest planet in the solar system?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Neptune",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Jupiter",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Saturn",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Earth",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-5ad79f655a40c57f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "How many players does each soccer team have on the field?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "9",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "10",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "11",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "12",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-2b2e7d991ddb4541.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What's the capital of Argentina?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Buenos Aires",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Santiago",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Montevideo",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Córdoba",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-8585b898f749cfdd.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Who painted the Mona Lisa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Van Gogh",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Picasso",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Leonardo da Vinci",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Michelangelo",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-86932b884a2b8e85.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What's the largest ocean in the world?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pacific",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Atlantic",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Arctic",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Indian",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-505b24740523e846.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What's the chemical symbol for gold?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Go",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Gd",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Ag",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Au",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-b456d7ef087ac6bd.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Which of these writers was Brazilian?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Machado de Assis",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Charles Dickens",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Victor Hugo",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Miguel de Cervantes",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-44fbec4c2d29f46f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Which country is Machu Picchu in?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🇧🇴",
+          "label": "Bolivia",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🇪🇨",
+          "label": "Ecuador",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🇲🇽",
+          "label": "Mexico",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🇵🇪",
+          "label": "Peru",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-cf5a57d5a89229ec.webp"
+    },
+    {
+      "id": "q9",
+      "title": "How many bones are in an adult human body?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "106",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "186",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "206",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "306",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-c9ed86e00bfa2547.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What's the fastest land animal?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪶",
+          "label": "Ostrich",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🐆",
+          "label": "Cheetah",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "sticker": "🦁",
+          "label": "Lion",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🐎",
+          "label": "Horse",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-994e7966d5ed64b4.webp"
+    },
+    {
+      "id": "q11",
+      "title": "What year did the Berlin Wall fall?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "1979",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "1985",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "1989",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "1991",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-9e6c01f13148a888.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Which language has the most native speakers in the world?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🇮🇳",
+          "label": "Hindi",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🇨🇳",
+          "label": "Mandarin",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "sticker": "🇪🇸",
+          "label": "Spanish",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🇬🇧",
+          "label": "English",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-91603c3e18e486fe.webp"
+    },
+    {
+      "id": "q13",
+      "title": "What's the smallest country in the world?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🇸🇲",
+          "label": "San Marino",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🇲🇹",
+          "label": "Malta",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🇻🇦",
+          "label": "Vatican City",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🇲🇨",
+          "label": "Monaco",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-03d55fbc95f094d7.webp"
+    },
+    {
+      "id": "q14",
+      "title": "Which of these countries does not border Brazil?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🇨🇱",
+          "label": "Chile",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "sticker": "🇧🇴",
+          "label": "Bolivia",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🇬🇾",
+          "label": "Guyana",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🇸🇷",
+          "label": "Suriname",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-86252e2348e7de23.webp"
+    },
+    {
+      "id": "q15",
+      "title": "Which vitamin does your body make with help from the sun?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vitamin C",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Vitamin K",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Vitamin A",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Vitamin D",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-f74e7d583b7bf423.webp"
+    },
+    {
+      "id": "q16",
+      "title": "What's the capital of Australia?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sydney",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Canberra",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Melbourne",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Perth",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-d09aaffcc366735a.webp"
+    },
+    {
+      "id": "q17",
+      "title": "Who was the first person to win two Nobel Prizes?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Marie Curie",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Alexander Fleming",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Linus Pauling",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Albert Einstein",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-aa1493249745c865.webp"
+    },
+    {
+      "id": "q18",
+      "title": "What's the only even prime number?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "1",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "2",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "4",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "6",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-b08abe0eee2d1322.webp"
+    },
+    {
+      "id": "q19",
+      "title": "Which country has the most time zones, counting overseas territories?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🇺🇸",
+          "label": "United States",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🇨🇳",
+          "label": "China",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🇷🇺",
+          "label": "Russia",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "sticker": "🇫🇷",
+          "label": "France",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-53925f15d16dac0f.webp"
+    },
+    {
+      "id": "q20",
+      "title": "Which animal has three hearts?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "Starfish",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "sticker": "🪱",
+          "label": "Earthworm",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "sticker": "🐙",
+          "label": "Octopus",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "sticker": "🦈",
+          "label": "Shark",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-34a13d6bcd0b00a7.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "blue",
+      "subject": [
+        {
+          "photo": "otter",
+          "at": [
+            620,
+            235
+          ],
+          "wide": 330,
+          "share": [
+            800,
+            240,
+            270
+          ]
+        }
+      ],
+      "pocket": 640,
+      "pocketColour": "#0a2c9c",
+      "stickers": [
+        [
+          "globe",
+          200,
+          260,
+          280,
+          -8
+        ],
+        [
+          "bulb",
+          1100,
+          210,
+          210,
+          10
+        ],
+        [
+          "?",
+          1110,
+          500,
+          240,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "GENERAL",
+            150,
+            150
+          ],
+          [
+            "KNOWLEDGE",
+            320,
+            250,
+            "#ffe11a"
+          ]
+        ],
+        "pocket": 510,
+        "stickers": [
+          [
+            "bulb",
+            1110,
+            110,
+            140,
+            10
+          ]
+        ],
+        "go": "20 QUESTIONS",
+        "goAt": [
+          300,
+          545
+        ]
+      }
+    }
+  },
+  "cover": "cover-s1dff798649d90914.webp"
+}

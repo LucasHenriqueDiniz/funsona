@@ -1,0 +1,590 @@
+{
+  "slug": "what-would-you-be-in-the-middle-ages",
+  "language": "en",
+  "version_of": "o-que-voce-seria-na-idade-media",
+  "type": "PERSONALITY",
+  "title": "What would you be in the Middle Ages? (King doesn't count)",
+  "description": "Everyone thinks they'd be royalty. Here you only get jobs that really existed, from monastery scribe to cesspit cleaner.",
+  "tags": [
+    "History",
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Funny how every Middle Ages quiz gives you knight, princess or wizard. Back then almost everybody lived off farming, period. This one is more honest: seven jobs that really existed, some of them way worse than you're picturing.",
+    "what_youll_learn": "You can come out of here farming, copying books in a monastery, brewing ale, pulling teeth at the barbershop, studying with no plan, selling fake relics or cleaning cesspits. Every result tells you what those people did all day, and one of them has a really dumb death in it.",
+    "how_scoring_works": "There are 10 questions about your life today, zero dragons. Each answer adds points to one or two jobs. The history we looked up and checked, the exaggerations about your personality we did not."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The group chat is planning a trip. What's your part?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I bring the cooler, extension cord and TP",
+          "outcomeWeights": {
+            "campones": 2,
+            "fossa": 1
+          },
+          "sticker": "🧻"
+        },
+        {
+          "id": "a2",
+          "label": "I redo the spreadsheet somebody messed up",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          },
+          "sticker": "📊"
+        },
+        {
+          "id": "a3",
+          "label": "My place is the meeting spot, always",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          },
+          "sticker": "🏠"
+        },
+        {
+          "id": "a4",
+          "label": "I just need the time. And a ride",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          },
+          "sticker": "🚗"
+        },
+        {
+          "id": "a5",
+          "label": "I talk everyone into going where I want",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          },
+          "sticker": "🗺️"
+        }
+      ],
+      "image": "question-f944144669db2bb4.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The toilet stopped flushing mid-party",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sleeves up, somebody has to",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          },
+          "sticker": "🧤"
+        },
+        {
+          "id": "a2",
+          "label": "I saw a video once, I got this",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "fossa": 1
+          },
+          "sticker": "📱"
+        },
+        {
+          "id": "a3",
+          "label": "I say it was like that when I got there",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          },
+          "sticker": "🤥"
+        },
+        {
+          "id": "a4",
+          "label": "I go around warning every single person",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "barbeiro": 1
+          },
+          "sticker": "📣"
+        },
+        {
+          "id": "a5",
+          "label": "I write a nice sign and tape it to the door",
+          "outcomeWeights": {
+            "copista": 2,
+            "cervejeira": 1
+          },
+          "sticker": "📝"
+        }
+      ],
+      "image": "question-671133075124f42e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Which complaint sounds most like you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "The weather. Too dry or way too rainy",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          },
+          "sticker": "🌧️"
+        },
+        {
+          "id": "a2",
+          "label": "My back",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          },
+          "sticker": "🦴"
+        },
+        {
+          "id": "a3",
+          "label": "People drop by unannounced (and I love it)",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "goliardo": 1
+          },
+          "sticker": "🚪"
+        },
+        {
+          "id": "a4",
+          "label": "Nothing gets done unless I do it",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          },
+          "sticker": "🧹"
+        },
+        {
+          "id": "a5",
+          "label": "The price of everything",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          },
+          "sticker": "💸"
+        }
+      ],
+      "image": "question-494d853dc17a092f.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The money's gone and it's only the 20th",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I'd already put some aside",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          },
+          "sticker": "🐷"
+        },
+        {
+          "id": "a2",
+          "label": "I bake brownies and sell them",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "reliquias": 1
+          },
+          "sticker": "🍫"
+        },
+        {
+          "id": "a3",
+          "label": "I sell something of mine with a great backstory",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "barbeiro": 1
+          },
+          "sticker": "📿"
+        },
+        {
+          "id": "a4",
+          "label": "Dinner at one friend's tonight, another tomorrow",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "cervejeira": 1
+          },
+          "sticker": "🍽️"
+        },
+        {
+          "id": "a5",
+          "label": "I take a gig nobody wants, it pays better",
+          "outcomeWeights": {
+            "fossa": 2,
+            "barbeiro": 1
+          },
+          "sticker": "🧽"
+        }
+      ],
+      "image": "question-d1c9d84b32adf558.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Someone just told you a secret",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "It dies with me. And with Paula",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "reliquias": 1
+          },
+          "sticker": "👯"
+        },
+        {
+          "id": "a2",
+          "label": "I write down the date, you never know",
+          "outcomeWeights": {
+            "copista": 2,
+            "fossa": 1
+          },
+          "sticker": "📅"
+        },
+        {
+          "id": "a3",
+          "label": "I've heard worse, go ahead",
+          "outcomeWeights": {
+            "fossa": 2,
+            "goliardo": 1
+          },
+          "sticker": "😏"
+        },
+        {
+          "id": "a4",
+          "label": "I'm already offering three solutions",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "cervejeira": 1
+          },
+          "sticker": "💡"
+        },
+        {
+          "id": "a5",
+          "label": "I listen quietly and offer some cake",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          },
+          "sticker": "🍰"
+        }
+      ],
+      "image": "question-4b7960ae4658eaab.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Toothache on a Sunday",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I'm at the mirror with my phone flashlight",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "copista": 1
+          },
+          "sticker": "🔦"
+        },
+        {
+          "id": "a2",
+          "label": "Clove tea, my grandma's recipe",
+          "outcomeWeights": {
+            "campones": 2,
+            "cervejeira": 1
+          },
+          "sticker": "🍵"
+        },
+        {
+          "id": "a3",
+          "label": "I tough it out silently (everyone knows)",
+          "outcomeWeights": {
+            "copista": 2,
+            "campones": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a4",
+          "label": "I get so dramatic somebody drives me",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          },
+          "sticker": "🎭"
+        },
+        {
+          "id": "a5",
+          "label": "I sleep and hope it goes away",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "fossa": 1
+          },
+          "sticker": "🛌"
+        }
+      ],
+      "image": "question-4cde3e5f116dda26.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What are (or were) you like at school?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gorgeous notebook, color-coded headings",
+          "outcomeWeights": {
+            "copista": 2,
+            "campones": 1
+          },
+          "sticker": "📓"
+        },
+        {
+          "id": "a2",
+          "label": "I passed, don't ask me how",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "fossa": 1
+          },
+          "sticker": "🎲"
+        },
+        {
+          "id": "a3",
+          "label": "I talked the teacher into moving the test",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a4",
+          "label": "I learned more fixing the classroom fan",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "goliardo": 1
+          },
+          "sticker": "🔧"
+        },
+        {
+          "id": "a5",
+          "label": "I wiped the board and even liked it",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          },
+          "sticker": "🧽"
+        }
+      ],
+      "image": "question-57a46354f53f9a0e.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What do they say about you at work (or school)?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Call them, they'll fix it, don't ask how”",
+          "outcomeWeights": {
+            "fossa": 1,
+            "barbeiro": 2
+          },
+          "sticker": "🆘"
+        },
+        {
+          "id": "a2",
+          "label": "“Knows everything before anyone else”",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "copista": 1
+          },
+          "sticker": "📡"
+        },
+        {
+          "id": "a3",
+          "label": "“Have them check it, they'll find the mistake”",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          },
+          "sticker": "🔎"
+        },
+        {
+          "id": "a4",
+          "label": "“Sold the project before it existed”",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          },
+          "sticker": "💼"
+        },
+        {
+          "id": "a5",
+          "label": "“If they miss one day this place stops”",
+          "outcomeWeights": {
+            "campones": 2,
+            "fossa": 1
+          },
+          "sticker": "🏗️"
+        }
+      ],
+      "image": "question-8fec2581671c876b.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Perfect day off:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Playing with plants and a late lunch",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          },
+          "sticker": "🪴"
+        },
+        {
+          "id": "a2",
+          "label": "A full house and food for an army",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          },
+          "sticker": "🍲"
+        },
+        {
+          "id": "a3",
+          "label": "Anywhere I've never been, light bag",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          },
+          "sticker": "🧭"
+        },
+        {
+          "id": "a4",
+          "label": "Me, a book and nobody talking to me",
+          "outcomeWeights": {
+            "copista": 2,
+            "fossa": 1
+          },
+          "sticker": "📖"
+        },
+        {
+          "id": "a5",
+          "label": "Finally taking that fan apart",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "fossa": 1
+          },
+          "sticker": "🔧"
+        }
+      ],
+      "image": "question-0b0f32e7e300c7a5.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Which of these lies have you told?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“It's the real thing, trust me”",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          },
+          "sticker": "💍"
+        },
+        {
+          "id": "a2",
+          "label": "“I'm almost done with my degree”",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "copista": 1
+          },
+          "sticker": "🎓"
+        },
+        {
+          "id": "a3",
+          "label": "“Yeah I know how, done it lots of times”",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "reliquias": 1
+          },
+          "sticker": "👍"
+        },
+        {
+          "id": "a4",
+          "label": "“It doesn't smell at all”",
+          "outcomeWeights": {
+            "fossa": 2,
+            "goliardo": 1
+          },
+          "sticker": "👃"
+        },
+        {
+          "id": "a5",
+          "label": "“Please, it was no trouble at all”",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          },
+          "sticker": "😅"
+        }
+      ],
+      "image": "question-64e555ed8c588171.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "campones",
+      "title": "Peasant farmer, like almost everybody",
+      "description": "Yeah, not this time. The huge majority of people in the Middle Ages worked the land, and going by your answers you'd be right there with them, complaining about the weather.\n\nThe day started with the sun and ended with the sun. Dinner was dark bread and a stew of whatever was in the garden, and a chunk of your harvest went to the lord of the land. On the bright side there were tons of saints' days off, there were village parties and everyone knew everyone's business, which, let's be honest, you'd love.\n\nAnd you're the one holding things together anywhere. Without peasants there was no king, no knight, not even a cathedral. If today you're the one who remembers to buy toilet paper, it's about the same job.",
+      "image": "outcome-bac67d171b749867.webp"
+    },
+    {
+      "key": "copista",
+      "title": "Monastery scribe",
+      "description": "You'd spend all day copying books by hand, letter by letter, in the cold. And you'd complain. We know because they did: there are medieval manuscripts with little notes from the scribe in the margin, stuff like “thank God, it will soon be dark.” That's the great-grandpa of “TGIF.”\n\nIt fits you because you do things right and suffer the whole time you're doing them. You catch the mistake on line 3 that nobody saw, redo everything, and then send a voice memo about how you had to redo it.\n\nThe good news is it was worth it. A lot of ancient books only made it to today because somebody got a sore back copying them. Go stretch.",
+      "image": "outcome-0967f68d73181b29.webp"
+    },
+    {
+      "key": "cervejeira",
+      "title": "The village ale brewer",
+      "description": "In medieval England the person brewing the ale was usually a woman, and she did it at home. When a batch was ready she'd hang a branch on a pole out front and boom, the house was a bar. People came, drank, shared the news and she knew everything.\n\nLook at your place right now and tell us that isn't it. Your friends drop by without warning, you complain while you're already putting the kettle on. You know who broke up, who got back together, who owes money. And you make a little cash on the side from something that started as a hobby.\n\nJust watch your losses, because half the village would ask to put it on their tab.",
+      "image": "outcome-a5565d77976fde46.webp"
+    },
+    {
+      "key": "barbeiro",
+      "title": "The one who cuts hair and pulls teeth",
+      "description": "Back then the barber cut hair, shaved faces, pulled teeth and even did bloodletting, all in the same spot. Trained doctors were pricey and rare, so people went to whoever had a razor. They say the red and white striped barber pole comes from that, from the blood and the rags.\n\nThat's so you. You don't know everything, but you get it done. You watch a 4-minute video and you're already taking apart the washing machine. People call you about plumbing, relationships and Excel, and you handle all three with the same confidence, which is a lot.\n\nAll we ask is that you know when to say “you should probably call somebody for that.”",
+      "image": "outcome-778ca36647f84f3a.webp"
+    },
+    {
+      "key": "goliardo",
+      "title": "Student going nowhere in particular",
+      "description": "They existed and even had a name: goliards. They were people who studied (or said they did), wandered from town to town and wrote songs in Latin about drinking, bad luck at gambling and other people's hypocrisy. A bunch of those lyrics ended up in a manuscript called Carmina Burana, and that's where the words to that epic movie trailer song come from, the one everybody knows and nobody can name.\n\nYou've got three majors started and one finished. You know a lot about things that aren't on any test. You can roll into a place knowing no one and by the next day you have somewhere to sleep, somewhere to eat and a nickname.\n\nJust know that life depended on having friends with houses. Be good to yours.",
+      "image": "outcome-e1d71f56ed9b4331.webp"
+    },
+    {
+      "key": "reliquias",
+      "title": "Seller of fake relics",
+      "description": "Look, it's a crime, but you'd be so good at it.\n\nIn the Middle Ages people traveled far to see saints' relics, and wherever there's a line there's a scam. Chaucer's Canterbury Tales, from the 1300s, has a character who carries a glass full of pig bones saying they're a saint's, and an old pillowcase he swears is Our Lady's veil.\n\nYou've never done anything on that level (we hope), but you've convinced a whole room of something you made up on the spot. When you tell a story it gets better than what happened, and even the people who were there like your version more.\n\nUse the gift for good: ask for discounts for your shy friends.",
+      "image": "outcome-1bfbacd7d9283606.webp"
+    },
+    {
+      "key": "fossa",
+      "title": "The cesspit cleaner",
+      "description": "Hang on, read to the end.\n\nIn England some people were hired just to empty cesspits, and they worked at night because of the smell. It was nasty. But it paid WELL.\n\nIt's a job for someone with a strong stomach and you've got one. When the drain clogs, when somebody gets sick in the car, when someone has to deliver the news nobody wants to deliver, it lands on you, and you go handle it while everyone else stands around saying how gross.\n\nA true story for lunch: in 1326 a Londoner known as Richard the Raker, who cleaned streets for a living, died because the wood in his outhouse was rotten and he fell in. Check your wood.",
+      "image": "outcome-069147c1d380203b.webp"
+    }
+  ],
+  "art": {
+    "cover": "gold donkey | WHAT WOULD / YOU BE IN / MEDIEVAL TIMES? | 👑 ⚔️ 🏰 | TAKE THE TEST",
+    "q4": "red 💸 📅 \"DAY 20\""
+  },
+  "cover": "cover-sf369701e37e1a7d2.webp"
+}

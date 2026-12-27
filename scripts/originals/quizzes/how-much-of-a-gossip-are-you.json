@@ -1,0 +1,753 @@
+{
+  "slug": "how-much-of-a-gossip-are-you",
+  "language": "en",
+  "version_of": "quao-fofoqueiro-voce-e",
+  "type": "PERSONALITY",
+  "title": "How much of a gossip are you? “Don't tell me” (scoots closer)",
+  "description": "For people who say “I hate gossip” and know who's dating who. Ten questions to measure your level, from turtle to parrot.",
+  "tags": [
+    "Funny",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody is a gossip. People are “well informed,” have “a concern” or “heard it by accident.” Here we call it by its name, with total respect, because without gossip the elevator would be a horrible place.\n\nAnswer thinking about the last one you heard. You remember which one. You kind of want to tell it right now.",
+    "what_youll_learn": "Your level, from 5% to 115%, and your animal, which goes from turtle all the way to parrot. Anyone over 80 also gets a warning about their volume in restaurants.",
+    "how_scoring_works": "Five levels, and each answer pulls mostly toward its own and a little toward the ones next to it. Light gossip is one thing, making up stories that wreck people's lives is another, and that second one doesn't count because it isn't funny."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A friend walks up saying “you're not gonna believe this”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "I really won't, and that's fine",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "“What?”",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📺",
+          "label": "I turned off the TV",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😏",
+          "label": "“I know. But go on, I want your version”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "I've pulled up a chair and ordered coffee",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        }
+      ],
+      "image": "question-0dc217a3fad8e9ab.webp"
+    },
+    {
+      "id": "q2",
+      "title": "They're arguing in the apartment next door",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔊",
+          "label": "I turned my movie up",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "I hoped it would be over soon",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔉",
+          "label": "I turned my movie down",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥛",
+          "label": "Glass against the wall",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚰",
+          "label": "I went for water in the kitchen, better acoustics",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-4cd209e721a64833.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Someone asked you to keep a secret",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤔",
+          "label": "I already forgot what it was",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I kept it",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "I told my pillow, we're married",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👤",
+          "label": "I told one person who knows nobody involved",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "I kept it, the person I told didn't",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-abb152fe03cf80ee.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The college couple deleted their photos together",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "❓",
+          "label": "What couple?",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "I heard from other people",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "I noticed, but didn't say anything",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔍",
+          "label": "I checked if they still follow each other",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📲",
+          "label": "Noticed within two hours, posted in three chats",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-1660bb2cdf3d6f9e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What do you do at the salon or barbershop?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "Close my eyes and rest",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Read a magazine",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👂",
+          "label": "Listen with a face like I'm reading a magazine",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎣",
+          "label": "Drop some bait and leave with three stories",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☁️",
+          "label": "Talk about the weather",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-3b214c0a432183b3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Someone you know drove by with someone you don't",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "I waved",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙂",
+          "label": "I thought it was nice",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "I thought about it the whole way home",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔢",
+          "label": "I checked the license plate",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "By the time they got home, their mom knew",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-0fdb96f6ea74aab9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "The group's telling a story you know, and it's wrong",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Not my problem",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "I let it go, maybe I'm the one who's wrong",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😬",
+          "label": "I make a face and wait for someone to ask",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "“Guys, no. Sit down, I'll start from the top”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☝️",
+          "label": "I correct just one detail",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-1c2226973035524b.webp"
+    },
+    {
+      "id": "q8",
+      "title": "How do you start a piece of gossip?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "I don't",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "“I probably shouldn't even say this”",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😇",
+          "label": "“Look, it's not gossip, it's concern”",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚰️",
+          "label": "“This stays right here”",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "“Did you hear about Vanessa?”",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        }
+      ],
+      "image": "question-b3eb3ae556b67561.webp"
+    },
+    {
+      "id": "q9",
+      "title": "The person's profile is private",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "Oh well",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "Guess that's that",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "I borrowed my sister's phone, she follows them",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥸",
+          "label": "I have another account for this. His name is Kevin",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔎",
+          "label": "I took a look at the profile pic, that one shows",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        }
+      ],
+      "image": "question-727b174e5d44d7dc.webp"
+    },
+    {
+      "id": "q10",
+      "title": "If your life turned into gossip, how would you react?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏳",
+          "label": "It'd take me a few years to find out",
+          "outcomeWeights": {
+            "g5": 5,
+            "g30": 3,
+            "g57": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😔",
+          "label": "I'd be upset",
+          "outcomeWeights": {
+            "g5": 3,
+            "g30": 4,
+            "g57": 3,
+            "g83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "I'd want to know who started it",
+          "outcomeWeights": {
+            "g5": 1,
+            "g30": 3,
+            "g57": 4,
+            "g83": 3,
+            "g115": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "I'd fix the dates",
+          "outcomeWeights": {
+            "g30": 1,
+            "g57": 3,
+            "g83": 4,
+            "g115": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "I'm the one who spread it",
+          "outcomeWeights": {
+            "g57": 1,
+            "g83": 3,
+            "g115": 5
+          }
+        }
+      ],
+      "image": "question-b141dbdc91236ee2.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "g5",
+      "title": "5% gossip: the turtle",
+      "description": "Someone dropped a bombshell on you and you said “oh, yeah?” They were devastated.\n\nYou find things out when the wedding invite arrives, or when the couple already split and you say to tell them both hi. Your friends tell you everything, because it's like talking to a safe. A safe with zero facial expression.\n\nRaise an eyebrow at least. They've earned it.",
+      "image": "outcome-3c79ed334028b334.webp"
+    },
+    {
+      "key": "g30",
+      "title": "30% gossip: the owl",
+      "description": "You listen, your eyes get big and you keep it.\n\nYou don't go hunting for stories, but if one lands on your branch you hear it to the end and ask two very good questions. You tell one person, always the same one, and you both think that isn't gossip.\n\nThat's a healthy level. You can go to a family lunch and come home with material without having caused any.",
+      "image": "outcome-b3efe893f373cd13.webp"
+    },
+    {
+      "key": "g57",
+      "title": "57% gossip: the cat in the window",
+      "description": "“Not that I'm looking.”\n\nYou know what time the neighbor gets home, what kind of car dropped off the woman in 32 and that she wasn't wearing the same outfit. It was an accident, you were watering the plant. The plant has been floating for a week.\n\nWhen things get quiet, you toss out a “so what happened with that thing?” and wait. Somebody always bites.",
+      "image": "outcome-1c806da9de858405.webp"
+    },
+    {
+      "key": "g83",
+      "title": "83% gossip: the meerkat",
+      "description": "A door slammed in the next building and you were already on your feet.\n\nYou have sources. The doorman, the nail tech, an old coworker who moved away and still sends reports. At a bar, you can keep up with your table and follow the next one, and when the next table asks for the check you get sad.\n\nWatch your volume. The person in the story is sitting behind you in one out of every five restaurants, we don't have the data, but we have the experience.",
+      "image": "outcome-59b1a19f2ccce131.webp"
+    },
+    {
+      "key": "g115",
+      "title": "115% gossip: the parrot",
+      "description": "You tell people their own gossip.\n\nIt's happened. They listened all the way to the end and said “that was me,” and you asked if it was March or April, so you could correct it. Your opening line is “you didn't hear this from me” and so is your closing line, because after you, everybody's heard it.\n\nThe country is really missing out by not putting you on the news. One request: there's a person who told you something while crying. Not that one.",
+      "image": "outcome-71b3400c15a5a067.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "teal",
+      "subject": [
+        {
+          "photo": "macaws",
+          "at": [
+            640,
+            235
+          ],
+          "wide": 430,
+          "share": [
+            860,
+            270,
+            380
+          ]
+        }
+      ],
+      "pocket": 800,
+      "pocketColour": "#007f86",
+      "stickers": [
+        [
+          "say",
+          1055,
+          190,
+          320,
+          6,
+          "okay so…"
+        ],
+        [
+          "sayl",
+          215,
+          260,
+          320,
+          -6,
+          "don't tell<br>anyone"
+        ],
+        [
+          "say",
+          1080,
+          560,
+          240,
+          -4,
+          "WHAT?!"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "HOW MUCH",
+            120,
+            165,
+            "#fff",
+            270
+          ],
+          [
+            "OF A GOSSIP",
+            270,
+            178,
+            "#ffe11a",
+            305
+          ],
+          [
+            "ARE YOU?",
+            425,
+            170,
+            "#fff",
+            270
+          ]
+        ],
+        "pocket": 0,
+        "stickers": [
+          [
+            "say",
+            1095,
+            110,
+            200,
+            6,
+            "okay so…"
+          ]
+        ],
+        "goAt": [
+          270,
+          556
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q1": "teal macaws say\"you won't believe…\" ☕"
+  },
+  "cover": "cover-s06ffb9fb92d86445.webp"
+}

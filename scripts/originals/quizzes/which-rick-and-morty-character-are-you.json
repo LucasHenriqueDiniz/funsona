@@ -1,0 +1,601 @@
+{
+  "slug": "which-rick-and-morty-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-rick-e-morty-voce-e-descubra-com-este-quiz",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Rick and Morty character are you? You want Rick, you get Jerry",
+  "description": "Rick, Morty, Summer, Beth, Jerry, Birdperson or Mr. Meeseeks. Ten questions to see who you'd be if a portal opened in your living room.",
+  "tags": [
+    "Series",
+    "TV",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "There's a universe where you're a genius who answers to nobody. This quiz was built to check if it's this one.\n\nTen questions with portals, family dinner, clones and a favor that got out of hand. Light spoilers for the early seasons, including the pickle one, which you've already seen on T-shirts.",
+    "what_youll_learn": "Which of the seven you are when things get tight, not in your profile picture. Jerry is one of the results. He's always one of the results, and we ask that you take the news sitting down.",
+    "how_scoring_works": "Each answer is worth 2 points to one character and 1 to another. Highest total wins. If there's a tie, the one that came up first stays, because not even Rick wanted to do that math."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A green portal opens in your living room",
+      "gif": "eg46Mum9gd9EYPKp9x",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧪",
+          "label": "I opened it. Don't touch",
+          "outcomeWeights": {
+            "rick": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😰",
+          "label": "I'll go, but only because someone has to get you back",
+          "outcomeWeights": {
+            "morty": 2,
+            "birdperson": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "I'm already on the other side, filming",
+          "outcomeWeights": {
+            "summer": 2,
+            "rick": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧭",
+          "label": "I posted about it in the neighborhood group",
+          "outcomeWeights": {
+            "jerry": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧹",
+          "label": "Who asked for this? Want it closed? Closing it now",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "beth": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Family breakfast",
+      "gif": "ifN4oz7TXlhzFR8A3p",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍳",
+          "label": "I showed up shirtless and left my plate dirty",
+          "outcomeWeights": {
+            "rick": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍷",
+          "label": "A glass of wine, please. It's 8:10",
+          "outcomeWeights": {
+            "beth": 2,
+            "rick": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥞",
+          "label": "I made pancakes for all. Nobody's said anything yet",
+          "outcomeWeights": {
+            "jerry": 2,
+            "meeseeks": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙄",
+          "label": "I ate standing up with one earbud in",
+          "outcomeWeights": {
+            "summer": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪶",
+          "label": "I gave thanks for the food with my eyes closed",
+          "outcomeWeights": {
+            "birdperson": 2,
+            "meeseeks": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "The wheel spun and picked your adventure",
+      "gif": "awdRSFInRWQYIaRuky",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎡",
+          "label": "I built the wheel. It's rigged",
+          "outcomeWeights": {
+            "rick": 2,
+            "summer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😭",
+          "label": "It landed on trash monster. Of course it did",
+          "outcomeWeights": {
+            "morty": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐴",
+          "label": "I have a horse to operate on at two, pass",
+          "outcomeWeights": {
+            "beth": 2,
+            "birdperson": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Any one, as long as it ends",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎉",
+          "label": "If there's a party in the middle, I'm in",
+          "outcomeWeights": {
+            "summer": 2,
+            "jerry": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Someone asks for a quick favor",
+      "gif": "3ohzdYhIoNVXYeNydW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Done. Can I disappear now?",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "rick": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤖",
+          "label": "I built a machine to do it and went for a drink",
+          "outcomeWeights": {
+            "rick": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛳",
+          "label": "I was the one asking, sorry",
+          "outcomeWeights": {
+            "jerry": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦅",
+          "label": "I gave my word. It will happen",
+          "outcomeWeights": {
+            "birdperson": 2,
+            "meeseeks": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💅",
+          "label": "I did it and charged them. Ten bucks",
+          "outcomeWeights": {
+            "summer": 2,
+            "beth": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Family therapy got booked",
+      "gif": "wPjefYuE0rU9KI4T7J",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥒",
+          "label": "I turned into a pickle to skip it",
+          "outcomeWeights": {
+            "rick": 2,
+            "summer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😢",
+          "label": "I went and talked for an hour and a half, alone",
+          "outcomeWeights": {
+            "jerry": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📅",
+          "label": "I booked it, and got there early",
+          "outcomeWeights": {
+            "beth": 2,
+            "birdperson": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍿",
+          "label": "I went for the gossip",
+          "outcomeWeights": {
+            "summer": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😫",
+          "label": "Existence is pain. Does that count as a topic?",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "morty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "It's your best friend's wedding",
+      "gif": "3o85xHnNKBvUPXj37a",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "My toast started badly and made everyone cry",
+          "outcomeWeights": {
+            "rick": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕊️",
+          "label": "I held back tears with honor",
+          "outcomeWeights": {
+            "birdperson": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "I even danced with the waiter",
+          "outcomeWeights": {
+            "summer": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧥",
+          "label": "I stayed and watched the coats",
+          "outcomeWeights": {
+            "morty": 2,
+            "meeseeks": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍢",
+          "label": "I served the appetizers. All of them",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "jerry": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Turns out there's a clone of you",
+      "gif": "XEsmlIR0D7Do8QYnJO",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧬",
+          "label": "One? There are hundreds. I'm the worst of them",
+          "outcomeWeights": {
+            "rick": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "What if I'm the clone?",
+          "outcomeWeights": {
+            "beth": 2,
+            "morty": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏫",
+          "label": "Great, the clone goes to class and I don't",
+          "outcomeWeights": {
+            "summer": 2,
+            "rick": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥺",
+          "label": "They're cooler than me, huh? You can say it",
+          "outcomeWeights": {
+            "jerry": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔵",
+          "label": "I'll call one more. And one more. And one more",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "jerry": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Things went bad and the whole town turned into monsters",
+      "gif": "TuJamytLgVX3w3OuSq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌀",
+          "label": "I'll switch dimensions and start over",
+          "outcomeWeights": {
+            "rick": 2,
+            "summer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "I go door to door apologizing",
+          "outcomeWeights": {
+            "morty": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩺",
+          "label": "I set up a first aid station in the garage",
+          "outcomeWeights": {
+            "beth": 2,
+            "meeseeks": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚗",
+          "label": "I know where there's a car with the keys in it",
+          "outcomeWeights": {
+            "summer": 2,
+            "rick": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "I stay until the last one's out",
+          "outcomeWeights": {
+            "birdperson": 2,
+            "morty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What never leaves your backpack?",
+      "gif": "udAKchxg21jJJHGuLp",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔫",
+          "label": "A portal gun and a little flask",
+          "outcomeWeights": {
+            "rick": 2,
+            "birdperson": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "My mom's phone number, written down",
+          "outcomeWeights": {
+            "morty": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔋",
+          "label": "A charger, and a taser",
+          "outcomeWeights": {
+            "summer": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪶",
+          "label": "I don't use a backpack. I have wings",
+          "outcomeWeights": {
+            "birdperson": 2,
+            "summer": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔪",
+          "label": "A scalpel. Good for everything",
+          "outcomeWeights": {
+            "beth": 2,
+            "rick": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Last line before the credits",
+      "gif": "cnFOozOeECFuqKApVT",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛸",
+          "label": "\"Wubba lubba dub dub\"",
+          "outcomeWeights": {
+            "rick": 2,
+            "birdperson": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "\"Aw, man... aw, man\"",
+          "outcomeWeights": {
+            "morty": 2,
+            "jerry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "\"I warned you. It's in the chat, go look\"",
+          "outcomeWeights": {
+            "summer": 2,
+            "beth": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💼",
+          "label": "\"Guys, I got a job!\"",
+          "outcomeWeights": {
+            "jerry": 2,
+            "meeseeks": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖐️",
+          "label": "\"That was it? What a relief\"",
+          "outcomeWeights": {
+            "meeseeks": 2,
+            "birdperson": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rick",
+      "title": "You're Rick",
+      "description": "You were already sick of this quiz by question three.\n\nRick invented a gun that opens a door to any universe and uses it to dodge conversations. You're kind of like that: you solve in ten minutes what the office argued about all week, then you disappear and don't pick up. Some people find you unbearable. They're the same people who call you when things blow up.\n\nTurning into a pickle doesn't count as therapy. Go.",
+      "gif": "3oEdv2AJQU4l5x43qo"
+    },
+    {
+      "key": "morty",
+      "title": "You're Morty",
+      "description": "Aw, man. You didn't even want to come.\n\nSomebody pulled you by the arm, nobody explained anything, and you're still the one asking if the thing you ran over is okay. You're scared, plenty. But when it's time to do the right thing, you're the one who stays, shaking, with the backpack on.\n\nYou still need to learn one short word: no. Practice in the mirror, then say it to your grandpa.",
+      "gif": "5KcqqfJ4NKCU2rtR89"
+    },
+    {
+      "key": "summer",
+      "title": "You're Summer",
+      "description": "Nobody invited her on adventures. When they did, she handled it better than both of them.\n\nYou know everything that goes on because you pay attention while they think you're on your phone. You talk back, claim what's yours and have guts to spare for someone nobody was taking seriously.\n\nAsk to go on the next one. Don't ask, announce it.",
+      "gif": "xyTU7YNeG5cG9BTzil"
+    },
+    {
+      "key": "beth",
+      "title": "You're Beth",
+      "description": "Horse surgeon, very proud of it, and don't you dare make a joke.\n\nYou're good at what you do and tired of proving it. You hold up the house, the job and everyone's mood, and sometimes you look out the window thinking about the other you, the one who took off with a jacket and a spaceship.\n\nBoth of them are great. This one just needs a vacation, and less wine at 8 a.m.",
+      "gif": "J1jL0Cw0AP4zijOqoj"
+    },
+    {
+      "key": "jerry",
+      "title": "You're Jerry",
+      "description": "Breathe. Sit down. We'll get through this together.\n\nYou get excited about little things, believe the ads and are truly happy when someone wants you in the photo. People laugh at you and you laugh too, a tiny bit late. But Jerry's the only one in the house who comes home from work happy on the days he has work, and no portal gun can make that.\n\nHungry for apples? They're tasty in every dimension.",
+      "gif": "idjnunwjD9CyAPbH5E"
+    },
+    {
+      "key": "birdperson",
+      "title": "You're Birdperson",
+      "description": "You don't say much, and when you do it sounds carved on a monument.\n\nYour friends never have to ask twice. You've carried heavy stuff you didn't tell anyone about, you forgive slowly and take promises way too seriously for the times we live in. In the group chat you reply \"received,\" and that's a hug.\n\nBe careful who you marry. That's all.",
+      "gif": "ZB28OvTnvk9xXQzCYY"
+    },
+    {
+      "key": "meeseeks",
+      "title": "You're Mr. Meeseeks",
+      "description": "Ooh, look at you!\n\nThey asked, you did it. Didn't even ask why. You live to cross things off the list and get a bad feeling in your chest when a task won't end, like helping somebody improve their golf game. At work they love you. At home too, for the same reason, and that's not as great.\n\nYou're allowed to exist without a request to fill. Try it for one afternoon.",
+      "gif": "l0IxZR0XBSSlBQhBS"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Adult Swim or the creators of Rick and Morty. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      }
+    ]
+  },
+  "art": {
+    "cover": "lime 🥒 | ARE YOU / A RICK / OR A JERRY? | 🧪 🛸 | TAKE THE TEST",
+    "scene": "Me2O8ydVPAHvUdSbI9"
+  },
+  "cover": "cover-se6462d3e54b8948a.webp"
+}

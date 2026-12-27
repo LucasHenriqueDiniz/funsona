@@ -1,0 +1,633 @@
+{
+  "slug": "which-video-game-console-are-you",
+  "language": "en",
+  "version_of": "qual-console-de-jogos-e-voce-5",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which video game console are you? Blow on the cartridge and answer",
+  "description": "PlayStation, Xbox, Nintendo Switch, Sega Genesis, or Game Boy? Ten questions about couches, controllers, and little brothers to find yours.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Video games say a lot about a person. Some people hand you the good controller, and some keep it and swear the other one \"is great too.\"\n\nTen questions and five machines, from the one that ate four batteries to the one that updates itself in the middle of the night. The brand war is all yours.",
+    "what_youll_learn": "Which of the five has your personality: the storyteller, the one that calls everybody over, the one that rides along in your backpack, the loud one, or the one that never breaks.",
+    "how_scoring_works": "Each answer gives 2 points to one console and 1 to another, and the one with the most powers on. Five answers per question, one for each, so nothing's rigged."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "There's only one good controller. Now what?",
+      "gif": "Qfd69wPa40NasI3FYW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "It's mine. I keep it in its own little bag",
+          "outcomeWeights": {
+            "playstation": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎮",
+          "label": "I have four identical ones",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✂️",
+          "label": "Split it in half. One side each",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Loser passes it over",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "I play alone, never had that problem",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "playstation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "What's on your shelf?",
+      "still": "dR7X1yCypKU.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📦",
+          "label": "A collector's edition, still sealed",
+          "outcomeWeights": {
+            "playstation": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☁️",
+          "label": "Almost nothing. It's all in the cloud",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "Some little figures",
+          "outcomeWeights": {
+            "switch": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📼",
+          "label": "A cartridge with no label. I know which is which",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔋",
+          "label": "A jar of batteries",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "switch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "It's loading. What do you do?",
+      "still": "cxXvYJyBlc4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "Admire the loading screen",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔀",
+          "label": "Open something else in the meantime",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚽",
+          "label": "Take it with me to the bathroom",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "Loading? What's that? Flip the switch and play",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "I wait. I know how to wait",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "playstation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Company's over",
+      "gif": "GRV40CnSAl7tXvrObr",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎬",
+          "label": "Showed them the prettiest scene in the game. Twice",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👤",
+          "label": "Made everyone their own profile",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👵",
+          "label": "Two minutes in, grandma was playing",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥟",
+          "label": "Challenged them. Loser gives up the last pizza roll",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "Stayed in my corner, but looked up",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "It broke",
+      "still": "CaAY-jAjm0w.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💌",
+          "label": "Mailed it in for repairs, with a note",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧾",
+          "label": "It's under warranty, receipt's in the folder",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "The stick drifts left on its own. We cope",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Smacked it on the side",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "This thing doesn't break",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Tough level. How do you get past it?",
+      "still": "7K7iGohHpWU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "For the story. I need to know what happens",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Call a friend to carry me",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗝️",
+          "label": "Found a secret on the way and forgot the level",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Sprinting, eyes shut",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔂",
+          "label": "Attempt number sixty, same face",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Sibling fight. What was yours?",
+      "gif": "Cux4Uy2hHiOoNxHtxz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "\"Don't skip the cutscene!\"",
+          "outcomeWeights": {
+            "playstation": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔐",
+          "label": "\"Who messed with my profile?\"",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏎️",
+          "label": "\"You knocked me off the track!\"",
+          "outcomeWeights": {
+            "switch": 2,
+            "mega_drive": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔌",
+          "label": "\"Here, take this controller.\" It was unplugged",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪫",
+          "label": "\"The batteries died, and it was you\"",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "switch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Rainy Sunday, couch and blanket",
+      "still": "ripbdd_IZXk.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎞️",
+          "label": "A game that looks like a movie",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍿",
+          "label": "A movie, on the console's streaming app",
+          "outcomeWeights": {
+            "xbox": 2,
+            "playstation": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏝️",
+          "label": "Taking care of my island",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥊",
+          "label": "A beat 'em up with the volume all the way up",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "Fitting little blocks together until it gets dark",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What's your profile picture?",
+      "still": "ripbdd_IZXk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌘",
+          "label": "Gorgeous artwork with a dramatic shadow",
+          "outcomeWeights": {
+            "playstation": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "A little avatar I built to look like me",
+          "outcomeWeights": {
+            "xbox": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐻",
+          "label": "A cute animal in a hat",
+          "outcomeWeights": {
+            "switch": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔤",
+          "label": "Three letters",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🟩",
+          "label": "A drawing in four shades of green",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "mega_drive": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What do people say when you leave the room?",
+      "gif": "yK3NRVICSRCNacHQ6E",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍷",
+          "label": "\"Great taste, but it'll cost you\"",
+          "outcomeWeights": {
+            "playstation": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "\"Shares everything, never asks for money\"",
+          "outcomeWeights": {
+            "xbox": 2,
+            "game_boy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎈",
+          "label": "\"Kind of ageless\"",
+          "outcomeWeights": {
+            "switch": 2,
+            "xbox": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "\"Loud, but a good one\"",
+          "outcomeWeights": {
+            "mega_drive": 2,
+            "switch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "\"You can always count on them\"",
+          "outcomeWeights": {
+            "game_boy": 2,
+            "xbox": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "playstation",
+      "title": "You're the PlayStation",
+      "description": "Showed up with a story, a soundtrack, and a tissue to lend.\n\nYou like things told well. You pick the movie, kill the lights, ask for quiet, and cry discreetly. You've got good taste and you know it. People complain you're expensive and come back every weekend, because a night with you is worth it.\n\nLet someone else pick the game tonight. Even if it's the tractor one.",
+      "still": "RkC0l4iekYo.2"
+    },
+    {
+      "key": "xbox",
+      "title": "You're the Xbox",
+      "description": "Headset on, six friends in the party, nobody playing yet.\n\nYou're a crew person. You share every subscription, learn your friend's friend's name, and save seats. You're practical, you get it done, you work. It stings when people forget to invite you, and nobody finds out, because you answer \"all good\" with a thumbs up.\n\nTell them it stung. They'll call you right away.",
+      "gif": "wb6cVYEljL0XUDU2Ot"
+    },
+    {
+      "key": "switch",
+      "title": "You're the Nintendo Switch",
+      "description": "Living room, bed, bus, grandma's house. Doesn't matter, you're already playing.\n\nYou adapt. You get along with kids, with 70-year-olds, and with that one difficult cousin. You look like pure fun and there's some serious discipline underneath. When a fight starts, you drop a kart race in the middle, and ten minutes later everyone's laughing except whoever got the blue shell.\n\nYou run out of battery too. Go sit in the dock for a bit.",
+      "still": "gUEhQ65FOJ8.2"
+    },
+    {
+      "key": "mega_drive",
+      "title": "You're the Sega Genesis",
+      "description": "Fast, loud, and full of strong opinions about 1993.\n\nYou're from the era of figuring it out with your bare hands. You talk loud, run ahead, use slang that came back in style without anyone telling you. You hate tutorials. You lent out a cartridge, it vanished, and you still blame the neighbor. And you still work, which is more than a lot of young stuff can say.\n\nBlow on it and go. It always worked.",
+      "still": "dR7X1yCypKU.1"
+    },
+    {
+      "key": "game_boy",
+      "title": "You're the Game Boy",
+      "description": "Fell down the stairs, off the bike, and out of the moving box. Turned on.\n\nYou're small, solid, and great company. You like simple things done right, you know the joy of a piece fitting perfectly, and you do a lot with four batteries. Screens got huge, and people still remember you with a soft spot even they can't explain.\n\nFind some good light and sit down. Just one more level.",
+      "still": "Nna-zWXRjcg.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Sony, Microsoft, Nintendo, or SEGA. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Nintendo Switch Hardware Overview",
+        "author": "Nintendo of America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=gUEhQ65FOJ8"
+      },
+      {
+        "title": "PS5 Hardware Reveal Trailer",
+        "author": "PlayStation, on YouTube",
+        "source": "https://www.youtube.com/watch?v=RkC0l4iekYo"
+      },
+      {
+        "title": "GIFs",
+        "author": "XBOX, on GIPHY",
+        "source": "https://giphy.com/xbox"
+      },
+      {
+        "title": "『メガドライブミニ２』全収録タイトル紹介映像",
+        "author": "SEGA, on YouTube",
+        "source": "https://www.youtube.com/watch?v=dR7X1yCypKU"
+      },
+      {
+        "title": "Game Boy – March 2025 – Nintendo Switch Online",
+        "author": "Nintendo of America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Nna-zWXRjcg"
+      },
+      {
+        "title": "GIFs",
+        "author": "playstation, on GIPHY",
+        "source": "https://giphy.com/playstation"
+      },
+      {
+        "title": "Play Like Never Before | PS5",
+        "author": "PlayStation, on YouTube",
+        "source": "https://www.youtube.com/watch?v=cxXvYJyBlc4"
+      },
+      {
+        "title": "PS5 Teardown: An up-close and personal look at the console hardware",
+        "author": "PlayStation, on YouTube",
+        "source": "https://www.youtube.com/watch?v=CaAY-jAjm0w"
+      },
+      {
+        "title": "Game Boy Advance –  Nintendo Classics – October 2026 Game Updates",
+        "author": "Nintendo of America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=7K7iGohHpWU"
+      },
+      {
+        "title": "Nintendo Switch First Time Use",
+        "author": "Nintendo of America, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ripbdd_IZXk"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 🎮 | WHICH CONSOLE / ARE YOU? | 🕹️ 🔋 | TAKE THE TEST",
+    "scene": "gUEhQ65FOJ8.1"
+  },
+  "cover": "cover-sce0f1d67ccc42189.webp"
+}

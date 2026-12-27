@@ -1,0 +1,795 @@
+{
+  "slug": "career-test",
+  "language": "en",
+  "version_of": "teste-vocacional",
+  "type": "PERSONALITY",
+  "title": "Free career test: which field fits you?",
+  "description": "Twelve questions, no sign-up, based on Holland's six types. At the end, the fields that fit you, with sample majors and jobs.",
+  "tags": [
+    "Personality",
+    "General Knowledge",
+    "Work"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "You're seventeen and some form wants to know what you'll be doing until you're seventy. Or you're forty with the same question, plus bills.\n\nThe questions follow the six types from John Holland, the American who published the theory in 1959 that we work best around people with similar interests. A lot of paid career tests use the same idea. We just cut the interview in a tie.",
+    "what_youll_learn": "Which of the six types shows up most in your answers: Realistic, Investigative, Artistic, Social, Enterprising or Conventional. Each one comes with what tends to fire you up, what wears you out and a list of majors and jobs to look into.",
+    "how_scoring_works": "Each answer gives 2 points to one type and 1 to another. Almost nobody is just one type, so check your second too. The result is a nudge to go research and doesn't replace talking to a counselor, which many schools and colleges offer for free."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "At the science fair, what was your part?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔨",
+          "label": "Building the volcano",
+          "outcomeWeights": {
+            "realista": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "Figuring out why it erupts",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎨",
+          "label": "The poster, with hand-drawn lettering",
+          "outcomeWeights": {
+            "artistico": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "Explaining it to the little kids walking by",
+          "outcomeWeights": {
+            "social": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Pulling a crowd and winning the prize",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗂️",
+          "label": "Splitting up tasks and enforcing the deadline",
+          "outcomeWeights": {
+            "convencional": 2,
+            "empreendedor": 1
+          }
+        }
+      ],
+      "image": "question-8d265665f4c0a15b.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Something at home stopped working",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪛",
+          "label": "Already opened it up",
+          "outcomeWeights": {
+            "realista": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "I'll look up what's wrong, for fun",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "It's a lamp now",
+          "outcomeWeights": {
+            "artistico": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "I think of the neighbor who fixes stuff and needs work",
+          "outcomeWeights": {
+            "social": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💳",
+          "label": "I'll sell the parts",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧾",
+          "label": "It's under warranty, and I know where the receipt is",
+          "outcomeWeights": {
+            "convencional": 2,
+            "investigativo": 1
+          }
+        }
+      ],
+      "image": "question-01b94ba5163380b7.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Which video do you watch to the end?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "Fixing up an old house",
+          "outcomeWeights": {
+            "realista": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌌",
+          "label": "Black holes, dinosaurs, how planes work",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎬",
+          "label": "Behind the scenes of movies and music videos",
+          "outcomeWeights": {
+            "artistico": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫶",
+          "label": "Someone's big comeback story",
+          "outcomeWeights": {
+            "social": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💰",
+          "label": "How someone started with nothing and got rich",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧼",
+          "label": "People organizing closets",
+          "outcomeWeights": {
+            "convencional": 2,
+            "artistico": 1
+          }
+        }
+      ],
+      "image": "question-a5e6988e03695f59.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Which class saved you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚽",
+          "label": "Gym, or anything outside the classroom",
+          "outcomeWeights": {
+            "realista": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧮",
+          "label": "Math, physics, biology",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖍️",
+          "label": "Art and creative writing",
+          "outcomeWeights": {
+            "artistico": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "The one with debates and group projects",
+          "outcomeWeights": {
+            "social": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏛️",
+          "label": "Student council. Not a class, but it saved me",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✅",
+          "label": "All of them, B average, notebook up to date",
+          "outcomeWeights": {
+            "convencional": 2,
+            "investigativo": 1
+          }
+        }
+      ],
+      "image": "question-13e24e8a3375efab.webp"
+    },
+    {
+      "id": "q5",
+      "title": "You get a free Saturday and ten dollars",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪴",
+          "label": "I buy soil and mess with my plants",
+          "outcomeWeights": {
+            "realista": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "Used bookstore. I leave with two books and change",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖌️",
+          "label": "Paint, paper, glue",
+          "outcomeWeights": {
+            "artistico": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Coffee with someone who needs to talk",
+          "outcomeWeights": {
+            "social": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛒",
+          "label": "I buy candy and resell it at the park",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗃️",
+          "label": "I finally organize that drawer",
+          "outcomeWeights": {
+            "convencional": 2,
+            "realista": 1
+          }
+        }
+      ],
+      "image": "question-e70ef99f09faf3ab.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What bugs you in a group project?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗯️",
+          "label": "Lots of talking and nobody doing",
+          "outcomeWeights": {
+            "realista": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "Nobody checked if the info is true",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "They copied what was done last year",
+          "outcomeWeights": {
+            "artistico": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "Somebody got left out",
+          "outcomeWeights": {
+            "social": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐌",
+          "label": "Taking forever to decide",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌪️",
+          "label": "Turning it in last minute in the wrong format",
+          "outcomeWeights": {
+            "convencional": 2,
+            "social": 1
+          }
+        }
+      ],
+      "image": "question-e97753787f5371b8.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Pick a place to spend the day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚜",
+          "label": "A farm or a workshop",
+          "outcomeWeights": {
+            "realista": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔭",
+          "label": "A lab or an observatory",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎪",
+          "label": "A recording studio",
+          "outcomeWeights": {
+            "artistico": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏥",
+          "label": "A school or a hospital",
+          "outcomeWeights": {
+            "social": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏢",
+          "label": "The boss's office",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏛️",
+          "label": "Behind the scenes at a bank. I want to see it balance",
+          "outcomeWeights": {
+            "convencional": 2,
+            "empreendedor": 1
+          }
+        }
+      ],
+      "image": "question-e9a1a3f77370ff40.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What do your friends call you for?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "Building furniture and lifting heavy stuff",
+          "outcomeWeights": {
+            "realista": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💻",
+          "label": "Figuring out what the doctor meant",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "Picking gifts, outfits and captions",
+          "outcomeWeights": {
+            "artistico": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😭",
+          "label": "Crying",
+          "outcomeWeights": {
+            "social": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤝",
+          "label": "Haggling for a discount",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧮",
+          "label": "Splitting the check",
+          "outcomeWeights": {
+            "convencional": 2,
+            "realista": 1
+          }
+        }
+      ],
+      "image": "question-7f65caf73b328cb9.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which of these have you said?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "\"Let me do it, it's faster\"",
+          "outcomeWeights": {
+            "realista": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "\"Is there a study on that?\"",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✨",
+          "label": "\"What if it were a different color?\"",
+          "outcomeWeights": {
+            "artistico": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫂",
+          "label": "\"But what about her, how did she end up?\"",
+          "outcomeWeights": {
+            "social": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "\"What would it take to close today?\"",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📌",
+          "label": "\"It says so on page three\"",
+          "outcomeWeights": {
+            "convencional": 2,
+            "investigativo": 1
+          }
+        }
+      ],
+      "image": "question-10437520eb0fe41b.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What matters most in a job?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "Not being stuck in one room",
+          "outcomeWeights": {
+            "realista": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "Learning hard things",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎨",
+          "label": "Freedom to do it my way",
+          "outcomeWeights": {
+            "artistico": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Knowing I helped someone that day",
+          "outcomeWeights": {
+            "social": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚀",
+          "label": "Moving up and getting paid for results",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛟",
+          "label": "Stability and vacation on the calendar",
+          "outcomeWeights": {
+            "convencional": 2,
+            "social": 1
+          }
+        }
+      ],
+      "image": "question-bdbc10b876e8455c.webp"
+    },
+    {
+      "id": "q11",
+      "title": "You're put in charge of the office party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔌",
+          "label": "I'll handle the sound and the grill",
+          "outcomeWeights": {
+            "realista": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "I calculate wings per person. There's a formula",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "The theme, decor and playlist are mine",
+          "outcomeWeights": {
+            "artistico": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "I watch for whoever's alone in the corner",
+          "outcomeWeights": {
+            "social": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "I line up sponsors",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "social": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📅",
+          "label": "List, payments, receipts",
+          "outcomeWeights": {
+            "convencional": 2,
+            "empreendedor": 1
+          }
+        }
+      ],
+      "image": "question-49914470b9b43061.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Ten years from now, what do you want to hear?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏗️",
+          "label": "\"You're the one who built this?\"",
+          "outcomeWeights": {
+            "realista": 2,
+            "investigativo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "\"You found out what nobody knew\"",
+          "outcomeWeights": {
+            "investigativo": 2,
+            "realista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎬",
+          "label": "\"I could tell it was yours\"",
+          "outcomeWeights": {
+            "artistico": 2,
+            "empreendedor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙏",
+          "label": "\"I only made it because of you\"",
+          "outcomeWeights": {
+            "social": 2,
+            "convencional": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏆",
+          "label": "\"You started from zero\"",
+          "outcomeWeights": {
+            "empreendedor": 2,
+            "artistico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧩",
+          "label": "\"This place stops without you\"",
+          "outcomeWeights": {
+            "convencional": 2,
+            "social": 1
+          }
+        }
+      ],
+      "image": "question-b52fcf1b945d3dc8.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "realista",
+      "title": "Realistic: you think with your hands",
+      "description": "They handed you the manual and you'd already put it together. There's one screw left over, but it works.\n\nYou like results you can grab: an engine that starts, a wall that stands, a plant that took, an animal that got better. Meetings about meetings slowly kill you.\n\nLook into: mechanical and civil engineering, agriculture, veterinary science, electrician work, auto mechanics, culinary arts, kinesiology, aviation, carpentry. Trade school counts for a lot here, and plenty of good jobs only ask for that.",
+      "image": "outcome-813b7a9163e31458.webp"
+    },
+    {
+      "key": "investigativo",
+      "title": "Investigative: you want to know why",
+      "description": "\"Because I said so\" was never an answer for you, and your mom remembers that phase well.\n\nYou can spend three hours on one problem just to see where it breaks, and a graph makes you happy. What wears you out is deciding based on other people's hunches.\n\nLook into: pre-med, biology, chemistry, physics, math, data science, programming, pharmacy, psychology, economics, archaeology. If you can, try undergrad research early. It's the best way to tell love from plain curiosity.",
+      "image": "outcome-c46af2f5368d8ad1.webp"
+    },
+    {
+      "key": "artistico",
+      "title": "Artistic: you do it differently even when they ask for the same",
+      "description": "It was just a science fair poster and you spent all night picking the font.\n\nYou need a corner where you can make things up. Flexible hours help, a boss asking for \"the same as the competitor's\" doesn't. Can you make a living at it? Yes, and almost always by mixing it with something else at first.\n\nLook into: design, architecture, advertising, film, music, English, fashion, game design, journalism, photography, animation. Build a portfolio before you pick a college.",
+      "image": "outcome-20d58e94afd95e6e.webp"
+    },
+    {
+      "key": "social",
+      "title": "Social: people are your subject",
+      "description": "At lunch there was a line to talk to you, and it wasn't about the test.\n\nYou explain well, listen even better and end up drained when the day was rough on other people. The work that suits you has a face and a name. What gets you down is eight hours alone with a spreadsheet.\n\nLook into: education, nursing, social work, physical therapy, psychology, human resources, speech therapy, occupational therapy, tourism. Talk to people already in the field, because it's beautiful and it's tiring.",
+      "image": "outcome-acaeda74c8bbffae.webp"
+    },
+    {
+      "key": "empreendedor",
+      "title": "Enterprising: you'd sell other people their own ideas",
+      "description": "In fifth grade you were already reselling candy at a profit. Nobody asked for a report and you made one.\n\nYou persuade, decide fast and like a goal, as long as it's yours. Routine with no competition puts you to sleep, and red tape does something worse.\n\nLook into: business administration, pre-law, international business, marketing, sales management, public relations, logistics, event planning, real estate. Try running a tiny business while you study. Messing up with twenty bucks teaches just as much and hurts less.",
+      "image": "outcome-10d9cbf2fce16b18.webp"
+    },
+    {
+      "key": "convencional",
+      "title": "Conventional: with you the numbers add up",
+      "description": "Your folders have subfolders. When someone asks \"where's that contract?\", the whole floor looks at you.\n\nYou like clear rules, numbers that match and finishing a list. The world talks a lot about creativity and leans on people like you to get paid on the right day. What wears you out is other people's mess.\n\nLook into: accounting, library science, actuarial science, information technology, statistics, public administration, office administration, quality control. Government jobs tend to be a good fit too.",
+      "image": "outcome-d7e4383a7eed906d.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue penguin | CAREER / TEST | 🎓 💼 🔬 | WHICH FIELD FITS?"
+  },
+  "cover": "cover-sdfe0a7243184207c.webp"
+}

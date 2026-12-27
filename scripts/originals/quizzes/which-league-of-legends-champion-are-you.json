@@ -1,0 +1,732 @@
+{
+  "slug": "which-league-of-legends-champion-are-you",
+  "language": "en",
+  "version_of": "que-liga-das-lendas-sou-campeao-i",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which League of Legends champion are you? Match found",
+  "description": "Garen, Lux, Lee Sin, Ezreal, Teemo, Yasuo, Jinx, or Thresh? Ten questions before someone dodges and sends everybody back to the queue.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "League has over 170 champions and we picked eight, because you can tell who someone is by their main before they open their mouth.\n\nTen questions about chat, the jungle, mushrooms, and that friend who only plays one lane. You can finish during a respawn timer.",
+    "what_youll_learn": "Who you are on the Rift and who gets muted because of you. Works if you play, if you quit and swear you quit, and if you've only watched Arcane.",
+    "how_scoring_works": "Each answer gives 2 points to one champion and 1 to another. You get whoever totals the most. Nothing here is ranked, so a wrong click won't cost you any LP."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Five seconds left in champ select",
+      "gif": "BkRPSctNLILlaEir8C",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗡️",
+          "label": "Same pick as always. Everyone knows",
+          "outcomeWeights": {
+            "garen": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "I type \"gl hf everyone!\" with a heart",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌬️",
+          "label": "Lock mine in and don't talk to anybody",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💎",
+          "label": "The prettiest one, in the priciest skin",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "Whichever one will make someone leave the game",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛓️",
+          "label": "Wait for everyone and fill whatever's missing",
+          "outcomeWeights": {
+            "thresh": 2,
+            "lee_sin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A long-lost friend shows up in the pouring rain",
+      "still": "D4L0OkSrsI8.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☔",
+          "label": "Shared my umbrella, no questions asked",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Hugged way too hard",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "Talked for two hours straight",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Got mad and missed them, in that order",
+          "outcomeWeights": {
+            "jinx": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "Lit a light so they could find the way",
+          "outcomeWeights": {
+            "lux": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "There's a noise in the bushes",
+      "gif": "2T0V4g4oqimIzvmDD6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍄",
+          "label": "It's me",
+          "outcomeWeights": {
+            "teemo": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛡️",
+          "label": "Also me, with a sword",
+          "outcomeWeights": {
+            "garen": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚀",
+          "label": "Fired a rocket in there to check",
+          "outcomeWeights": {
+            "jinx": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👂",
+          "label": "Listened to the breathing. There's two",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔆",
+          "label": "Lit the whole thing up",
+          "outcomeWeights": {
+            "lux": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪝",
+          "label": "Dragged them out by the foot",
+          "outcomeWeights": {
+            "thresh": 2,
+            "lee_sin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "You all started a band. What's your part?",
+      "still": "fmI_Ndrxy14.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥁",
+          "label": "Drums, using things that aren't drums",
+          "outcomeWeights": {
+            "jinx": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪈",
+          "label": "Flute, with my back to the crowd",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "Vocals, and I'm the album cover",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Security. Nobody gets on stage",
+          "outcomeWeights": {
+            "garen": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "Lights and hype",
+          "outcomeWeights": {
+            "lux": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👕",
+          "label": "Sell the shirts and secretly shuffle the setlist",
+          "outcomeWeights": {
+            "teemo": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Your team is getting crushed, one minute left",
+      "gif": "jGWTjQaVB3DbJUeM9l",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "We've got this. I've seen worse",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "Now it's getting good for me",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏀",
+          "label": "I launched it from across the court",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦶",
+          "label": "One kick. I only need one",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "I tampered with the scoreboard",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧱",
+          "label": "I defend until the very last second",
+          "outcomeWeights": {
+            "garen": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Sunday afternoon with nothing to do",
+      "still": "0nlJuwO0GDs.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "Took apart the toaster",
+          "outcomeWeights": {
+            "jinx": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧘",
+          "label": "Meditated. Fell asleep sitting up",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏺",
+          "label": "Went for a walk, came back with a 2,000-year-old vase",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏋️",
+          "label": "Gym, lunch, gym",
+          "outcomeWeights": {
+            "garen": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "Planted a little something on the neighbor's path",
+          "outcomeWeights": {
+            "teemo": 2,
+            "thresh": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍰",
+          "label": "Visited three people and brought cake",
+          "outcomeWeights": {
+            "lux": 2,
+            "garen": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "A green light is coming out of the basement",
+      "gif": "FsdBIIDRzWhLkP8jVc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏮",
+          "label": "Went down. I am the green light",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "Ran down yelling the name of my hometown",
+          "outcomeWeights": {
+            "garen": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏺",
+          "label": "There's gotta be an artifact down there!",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Shut the door and set a trap in front of it",
+          "outcomeWeights": {
+            "teemo": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Played a sad song for the ghost",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔦",
+          "label": "Brought my own light",
+          "outcomeWeights": {
+            "lux": 2,
+            "ezreal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "A video of you leaked",
+      "gif": "xgS4NwONKwJJJohMd8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😖",
+          "label": "Missing the easiest shot in the world",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "Singing into a hairbrush at the mirror",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤭",
+          "label": "Snickering behind a bush",
+          "outcomeWeights": {
+            "teemo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎂",
+          "label": "Blowing up my own birthday cake",
+          "outcomeWeights": {
+            "jinx": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐶",
+          "label": "Crying at a dog movie",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫳",
+          "label": "It's just a hand pulling the camera away",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What were you like in school?",
+      "still": "oKt58b7AwJc.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👔",
+          "label": "Class president, shirt tucked in",
+          "outcomeWeights": {
+            "garen": 2,
+            "lux": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫥",
+          "label": "Never around when they took attendance",
+          "outcomeWeights": {
+            "teemo": 2,
+            "ezreal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Passed without opening a book, and bragged",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧪",
+          "label": "They made me switch schools over the science lab",
+          "outcomeWeights": {
+            "jinx": 2,
+            "yasuo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Back row, knowing everybody's secrets",
+          "outcomeWeights": {
+            "thresh": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏰",
+          "label": "Up at five to train before class",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "garen": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Someone you love did something really dumb",
+      "still": "F5tSoaJ93ac.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫂",
+          "label": "Hugged first, yelled after",
+          "outcomeWeights": {
+            "jinx": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Told them the truth, gently",
+          "outcomeWeights": {
+            "lux": 2,
+            "lee_sin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪝",
+          "label": "Went over and pulled them out by the arm",
+          "outcomeWeights": {
+            "thresh": 2,
+            "garen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌧️",
+          "label": "I've been that person. Sat down next to them",
+          "outcomeWeights": {
+            "yasuo": 2,
+            "jinx": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🃏",
+          "label": "Cracked a joke to break the ice",
+          "outcomeWeights": {
+            "ezreal": 2,
+            "teemo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍵",
+          "label": "Waited for the dust to settle. I've got patience",
+          "outcomeWeights": {
+            "lee_sin": 2,
+            "thresh": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "garen",
+      "title": "You're Garen",
+      "description": "DEMACIA! There, I said it all.\n\nYou're direct: walk forward, spin, done. You like order, a kept promise, and dinner on time. Some people think you're simple, and they're the same people who call you when things get rough, because you take the hits, sit for a sec, and come back good as new.\n\nCome out of the bush once in a while. You're scaring the guests.",
+      "still": "oKt58b7AwJc.2"
+    },
+    {
+      "key": "lux",
+      "title": "You're Lux",
+      "description": "Laughs even with a red health bar.\n\nYou walk into a place and the lighting improves, sometimes literally. You're an optimist on purpose, knowing everything you know, and you keep some things you figure your family wouldn't get. When someone pushes you too far, out comes a beam the size of a highway.\n\nTell somebody what you're keeping. More people are glowing in secret than you'd think.",
+      "still": "aR-KAldshAE.3"
+    },
+    {
+      "key": "lee_sin",
+      "title": "You're Lee Sin",
+      "description": "Can't see a thing and saw it all before anyone else.\n\nYou've got discipline, calm, and a kick people remember for years. You practice what nobody sees. One time in ten, you send the enemy the wrong way and act like that was the plan. The other nine go on video.\n\nForgive yourself for that one kick. You're the only one still thinking about it.",
+      "gif": "3ohzdOo2N45lelOi40"
+    },
+    {
+      "key": "ezreal",
+      "title": "You're Ezreal",
+      "description": "Already left, already came back, and brought something that isn't yours.\n\nYou're fast, curious, and a little cocky, with good reason about seventy percent of the time. You vanish mid-conversation and reappear across the room. You send a plan clear across the map just to see if it lands.\n\nWhen you miss, tell it anyway. Your fail stories are better than your win stories.",
+      "still": "aR-KAldshAE.2"
+    },
+    {
+      "key": "teemo",
+      "title": "You're Teemo",
+      "description": "So cute. Lies.\n\nYou've got cheeks, you've got a hat, and you've left a mushroom in the path of every person who ever annoyed you. Nobody sees you coming, nobody can prove a thing. Fighting is a hassle, so you wait, and giggle to yourself, real quiet, in the middle of the bushes.\n\nYour friends know who you are and hang out with you anyway. That's love, Captain.",
+      "still": "Qj48qHM1MXE.1"
+    },
+    {
+      "key": "yasuo",
+      "title": "You're Yasuo",
+      "description": "Zero kills, ten deaths, total confidence.\n\nYou've got style, wind in your hair indoors, and an old hurt you handle by not saying much. You've taken the blame for something you didn't do. You start badly, everyone gives up, and then comes a play so pretty the whole table shuts up.\n\nGo back home one of these days. There are people there who want to apologize.",
+      "still": "D4L0OkSrsI8.1"
+    },
+    {
+      "key": "jinx",
+      "title": "You're Jinx",
+      "description": "It exploded. Was it supposed to? It is now.\n\nYou get bored in forty seconds and fix that with glitter, noise, or a rocket. You're funny, you build stuff out of junk, you name your tools. Under the mess is someone who just wants people to stay, and who tests them to see if they'll leave.\n\nWhoever stuck around after the third explosion isn't going anywhere. You can put the rocket away.",
+      "still": "JoHRzfKrdtk.2"
+    },
+    {
+      "key": "thresh",
+      "title": "You're Thresh",
+      "description": "Come on over. It's just a little lantern.\n\nYou've got a fisherman's patience. You hang in the corner, drop the bait, reel someone into a conversation, and they only notice after they've told you everything. You're great at yanking a friend out of trouble, with a hook, no permission asked.\n\nLet them know the lantern is there to help. Nobody's clicked it in years, and your face is to blame.",
+      "still": "Sv95nBi7ulQ.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Riot Games. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Jinx, the Loose Cannon (ft. Djerv) | Login Screen - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=JoHRzfKrdtk"
+      },
+      {
+        "title": "Tales of Runeterra: Demacia | “Before Glory” - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=oKt58b7AwJc"
+      },
+      {
+        "title": "Warriors | Season 2020 Cinematic - League of Legends (ft. 2WEI and Edda Hayes)",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=aR-KAldshAE"
+      },
+      {
+        "title": "GIFs",
+        "author": "League of Legends, on GIPHY",
+        "source": "https://giphy.com/leagueoflegends"
+      },
+      {
+        "title": "Teemo: Champion Spotlight | Gameplay - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Qj48qHM1MXE"
+      },
+      {
+        "title": "Kin of the Stained Blade | Spirit Blossom 2020 Cinematic - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=D4L0OkSrsI8"
+      },
+      {
+        "title": "Thresh: Champion Spotlight | Gameplay - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=Sv95nBi7ulQ"
+      },
+      {
+        "title": "Warriors (ft. Imagine Dragons) | Worlds 2014 - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=fmI_Ndrxy14"
+      },
+      {
+        "title": "Get Jinxed (ft. Djerv) | Official Music Video - League of Legends",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=0nlJuwO0GDs"
+      },
+      {
+        "title": "Imagine Dragons & JID - Enemy (from the series Arcane: League of Legends) | Official Music Video",
+        "author": "League of Legends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=F5tSoaJ93ac"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 💥 | LEAGUE OF / LEGENDS: / WHO ARE YOU? | 🍄 ⚔️ | TAKE THE TEST",
+    "scene": "JoHRzfKrdtk.2"
+  },
+  "cover": "cover-s496629d291e623e1.webp"
+}

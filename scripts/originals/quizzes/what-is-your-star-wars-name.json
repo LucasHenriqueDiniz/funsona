@@ -1,0 +1,733 @@
+{
+  "slug": "what-is-your-star-wars-name",
+  "language": "en",
+  "version_of": "qual-e-o-meu-nome-star-wars",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "What's your Star Wars name? Get it, plus the job that comes with it",
+  "description": "Jedi, Sith, pilot, smuggler, droid or the repair crew. Ten questions and you walk out with a name, a job and a problem.",
+  "tags": [
+    "Movies",
+    "Cinema",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "There's an old trick where you mash up pieces of your name and your mom's to make a Star Wars name. It always comes out sounding like allergy medicine.\n\nHere the name comes with a job offer. Ten questions, and you leave with a new identity and somewhere to clock in across the galaxy.",
+    "what_youll_learn": "What you'd be called, where your money would come from and who'd be after you. We made the names up, so don't go looking for them in an encyclopedia.",
+    "how_scoring_works": "Each answer gives 2 points to one role and 1 to another. Whichever role piles up the most hands you a name. Nobody leaves nameless. The droid just got a number."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What kind of place did you come from?",
+      "gif": "RLKbCYRD4EtzUVkbMt",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏜️",
+          "label": "A desert where nothing ever happened",
+          "outcomeWeights": {
+            "jedi": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏰",
+          "label": "A dark palace with a dramatic leak",
+          "outcomeWeights": {
+            "sith": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚀",
+          "label": "The back of a moving ship",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛖",
+          "label": "A village that raises other people's kids",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏭",
+          "label": "An assembly line",
+          "outcomeWeights": {
+            "droide": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏛️",
+          "label": "A family that fights at dinner with an agenda",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🛠️",
+          "label": "A repair shop. I was born on lunch break",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "contrabandista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A hologram pops up asking for help",
+      "gif": "l1AsUvwEEBorHpMpG",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧘",
+          "label": "I grabbed my robe and left",
+          "outcomeWeights": {
+            "jedi": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔧",
+          "label": "I fixed the picture, it was all static",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "droide": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💸",
+          "label": "I get paid up front, half now",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "I translated. It said \"please\" in three languages",
+          "outcomeWeights": {
+            "droide": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "What an interesting opportunity",
+          "outcomeWeights": {
+            "sith": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📍",
+          "label": "I'm in. I need an address",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🏁",
+          "label": "First one there wins, right?",
+          "outcomeWeights": {
+            "piloto": 2,
+            "contrabandista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Screaming match in the Senate",
+      "gif": "3JSQbdjxtufjnQjjHb",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "I asked to speak and waited out all eighty of them",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗳️",
+          "label": "I voted for both sides. I love a fight",
+          "outcomeWeights": {
+            "sith": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕯️",
+          "label": "I stayed in the hallway meditating",
+          "outcomeWeights": {
+            "jedi": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "The minutes have eleven errors",
+          "outcomeWeights": {
+            "droide": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔌",
+          "label": "I was under the table swapping the mic cable",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "droide": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "I fell asleep. Wake me when there's a ship",
+          "outcomeWeights": {
+            "piloto": 2,
+            "mandaloriano": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "A furry little creature finds you in the woods",
+      "gif": "xTiIzAXqvtYBwPlh3W",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥫",
+          "label": "I gave it half my snack",
+          "outcomeWeights": {
+            "jedi": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪵",
+          "label": "It tied me to a pole. We're still negotiating",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👑",
+          "label": "It thinks I'm a god. I haven't corrected it",
+          "outcomeWeights": {
+            "droide": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧸",
+          "label": "It travels with me now. Don't ask",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔩",
+          "label": "It stole my screwdriver and fixed the bike",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📯",
+          "label": "I let it honk the horn",
+          "outcomeWeights": {
+            "piloto": 2,
+            "mandaloriano": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Something just blew up at the base",
+      "gif": "xT1R9MXLM9UoKquLXa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "I took off right through the smoke",
+          "outcomeWeights": {
+            "piloto": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙄",
+          "label": "I SAID that part was from last year",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "droide": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😈",
+          "label": "That was me. And I'm not apologizing",
+          "outcomeWeights": {
+            "sith": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧯",
+          "label": "I got everyone out. Then I found someone to blame",
+          "outcomeWeights": {
+            "jedi": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📊",
+          "label": "Our odds of survival are three percent",
+          "outcomeWeights": {
+            "droide": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "I'd already left. I felt something off",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "sith": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Someone compliments you a little too much",
+      "gif": "9VrBXYYI5w4ZHyUbFF",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😏",
+          "label": "Keep going",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍸",
+          "label": "I said thanks and asked what they wanted",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥶",
+          "label": "I stayed silent under my helmet",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Compliment logged. Accuracy 62%",
+          "outcomeWeights": {
+            "droide": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😳",
+          "label": "My ears turned red and I hit my head on the ship",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍃",
+          "label": "True beauty is in the present moment",
+          "outcomeWeights": {
+            "jedi": 2,
+            "droide": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Your robot is complaining again",
+      "gif": "3o84sBJxpPt6g6MRdC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤖",
+          "label": "I am the robot",
+          "outcomeWeights": {
+            "droide": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛢️",
+          "label": "He's got a point, his joint is dry",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧑‍✈️",
+          "label": "Then he can fly the thing",
+          "outcomeWeights": {
+            "piloto": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "I traded him in. I missed him. I traded back",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔪",
+          "label": "I took him apart and rebuilt him in silence",
+          "outcomeWeights": {
+            "sith": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏅",
+          "label": "I gave him a title. Huge improvement",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "droide": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Someone challenges you to a duel",
+      "gif": "SLpBGUBZMSKvwKs7mW",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕊️",
+          "label": "I switched off my blade and asked a question",
+          "outcomeWeights": {
+            "jedi": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌅",
+          "label": "I set it for dawn, with wind and capes",
+          "outcomeWeights": {
+            "sith": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "I fired while they were still talking",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "I said yes. It lasted two seconds",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏎️",
+          "label": "I suggested a race instead",
+          "outcomeWeights": {
+            "piloto": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍽️",
+          "label": "I invited them to dinner and they forgot the duel",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "contrabandista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Where do you keep your money?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌱",
+          "label": "I have none. It's freeing and awful",
+          "outcomeWeights": {
+            "jedi": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛸",
+          "label": "Inside the left wing",
+          "outcomeWeights": {
+            "piloto": 2,
+            "contrabandista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Under four different names",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧰",
+          "label": "It became spare parts. It always does",
+          "outcomeWeights": {
+            "mecanico": 2,
+            "piloto": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👶",
+          "label": "It goes to the community",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏦",
+          "label": "Invested in an empire",
+          "outcomeWeights": {
+            "sith": 2,
+            "diplomata": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🧾",
+          "label": "I don't get paid. We need to talk about that",
+          "outcomeWeights": {
+            "droide": 2,
+            "diplomata": 1
+          }
+        }
+      ],
+      "image": "question-d932a40261eff441.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What noise wakes you up?",
+      "gif": "8JT7Me9l6mhITvsMAT",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "Silence. That's when something's up",
+          "outcomeWeights": {
+            "jedi": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌬️",
+          "label": "My own breathing",
+          "outcomeWeights": {
+            "sith": 2,
+            "droide": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎛️",
+          "label": "The engine changing pitch",
+          "outcomeWeights": {
+            "piloto": 2,
+            "mecanico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👣",
+          "label": "A creak on the stairs",
+          "outcomeWeights": {
+            "contrabandista": 2,
+            "mandaloriano": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "A tiny green hand on my face",
+          "outcomeWeights": {
+            "mandaloriano": 2,
+            "jedi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔔",
+          "label": "A treaty notification",
+          "outcomeWeights": {
+            "diplomata": 2,
+            "sith": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🔋",
+          "label": "I don't sleep. I recharge",
+          "outcomeWeights": {
+            "droide": 2,
+            "mecanico": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "jedi",
+      "title": "Kael Varo, Jedi",
+      "description": "You own one robe, one lightsaber and nothing else.\n\nKael Varo walks into a room and people lower their voices without knowing why. You listen more than you talk, you're bad at meditating because you overthink it, and you've been in nine fights to stop one. Half the galaxy feeds you for free.\n\nWho's after you: a former student and the guy who runs the inn.",
+      "gif": "xUNda2mNXwWvCIwVXi"
+    },
+    {
+      "key": "sith",
+      "title": "Darth Venor, Sith",
+      "description": "You picked the name yourself, in front of the mirror, wearing the cape.\n\nVenor has ambition, a dark conference room and zero patience for people who show up late. Every plan works right up to the last page, because you always stop to explain it. Deep down there's a person who just wanted to be invited.\n\nWho's after you: your apprentice. House rules.",
+      "gif": "l3diDDBbh34H93sB2"
+    },
+    {
+      "key": "piloto",
+      "title": "Lira Sandeve, pilot",
+      "description": "\"We can fit through there,\" said Lira. They could not. Lira did.\n\nYou drive like someone who owes money, and you talk to the ship. You've got a helmet with a sticker on it, a nickname nobody can explain and a permanent window seat. On solid ground you get kind of awkward, like a fish on carpet.\n\nWho's after you: the insurance company.",
+      "gif": "l1ug8uqUUA0bC2SOs"
+    },
+    {
+      "key": "contrabandista",
+      "title": "Bram Dornel, smuggler",
+      "description": "The cargo is flour. It was always flour.\n\nBram Dornel has one smile, three passports and one rule: don't get attached. That rule's been broken six times, five for a kid and once for a pet. You haggle over the price, the deadline and your own arrest.\n\nWho's after you: everybody, and half of them just want to know if you're okay.",
+      "gif": "3ornk7TgUdhjhTYgta"
+    },
+    {
+      "key": "mandaloriano",
+      "title": "Vira Kadesh, of Mandalore",
+      "description": "You won't take the helmet off even to eat soup.\n\nVira Kadesh charges a lot, shows up on time and says four words a day, two of them \"no.\" A promise counts for more than the payment. One day they asked you to deliver a tiny little something and you didn't. Now you're a mom, or a dad, or both.\n\nWho's after you: a line, sorted by price.",
+      "gif": "ifBRcEBUNKEySBtoHS"
+    },
+    {
+      "key": "droide",
+      "title": "RX-7T, droid",
+      "description": "Protocol unit with way too much personality.\n\nYou know six million ways to say that was going to go wrong. You organize, you calculate, you warn, you get ignored, you survive and you file it. You've got one loose screw and a heart that isn't in the manual.\n\nWho's after you: the recycling department. Keep walking.",
+      "gif": "QatNT2QxM8kqCeoIEN"
+    },
+    {
+      "key": "diplomata",
+      "title": "Oren Talisse, diplomat",
+      "description": "You stopped a war over lunch and nobody ever heard about it.\n\nOren Talisse memorizes the names of every minister's kids, changes outfits nine times a trip and disagrees with a smile. You know the toughest door opens with the right question, and the second toughest opens with pliers, which are in your bag.\n\nWho's after you: a very pale senator.",
+      "gif": "3o6nUOeX5TWbKC2M80"
+    },
+    {
+      "key": "mecanico",
+      "title": "Pim Ostrava, repair crew",
+      "description": "Don't touch it. It's working and we don't know why.\n\nPim Ostrava fixes hyperdrives with wire and chewing gum, has grease on the diploma and names the wrenches. The pay is bad, you sleep under other people's ships and you hear everything said around them. When the hero says \"we made it,\" you're the one who made it.\n\nWho's after you: customers. All in a hurry.",
+      "gif": "gj16XE8hwT3kmilNsS"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Lucasfilm or Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      }
+    ]
+  },
+  "art": {
+    "cover": "teal 🪐 | YOUR NAME IN / STAR WARS | 🚀 🤖 | FIND OUT",
+    "scene": "ifBRcEBUNKEySBtoHS"
+  },
+  "cover": "cover-se9490a396a9ae01b.webp"
+}

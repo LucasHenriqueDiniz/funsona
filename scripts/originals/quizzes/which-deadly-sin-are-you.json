@@ -1,0 +1,587 @@
+{
+  "slug": "which-deadly-sin-are-you",
+  "language": "en",
+  "version_of": "qual-pecado-capital-voce-cometeu-essa-semana",
+  "type": "PERSONALITY",
+  "title": "Which deadly sin did you commit this week?",
+  "description": "Envying someone's trip, gluttony on a Monday, too lazy to reply “ok.” There are seven sins and one of them was yours in the last few days.",
+  "tags": [
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody gets through a whole week without committing at least one of the seven, even if it's just envying the neighbor's parking spot. Nobody here is going to ask if you're a good person. We want to know what you've been up to since Monday.",
+    "what_youll_learn": "Your result is the sin that showed up most in your week, with what probably happened and a penance you can do at home. Retake it every week, it usually changes (or it doesn't, and then we should talk).",
+    "how_scoring_works": "There are 10 questions and each answer counts toward one or two sins. If you want to impress someone: the first list had eight and came from a desert monk named Evagrius, in the 4th century. About two hundred years later Pope Gregory the Great trimmed it to seven, and sadness, which used to count, eventually turned into sloth."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What did you do Monday night?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ordered in. And dessert from another place",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          },
+          "sticker": "🍰"
+        },
+        {
+          "id": "a2",
+          "label": "Nothing, very proudly",
+          "outcomeWeights": {
+            "preguica": 2,
+            "soberba": 1
+          },
+          "sticker": "🛋️"
+        },
+        {
+          "id": "a3",
+          "label": "Picked a fight with my banking app",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          },
+          "sticker": "🏦"
+        },
+        {
+          "id": "a4",
+          "label": "Watched stories of people on vacation",
+          "outcomeWeights": {
+            "inveja": 2,
+            "preguica": 1
+          },
+          "sticker": "✈️"
+        },
+        {
+          "id": "a5",
+          "label": "Posted that I worked out",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          },
+          "sticker": "🏋️"
+        }
+      ],
+      "image": "question-b4bb1e052d6cf70d.webp"
+    },
+    {
+      "id": "q2",
+      "title": "There's an unlabeled yogurt in the fridge (at work or at home)",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "There was",
+          "outcomeWeights": {
+            "gula": 2,
+            "avareza": 1
+          },
+          "sticker": "😋"
+        },
+        {
+          "id": "a2",
+          "label": "I tape up a note with the fridge rules",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          },
+          "sticker": "📝"
+        },
+        {
+          "id": "a3",
+          "label": "I write my name on it",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          },
+          "sticker": "✍️"
+        },
+        {
+          "id": "a4",
+          "label": "Fancy brand. Who even buys that?",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          },
+          "sticker": "🤨"
+        },
+        {
+          "id": "a5",
+          "label": "I ask whose it is, starting with one suspect",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          },
+          "sticker": "🕵️"
+        }
+      ],
+      "image": "question-ce71565f7651e4df.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Which screenshot is on your phone from this week?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "An essay of a text I never sent",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          },
+          "sticker": "📜"
+        },
+        {
+          "id": "a2",
+          "label": "The profile of someone I don't even know",
+          "outcomeWeights": {
+            "inveja": 2,
+            "luxuria": 1
+          },
+          "sticker": "🔎"
+        },
+        {
+          "id": "a3",
+          "label": "A “hey stranger” I'm still analyzing",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          },
+          "sticker": "💬"
+        },
+        {
+          "id": "a4",
+          "label": "A coupon",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          },
+          "sticker": "🏷️"
+        },
+        {
+          "id": "a5",
+          "label": "A compliment someone gave me",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          },
+          "sticker": "👏"
+        }
+      ],
+      "image": "question-51779d451dc55637.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The neighbor got a new car",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Saw it from one window. Then the other one",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          },
+          "sticker": "🪟"
+        },
+        {
+          "id": "a2",
+          "label": "I'm the one who told them to buy that one",
+          "outcomeWeights": {
+            "soberba": 2,
+            "preguica": 1
+          },
+          "sticker": "😎"
+        },
+        {
+          "id": "a3",
+          "label": "Imagine the insurance on that thing",
+          "outcomeWeights": {
+            "avareza": 2,
+            "inveja": 1
+          },
+          "sticker": "💸"
+        },
+        {
+          "id": "a4",
+          "label": "And parked it crooked",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          },
+          "sticker": "📐"
+        },
+        {
+          "id": "a5",
+          "label": "Car? I noticed who got out of it",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "inveja": 1
+          },
+          "sticker": "😍"
+        }
+      ],
+      "image": "question-382e7783dfb6d5f2.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Your alarm went off",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Snooze, snooze, snooze, snooze",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a2",
+          "label": "I almost threw it across the room",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          },
+          "sticker": "😡"
+        },
+        {
+          "id": "a3",
+          "label": "I was already up, I beat it every day",
+          "outcomeWeights": {
+            "soberba": 2,
+            "avareza": 1
+          },
+          "sticker": "😌"
+        },
+        {
+          "id": "a4",
+          "label": "I got up only for the coffee",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          },
+          "sticker": "☕"
+        },
+        {
+          "id": "a5",
+          "label": "I stayed in bed thinking about someone",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "preguica": 1
+          },
+          "sticker": "💭"
+        }
+      ],
+      "image": "question-2349a66d71db3bda.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Someone asked to borrow money",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Wow, right now of all times”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          },
+          "sticker": "😅"
+        },
+        {
+          "id": "a2",
+          "label": "I lent it and already told two people",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          },
+          "sticker": "📣"
+        },
+        {
+          "id": "a3",
+          "label": "I didn't see the message (I did)",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          },
+          "sticker": "🙈"
+        },
+        {
+          "id": "a4",
+          "label": "Again???",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          },
+          "sticker": "😤"
+        },
+        {
+          "id": "a5",
+          "label": "Sure, but you pay me back in chicken nuggets",
+          "outcomeWeights": {
+            "gula": 2,
+            "soberba": 1
+          },
+          "sticker": "🥟"
+        }
+      ],
+      "image": "question-db97407a5c841b22.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Saturday morning, no plans",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Saturday doesn't have a morning",
+          "outcomeWeights": {
+            "preguica": 2,
+            "ira": 1
+          },
+          "sticker": "🛌"
+        },
+        {
+          "id": "a2",
+          "label": "Bakery",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          },
+          "sticker": "🥐"
+        },
+        {
+          "id": "a3",
+          "label": "Cologne on, off to the farmers market, you never know",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          },
+          "sticker": "🌸"
+        },
+        {
+          "id": "a4",
+          "label": "I'll go see if that thing went on sale",
+          "outcomeWeights": {
+            "avareza": 2,
+            "soberba": 1
+          },
+          "sticker": "🛍️"
+        },
+        {
+          "id": "a5",
+          "label": "Everyone's at the beach and look at me",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          },
+          "sticker": "🏖️"
+        }
+      ],
+      "image": "question-285201b47561192f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "In your last meeting (or class) you thought:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I'd do this better",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          },
+          "sticker": "😏"
+        },
+        {
+          "id": "a2",
+          "label": "This could've been an email",
+          "outcomeWeights": {
+            "preguica": 2,
+            "ira": 1
+          },
+          "sticker": "📧"
+        },
+        {
+          "id": "a3",
+          "label": "Are there going to be snacks?",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          },
+          "sticker": "🍪"
+        },
+        {
+          "id": "a4",
+          "label": "One more “circle back” and I walk out",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          },
+          "sticker": "🚪"
+        },
+        {
+          "id": "a5",
+          "label": "That person has such a nice voice",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "inveja": 1
+          },
+          "sticker": "😍"
+        }
+      ],
+      "image": "question-114eb6767b418b29.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Somebody congratulated you on something you did",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Took them long enough",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          },
+          "sticker": "💅"
+        },
+        {
+          "id": "a2",
+          "label": "So-and-so got a way better congrats",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          },
+          "sticker": "😒"
+        },
+        {
+          "id": "a3",
+          "label": "Congrats don't pay the bills",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          },
+          "sticker": "🧾"
+        },
+        {
+          "id": "a4",
+          "label": "I hope they don't ask me to do it again",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          },
+          "sticker": "😬"
+        },
+        {
+          "id": "a5",
+          "label": "Was there cake?",
+          "outcomeWeights": {
+            "gula": 2,
+            "inveja": 1
+          },
+          "sticker": "🍰"
+        }
+      ],
+      "image": "question-69d04f6060525bc4.webp"
+    },
+    {
+      "id": "q10",
+      "title": "End of the day. What's still bugging you?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Something somebody said on Wednesday",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          },
+          "sticker": "🗣️"
+        },
+        {
+          "id": "a2",
+          "label": "A photo of a certain person at a hotel",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          },
+          "sticker": "🏨"
+        },
+        {
+          "id": "a3",
+          "label": "A $7.99 shipping fee",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          },
+          "sticker": "📦"
+        },
+        {
+          "id": "a4",
+          "label": "That last piece I left to be polite",
+          "outcomeWeights": {
+            "gula": 2,
+            "ira": 1
+          },
+          "sticker": "🍕"
+        },
+        {
+          "id": "a5",
+          "label": "Left me on read",
+          "outcomeWeights": {
+            "luxuria": 3
+          },
+          "sticker": "👁️"
+        }
+      ],
+      "image": "question-94cfccac30212e5a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gula",
+      "title": "Gluttony",
+      "description": "This week you picked the restaurant by the dessert photo and asked about lunch while you were still eating breakfast.\n\nThere was also that tray going around the table. You said “just a little piece,” and the little piece needed two plates. And when the party was at someone else's place, you're the one who found the kitchen and made friends with whoever was frying. Look, out of the seven, this one gets you sued the least.\n\nPenance: split your next sweet with someone, and split it down the middle, without keeping the side with more filling.",
+      "image": "outcome-df8d5315bc9c0e68.webp"
+    },
+    {
+      "key": "preguica",
+      "title": "Sloth",
+      "description": "There's a message on your phone that only needed an “ok.” It's been three days. Now so much time has passed that “ok” would be weird and you'll have to make up a story, which is way more work than the ok.\n\nThis week you also stepped around a sock in the hallway about six times, very gracefully, and calculated how much longer you could stay in bed if you didn't wash your hair. You never get that math wrong.\n\nPenance: pick up the sock. Just the sock. If you feel like doing something else after that, go for it, that's rare.",
+      "image": "outcome-f4315068cebcc805.webp"
+    },
+    {
+      "key": "inveja",
+      "title": "Envy",
+      "description": "Who on earth travels that much? With what money?\n\nYou didn't say anything, of course, you just liked it and went back to look at the photo again, then checked out the hotel's page, then the price, then closed everything feeling kind of bitter about life. There was also the neighbor's parking spot, the hair on that person at the gym who wakes up ready and your cousin who “didn't even study” and passed.\n\nLook, everybody gets jealous, but yours comes with research. You can use that: if you already know what the hotel costs, half the trip is planned.\n\nPenance: compliment one of these people without sticking a “but” on the end.",
+      "image": "outcome-861c633664c5239b.webp"
+    },
+    {
+      "key": "ira",
+      "title": "Wrath",
+      "description": "The guy on the motorcycle. The 4-minute voice memo. The app that decided to update right then. The line you picked that stopped moving. And that was just Tuesday.\n\nThis week you typed out a whole essay, deleted it, typed a shorter one and sent a “no worries 👍” that fooled nobody. You slammed a door and blamed the wind. You argued in the shower with someone who wasn't there, and you won.\n\nSometimes you're right, we know. But the girl at customer service didn't build the system.\n\nPenance: apologize to whoever got the leftovers. You know who.",
+      "image": "outcome-8ed68e0cd43166c5.webp"
+    },
+    {
+      "key": "soberba",
+      "title": "Pride",
+      "description": "“I told you so.” How many times this week? Guess a number. It was more.\n\nYou fixed someone's grammar in the group chat, explained a movie to a person who had just watched it and, when they asked who made the dessert, you waited two little seconds on purpose before saying it was you. And the dessert was great, that's the problem.\n\nWe bet you were already thinking this is the best result of the seven.\n\nPenance: let someone teach you a thing you already know. All the way to the end. No “mm-hm, I know.”",
+      "image": "outcome-0a9d3122ae69245d.webp"
+    },
+    {
+      "key": "avareza",
+      "title": "Greed",
+      "description": "You have a bag full of bags. There are ketchup packets from 2022 in your fridge. There's a scented candle somebody gave you that you've never lit because it's “for an occasion.”\n\nThis week someone asked for a bite of your sandwich and you said “sure” with the face of a person at a funeral. You also saw a three-for-one-price deal and grabbed all three, and you don't even use that stuff.\n\nHanging on to things feels safe, we get it. But perfume goes bad and clothes go out of style, so at some point you have to use them.\n\nPenance: light the candle TODAY. Today is the occasion.",
+      "image": "outcome-88ce1d4347936d70.webp"
+    },
+    {
+      "key": "luxuria",
+      "title": "Lust",
+      "description": "Relax, you can tell this one in front of your mom.\n\nThis week there was an old photo liked at 2 a.m., by accident (sure), and unliked half a second later, which is worse, because the notification gets there anyway. There was cologne for a run to the bakery. There was you walking down the same aisle three times because a certain someone was at the end of it.\n\nYou also reread an entire chat from 2023 “to find an address.”\n\nPenance: either say hi already or quit rehearsing. One hi. Maybe somebody on the other end is looking for an address too.",
+      "image": "outcome-68775abeebde242f.webp"
+    }
+  ],
+  "art": {
+    "cover": "red raccoon | WHICH SIN / DID YOU / COMMIT? | 😈 🔥 🍕 | CONFESS HERE"
+  },
+  "cover": "cover-sf4bd495250bcdde0.webp"
+}

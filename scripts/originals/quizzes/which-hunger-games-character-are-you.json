@@ -1,0 +1,689 @@
+{
+  "slug": "which-hunger-games-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-jogos-vorazes-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Hunger Games character are you? Katniss or Effie?",
+  "description": "Katniss, Peeta, Effie, Haymitch, Maysilee or President Snow. Ten questions to find out who you'd be in Panem. New movie fans welcome.",
+  "tags": [
+    "Movies",
+    "Books",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "\"Sunrise on the Reaping\" got everybody crying over Haymitch all over again, and now half the theater wants to be from District 12. Just so you know, District 12 doesn't have central heating.\n\nThis test doesn't ask if you'd win the Games, because almost nobody would. It asks who you are before, during and especially after, when it's time to smile for the interview. Spoilers for the books.",
+    "what_youll_learn": "Which of six you are: Katniss, Peeta, Effie, Haymitch, Maysilee or Snow. If you get Snow, the other people in your house have a right to know.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another. Nobody gets Snow by accident. You have to answer about four times with that same cold blood."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "There's no food at home",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏹",
+          "label": "I went into the woods and came back with dinner",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤲",
+          "label": "I split mine and said I already ate",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍴",
+          "label": "No what? Oh my gosh, and the silverware?",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍾",
+          "label": "I traded a bottle for a loaf of bread",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "Not in my house",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        }
+      ],
+      "image": "question-ad6a6999c15f7660.webp"
+    },
+    {
+      "id": "q2",
+      "title": "They called your name over the mic",
+      "gif": "N6QBgJfTRlNWE",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "I walked up with a stone face",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💅",
+          "label": "I fixed my posture and smiled",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✂️",
+          "label": "I made a comment they cut in editing",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "I waved. I organized the thing",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧",
+          "label": "I searched the crowd for my family",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Someone you can't stand needs help",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😒",
+          "label": "I help, while complaining",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "I help. Don't even think",
+          "outcomeWeights": {
+            "peeta": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📒",
+          "label": "I help and now they owe me",
+          "outcomeWeights": {
+            "snow": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "First they ask nicely",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪢",
+          "label": "I watch from far off and toss a rope at the last second",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-b7a7c9e6b5a59aeb.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Time to pick an outfit",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎒",
+          "label": "Whatever has pockets",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💐",
+          "label": "The one they liked last time",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👠",
+          "label": "That's seven fittings and a wig",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥱",
+          "label": "Same as yesterday",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌹",
+          "label": "White, spotless, with a flower",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗡️",
+          "label": "Whatever makes everyone else feel bad",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "snow": 1
+          }
+        }
+      ],
+      "image": "question-4980e9dca34b1da9.webp"
+    },
+    {
+      "id": "q5",
+      "title": "How do you win people over?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "I don't, I just do it and they follow",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "I tell a story and everybody cries",
+          "outcomeWeights": {
+            "peeta": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "With one look and eight seconds of silence",
+          "outcomeWeights": {
+            "snow": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "With manners, snacks and a schedule",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "I tell the truth in the worst way possible",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-937bea971c77974b.webp"
+    },
+    {
+      "id": "q6",
+      "title": "You found out a rule is unfair",
+      "gif": "xT0BKMXfdN05gTC1XO",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "I broke it in front of everyone",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔎",
+          "label": "I found a loophole and used it on whoever wrote it",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✒️",
+          "label": "I wrote the rule",
+          "outcomeWeights": {
+            "snow": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😳",
+          "label": "First I got embarrassed, then I got mad",
+          "outcomeWeights": {
+            "effie": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕊️",
+          "label": "I don't let it change who I am",
+          "outcomeWeights": {
+            "peeta": 2,
+            "maysilee": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "What do you do with an ugly present?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧣",
+          "label": "Wear it the next day, with love",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😒",
+          "label": "\"How brave,\" and look right at them",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏹",
+          "label": "Trade it for arrows",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗓️",
+          "label": "I left it on a table in 2019",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "katniss": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗃️",
+          "label": "Keep it. You never know",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-dbd06f9a8456f2d6.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Can't sleep. Why?",
+      "gif": "d4bn7bQpySATvQbe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😢",
+          "label": "I dream about who I couldn't help",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎨",
+          "label": "I stay up painting what I saw in the dream",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "I'm going over tomorrow's schedule",
+          "outcomeWeights": {
+            "effie": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔪",
+          "label": "I sleep during the day, holding a knife",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👂",
+          "label": "Somebody said something about me and I need a name",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "snow": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "What do people say about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "\"Looks mad, but isn't\"",
+          "outcomeWeights": {
+            "katniss": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍞",
+          "label": "\"Way too good for this place\"",
+          "outcomeWeights": {
+            "peeta": 2,
+            "effie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏰",
+          "label": "\"If you're late, they'll die\"",
+          "outcomeWeights": {
+            "effie": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥃",
+          "label": "\"They were right, but they could've said it nicer\"",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "They say it quietly",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        }
+      ],
+      "image": "question-b1bde9df84339051.webp"
+    },
+    {
+      "id": "q10",
+      "title": "It's over. You're at a house in the country",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👪",
+          "label": "With the same people as always, saying nothing",
+          "outcomeWeights": {
+            "katniss": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌼",
+          "label": "I planted some flowers out front",
+          "outcomeWeights": {
+            "peeta": 2,
+            "snow": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦆",
+          "label": "Raising geese. Badly",
+          "outcomeWeights": {
+            "haymitch": 2,
+            "peeta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "I redecorated in two days",
+          "outcomeWeights": {
+            "effie": 2,
+            "maysilee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌹",
+          "label": "Alone. Me and the roses",
+          "outcomeWeights": {
+            "snow": 2,
+            "haymitch": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📌",
+          "label": "I wear my pin even to the gas station",
+          "outcomeWeights": {
+            "maysilee": 2,
+            "katniss": 1
+          }
+        }
+      ],
+      "image": "question-ab3735f24d27f31a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "katniss",
+      "title": "You're Katniss",
+      "description": "You didn't want to be anybody's symbol. You wanted your sister to have dinner.\n\nYou deal with it first and feel it later, sometimes years later. You're terrible at parties, at speeches and at noticing somebody likes you. But when someone squeezes the people you love, the bow is already in your hand and nobody saw where it came from.\n\nYou don't have to volunteer every single time. Let somebody else raise their hand, just to see what it's like.",
+      "gif": "3oEduSukjhWJYJSPm0"
+    },
+    {
+      "key": "peeta",
+      "title": "You're Peeta",
+      "description": "Burned the bread, got yelled at and tossed it to her anyway.\n\nPeeta is strong, knows how to talk to a crowd and chose to be good in a place that paid him not to be. You've got that same gentle stubbornness. People mistake it for being naive, until they realize you knew everything and were kind anyway.\n\nJust don't make the big confession on TV before you tell the person. That gets you a broken vase.",
+      "gif": "3o7TKPBoFJ4N1HX1VS"
+    },
+    {
+      "key": "effie",
+      "title": "You're Effie",
+      "description": "That is mahogany!\n\nYou care about the napkin because that's the way you found to care about people. Schedule, wig, shoes that hurt, everything in place while the world falls apart. It took you a while to see what was wrong around you. When you did, you picked the right side, and you stayed on time.\n\nYou can let your hair down a little. We'll still recognize you without the lashes.",
+      "gif": "14jzNduVEwJDDq"
+    },
+    {
+      "key": "haymitch",
+      "title": "You're Haymitch",
+      "description": "You crack jokes because the other option is telling the whole story.\n\nBefore he was District 12's drunk, he was a sharp kid who loved a girl and used the arena against the people who ran it. He paid big for that. You used to be lighter than you are now too, and whoever showed up lately thinks you've always been like this.\n\nYou take care of people while grumbling. They know it's care. Drink some water between comebacks.",
+      "gif": "8ZwOZVuDyLGd5bbHNX"
+    },
+    {
+      "key": "maysilee",
+      "title": "You're Maysilee",
+      "description": "The sharpest tongue in the district, with the best accessory.\n\nMaysilee looked like just the stuck-up rich girl, and in the arena she was the bravest one in the room. That mockingjay pin was hers before it was Katniss's. You also make a bad first impression and don't even fix it, because it's fun. Whoever sticks around till Monday finds a ridiculous amount of loyalty.\n\nHold on to the pin. One day it'll land with someone who needs it.",
+      "gif": "W8JGlx2iCC0QCV4W6k"
+    },
+    {
+      "key": "snow",
+      "title": "You're President Snow",
+      "description": "Snow lands on top. You've already said something like that about the line at the grocery store.\n\nYou watch, you take notes and you pay it back the moment it hurts most, in a low voice with a rose on your lapel. You don't raise your voice because you don't need to. There's an old hurt from when you were young that you turned into a method.\n\nWe're not giving you advice, out of fear. Just notice that nobody's laughed around you in a while.",
+      "gif": "7oSgK3NtoKVqn83rUU"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Suzanne Collins or Lionsgate. The GIFs come from the official Lionsgate and Hunger Games channels on GIPHY and play straight from there.",
+    "works": [
+      {
+        "title": "GIFs from the movies",
+        "author": "The Hunger Games, on GIPHY",
+        "source": "https://giphy.com/thehungergames"
+      },
+      {
+        "title": "Other GIFs from the movies",
+        "author": "Lionsgate, on GIPHY",
+        "source": "https://giphy.com/lionsgate"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#ff7a00+#ffa21a",
+      "subject": [
+        {
+          "photo": "mockingbird",
+          "at": [
+            660,
+            200
+          ],
+          "wide": 230,
+          "share": [
+            920,
+            190,
+            200
+          ]
+        }
+      ],
+      "pocket": 690,
+      "pocketColour": "flames",
+      "stickers": [
+        [
+          "flame",
+          200,
+          260,
+          230,
+          -8
+        ],
+        [
+          "flame",
+          1100,
+          250,
+          190,
+          8
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHO ARE YOU",
+            115,
+            130
+          ],
+          [
+            "IN THE HUNGER",
+            250,
+            200,
+            "#ffe11a"
+          ],
+          [
+            "GAMES?",
+            400,
+            200,
+            "#ffe11a"
+          ]
+        ],
+        "pocket": 520,
+        "stickers": [
+          [
+            "flame",
+            1110,
+            130,
+            140,
+            8
+          ]
+        ],
+        "goAt": [
+          300,
+          548
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "scene": "3oEduSukjhWJYJSPm0"
+  },
+  "cover": "cover-s23667d7633abf9e6.webp"
+}

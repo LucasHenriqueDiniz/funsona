@@ -1,0 +1,685 @@
+{
+  "slug": "which-wednesday-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-wandinha-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Wednesday character are you? Her, Enid or Thing",
+  "description": "Are you Wednesday, Enid, Thing, Uncle Fester, Agnes or Netflix's mushiest couple? Ten questions and a verdict without a smile.",
+  "tags": [
+    "Series",
+    "TV",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Some people are Wednesday and some people bought the outfit. Both kinds are welcome here, but the result is going to know the difference.\n\nIt's ten questions about shared rooms, parties, secrets and hugs. The hug takes down a lot of people who think they're dark. There are a few spoilers from both seasons.",
+    "what_youll_learn": "If you're Wednesday, Enid, Thing, Uncle Fester, Agnes or Gomez and Morticia together, because in that case the result is one whole couple. And what Wednesday would write about you in her novel.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another. If you picked every dark answer just to get Wednesday, we noticed, and the most she'd do about it is raise an eyebrow."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Your room now has a roommate",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📏",
+          "label": "Tape on the floor, exactly down the middle",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌈",
+          "label": "I made a sign with both our names",
+          "outcomeWeights": {
+            "enid": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗄️",
+          "label": "I can sleep in any drawer",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👁️",
+          "label": "They don't know I live here too",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "Yay! Want to swap clothes?",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        }
+      ],
+      "image": "question-3820a56bef417537.webp"
+    },
+    {
+      "id": "q2",
+      "title": "There's a dance",
+      "gif": "3YKC8hWRUwsqimRQQo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖤",
+          "label": "I was forced. I danced my own way",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👗",
+          "label": "I've been planning the outfit since May",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "We danced until the lights went out, and after",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔘",
+          "label": "I'm the one who hit the light switch",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "I set something on fire, by accident",
+          "outcomeWeights": {
+            "chico": 2,
+            "maozinha": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Somebody tried to hug you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "I froze. So did they",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "I hugged first",
+          "outcomeWeights": {
+            "enid": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "It was a shock. Electric",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤚",
+          "label": "I hugged back with what I've got",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📅",
+          "label": "I memorized the date",
+          "outcomeWeights": {
+            "agnes": 2,
+            "enid": 1
+          }
+        }
+      ],
+      "image": "question-d876a7656a061afe.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your hobby is",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⌨️",
+          "label": "Typing on a typewriter, one hour a day, no breaks",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "My blog",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪒",
+          "label": "Giving my sweetheart a shave",
+          "outcomeWeights": {
+            "casal": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💣",
+          "label": "Small-scale explosives",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔍",
+          "label": "Knowing one specific person's hobbies",
+          "outcomeWeights": {
+            "agnes": 2,
+            "enid": 1
+          }
+        }
+      ],
+      "image": "question-a421eaa9280320b8.webp"
+    },
+    {
+      "id": "q5",
+      "title": "A school secret fell in your lap",
+      "gif": "hBGj6lRtR4c5DWoX03",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔦",
+          "label": "I investigated all the way down to the basement",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "I spilled it in twelve seconds",
+          "outcomeWeights": {
+            "enid": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "I kept it. I keep everything",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I was already there when it happened",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👪",
+          "label": "There's a family reason behind it, there always is",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Your mom called",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📵",
+          "label": "I let it ring",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "I picked up and we talked for two hours",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐺",
+          "label": "She wants to know why I didn't turn out how she wanted",
+          "outcomeWeights": {
+            "enid": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌍",
+          "label": "She doesn't know what country I'm in",
+          "outcomeWeights": {
+            "chico": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤚",
+          "label": "I held the phone so someone could talk",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-0e1b86e44eb0c465.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Which color is a must?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖤",
+          "label": "Black",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "casal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌈",
+          "label": "All of them, together, with sparkles",
+          "outcomeWeights": {
+            "enid": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "Whatever the wall is, so nobody sees me",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💋",
+          "label": "Red, on the lipstick or the tie",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🩸",
+          "label": "Any, as long as blood won't show",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        }
+      ],
+      "image": "question-5d5f212f5d45d637.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You made a mistake",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧪",
+          "label": "It wasn't a mistake, it was an experiment",
+          "outcomeWeights": {
+            "chico": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "I already apologized six times",
+          "outcomeWeights": {
+            "enid": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔧",
+          "label": "I fixed it before anyone saw",
+          "outcomeWeights": {
+            "maozinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💘",
+          "label": "My sweetheart said it was beautiful",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😐",
+          "label": "I don't make mistakes. Write that down",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-aae381efb92284ff.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone new shows up and everyone's suspicious",
+      "gif": "ni5s5meMyOoSqmvgbc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍪",
+          "label": "I offered them a cookie",
+          "outcomeWeights": {
+            "enid": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "I'm suspicious too",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "agnes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚰️",
+          "label": "I invited them to dinner and to the cemetery",
+          "outcomeWeights": {
+            "casal": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📍",
+          "label": "I already know where they live",
+          "outcomeWeights": {
+            "agnes": 2,
+            "wandinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧳",
+          "label": "The new person is me, and I brought luggage",
+          "outcomeWeights": {
+            "chico": 2,
+            "enid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "The last line of your story",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "\"And nobody bothered her again.\"",
+          "outcomeWeights": {
+            "wandinha": 2,
+            "chico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛏️",
+          "label": "\"And they went right on sharing the room.\"",
+          "outcomeWeights": {
+            "enid": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✍️",
+          "label": "\"I'm the one who wrote this, but nobody saw.\"",
+          "outcomeWeights": {
+            "agnes": 2,
+            "maozinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💋",
+          "label": "\"And he kissed her hand, her arm, her shoulder...\"",
+          "outcomeWeights": {
+            "casal": 2,
+            "enid": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚒",
+          "label": "\"The fire department arrived at nine.\"",
+          "outcomeWeights": {
+            "chico": 2,
+            "casal": 1
+          }
+        }
+      ],
+      "image": "question-0280045aa1a3b240.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "wandinha",
+      "title": "You're Wednesday",
+      "description": "You haven't blinked since the first question.\n\nYou like people the same way you like thunderstorms: from a distance, with respect, through a window. There's one hour of the day that's all yours, a hobby that scares company and zero desire to show up in photos. And you still made one way too colorful friendship that you'd defend to the end, cello and all.\n\nShe wouldn't write a thing about you in her novel. That's the biggest compliment there is.",
+      "gif": "pebMEC7i2mTFqy2icW"
+    },
+    {
+      "key": "enid",
+      "title": "You're Enid",
+      "description": "One side of the room is gray. The other one's yours.\n\nEnid spent years hearing something was wrong with her because she didn't turn into a wolf when she was supposed to. She turned the moment a friend needed her. You're like that, slow at what's expected and first at what matters. You wear color, use emojis and hug without warning.\n\nWednesday would write three pages about you and swear it's a different character.",
+      "gif": "Rbv9ahCbIP4LMdKiWl"
+    },
+    {
+      "key": "maozinha",
+      "title": "You're Thing",
+      "description": "Doesn't say a word and fixes everything.\n\nYou're the one who opens jars, holds doors, braids other people's hair and delivers notes without asking what's in them. You have opinions, they just come out as gestures. People forget to say thanks because they didn't even see you doing it.\n\nPut on some lotion. Seriously, that's the practical part of your result.",
+      "gif": "LHAuMwb0kcPenvSU1h"
+    },
+    {
+      "key": "chico",
+      "title": "You're Uncle Fester",
+      "description": "Showed up unannounced, ate what there was and blew something up. Everybody loved it.\n\nUncle Fester is always on the run from some police force and in a great mood about it. You've got stories nobody can confirm and a way of turning a funeral into a party. The kids in the family picked you a long time ago.\n\nYou're the favorite guest at a lot of houses. For three days. By day four you're gone.",
+      "gif": "hrUeHm9PkCu3fM07bn"
+    },
+    {
+      "key": "casal",
+      "title": "You're Gomez and Morticia",
+      "description": "Both of them. You can't split them up, we tried.\n\nYou two dance in the middle of the kitchen, whisper in French and leave your kids dying of embarrassment. If you're single, this is what you're looking for, somebody who thinks even your morning grumpiness is cute. For anything less you don't even sit down to dinner.\n\nAnd you're right. Just wait till dessert to start kissing, there are children at the table.",
+      "gif": "AGwxCRgGsslOnl5WQ5"
+    },
+    {
+      "key": "agnes",
+      "title": "You're Agnes",
+      "description": "You were here the whole time. Nobody saw.\n\nAgnes turns invisible and uses it to follow the person she admires most, until she figures out that wanting to be like someone isn't the same as having a friend. You study people a lot too. You know what they like, what they said in March, what song they played yesterday.\n\nShow up. Talk about what you like. It's weird too and it'll fit right in.",
+      "gif": "PKNQmwovG9FMauRn5c"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Netflix or the owners of The Addams Family. The GIFs come from the official Netflix channel on GIPHY and play straight from there.",
+    "works": [
+      {
+        "title": "Wednesday GIFs",
+        "author": "Netflix, on GIPHY",
+        "source": "https://giphy.com/netflix"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "#1d1433+#3a2466",
+      "subject": [
+        {
+          "photo": "raven",
+          "at": [
+            690,
+            215
+          ],
+          "wide": 210,
+          "share": [
+            960,
+            200,
+            170
+          ]
+        }
+      ],
+      "glow": "rgba(180,140,255,.5)",
+      "behind": [
+        [
+          "moon",
+          640,
+          290,
+          560,
+          0
+        ]
+      ],
+      "stickers": [
+        [
+          "spark",
+          180,
+          220,
+          130,
+          0,
+          "#c9a6ff"
+        ],
+        [
+          "spark",
+          1110,
+          160,
+          100,
+          0,
+          "#c9a6ff"
+        ],
+        [
+          "…",
+          1090,
+          520,
+          260,
+          0,
+          "#fff"
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WEDNESDAY,",
+            125,
+            180,
+            "#fff"
+          ],
+          [
+            "ENID OR",
+            275,
+            180,
+            "#ff8ad4"
+          ],
+          [
+            "THING?",
+            425,
+            180,
+            "#c9a6ff"
+          ]
+        ],
+        "behind": [
+          [
+            "moon",
+            880,
+            270,
+            440,
+            0
+          ]
+        ],
+        "goAt": [
+          300,
+          560
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q1": "grape 🛏️ ✂️ \"MY SIDE\"",
+    "scene": "3YKC8hWRUwsqimRQQo"
+  },
+  "cover": "cover-sa8d7e8410b5cc957.webp"
+}

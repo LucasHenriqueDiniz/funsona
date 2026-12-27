@@ -1,0 +1,695 @@
+{
+  "slug": "which-pokemon-are-you",
+  "language": "en",
+  "version_of": "qual-pokemon-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Pokémon are you? From Pikachu to a Snorlax who won't get up",
+  "description": "Pikachu, Eevee, Gengar, Snorlax, Psyduck, Umbreon, Ditto, or Vaporeon. Ten questions to learn which Pokémon you'd be in real life.",
+  "tags": [
+    "Games",
+    "TV",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody has a Snorlax friend and a Psyduck friend, and hardly anyone notices when they're one of them. We lined up eight Pokémon and ten questions about sleep, food, headaches, and what you do when company won't leave.\n\nThe eight are very different and very famous, even if you only played Pokémon GO on the bus. If your favorite isn't here, sorry. There are over a thousand, they didn't fit.",
+    "what_youll_learn": "Which of the eight you are and what that says about how you wake up, how you fight, and how you sneak out of parties without saying bye to anyone.",
+    "how_scoring_works": "Each answer gives 2 points to one Pokémon and 1 to another that would do something similar. No legendary hiding in the mix, because Mewtwo doesn't answer quizzes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Your alarm went off",
+      "gif": "tDSDrDLs4Pj6670Z0T",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "I was already up, buzzing",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "What alarm?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "I just went to bed",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😐",
+          "label": "Sat on the edge of the bed staring at the wall",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚿",
+          "label": "Showered in the dark without talking to anyone",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Your guest won't leave",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤪",
+          "label": "Turned into the most annoying person alive on purpose",
+          "outcomeWeights": {
+            "gengar": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Fell asleep on the couch, right in front of them",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍕",
+          "label": "I'm loving it, order another pizza",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Agreed with everything for four hours",
+          "outcomeWeights": {
+            "ditto": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥷",
+          "label": "Disappeared. I think they're still there",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        }
+      ],
+      "image": "question-b2664493f4f3a562.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Pick a snack",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍱",
+          "label": "One of each",
+          "outcomeWeights": {
+            "eevee": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤤",
+          "label": "All of them",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "Something loud to eat at the movies",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "Same as yours",
+          "outcomeWeights": {
+            "ditto": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "I forgot I was hungry",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "umbreon": 1
+          }
+        }
+      ],
+      "image": "question-71d37a8638412276.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You have to give a presentation tomorrow",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤹",
+          "label": "Made three versions and picked none",
+          "outcomeWeights": {
+            "eevee": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "It's getting done tonight",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "I'll just show up and talk, I've got charisma",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Copied that one teacher everybody likes",
+          "outcomeWeights": {
+            "ditto": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌊",
+          "label": "Stayed chill, it'll flow how it flows",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "snorlax": 1
+          }
+        }
+      ],
+      "image": "question-15e55a3d634abb53.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What really gets to you?",
+      "gif": "JP0iM8KDMt2hNY8CBC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Being woken up",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Noise",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "Someone messing with my friend",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "Too many questions at once",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👻",
+          "label": "Nobody laughing at my jump scare",
+          "outcomeWeights": {
+            "gengar": 2,
+            "ditto": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Costume party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "Went as a ghost, a classic",
+          "outcomeWeights": {
+            "gengar": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "Changed costumes halfway through",
+          "outcomeWeights": {
+            "eevee": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "Dressed like a friend, nobody knew who was who",
+          "outcomeWeights": {
+            "ditto": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛌",
+          "label": "Wore pajamas. Those were just my pajamas",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧜‍♀️",
+          "label": "Mermaid, so I can stay by the pool",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "pikachu": 1
+          }
+        }
+      ],
+      "image": "question-fd0e8048a00e9d0f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Pick a place to spend the afternoon",
+      "gif": "pUh8KWBxCjMeMI3S3y",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💧",
+          "label": "River, waterfall, bathtub, I'll take a puddle",
+          "outcomeWeights": {
+            "vaporeon": 2,
+            "psyduck": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "A park full of people",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏚️",
+          "label": "An abandoned house",
+          "outcomeWeights": {
+            "gengar": 2,
+            "umbreon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌴",
+          "label": "Under a tree, in the shade, after lunch",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧭",
+          "label": "Somewhere I've never been",
+          "outcomeWeights": {
+            "eevee": 2,
+            "pikachu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "You got a compliment",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Turned red and threw sparks",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "\"Who, me?\" Looked behind me",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "ditto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪞",
+          "label": "Complimented them back in the exact same words",
+          "outcomeWeights": {
+            "ditto": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Said thanks and thought about it for three nights",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😝",
+          "label": "Made a silly face",
+          "outcomeWeights": {
+            "gengar": 2,
+            "snorlax": 1
+          }
+        }
+      ],
+      "image": "question-0db567cfe88d7b52.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What kind of friend do you like?",
+      "gif": "tDJfaLVF0gHV90lxZj",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "One who's down for anything",
+          "outcomeWeights": {
+            "eevee": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌑",
+          "label": "One who shows up at night when things go wrong",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "One who makes you laugh and then regret it",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍱",
+          "label": "One who brings food",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eevee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "One who gets along with the whole group",
+          "outcomeWeights": {
+            "ditto": 2,
+            "vaporeon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "If someone threw a Poké Ball at you right now",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Not getting in. I'll ride on your shoulder",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❄️",
+          "label": "I'll get in, is there AC?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "vaporeon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚪",
+          "label": "I turn into a Poké Ball too",
+          "outcomeWeights": {
+            "ditto": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤕",
+          "label": "It bonked me on the forehead",
+          "outcomeWeights": {
+            "psyduck": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤔",
+          "label": "Depends who threw it",
+          "outcomeWeights": {
+            "umbreon": 2,
+            "eevee": 1
+          }
+        }
+      ],
+      "image": "question-303128ac1f32c2a5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pikachu",
+      "title": "Pikachu",
+      "description": "Small, famous, and holding a charge.\n\nYou're adorable until the minute someone crosses the line, and then you let loose a whole Thundershock in one sentence. You hate being cooped up: Pikachu on the show refuses to go in the Poké Ball, and you refuse to stay home on a Friday.\n\nEveryone knows you and few people know you need to recharge. Say something when your battery's low, before somebody gets zapped for no reason.",
+      "gif": "xx0JzzsBXzcMK542tx"
+    },
+    {
+      "key": "eevee",
+      "title": "Eevee",
+      "description": "Hasn't decided yet. And there are eight options.\n\nEevee can turn into water, fire, lightning, ice, grass, fairy, night, or day, and until it does, it's just a cutie. You've wanted three different careers this year. Your friends ask \"how's that class going?\" and you have to ask which one.\n\nNo rush. Some Eevees never evolve and they're plenty of people's favorite.",
+      "gif": "td02jbtsXIxpBv45rJ"
+    },
+    {
+      "key": "gengar",
+      "title": "Gengar",
+      "description": "That laugh in the dark is you.\n\nYou hide behind doors to scare people, text \"we need to talk,\" and vanish for an hour. It's Ghost and Poison type, and both show up in your sense of humor. But people who know you know you only do that to people you like.\n\nOnce in a while, say you're kidding. Your mom still hasn't recovered from the last one.",
+      "gif": "GApnU5gAeInj1wR7Xe"
+    },
+    {
+      "key": "snorlax",
+      "title": "Snorlax",
+      "description": "You're blocking the road and you're not moving.\n\nIt weighs about a thousand pounds, eats almost 900 pounds of food a day, and sleeps. Snorlax has no enemies because it doesn't have the energy for that. Your peace is kind of like that: you've won arguments just by lying down in the middle of them.\n\nWaking you takes a flute, or someone saying \"pizza's here.\" Once you get up, everybody clear out.",
+      "gif": "chRvigyS19uruQ6gYh"
+    },
+    {
+      "key": "psyduck",
+      "title": "Psyduck",
+      "description": "Hands on head, staring at nothing, and the question was \"what's your zip code?\"\n\nPsyduck lives with a headache, and when it gets bad, it does incredible things and doesn't remember them after. You work the same way. You're confused all week, then Friday at five you knock it all out in forty minutes and can't explain to your boss how.\n\nDrink some water. Seriously. Half that headache is this, the other half is all your open tabs.",
+      "gif": "3oz8xTJXSZE2ciPwJi"
+    },
+    {
+      "key": "umbreon",
+      "title": "Umbreon",
+      "description": "You get better after 10 p.m.\n\nBy day you're a person who says \"mm-hmm.\" At night come the ideas, the long texts, and the urge to reorganize the closet. Umbreon is the Eevee that evolved through a lot of friendship at the right dark hour, and that sums up your friendships: few, old, and after midnight.\n\nPut the important stuff in the afternoon. Morning you isn't you.",
+      "gif": "YDvXxGxYWWnLHfdz8x"
+    },
+    {
+      "key": "ditto",
+      "title": "Ditto",
+      "description": "Careful with the laughing. That's what blows Ditto's disguise.\n\nYou change your accent depending on who you're talking to. With the gym crowd you're an athlete, with your grandma you're an angel, and you're pretty convincing both ways. It's not fake, you really do like everyone and want the chat to go well.\n\nJust check that there's time left to be your normal shape, which is kind of gooey and great.",
+      "gif": "04VLwShnuVVRHXLavF"
+    },
+    {
+      "key": "vaporeon",
+      "title": "Vaporeon",
+      "description": "Calm outside, calm inside, and hair always a little damp.\n\nVaporeon melts into the water and disappears, and you do that at parties: nobody saw you leave, and you're already home, showered. You're who people go to when they need to talk quietly about a problem.\n\nDon't turn into everyone's fish tank. You're allowed to get mad too, waves and all.",
+      "gif": "JEe6u0SJE89o9bazKG"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with The Pokémon Company, Nintendo, or Game Freak. The GIFs are from the official Pokémon channel on GIPHY, plus one from Netflix's channel. They play straight from there.",
+    "works": [
+      {
+        "title": "Pokémon GIFs",
+        "author": "The Pokémon Company, on GIPHY",
+        "source": "https://giphy.com/pokemon"
+      },
+      {
+        "title": "Psyduck GIF",
+        "author": "Netflix, on GIPHY",
+        "source": "https://giphy.com/netflixlat"
+      }
+    ]
+  },
+  "art": {
+    "cover": {
+      "rays": "blue",
+      "subject": [
+        {
+          "photo": "duckling",
+          "at": [
+            600,
+            225
+          ],
+          "wide": 260,
+          "share": [
+            800,
+            230,
+            230
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "bolt",
+          200,
+          240,
+          230,
+          -14
+        ],
+        [
+          "bolt",
+          1110,
+          190,
+          170,
+          16
+        ],
+        [
+          "bolt",
+          280,
+          560,
+          130,
+          10
+        ],
+        [
+          "?",
+          1110,
+          640,
+          250,
+          10
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "WHICH",
+            120,
+            165,
+            "#fff",
+            200
+          ],
+          [
+            "POKÉMON",
+            275,
+            205,
+            "#ffe11a"
+          ],
+          [
+            "ARE YOU?",
+            430,
+            175
+          ]
+        ],
+        "stickers": [
+          [
+            "bolt",
+            1120,
+            110,
+            140,
+            16
+          ]
+        ],
+        "goAt": [
+          290,
+          560
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "scene": "tDSDrDLs4Pj6670Z0T"
+  },
+  "cover": "cover-s9a55f6d3cc5d6541.webp"
+}

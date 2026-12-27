@@ -1,0 +1,691 @@
+{
+  "slug": "which-avenger-are-you",
+  "language": "en",
+  "version_of": "qual-vingador-voce-e-descubra-seu-vingador-marvel",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Avenger are you? The original six, and someone gets the bow",
+  "description": "Iron Man, Captain America, Hulk, Thor, Black Widow or Hawkeye. Ten questions with aliens, a packed elevator and a snack at the end.",
+  "tags": [
+    "Movies",
+    "Cinema",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "After thirty-something movies, everyone forgot that it started with six people who could barely stand being in one room. Those are the six we're talking about.\n\nTen questions. There are spoilers up to Endgame, and we promise not to bring up that scene. You know the one.",
+    "what_youll_learn": "Which of the six you are in a crisis and what the other five say behind your back. If you get Hawkeye, read to the end before complaining. It's better than it sounds.",
+    "how_scoring_works": "Each answer is worth 2 points to one Avenger and 1 to another, and the highest total wins. The hammer has no say in the result. We tested it."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A hole opened in the sky and it's raining aliens",
+      "gif": "RXQpFsQ8ID9zsVAjyx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "I flew into the hole without telling anyone",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "I split the team up by city block",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟢",
+          "label": "I was mad about something else, that helped",
+          "outcomeWeights": {
+            "hulk": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "I yelled my brother's name",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕶️",
+          "label": "I hopped on one of their ships to see where it went",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏹",
+          "label": "I found a good roof and counted my arrows",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Rooftop party, and someone left a hammer on the table",
+      "still": "qsNCVA85YAw.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔨",
+          "label": "There's a trick, it's a fingerprint thing",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍸",
+          "label": "I pulled. It moved a tiny bit. I played dumb",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "That's a question I don't need to answer",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍻",
+          "label": "It's my hammer, I'm just laughing at you all",
+          "outcomeWeights": {
+            "thor": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "I left early, way too loud",
+          "outcomeWeights": {
+            "hulk": 2,
+            "gaviao_arqueiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "The villain gives that little smile",
+      "still": "9pTpDJQ_mKk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥃",
+          "label": "I offered a drink and bought some time",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "I slammed him into the floor. Several times. Both sides",
+          "outcomeWeights": {
+            "hulk": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "I let him think he was winning until he told the plan",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "\"You have until I count to three\"",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤦",
+          "label": "He's family, sorry",
+          "outcomeWeights": {
+            "thor": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎯",
+          "label": "I shot an arrow. He caught it. That was the idea",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "homem_de_ferro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Way too many people got on the elevator",
+      "still": "KYATf2A5GCQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛗",
+          "label": "\"Before we start, does anyone want out?\"",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "I counted the weapons by the lumps in their jackets",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "I'll take the stairs, better for everyone",
+          "outcomeWeights": {
+            "hulk": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "I bought the building",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪜",
+          "label": "What a funny box! It goes up!",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "A guy with an eye patch wants to talk to you",
+      "still": "cILXVO90DeI.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏴‍☠️",
+          "label": "I already hacked what he was going to tell me",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📁",
+          "label": "Explain it properly, and don't hide anything",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍩",
+          "label": "Does he want me or the other guy?",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙅",
+          "label": "I'm the one who delivered his message",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☕",
+          "label": "I went, but I need to be home by six",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "thor": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Someone in the family pulled something. Again",
+      "still": "GlKbCEJrJwY.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Who said that? My brother's dead. He's right there, huh?",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐍",
+          "label": "I picked my family as a grown-up",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "My dad left a video. I didn't find it for years",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❤️",
+          "label": "I demanded the truth, at the table, in front of all",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "I grounded them, then went to play ball with them",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Weekend at a friend's place in the country",
+      "still": "c5iO8hEEFbA.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏡",
+          "label": "It's my place. Make yourself at home, watch that step",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪓",
+          "label": "I split wood until I was ripping logs by hand",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚜",
+          "label": "I fixed his tractor without being asked",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌾",
+          "label": "I walked the pasture alone. So quiet",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👧",
+          "label": "The kids call me auntie",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧸",
+          "label": "I stepped on a toy and hid it under the couch",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Somebody really got on your nerves",
+      "still": "zCzkhuW0SQ8.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "I asked them to leave the room. Now",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "I made a joke that hurt",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗯️",
+          "label": "Black cloud. Rain in ten minutes",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌩️",
+          "label": "I breathed and talked quieter. That's worse",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪞",
+          "label": "I went to practice my aim in the backyard",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "The crew split down the middle and picked sides",
+      "still": "3Esr1y2ZXIg.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "I signed. Somebody has to answer for this",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "I didn't sign, and I slept just fine",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "I was on one side and helped the other",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏠",
+          "label": "I was retired and somebody called me",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛵",
+          "label": "That happened while I was on another planet",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "You saved the world. Now what?",
+      "gif": "TIZ2XjI3vK4ZIZVeEL",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌯",
+          "label": "Food. Everybody quiet, chewing",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "A dance I owed someone",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Another! And I smashed the cup",
+          "outcomeWeights": {
+            "thor": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍻",
+          "label": "I wiped the files and changed my name",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "I slept fourteen hours in pants that weren't mine",
+          "outcomeWeights": {
+            "hulk": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛠️",
+          "label": "I made it home in time for dinner",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "viuva_negra": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "homem_de_ferro",
+      "title": "You're Iron Man",
+      "description": "You fixed the problem, made a joke and sent the bill.\n\nYou think fast, sleep badly and talk before people finish. You built a really nice suit of armor around an old fear. Everyone knows the funny part. The part that gets up in the middle of the night to fix something that wasn't even your fault, almost nobody has seen.\n\nThey love you three thousand. You can shut down the workshop.",
+      "still": "ooOSFvBa55w.2"
+    },
+    {
+      "key": "capitao_america",
+      "title": "You're Captain America",
+      "description": "You can do this all day.\n\nYou're stubborn for a reason. You've been a minority of one and didn't budge. You hold doors, show up on time, get half the references and are truly thrilled when you do. What weighs you down is thinking rest is something for after the happy ending.\n\nSchedule that dance. With a day and a time. Don't leave it for seventy years from now.",
+      "still": "cILXVO90DeI.3"
+    },
+    {
+      "key": "hulk",
+      "title": "You're the Hulk",
+      "description": "The secret is you're always angry. Nobody suspects.\n\nBy day you talk softly, wear glasses and avoid crowds. Then someone does that thing. Everybody knows what that thing is. Later you wake up in ripped clothes, super embarrassed, and the truth is half the time you were defending someone.\n\nBoth of them are you. They could have lunch together.",
+      "still": "DV8kxIXZUgc.2"
+    },
+    {
+      "key": "thor",
+      "title": "You're Thor",
+      "description": "You arrived with lightning, thunder and a cape that won't fit through the door.\n\nYou're big at everything: the laugh, the hug, the drama with your brother. You lost a lot, gained some weight, disappeared, grew out the beard, and when you called, the hammer still came to your hand. That's the most important news in this result.\n\nApologize to whoever lost that mug. They sell them at Target.",
+      "still": "GlKbCEJrJwY.2"
+    },
+    {
+      "key": "viuva_negra",
+      "title": "You're Black Widow",
+      "description": "You'd already left the room by the time we asked the question.\n\nYou listen more than you talk, spot a lie from someone's hands and never sit with your back to the door. People say you're cold. Your friends know you're the one who patched things up between them, handled the files and brought the sandwich.\n\nYou had no family, then you got two. Tell them that.",
+      "still": "65CzisMJpJ0.1"
+    },
+    {
+      "key": "gaviao_arqueiro",
+      "title": "You're Hawkeye",
+      "description": "The city's flying, there's a robot army and you've got a bow. And you went to work.\n\nYou're the one who picks up the kids from school after saving the planet. You don't shine, you don't fly, you rarely miss and you can fix a deck. They make fun of you every year, and every year you're the one who gets the person who froze mid-battle back on their feet.\n\nStep out that door and you're an Avenger. You always step out.",
+      "still": "bMO7kc06CmM.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Marvel Studios or Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Hulk Smash! | Compilation",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=DV8kxIXZUgc"
+      },
+      {
+        "title": "Hulkbuster VS Hulk Fight | Avengers: Age of Ultron | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=ooOSFvBa55w"
+      },
+      {
+        "title": "Avengers Assemble Against the Chitauri | The Avengers | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=cILXVO90DeI"
+      },
+      {
+        "title": "Thor and Hulk Fight in the Grandmaster's Arena | Thor: Ragnarok | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=GlKbCEJrJwY"
+      },
+      {
+        "title": "\"You Got A Plan?\" Clip | Marvel Studios' Black Widow",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=65CzisMJpJ0"
+      },
+      {
+        "title": "Hawkeye | Marvel Studios' Legends",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=bMO7kc06CmM"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Marvel's Avengers: Age of Ultron - Alliances Featurette",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=qsNCVA85YAw"
+      },
+      {
+        "title": "The Watcher - The Watcher 2012 - Episode 9",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=9pTpDJQ_mKk"
+      },
+      {
+        "title": "Elevator Fight Scene | Captain America: The Winter Soldier | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=KYATf2A5GCQ"
+      },
+      {
+        "title": "Hawkeye's Secret Clip - Marvel's Avengers: Age of Ultron",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=c5iO8hEEFbA"
+      },
+      {
+        "title": "Thor VS Hulk Fight Scene | The Avengers | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=zCzkhuW0SQ8"
+      },
+      {
+        "title": "Iron Man, Captain America, and Winter Soldier Fight | Captain America: Civil War | Official Clip",
+        "author": "Marvel Entertainment, on YouTube",
+        "source": "https://www.youtube.com/watch?v=3Esr1y2ZXIg"
+      }
+    ]
+  },
+  "art": {
+    "cover": "red 🛡️ | WHICH / AVENGER / ARE YOU? | 🔨 🏹 | TAKE THE TEST",
+    "scene": "DV8kxIXZUgc.2"
+  },
+  "cover": "cover-s1211404ec536c5ee.webp"
+}

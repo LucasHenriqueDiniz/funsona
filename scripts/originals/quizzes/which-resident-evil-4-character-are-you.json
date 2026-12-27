@@ -1,0 +1,672 @@
+{
+  "slug": "which-resident-evil-4-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-resident-evil-4-voce-e-teste-de-personalidade",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Resident Evil 4 character are you? What're ya buyin'?",
+  "description": "Leon, Ada, Luis, Ashley, the Merchant, or Salazar? Ten questions in a village where nobody says good morning and everyone has an axe.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Leon went out to the Spanish countryside to pick up one person. One. He came back with her, a collection of herbs, and a wrecked spine.\n\nTen questions to see who you'd be in that village: the fixer, the vanisher, the seller, the screamer, or the little guy in the castle. Spoilers for the ending.",
+    "what_youll_learn": "Whether you're Leon, Ada, Luis, Ashley, the Merchant, or Ramon Salazar. Also how long you'd last, based on nothing but a hunch.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another, and the top total wins. You can't save halfway through. We couldn't find a typewriter."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You walk into a village and nobody says hi back",
+      "still": "rJEPuTfsnP4.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔦",
+          "label": "Showed an old man a photo. He came at me with an axe",
+          "outcomeWeights": {
+            "leon": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪝",
+          "label": "I'm watching all of it from the roof",
+          "outcomeWeights": {
+            "ada": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚬",
+          "label": "They were nice. Until pretty recently",
+          "outcomeWeights": {
+            "luis": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😱",
+          "label": "I want to leave. I want to leave right now",
+          "outcomeWeights": {
+            "ashley": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔵",
+          "label": "Found a great alley to start a business",
+          "outcomeWeights": {
+            "merchant": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏰",
+          "label": "This village is mine. Wipe your feet",
+          "outcomeWeights": {
+            "salazar": 2,
+            "leon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A guy in a coat is selling guns in the woods",
+      "gif": "ZUWnHvs4YtX06FIkoK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💰",
+          "label": "Bought the bigger attaché case",
+          "outcomeWeights": {
+            "leon": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "I'm the guy in the coat. What're ya buyin'?",
+          "outcomeWeights": {
+            "merchant": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Haggled, and he gave me a beer",
+          "outcomeWeights": {
+            "luis": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙄",
+          "label": "Is nobody going to ask what he's doing here?",
+          "outcomeWeights": {
+            "ashley": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛒",
+          "label": "I already have a supplier, thanks",
+          "outcomeWeights": {
+            "ada": 2,
+            "merchant": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "You've been invited to dinner at the castle",
+      "gif": "vaIWEt4MtncW9W1Php",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "It's my dinner. You're eleven minutes late",
+          "outcomeWeights": {
+            "salazar": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪤",
+          "label": "Went, and fell through a trapdoor before the soup",
+          "outcomeWeights": {
+            "leon": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪟",
+          "label": "Came in the window, took what I wanted, left",
+          "outcomeWeights": {
+            "ada": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "I knew a shortcut through the library",
+          "outcomeWeights": {
+            "luis": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "Sat by the exit and pocketed a butter knife",
+          "outcomeWeights": {
+            "ashley": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤝",
+          "label": "Closed a deal with the cook",
+          "outcomeWeights": {
+            "merchant": 2,
+            "salazar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "A giant showed up",
+      "still": "U8WXuaUPJ-w.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "A dog helped me out. I'd helped him earlier",
+          "outcomeWeights": {
+            "leon": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏹",
+          "label": "Tossed a good gun down from up top and left",
+          "outcomeWeights": {
+            "ada": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙌",
+          "label": "\"I'll hold him! Go! I mean, let's go together\"",
+          "outcomeWeights": {
+            "luis": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧗",
+          "label": "Ended up on top of it by accident",
+          "outcomeWeights": {
+            "ashley": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💸",
+          "label": "Rocket launcher for sale. What a coincidence",
+          "outcomeWeights": {
+            "merchant": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💶",
+          "label": "Careful with him, he was expensive",
+          "outcomeWeights": {
+            "salazar": 2,
+            "merchant": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "You're down to three bullets",
+      "still": "U8WXuaUPJ-w.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦵",
+          "label": "One in the knee, a kick, and I saved two",
+          "outcomeWeights": {
+            "leon": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧪",
+          "label": "I'll make more. I've got gunpowder",
+          "outcomeWeights": {
+            "luis": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Bullets? I use the scenery",
+          "outcomeWeights": {
+            "ada": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥚",
+          "label": "There's an egg here. Throw the egg!",
+          "outcomeWeights": {
+            "ashley": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛒",
+          "label": "Too bad. Sold out, come back tomorrow",
+          "outcomeWeights": {
+            "merchant": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕯️",
+          "label": "I sent twenty more monks",
+          "outcomeWeights": {
+            "salazar": 2,
+            "luis": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "The mine cart took off",
+      "gif": "JLBLXEJwXCLrHTReYg",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎢",
+          "label": "WOOHOO! I mean, watch your head",
+          "outcomeWeights": {
+            "luis": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙌",
+          "label": "Duck, shoot, duck. My back hurts",
+          "outcomeWeights": {
+            "leon": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📉",
+          "label": "Shut my eyes until it was over",
+          "outcomeWeights": {
+            "ashley": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤏",
+          "label": "I designed this mine, and that curve is on purpose",
+          "outcomeWeights": {
+            "salazar": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧮",
+          "label": "I walked down and got there first",
+          "outcomeWeights": {
+            "ada": 2,
+            "merchant": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "How do you get out of a bad conversation?",
+      "gif": "b2OxSyYxsj0fYNhRV8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚁",
+          "label": "By helicopter, waving goodbye",
+          "outcomeWeights": {
+            "ada": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😅",
+          "label": "With an awful joke and a backflip",
+          "outcomeWeights": {
+            "leon": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎩",
+          "label": "Changed the subject four times, gracefully",
+          "outcomeWeights": {
+            "luis": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "Said everything on my mind. Then I left",
+          "outcomeWeights": {
+            "ashley": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧥",
+          "label": "Opened my coat. Changed the whole mood",
+          "outcomeWeights": {
+            "merchant": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "I don't leave. They get removed",
+          "outcomeWeights": {
+            "salazar": 2,
+            "ashley": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "What takes up the most room in your case?",
+      "gif": "c9O8X9PR93I24wd0D0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐟",
+          "label": "Green herbs, red herbs, and an entire fish",
+          "outcomeWeights": {
+            "leon": 2,
+            "merchant": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💉",
+          "label": "A syringe I should've used already",
+          "outcomeWeights": {
+            "luis": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💄",
+          "label": "A powder compact and a hook",
+          "outcomeWeights": {
+            "ada": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👜",
+          "label": "What case? They threw me in a sack",
+          "outcomeWeights": {
+            "ashley": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💼",
+          "label": "Everything you people sold me cheap",
+          "outcomeWeights": {
+            "merchant": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💎",
+          "label": "The family jewels. Eight generations' worth",
+          "outcomeWeights": {
+            "salazar": 2,
+            "merchant": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Somebody outside is yelling your name",
+      "still": "rJEPuTfsnP4.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "Again? Coming",
+          "outcomeWeights": {
+            "leon": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😮‍💨",
+          "label": "I was the one yelling. Sorry. No. It was necessary",
+          "outcomeWeights": {
+            "ashley": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐑",
+          "label": "My name? Nobody knows my name",
+          "outcomeWeights": {
+            "merchant": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Made them wait. Impact is everything",
+          "outcomeWeights": {
+            "salazar": 2,
+            "ada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕰️",
+          "label": "It's a long story, and I owe money",
+          "outcomeWeights": {
+            "luis": 2,
+            "merchant": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "The island blows up in three minutes",
+      "gif": "LtwyonoVj4yC5Z5gF0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛥️",
+          "label": "Jet ski. No sunscreen, no questions",
+          "outcomeWeights": {
+            "leon": 2,
+            "ashley": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧸",
+          "label": "Tossed over a teddy bear keychain with the key",
+          "outcomeWeights": {
+            "ada": 2,
+            "luis": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔫",
+          "label": "Stayed behind to cover you",
+          "outcomeWeights": {
+            "luis": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚜",
+          "label": "I'm driving! I learned on the bulldozer!",
+          "outcomeWeights": {
+            "ashley": 2,
+            "leon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💰",
+          "label": "Fire sale! Literally!",
+          "outcomeWeights": {
+            "merchant": 2,
+            "salazar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏳",
+          "label": "Impossible. Restart the island",
+          "outcomeWeights": {
+            "salazar": 2,
+            "ashley": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "leon",
+      "title": "You're Leon",
+      "description": "Six days without sleep and the hair is perfect.\n\nYou were supposed to have a chill first day of work, a few years back, and you haven't had one since. You make bad jokes because the other option is crying. You fix it, come back, fix it again, and nobody asks if you even wanted to go. You've got a soft spot for people who disappear out windows.\n\nVacation. Somewhere with cell service and no church up on a hill.",
+      "still": "jQy9mNCCdRw.1"
+    },
+    {
+      "key": "ada",
+      "title": "You're Ada",
+      "description": "You read the first question and left by grappling hook.\n\nYou've got a plan, another plan under that one, and a reason you won't tell anybody. You show up when you're needed, toss the key, and disappear. You wear a dress to a place that calls for rain boots and leave spotless. People who like you learned not to ask.\n\nLeave a note with a kiss. Coming from you, that's a lot.",
+      "gif": "yvFQiN5fl1Zyi5AiTL"
+    },
+    {
+      "key": "luis",
+      "title": "You're Luis",
+      "description": "Got a smoke? No? Then a story.\n\nYou make small talk while tied to a chair. You brag, you change the subject, and somewhere under all that smooth talk is someone who messed up big and is spending what's left to fix it. When the door starts giving way, you're the one who shows up shooting and joking.\n\nYou can be the hero of the story without dying at the end of it. Just a tip.",
+      "gif": "Hu2kSZP3X4Zd0PM9cB"
+    },
+    {
+      "key": "ashley",
+      "title": "You're Ashley",
+      "description": "LEOOON!\n\nPeople laughed because you screamed. Everybody screams, it's just that the others didn't bust out of captivity, drive a bulldozer, chuck a lantern at a monk, and still open the gate from inside. You learn fast, complain while you learn, and by day three you're saving the person who came to save you.\n\nNext time ask the president for overtime. He's your dad, use it.",
+      "still": "jQy9mNCCdRw.3"
+    },
+    {
+      "key": "merchant",
+      "title": "You're the Merchant",
+      "description": "Ah, good evening, stranger.\n\nThere's monsters, there's a cult, there's people on fire, and you found a cozy corner with a blue torch and opened shop. Impressive. You see opportunity where others see the end of the world, you know the price of everything, and you never explain how you got there first.\n\nNobody knows your name. The business cards have been ready for years.",
+      "gif": "UkDlTPLI7nEqeDs68n"
+    },
+    {
+      "key": "salazar",
+      "title": "You're Ramon Salazar",
+      "description": "Twenty years old, one castle, and a giant statue of yourself that walks.\n\nYou like doing things properly: candelabra, throne, grand entrance, trap in the floor. You're dramatic, you're spoiled, and you answer a jab with a monologue. Someone called you shorty once and you kept it.\n\nKnow what this castle is missing? A friend who doesn't work for you. Invite someone to dinner. No trapdoor.",
+      "still": "jQy9mNCCdRw.2"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Capcom. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Resident Evil 4 Gold Edition - Launch Trailer",
+        "author": "Capcom USA, on YouTube",
+        "source": "https://www.youtube.com/watch?v=jQy9mNCCdRw"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Resident Evil 4 - Announcement Trailer",
+        "author": "Capcom USA, on YouTube",
+        "source": "https://www.youtube.com/watch?v=rJEPuTfsnP4"
+      },
+      {
+        "title": "RE4 Gameplay Video ESRB",
+        "author": "Capcom USA, on YouTube",
+        "source": "https://www.youtube.com/watch?v=U8WXuaUPJ-w"
+      }
+    ]
+  },
+  "art": {
+    "cover": "brown 🧟 | RESIDENT / EVIL 4 / WHO ARE YOU? | 🌿 🔫 | TAKE THE TEST",
+    "scene": "jQy9mNCCdRw.1"
+  },
+  "cover": "cover-s547d4fb7d55c989b.webp"
+}

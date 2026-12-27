@@ -1,0 +1,752 @@
+{
+  "slug": "never-have-i-ever-questions",
+  "language": "en",
+  "version_of": "eu-nunca",
+  "type": "PERSONALITY",
+  "title": "Never have I ever: 14 questions on everything you got away with",
+  "description": "Never have I ever eaten off someone's plate or faked being stuck in traffic. Answer honestly and find out if you're a saint or a lost cause.",
+  "tags": [
+    "Funny",
+    "Friendship",
+    "Party"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "It's \"never have I ever\" with no cups and nobody giving you the side-eye. Fourteen little sins of normal people: cutting the line, excuses, other people's food, snooping.\n\nIf you play in a circle, one person reads and everyone answers together. Whoever's done it raises a hand and has to tell the story.",
+    "what_youll_learn": "Where you land, from plaster saint to lost cause, and what the rest of the group will say when they see your result. There's comfort for both extremes.",
+    "how_scoring_works": "Each answer adds points near one of five levels. \"Never\" pulls you down, \"I've lost count\" pulls you up. Lying lowers your score, but we have no way of knowing. Your mom does."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Never have I ever said \"on my way\" before leaving the house",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never. I give an honest ETA",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤏",
+          "label": "Once, and I felt bad",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛁",
+          "label": "I was in the shower",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "I was in bed with my eyes closed",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-ef038c0ce0922335.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Never have I ever eaten off someone else's plate",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never, gross",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "Only when they offer",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥄",
+          "label": "One fry isn't theft",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦝",
+          "label": "I order salad with your fries in mind",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-3aa1ba3fded96c31.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Never have I ever pretended not to see someone I know",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Never, I yell their name",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😬",
+          "label": "Once, and they were faking it too",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "I act like I'm on a call",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "I once ducked into a bait shop to escape",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-d5ccc92b2f0cd5b5.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Never have I ever regifted a present",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never. I use it even if it doesn't fit",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎀",
+          "label": "Yes, but for a good cause",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📦",
+          "label": "I have a whole drawer for that",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😱",
+          "label": "I once gave it back to whoever gave it to me",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-5f890ef07b0f7aae.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Never have I ever read a stranger's texts on the bus",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Never, I look away",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "I read one line by accident",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "I read it all, and she was right",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍿",
+          "label": "I missed my stop to see how it ended",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-e458da5a9f2d4610.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Never have I ever faked being sick to skip something",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "Never, I show up with a fever",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤧",
+          "label": "A headache, at most",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "I've got a great cough",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "I've hospitalized an aunt who doesn't exist",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-e6afa6c6a84c67b6.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Never have I ever cut in line",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never. I report line cutters",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "A friend was holding my spot",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I've \"chatted\" with someone up front",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "What line?",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-a2bd129851783e75.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Never have I ever eaten something that fell on the floor",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗑️",
+          "label": "Never, straight to the trash",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "5️⃣",
+          "label": "Only if it was quick and at home",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌬️",
+          "label": "Blow on it and it's good as new",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😋",
+          "label": "And it was a bus station floor",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-a2c0026509747ff2.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Never have I ever looked at someone's phone without asking",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙅",
+          "label": "Never",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔔",
+          "label": "It lit up and I happened to be looking",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕵️",
+          "label": "Yes, and I found what I didn't want to",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗂️",
+          "label": "I know everybody's passcode here",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-b6aa8051c5681af1.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Never have I ever agreed with something I didn't hear",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Never, I ask them to repeat it",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😄",
+          "label": "I hit them with a \"haha so true\"",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "I've ended up with plans that way",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💍",
+          "label": "I became a best man that way",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-c33ef6fc9a461254.webp"
+    },
+    {
+      "id": "q11",
+      "title": "Never have I ever blamed someone else for something I broke",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never, I own up and pay",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I stayed quiet until they asked",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐈",
+          "label": "The cat did it",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👶",
+          "label": "The baby did it. Babies can't talk",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-29360a3ff8a90918.webp"
+    },
+    {
+      "id": "q12",
+      "title": "Never have I ever used the wrong toothbrush",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏷️",
+          "label": "Never, mine has my name on it",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤔",
+          "label": "It might've happened once",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "It happened, and I never told them",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "A toothbrush is a toothbrush, people",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-bc38b9034888a3d2.webp"
+    },
+    {
+      "id": "q13",
+      "title": "Never have I ever recorded a voice memo, played it back and deleted it",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💬",
+          "label": "Never, it goes out as is",
+          "outcomeWeights": {
+            "santo": 3,
+            "quase": 4,
+            "normal": 3,
+            "malandro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Two or three times",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "I replay my own memos for fun",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I redid it eleven times, then typed \"ok\"",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-72f155698bdcaaea.webp"
+    },
+    {
+      "id": "q14",
+      "title": "Never have I ever lied on this quiz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Never",
+          "outcomeWeights": {
+            "santo": 5,
+            "quase": 3,
+            "normal": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤏",
+          "label": "On just one question",
+          "outcomeWeights": {
+            "santo": 1,
+            "quase": 3,
+            "normal": 4,
+            "malandro": 3,
+            "perdido": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙃",
+          "label": "About four",
+          "outcomeWeights": {
+            "quase": 1,
+            "normal": 3,
+            "malandro": 4,
+            "perdido": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "This one's a lie too",
+          "outcomeWeights": {
+            "normal": 1,
+            "malandro": 3,
+            "perdido": 5
+          }
+        }
+      ],
+      "image": "question-05e7cb179ea4e942.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "santo",
+      "title": "3% guilty: plaster saint",
+      "description": "You've never cut a line, never made up a meeting, and you give back extra change. So people like you exist.\n\nEither it's true, and we admire you from a distance, or you answered with someone reading over your shoulder. If it's the second one, redo it later in the bathroom.\n\nEither way, do one tiny bad thing this month. Sneak a cookie and see what it feels like.",
+      "image": "outcome-13ae8abd3d0b5084.webp"
+    },
+    {
+      "key": "quase",
+      "title": "27% guilty: you did it once and still think about it",
+      "description": "It was 2016, you ate someone else's yogurt, and you still avoid them in the hallway.\n\nYou don't do much wrong, and you do it badly, with guilt all over your face. That's why you always get caught. Your friends bring you in on the plan just to have someone who can drive and wants to leave early.\n\nThe yogurt owner forgot already. You can use that hallway again.",
+      "image": "outcome-50b3808cc8ec0cb0.webp"
+    },
+    {
+      "key": "normal",
+      "title": "52% guilty: one of us",
+      "description": "You've said \"leaving now\" while lying down, you've regifted, and you've agreed with something you didn't hear. Congrats, you're a certified human.\n\nYou've got a limit and you know where it is: you'll steal a fry, you won't steal the last one. You're the perfect person to play this with, because you've got stories and you've still got shame.",
+      "image": "outcome-77b2906fd70e7f90.webp"
+    },
+    {
+      "key": "malandro",
+      "title": "78% guilty: you've got an excuse ready for anything",
+      "description": "Traffic, dead battery, the aunt who got sick. You've got a whole catalog, and the worst part is it works.\n\nYou lie well, you smile better, and you've never truly been caught, only \"almost.\" Your friends love your stories and hide their chargers when you walk in.\n\nSave one whole truth for somebody. Someday you're going to need them to believe you.",
+      "image": "outcome-0b5fa2d986166640.webp"
+    },
+    {
+      "key": "perdido",
+      "title": "100% guilty: lost cause",
+      "description": "You were laughing while you answered this. On about three questions you had to stop and pick WHICH time to tell.\n\nIn the circle you don't even raise your hand, you just leave it up. Your mom knows more than you think, and your best friend has enough material to destroy you in a wedding toast.\n\nBe nice to that friend. Seriously.",
+      "image": "outcome-59aa4883c3acb5e0.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot calf | NEVER / HAVE I EVER! | 🤥 😇 😈 | 14 QUESTIONS"
+  },
+  "cover": "cover-sf54a0185c208dee9.webp"
+}

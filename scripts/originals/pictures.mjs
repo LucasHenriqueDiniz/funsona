@@ -113,7 +113,8 @@ for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-
     await copies(kind, name, picture);
     (side ?? quiz[kind].find((entry) => (entry.key ?? entry.id) === id)).image = `${name}.webp`;
   });
-  await each((quiz.questions ?? []).flatMap(({ answers = [] }) => answers.flatMap(({ sticker: emoji }) => emoji ?? [])), sticker);
+  // A version in another language has the stickers of the original, which are on R2.
+  if (!quiz.version_of) await each((quiz.questions ?? []).flatMap(({ answers = [] }) => answers.flatMap(({ sticker: emoji }) => emoji ?? [])), sticker);
   await writeFile(path, `${JSON.stringify(quiz, null, 2)}\n`);
   console.log(`${slug}: ${quiz.cover ?? "no cover"}, and ${own.length} pictures inside`);
 }

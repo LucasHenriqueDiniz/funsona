@@ -1,0 +1,690 @@
+{
+  "slug": "which-star-wars-character-are-you",
+  "language": "en",
+  "version_of": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-star-wars",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Star Wars character are you? We've been expecting you",
+  "description": "Han, Leia, Luke, Vader, Yoda or R2-D2? Ten questions from a galaxy far, far away, and none about which movie is best. The group chat has that covered.",
+  "tags": [
+    "Movies",
+    "Cinema",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody wants to be a Jedi until they find out it means getting up early, living in a swamp and hauling a tiny old man around on your back.\n\nTen questions about ships that won't start, family secrets and sketchy bar tables. It's mostly the original trilogy, with a splash of the rest.",
+    "what_youll_learn": "Whether you're on the light side, the dark side or the side that just wants to get paid and leave. One result only talks in beeps. It's the smartest one on the list.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another. The one with the most wins. There is no try, but there is a retake, and it's totally allowed."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You walk into a bar full of weird characters",
+      "gif": "xTiIzET0onuPUotXjy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🃏",
+          "label": "I've got a corner table and two debts",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚫",
+          "label": "The bartender wouldn't let me in. Discrimination",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤺",
+          "label": "I bumped into a guy and now they want a fight",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚀",
+          "label": "I went in to negotiate and left with the ship",
+          "outcomeWeights": {
+            "leia": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "The music stopped",
+          "outcomeWeights": {
+            "vader": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍲",
+          "label": "Do they have soup?",
+          "outcomeWeights": {
+            "yoda": 2,
+            "r2d2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The ship won't start",
+      "gif": "3ofSB8NFxyfY6jw2Jy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "I punched the dashboard. Now it'll go",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "\"You call that a ship?\"",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌀",
+          "label": "Plugged in, twisted, sparked, done",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔌",
+          "label": "This is someone's fault, and they know it",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌬️",
+          "label": "With your mind, lift it you can",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "My uncle had one of these. Hand me the keys",
+          "outcomeWeights": {
+            "luke": 2,
+            "r2d2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "A distress message comes in",
+      "gif": "xTiIzyCyr0zdoU8wLu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📽️",
+          "label": "That's my message. Is anyone coming?",
+          "outcomeWeights": {
+            "leia": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "Who is she? We have to go!",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "How much does it pay?",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💾",
+          "label": "I brought the message. I brought EVERYTHING",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📡",
+          "label": "I traced where it came from",
+          "outcomeWeights": {
+            "vader": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔮",
+          "label": "Knew this already, I did",
+          "outcomeWeights": {
+            "yoda": 2,
+            "leia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Late afternoon, you're staring at the horizon",
+      "gif": "l3fZBXlQfKQ0Ku0ta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌅",
+          "label": "There's got to be something better out there",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💸",
+          "label": "Someone's probably on the way to collect",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪐",
+          "label": "It's been so long since I saw my home planet",
+          "outcomeWeights": {
+            "leia": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏜️",
+          "label": "I hate sand",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "Pretty it is. Now, here, look",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👣",
+          "label": "I came to the desert alone. I have a mission",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "leia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Somebody underestimates you",
+      "gif": "3ornjZLITGcFQVRbxK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐸",
+          "label": "Judge me by my size, do you?",
+          "outcomeWeights": {
+            "yoda": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "I got off the couch and started giving orders",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Dead center, without even aiming",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "I find your lack of faith disturbing",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏁",
+          "label": "I made that run in twelve parsecs, pal",
+          "outcomeWeights": {
+            "han": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚡",
+          "label": "One short beep. Electric shock",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "All aboard, we're jumping to lightspeed",
+      "gif": "3owzVZBinEoKRIeWVq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌌",
+          "label": "Hang on!",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥋",
+          "label": "I practiced blindfolded on the way",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "I made them quit the game and look at the map",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♟️",
+          "label": "I won at chess. Got told to let the other guy win",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌑",
+          "label": "I prefer to travel alone in my own pod",
+          "outcomeWeights": {
+            "vader": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "I fell asleep",
+          "outcomeWeights": {
+            "yoda": 2,
+            "han": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Argument in a hallway at the base",
+      "gif": "l1KtW0O8z2Hi7ZdQI",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "\"I'd rather kiss a Wookiee\"",
+          "outcomeWeights": {
+            "leia": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😏",
+          "label": "\"You're gonna miss me\"",
+          "outcomeWeights": {
+            "han": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "I stood between them totally lost",
+          "outcomeWeights": {
+            "luke": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📼",
+          "label": "I recorded it",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "I sent everyone out. Everyone",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦯",
+          "label": "I listened, smiled and left with my cane",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "A huge family secret comes out",
+      "gif": "3ohuPjQCxnbMcNV4nm",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "NOOO! THAT'S NOT TRUE!",
+          "outcomeWeights": {
+            "luke": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧬",
+          "label": "I'm the one who told. I could've picked a nicer spot",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💔",
+          "label": "Deep down I always knew",
+          "outcomeWeights": {
+            "leia": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "I've known since the first movie and said nothing",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐻",
+          "label": "My family is a ship and a furball",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍵",
+          "label": "Ready to know this, you were not",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Your whiniest friend is at it again",
+      "gif": "xTiIzxW4TmEKgVZf2w",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "I beeped something rude at him",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔌",
+          "label": "I switched him off for a few minutes",
+          "outcomeWeights": {
+            "han": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💛",
+          "label": "I heard him out. He's just scared",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "I gave him a job so he'd calm down",
+          "outcomeWeights": {
+            "leia": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "Nobody whines around me. Ever notice?",
+          "outcomeWeights": {
+            "vader": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐊",
+          "label": "In fear, whining begins. In the swamp, it ends",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "It's over. Party in the village",
+      "gif": "YFFIZPjUGUF8v7xwch",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👀",
+          "label": "I'm in a corner, seeing people who aren't here",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐻",
+          "label": "I danced with some armed teddy bears",
+          "outcomeWeights": {
+            "leia": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍺",
+          "label": "Finally, a drink in peace",
+          "outcomeWeights": {
+            "han": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "I showed up, but kind of blue",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛑️",
+          "label": "I took my helmet off",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎶",
+          "label": "I rolled around the campfire beeping",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "han",
+      "title": "You're Han Solo",
+      "description": "Never tell me the odds, you said, and hit an asteroid.\n\nYou swear you're out, grab your jacket, leave, and come back at the worst possible moment with a line ready. You pretend it's for the money. You've got a piece of junk you love more than most people and a big buddy who gets everything before you do.\n\nWhen someone says they love you, come up with something better than \"I know.\"",
+      "gif": "3ohuPb4INXDHMbqtPi"
+    },
+    {
+      "key": "leia",
+      "title": "You're Leia",
+      "description": "Got rescued and took over the rescue.\n\nYou lose patience with a bad plan and grab the wheel. There's a huge hurt behind that posture and you chose not to stop for it, so everyone thinks you can take anything, and they let you. Your sarcasm has saved more meetings than plenty of lightsabers.\n\nLet somebody carry a box. One. You can pick the lightest.",
+      "gif": "xT9IglzvvEiouDV9F6"
+    },
+    {
+      "key": "luke",
+      "title": "You're Luke",
+      "description": "You went into town to pick up some parts and ended up in a war.\n\nYou couldn't wait to get out of where you grew up and missed it the minute you left. You believe in the good in people so hard it's annoying, and you've already been right about the toughest one of all. You whine at the start of training. Later you don't want to stop.\n\nLook at the sunset. Really look. This is what you wanted.",
+      "gif": "xTiIzoBh50F6elwGw8"
+    },
+    {
+      "key": "vader",
+      "title": "You're Darth Vader",
+      "description": "The room went quiet and nobody can explain why.\n\nYou've got presence, you've got a system and you've got no patience for a lack of faith. Nobody watching you walk in would picture the little boy who loved racing and fixing robots. Something broke along the way and you built armor around it.\n\nThere's still time. There always was. Someone just has to ask, and you know who.",
+      "gif": "3ohuPd6rCphcSkJvZC"
+    },
+    {
+      "key": "yoda",
+      "title": "You're Yoda",
+      "description": "When nine hundred years old you reach, look as good you will not.\n\nAnswer a question with a question, you do, and enjoy the look on their face. Short, kind of odd, you eat things nobody can identify. Then you say six words in the wrong order and we think about it for a week.\n\nLaughing at yourself, keep doing. A master, that makes you.",
+      "gif": "26FmQ6EOvLxp6cWyY"
+    },
+    {
+      "key": "r2d2",
+      "title": "You're R2-D2",
+      "description": "Beep. Beep-beep. Wooooo. (A swear word, probably.)\n\nYou solved the problem three scenes ago and nobody translated. Stubborn, brave, with a tool for everything and an opinion on everyone. You've stuck by a dramatic friend for years and wouldn't trade him for anything, but you do complain.\n\nWithout you half these people would've died in the garage. They don't know. You saved the recording.",
+      "gif": "xTiIzwEA9VzdNnllpS"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Lucasfilm or Disney. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, on GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "GIFs",
+        "author": "Star Wars, on GIPHY",
+        "source": "https://giphy.com/starwars"
+      }
+    ]
+  },
+  "art": {
+    "cover": "black 🚀 | STAR WARS / WHICH ARE YOU? | ⭐ 🤖 | TAKE THE TEST",
+    "scene": "3ohuPb4INXDHMbqtPi"
+  },
+  "cover": "cover-sba029ffcd904bd21.webp"
+}

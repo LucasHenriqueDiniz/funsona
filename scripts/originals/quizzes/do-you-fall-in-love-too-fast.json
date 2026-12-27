@@ -1,0 +1,756 @@
+{
+  "slug": "do-you-fall-in-love-too-fast",
+  "language": "en",
+  "version_of": "quao-emocionado-voce-e",
+  "type": "PERSONALITY",
+  "title": "Do you fall in love too fast? For people who've already named the kids",
+  "description": "Third date and you already know what color the living room will be. Ten questions to measure how fast you fall, from refrigerator to beach wedding.",
+  "tags": [
+    "Funny",
+    "Love",
+    "Relationships"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Falling too fast is getting one \"good morning\" and going to price rings. The world is full of you, and thank goodness, because without you there'd be no love songs, no rom-coms, and half the people you know wouldn't have been born.\n\nThe questions are about the start of a relationship, which is when this kicks in. If you're already married, answer by remembering how it went. And if that was in month three, we've got a guess about your result.",
+    "what_youll_learn": "Your level, from 4% to 130%, and what the other person's thinking while you're picking the best man. You can be happy at every level, only the speed changes.",
+    "how_scoring_works": "Five levels. Each answer counts most toward its own level and less toward the ones next door. Nobody here thinks liking someone fast is ugly. What's ugly is making a guest list without telling the other person."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "They texted \"good morning\" with a heart",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "\"Morning\"",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💛",
+          "label": "I replied with a smaller heart",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👯",
+          "label": "I showed my friend",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "I screenshotted it to look again later",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "I called my mom",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-d6bc0dfcdc2f0bac.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The first date went well. What do you do on the way home?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍞",
+          "label": "Wonder if there's bread at home",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "Play music and stare out the window",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Text \"loved today\" before I hit the corner",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔎",
+          "label": "Google their parents' names",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤔",
+          "label": "Ask myself if it actually went well",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        }
+      ],
+      "image": "question-1e5f2a52c7bfaf1e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "When do you make a couple pic your profile photo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏞️",
+          "label": "Never. Mine's a landscape",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "After a year, and calmly",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏸️",
+          "label": "When they change theirs",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💍",
+          "label": "The day of the proposal",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤳",
+          "label": "We've already got one, they just haven't seen it",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-f1fc89a6def79d8e.webp"
+    },
+    {
+      "id": "q4",
+      "title": "They said they like dogs",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "Cool",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐶",
+          "label": "Me too",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✌️",
+          "label": "We're gonna have two",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏷️",
+          "label": "Their names will be Biscuit and Waffles",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐩",
+          "label": "I asked their favorite breed, just asking",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        }
+      ],
+      "image": "question-6c26b0300e98d33b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "It's been six hours with no reply",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "Didn't even notice",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "They're probably at work",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟢",
+          "label": "I checked if they were online, just once",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎢",
+          "label": "I've forgiven, fought and forgiven again",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✉️",
+          "label": "I wrote a letter. It's gorgeous",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-9ddbebd083670516.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Who knows you two are going out?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤐",
+          "label": "Nobody asked",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👤",
+          "label": "One friend",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "The whole group chat",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧅",
+          "label": "My family, and my aunt wants to know if they eat onions",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚕",
+          "label": "Last night's Uber driver, the pharmacist and the priest",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-da21d2a8df07c813.webp"
+    },
+    {
+      "id": "q7",
+      "title": "A love song came on right when you kissed",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔇",
+          "label": "I didn't hear any song",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "I kind of remember the chorus",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "It's our song. They don't know yet",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💒",
+          "label": "It's the walk-down-the-aisle song, violin version",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "I thought it was funny and mentioned it later",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        }
+      ],
+      "image": "question-4a2550bdae8c8265.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What present do you give at one month?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😳",
+          "label": "There are one-month presents?",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "A chocolate bar",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "A book they mentioned wanting once",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "A photo album of the month",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⭐",
+          "label": "A star registered in their name",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-2c188438942b595e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "People told you to slow down",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "I'm not even moving",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐌",
+          "label": "I'm already going slow",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😮‍💨",
+          "label": "I'm trying",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💘",
+          "label": "Whoever said that has never loved",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎊",
+          "label": "Slow how? We already put down the deposit",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-fbf94db973d85696.webp"
+    },
+    {
+      "id": "q10",
+      "title": "And if it doesn't work out?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Didn't work, life goes on",
+          "outcomeWeights": {
+            "e4": 5,
+            "e27": 3,
+            "e55": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I go quiet for a few days",
+          "outcomeWeights": {
+            "e4": 3,
+            "e27": 4,
+            "e55": 3,
+            "e83": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍨",
+          "label": "I feel awful, eat a tub of ice cream, done",
+          "outcomeWeights": {
+            "e4": 1,
+            "e27": 3,
+            "e55": 4,
+            "e83": 3,
+            "e130": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✂️",
+          "label": "New tattoo, new hair, new city",
+          "outcomeWeights": {
+            "e27": 1,
+            "e55": 3,
+            "e83": 4,
+            "e130": 3
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "What do you mean \"if\"?",
+          "outcomeWeights": {
+            "e55": 1,
+            "e83": 3,
+            "e130": 5
+          }
+        }
+      ],
+      "image": "question-ea2265fed9108175.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "e4",
+      "title": "4% head over heels",
+      "description": "A refrigerator. One of the old ones, the kind that lasts.\n\nThey told you they like you and you said \"oh, cool.\" You've been going out every Friday for seven months, and when people ask, you say you're \"getting to know each other.\" They've already met your grandma.\n\nSay something nice to this person today, with words. A thumbs-up emoji doesn't count as a word.",
+      "image": "outcome-8d98175b56d4089b.webp"
+    },
+    {
+      "key": "e27",
+      "title": "27% head over heels",
+      "description": "You like them, you just like them with the parking brake on.\n\nYou wrote a huge text, read it, decided it was too much, deleted it and sent \"hahaha.\" You told one friend, and made him swear. Deep down you already know what you're getting them for their birthday, it's four months away and that's all fine.\n\nNext time send the huge text. It might go badly, but at least it's a story.",
+      "image": "outcome-3c79ed334028b334.webp"
+    },
+    {
+      "key": "e55",
+      "title": "55% head over heels",
+      "description": "Cooked just right. Not burnt, not raw.\n\nYou get excited, tell three friends, hear two of them say slow down and go with the third one's opinion. You make a playlist but don't send it. You've thought of a name for your dog together, because a kid seemed like too much.\n\nIt's a good place to be. People around you don't die of boredom and don't wake up engaged, either.",
+      "image": "outcome-290bbdeeb050ed61.webp"
+    },
+    {
+      "key": "e83",
+      "title": "83% head over heels",
+      "description": "Second date and you've already texted their mom \"did you get home safe?\"\n\nYou know the wall colors, the neighborhood and who's not getting invited. You cry at strangers' weddings. If they take a while to reply, you've lived through the whole breakup in your head, soundtrack included, and when \"hey, was in the shower\" shows up, you two come back stronger.\n\nBreathe. And keep going, because when it works out with you, it really works out.",
+      "image": "outcome-f51075ba08f797b1.webp"
+    },
+    {
+      "key": "e130",
+      "title": "130% head over heels",
+      "description": "They looked, you smiled, you got married.\n\nIt was on the bus. They offered you their seat and you'd already seen the barn venue, the caterer and your cousin's band. By the time they got off at Elm Street you had two kids, one kind of rebellious, and you were widowed in the aisle seat.\n\nWe're not going to ask you to change. Just one thing: before you get the tattoo, ask for their last name.",
+      "image": "outcome-556a8eefa2f9d7e0.webp"
+    }
+  ],
+  "art": {
+    "cover": {
+      "rays": "pink",
+      "subject": [
+        {
+          "photo": "golden-party",
+          "at": [
+            640,
+            265
+          ],
+          "wide": 270,
+          "share": [
+            800,
+            270,
+            235
+          ]
+        }
+      ],
+      "stickers": [
+        [
+          "heart",
+          180,
+          240,
+          210,
+          -14
+        ],
+        [
+          "heart",
+          1110,
+          190,
+          150,
+          16
+        ],
+        [
+          "heart",
+          250,
+          560,
+          130,
+          10
+        ],
+        [
+          "heart",
+          1140,
+          830,
+          170,
+          -12
+        ]
+      ],
+      "share": {
+        "words": [
+          [
+            "DO YOU FALL",
+            120,
+            170,
+            "#fff",
+            270
+          ],
+          [
+            "IN LOVE",
+            270,
+            172,
+            "#ffe11a",
+            300
+          ],
+          [
+            "TOO FAST?",
+            420,
+            170,
+            "#fff",
+            270
+          ]
+        ],
+        "stickers": [
+          [
+            "heart",
+            1110,
+            110,
+            140,
+            14
+          ]
+        ],
+        "goAt": [
+          270,
+          552
+        ],
+        "go": "TAKE THE TEST"
+      }
+    },
+    "q1": "yellow ☀️ say\"good morning\" ❤️",
+    "q8": "red 🎁 ❤️ \"1 MONTH\"",
+    "q9": "lime tortoise 🛑 say\"slow down!\""
+  },
+  "cover": "cover-s0b4df3e416b2e7a5.webp"
+}

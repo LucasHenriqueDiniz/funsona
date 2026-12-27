@@ -1,0 +1,748 @@
+{
+  "slug": "which-sanrio-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-sanrio-voce-e-descubra-seu-personagem-sanrio-favorito",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Sanrio character are you? Cute, feisty, or literally an egg",
+  "description": "Hello Kitty, My Melody, Kuromi, Cinnamoroll, Pompompurin, Gudetama, Aggretsuko, or Keroppi? Ten questions to pick your next phone case.",
+  "tags": [
+    "Cartoon",
+    "Kawaii",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "On the outside it's all cheeks and bows. Inside there's a gang leader, an accountant who scream-sings, and an egg who gave up. Sanrio gets people.\n\nTen quick questions, with dropped ice cream and Mondays. Take it with a friend and fight over who got Kuromi.",
+    "what_youll_learn": "Which of the eight you really are, not the one on your pencil case. The result allows combos, because nobody stays pastel pink all week long.",
+    "how_scoring_works": "Each answer is worth 2 points for one character and 1 for another, and the top total claims you. Gudetama scores points too, against his will."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Monday, 8 a.m.",
+      "still": "1n3xXuEyr40.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💼",
+          "label": "Smiled at the boss with one eye twitching",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "No",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎀",
+          "label": "Brought cookies for everyone",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖤",
+          "label": "Showed up in black and no one talked to me. Perfect",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☔",
+          "label": "Stepped in the puddle on purpose",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☁️",
+          "label": "Fell asleep on the bus and flew past my stop",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The ice cream truck drove by",
+      "still": "SrXh5b74OzU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍮",
+          "label": "Pudding. Do they have pudding flavor?",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍦",
+          "label": "Bought one each, I already know their favorites",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖤",
+          "label": "Got the black one that stains your tongue",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Chased it three blocks, laughing",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "Took so long to choose that it closed",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💥",
+          "label": "Double of everything. It was a long day",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Coffee with a friend who needs to vent",
+      "still": "TeK8XjW31dQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☕",
+          "label": "Listened to it all, quietly, with my bow on",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "Give me their name. Just the name",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧁",
+          "label": "Said something honest and she cried harder",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "Laid my head on her shoulder",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Karaoke. Now. I'm paying",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😶",
+          "label": "Said everything passes, even us",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "my_melody": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "The ice cream hit the floor",
+      "still": "cK382hu6dGo.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Gave them mine",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐜",
+          "label": "The ants are gonna love it!",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💔",
+          "label": "That's how I feel every day",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Five-second rule. Still good",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕵️",
+          "label": "Somebody pushed. I'm gonna find out who",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Costume party",
+      "still": "lCOdALFPUrk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎃",
+          "label": "It's practically my birthday",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "Went as a ghost. Bedsheet. Lay down in it",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Made costumes for six friends",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎸",
+          "label": "Went as a cloud",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪽",
+          "label": "Sang until the cops showed up",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛋️",
+          "label": "Won the dance contest. I was the only one in it",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "kuromi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Which is your house on the block?",
+      "still": "TeK8XjW31dQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥧",
+          "label": "The red one that smells like pie",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕸️",
+          "label": "\"Get lost\" sign on the gate, flowers behind it",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "The one by the pond, with a diving board",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☁️",
+          "label": "I live above the café",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧺",
+          "label": "A basket. Lined",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚇",
+          "label": "A tiny one-bedroom near the subway",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🥚",
+          "label": "A shell",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Someone invited you to do nothing",
+      "still": "PGHDANZHVKI.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍳",
+          "label": "I was already doing that",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥓",
+          "label": "Yes, and I'll bring a pillow",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛌",
+          "label": "Went and ended up cleaning their kitchen",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Lasted six minutes, then I made up a game",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎲",
+          "label": "How fun! Can I bring cake?",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Movie night. What are we watching?",
+      "still": "t11qtrf-mlM.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "Horror. I picked it to watch you all scream",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "Romance. Who laughed? WHO LAUGHED?",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐶",
+          "label": "One where a little animal finds its way home",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Fell asleep during the opening credits",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "A musical, and I've got the harmony",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍿",
+          "label": "Whatever, as long as there's snacks",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Someone took your stuff without asking",
+      "still": "bo5YKMjG0Qw.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📓",
+          "label": "Wrote it down. Date, time, and item",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎁",
+          "label": "If they took it, they needed it",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😡",
+          "label": "\"Oh please, keep it,\" I said. That night I screamed",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Didn't notice. I've got something of theirs too",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥢",
+          "label": "Take anything but my soy sauce",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗺️",
+          "label": "It turned into a treasure hunt",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Group photo. Where are you?",
+      "still": "SrXh5b74OzU.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "In the middle, because they dragged me",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐸",
+          "label": "Jumping. I came out blurry",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Arms crossed, on the end, looking gorgeous",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌫️",
+          "label": "In the back. You can only see my ear",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍩",
+          "label": "Chewing",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😅",
+          "label": "Laughing a little too much",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "my_melody": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "hello_kitty",
+      "title": "You're Hello Kitty",
+      "description": "Everybody knows you and nobody knows what you're thinking.\n\nYou're nice to the doorman, your mother-in-law, and your enemy. You remember birthdays, bake pies, and get people who aren't speaking into one room. There's something mysterious about how private you are, and your bow is never crooked, which someone should study.\n\nSay what you want, just once. We didn't even know you had a mouth for that.",
+      "still": "bsh5bWidF_8.2"
+    },
+    {
+      "key": "my_melody",
+      "title": "You're My Melody",
+      "description": "Said the most painful truth in the world in a little birdie voice.\n\nYou're sweet, running late, and honest without noticing. You forgive fast, bring cake, and believe the person who can't stand you is just having a bad day. That's why they can't stand you even more. And it's why one day they quit.\n\nSave a piece of cake for yourself. The biggest one.",
+      "still": "BbCefdlDDTU.2"
+    },
+    {
+      "key": "kuromi",
+      "title": "You're Kuromi",
+      "description": "Skull on the hat, romance novel under the pillow.\n\nYou've got a tough reputation, a little notebook with the names of everyone who crossed you, and a crew that would follow you anywhere. What you don't mention is that you cry at happy endings and wrote a love letter in three drafts. We found the rough copy.\n\nWe won't tell anyone. Take my name out of the notebook.",
+      "still": "lCOdALFPUrk.2"
+    },
+    {
+      "key": "cinnamoroll",
+      "title": "You're Cinnamoroll",
+      "description": "Fell out of the sky, literally, and landed in a café.\n\nYou're shy, fluffy, and napping in the corner until someone needs you. Then you spread those huge ears and fly. You smell like something fresh out of the oven and you've got a gift for calming down kids, dogs, and bosses.\n\nYou don't have to do anything to be liked. Just be there. It's always worked.",
+      "still": "CPlVVaFjQeI.1"
+    },
+    {
+      "key": "pompompurin",
+      "title": "You're Pompompurin",
+      "description": "A beret, a nap, and a pudding. Life is simple.\n\nYou give big roomy hugs, forget your plans, and light up at snack time. You hide other people's stuff for fun and then can't remember where you put it. Anyone who lives with you drops their shoulders about an inch.\n\nGive your mom her shoe back. It's behind the couch, with the other forty.",
+      "still": "4A9WudVJ2iM.1"
+    },
+    {
+      "key": "gudetama",
+      "title": "You're Gudetama",
+      "description": "Ugh. Fine. You got me. Whatever.\n\nYou wake up tired with a kind of tired that isn't about sleep. You'd rather stay. It's not laziness, it's a philosophy, and you'd defend it if you didn't have to get up. Somewhere in there you drop lines that explain life better than a lot of books.\n\nPull the bacon up over your feet and take five more minutes. We get it.",
+      "still": "TCnO35XzUBA.3"
+    },
+    {
+      "key": "aggretsuko",
+      "title": "You're Aggretsuko",
+      "description": "\"Sure, boss, no problem at all.\"\n\nAt work you're the friendly coworker who takes one more spreadsheet at 5:50. At night you grab a mic and out comes something that scares the neighbors. Both sides are real, and the second one keeps the first one employed.\n\nQuit or ask for a raise, but ask. And sing one more first.",
+      "still": "1n3xXuEyr40.3"
+    },
+    {
+      "key": "keroppi",
+      "title": "You're Keroppi",
+      "description": "A rainy day is your good day.\n\nYou get excited about stuff other people complain about: puddles, Mondays, lines. You play badly and play all the time, sing in the bathroom, and know your neighbors by name. When a friend wilts, you show up with a bad plan and an umbrella, and it helps.\n\nYour ribbit sounds great today. Keep going.",
+      "still": "SrXh5b74OzU.3"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Sanrio. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Pochacco’s Birthday (Part 1) | Hello Kitty and Friends Supercute Adventures S11 EP11",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=TeK8XjW31dQ"
+      },
+      {
+        "title": "Elementary, My Dear Pompompurin | Hello Kitty and Friends Supercute Adventures S12 EP7",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=bsh5bWidF_8"
+      },
+      {
+        "title": "Hello Kitty and Friends Supercute Adventures | Kuromi's Bad Day S1 EP 13",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=BbCefdlDDTU"
+      },
+      {
+        "title": "A Day in the Life with Kuromi | Double Trouble Pt.1 S1 EP 4",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=lCOdALFPUrk"
+      },
+      {
+        "title": "Cinnamoroll, are you okay? | Cinnamoroll Stop Motion Animation",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=CPlVVaFjQeI"
+      },
+      {
+        "title": "Pompompurin’s Cozy Holiday | Hello Kitty and Friends Supercute Adventures S11 EP7",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=4A9WudVJ2iM"
+      },
+      {
+        "title": "Are You Mommy?? | Gudetama: An Eggcellent Adventure | Netflix Anime",
+        "author": "Netflix Anime, on YouTube",
+        "source": "https://www.youtube.com/watch?v=TCnO35XzUBA"
+      },
+      {
+        "title": "Aggretsuko | Sanrio Anime | Netflix",
+        "author": "Netflix, on YouTube",
+        "source": "https://www.youtube.com/watch?v=1n3xXuEyr40"
+      },
+      {
+        "title": "Keroppi Town PART 1 | Hello Kitty and Friends Supercute Adventures S6 EP10",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=SrXh5b74OzU"
+      },
+      {
+        "title": "Kuromi's Sky Pirates Pt. 1 | Hello Kitty and Friends Supercute Adventures S14 EP12",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=cK382hu6dGo"
+      },
+      {
+        "title": "How to Be Lazy | Anime Pro Tips | Gudetama: An Eggcellent Adventure | Netflix Anime",
+        "author": "Netflix Anime, on YouTube",
+        "source": "https://www.youtube.com/watch?v=PGHDANZHVKI"
+      },
+      {
+        "title": "Keroppi Town PART 3 | Hello Kitty and Friends Supercute Adventures S6 EP12",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=t11qtrf-mlM"
+      },
+      {
+        "title": "A Day in the Life with Kuromi | Hungry Plant S1 EP 1",
+        "author": "Hello Kitty and Friends, on YouTube",
+        "source": "https://www.youtube.com/watch?v=bo5YKMjG0Qw"
+      }
+    ]
+  },
+  "art": {
+    "cover": "pink 🎀 | SANRIO / WHO ARE YOU? | 🍮 🐸 | TAKE THE TEST",
+    "scene": "TeK8XjW31dQ.3"
+  },
+  "cover": "cover-s7518ad1c30c5fd0a.webp"
+}

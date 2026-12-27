@@ -1,0 +1,633 @@
+{
+  "slug": "how-gay-are-you",
+  "language": "en",
+  "version_of": "quao-gay-voce-e",
+  "type": "PERSONALITY",
+  "title": "How gay are you? Get your very unofficial percentage",
+  "description": "Eleven totally unscientific questions and at the end you get your percentage. Heads up: there's no 0%, and you can go over 100%.",
+  "tags": [
+    "Personality",
+    "Funny"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Before anybody asks: no, there is zero science here. We looked at stuff like how you sit in a chair, what you do when a pop diva comes on at a party and how fast you ask someone's sign, and turned it into a percentage. It's for everybody: gay, lesbian, bi, straight and anyone who doesn't know yet and is in no hurry to.",
+    "what_youll_learn": "You walk away with a number between 7% and 112% (yes, past a hundred) and a little write-up on where that math came from. Over a hundred isn't a glitch on the site, it's your achievement. And hey, no result beats another, the fun is comparing with whoever wants to play.",
+    "how_scoring_works": "Each answer pulls toward one of five percentages and gives a few little points to its neighbors, and the biggest pile wins. Serious for one sec: no quiz can figure out anyone's sexuality, not this one and not the ones dressed up like psych tests. If you're really wondering, take your time, you don't owe anybody an answer. If it's feeling heavy, you can call or text 988 any time, or reach The Trevor Project at 1-866-488-7386, both free. Sending this to a friend is fun, using it to mess with someone who didn't ask isn't. And your result isn't saved here, it's gone when you close the tab."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "No fixing your posture: how are you sitting RIGHT NOW?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Feet on the floor, back straight, normal",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "🧍"
+        },
+        {
+          "id": "a2",
+          "label": "Legs crossed",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "💃"
+        },
+        {
+          "id": "a3",
+          "label": "On my own leg, which is now asleep",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "🦵"
+        },
+        {
+          "id": "a4",
+          "label": "What chair? I'm upside down on the couch",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🙃"
+        }
+      ],
+      "image": "question-55dfcdd392284826.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A party where you know no one. A pop diva comes on. And?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Good time to check out the snacks",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "🍢"
+        },
+        {
+          "id": "a2",
+          "label": "A head nod, max",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🙂"
+        },
+        {
+          "id": "a3",
+          "label": "I sing the chorus and mumble the rest",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          },
+          "sticker": "🎶"
+        },
+        {
+          "id": "a4",
+          "label": "I KNOW the choreo and now everyone knows I know",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "💃"
+        }
+      ],
+      "image": "question-1d8599ba87f32bdd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Family cookout. What's your job?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Showed up, ate, already asked about the pie",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "🍮"
+        },
+        {
+          "id": "a2",
+          "label": "I brought the ice, that's plenty",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🧊"
+        },
+        {
+          "id": "a3",
+          "label": "DJ, and I don't take requests",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "🎧"
+        },
+        {
+          "id": "a4",
+          "label": "Grill master in plaid. Don't touch my burgers",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "👔"
+        },
+        {
+          "id": "a5",
+          "label": "Potato salad and reviewing each arriving outfit",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🍅"
+        }
+      ],
+      "image": "question-c127f0b1e7747706.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your grandma's two neighbors have lived together 19 years and have a cat. According to grandma, they're...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Cousins",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "👭"
+        },
+        {
+          "id": "a2",
+          "label": "Very good friends. Very",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🫂"
+        },
+        {
+          "id": "a3",
+          "label": "She doesn't say a thing, just raises an eyebrow",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          },
+          "sticker": "🤨"
+        },
+        {
+          "id": "a4",
+          "label": "Married, duh, grandma made the cake",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🎂"
+        }
+      ],
+      "image": "question-47ddcaf5581f50ac.webp"
+    },
+    {
+      "id": "q5",
+      "title": "You just met someone. How long till you ask their sign?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I've never asked that in my life",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "🚫"
+        },
+        {
+          "id": "a2",
+          "label": "Only if we run out of stuff to talk about",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🤐"
+        },
+        {
+          "id": "a3",
+          "label": "Like 5 minutes",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "⏱️"
+        },
+        {
+          "id": "a4",
+          "label": "Why ask, I've already seen their whole birth chart",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🗺️"
+        }
+      ],
+      "image": "question-e0ecf13dace02fc8.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Which of these has left your mouth with zero irony?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "\"Kind regards,\" out loud",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "📧"
+        },
+        {
+          "id": "a2",
+          "label": "\"I'm just gonna pop in real quick today\"",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          },
+          "sticker": "🏃"
+        },
+        {
+          "id": "a3",
+          "label": "\"Y'all, I am SHOOK\"",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "😱"
+        },
+        {
+          "id": "a4",
+          "label": "\"Bestie, sit down, because here we go\"",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🍿"
+        }
+      ],
+      "image": "question-754c9c7cfb79e60e.webp"
+    },
+    {
+      "id": "q7",
+      "title": "First crush ever, in a movie or cartoon:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nobody, I was there for the explosions",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "💥"
+        },
+        {
+          "id": "a2",
+          "label": "I had one, but you'll have to beg",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🙊"
+        },
+        {
+          "id": "a3",
+          "label": "Whoever was the villain. That posture",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          },
+          "sticker": "😈"
+        },
+        {
+          "id": "a4",
+          "label": "The couple. Both of them. Together",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "👫"
+        },
+        {
+          "id": "a5",
+          "label": "I still don't know if I wanted to date that character or BE them",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🤔"
+        }
+      ],
+      "image": "question-5dff055237bda3ac.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Picture it: the second date was great. Now what?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Wait like 3 days so it doesn't look like I liked it",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "🗓️"
+        },
+        {
+          "id": "a2",
+          "label": "Ask them on a third, like normal",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "💬"
+        },
+        {
+          "id": "a3",
+          "label": "Send my friends a 6-minute voice memo with everything",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "🎙️"
+        },
+        {
+          "id": "a4",
+          "label": "We're already looking into adopting a cat",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🐈"
+        }
+      ],
+      "image": "question-ade26567468dff48.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which finale would you never miss?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "None, I'm asleep before the first commercial",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "😴"
+        },
+        {
+          "id": "a2",
+          "label": "Whatever's on when I turn on the TV",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🤷"
+        },
+        {
+          "id": "a3",
+          "label": "The reality show. Had a favorite since episode one",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "🌟"
+        },
+        {
+          "id": "a4",
+          "label": "Women's soccer, and I know the lineup by heart",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "⚽"
+        },
+        {
+          "id": "a5",
+          "label": "The reality show, and one cousin and I still aren't speaking over it",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🥊"
+        }
+      ],
+      "image": "question-f43aa14ed186bb34.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Friday, 11 p.m., someone texts \"we going?\"",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "I saw it Saturday morning",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "☀️"
+        },
+        {
+          "id": "a2",
+          "label": "Going to bed",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🛌"
+        },
+        {
+          "id": "a3",
+          "label": "Depends who's going, and that decides the outfit",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "👗"
+        },
+        {
+          "id": "a4",
+          "label": "I'm the one who sent it",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "🙋"
+        }
+      ],
+      "image": "question-87467e381b7a92b2.webp"
+    },
+    {
+      "id": "q11",
+      "title": "Last one, for real: why'd you open this quiz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "It hit the group chat and I wasn't getting left out",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          },
+          "sticker": "📲"
+        },
+        {
+          "id": "a2",
+          "label": "Just curious",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          },
+          "sticker": "🤔"
+        },
+        {
+          "id": "a3",
+          "label": "To see if the math checks out",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          },
+          "sticker": "🧮"
+        },
+        {
+          "id": "a4",
+          "label": "It's my third time today, I want past 100",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          },
+          "sticker": "💯"
+        }
+      ],
+      "image": "question-9362e1130c4065e1.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "f1",
+      "title": "7% gay",
+      "description": "Look, we tried. We went through it answer by answer hunting for something and the most we got was 7%, and we suspect about 4 of those are from that pop diva song you claim you only know because they play it at the grocery store.\n\nYou're the person who sits properly in a chair, keeps the receipt for the blender and says \"nice to meet you\" when asked your sign. That's totally fine, somebody really does need to know where the receipt is.\n\nBut at the next party, put that cup down and get out in the middle when the good music starts. Just one song. Nobody's gonna film it (yes they are, your cousin already has her phone out).\n\nAnd if you're gay and got 7%, the math blew it. Play again and we'll pretend we didn't see.",
+      "image": "outcome-4a465ae1be636ea2.webp"
+    },
+    {
+      "key": "f2",
+      "title": "31% gay",
+      "description": "31% is too little to make headlines and too much to fly under the radar.\n\nYou say you're going to bed early tonight, and you do. But first you watched every story from the party and texted the chat \"who is SHE?\" You say any music's fine and your foot's already on the beat. At karaoke you say you're just watching, and when someone blows a lyric, you're the one correcting it.\n\nNothing to fix here, you know. Some people spend their whole life at 31% and they're doing great, and some retake the quiz in July, after Pride, and come back with a new number.\n\nAnyway, every group needs a 31%, that's who holds everyone's bags and takes the good picture.",
+      "image": "outcome-5d8205a9f89d2ff7.webp"
+    },
+    {
+      "key": "f3",
+      "title": "54% gay",
+      "description": "Past the halfway mark!!! And you didn't even campaign.\n\nYou show up announcing you're leaving early. Twenty minutes later you're in the bathroom line with a girl named Kayleigh, who you've never seen in your life, giving her advice about her ex. You leave at four with Kayleigh's number, she's already invited you to her birthday, and the worst part is you're going.\n\nThe upside is that at 54% you work at any wedding table. You argue about the starting lineup with the bride's dad, fix a bridesmaid's eyeliner and still come back knowing who's not talking to who on the other bride's side.",
+      "image": "outcome-46371eb5c4511470.webp"
+    },
+    {
+      "key": "f4",
+      "title": "83% gay",
+      "description": "The school play called for one simple little thing and you did a SHOW. There was a costume. There was an encore. Nobody asked for an encore.\n\nAt 83% you qualify for the membership card. You have opinions on the track order of the album, on other people's curtains, on how long to cook a steak, on the news anchor's haircut, and the worst part is you were right about the curtains.\n\nWe're not sure what the missing 17% is. Probably that fun run T-shirt you sleep in, or you calling the Uber driver \"boss.\" Nothing that can't be fixed by Pride.",
+      "image": "outcome-bd9f2ac99941120e.webp"
+    },
+    {
+      "key": "f5",
+      "title": "112% gay",
+      "description": "We ran the math three times and it really is 112. The extra twelve percent is interest.\n\nYou definitely read the questions out loud to somebody and commented on all of them. You're who people come to to find out if the bangs look good (they don't), if that text had a hidden meaning (it did) and what song to put on now, even though you already put it on.\n\nIf you're straight and got 112%, congrats, someone taught you how to have fun properly. If you're not, double congrats, and go ahead and collect the interest. Screenshot it, send it to the chat and see who gets close.",
+      "image": "outcome-94b6921793458bfa.webp"
+    }
+  ],
+  "art": {
+    "cover": "rainbow flamingo | HOW / GAY / ARE YOU? | 🏳️‍🌈 ✨ 💅 | TAKE THE TEST"
+  },
+  "cover": "cover-se521b60b38c957b9.webp"
+}

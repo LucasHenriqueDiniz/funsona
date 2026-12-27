@@ -1,0 +1,458 @@
+{
+  "slug": "flag-quiz",
+  "language": "en",
+  "version_of": "quiz-de-bandeiras",
+  "type": "TRIVIA",
+  "title": "Flag quiz: do you know which country this is?",
+  "description": "Sixteen flags, from the one everybody knows to the one with a dragon. With the classic trick questions and an answer key at the end.",
+  "tags": [
+    "General Knowledge",
+    "Trivia"
+  ],
+  "settings": {
+    "show_correct_answers": true
+  },
+  "intro_content": {
+    "context": "Some flags you can spot from across the street and some you'd swear are Italy's. Most cookout arguments about this come down to four or five countries that copied each other's colors without asking.\n\nThere are sixteen, with the trick ones mixed in. Watch where each color sits: on some of them that's the only difference.",
+    "what_youll_learn": "How many of the sixteen you know without looking at a map, plus a few stories to drop at the table: the only one that isn't a rectangle or a square, the one with a rifle and the one with its own country's map.",
+    "how_scoring_works": "One point per right answer. 13 or more and you're ready to host a game show. Under 6, your strong suit must be capitals. The answer key, with your picks next to it, shows up at the end."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Warm-up: a red sun in the middle of white",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Bangladesh",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "South Korea",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Palau",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Japan",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-1d716e1d69892420.webp"
+    },
+    {
+      "id": "q2",
+      "title": "This is one of only two square national flags in the world",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Denmark",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Switzerland",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Austria",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Georgia",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-52c1fa9000bab8d8.webp"
+    },
+    {
+      "id": "q3",
+      "title": "A white cross from edge to edge on red, used for centuries",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Denmark",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Switzerland",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Norway",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Iceland",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-697d3d0242aa8472.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Green, white and orange, with green on the flagpole side",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "India",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Italy",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Ireland",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Ivory Coast",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-32f760caa37135bd.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Blue with four red stars. Hold on, don't answer yet",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "New Zealand",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Australia",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "United Kingdom",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Fiji",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-8de9400767e8859d.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A two-color circle and four sets of little bars",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Mongolia",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Singapore",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "South Korea",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "North Korea",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-c18bc8ccc6fa57b4.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Nine stripes and a sun with a human face",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Argentina",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "El Salvador",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Greece",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Uruguay",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-e80e1b04acaaaae9.webp"
+    },
+    {
+      "id": "q8",
+      "title": "The tree in the middle is a cedar",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Eritrea",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Lebanon",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Cyprus",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Canada",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-5b57b6c6342a8463.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Blue, yellow and red, vertical, no crest. Which European country?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Belgium",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Moldova",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "France",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Romania",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-aa79148468399353.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Red on top and white on the bottom",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Poland",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Peru",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Indonesia",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Austria",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-1dcf4d75b042a6c2.webp"
+    },
+    {
+      "id": "q11",
+      "title": "The only national flag with no red, white or blue",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ghana",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Brazil",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "South Africa",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Jamaica",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-1f37f38443a21af3.webp"
+    },
+    {
+      "id": "q12",
+      "title": "The design has a book, a hoe and a rifle",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Mozambique",
+          "isCorrect": true
+        },
+        {
+          "id": "a2",
+          "label": "Kenya",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Angola",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Zimbabwe",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-130a0db57807c7fd.webp"
+    },
+    {
+      "id": "q13",
+      "title": "A white dragon stretching across yellow and orange",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Sri Lanka",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Vietnam",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Wales",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Bhutan",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-bb7432d160be91df.webp"
+    },
+    {
+      "id": "q14",
+      "title": "The only national flag that isn't a rectangle or a square",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Qatar",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Nepal",
+          "isCorrect": true
+        },
+        {
+          "id": "a3",
+          "label": "Bhutan",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "Vatican City",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-a05b636e97f95593.webp"
+    },
+    {
+      "id": "q15",
+      "title": "The country's own map, with two little branches underneath",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Greece",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "Iceland",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "Cyprus",
+          "isCorrect": true
+        },
+        {
+          "id": "a4",
+          "label": "Malta",
+          "isCorrect": false
+        }
+      ],
+      "image": "question-44bcb274a3a7baa1.webp"
+    },
+    {
+      "id": "q16",
+      "title": "Brazil's flag: a star per state (26) plus the Federal District. Total?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "21",
+          "isCorrect": false
+        },
+        {
+          "id": "a2",
+          "label": "23",
+          "isCorrect": false
+        },
+        {
+          "id": "a3",
+          "label": "26",
+          "isCorrect": false
+        },
+        {
+          "id": "a4",
+          "label": "27",
+          "isCorrect": true
+        }
+      ],
+      "image": "question-171d97bed71d85e7.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue 🌍 | FLAG / QUIZ | 🇧🇷 🇯🇵 🇰🇷 🇯🇲 | CAN YOU GET 16?"
+  },
+  "cover": "cover-s0f240b6ba2c5af71.webp"
+}

@@ -1,0 +1,725 @@
+{
+  "slug": "which-anime-character-is-your-rival",
+  "language": "en",
+  "version_of": "e-maluco-mas-essas-perguntas-podem-revelar-qual-personagem-de-anime-seria-seu-arqui-inimigo",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which anime character is your rival? One is already yelling",
+  "description": "Bakugo, Vegeta, Kaiba, Lelouch, Gary or Sasuke? Ten questions to find out who'd chase you around for two hundred episodes.",
+  "tags": [
+    "Anime",
+    "Series",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody needs a rival. It's the person who annoys you, copies you, accidentally compliments you in episode 140 and shows up right when you're about to lose.\n\nTen questions about pride, old photos, cards and yelling. You get exactly one rival. The other five sit on the bench, complaining.",
+    "what_youll_learn": "Who'd be picking fights with you, what the real reason is and how long it takes until you two are friends. They all come around, and one of them will swear he didn't.",
+    "how_scoring_works": "Each answer gives 2 points to one rival and 1 to another, and whoever stacks up the most is already heading to your house. No fight today. Today is just staring."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "How do you show up to a competition?",
+      "still": "LUMj9N9fmbU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍞",
+          "label": "Late, bread in my mouth, laughing",
+          "outcomeWeights": {
+            "gary": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍀",
+          "label": "Didn't study, trusting my luck. It works",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤗",
+          "label": "Hugging everybody",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍔",
+          "label": "Hungry",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Calm, and that bugs the others",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📏",
+          "label": "With the rulebook in my hand",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "kaiba": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Somebody talked three inches from your face",
+      "gif": "YXhIyIGSw4vqwC22V0",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍬",
+          "label": "I offered them a mint",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "I laughed",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎴",
+          "label": "\"How about we settle this with a game?\"",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "I asked what they really wanted",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "\"Wow, it's been forever! You got tall!\"",
+          "outcomeWeights": {
+            "gary": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😟",
+          "label": "I got worried about him",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "lelouch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Your rival just revealed his secret weapon",
+      "still": "7SXMGxXxfjk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐉",
+          "label": "It's the third identical dragon",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "♟️",
+          "label": "He explained the plan for forty minutes",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "He yelled for forty minutes",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "It sounds like a thousand birds",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💥",
+          "label": "It blew up. Everything blew up. He blew up",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "A rare critter, and he brags how he got it",
+          "outcomeWeights": {
+            "gary": 2,
+            "kaiba": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "What do you two have in common?",
+      "gif": "a2seECa4124Ja",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "We don't know how to lose",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "We eat enough for eight",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏘️",
+          "label": "We grew up on the same street",
+          "outcomeWeights": {
+            "gary": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "We've both been alone way too long",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👦",
+          "label": "We'd both do anything for a little sibling",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌍",
+          "label": "We want to fix the world. Each our own way",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "He popped up on a giant screen downtown",
+      "gif": "DNpV7fnOE6QJuW2lje",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "With a cape and a speech",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "He bought the screen just for this",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😁",
+          "label": "Waving, with his name underneath",
+          "outcomeWeights": {
+            "gary": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Hollering my name",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌫️",
+          "label": "With his back turned, gazing into the distance",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👑",
+          "label": "Saying he was born a prince",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "bakugo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "This time you lost",
+      "still": "GGYNV_Nhxss.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍱",
+          "label": "Already thinking about snacks",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👏",
+          "label": "I said congrats, and he got even madder",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔁",
+          "label": "I'll win next time. I always think that",
+          "outcomeWeights": {
+            "gary": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "I went after him to talk",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎴",
+          "label": "Lost? I still have one card left",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤨",
+          "label": "Something's off. He knew too much",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "What photo does he not want you to have?",
+      "gif": "qnyWTgGdE9rmE",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👚",
+          "label": "Him in a pink shirt",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Him asleep at eight thirty p.m.",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥵",
+          "label": "Him out of breath on the second flight",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧒",
+          "label": "Him playing with his brother",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "Him smiling",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👋",
+          "label": "Him waving bye to me from the gate",
+          "outcomeWeights": {
+            "gary": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Fifteen years later, what's he up to?",
+      "still": "cCXI4i3kAXU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔬",
+          "label": "He's a scientist, very patient. Weird",
+          "outcomeWeights": {
+            "gary": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛒",
+          "label": "Groceries, his kid's school, training",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎒",
+          "label": "Travels alone and sends one note a year",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛰️",
+          "label": "Ended up in space over a rematch",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📛",
+          "label": "Still yelling, now with a work badge",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "❓",
+          "label": "Nobody knows. Word is that was the plan",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "sasuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Mid-fight, you noticed something",
+      "still": "vb96jf5QBh8.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫱",
+          "label": "He was waiting for me to get up",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😄",
+          "label": "He was having a great time",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💬",
+          "label": "We quit fighting a while ago and we're talking",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎆",
+          "label": "There's a crowd, smoke and a blimp",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "gary": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "♟️",
+          "label": "I did everything he wanted me to do",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪞",
+          "label": "He rehearsed that line in the mirror",
+          "outcomeWeights": {
+            "gary": 2,
+            "lelouch": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "An outsider tried to take you down. What does your rival do?",
+      "still": "tVMU5ydMlCU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Shows up whining that spot is his to take",
+          "outcomeWeights": {
+            "vegeta": 2,
+            "bakugo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💣",
+          "label": "Blows the guy up",
+          "outcomeWeights": {
+            "bakugo": 2,
+            "sasuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "Buys the guy's company",
+          "outcomeWeights": {
+            "kaiba": 2,
+            "lelouch": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏳",
+          "label": "Had it handled the day before",
+          "outcomeWeights": {
+            "lelouch": 2,
+            "kaiba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Jumps in without thinking, won't explain later",
+          "outcomeWeights": {
+            "sasuke": 2,
+            "vegeta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😏",
+          "label": "Says I'm awful, but only he gets to say it",
+          "outcomeWeights": {
+            "gary": 2,
+            "bakugo": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "bakugo",
+      "title": "Your rival is Bakugo, from My Hero Academia",
+      "description": "\"GET OUT OF MY WAY!\" You two haven't even met.\n\nYou're chill about it, and that drives him nuts. He wants to beat you on your best day, so he yells at you to train, yells at you to eat, yells at you to go to bed early. He's already made up nine nicknames for you, all terrible.\n\nTime until friendship: three seasons. The sign: he says your actual name, once, and denies it later.",
+      "gif": "g5SW7jjVccIMM"
+    },
+    {
+      "key": "vegeta",
+      "title": "Your rival is Vegeta, from Dragon Ball",
+      "description": "He told you he's a prince. Three times, in the same conversation.\n\nYou have fun while you work, and he can't forgive that. He trained all night to pass you, passed you, stayed ahead for two days, and you thought it was cool. Cool! Under all that pride there's a family man with a pink shirt he'd love for you to forget.\n\nTime until friendship: about twelve years. The sign: he won't let anybody else beat you.",
+      "gif": "5T05APnHbC7FXUGe3N"
+    },
+    {
+      "key": "kaiba",
+      "title": "Your rival is Kaiba, from Yu-Gi-Oh!",
+      "description": "He took a helicopter to come play cards with you.\n\nYou beat him once, winging it, trusting your luck. He has money, computers, three identical dragons and zero explanation for that loss. Since then he's bought a stadium and a blimp for the rematch. His coat flaps even indoors.\n\nTime until friendship: he doesn't use that word. The sign: he invites you again.",
+      "still": "FLEwyR95POU.2"
+    },
+    {
+      "key": "lelouch",
+      "title": "Your rival is Lelouch, from Code Geass",
+      "description": "He took your plan apart yesterday. You'll find out Thursday.\n\nYou say what you think and play fair. He plays chess with people, smiles with half his mouth and already knows your answer. He does everything in a huge way, cape and all, and gets winded after two flights of stairs. Deep down, everything he does is for one person.\n\nTime until friendship: you were already friends. That's the problem.",
+      "gif": "3PxSmPCeQsVGUl2Q35"
+    },
+    {
+      "key": "gary",
+      "title": "Your rival is Gary, from Pokémon",
+      "description": "He just drove by with his own cheering squad chanting his name.\n\nYou go at your own pace, stop to help, lose track of time. He left before you did, calls you a loser with a smile and always has one more badge. Nobody's ever annoyed you this much, and nobody's ever made you walk this fast.\n\nTime until friendship: one whole league. The sign: he kept his half of that old Poké Ball.",
+      "still": "LUMj9N9fmbU.3"
+    },
+    {
+      "key": "sasuke",
+      "title": "Your rival is Sasuke, from Naruto",
+      "description": "\"Hmph.\" That's all he said, and you thought about it for three weeks.\n\nYou're all hugs, group stuff, not giving up on people. He's walls, silence, walking off. He's good at everything and never shows the effort, and only you know there is effort. He'll fight you on top of a waterfall because talking would be way harder.\n\nTime until friendship: seven hundred chapters. The sign: two fingers held out, to make up.",
+      "still": "urRh_gyzmwQ.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Crunchyroll, VIZ Media, Konami, The Pokémon Company or the authors. The scenes come from official channels and play straight from GIPHY and YouTube, with no copy hosted here.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Funimation, on GIPHY",
+        "source": "https://giphy.com/funimation"
+      },
+      {
+        "title": "Kaiba VS Blue Eyes White Dragon | Full Duel | Yu-Gi-Oh!",
+        "author": "Official Yu-Gi-Oh!, on YouTube",
+        "source": "https://www.youtube.com/watch?v=FLEwyR95POU"
+      },
+      {
+        "title": "Gary vs. Giovanni! 💥 | Pokémon: Adventures in the Orange Islands | Official Clip",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=LUMj9N9fmbU"
+      },
+      {
+        "title": "Sasuke Misses Itachi | Naruto, Set 4 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=urRh_gyzmwQ"
+      },
+      {
+        "title": "Seto Kaiba Trash Talking for 22 minutes straight | Yu-Gi-Oh!",
+        "author": "Official Yu-Gi-Oh!, on YouTube",
+        "source": "https://www.youtube.com/watch?v=7SXMGxXxfjk"
+      },
+      {
+        "title": "Naruto vs. Sasuke - Naruto's Strength | Naruto, Set 5 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=GGYNV_Nhxss"
+      },
+      {
+        "title": "Alakazam vs. Umbreon! | Pokémon: Johto League Champions | Official Clip",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=cCXI4i3kAXU"
+      },
+      {
+        "title": "Sasuke vs. Naruto's Shadow Clones | Naruto, Set 5 | VIZ",
+        "author": "vizmedia, on YouTube",
+        "source": "https://www.youtube.com/watch?v=vb96jf5QBh8"
+      },
+      {
+        "title": "Yugi Summons Blue-Eyes?! | Defeating Kaiba's Stolen Deck 💥",
+        "author": "Official Yu-Gi-Oh!, on YouTube",
+        "source": "https://www.youtube.com/watch?v=tVMU5ydMlCU"
+      }
+    ]
+  },
+  "art": {
+    "cover": "red 😤 | WHICH ANIME / HAS YOUR / RIVAL? | ⚡ 🃏 | FIND OUT",
+    "scene": "YXhIyIGSw4vqwC22V0"
+  },
+  "cover": "cover-s087c2634f52a94ec.webp"
+}

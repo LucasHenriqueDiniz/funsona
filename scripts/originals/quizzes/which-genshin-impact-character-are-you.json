@@ -1,0 +1,677 @@
+{
+  "slug": "which-genshin-impact-character-are-you",
+  "language": "en",
+  "version_of": "qual-personagem-de-genshin-impact-e-voce-teste-divertido-e-rapido",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Genshin Impact character are you? No Primogems needed",
+  "description": "Jean, Kaeya, Klee, Zhongli, Venti, or Diluc? Ten questions from Teyvat to find out who you are, no banner, no Resin, no losing the 50/50.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "You saved Primogems for three months and pulled a character you already had. This draw is honest: answer ten questions and take one home, guaranteed.\n\nThe crew is from Mondstadt and Liyue, from back when everybody was still learning to glide without dying.",
+    "what_youll_learn": "Whether you're working six jobs, smiling and not explaining, blowing up the lake, forgetting your wallet, singing for food, or saving the city at night and denying it.",
+    "how_scoring_works": "Each answer gives 2 points to one character and 1 to another, and the top total is yours. No stars, no constellations, and you can't buy an extra try."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "They left you in charge of the whole city for a day",
+      "still": "EN79SfbcvIE.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "It was already on me, just without the title",
+          "outcomeWeights": {
+            "jean": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "Delegated with a smile and went for a stroll",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💥",
+          "label": "Lit something and there was smoke",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "Reread the contract that founded the city",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Declared a holiday",
+          "outcomeWeights": {
+            "venti": 2,
+            "klee": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍷",
+          "label": "I've got a business to run. I'll swing by tonight",
+          "outcomeWeights": {
+            "diluc": 2,
+            "kaeya": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The restaurant check arrives",
+      "still": "GJiO22r9418.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪙",
+          "label": "How curious. I brought no money",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎻",
+          "label": "I'll pay with a ballad in eight verses",
+          "outcomeWeights": {
+            "venti": 2,
+            "klee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧃",
+          "label": "I settled everything before we sat down",
+          "outcomeWeights": {
+            "diluc": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😏",
+          "label": "Got the person next to me to think it was their turn",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "zhongli": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐟",
+          "label": "I had a fish to trade, but it's kind of burnt",
+          "outcomeWeights": {
+            "klee": 2,
+            "kaeya": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "A free afternoon by the water",
+      "still": "jdq2shrprdU.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎣",
+          "label": "Went fishing. My way. It was very loud",
+          "outcomeWeights": {
+            "klee": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Brought a report to read in the shade",
+          "outcomeWeights": {
+            "jean": 2,
+            "zhongli": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧨",
+          "label": "Told the history of that rock over there",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪨",
+          "label": "Napped in a tree with an apple in my hand",
+          "outcomeWeights": {
+            "venti": 2,
+            "klee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "Set up a date with a fountain",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "diluc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "There's a dragon over the city",
+      "still": "lMdsrZ1otlA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐉",
+          "label": "Everyone inside, single file, no running",
+          "outcomeWeights": {
+            "jean": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛡️",
+          "label": "He's my friend. He's just sad",
+          "outcomeWeights": {
+            "venti": 2,
+            "klee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎵",
+          "label": "Climbed on the roof with the big sword",
+          "outcomeWeights": {
+            "diluc": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "So pretty! Can I throw something at him?",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎇",
+          "label": "I've seen worse. I had my tea",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "kaeya": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Someone asked about your past",
+      "still": "1TfbiDo7N4k.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👁️",
+          "label": "Told a great story. Half of it's made up",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏛️",
+          "label": "It's a bit over six thousand years, got time?",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍇",
+          "label": "Got up and went to check the inventory",
+          "outcomeWeights": {
+            "diluc": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "My mom's an adventurer and my bestie is stuffed",
+          "outcomeWeights": {
+            "klee": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎀",
+          "label": "Past? I've been working since I can remember",
+          "outcomeWeights": {
+            "jean": 2,
+            "zhongli": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Street festival with every kind of booth",
+      "still": "qBPdYyy5bBI.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏮",
+          "label": "Played on stage until they dragged me off",
+          "outcomeWeights": {
+            "venti": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍡",
+          "label": "Helped set up and tear down",
+          "outcomeWeights": {
+            "jean": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎤",
+          "label": "Told passersby how the festival got started",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Handled the fireworks. You let me do the fireworks?",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧯",
+          "label": "Stayed in a corner watching for pickpockets",
+          "outcomeWeights": {
+            "diluc": 2,
+            "kaeya": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "You pulled an item you already had",
+      "still": "KlKcxzwqG4c.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌠",
+          "label": "Gave it to someone who needed it",
+          "outcomeWeights": {
+            "jean": 2,
+            "klee": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "Laughed out loud. The wind knows what it's doing",
+          "outcomeWeights": {
+            "venti": 2,
+            "zhongli": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📈",
+          "label": "This was arranged with somebody",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫠",
+          "label": "Everything has a price, and a fair one",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎁",
+          "label": "YAY, TWO!",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "A friend invited you out for a drink",
+      "still": "HRksKER0Ies.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍷",
+          "label": "One cup, two, the whole tavern",
+          "outcomeWeights": {
+            "venti": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧃",
+          "label": "I own the tavern, and I drink juice",
+          "outcomeWeights": {
+            "diluc": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫖",
+          "label": "Went, and learned more about them than they did about me",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "I'd rather have osmanthus tea",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "jean": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧸",
+          "label": "Can it be milk?",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "You were forced to take a day off",
+      "still": "lMdsrZ1otlA.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏖️",
+          "label": "Organized my day off in three phases",
+          "outcomeWeights": {
+            "jean": 2,
+            "zhongli": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📎",
+          "label": "Great, I was already off",
+          "outcomeWeights": {
+            "venti": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕊️",
+          "label": "Hit the forest with a full backpack. Came back empty",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "Stayed home. Officially",
+          "outcomeWeights": {
+            "diluc": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎨",
+          "label": "Went to price an antique vase. Lovely. Didn't buy it",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "diluc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "What will they say about you at the tavern?",
+      "still": "TAlKhARUcoY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "\"If they ever go on vacation, the city closes\"",
+          "outcomeWeights": {
+            "jean": 2,
+            "diluc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "\"Nice guy. What was his name again?\"",
+          "outcomeWeights": {
+            "kaeya": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎀",
+          "label": "\"It was an accident, poor thing\"",
+          "outcomeWeights": {
+            "klee": 2,
+            "venti": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏺",
+          "label": "\"A true gentleman. Owes me forty bucks\"",
+          "outcomeWeights": {
+            "zhongli": 2,
+            "kaeya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "\"Who was that, last night, with the fire?\"",
+          "outcomeWeights": {
+            "diluc": 2,
+            "zhongli": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎶",
+          "label": "\"Sings great. Walked off with a bottle\"",
+          "outcomeWeights": {
+            "venti": 2,
+            "klee": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "jean",
+      "title": "You're Jean",
+      "description": "You're answering this on a break from something else.\n\nIn a fair world, somebody would've taken three folders off your desk by now. You handle a cat in a tree and a diplomatic crisis with the same face, and when you pass out from exhaustion you apologize for the noise. Everyone trusts you, which is why nobody notices you skipped lunch.\n\nYou're leaving on time today. That's an order from above.",
+      "still": "_FOkixTeAaA.3"
+    },
+    {
+      "key": "kaeya",
+      "title": "You're Kaeya",
+      "description": "\"Nothing, why?\" you said, smiling.\n\nYou're great company and nobody knows a thing about you. You dodge questions with a compliment, test people with little questions, and vanish when the talk gets serious. Whoever keeps at it finds an old weight, the kind you've been carrying alone since you were a kid.\n\nTell one person. Choose well and tell one.",
+      "still": "_76oCzo8sjU.2"
+    },
+    {
+      "key": "klee",
+      "title": "You're Klee",
+      "description": "You're grounded and already working on a new idea.\n\nPure joy with a fuse on it. You make friends in line at the bank, give presents nobody asked for, and confess before anyone asks. Your damage record is long, but you only ever wanted to show somebody something cool.\n\nStay away from the lake, deal? The fish signed a letter.",
+      "still": "C_duDk5e8yU.3"
+    },
+    {
+      "key": "zhongli",
+      "title": "You're Zhongli",
+      "description": "Elegant, wise, and you left without your wallet again.\n\nYou know the history of every rock, the right way to make tea, and the price of nothing. You talk slow, honor a contract even with people who don't deserve it, and have a quiet horror of seafood. Whoever sits with you leaves calmer and holding the check.\n\nSet a phone reminder: wallet. Six thousand years and still this.",
+      "still": "4oBpaBEMBIM.1"
+    },
+    {
+      "key": "venti",
+      "title": "You're Venti",
+      "description": "Traded a song for a cup of wine and thought you came out ahead.\n\nYou lighten up a room just by leaning on the table. You run from chores, cats, and bill collectors, in that order. When things get truly bad, you're the one singing softly next to someone until it passes, and then you crack a joke so nobody thanks you.\n\nFreedom can pay its own tab too, okay? Once a year.",
+      "still": "TSsWsCdiiPI.2"
+    },
+    {
+      "key": "diluc",
+      "title": "You're Diluc",
+      "description": "Rich, serious, and sleepy, because last night \"someone\" saved the city.\n\nYou don't like lines, speeches, or people who promise and don't deliver. So you go do it yourself, in the middle of the night, alone, and the next day you serve grape juice like nothing happened. Your love is practical: it shows up paid for, fixed, handled.\n\nThe hero name they gave you is terrible. Nobody's changing it.",
+      "still": "TAlKhARUcoY.1"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with HoYoverse. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "Character Demo - \"Venti: A Bard’s Business\" (English Voice-Over) | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=TSsWsCdiiPI"
+      },
+      {
+        "title": "Collected Miscellany - \"Jean: Guiding Breeze\"｜Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=_FOkixTeAaA"
+      },
+      {
+        "title": "Of Ballads and Brews Event Cutscene Animation: \"The Wind Returns for the Fairbrew\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=_76oCzo8sjU"
+      },
+      {
+        "title": "New Character Demo - \"Klee: Da-Da Da!\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=C_duDk5e8yU"
+      },
+      {
+        "title": "Character Demo - \"Zhongli: The Listener\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=4oBpaBEMBIM"
+      },
+      {
+        "title": "Teyvat Chapter Storyline Preview: Travail｜Genshin Impact (Contains spoilers)",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=TAlKhARUcoY"
+      },
+      {
+        "title": "Character Demo - \"Furina: All the World's a Stage\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=EN79SfbcvIE"
+      },
+      {
+        "title": "Fleeting Colors in Flight Event Cutscene Animation: \"Age of Flowing Hues\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=GJiO22r9418"
+      },
+      {
+        "title": "Collected Miscellany - \"Klee: Jumpy Dumpty\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=jdq2shrprdU"
+      },
+      {
+        "title": "Genshin Impact Announcement Trailer: The Outlander Who Caught The Wind",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=lMdsrZ1otlA"
+      },
+      {
+        "title": "Collected Miscellany - \"Diluc: Dawn\"｜Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=1TfbiDo7N4k"
+      },
+      {
+        "title": "Cutscene Animation: \"Arataki & Flying Lavender Melon's Rockin' for Life Duet\" | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=qBPdYyy5bBI"
+      },
+      {
+        "title": "Outfit Teaser: Teyvat Style – It's Showtime | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=KlKcxzwqG4c"
+      },
+      {
+        "title": "\"Floral Breeze\" - Scenes from Windblume Festival | Genshin Impact",
+        "author": "Genshin Impact, on YouTube",
+        "source": "https://www.youtube.com/watch?v=HRksKER0Ies"
+      }
+    ]
+  },
+  "art": {
+    "cover": "teal 🍃 | GENSHIN / IMPACT / WHO ARE YOU? | 💣 🍷 | TAKE THE TEST",
+    "scene": "TSsWsCdiiPI.2"
+  },
+  "cover": "cover-sdbf2f93737991373.webp"
+}

@@ -17,7 +17,9 @@ const INTRO = { context: 2000, what_youll_learn: 1000, how_scoring_works: 1000 }
 const RAREST = 0.02;
 
 /** The words that promise a person or a number we do not have. */
-const FALSE_CLAIM = /\b(psic[oó]log[oa]s? (aprov|cri)|comprovad|cientificamente|milh(ões|ares) de (pessoas|usuári))/i;
+const FALSE_CLAIM = /\b(psic[oó]log[oa]s? (aprov|cri)|comprovad|cientificamente|milh(ões|ares) de (pessoas|usuári)|psychologists? (approv|creat|design)|scientifically|(thousand|million)s of (people|users))/i;
+/** What an English text does not have, and a line that was left in Portuguese does. */
+const PORTUGUESE = /[ãõç]|\b(você|não|que|uma|dos|das|pra|quem|qual|filmes?|série|outros|making of de|trailer da)\b/i;
 
 /** As storedType() in apps/api/src/domain/quiz-types.ts: the newer games are stored as a personality quiz with a game. */
 const storedType = (type) => (["TRIVIA", "PERSONALITY"].includes(type) ? { type, game: null } : { type: "PERSONALITY", game: type });
@@ -35,6 +37,7 @@ const withStickers = ({ answers, options, ...question }) => ({ ...question, ...(
 /** The scene that goes on a drawn cover is at the end of its address: a list knows nothing else of the quiz. */
 const coverOf = ({ cover, art }) => (cover ? `${MEDIA}${cover}${art?.scene ? `#${art.scene}` : ""}` : null);
 
+/** `versions` has the addresses of the quiz in each language, once it has more than one: publish.mjs knows them. */
 export function toRow(quiz) {
   const { type, game } = storedType(quiz.type);
   const content = {
@@ -45,7 +48,8 @@ export function toRow(quiz) {
   return {
     slug: quiz.slug, title: quiz.title, description: quiz.description, cover_url: coverOf(quiz),
     type, game, content: JSON.stringify(content), intro_content: JSON.stringify(quiz.intro_content),
-    settings: JSON.stringify({ ...quiz.settings, ...(quiz.credits && { credits: quiz.credits }) }), tags: JSON.stringify(quiz.tags),
+    settings: JSON.stringify({ ...quiz.settings, ...(quiz.credits && { credits: quiz.credits }), ...(quiz.versions && { versions: quiz.versions }) }),
+    language: quiz.language ?? "pt", tags: JSON.stringify(quiz.tags),
     others_work: quiz.others_work ? 1 : 0,
   };
 }
@@ -69,8 +73,8 @@ export function shares({ questions, outcomes }, plays = 4000) {
 /** Every reason the quiz may not be written. An empty list is the only pass. */
 export function problemsOf(quiz) {
   const problems = [];
-  // The credits are links, and some owners give the words of the notice.
-  const { credits, art, ...words } = quiz;
+  // The credits are links, and some owners give the words of the notice. An address may be in another language.
+  const { credits, art, version_of, versions, ...words } = quiz;
   const text = JSON.stringify(words);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(quiz.slug ?? "")) problems.push("the slug is not words with hyphens");
   if (!quiz.description || quiz.description.length > DESCRIPTION) problems.push(`the description is empty or over ${DESCRIPTION} letters`);
@@ -82,6 +86,8 @@ export function problemsOf(quiz) {
   if (/https?:\/\//.test(text)) problems.push("a link in the text");
   if (/—/.test(text)) problems.push("a long dash");
   if (FALSE_CLAIM.test(text)) problems.push(`a claim nobody can back: ${text.match(FALSE_CLAIM)[0]}`);
+  const all = [text, credits?.notice, ...(credits?.works ?? []).map(({ title }) => title)].join(" ");
+  if (quiz.language === "en" && PORTUGUESE.test(all)) problems.push(`Portuguese in an English quiz: ${all.slice(Math.max(0, all.search(PORTUGUESE) - 30)).slice(0, 80)}`);
   if (quiz.others_work && !credits?.notice) problems.push("it is about somebody else's work and does not say whose it is");
   const scenes = [...(art?.scene ? [art.scene] : []), ...["questions", "outcomes", "items"].flatMap((part) => (quiz[part] ?? []).flatMap(({ gif, still }) => gif ?? still ?? []))];
   const videos = scenes.filter((scene) => /^[\w-]{11}\.[123]$/.test(scene)).map((frame) => frame.slice(0, 11));

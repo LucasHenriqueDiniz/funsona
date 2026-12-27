@@ -1,0 +1,726 @@
+{
+  "slug": "which-pokemon-unite-pokemon-are-you",
+  "language": "en",
+  "version_of": "qual-pokemon-voce-deve-jogar-como",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Which Pokémon should you main in Pokémon Unite? Pick before it closes",
+  "description": "Pikachu, Cinderace, Snorlax, Gengar, Eldegoss, Charizard, Lucario, or Absol? Ten questions to find your main in Pokémon Unite.",
+  "tags": [
+    "Games",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Pokémon Unite is five against five, ten minutes on the clock, and always one team with five attackers. We're here to stop that while we can: the game shuts down March 22, 2027.\n\nTen questions about buses, stolen snacks, and friendship. You get one Pokémon and what it does for the team, so you show up already knowing.",
+    "what_youll_learn": "Whether you attack from range, hold the door, slip in from the side, look after others, or do a bit of everything. And which of the eight has that face.",
+    "how_scoring_works": "Each answer gives 2 points to one Pokémon and 1 to another, and whoever gets the most becomes your main. Best part: your connection won't drop at the end."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What time do you open the game?",
+      "still": "oVmrLaTHFGQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "Midnight. Just one match",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍛",
+          "label": "After lunch, plate still on the table",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "Scheduled with the team, already warmed up",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "When my friends hit me up",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "The second I wake up",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫥",
+          "label": "When nobody's online",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "The bus pulled up packed",
+      "gif": "7YMl24cX123rI6GVtw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪽",
+          "label": "I flew",
+          "outcomeWeights": {
+            "charizard": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "I fit anywhere. On somebody's lap, for example",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "If I get on, nobody else does",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💺",
+          "label": "Gave up my seat",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Ran alongside and beat it there",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌩️",
+          "label": "Not taking that one. Something's off",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Someone took your food",
+      "gif": "Mqs251i12k4TObFQCq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Zap",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "My... food?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😜",
+          "label": "I'd already taken theirs",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍲",
+          "label": "Made more, so nobody goes without",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😤",
+          "label": "Blew smoke out my nose",
+          "outcomeWeights": {
+            "charizard": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "I knew this would happen. I packed two",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "There's something weird under that sheet",
+      "gif": "GcuzKvjb0KemKLSVnz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫳",
+          "label": "Yanked the sheet off",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎾",
+          "label": "Asked it to come play",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "Don't pull it!",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💙",
+          "label": "You can feel that it's sad",
+          "outcomeWeights": {
+            "lucario": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧁",
+          "label": "Left a little snack next to it",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪽",
+          "label": "Stood in front of everyone with my wings out",
+          "outcomeWeights": {
+            "charizard": 2,
+            "snorlax": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Two minutes left and it's tied",
+      "gif": "IB75LxRqQcAdRgz5l5",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚽",
+          "label": "Pass me the ball",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "I'll stand in front of the goal. Nobody gets by",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👻",
+          "label": "I sneak around back while you all fight",
+          "outcomeWeights": {
+            "gengar": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥋",
+          "label": "I trained for this",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Now I turn it around",
+          "outcomeWeights": {
+            "charizard": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚡",
+          "label": "A lightning bolt right in the middle of everyone",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "How do you fight?",
+      "gif": "xAVDmmKv4eH3mtqWEK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎯",
+          "label": "From far away, with good aim",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "Up close, eye to eye",
+          "outcomeWeights": {
+            "lucario": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Rather not. If I have to, I sit on them",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "One hit, the right one, and bye",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤪",
+          "label": "Make them laugh until they forget why",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "I patch up whoever got hurt",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "What's a perfect Sunday?",
+      "gif": "63nPRhxO8bRvA1Apf7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌼",
+          "label": "Sleep, eat, sleep on the grass",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "Climb somewhere high and just look around",
+          "outcomeWeights": {
+            "absol": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏟️",
+          "label": "Play ball with people watching",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "Water the garden and have company over",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👟",
+          "label": "Run six miles",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏕️",
+          "label": "Campfire, and I'm the one who lights it",
+          "outcomeWeights": {
+            "charizard": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Someone gave you advice you didn't ask for",
+      "still": "fy1hNHxC26c.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙇",
+          "label": "Said thanks and followed it to the letter",
+          "outcomeWeights": {
+            "lucario": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Accidentally sneezed fire",
+          "outcomeWeights": {
+            "charizard": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Did an impression of them",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Fell asleep halfway through",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥺",
+          "label": "Made a little face like I got it",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☁️",
+          "label": "I'm usually the one warning, and nobody listens",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Which sticker do you send the most?",
+      "still": "qXwU4wDSlRo.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "A lightning bolt",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚽",
+          "label": "A flaming ball",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💚",
+          "label": "A heart with a little leaf",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "A ghost sticking its tongue out",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "A plate of food",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙂",
+          "label": "None. I type, with a period",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "You're in space. What's the first thing you do?",
+      "still": "y1Ezjmfm3rA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Wave out the window until my arm gets tired",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💤",
+          "label": "Sleep while floating. Old dream",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐉",
+          "label": "Fly around outside the rocket",
+          "outcomeWeights": {
+            "charizard": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚽",
+          "label": "Kick a ball that's never coming back",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧘",
+          "label": "Listen to the silence",
+          "outcomeWeights": {
+            "lucario": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌱",
+          "label": "Plant a little sprout",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pikachu",
+      "title": "Your main is Pikachu",
+      "description": "Zap first, ask later, cheeks always.\n\nYou look small from far away and you're a problem up close. People underrate you because of that face, and it is a great face. You hang behind the big guy, aim, let the bolt fly, and celebrate with a little dance.\n\nOn the team it's an Attacker: hits from range and goes down if anyone touches it. Always walk with someone bigger.",
+      "gif": "YRZdqqYimhKYfMN3aE"
+    },
+    {
+      "key": "cinderace",
+      "title": "Your main is Cinderace",
+      "description": "Kicked it, scored, ran to the crowd.\n\nYou play better with an audience. You start out quiet, build up confidence, and by the end there's no stopping you. You love a flashy play, sometimes more than the point. Your friends complain and then ask to see it again.\n\nOn the team it's an Attacker: starts as a little bunny and grows mid-match. Be patient early on.",
+      "gif": "d27pSq70aCxJeE4fGr"
+    },
+    {
+      "key": "snorlax",
+      "title": "Your main is Snorlax",
+      "description": "Laid down in the middle of the road. It became a strategy.\n\nYou're everybody's favorite wall. You don't run, you don't get mad, you eat before, during, and after. When someone needs protection, you go over there and stay. Staying is a huge talent, and not many people have it.\n\nOn the team it's a Defender: takes the hits for everyone else. And its strongest move is a nap. Really.",
+      "gif": "HLLAma2MqZNfRi7pe9"
+    },
+    {
+      "key": "gengar",
+      "title": "Your main is Gengar",
+      "description": "Did you hear a laugh? Too late.\n\nYou like coming in from the side, making a mess, and vanishing before the bill shows up. You're a prankster, you're fast, and you've got a little giggle that gives it all away. Nobody knows when you got to the party, only when the lights went out.\n\nOn the team it's a Speedster: it catches whoever wandered off alone. It's hard to learn, and you love that.",
+      "gif": "h8obsHVjGJbMFjS5Gz"
+    },
+    {
+      "key": "eldegoss",
+      "title": "Your main is Eldegoss",
+      "description": "A little ball of cotton holding up four grown dudes.\n\nYou remember the medicine, the birthday, the jacket. Everybody in the group runs ahead, and you stay back keeping them all standing, with a smile and a tiny lecture. The day you're out, they find out how much you were doing.\n\nOn the team it's a Supporter: heals and protects. Once in a while, collect a thank-you.",
+      "still": "R-tSJC_rzXA.2"
+    },
+    {
+      "key": "charizard",
+      "title": "Your main is Charizard",
+      "description": "Took forever to get wings. Now deal with it.\n\nYou were the smallest one in class and you held on to that. You grew, your shoulders filled out, and now you walk into a room taking up space. You've got a short fuse for unfairness and a big soft lap for friends. There's still a little lizard in there worried about its flame going out.\n\nOn the team it's an All-Rounder: hits up close, takes a beating, and at the perfect moment grabs an opponent and flies off with them.",
+      "gif": "etTvoBi1Tr3y4vKu5T"
+    },
+    {
+      "key": "lucario",
+      "title": "Your main is Lucario",
+      "description": "Trained at five. Sensed your aura at six. Already knows you slept badly.\n\nYou're discipline with a heart. You read a room before you sit down, you're way too hard on yourself, and you treat friendship like an oath. When you're in, you're all in, headband and everything.\n\nOn the team it's an All-Rounder: dives in, lands the combo, gets out. Messed up? Train tomorrow. Today, eat something.",
+      "gif": "mdhj3rmx5OsJTsSps0"
+    },
+    {
+      "key": "absol",
+      "title": "Your main is Absol",
+      "description": "You warned them. Nobody listened. It went bad.\n\nYou spot trouble from far off and you suffer for it, because people think whoever gives the warning caused it. You don't say much, you watch from up high, and you've got magazine cover style. You show up, fix it in three seconds, and head back up the mountain.\n\nOn the team it's a Speedster: pops in, hits hard, and disappears. Come down more often. We like it when you do.",
+      "still": "SjNw4yL2QaI.2"
+    }
+  ],
+  "credits": {
+    "notice": "Fan quiz, not affiliated with Nintendo, The Pokémon Company, or TiMi Studio. The scenes come from official channels and load straight from GIPHY and YouTube, with no copy here.",
+    "works": [
+      {
+        "title": "UK: Pokémon UNITE is coming this summer!",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=SjNw4yL2QaI"
+      },
+      {
+        "title": "GIFs",
+        "author": "Pokémon, on GIPHY",
+        "source": "https://giphy.com/pokemon"
+      },
+      {
+        "title": "Battle Pass 31: Noble Style: Leafeon | Pokémon UNITE",
+        "author": "Pokémon UNITE, on YouTube",
+        "source": "https://www.youtube.com/watch?v=R-tSJC_rzXA"
+      },
+      {
+        "title": "Pokémon UNITE | A beginner's guide to victory!",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=oVmrLaTHFGQ"
+      },
+      {
+        "title": "Gossifleur Evolves! | Pokémon Ultimate Journeys: The Series | Official Clip",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=fy1hNHxC26c"
+      },
+      {
+        "title": "The Basics of Pokémon UNITE | Pokémon UNITE Championship Series",
+        "author": "Pokémon UNITE, on YouTube",
+        "source": "https://www.youtube.com/watch?v=qXwU4wDSlRo"
+      },
+      {
+        "title": "PokémonXP & 2026 Pokémon World Championships Opening Cinematic",
+        "author": "The Official Pokémon YouTube channel, on YouTube",
+        "source": "https://www.youtube.com/watch?v=y1Ezjmfm3rA"
+      }
+    ]
+  },
+  "art": {
+    "cover": "purple ⚡ | POKÉMON UNITE / WHO'S / YOUR MAIN? | 👻 🔥 | TAKE THE TEST",
+    "scene": "SjNw4yL2QaI.1"
+  },
+  "cover": "cover-s4b429fb6c464e38a.webp"
+}
