@@ -297,6 +297,13 @@ h6 {
   text-transform: uppercase;
   text-wrap: balance;
 }
+/* Over a drawn cover, which is loud: the look of the words on its cards. */
+.title-loud {
+  filter: drop-shadow(0 0.05em 0 oklch(0.13 0.05 300 / 0.55));
+  line-height: 0.94;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em #1b1030;
+}
 .reading {
   max-width: 65ch;
   color: var(--color-text-secondary);
