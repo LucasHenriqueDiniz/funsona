@@ -7,6 +7,7 @@ import {
   getProfileById,
   updateProfile,
   changeHandle,
+  getPublicQuizTotals,
   isFreeHandle,
   getUserAchievements,
   getUserCreatedQuizzes,
@@ -288,14 +289,15 @@ usersApp.get("/:id/achievements", async (c) => {
 usersApp.get("/:id/activity", async (c) => {
   const userId = c.req.param("id");
 
-  const [created, played] = await Promise.all([
+  const [created, played, totals] = await Promise.all([
     getUserCreatedQuizzes(c.env, userId, 6, true),
     getUserPlayedQuizzes(c.env, userId, 30, 6, true),
+    getPublicQuizTotals(c.env, userId),
   ]);
 
   return c.json({
     success: true,
-    data: { created_quizzes: created, played_quizzes: played },
+    data: { created_quizzes: created, played_quizzes: played, totals },
   });
 });
 

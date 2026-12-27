@@ -930,6 +930,17 @@ export async function getUserCreatedQuizzes(env: Env["Bindings"], userId: string
   });
 }
 
+/** What the quizzes on a public profile add up to: all of them, where the list there is only the latest ones. */
+export async function getPublicQuizTotals(env: Env["Bindings"], userId: string) {
+  return (await getDb(env)
+    .prepare(
+      `SELECT count(*) AS quizzes, COALESCE(SUM(q.attempts_count), 0) AS plays, COALESCE(SUM(q.likes_count), 0) AS likes
+       FROM quizzes q WHERE q.author_id = ? AND ${PUBLIC_QUIZ_FILTER}`
+    )
+    .bind(userId)
+    .first<{ quizzes: number; plays: number; likes: number }>())!;
+}
+
 export async function getUserPlayedQuizzes(
   env: Env["Bindings"],
   userId: string,

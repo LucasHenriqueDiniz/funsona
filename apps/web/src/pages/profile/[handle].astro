@@ -21,18 +21,17 @@ const { data: activity } = await apiFetch(`/users/${profile.id}/activity`);
 const createdQuizzes = activity?.created_quizzes || [];
 const playedQuizzes = activity?.played_quizzes || [];
 
-const totalPlays = createdQuizzes.reduce((sum: number, q: any) => sum + (q.attempts_count || 0), 0);
-const totalLikes = createdQuizzes.reduce((sum: number, q: any) => sum + (q.likes_count || 0), 0);
+const totals = activity?.totals ?? { quizzes: 0, plays: 0, likes: 0 };
 
 const stats = [
-  { label: "Quizzes criados", value: createdQuizzes.length },
-  { label: "Jogadas recebidas", value: totalPlays },
-  { label: "Curtidas recebidas", value: totalLikes },
+  { label: "Quizzes criados", value: totals.quizzes },
+  { label: "Jogadas recebidas", value: totals.plays },
+  { label: "Curtidas recebidas", value: totals.likes },
   { label: "XP Total", value: profile.xp || 0 },
 ];
 ---
 
-<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${createdQuizzes.length} quizzes criados.`} scene>
+<Layout title={`${profile.display_name} (@${handle}) | FunSona`} description={`Perfil de ${profile.display_name} no FunSona. ${totals.quizzes} quizzes criados.`} scene>
   <ProfileHeader profile={profile} stats={stats} />
   <ProfileSections userId={profile.id} createdQuizzes={createdQuizzes} playedQuizzes={playedQuizzes} isOwnProfile={false} client:load />
 </Layout>

@@ -206,3 +206,20 @@ test("whoever publishes says whether it is about somebody else's work, and can c
   expect(response.status).toBe(201);
   expect(await answer(((await response.json()) as { data: { id: string } }).data.id)).toBeNull();
 });
+
+test("a public profile lists the latest quizzes, and its totals count all that anybody can see", async () => {
+  const activity = async () =>
+    ((await (await api.request(`/api/users/${ana.id}/activity`)).json()) as { data: { created_quizzes: object[]; totals: object } }).data;
+  expect((await activity()).totals).toEqual({ quizzes: 0, plays: 0, likes: 0 });
+
+  const made = await Promise.all(Array.from({ length: 10 }, () => api.createQuiz(ana)));
+  await api.env.DB.prepare("UPDATE quizzes SET attempts_count = 3, likes_count = 2").run();
+  await api.env.DB.batch([
+    api.env.DB.prepare("UPDATE quizzes SET status = 'DRAFT' WHERE id = ?").bind(made[0].id),
+    api.env.DB.prepare("UPDATE quizzes SET audience = 'friends' WHERE id = ?").bind(made[1].id),
+  ]);
+
+  const { created_quizzes, totals } = await activity();
+  expect(created_quizzes).toHaveLength(6);
+  expect(totals).toEqual({ quizzes: 8, plays: 24, likes: 16 });
+});
