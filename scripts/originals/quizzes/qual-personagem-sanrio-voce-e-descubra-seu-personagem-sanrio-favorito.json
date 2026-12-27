@@ -1,0 +1,746 @@
+{
+  "slug": "qual-personagem-sanrio-voce-e-descubra-seu-personagem-sanrio-favorito",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem da Sanrio você é? Tem fofo, tem bravo e tem um ovo",
+  "description": "Hello Kitty, My Melody, Kuromi, Cinnamoroll, Pompompurin, Gudetama, Aggretsuko ou Keroppi? Dez perguntas pra escolher a sua capinha.",
+  "tags": [
+    "Desenho",
+    "Kawaii",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Por fora é tudo bochecha e laço. Por dentro tem uma líder de gangue, uma contadora que canta gritando e um ovo que desistiu. A Sanrio entende de gente.\n\nSão dez perguntas curtas, com sorvete no chão e segunda-feira. Dá pra fazer com uma amiga e brigar por quem ficou com a Kuromi.",
+    "what_youll_learn": "Qual dos oito é você de verdade, e não o que tá no seu estojo. O resultado aceita combinação, porque ninguém é só cor-de-rosa a semana inteira.",
+    "how_scoring_works": "Cada resposta vale 2 pontos pra um personagem e 1 pra outro, e quem somar mais ganha você. O Gudetama também conta pontos, contra a vontade dele."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Segunda-feira, oito da manhã",
+      "still": "1n3xXuEyr40.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💼",
+          "label": "Sorri pro chefe com um olho tremendo",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "Não",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎀",
+          "label": "Levei biscoito pra todo mundo",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖤",
+          "label": "Cheguei de preto e ninguém falou comigo. Perfeito",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☔",
+          "label": "Pisei na poça de propósito",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☁️",
+          "label": "Dormi no ônibus e passei do ponto, voando",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Passou o carro do sorvete",
+      "still": "SrXh5b74OzU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍮",
+          "label": "Pudim. Eles têm sabor pudim?",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍦",
+          "label": "Comprei um pra cada, e já sei o preferido de todos",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖤",
+          "label": "Pedi o preto, que mancha a língua",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Corri atrás três quarteirões, rindo",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "Demorei tanto pra escolher que fechou",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💥",
+          "label": "Dobro de tudo. Foi um dia longo",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Café com uma amiga que quer desabafar",
+      "still": "TeK8XjW31dQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☕",
+          "label": "Escutei tudo, em silêncio, de laço",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "Me dá o nome dele. Só o nome",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧁",
+          "label": "Falei uma coisa sincera e ela chorou mais",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "Deitei a cabeça no ombro dela",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Karaokê. Agora. Eu pago",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😶",
+          "label": "Disse que tudo passa, até a gente",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "my_melody": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O sorvete caiu no chão",
+      "still": "cK382hu6dGo.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Dei o meu",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐜",
+          "label": "As formigas vão amar!",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💔",
+          "label": "É assim que eu me sinto todo dia",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Cinco segundos. Ainda vale",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕵️",
+          "label": "Alguém empurrou. Vou descobrir quem",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Festa à fantasia",
+      "still": "lCOdALFPUrk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎃",
+          "label": "É o meu aniversário praticamente",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👻",
+          "label": "Fui de fantasma. Lençol. Deitei nele",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Fiz a fantasia de seis amigos",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎸",
+          "label": "Fui de nuvem",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪽",
+          "label": "Cantei até a polícia chegar",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛋️",
+          "label": "Ganhei o concurso de dança. Só tinha eu",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "kuromi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual é a sua casa nesse bairro?",
+      "still": "TeK8XjW31dQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥧",
+          "label": "A vermelha com cheiro de torta",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕸️",
+          "label": "A do portão com placa de “cai fora”, e flor atrás",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "A do lago, com trampolim",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☁️",
+          "label": "Moro em cima do café",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧺",
+          "label": "Um cesto. Forrado",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚇",
+          "label": "Aluguel de um quarto e meio, perto do metrô",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🥚",
+          "label": "Uma casca",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "cinnamoroll": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Te convidaram pra não fazer nada",
+      "still": "PGHDANZHVKI.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍳",
+          "label": "Eu já tava fazendo isso",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥓",
+          "label": "Aceito, e levo travesseiro",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛌",
+          "label": "Fui e acabei arrumando a cozinha deles",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Durou seis minutos, aí inventei um jogo",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "kuromi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎲",
+          "label": "Que delícia! Posso levar bolo?",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Noite de filme. O que vocês vão ver?",
+      "still": "t11qtrf-mlM.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "Terror. Escolhi pra ver vocês gritando",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "Romance. Quem riu? QUEM RIU?",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐶",
+          "label": "Um de bichinho que volta pra casa",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Dormi nos créditos do começo",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "Musical, e eu faço a segunda voz",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "aggretsuko": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍿",
+          "label": "Tanto faz, desde que tenha lanche",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Alguém pegou uma coisa sua sem pedir",
+      "still": "bo5YKMjG0Qw.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📓",
+          "label": "Anotei. Data, hora e objeto",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎁",
+          "label": "Se pegou é porque precisava",
+          "outcomeWeights": {
+            "my_melody": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😡",
+          "label": "“Imagina, pode ficar”, falei. À noite eu gritei",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Nem percebi. Também tô com uma coisa dele",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥢",
+          "label": "Pega tudo, menos o meu shoyu",
+          "outcomeWeights": {
+            "gudetama": 2,
+            "pompompurin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗺️",
+          "label": "Virou brincadeira de caça ao tesouro",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "hello_kitty": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Foto da turma. Onde você tá?",
+      "still": "SrXh5b74OzU.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "No meio, porque me puxaram",
+          "outcomeWeights": {
+            "hello_kitty": 2,
+            "cinnamoroll": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐸",
+          "label": "Pulando. Saí tremido",
+          "outcomeWeights": {
+            "keroppi": 2,
+            "my_melody": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "De braço cruzado, na ponta, linda",
+          "outcomeWeights": {
+            "kuromi": 2,
+            "hello_kitty": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌫️",
+          "label": "Atrás. Só dá pra ver a orelha",
+          "outcomeWeights": {
+            "cinnamoroll": 2,
+            "gudetama": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍩",
+          "label": "Mastigando",
+          "outcomeWeights": {
+            "pompompurin": 2,
+            "keroppi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😅",
+          "label": "Rindo um pouco demais",
+          "outcomeWeights": {
+            "aggretsuko": 2,
+            "my_melody": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "hello_kitty",
+      "title": "Você é a Hello Kitty",
+      "description": "Todo mundo te conhece e ninguém sabe o que você tá pensando.\n\nVocê é gentil com o porteiro, com a sogra e com o inimigo. Lembra aniversário, faz torta, junta gente que não se fala. Tem uma discrição que intriga, e o seu laço nunca tá torto, o que devia ser estudado.\n\nFala uma vez o que você quer. A gente nem sabia que você tinha boca pra isso.",
+      "still": "bsh5bWidF_8.2"
+    },
+    {
+      "key": "my_melody",
+      "title": "Você é a My Melody",
+      "description": "Falou a verdade mais dolorida do mundo com voz de passarinho.\n\nVocê é doce, atrasada e sincera sem perceber. Perdoa rápido, leva bolo, acredita que a pessoa que te detesta tá só num dia ruim. É por isso que ela te detesta mais. E é por isso que um dia ela para.\n\nGuarda um pedaço do bolo pra você. O maior.",
+      "still": "BbCefdlDDTU.2"
+    },
+    {
+      "key": "kuromi",
+      "title": "Você é a Kuromi",
+      "description": "Caveira no chapéu, romance embaixo do travesseiro.\n\nVocê tem fama de brava, um caderninho com nome de quem aprontou e uma turma que te seguiria pra qualquer lugar. O que você não conta é que chora em final feliz e já escreveu carta de amor com três versões. A gente achou o rascunho.\n\nNão vamos falar pra ninguém. Tira meu nome do caderno.",
+      "still": "lCOdALFPUrk.2"
+    },
+    {
+      "key": "cinnamoroll",
+      "title": "Você é o Cinnamoroll",
+      "description": "Caiu do céu, literalmente, e aterrissou num café.\n\nVocê é tímido, fofo e fica dormindo no canto até alguém precisar. Aí abre essas orelhas enormes e voa. Tem cheiro de coisa saindo do forno e um dom de acalmar criança, cachorro e chefe.\n\nNão precisa fazer nada pra gostarem de você. É só ficar ali. Funciona desde sempre.",
+      "still": "CPlVVaFjQeI.1"
+    },
+    {
+      "key": "pompompurin",
+      "title": "Você é o Pompompurin",
+      "description": "Boina, soneca e um pudim. A vida é simples.\n\nVocê é largo no abraço, esquecido com compromisso e feliz com lanche. Esconde coisas dos outros por brincadeira e depois não lembra onde pôs. Quem convive com você baixa os ombros uns três centímetros.\n\nDevolve o sapato da sua mãe. Tá atrás do sofá, junto dos outros quarenta.",
+      "still": "4A9WudVJ2iM.1"
+    },
+    {
+      "key": "gudetama",
+      "title": "Você é o Gudetama",
+      "description": "Ai. Tá. Deu eu. Tanto faz.\n\nVocê acorda cansado de um cansaço que não é de sono. Prefere ficar. Não é preguiça, é uma posição filosófica, e você defenderia ela se não tivesse que levantar. No meio disso solta umas frases que explicam a vida melhor que muito livro.\n\nPuxa o bacon pra cobrir o pé e fica mais cinco minutos. A gente entende.",
+      "still": "TCnO35XzUBA.3"
+    },
+    {
+      "key": "aggretsuko",
+      "title": "Você é a Aggretsuko",
+      "description": "“Claro, chefe, sem problema nenhum.”\n\nNo trabalho você é a colega simpática que aceita mais uma planilha às cinco e cinquenta. À noite você segura um microfone e sai de dentro uma coisa que assusta o vizinho. Os dois lados são verdadeiros, e o segundo mantém o primeiro empregado.\n\nPede demissão ou pede aumento, mas pede. E canta mais uma antes.",
+      "still": "1n3xXuEyr40.3"
+    },
+    {
+      "key": "keroppi",
+      "title": "Você é o Keroppi",
+      "description": "Dia de chuva é o seu dia bom.\n\nVocê se anima com coisa que os outros reclamam: poça, segunda, fila. Joga mal e joga sempre, canta no banheiro, conhece os vizinhos pelo nome. Quando um amigo murcha, você aparece com um plano ruim e um guarda-chuva, e adianta.\n\nSeu coaxar tá ótimo hoje. Continua.",
+      "still": "SrXh5b74OzU.3"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Sanrio. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Pochacco’s Birthday (Part 1) | Hello Kitty and Friends Supercute Adventures S11 EP11",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=TeK8XjW31dQ"
+      },
+      {
+        "title": "Elementary, My Dear Pompompurin | Hello Kitty and Friends Supercute Adventures S12 EP7",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=bsh5bWidF_8"
+      },
+      {
+        "title": "Hello Kitty and Friends Supercute Adventures | Kuromi's Bad Day S1 EP 13",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=BbCefdlDDTU"
+      },
+      {
+        "title": "A Day in the Life with Kuromi | Double Trouble Pt.1 S1 EP 4",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=lCOdALFPUrk"
+      },
+      {
+        "title": "Cinnamoroll, are you okay? | Cinnamoroll Stop Motion Animation",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=CPlVVaFjQeI"
+      },
+      {
+        "title": "Pompompurin’s Cozy Holiday | Hello Kitty and Friends Supercute Adventures S11 EP7",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=4A9WudVJ2iM"
+      },
+      {
+        "title": "Are You Mommy?? | Gudetama: An Eggcellent Adventure | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=TCnO35XzUBA"
+      },
+      {
+        "title": "Aggretsuko | Sanrio Anime | Netflix",
+        "author": "Netflix, no YouTube",
+        "source": "https://www.youtube.com/watch?v=1n3xXuEyr40"
+      },
+      {
+        "title": "Keroppi Town PART 1 | Hello Kitty and Friends Supercute Adventures S6 EP10",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=SrXh5b74OzU"
+      },
+      {
+        "title": "Kuromi's Sky Pirates Pt. 1 | Hello Kitty and Friends Supercute Adventures S14 EP12",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=cK382hu6dGo"
+      },
+      {
+        "title": "How to Be Lazy | Anime Pro Tips | Gudetama: An Eggcellent Adventure | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=PGHDANZHVKI"
+      },
+      {
+        "title": "Keroppi Town PART 3 | Hello Kitty and Friends Supercute Adventures S6 EP12",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=t11qtrf-mlM"
+      },
+      {
+        "title": "A Day in the Life with Kuromi | Hungry Plant S1 EP 1",
+        "author": "Hello Kitty and Friends, no YouTube",
+        "source": "https://www.youtube.com/watch?v=bo5YKMjG0Qw"
+      }
+    ]
+  },
+  "art": {
+    "cover": "pink 🎀 | SANRIO / QUAL É VOCÊ? | 🍮 🐸 | FAZ O TESTE",
+    "scene": "TeK8XjW31dQ.3"
+  },
+  "cover": "cover-s40e10d1d8e3155d3.webp"
+}

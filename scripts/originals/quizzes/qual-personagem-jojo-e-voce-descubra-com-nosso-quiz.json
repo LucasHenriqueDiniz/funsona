@@ -1,0 +1,665 @@
+{
+  "slug": "qual-personagem-jojo-e-voce-descubra-com-nosso-quiz",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de JoJo você seria? A pose vem no resultado",
+  "description": "Jonathan, Joseph, Jotaro, Josuke, Giorno, Jolyne, Kakyoin ou Polnareff. Dez perguntas bizarras, um vampiro inconveniente e zero banheiro seguro.",
+  "tags": [
+    "Anime",
+    "Séries",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "JoJo tem vampiro, máfia, prisão, cachorro com poder e um cara que briga usando a sombra dos outros. Escolher um personagem favorito leva anos. Aqui leva quatro minutos.\n\nSão dez perguntas. Tem spoiler leve das seis primeiras partes, e nenhum aviso de quem morre, porque a gente ainda não superou.",
+    "what_youll_learn": "Qual dos seis JoJos é o seu, ou se você é da turma da viagem pro Egito, que é pequena, unida e azarada. O resultado diz também o que fazer com o seu cabelo. Em geral, nada.",
+    "how_scoring_works": "Cada resposta vale 2 pontos pra um personagem e 1 pra outro, e ganha quem somar mais. A próxima coisa que você vai dizer é “claro que deu esse”."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Falaram do seu cabelo",
+      "still": "6UUdeEv32fA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💇",
+          "label": "O que foi que você disse?",
+          "outcomeWeights": {
+            "josuke": 2,
+            "jolyne": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😑",
+          "label": "Nem virei a cabeça",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗯️",
+          "label": "Fui falar com a mãe dele",
+          "outcomeWeights": {
+            "joseph": 2,
+            "polnareff": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌹",
+          "label": "Agradeci. Foi um elogio, com certeza",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕺",
+          "label": "Meus três cachinhos têm um motivo",
+          "outcomeWeights": {
+            "giorno": 2,
+            "josuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você precisa fazer uma pose. Agora",
+      "still": "fvSKmPdD2a4.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "Mão no rosto, corpo de lado, olhar de quem sabe",
+          "outcomeWeights": {
+            "giorno": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕺",
+          "label": "A que machuca a coluna",
+          "outcomeWeights": {
+            "joseph": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤌",
+          "label": "Dedo apontado e chapéu baixo",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "jolyne": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧢",
+          "label": "Peito aberto, queixo pra cima, vento",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫱",
+          "label": "Curvei a cabeça e dei bom dia",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "josuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Um vampiro loiro quer que você trabalhe pra ele",
+      "still": "fvSKmPdD2a4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧛",
+          "label": "A gente cresceu junto. Ele tem conserto",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "jolyne": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙅",
+          "label": "“Você tá chegando perto de mim?” Tô",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "giorno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👊",
+          "label": "Já trabalhei. Foi péssimo",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍒",
+          "label": "Recusei, com a mão tremendo",
+          "outcomeWeights": {
+            "kakyoin": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Falei que ia pensar e pulei a janela",
+          "outcomeWeights": {
+            "joseph": 2,
+            "josuke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Como você briga?",
+      "still": "6UUdeEv32fA.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "Rápido e muitas vezes no mesmo lugar",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "O inimigo já caiu na armadilha, só não percebeu",
+          "outcomeWeights": {
+            "joseph": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔧",
+          "label": "Bato, e depois conserto o nariz dele. Mais ou menos",
+          "outcomeWeights": {
+            "josuke": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧵",
+          "label": "Com o que tiver na cela",
+          "outcomeWeights": {
+            "jolyne": 2,
+            "joseph": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐞",
+          "label": "Transformo o carro dele numa planta",
+          "outcomeWeights": {
+            "giorno": 2,
+            "jolyne": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Hora do almoço com a gangue",
+      "still": "a0ablh161-4.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍝",
+          "label": "Sentei na ponta e pedi por todos",
+          "outcomeWeights": {
+            "giorno": 2,
+            "polnareff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍒",
+          "label": "Só a sobremesa. Vocês não querem a cereja?",
+          "outcomeWeights": {
+            "kakyoin": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "A conta? Que conta?",
+          "outcomeWeights": {
+            "joseph": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍟",
+          "label": "Dividi minha batata com quem tava sem dinheiro",
+          "outcomeWeights": {
+            "josuke": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍷",
+          "label": "Achei uma coisa estranha no banheiro, não vão lá",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "kakyoin": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Uma viagem de cinquenta dias com desconhecidos",
+      "still": "Rs2D0vL4stk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✈️",
+          "label": "Vou, é pela minha mãe",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚢",
+          "label": "O avião caiu? Não comigo pilotando. Bom, um pouco",
+          "outcomeWeights": {
+            "joseph": 2,
+            "polnareff": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐪",
+          "label": "Fui o primeiro a me oferecer",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "jonathan": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚬",
+          "label": "Foi quando eu fiz os meus primeiros amigos",
+          "outcomeWeights": {
+            "kakyoin": 2,
+            "jotaro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎲",
+          "label": "Aprendi três línguas e o nome das mães deles",
+          "outcomeWeights": {
+            "giorno": 2,
+            "jonathan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Te acusaram de uma coisa que você não fez",
+      "still": "hGQxg_FEKx8.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⛓️",
+          "label": "Vou sair daqui nem que seja pelo buraco da tomada",
+          "outcomeWeights": {
+            "jolyne": 2,
+            "giorno": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚖️",
+          "label": "Fiquei preso por vontade própria, tava sossegado",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😮‍💨",
+          "label": "Contei a verdade. Não acreditaram. Contei de novo",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📜",
+          "label": "Eu não fiz ISSO",
+          "outcomeWeights": {
+            "joseph": 2,
+            "giorno": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧲",
+          "label": "Subornei o guarda com o relógio do guarda",
+          "outcomeWeights": {
+            "giorno": 2,
+            "jolyne": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Um cachorro te encarou na rua",
+      "still": "lfeY50R2rCo.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "Ele roubou o meu cabelo. Longa história",
+          "outcomeWeights": {
+            "polnareff": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍬",
+          "label": "Dei um chiclete de café pra ele",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "joseph": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "Eu tive um. Era o melhor amigo do mundo",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦴",
+          "label": "Joguei um graveto e corri pro outro lado",
+          "outcomeWeights": {
+            "joseph": 2,
+            "jolyne": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫣",
+          "label": "Ele abaixou a cabeça primeiro",
+          "outcomeWeights": {
+            "giorno": 2,
+            "jotaro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual é o problema com o seu pai?",
+      "still": "XkaVXyfb3IQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📞",
+          "label": "Ele sumiu, e voltou de sobretudo querendo me salvar",
+          "outcomeWeights": {
+            "jolyne": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎩",
+          "label": "Só descobri outro dia que tenho um",
+          "outcomeWeights": {
+            "josuke": 2,
+            "giorno": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌊",
+          "label": "Meu pai adotou um monstro",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "joseph": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧬",
+          "label": "Prefiro não comentar, ele mordia gente",
+          "outcomeWeights": {
+            "giorno": 2,
+            "jotaro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❓",
+          "label": "O problema é o meu avô. Ele não para de falar",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "jolyne": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Aparece a setinha de “continua” na tela",
+      "still": "Rs2D0vL4stk.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "➡️",
+          "label": "No meio do meu soco. Sempre no meio do meu soco",
+          "outcomeWeights": {
+            "jotaro": 2,
+            "polnareff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎸",
+          "label": "Bem na hora em que eu ia explicar o truque",
+          "outcomeWeights": {
+            "joseph": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "Eu me despedindo com um sorriso",
+          "outcomeWeights": {
+            "jonathan": 2,
+            "kakyoin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥊",
+          "label": "Eu pulando o muro",
+          "outcomeWeights": {
+            "jolyne": 2,
+            "josuke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍀",
+          "label": "Eu sentando na cadeira do chefe",
+          "outcomeWeights": {
+            "giorno": 2,
+            "joseph": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "jonathan",
+      "title": "Você é o Jonathan",
+      "description": "Um cavalheiro de um metro e noventa e cinco.\n\nVocê pede licença até pra brigar. Acredita que dá pra consertar as pessoas, defende quem não pode e perde discussão por educação. Já fizeram muita maldade com a sua boa vontade, e o que mais impressiona é que ela continua aí.\n\nTodo o resto dessa família maluca começou num sujeito decente. É bastante coisa.",
+      "still": "GVR3R6JTxsA.2"
+    },
+    {
+      "key": "joseph",
+      "title": "Você é o Joseph",
+      "description": "Agora você vai falar: “mas como ele sabia disso?”.\n\nSeu plano parece desespero até a hora em que funciona. Você blefa, provoca, tira um truque de um barbante e, se nada der certo, tem a técnica secreta da família, que é sair correndo. Escuta quatro palavras de cada bronca.\n\nEmbaixo da palhaçada tem alguém que chorou de verdade por um amigo. Os seus sabem.",
+      "still": "P6q0Ku9C8SA.3"
+    },
+    {
+      "key": "jotaro",
+      "title": "Você é o Jotaro",
+      "description": "Que saco.\n\nVocê responde com uma sílaba, resolve com um soco e some antes do agradecimento. As pessoas te acham frio porque não repararam que você atravessou meio mundo por causa da sua mãe. Chapéu na cara ajuda a esconder bastante coisa.\n\nFala com quem você ama com mais de uma sílaba. Pode ser duas.",
+      "still": "lfeY50R2rCo.1"
+    },
+    {
+      "key": "josuke",
+      "title": "Você é o Josuke",
+      "description": "Falaram o quê do seu cabelo?\n\nVocê é um doce de pessoa com um botão bem específico. Conserta o que é dos outros, carrega compra de velhinha, topa um esquema furado pra ganhar um dinheirinho e divide. Aí alguém comenta a sua aparência e a cidade toda ouve.\n\nTodo mundo devia ter um amigo que conserta as coisas. O cabelo tá lindo.",
+      "still": "t8WxJVBhiTY.2"
+    },
+    {
+      "key": "giorno",
+      "title": "Você é o Giorno",
+      "description": "Quinze anos, roupa rosa, e já decidiu que vai ser o chefe.\n\nVocê tem um sonho, e fala dele com uma calma que dá arrepio. Não levanta a voz. Estuda as pessoas, aceita um não e volta com o mesmo pedido de outro ângulo. O mundo tá podre em volta e a sua ideia é plantar flor nele, com um pouco de ameaça.\n\nVai dar certo. Só precisa dormir de vez em quando.",
+      "still": "fF74VPYJ0Dw.3"
+    },
+    {
+      "key": "jolyne",
+      "title": "Você é a Jolyne",
+      "description": "Te julgaram errado e agora aguenta.\n\nVocê cresceu achando que ninguém vinha te buscar e aprendeu a sair sozinha, puxando um fio de cada vez. Tem língua afiada, amizade de cadeia, que é a mais forte que existe, e uma mágoa com o pai que você resolveu do jeito mais bonito possível.\n\nSe tentarem te prender de novo, coitada da parede.",
+      "still": "uoXKK5tjmL4.3"
+    },
+    {
+      "key": "kakyoin",
+      "title": "Você é o Kakyoin",
+      "description": "Você passou a infância achando que ninguém ia te ver de verdade.\n\nAí encontrou uma turma barulhenta, pegou um avião e foram os melhores cinquenta dias da sua vida. Você observa de longe, manja o ponto fraco do inimigo e tem um gosto meio esquisito pra sobremesa com cereja.\n\nQuem te conhece te conhece mesmo. São poucos, e tá ótimo.",
+      "still": "1-c8nQhdXfs.2"
+    },
+    {
+      "key": "polnareff",
+      "title": "Você é o Polnareff",
+      "description": "Dramático, leal, penteado de vinte centímetros.\n\nVocê se mete na frente do problema dos outros e se apaixona no café da manhã. Tem honra de cavaleiro e um azar com banheiro que a ciência não explica. Já carregou uma raiva enorme por alguém que tiraram de você, e saiu dela rindo mais do que entrou.\n\nConfere a privada antes de sentar. A gente tá falando sério.",
+      "still": "Rs2D0vL4stk.1"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Shueisha, a Warner Bros. Japan, a Viz Media, a Netflix, a Bandai Namco nem com o autor Hirohiko Araki. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "JoJo's BIZARRE ADVENTURE Part 4 [Koichi]- DIAMOND IS UNBREAKABLE - Anime Trailer - VIZ Media",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=6UUdeEv32fA"
+      },
+      {
+        "title": "J-Stars Victory Vs+ - JoJo's Jonathan v Joseph Trailer",
+        "author": "Bandai Namco Entertainment America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=GVR3R6JTxsA"
+      },
+      {
+        "title": "JoJo's Bizarre Adventure: Eyes of Heaven - Announcement Trailer | PS4",
+        "author": "Bandai Namco Entertainment America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=P6q0Ku9C8SA"
+      },
+      {
+        "title": "JoJo’s Bizarre Adventure: Diamond Is Unbreakable, Part 1 on Blu-ray | Official English Trailer | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=lfeY50R2rCo"
+      },
+      {
+        "title": "JoJo's BIZARRE ADVENTURE DIAMOND IS UNBREAKABLE - Official Anime Trailer - VIZ Media",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=t8WxJVBhiTY"
+      },
+      {
+        "title": "Giorno is Chosen | JoJo’s Bizarre Adventure: Golden Wind Pt. 2 | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=fF74VPYJ0Dw"
+      },
+      {
+        "title": "Mouse-Sized Jolyne | JoJo's Bizarre Adventure STONE OCEAN | Clip | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=uoXKK5tjmL4"
+      },
+      {
+        "title": "JoJo's Bizarre Adventure: All-Star Battle - Noriaki Kakyoin Combo Video",
+        "author": "Bandai Namco Entertainment America, no YouTube",
+        "source": "https://www.youtube.com/watch?v=1-c8nQhdXfs"
+      },
+      {
+        "title": "JoJo’s Bizarre Adventure, Set 3: Stardust Crusaders - Official English Trailer",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Rs2D0vL4stk"
+      },
+      {
+        "title": "JOJO'S BIZARRE ADVENTURE Official English Trailer",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=fvSKmPdD2a4"
+      },
+      {
+        "title": "Mista Needs a Shower | JoJo’s Bizarre Adventure: Golden Wind Pt. 2 | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=a0ablh161-4"
+      },
+      {
+        "title": "JoJo’s Bizarre Adventure STONE OCEAN | Official Trailer | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=hGQxg_FEKx8"
+      },
+      {
+        "title": "Yareyare Good Grief Compilation | JoJo's Bizarre Adventure STONE OCEAN | Netflix Anime",
+        "author": "Netflix Anime, no YouTube",
+        "source": "https://www.youtube.com/watch?v=XkaVXyfb3IQ"
+      }
+    ]
+  },
+  "art": {
+    "cover": "purple ⭐ | QUAL JOJO / VOCÊ SERIA? | 👊 ⭐ | FAZ A POSE",
+    "scene": "6UUdeEv32fA.3"
+  },
+  "cover": "cover-s39127bd84b7340f9.webp"
+}

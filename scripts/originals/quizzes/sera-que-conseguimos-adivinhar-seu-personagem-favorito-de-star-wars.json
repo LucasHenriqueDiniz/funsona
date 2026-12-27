@@ -1,0 +1,688 @@
+{
+  "slug": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-star-wars",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Star Wars você é? A gente já tava te esperando",
+  "description": "Han, Leia, Luke, Vader, Yoda ou R2-D2? Dez perguntas numa galáxia muito distante, e nenhuma sobre qual filme é o melhor. Já basta o grupo.",
+  "tags": [
+    "Filmes",
+    "Cinema",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo quer ser Jedi até descobrir que tem que acordar cedo, morar num pântano e carregar um senhor nas costas.\n\nSão dez perguntas sobre nave que não pega, segredo de família e mesa de bar. O material é da trilogia antiga, com um respingo do resto.",
+    "what_youll_learn": "Se você é do lado da luz, do lado escuro ou do lado que só queria receber o dinheiro e ir embora. Tem um resultado que só fala por apito. É o mais inteligente da lista.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um personagem e 1 pra outro. Fica o que tiver mais. Tentar não existe, mas refazer o teste existe e tá liberado."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você entrou num bar cheio de gente estranha",
+      "gif": "xTiIzET0onuPUotXjy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🃏",
+          "label": "Tenho uma mesa no canto e duas dívidas",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚫",
+          "label": "O balconista não deixou eu entrar. Discriminação",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤺",
+          "label": "Esbarrei em alguém e já querem brigar comigo",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚀",
+          "label": "Entrei pra negociar e saí com a nave",
+          "outcomeWeights": {
+            "leia": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "A música parou",
+          "outcomeWeights": {
+            "vader": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍲",
+          "label": "Sopa eles têm?",
+          "outcomeWeights": {
+            "yoda": 2,
+            "r2d2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A nave não quer ligar",
+      "gif": "3ofSB8NFxyfY6jw2Jy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Dei um soco no painel. Agora vai",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "“Você chama isso de nave?”",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌀",
+          "label": "Conectei, girei, faísca, pronto",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔌",
+          "label": "A culpa é de alguém, e essa pessoa já sabe",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌬️",
+          "label": "Com a mente, levantar você pode",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "Meu tio tinha uma dessas. Me dá a chave",
+          "outcomeWeights": {
+            "luke": 2,
+            "r2d2": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Chegou uma mensagem pedindo socorro",
+      "gif": "xTiIzyCyr0zdoU8wLu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📽️",
+          "label": "A mensagem é minha. Alguém vem?",
+          "outcomeWeights": {
+            "leia": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "Quem é ela? A gente tem que ir!",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💰",
+          "label": "Quanto pagam?",
+          "outcomeWeights": {
+            "han": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💾",
+          "label": "Eu trouxe a mensagem. Eu trouxe TUDO",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📡",
+          "label": "Rastreei de onde veio",
+          "outcomeWeights": {
+            "vader": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔮",
+          "label": "Já sabia eu",
+          "outcomeWeights": {
+            "yoda": 2,
+            "leia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Fim de tarde, você olhando o horizonte",
+      "gif": "l3fZBXlQfKQ0Ku0ta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌅",
+          "label": "Deve ter alguma coisa melhor lá longe",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💸",
+          "label": "Deve ter alguém vindo cobrar",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪐",
+          "label": "Faz tempo que eu não vejo o meu planeta",
+          "outcomeWeights": {
+            "leia": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏜️",
+          "label": "Eu odeio areia",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "Bonito é. Agora, aqui, olhe",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👣",
+          "label": "Fui sozinho pro deserto. Tenho uma missão",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "leia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Te subestimaram",
+      "gif": "3ornjZLITGcFQVRbxK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐸",
+          "label": "Pelo tamanho me julga, é?",
+          "outcomeWeights": {
+            "yoda": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "Levantei do sofá e dei as ordens",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Acertei no meio, sem mira",
+          "outcomeWeights": {
+            "luke": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "Achei a sua falta de fé preocupante",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏁",
+          "label": "Eu fiz o percurso em doze parsecs, meu amigo",
+          "outcomeWeights": {
+            "han": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚡",
+          "label": "Apito curto. Choque elétrico",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Todo mundo a bordo, velocidade da luz",
+      "gif": "3owzVZBinEoKRIeWVq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌌",
+          "label": "Segura aí!",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥋",
+          "label": "Treinei com os olhos tapados no caminho",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "Fiz as pessoas largarem o joguinho e olharem o mapa",
+          "outcomeWeights": {
+            "leia": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♟️",
+          "label": "Ganhei no xadrez. Me mandaram deixar o outro ganhar",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌑",
+          "label": "Eu prefiro viajar sozinho na minha cápsula",
+          "outcomeWeights": {
+            "vader": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "Dormi",
+          "outcomeWeights": {
+            "yoda": 2,
+            "han": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Discussão no corredor da base",
+      "gif": "l1KtW0O8z2Hi7ZdQI",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "“Prefiro beijar um Wookiee”",
+          "outcomeWeights": {
+            "leia": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😏",
+          "label": "“Você vai sentir a minha falta”",
+          "outcomeWeights": {
+            "han": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "Fiquei no meio dos dois sem entender nada",
+          "outcomeWeights": {
+            "luke": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📼",
+          "label": "Gravei",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Mandei todos embora. Todos",
+          "outcomeWeights": {
+            "vader": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦯",
+          "label": "Ouvi, sorri, e com a bengala fui",
+          "outcomeWeights": {
+            "yoda": 2,
+            "luke": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Descobriram um segredo enorme da sua família",
+      "gif": "3ohuPjQCxnbMcNV4nm",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "NÃÃÃO! NÃO É VERDADE!",
+          "outcomeWeights": {
+            "luke": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧬",
+          "label": "Eu que contei. Podia ter sido num lugar melhor",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💔",
+          "label": "No fundo eu sempre soube",
+          "outcomeWeights": {
+            "leia": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "Eu sabia desde o primeiro filme e não falei",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐻",
+          "label": "Minha família é uma nave e um peludo",
+          "outcomeWeights": {
+            "han": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍵",
+          "label": "Pronto pra saber você não estava",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Seu amigo mais reclamão começou de novo",
+      "gif": "xTiIzxW4TmEKgVZf2w",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "Apitei uma coisa feia pra ele",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔌",
+          "label": "Desliguei ele por uns minutos",
+          "outcomeWeights": {
+            "han": 2,
+            "leia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💛",
+          "label": "Escutei até o fim. Ele só tá com medo",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Dei uma tarefa pra ele se acalmar",
+          "outcomeWeights": {
+            "leia": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "Ninguém reclama perto de mim. Já repararam?",
+          "outcomeWeights": {
+            "vader": 2,
+            "han": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐊",
+          "label": "Reclamar no medo começa. No pântano termina",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Acabou. Festa na aldeia",
+      "gif": "YFFIZPjUGUF8v7xwch",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👀",
+          "label": "Tô num canto, vendo gente que não tá mais aqui",
+          "outcomeWeights": {
+            "luke": 2,
+            "yoda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐻",
+          "label": "Dancei com uns ursinhos armados",
+          "outcomeWeights": {
+            "leia": 2,
+            "r2d2": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍺",
+          "label": "Finalmente bebi alguma coisa em paz",
+          "outcomeWeights": {
+            "han": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "Vim, mas azulado",
+          "outcomeWeights": {
+            "yoda": 2,
+            "vader": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛑️",
+          "label": "Tirei o capacete",
+          "outcomeWeights": {
+            "vader": 2,
+            "luke": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎶",
+          "label": "Rodei em volta da fogueira apitando",
+          "outcomeWeights": {
+            "r2d2": 2,
+            "han": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "han",
+      "title": "Você é o Han Solo",
+      "description": "Nunca me fale das probabilidades, você disse, e bateu num asteroide.\n\nVocê promete que tá fora, pega o casaco, vai embora, e volta no pior momento com uma piada pronta. Finge que é por dinheiro. Tem uma lata velha que ama mais que muita gente e um amigo grandão que entende tudo antes de você.\n\nQuando disserem que te amam, responde uma coisa melhor que “eu sei”.",
+      "gif": "3ohuPb4INXDHMbqtPi"
+    },
+    {
+      "key": "leia",
+      "title": "Você é a Leia",
+      "description": "Foi resgatada e assumiu o resgate.\n\nVocê perde a paciência com plano ruim e toma a direção. Tem uma dor enorme atrás dessa postura e escolheu não parar por ela, então todo mundo acha que você aguenta tudo, e vão deixando. Sua ironia já salvou mais reunião do que muita espada.\n\nDeixa alguém carregar a caixa. Uma. Você escolhe a mais leve.",
+      "gif": "xT9IglzvvEiouDV9F6"
+    },
+    {
+      "key": "luke",
+      "title": "Você é o Luke",
+      "description": "Você foi pegar umas peças na cidade e acabou numa guerra.\n\nTinha pressa de sair de onde nasceu e saudade no minuto em que saiu. Acredita na parte boa das pessoas com uma insistência que irrita, e já aconteceu de estar certo sobre a mais difícil de todas. Reclama no começo do treino. Depois não quer parar.\n\nOlha o pôr do sol. Olha direito. Era isso que você queria.",
+      "gif": "xTiIzoBh50F6elwGw8"
+    },
+    {
+      "key": "vader",
+      "title": "Você é o Darth Vader",
+      "description": "A sala ficou quieta e ninguém sabe explicar por quê.\n\nVocê tem presença, tem método e zero paciência com falta de fé. Quem te vê entrando não imagina o menino que gostava de corrida e de consertar robô. Alguma coisa quebrou no caminho e você fez uma armadura em volta.\n\nAinda dá tempo. Sempre deu. Só precisa que alguém peça, e você sabe quem é.",
+      "gif": "3ohuPd6rCphcSkJvZC"
+    },
+    {
+      "key": "yoda",
+      "title": "Você é o Yoda",
+      "description": "Novecentos anos quando você tiver, tão bem não vai estar.\n\nVocê responde pergunta com pergunta e se diverte com a cara da pessoa. Baixinho, meio esquisito, come umas coisas que ninguém identifica. Aí fala seis palavras fora de ordem e a gente fica uma semana pensando.\n\nRir de si mesmo, continue. Mestre isso faz de você.",
+      "gif": "26FmQ6EOvLxp6cWyY"
+    },
+    {
+      "key": "r2d2",
+      "title": "Você é o R2-D2",
+      "description": "Bip. Bip-bip. Uóóón. (Um palavrão, provavelmente.)\n\nVocê resolveu o problema três cenas atrás e ninguém traduziu. Teimoso, corajoso, com ferramenta pra tudo e uma opinião sobre todos. Anda do lado de um amigo dramático há anos e não trocaria por nada, mas reclama.\n\nSem você metade dessa gente tinha morrido na garagem. Eles não sabem. Você guardou a gravação.",
+      "gif": "xTiIzwEA9VzdNnllpS"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Lucasfilm nem com a Disney. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, no GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "GIFs",
+        "author": "Star Wars, no GIPHY",
+        "source": "https://giphy.com/starwars"
+      }
+    ]
+  },
+  "art": {
+    "cover": "black 🚀 | STAR WARS / QUAL É VOCÊ? | ⭐ 🤖 | FAZ O TESTE",
+    "scene": "3ohuPb4INXDHMbqtPi"
+  },
+  "cover": "cover-s8641ed4f2a99b3e8.webp"
+}

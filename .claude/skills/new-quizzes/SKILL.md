@@ -1,6 +1,6 @@
 ---
 name: new-quizzes
-description: Make new FunSona quizzes in bulk and for few tokens - one short text per quiz with the questions, the results and the sticker art of the cover, of every question, answer and result, which scripts draw, check and publish. Use for "mais quizzes", "faz um quiz de X", "faz a capa", a picture in the sticker style (the S2 and S4 sheets), a brand quiz with the brand's own scenes, or to redo the pictures of a quiz of scripts/originals/. Not for the 66 core quizzes (quiz-authoring).
+description: Make new FunSona quizzes in bulk and for few tokens - one short text per quiz with the questions, the results and the sticker art of the cover, of every question, answer and result, which scripts draw, check and publish. Use for "mais quizzes", "faz um quiz de X", "faz a capa", a picture in the sticker style (the S2 and S4 sheets), a brand quiz with the brand's own scenes, or to redo the pictures of a quiz of scripts/originals/. Not for the 32 core quizzes that are not in that folder (quiz-authoring).
 ---
 
 # New quizzes
@@ -79,13 +79,29 @@ side: `grep -ho '"cover": "[a-z+#0-9]* [a-z-]*' scripts/originals/quizzes/*.json
 
 ## Quizzes about a brand
 
-The same style, with the brand's own pictures: official GIFs, played from GIPHY and never copied to our server.
+The same style, with the brand's own pictures: GIFs and frames of videos from the owner's channels, shown from GIPHY and YouTube and
+never copied to our server.
 
-- `{g:ID}` in the place of the art of a question or a result, and `scene: ID` in the head for the one that goes on the cover. The
-  `cover:` line still says the colour and the words, and its subject is what a shared link shows.
-- Only the verified channel of whoever owns the work (Netflix, Disney, Pokémon, the studio). Search `giphy.com/<channel>`.
-- `| others` in the head, `notice:` with whose work it is and that the GIFs come from GIPHY from the channel of the owner.
-- A name or a fact of the work is checked on the web before it is published.
+```bash
+node scripts/originals/scenes.mjs <folder> <jobs file>     # one line per quiz: the-slug: damon = y@WarnerBrosTV damon; morty*12 = g@rickandmorty morty
+```
+
+- It makes one numbered sheet per quiz, `<folder>/<slug>.jpg`. Look at it once and write the numbers: `{#12}` in the place of the art of a
+  question or a result (`Q … {#12 | 🧪 😰 📱}`), and `scene: #12` in the head for the one on the cover. Then
+  `compile.mjs <text file> --scenes <folder>`. `{g:ID}` is a GIF by its id.
+- `| others` in the head, and `owner: a Warner Bros. nem com J.K. Rowling`: the notice and the credits write themselves.
+- The `cover:` line still says the colour and the words, and its subject is what a shared link shows.
+- Choose the picture of the right character doing something, not a title card or a logo, and no child of an advert.
+- Only the channel of whoever owns or shows the work. The verified ones used so far. GIPHY: rickandmorty, adultswim, playoverwatch,
+  marvelstudios, sanrioinc, disney, disneyplus, dcofficial, hbomax, wbpictures, funimation, crunchyroll, netflix, myheroacademia,
+  demonslayer_hc, wizardsmagic, playdiablo, xbox, playstation, pokemon, nfl, leagueoflegends, sega, starwars, capcom, harrypotter,
+  wizardingworld, fortnite, bethesda, larianstudios, ford, vw. YouTube: WarnerBrosTV, WarnerBros, hbomax, DCOfficial, Netflix,
+  NetflixAnime, VIZMedia, Crunchyroll, AniplexUSA, GenshinImpact, HarryPotter, WizardingWorld, PlayOverwatch, marvel, CapcomUSA,
+  PlayStation, Diablo, HelloKittyandFriends, BandaiNamcoAmerica, pokemon, PokemonUNITE, leagueoflegends, mtg, NintendoAmerica, disney,
+  DisneyPlus. Fan channels with the look of the real one: `@DisneyStudios`.
+- A name or a fact of the work is checked on the web before it is published. In a quiz about a soulmate, the characters are adults, or
+  it is friendship.
+- The person who reads is nobody's gender: "você ganha coragem", and not "você fica corajoso".
 
 ## Steps
 

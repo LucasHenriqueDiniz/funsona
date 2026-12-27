@@ -1,0 +1,694 @@
+{
+  "slug": "sera-que-conseguimos-adivinhar-seu-personagem-favorito-de-o-rei-leao",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de O Rei Leão você é? Hakuna matata tem limite",
+  "description": "Simba, Nala, Mufasa, Scar, Timão e Pumba, Zazu ou Rafiki? Dez perguntas pra achar o seu lugar na savana, e saber se você come inseto.",
+  "tags": [
+    "Filmes",
+    "Desenho",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo chorou na mesma cena em 1994 e finge que superou. A gente não vai falar dela. Só das outras.\n\nSão dez perguntas sobre família, fuga, fofoca de manhã cedo e jantar de procedência duvidosa. No fim sai um bicho, ou dois, porque o Timão não anda sem o Pumba.",
+    "what_youll_learn": "Se você é de mandar, de fugir, de cuidar, de tramar, de avisar ou de dar conselho pendurado numa árvore. São sete resultados, e um deles vale por dois bichos.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um bicho e 1 pra outro, e quem juntar mais ruge por você. Se der Scar, respira: alguém tem que ser o mais elegante da família."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Te acordaram cedo demais",
+      "gif": "V6kzim6D2PChy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Já tô de pé faz duas horas, com o relatório",
+          "outcomeWeights": {
+            "zazu": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "Pulei em cima de quem me acordou",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "“Mais cinco minutos” virou almoço",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌅",
+          "label": "Levei a pessoa pra ver o sol nascer",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👁️",
+          "label": "Abri um olho. Só um. A pessoa saiu",
+          "outcomeWeights": {
+            "scar": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎶",
+          "label": "Acordei cantando que eu mando em tudo",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Te ofereceram uma comida esquisita",
+      "gif": "XQEGoW9NLVVQY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐛",
+          "label": "Viscoso, mas gostoso",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "Provei pra não fazer desfeita",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👶",
+          "label": "Abri no meio e passei na testa de um bebê",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Perguntei de onde veio e quem é o responsável",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "Dei pro meu irmão experimentar antes",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫣",
+          "label": "Fiz cara feia e comi escondido",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Tem uma fofoca correndo por aí",
+      "gif": "475cg1lgn4vHa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "Eu que trouxe. Com horário",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "Eu que inventei",
+          "outcomeWeights": {
+            "scar": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "Fui perguntar direto pra pessoa",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔮",
+          "label": "Eu já sabia antes de acontecer",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😳",
+          "label": "É sobre mim? É sobre mim, né?",
+          "outcomeWeights": {
+            "simba": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "Contei errado, ficou melhor",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Deu tudo errado. Pra onde você vai?",
+      "gif": "IPR9FyG0dVol2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Pra bem longe, com dois desconhecidos",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "Pra lugar nenhum. Se eu sair, quem segura?",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Atrás de quem pode ajudar, agora",
+          "outcomeWeights": {
+            "nala": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "Pro alto de uma árvore, rir um pouco",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Pra uma caverna, com iluminação boa",
+          "outcomeWeights": {
+            "scar": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏖️",
+          "label": "Pra beira do lago, de perna pra cima",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Te mandaram tomar conta das crianças",
+      "gif": "LDmFx0LoTiBMI",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😰",
+          "label": "Perdi as duas em quatro minutos",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦁",
+          "label": "Ensinei a rugir",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧒",
+          "label": "Eu era a criança",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐞",
+          "label": "Ensinei a comer inseto",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤫",
+          "label": "Contei de um lugar em que elas não podem ir de jeito nenhum",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤼",
+          "label": "Brincamos de luta. Ganhei",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Um amigo voltou depois de anos",
+      "gif": "eODmhVKJHDCiQ",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Derrubei no chão e só depois reconheci",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Bronca, abraço, outra bronca",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "Eu é que voltei",
+          "outcomeWeights": {
+            "simba": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎨",
+          "label": "Eu já tinha desenhado ele na parede",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥂",
+          "label": "“Vivo? Que... notícia boa”",
+          "outcomeWeights": {
+            "scar": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "Avisei o reino inteiro em nove minutos",
+          "outcomeWeights": {
+            "zazu": 2,
+            "rafiki": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Noite aberta, todo mundo deitado na grama",
+      "gif": "H3u9D5n9XKaHe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Lá em cima são os reis antigos olhando a gente",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "rafiki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💫",
+          "label": "São bolas de gás queimando muito longe",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Fiquei quieto. Lembrei de alguém",
+          "outcomeWeights": {
+            "simba": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Eu tava olhando pra quem tava olhando pro céu",
+          "outcomeWeights": {
+            "nala": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😄",
+          "label": "Ri sozinho. Amanhã eles entendem",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤧",
+          "label": "Grama me dá alergia, e tá tarde",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Almoço de família. Quem é você?",
+      "gif": "pEJ6ZwojRwnMk",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "Quem senta na ponta",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎩",
+          "label": "Quem chega atrasado, com uma entrada linda",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📝",
+          "label": "Quem organiza a fila do prato",
+          "outcomeWeights": {
+            "zazu": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "Quem leva gente que ninguém convidou",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍌",
+          "label": "Quem dá conselho pra criança na cozinha",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍽️",
+          "label": "Quem lava a louça e fala umas verdades",
+          "outcomeWeights": {
+            "nala": 2,
+            "zazu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Tem uma coisa enorme correndo atrás de você",
+      "gif": "SktSHgZWLDPFF9QWsw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "Gritei e pulei no colo do meu melhor amigo",
+          "outcomeWeights": {
+            "timon_pumbaa": 2,
+            "zazu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦁",
+          "label": "Virei e corri na direção dela",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧘",
+          "label": "Dei um passo pro lado. Passou",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪽",
+          "label": "Voei. Avisei os outros. Voei mais",
+          "outcomeWeights": {
+            "zazu": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐱",
+          "label": "Rugi. Saiu um miado",
+          "outcomeWeights": {
+            "simba": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👉",
+          "label": "Deixei outra pessoa mais perto",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que vão lembrar de você?",
+      "gif": "uTWmr0RRmLfGjcSUfb",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Que eu cheguei tarde e mesmo assim deu tempo",
+          "outcomeWeights": {
+            "simba": 2,
+            "nala": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Que comigo ninguém ficava sozinho",
+          "outcomeWeights": {
+            "mufasa": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "Que eu avisei",
+          "outcomeWeights": {
+            "zazu": 2,
+            "scar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥥",
+          "label": "Uma frase, uma risada e uma pancada",
+          "outcomeWeights": {
+            "rafiki": 2,
+            "timon_pumbaa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎬",
+          "label": "A minha entrada",
+          "outcomeWeights": {
+            "scar": 2,
+            "simba": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏃‍♀️",
+          "label": "Que eu fui buscar",
+          "outcomeWeights": {
+            "nala": 2,
+            "mufasa": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "simba",
+      "title": "Você é o Simba",
+      "description": "Fugiu do problema, fez amigos ótimos, e o problema achou o endereço.\n\nVocê nasceu com pressa de mandar e, quando a coisa pesou, sumiu por um tempo. Todo mundo já sumiu por um tempo. Tem charme, canta no caminho e carrega uma culpa que nem era sua. No dia em que volta, a família inteira respira.\n\nOlha o seu reflexo mais um pouco. Tem gente boa aí dentro.",
+      "gif": "12KT7H4yxhQ3O8"
+    },
+    {
+      "key": "nala",
+      "title": "Você é a Nala",
+      "description": "Derruba e prende no chão. Com carinho.\n\nVocê fala a verdade pra quem ama, mesmo quando a pessoa tá deitada numa rede fingindo que tá ótima. É corajosa e não faz propaganda, resolve enquanto os outros ainda debatem, e tem uma paciência que acaba uma vez só. Quem viu, lembra.\n\nDescansa também. Na rede cabem dois.",
+      "gif": "s8rqCJ2luDXfewWiGn"
+    },
+    {
+      "key": "mufasa",
+      "title": "Você é o Mufasa",
+      "description": "Falou baixo e a savana inteira sentou pra ouvir.\n\nVocê é o porto dos outros. Dá bronca e, cinco minutos depois, tá rolando na grama com a criança. Explica as coisas difíceis olhando pro céu, porque ajuda. As pessoas repetem as suas frases e nem lembram que são suas.\n\nDeixa alguém cuidar de você, pra variar. Leão também cochila, e cochila umas vinte horas.",
+      "gif": "2jNX89j6UV9aU"
+    },
+    {
+      "key": "scar",
+      "title": "Você é o Scar",
+      "description": "“Que surpresa agradável”, você disse, bocejando.\n\nVocê é inteligente, teatral e tem um humor que corta. Acha a maioria das pessoas cansativa e muitas vezes tá certo. O problema é aquela continha antiga com a família, que você confere toda noite. Dá trabalho guardar uma mágoa desse tamanho, mesmo com essa elegância.\n\nCanta mais e trama menos. A sua voz é ótima, todo mundo acha.",
+      "gif": "vHAf6A1kGD3Ak"
+    },
+    {
+      "key": "timon_pumbaa",
+      "title": "Você é o Timão e o Pumba",
+      "description": "Os dois. Ao mesmo tempo. Discutindo.\n\nSem pressa, sem chefe e com fome. Você adota quem aparece caído no caminho, divide o jantar (é lagarta, mas divide) e tem uma teoria pra tudo. Parece que não leva nada a sério, até mexerem com um amigo seu. Aí vira um javali em alta velocidade.\n\nSeus amigos chamam de filosofia. Sua mãe chama de segunda-feira.",
+      "gif": "lOeoyKWjVuUus"
+    },
+    {
+      "key": "zazu",
+      "title": "Você é o Zazu",
+      "description": "Bom dia! São 47 avisos, e o primeiro é urgente.\n\nVocê sabe a agenda de todos, avisa do perigo, avisa do atraso, avisa que avisou. É dramático com classe. Ninguém agradece na hora, e quando você tira um dia de folga o lugar desaba até as dez da manhã.\n\nDá um aviso a menos hoje. Eles sobrevivem. Provavelmente.",
+      "gif": "13LsjT2ZMb21BC"
+    },
+    {
+      "key": "rafiki",
+      "title": "Você é o Rafiki",
+      "description": "Riu antes da piada, deu com o bastão na cabeça de alguém, e a pessoa melhorou.\n\nVocê parece maluco até a frase fazer sentido, três dias depois. Enxerga o que os outros tentam esconder e não tem o menor problema em cutucar. Some, reaparece, sabe das coisas, nunca diz como. Seus conselhos vêm com uma fruta no meio.\n\nContinua estranho. É o que mais ajuda.",
+      "gif": "fmJsJ2hUgd7W0"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Disney. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Disney, no GIPHY",
+        "source": "https://giphy.com/disney"
+      },
+      {
+        "title": "GIFs",
+        "author": "Disney+, no GIPHY",
+        "source": "https://giphy.com/disneyplus"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🦁 | O REI LEÃO / QUAL É VOCÊ? | 🐗 👑 | FAZ O TESTE",
+    "scene": "ycKlfboAj3k2s"
+  },
+  "cover": "cover-s8c3461d392c8ad56.webp"
+}

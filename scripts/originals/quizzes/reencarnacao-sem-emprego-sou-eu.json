@@ -1,0 +1,637 @@
+{
+  "slug": "reencarnacao-sem-emprego-sou-eu",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Mushoku Tensei você é? Vida nova, mania velha",
+  "description": "Rudeus, Eris, Sylphie, Roxy ou Ruijerd? Dez perguntas pra saber quem você seria se acordasse de novo, em outro mundo, com magia e sem boleto.",
+  "tags": [
+    "Anime",
+    "Séries",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Se dessem uma segunda chance, com memória e tudo, você levantaria cedo pra treinar ou ia dormir até as onze em outro planeta?\n\nSão dez perguntas sobre recomeço, estrada e gente que grita. Ficamos longe dos spoilers pesados, mas quem parou na primeira temporada pode estranhar um cabelo ou outro.",
+    "what_youll_learn": "Se você é quem estuda, quem bate, quem espera, quem ensina ou quem protege criança dos outros sem ninguém agradecer. E o que o seu eu da outra vida ia achar disso.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um personagem e 1 pra outro, e ganha o que juntar mais. O Rudeus aparece em muita resposta certinha. Ele é assim mesmo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você abriu os olhos e é um bebê",
+      "still": "b3usgScaqSg.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👶",
+          "label": "Com memória de adulto. Já quero aprender a ler",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "Chorei até trazerem o que eu queria",
+          "outcomeWeights": {
+            "eris": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌱",
+          "label": "Fiquei quietinho, olhando",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Expliquei pra parteira o que ela tava fazendo errado",
+          "outcomeWeights": {
+            "roxy": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Segurei o dedo de alguém e não soltei mais",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "sylphie": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Primeira aula de magia",
+      "gif": "8QEPXgFem3wS5g8El8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Repeti trezentas vezes no quintal",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "Destruí o quintal",
+          "outcomeWeights": {
+            "eris": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Só mostrei que sabia quando ninguém tava olhando",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧙",
+          "label": "A professora sou eu. Afastem um pouco",
+          "outcomeWeights": {
+            "roxy": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔱",
+          "label": "Magia pra quê, se existe lança?",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "eris": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Mexeram com um amigo seu na rua",
+      "still": "M-3YqJA6UlM.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "Já bati. Qual foi o motivo mesmo?",
+          "outcomeWeights": {
+            "eris": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "Joguei bola de lama de longe, com cálculo",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏃",
+          "label": "Peguei na mão dele e corri",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "Dei uma bronca de doze minutos",
+          "outcomeWeights": {
+            "roxy": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👁️",
+          "label": "Olhei. Só olhei. Resolveu",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "eris": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Um guerreiro de fama péssima ofereceu ajuda",
+      "still": "_HvAuC6GN4c.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Desconfiei, agradeci e fiz um plano com ele",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚔️",
+          "label": "Quero lutar com ele agora",
+          "outcomeWeights": {
+            "eris": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫣",
+          "label": "Tive medo, mas ele dividiu a comida",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "eris": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📜",
+          "label": "Eu cresci ouvindo essa história e ela tá mal contada",
+          "outcomeWeights": {
+            "roxy": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙏",
+          "label": "Prazer. O guerreiro de fama péssima sou eu",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "roxy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Jantar na casa da família",
+      "still": "Hf-nE7PlUB4.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "Ajudei a cozinhar e lavei tudo",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "Comi com a mão e repeti três vezes",
+          "outcomeWeights": {
+            "eris": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Só vim pela sobremesa, confesso",
+          "outcomeWeights": {
+            "roxy": 2,
+            "eris": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "Puxei assunto difícil e pedi desculpa por coisa antiga",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Comi em pé, perto da porta, por costume",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "roxy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Escola nova. Como você chega?",
+      "still": "iGSLUlglTq4.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕶️",
+          "label": "Com outro nome e óculos escuros",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏫",
+          "label": "Já li o regulamento, a grade e o histórico do prédio",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥊",
+          "label": "Expulsa. Mas foi bonito",
+          "outcomeWeights": {
+            "eris": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Me confundiram com aluna. Eu dou aula aqui",
+          "outcomeWeights": {
+            "roxy": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧍",
+          "label": "Levei as crianças até o portão e esperei entrarem",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "rudeus": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Tem um bicho enorme no meio da estrada",
+      "still": "5z1HOt_il6s.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧠",
+          "label": "Lama no pé dele, água, gelo. Pronto",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗡️",
+          "label": "Meu! Ninguém encosta",
+          "outcomeWeights": {
+            "eris": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌿",
+          "label": "Curei quem se machucou",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📏",
+          "label": "Classe B, fraco contra raio, eu tenho um livro sobre isso",
+          "outcomeWeights": {
+            "roxy": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚸",
+          "label": "Fiquei entre o bicho e as crianças",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "eris": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Faltam três anos de estrada pra chegar em casa",
+      "still": "M-3YqJA6UlM.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "Fiz planilha de gasto e de turno de guarda",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Que bom, dá tempo de treinar",
+          "outcomeWeights": {
+            "eris": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "Escrevi carta em cada cidade",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧭",
+          "label": "Errei o caminho na primeira esquina",
+          "outcomeWeights": {
+            "roxy": 2,
+            "eris": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍢",
+          "label": "Eu levo vocês até a porta",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "sylphie": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Te pediram desculpa por uma coisa grave",
+      "still": "iGSLUlglTq4.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫂",
+          "label": "Chorei junto",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😠",
+          "label": "Aceito, mas ainda tô com raiva até quinta",
+          "outcomeWeights": {
+            "eris": 2,
+            "roxy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😳",
+          "label": "Eu já tinha perdoado e não tinha avisado",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎓",
+          "label": "Expliquei o que dá pra melhorar da próxima vez",
+          "outcomeWeights": {
+            "roxy": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤐",
+          "label": "Assenti com a cabeça. É um sim",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "eris": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "E se desse pra começar de novo, amanhã?",
+      "still": "6IgEfm1d4jo.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌅",
+          "label": "Levantava cedo. Sério, dessa vez",
+          "outcomeWeights": {
+            "rudeus": 2,
+            "ruijerd": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏋️",
+          "label": "Treinava até ganhar de todo mundo",
+          "outcomeWeights": {
+            "eris": 2,
+            "rudeus": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏡",
+          "label": "Falava antes o que eu sentia",
+          "outcomeWeights": {
+            "sylphie": 2,
+            "eris": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✈️",
+          "label": "Viajava com menos bagagem e mais mapa",
+          "outcomeWeights": {
+            "roxy": 2,
+            "sylphie": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕊️",
+          "label": "Limpava o nome da minha gente",
+          "outcomeWeights": {
+            "ruijerd": 2,
+            "roxy": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "rudeus",
+      "title": "Você é o Rudeus",
+      "description": "Dessa vez você prometeu fazer direito.\n\nQuem te vê estudando não sabe do que você tá fugindo. Você já perdeu tempo demais uma vez e agora anota, treina, repete, pergunta. É educado até com o monstro. E quando dá errado, a primeira ideia ainda é se trancar no quarto, só que hoje você abre a porta sozinho.\n\nRecomeçar não precisa de caminhão nem de magia. Você tá fazendo isso agora, inclusive.",
+      "still": "M-3YqJA6UlM.1"
+    },
+    {
+      "key": "eris",
+      "title": "Você é a Eris",
+      "description": "Primeiro o soco. Depois a gente conversa, se sobrar assunto.\n\nVocê ama alto. Defende os seus antes de saber se eles tão certos, detesta aula parada e aprende qualquer coisa que envolva suor. Gente quieta te acha um perigo e gente quieta é justamente quem você escolhe pra andar junto.\n\nSó avisa quando for embora treinar. Um bilhete mais longo, dessa vez.",
+      "still": "5DnYmNRIg-k.3"
+    },
+    {
+      "key": "sylphie",
+      "title": "Você é a Sylphie",
+      "description": "Você tava ali o tempo todo e a pessoa não reconheceu.\n\nNa infância você ficava atrás de alguém. Hoje, quem olha direito percebe que tem gente atrás de você. Sua força fala baixo: decora o que o outro gosta, resolve antes de pedirem e fica vermelha quando agradecem.\n\nTira os óculos escuros e fala. O pior já passou e você nem gritou.",
+      "still": "6IgEfm1d4jo.2"
+    },
+    {
+      "key": "roxy",
+      "title": "Você é a Roxy",
+      "description": "Baixinha, brilhante, e perdida na cidade desde ontem.\n\nVocê ensina bem porque lembra como era não saber. Tem diploma, tem chapéu e uma certeza secreta de que não fez nada de mais, enquanto por aí existe uma pessoa que mudou de vida por causa de uma tarde com você. Come doce como quem resolve problema.\n\nO seu ex-aluno fala de você como se fosse santa. Aceita, vai.",
+      "still": "ZZkgfmkmefQ.2"
+    },
+    {
+      "key": "ruijerd",
+      "title": "Você é o Ruijerd",
+      "description": "Ninguém senta do seu lado no ônibus. As crianças sentam.\n\nJulgam você pela cara, ou por uma história antiga que contaram torta. Você não discute, você faz o certo de novo no dia seguinte. É rígido, leva promessa a sério e tem uma paciência com criança que não sobra pros adultos.\n\nUm dia a fama alcança quem você é. Enquanto isso, já tem uma turminha que sabe.",
+      "still": "_HvAuC6GN4c.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Kadokawa, o Studio Bind, a Crunchyroll nem com o autor Rifujin na Magonote. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Rudeus Is Back! 🔥 | Mushoku Tensei: Jobless Reincarnation Season 2",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Hp15zFNq1qY"
+      },
+      {
+        "title": "Mushoku Tensei: Jobless Reincarnation Season 3 | Official Trailer | Crunchyroll",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=M-3YqJA6UlM"
+      },
+      {
+        "title": "Eris Fights the North Emperor | Mushoku Tensei: Jobless Reincarnation Season 3",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=5DnYmNRIg-k"
+      },
+      {
+        "title": "Sylphie Gets Jealous | Mushoku Tensei: Jobless Reincarnation Season 3",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=6IgEfm1d4jo"
+      },
+      {
+        "title": "Roxy Asks Rudy Out on a Date | Mushoku Tensei: Jobless Reincarnation",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=ZZkgfmkmefQ"
+      },
+      {
+        "title": "Eris Becomes a Warrior | Mushoku Tensei: Jobless Reincarnation",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=_HvAuC6GN4c"
+      },
+      {
+        "title": "You Have To Kill Orsted | Mushoku Tensei: Jobless Reincarnation Season 3",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=b3usgScaqSg"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, no GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Sylphie Overshares | Mushoku Tensei: Jobless Reincarnation",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Hf-nE7PlUB4"
+      },
+      {
+        "title": "Second Wife Nerf | Mushoku Tensei: Jobless Reincarnation Season 3",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=iGSLUlglTq4"
+      },
+      {
+        "title": "Rudeus Rescues Roxy | Mushoku Tensei: Jobless Reincarnation",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=5z1HOt_il6s"
+      }
+    ]
+  },
+  "art": {
+    "cover": "blue 🪄 | MUSHOKU / TENSEI / QUAL É VOCÊ? | 🔮 ⚔️ | FAZ O TESTE",
+    "scene": "Hp15zFNq1qY.3"
+  },
+  "cover": "cover-s1db5c01d5716d94f.webp"
+}

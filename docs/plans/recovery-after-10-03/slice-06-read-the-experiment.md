@@ -21,8 +21,9 @@ numbers behind them, and the action the pitch's table assigns to that pair of ve
 - 0 min of work until then. If the homelab weekly line is built (pitch, "Proposed for the
   homelab"), it shows R_T and R_C each week. It decides nothing.
 
-- **Pokémon Unite closes on 2027-03-22**, and its quiz is in the treatment group. If the read has not happened by then,
-  Lucas decides between changing its text and waiting, and the outcome says which.
+- **Pokémon Unite closes on 2027-03-22**, and its quiz is in the treatment group. It was written again on 2026-12-27 and says the date.
+- **Only Q1 can be read.** On 2026-12-27 the owner had the 34 quizzes about brands written again, in both groups (pitch, D10): four
+  whole pairs are left, and Q2 asks for eight. The script still runs, and its Q2 says "inconclusive".
 
 ## Tests
 

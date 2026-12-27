@@ -1,0 +1,707 @@
+{
+  "slug": "qual-personagem-disney-e-sua-alma-gemea",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem da Disney é a sua alma gêmea? Nem todo príncipe presta",
+  "description": "Tiana, Naveen, Anna, Kristoff, Elsa, Flynn ou Meg? Dez perguntas pra descobrir quem dividiria o último pedaço de bolo com você.",
+  "tags": [
+    "Filmes",
+    "Desenho",
+    "Amor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A Disney passou décadas ensinando que o amor chega num cavalo branco. Depois fez um filme em que o príncipe era o vilão, e a gente aprendeu a ler contrato.\n\nSão dez perguntas sobre jantar, ciúme, silêncio e viagem. Se você procura amizade, também serve. A conta é a mesma.",
+    "what_youll_learn": "Quem dos sete aguentaria as suas manias, e de qual delas ia rir. Tem gente de castelo, gente de restaurante, gente procurada pela polícia e uma rena de brinde.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma pessoa e 1 pra outra. Quem juntar mais é a sua alma gêmea. Não acaba à meia-noite e não precisa de sapato."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Jantar a dois",
+      "gif": "3lj7wxDu4hcDC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "Comida caseira, feita sem pressa",
+          "outcomeWeights": {
+            "tiana": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎺",
+          "label": "Onde tiver música ao vivo",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍫",
+          "label": "Só sobremesa",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "Sopa quente, perto do fogo, quase sem falar",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "Uma mesa perto da saída, por garantia",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍕",
+          "label": "Pizza em pé, falando mal do passado",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Como começa a história de vocês?",
+      "gif": "pHSOF9LCrZUPpTRAaA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙄",
+          "label": "Com uma discussão",
+          "outcomeWeights": {
+            "tiana": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "Com um esbarrão e um pedido de desculpa enorme",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Com um olhar do outro lado do salão",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤥",
+          "label": "Com uma mentira que deu errado",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📦",
+          "label": "Com “me ajuda a carregar isso aqui?”",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🃏",
+          "label": "Com uma piada sobre alguém. Sobre mim",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O que te faz confiar em alguém?",
+      "gif": "f20wBSpYho5MY",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Ver a pessoa trabalhando quando ninguém tá olhando",
+          "outcomeWeights": {
+            "tiana": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "Ver que ela trata bem os bichos",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Ela me contar uma coisa que não contou pra ninguém",
+          "outcomeWeights": {
+            "elsa": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👑",
+          "label": "Ela devolver o que pegou",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "Ela rir de si mesma",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤞",
+          "label": "Ela não prometer nada",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O que você queria no seu aniversário?",
+      "gif": "MitWAC2z0wzXa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "Bolo gigante, festa surpresa, confete no cabelo",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "Um bolo feito por quem gosta de mim, mesmo torto",
+          "outcomeWeights": {
+            "tiana": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌨️",
+          "label": "Uma noite quieta, vendo a neve cair",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "Um barco, umas luzes, ninguém em volta",
+          "outcomeWeights": {
+            "flynn": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙃",
+          "label": "Que todo mundo esquecesse. Quase todo mundo",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎷",
+          "label": "Uma banda",
+          "outcomeWeights": {
+            "naveen": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Que mania sua a pessoa vai ter que aguentar?",
+      "gif": "12t7UuDlCudeq4",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗿",
+          "label": "Converso com objeto",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍳",
+          "label": "Arrumo a cozinha dos outros",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "Sumo. Depois volto",
+          "outcomeWeights": {
+            "elsa": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎵",
+          "label": "Canto o dia inteiro",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💇",
+          "label": "Falo do meu cabelo",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😏",
+          "label": "Respondo tudo com ironia",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🐶",
+          "label": "Faço a voz do cachorro",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Ciúme de quê?",
+      "gif": "12B4Zryiyu9S1i",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦌",
+          "label": "Da rena. Um pouco",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👩‍🍳",
+          "label": "Do trabalho. Ela ama aquilo",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪞",
+          "label": "Do espelho. Ele ama aquilo",
+          "outcomeWeights": {
+            "naveen": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Eu? Imagina. Quem é aquela pessoa?",
+          "outcomeWeights": {
+            "meg": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫣",
+          "label": "Falo na hora, com a voz tremendo, e passa",
+          "outcomeWeights": {
+            "anna": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "❄️",
+          "label": "Fico na minha, e a sala esfria",
+          "outcomeWeights": {
+            "elsa": 2,
+            "meg": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Viagem juntos",
+      "gif": "x3vKp85AhaqS4",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏔️",
+          "label": "Montanha, barraca e um bicho grande no meio",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Fugir de madrugada com uma mochila",
+          "outcomeWeights": {
+            "flynn": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍤",
+          "label": "Uma cidade com comida boa em cada esquina",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛳️",
+          "label": "Um barco com pista de dança",
+          "outcomeWeights": {
+            "naveen": 2,
+            "flynn": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌌",
+          "label": "Um lugar bem longe, com pouca gente",
+          "outcomeWeights": {
+            "elsa": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏛️",
+          "label": "Grécia. Sem herói nenhum, pelo amor",
+          "outcomeWeights": {
+            "meg": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Você ficou doente. O que ajuda?",
+      "gif": "qwjp4JURvILII",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥣",
+          "label": "Canja, e ordem pra não sair da cama",
+          "outcomeWeights": {
+            "tiana": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "Alguém que não para de falar",
+          "outcomeWeights": {
+            "anna": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧣",
+          "label": "Um cobertor e uma pessoa por perto, quieta",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤪",
+          "label": "Palhaçada até eu rir e tossir",
+          "outcomeWeights": {
+            "naveen": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💊",
+          "label": "Um remédio que eu não quero saber de onde veio",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤒",
+          "label": "“Você tá péssimo”, e a mão na minha testa",
+          "outcomeWeights": {
+            "meg": 2,
+            "tiana": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que frase te derrete?",
+      "gif": "YL5SehCH4EuAM",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "“Fiz pra você”",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙏",
+          "label": "“Posso?”",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "elsa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "“Mudei de plano. Agora ele tem você”",
+          "outcomeWeights": {
+            "flynn": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💙",
+          "label": "“Com você eu não tenho medo”",
+          "outcomeWeights": {
+            "elsa": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "“Eu fico aqui do lado de fora, tá?”",
+          "outcomeWeights": {
+            "anna": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😌",
+          "label": "“Não se acostuma”",
+          "outcomeWeights": {
+            "meg": 2,
+            "elsa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Daqui a cinquenta anos",
+      "gif": "RXnDW8N23ou8E",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍴",
+          "label": "Um restaurante com o nosso nome na porta",
+          "outcomeWeights": {
+            "tiana": 2,
+            "naveen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "A gente ainda dança na cozinha",
+          "outcomeWeights": {
+            "naveen": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "A gente ainda ri do cartaz de procurado",
+          "outcomeWeights": {
+            "flynn": 2,
+            "meg": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏡",
+          "label": "Uma casa cheia, barulhenta, com chocolate",
+          "outcomeWeights": {
+            "anna": 2,
+            "tiana": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛷",
+          "label": "Um trenó velho e uma neta dirigindo",
+          "outcomeWeights": {
+            "kristoff": 2,
+            "anna": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Duas cadeiras viradas pra neve",
+          "outcomeWeights": {
+            "elsa": 2,
+            "kristoff": 1
+          }
+        },
+        {
+          "id": "a7",
+          "sticker": "🤝",
+          "label": "“Eu falei que não ia dar certo.” De mãos dadas",
+          "outcomeWeights": {
+            "meg": 2,
+            "flynn": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tiana",
+      "title": "Sua alma gêmea é a Tiana",
+      "description": "Ela tem dois empregos, um sonho e onze minutos pra você. Aproveita.\n\nVocê admira quem corre atrás. Ela acorda antes do sol, guarda moeda em lata, cozinha de um jeito que resolve briga, e custa a aceitar que descansar também é plano. Com você ela aprende. Devagar, de avental.\n\nConvida pra dançar quando o restaurante fechar. Ela vai dizer que não sabe. Sabe, sim.",
+      "gif": "t5a1sqJNNtj1Ri8qJZ"
+    },
+    {
+      "key": "naveen",
+      "title": "Sua alma gêmea é o Naveen",
+      "description": "Chegou com um ukulele, sem um centavo, e a sua mãe já adora ele.\n\nVocê precisa de riso em casa. Ele é vaidoso, folgado, canta no banho e nunca tinha picado um cogumelo na vida. Só que aprende. Quando gosta de alguém, esse homem descobre que tem duas mãos e começa a usar.\n\nEnsina ele a lavar panela. É a prova de amor mais bonita que você vai ver.",
+      "gif": "leVokBVhHY1aw"
+    },
+    {
+      "key": "anna",
+      "title": "Sua alma gêmea é a Anna",
+      "description": "Ela terminou a sua frase. Errado. Vocês riram por dez minutos.\n\nVocê gosta de gente que abre a porta. Ela fala demais, tropeça, conversa com quadro, come chocolate antes do almoço. E quando alguém que ela ama se tranca num quarto, ela senta do lado de fora e espera. Anos, se for o caso.\n\nCom ela você nunca mais fica só. Às vezes nem no banheiro, ela puxa assunto pela porta.",
+      "gif": "dIXH6iruSDxLkoNpaU"
+    },
+    {
+      "key": "kristoff",
+      "title": "Sua alma gêmea é o Kristoff",
+      "description": "Resmungou que prefere renas e te deu o casaco dele.\n\nVocê quer alguém de verdade, com cheiro de mato e zero pose. Ele reclama, conserta, carrega, e faz a voz da rena nas conversas difíceis porque assim é mais fácil. Antes de qualquer coisa importante, pergunta se pode. Tá vendo?\n\nFica amigo da rena. É sério. A rena tem voto nessa casa.",
+      "gif": "wVVjWzRNGydvq"
+    },
+    {
+      "key": "elsa",
+      "title": "Sua alma gêmea é a Elsa",
+      "description": "Ela pediu um tempo sozinha. Volta já, com um palácio pronto.\n\nVocê respeita porta fechada. Ela guarda muito, demora a confiar, tem medo de machucar quem chega perto. Aí um dia solta o cabelo, ri de uma piada boba sua, e cai neve dentro da cozinha. É assim que você sabe.\n\nCompra um casaco bom e não pergunta duas vezes. Ela conta quando der.",
+      "gif": "0OUdZtUhTuzPY6vkZa"
+    },
+    {
+      "key": "flynn",
+      "title": "Sua alma gêmea é o Flynn",
+      "description": "Erraram o nariz dele no cartaz. Ele ainda tá falando disso.\n\nVocê tem um fraco por gente cheia de charme e de péssimas ideias. Ele mente no começo, principalmente sobre o nome, e depois conta a verdade num momento tão bobo que você quase não percebe. Rouba uma coroa. Devolve. Entende?\n\nChama de José Bezerra quando for assunto sério. Ele para na hora.",
+      "gif": "1194J3Zc3rNrq0"
+    },
+    {
+      "key": "meg",
+      "title": "Sua alma gêmea é a Meg",
+      "description": "“Não precisava me salvar. Mas já que veio, segura a minha bolsa.”\n\nVocê gosta de gente esperta de língua afiada. Ela já se deu mal por amor e jurou que nunca mais, e é engraçado de ver, porque ela tá sorrindo pra você enquanto jura. Faz piada quando fica com vergonha. Fica com vergonha bastante.\n\nDeixa a piada passar e fica ali. Disso ela não tem como fugir.",
+      "gif": "eo2QsP0uerPXPJuGnE"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Disney. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Disney, no GIPHY",
+        "source": "https://giphy.com/disney"
+      }
+    ]
+  },
+  "art": {
+    "cover": "pink 🏰 | DISNEY / SUA ALMA / GÊMEA É... | ❄️ 🐸 | DESCUBRA",
+    "scene": "rNmaq6keJtYNa"
+  },
+  "cover": "cover-sf4c424eda6506015.webp"
+}

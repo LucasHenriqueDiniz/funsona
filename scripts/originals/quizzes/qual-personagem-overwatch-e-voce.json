@@ -1,0 +1,673 @@
+{
+  "slug": "qual-personagem-overwatch-e-voce",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual herói de Overwatch você é? Sai de cima da carga pra responder",
+  "description": "Tracer, Reinhardt, Mercy, Winston, Mei, Hanzo, Zarya ou Lúcio? Dez perguntas e ninguém no chat pedindo pra você trocar de herói.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O jogo pergunta qual herói você joga. A gente quer saber qual você é quando o time tá perdendo, a carga parou e falta um minuto.\n\nSão dez perguntas, com escudo, despedida e uma pista de dança. Não precisa saber mirar.",
+    "what_youll_learn": "Qual dos oito é o seu jeito, e qual papel você faz na vida: quem entra primeiro, quem segura, quem cura ou quem fica atirando de longe e culpando os outros.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um herói e 1 pra outro. Quem somar mais leva a jogada da partida, mesmo que o mérito tenha sido da pessoa que tava curando."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Tocou o chamado: a equipe vai voltar",
+      "gif": "PzZFFGntlulbsZVoYx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📡",
+          "label": "Já cheguei. Qual foi a demora?",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "EU SABIA! EU SABIA!",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "Fui eu que liguei pra vocês",
+          "outcomeWeights": {
+            "winston": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥜",
+          "label": "Vou, mas quero deixar claro que sou médica, não soldado",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎧",
+          "label": "Li a mensagem quatro vezes e não respondi",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧊",
+          "label": "Tava dormindo. Que ano é hoje?",
+          "outcomeWeights": {
+            "mei": 2,
+            "tracer": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "A carga parou e falta um minuto",
+      "still": "E2Jzt0HGixY.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "Atrás de mim, todo mundo",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚚",
+          "label": "Eu sou a única em cima dela, né?",
+          "outcomeWeights": {
+            "mei": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏹",
+          "label": "Uma flecha. Um segundo. Silêncio",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Empurro com a mão",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Aumentei o som e o time correu",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mercy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Caíram os quatro, só sobrou você",
+      "gif": "hJTEZ5ofX7EQUmUIcV",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪽",
+          "label": "Agora é que eu trabalho",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Voltei três segundos no tempo e pensei melhor",
+          "outcomeWeights": {
+            "tracer": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧱",
+          "label": "Fiz uma parede e respirei",
+          "outcomeWeights": {
+            "mei": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐉",
+          "label": "Era assim que tinha que ser",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔊",
+          "label": "Liguei pra cada um: “volta, eu espero”",
+          "outcomeWeights": {
+            "winston": 2,
+            "mercy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "A sua jogada da partida é",
+      "still": "E2Jzt0HGixY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏋️",
+          "label": "Juntei todo mundo num canto e mostrei o muque",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💣",
+          "label": "Colei uma coisa nas costas dele e acenei",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔨",
+          "label": "Atropelei o inimigo, a parede e o meu amigo",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❄️",
+          "label": "Congelei cinco pessoas, com muita vergonha",
+          "outcomeWeights": {
+            "mei": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎯",
+          "label": "De olhos fechados",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎵",
+          "label": "Empurrei cinco pro poço no ritmo da música",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Dois meninos te reconheceram no museu",
+      "still": "FqnKB22pOC0.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧒",
+          "label": "Fiz uma pose, um sinal, e apareci do outro lado",
+          "outcomeWeights": {
+            "tracer": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✍️",
+          "label": "Contei uma história de quarenta minutos. Eles amaram",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "Perguntei se tinham almoçado",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦍",
+          "label": "Falei do mundo como ele podia ser, e me emocionei",
+          "outcomeWeights": {
+            "winston": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🩹",
+          "label": "Levantei os dois num braço só",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Tem um robô parado no meio do mato, com um passarinho",
+      "still": "to8yh83jlXg.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐦",
+          "label": "Sentei perto e toquei uma coisa calma",
+          "outcomeWeights": {
+            "lucio": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "Fui devagar, com um caderno",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎶",
+          "label": "Eu não gosto de robô. Mas... olha o passarinho",
+          "outcomeWeights": {
+            "zarya": 2,
+            "hanzo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "Consertei a perna dele",
+          "outcomeWeights": {
+            "mercy": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤨",
+          "label": "Fiquei olhando os dois até escurecer",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Você acordou e passaram nove anos",
+      "still": "8tjcm_kI0n0.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "Juntei as peças, vesti o casaco e saí andando",
+          "outcomeWeights": {
+            "mei": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔋",
+          "label": "Isso já aconteceu comigo, mais ou menos ontem",
+          "outcomeWeights": {
+            "tracer": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "Cadê os meus amigos? Todos bem?",
+          "outcomeWeights": {
+            "winston": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "Ótimo, talvez já tenham esquecido o que eu fiz",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏔️",
+          "label": "Quem cuidou de vocês esse tempo todo?",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Abriram uma pista de dança",
+      "still": "py_kGferDww.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪩",
+          "label": "Eu sou o DJ",
+          "outcomeWeights": {
+            "lucio": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕺",
+          "label": "Dancei com todo mundo, inclusive com quem não queria",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍺",
+          "label": "Só um passinho. Pronto. Foi demais",
+          "outcomeWeights": {
+            "mei": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏹",
+          "label": "Observei do telhado",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "mercy": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥨",
+          "label": "Ganhei uma queda de braço no bar",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Um acerto de contas em família",
+      "still": "oJ09xdxzIJQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚔️",
+          "label": "Vou todo ano, no mesmo dia, com incenso",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "winston": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕯️",
+          "label": "Abracei até ele parar de reclamar",
+          "outcomeWeights": {
+            "reinhardt": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤗",
+          "label": "Escutei os dois lados e fiz um curativo em cada um",
+          "outcomeWeights": {
+            "mercy": 2,
+            "lucio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Cheguei, falei, resolvi e fui embora. Oito segundos",
+          "outcomeWeights": {
+            "tracer": 2,
+            "zarya": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧠",
+          "label": "Eles me criaram com livro e telescópio, só tenho saudade",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fim de partida. O que você escreve?",
+      "still": "PKYVvPNhRR0.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤠",
+          "label": "“Boa, gente!” com seis exclamações",
+          "outcomeWeights": {
+            "lucio": 2,
+            "tracer": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "“Alguém se machucou?”",
+          "outcomeWeights": {
+            "mercy": 2,
+            "mei": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "“O dragão não se explica”",
+          "outcomeWeights": {
+            "hanzo": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "“Mais uma. Agora.”",
+          "outcomeWeights": {
+            "zarya": 2,
+            "reinhardt": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧤",
+          "label": "“Tecnicamente foi um empate”",
+          "outcomeWeights": {
+            "winston": 2,
+            "mei": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tracer",
+      "title": "Você é a Tracer",
+      "description": "Oi! Tchau! Oi de novo!\n\nVocê já respondeu, já foi, já voltou e já tá em outro assunto. Tem um humor que segura equipe inteira e uma pressa que esconde uma coisa: você sabe melhor que os outros como é ficar presa fora do tempo. Por isso aproveita cada minuto umas três vezes.\n\nSenta um pouco. O relógio aguenta sem você.",
+      "still": "FqnKB22pOC0.2"
+    },
+    {
+      "key": "reinhardt",
+      "title": "Você é o Reinhardt",
+      "description": "JÁ TÁ TODO MUNDO ATRÁS DO ESCUDO? ÓTIMO.\n\nVocê fala alto, abraça forte e conta a mesma história da guerra com um detalhe novo. Acredita em honra numa época em que ninguém lê o termo de uso. Quando dá problema você não calcula, você entra na frente.\n\nDe vez em quando você avança demais e descobre que tava sozinho. O escudo também precisa recarregar, viu?",
+      "still": "sQfk5HykiEk.2"
+    },
+    {
+      "key": "mercy",
+      "title": "Você é a Mercy",
+      "description": "Ninguém fala obrigado e todo mundo grita o seu nome.\n\nVocê tem um radar pra quem tá com pouca vida, na festa, no trabalho, no grupo. Chega voando, resolve, já olha pro próximo. O que você sente fica pra depois, e o depois tá com fila.\n\nAprende com quem voa: às vezes tem que descer. Hoje cuida da curandeira.",
+      "gif": "jWmk1PzZstPazQVu60"
+    },
+    {
+      "key": "winston",
+      "title": "Você é o Winston",
+      "description": "Gênio, educado, com um pote de pasta de amendoim escondido na gaveta.\n\nVocê cita livro, ajeita os óculos e pede licença. Tem 99% de paciência. O outro 1% já quebrou um prédio. Quem te conhece sabe que a parte mais bonita é outra: quando todo mundo desistiu, foi você quem ligou pra um por um.\n\nCome uma banana. Tá tudo bem ser clichê.",
+      "still": "pwFu8kEsUW4.1"
+    },
+    {
+      "key": "mei",
+      "title": "Você é a Mei",
+      "description": "Desculpa, desculpa, desculpa. Congelou.\n\nVocê é a pessoa mais fofa que já causou raiva em alguém. Anota tudo, pede desculpa por tudo, se preocupa com o planeta e, quando é preciso, vira uma parede de gelo no meio do caminho. Já passou um tempão sozinha e saiu disso andando, com a mochila e um robozinho.\n\nVocê não é um incômodo. É um inverno inteiro, e tem gente que ama inverno.",
+      "still": "8tjcm_kI0n0.3"
+    },
+    {
+      "key": "hanzo",
+      "title": "Você é o Hanzo",
+      "description": "Na sombra, de um ombro só, refletindo.\n\nVocê cobra de si uma conta antiga que os outros já pararam de fazer. É elegante, é exigente, leva quarenta minutos pra escolher a palavra e acerta. Também leva bem a sério o próprio cabelo. Família, no seu caso, é um capítulo longo.\n\nSeu irmão já fez piada disso. É o jeito dele de dizer que passou.",
+      "still": "oJ09xdxzIJQ.3"
+    },
+    {
+      "key": "zarya",
+      "title": "Você é a Zarya",
+      "description": "Levanta o mundo e ainda pergunta quem tá carregando a mochila.\n\nVocê transforma pancada em força, e não é modo de falar. Trabalha dobrado, é leal ao lugar de onde veio e muda de ideia quando a vida prova o contrário, o que é mais difícil que levantar peso. Tem um abraço que estala.\n\nDescansar também conta como treino. Pergunta pra qualquer técnico.",
+      "still": "gTcKbsKDkWk.1"
+    },
+    {
+      "key": "lucio",
+      "title": "Você é o Lúcio",
+      "description": "Aumenta isso aí!\n\nVocê entrou e o clima mudou. Não é que você não veja problema, é que você põe uma trilha e faz a turma andar junto. Veio de um lugar em que cantar era um jeito de enfrentar, e leva isso no fone. Um pouco brasileiro demais pra esta equipe, graças a Deus.\n\nSó não vai pela parede. Tem gente dormindo.",
+      "gif": "ZBsQdS57CxHeSz1V8l"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Blizzard Entertainment. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Overwatch Cinematic Trailer",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=FqnKB22pOC0"
+      },
+      {
+        "title": "Overwatch Animated Short | “Honor and Glory”",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=sQfk5HykiEk"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, no GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Overwatch Cinematic Teaser | \"Are You With Us?\"",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=pwFu8kEsUW4"
+      },
+      {
+        "title": "Overwatch Animated Short | \"Rise and Shine\"",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=8tjcm_kI0n0"
+      },
+      {
+        "title": "Overwatch Animated Short | “Dragons”",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=oJ09xdxzIJQ"
+      },
+      {
+        "title": "Zarya Ability Overview | Overwatch",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=gTcKbsKDkWk"
+      },
+      {
+        "title": "Zarya Gameplay Preview | Overwatch | 1080p HD, 60 FPS",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=E2Jzt0HGixY"
+      },
+      {
+        "title": "Overwatch Animated Short | \"The Last Bastion\"",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=to8yh83jlXg"
+      },
+      {
+        "title": "Overwatch 2 Animated Short | A Great Day feat. Mauga",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=py_kGferDww"
+      },
+      {
+        "title": "Overwatch Animated Short | “Reunion”",
+        "author": "PlayOverwatch, no YouTube",
+        "source": "https://www.youtube.com/watch?v=PKYVvPNhRR0"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🎮 | OVERWATCH / QUAL HERÓI / É VOCÊ? | ⚡ 🔨 | FAZ O TESTE",
+    "scene": "FqnKB22pOC0.2"
+  },
+  "cover": "cover-s00fddce9215f0931.webp"
+}

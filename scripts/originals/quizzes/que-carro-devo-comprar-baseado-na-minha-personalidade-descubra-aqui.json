@@ -1,0 +1,743 @@
+{
+  "slug": "que-carro-devo-comprar-baseado-na-minha-personalidade-descubra-aqui",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual carro combina com a sua personalidade? Nem todos cabem na vaga",
+  "description": "Mustang, Huracán, Fusca, Kombi, Jeep ou Volvo? Dez perguntas sobre estrada, chuva e carona pra achar o carro que tem a sua cara.",
+  "tags": [
+    "Carros",
+    "Estilo de vida",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Escolher carro é a única hora em que um adulto responsável olha pra uma Kombi e pensa “e se?”. Esse teste é pra essa hora.\n\nSão dez perguntas sobre estrada de terra, som ligado e gente no banco de trás. Nenhuma sobre parcela, que é pra ninguém ficar triste.",
+    "what_youll_learn": "Qual dos seis tem o seu jeito: o que faz barulho, o que quase ninguém consegue pagar, o que todo mundo ama, o que leva a turma, o que sobe o morro ou o que chega inteiro.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um carro e 1 pra outro, e sai da garagem o que tiver mais. O teste não olha o seu saldo, e a gente prefere assim."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você parou na frente da festa",
+      "gif": "hTU5KgCVwlb03H6hEc",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔊",
+          "label": "Acelerei uma vez antes de desligar",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📸",
+          "label": "Já tinha gente tirando foto",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎸",
+          "label": "Desceram doze pessoas e um violão",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌿",
+          "label": "Parei em cima do barranco. Cabia",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🅿️",
+          "label": "De ré, na vaga certa, de primeira",
+          "outcomeWeights": {
+            "volvo": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👴",
+          "label": "Um senhor veio contar que teve um igual",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Quem vai no banco de trás?",
+      "still": "-MwwxS3GfPE.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤔",
+          "label": "Que banco de trás?",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👥",
+          "label": "Todo mundo",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Duas crianças dormindo",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "A barraca, a corda e um cachorro molhado",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧥",
+          "label": "A minha jaqueta",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👵",
+          "label": "A minha avó, contando do tempo dela",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O mapa mandou entrar numa estrada de terra",
+      "still": "CdvyI1iQseM.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤩",
+          "label": "Opa!",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐢",
+          "label": "Meia-volta. Devagar. Muito devagar",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "Já fui em pior, e com menos motor",
+          "outcomeWeights": {
+            "fusca": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Levantei uma poeira de filme",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥘",
+          "label": "Parei no meio, abri a porta e fizemos almoço",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗺️",
+          "label": "Comigo não acontece. Vi a rota antes",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O que você faz primeiro quando entra no carro?",
+      "still": "0mcu14OIp30.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔒",
+          "label": "Ponho o cinto e espero os outros porem",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎵",
+          "label": "Ligo o som",
+          "outcomeWeights": {
+            "mustang": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Dou um tapinha no painel e peço por favor",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Conto as cabeças",
+          "outcomeWeights": {
+            "kombi": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧽",
+          "label": "Limpo a marca de dedo da porta",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔑",
+          "label": "Procuro a chave no meio da lama",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Sinal vermelho, e o carro do lado acelera te olhando",
+      "gif": "mCQWwu89nBhEit9XJ6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏁",
+          "label": "Já fui",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "Olhei por cima dos óculos",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "Dei tchau",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥜",
+          "label": "Ofereci uma paçoca",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛑",
+          "label": "Segui no limite da via",
+          "outcomeWeights": {
+            "volvo": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛰️",
+          "label": "Fui pela trilha e cheguei antes",
+          "outcomeWeights": {
+            "jeep": 2,
+            "huracan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Chuva forte, sexta-feira à noite",
+      "still": "cQX-QXxwGvA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☂️",
+          "label": "Busquei a família toda, um por um",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🟤",
+          "label": "Saí pra ver se a lama tava boa",
+          "outcomeWeights": {
+            "jeep": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛏️",
+          "label": "Cobri o carro com um lençol de seda",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍲",
+          "label": "Pus uma panelinha embaixo da goteira",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Dirigi ouvindo música triste",
+          "outcomeWeights": {
+            "mustang": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "Dormimos todos lá dentro",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Qual é o seu maior orgulho?",
+      "gif": "M9Tlj0cG9o9UZSHZKe",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Pega de primeira. De segunda. De terceira",
+          "outcomeWeights": {
+            "fusca": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔊",
+          "label": "O ronco",
+          "outcomeWeights": {
+            "mustang": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📄",
+          "label": "Nunca ter levado multa",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "A fila de gente pedindo foto",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧷",
+          "label": "Os adesivos de cada lugar em que eu parei",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "O arranhão da lateral. Quer ouvir a história?",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Um amigo ligou: “Me tira daqui”",
+      "still": "B3OElKkxhdk.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪢",
+          "label": "Levei corda, guincho e sanduíche",
+          "outcomeWeights": {
+            "jeep": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "Cheguei em nove minutos. Eram quarenta",
+          "outcomeWeights": {
+            "huracan": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔋",
+          "label": "Cheguei com manta, água e carregador",
+          "outcomeWeights": {
+            "volvo": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📣",
+          "label": "Cheguei fazendo barulho, pra ele saber que era eu",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Coube o amigo, o sofá do amigo e a geladeira",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥹",
+          "label": "Demorei, mas fui. Ele chorou quando me viu",
+          "outcomeWeights": {
+            "fusca": 2,
+            "volvo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Daqui a quarenta anos, o que vão falar de você?",
+      "still": "EVjSSWWRbeQ.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👴",
+          "label": "“Meu avô tinha um”",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥹",
+          "label": "“A gente foi feliz ali dentro”",
+          "outcomeWeights": {
+            "kombi": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖼️",
+          "label": "“Esse eu tinha na parede do quarto”",
+          "outcomeWeights": {
+            "huracan": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎬",
+          "label": "“Esse aparecia no filme”",
+          "outcomeWeights": {
+            "mustang": 2,
+            "huracan": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "“Esse ainda sobe”",
+          "outcomeWeights": {
+            "jeep": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛟",
+          "label": "“Esse me salvou uma vez”",
+          "outcomeWeights": {
+            "volvo": 2,
+            "jeep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Como é a sua turma?",
+      "still": "BzAnNGKWXcY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "Grande, barulhenta, com um cachorro",
+          "outcomeWeights": {
+            "kombi": 2,
+            "jeep": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✨",
+          "label": "Pequena e escolhida a dedo",
+          "outcomeWeights": {
+            "huracan": 2,
+            "volvo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏫",
+          "label": "A mesma desde a escola",
+          "outcomeWeights": {
+            "fusca": 2,
+            "kombi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌞",
+          "label": "Some no feriado e volta queimada de sol",
+          "outcomeWeights": {
+            "jeep": 2,
+            "mustang": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Me liga quando precisa de um adulto",
+          "outcomeWeights": {
+            "volvo": 2,
+            "fusca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗣️",
+          "label": "Me pede pra contar aquela de novo",
+          "outcomeWeights": {
+            "mustang": 2,
+            "kombi": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "mustang",
+      "title": "Seu carro é o Mustang",
+      "description": "Girou a chave e o bairro inteiro ficou sabendo.\n\nVocê gosta de entrar em cena. Tem trilha sonora na cabeça, óculos escuro no porta-luvas e uma história de estrada que melhora cada vez que conta. Embaixo do barulho mora alguém bem romântico, desses que ainda dirigem sem destino pra pensar na vida.\n\nO vizinho pediu pra você sair mais baixinho às seis. A gente prometeu tentar.",
+      "still": "UzruyIE3_g0.2"
+    },
+    {
+      "key": "huracan",
+      "title": "Seu carro é o Lamborghini Huracán",
+      "description": "Baixinho, laranja e apavorado com lombada.\n\nVocê tem gosto caro e não pede desculpa por isso. Faz rápido, faz bonito, detesta fila. As pessoas param pra olhar, e você finge que não viu, muito mal. O que ninguém sabe é quanto treino tem atrás dessa facilidade toda.\n\nCabe você e uma mochila pequena. Escolhe bem quem vai no outro banco.",
+      "still": "sOX5Xh8oI5M.3"
+    },
+    {
+      "key": "fusca",
+      "title": "Seu carro é o Fusca",
+      "description": "Todo mundo tem uma história com você.\n\nVocê é gente simples, teimosia pura, e três gerações te adoram. Chega por último e chega sempre. Se quebra, qualquer um ajuda a empurrar, e no fim vai todo mundo tomar café. Tem gente mais moderna por aí, e ninguém fala dela com essa cara de saudade.\n\nFusca azul! Desculpa. É mais forte que a gente.",
+      "gif": "qT1Hie8v2W5kLf6iAs"
+    },
+    {
+      "key": "kombi",
+      "title": "Seu carro é a Kombi",
+      "description": "Cabem nove. Já foram quatorze.\n\nVocê é de juntar gente. Onde para vira feira, acampamento ou ensaio de banda. Anda devagar, sobe a serra pedindo licença, e mesmo assim todo mundo quer ir com você, porque a viagem já é a festa. Mudança de amigo? Tá na porta, com corda.\n\nUm dia deixa alguém dirigir pra você. Vai lá atrás, na janela, com o pé pra cima.",
+      "gif": "3o6Ztkdojrfpuf9xjW"
+    },
+    {
+      "key": "jeep",
+      "title": "Seu carro é o Jeep",
+      "description": "O asfalto acabou. Finalmente.\n\nLugar fechado te dá agonia, lama até o joelho te acalma. Escolhe o caminho pior porque tem vista. É quem puxa os outros do atoleiro, com uma corda que anda no porta-malas faz seis anos esperando esse dia.\n\nLava o tapete. A gente sabe que essa areia é de 2022.",
+      "still": "iFhSALhpJ_A.2"
+    },
+    {
+      "key": "volvo",
+      "title": "Seu carro é o Volvo",
+      "description": "Cinto? Cinto. Cinto? Cinto. Agora sim.\n\nVocê cuida dos outros e não faz propaganda. Confere pneu, leva água, sai com quinze minutos de folga, e as pessoas só notam quando dá problema e você já tinha resolvido. É elegante de um jeito quieto. Criança dorme no seu banco de trás em quatro minutos.\n\nPode correr um pouquinho hoje. Um pouquinho. Dentro do limite.",
+      "still": "krxtn-ckdXw.3"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Ford, a Lamborghini, a Volkswagen, a Jeep nem com a Volvo. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "The Huracán model range: Driven by Instinct",
+        "author": "Lamborghini, no YouTube",
+        "source": "https://www.youtube.com/watch?v=sOX5Xh8oI5M"
+      },
+      {
+        "title": "The All-New 2020 Ford Mustang Shelby® GT500®: The Legend Returns | Mustang | Ford",
+        "author": "Ford Motor Company, no YouTube",
+        "source": "https://www.youtube.com/watch?v=UzruyIE3_g0"
+      },
+      {
+        "title": "GIFs",
+        "author": "Volkswagen USA, no GIPHY",
+        "source": "https://giphy.com/vw"
+      },
+      {
+        "title": "Jeep® | Wrangler 4xe Tips | The Three Driving Modes: Hybrid, Electric and E-Save",
+        "author": "Jeep, no YouTube",
+        "source": "https://www.youtube.com/watch?v=iFhSALhpJ_A"
+      },
+      {
+        "title": "The Volvo XC40: Designing The Tough Little Robot",
+        "author": "Volvo Cars, no YouTube",
+        "source": "https://www.youtube.com/watch?v=krxtn-ckdXw"
+      },
+      {
+        "title": "GIFs",
+        "author": "Ford, no GIPHY",
+        "source": "https://giphy.com/ford"
+      },
+      {
+        "title": "TS X Classic Tour 2023 by Volkswagen | Volkswagen",
+        "author": "Volkswagen, no YouTube",
+        "source": "https://www.youtube.com/watch?v=-MwwxS3GfPE"
+      },
+      {
+        "title": "Jeep® Compass | Tales of the Trailhawk | Trail Rated®",
+        "author": "Jeep, no YouTube",
+        "source": "https://www.youtube.com/watch?v=CdvyI1iQseM"
+      },
+      {
+        "title": "Jeep® | Wrangler 4xe Tips | The Hybrid Electric Pages on Your Uconnect",
+        "author": "Jeep, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0mcu14OIp30"
+      },
+      {
+        "title": "Meet the new Volvo EX90",
+        "author": "Volvo Cars, no YouTube",
+        "source": "https://www.youtube.com/watch?v=cQX-QXxwGvA"
+      },
+      {
+        "title": "Jeep® | Beyond the Rubicon | Rubicon Trail 2026​",
+        "author": "Jeep, no YouTube",
+        "source": "https://www.youtube.com/watch?v=B3OElKkxhdk"
+      },
+      {
+        "title": "Two VW Beetles, Two Presidents | VW Brazil",
+        "author": "Volkswagen do Brasil, no YouTube",
+        "source": "https://www.youtube.com/watch?v=EVjSSWWRbeQ"
+      },
+      {
+        "title": "ID. Treffen 2023 Locarno / Switzerland | Volkswagen",
+        "author": "Volkswagen, no YouTube",
+        "source": "https://www.youtube.com/watch?v=BzAnNGKWXcY"
+      }
+    ]
+  },
+  "art": {
+    "cover": "yellow 🚗 | QUAL CARRO / É A SUA CARA? | 🏁 🚐 | FAZ O TESTE",
+    "scene": "sOX5Xh8oI5M.3"
+  },
+  "cover": "cover-s753a0277bd7daada.webp"
+}

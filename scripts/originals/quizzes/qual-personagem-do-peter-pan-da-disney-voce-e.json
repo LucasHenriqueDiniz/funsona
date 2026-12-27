@@ -1,0 +1,657 @@
+{
+  "slug": "qual-personagem-do-peter-pan-da-disney-voce-e",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Peter Pan você é? Crescer não vale como resposta",
+  "description": "Peter, Sininho, Wendy, Capitão Gancho, Smee ou os Meninos Perdidos? Dez perguntas pra quem tem boleto e ainda queria voar pela janela.",
+  "tags": [
+    "Filmes",
+    "Desenho",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O desenho é de 1953 e a pergunta continua a mesma: você quer ficar criança pra sempre ou só queria uma tarde sem ninguém te cobrando nada?\n\nDez perguntas com sombra fugida, gaveta trancada e um jacaré que engoliu um despertador. Vale responder com pozinho.",
+    "what_youll_learn": "Quem você seria na Terra do Nunca, e quem ia aguentar você lá. Tem herói, tem fada com ciúme, tem mãe de mentirinha, tem pirata e tem o coitado que trabalha pro pirata.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um personagem e 1 pra outro, e quem tiver mais no fim é você. Pensar em coisas boas antes de responder não muda a conta, mas ajuda."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A sua sombra fugiu",
+      "gif": "sot5fjmsHSEZq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌑",
+          "label": "Corri atrás dela pelo teto",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧼",
+          "label": "Eu costuro, senta aqui",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧵",
+          "label": "Ela tá na gaveta. Fui eu",
+          "outcomeWeights": {
+            "sininho": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏴‍☠️",
+          "label": "Pendurei cartaz de recompensa",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Dei bom dia pra ela, achei que era visita",
+          "outcomeWeights": {
+            "smee": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎉",
+          "label": "A minha também! Vamos brincar com as duas",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Pra voar tem que pensar numa coisa boa",
+      "gif": "2LMSyE8Sw5cnC",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✈️",
+          "label": "Já tô lá em cima",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎄",
+          "label": "No Natal, na neve, e em todos nós chegando bem",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Na cara dele perdendo",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚔️",
+          "label": "Em briga de travesseiro!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍪",
+          "label": "Numa sopa e num cochilo",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧚",
+          "label": "O pozinho é meu. Peçam com jeito",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Chegou uma pessoa nova e agora só falam dela",
+      "gif": "RK3RFUUUo5kT6",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "Tô ótima. OUVIU? ÓTIMA",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👋",
+          "label": "Levei ela pra conhecer tudo, até o que não pode",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎩",
+          "label": "Perguntei se ela tinha onde dormir",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📋",
+          "label": "Usei isso a meu favor",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍲",
+          "label": "Fizemos uma festa. A gente faz festa pra tudo",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Te trancaram numa gaveta",
+      "gif": "k4POAE85WzBv2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔨",
+          "label": "Quebrei a gaveta, a cômoda e o clima",
+          "outcomeWeights": {
+            "sininho": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Dormi",
+          "outcomeWeights": {
+            "smee": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪡",
+          "label": "Arrumei o que tinha dentro",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📯",
+          "label": "Exijo falar com o responsável",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗺️",
+          "label": "Era uma base secreta!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "Ri até alguém abrir",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Você ouviu um tique-taque",
+      "gif": "10ZucsW5gDl4kg",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Smee! SMEE! SMEEE!",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐊",
+          "label": "Calma, capitão, é só a cozinha",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "Tá na hora de voltar pra casa",
+          "outcomeWeights": {
+            "wendy": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤹",
+          "label": "Hora é uma coisa que inventaram",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "Tem um jacaré! Vamos montar nele!",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Reunião no convés do navio",
+      "gif": "NBw5lhkkiRLIA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚓",
+          "label": "Eu falo, vocês concordam",
+          "outcomeWeights": {
+            "gancho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪝",
+          "label": "Levei café e toalha morna",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫖",
+          "label": "Tava escondido no mastro, imitando a voz dele",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎻",
+          "label": "A gente foi capturado de novo, legal",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗺️",
+          "label": "Expliquei com calma por que isso tudo tá errado",
+          "outcomeWeights": {
+            "wendy": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Onde você se esconde quando quer sumir?",
+      "gif": "i04UhWfXj2QvK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "Embaixo de uma árvore, com seis amigos em cima",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏮",
+          "label": "Dentro de uma lanterna",
+          "outcomeWeights": {
+            "sininho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Na minha cama, com um livro",
+          "outcomeWeights": {
+            "wendy": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚢",
+          "label": "Na minha cabine. Batam antes",
+          "outcomeWeights": {
+            "gancho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "Na frente de todo mundo. Ninguém repara em mim",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙋",
+          "label": "Não me escondo. Eu apareço",
+          "outcomeWeights": {
+            "peter": 2,
+            "gancho": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Alguém falou em crescer",
+      "gif": "149bwlQxfs2NK8",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙉",
+          "label": "O quê? Não tô ouvindo. Lalalá",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎓",
+          "label": "Eu quero. Só não precisava ser hoje",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💸",
+          "label": "Sou adulto, tenho dívida e um inimigo de infância",
+          "outcomeWeights": {
+            "gancho": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍷",
+          "label": "Cresci sem perceber. Um dia tava servindo rum",
+          "outcomeWeights": {
+            "smee": 2,
+            "gancho": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤏",
+          "label": "Crescer pra quê? Olha o meu tamanho",
+          "outcomeWeights": {
+            "sininho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫂",
+          "label": "Só se a gente for junto",
+          "outcomeWeights": {
+            "meninos": 2,
+            "wendy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que presente você dá?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐚",
+          "label": "Uma coisa que eu achei no chão da lagoa",
+          "outcomeWeights": {
+            "peter": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧣",
+          "label": "Um cachecol, com nome bordado",
+          "outcomeWeights": {
+            "wendy": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💣",
+          "label": "Uma caixa bonita. Não sacode",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✨",
+          "label": "Pozinho. Pouco. Só pra quem merece",
+          "outcomeWeights": {
+            "sininho": 2,
+            "peter": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪃",
+          "label": "Um estilingue usado, muito bom",
+          "outcomeWeights": {
+            "meninos": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫖",
+          "label": "Um chá e o meu ombro",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        }
+      ],
+      "image": "question-3006ba9d827acd81.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Segunda estrela à direita. Você vai ou fica?",
+      "gif": "EqCLPQQfN27fy",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "Nunca saí de lá",
+          "outcomeWeights": {
+            "peter": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥞",
+          "label": "Vou, e volto até o café da manhã",
+          "outcomeWeights": {
+            "wendy": 2,
+            "meninos": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚔️",
+          "label": "Vou pela vingança",
+          "outcomeWeights": {
+            "gancho": 2,
+            "sininho": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧚",
+          "label": "Vou onde ele for. Alguém precisa ir",
+          "outcomeWeights": {
+            "sininho": 2,
+            "smee": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☂️",
+          "label": "Já fui e trouxe um guarda-chuva pra vocês",
+          "outcomeWeights": {
+            "smee": 2,
+            "wendy": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "VAMOS! O que é que tem lá?",
+          "outcomeWeights": {
+            "meninos": 2,
+            "peter": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "peter",
+      "title": "Você é o Peter Pan",
+      "description": "Entrou pela janela, sentou no móvel e esqueceu por que veio.\n\nVocê transforma tarde vazia em aventura e contrato em sugestão. As pessoas te seguem porque com você tudo parece possível, até a hora de lavar a louça. Tem uma palavra que você evita, e dá pra ver no jeito que muda de assunto quando perguntam onde você quer estar daqui a dez anos.\n\nDá pra crescer e continuar voando. Quem disse que não dava mentiu.",
+      "gif": "BkTijXJcusYIE"
+    },
+    {
+      "key": "sininho",
+      "title": "Você é a Sininho",
+      "description": "Quinze centímetros de opinião.\n\nVocê ama muito e disfarça mal. Fica vermelha, bate o pé, entala no buraco da fechadura e, no aperto, é quem se joga na frente da bomba. Cabe um sentimento por vez dentro de você, só que ele vem no volume máximo.\n\nFala “fiquei com ciúme”. São três palavras e não quebram nenhum abajur.",
+      "gif": "d3kL97gFVHwEU"
+    },
+    {
+      "key": "wendy",
+      "title": "Você é a Wendy",
+      "description": "Foi viver uma aventura e acabou costurando a sombra dos outros.\n\nVocê conta história como ninguém, lembra do remédio, do casaco, da hora de voltar. Gosta de voar, gosta muito, e também gosta de saber que tem uma cama no fim. Todo mundo te chama quando dá febre.\n\nUm dia vai voar sem levar irmão nenhum. Marca na agenda, já que você tem uma.",
+      "gif": "sXXc9YTq2oik0"
+    },
+    {
+      "key": "gancho",
+      "title": "Você é o Capitão Gancho",
+      "description": "Elegante, rancoroso, e com medo de um barulhinho.\n\nVocê se veste pra guerra, planeja vingança com pauta e não perdoa uma ofensa de 1953. Tem educação, tem oratória, tem um chapéu ótimo. Aí escuta um tique-taque e sobe no colo de alguém.\n\nEsquece o garoto. Ele nem lembra o seu nome completo, e você tem um navio. Um navio!",
+      "gif": "cDsPYzjHiFEQg"
+    },
+    {
+      "key": "smee",
+      "title": "Você é o Smee",
+      "description": "Alguém tem que passar o café nesse navio.\n\nVocê trabalha pra uma pessoa difícil, gosta dela do mesmo jeito e resolve as crises com toalhinha quente. É distraído, é doce, erra a vela e acerta o conselho. Se largasse tudo amanhã, a operação afundaria em meia hora.\n\nPede aumento. Pede férias. Pede pelo menos outro gorro.",
+      "gif": "CUEs4gxSDAEiQ"
+    },
+    {
+      "key": "meninos",
+      "title": "Você é a turma dos Meninos Perdidos",
+      "description": "Todos. Os seis. Falando ao mesmo tempo.\n\nVocê é turma. Sozinho perde a graça, em grupo inventa guerra, música, esconderijo e desculpa. Topa antes de ouvir a ideia inteira e dorme empilhado. Só que, quando alguém começa uma história de mãe, fica quietinho de repente.\n\nLiga pra ela. Ou pra quem fez esse papel. Hoje.",
+      "gif": "dk5Z9KX0coB6U"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Disney. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "undefined, no GIPHY",
+        "source": "https://giphy.com/undefined"
+      }
+    ]
+  },
+  "art": {
+    "cover": "indigo 🐊 | PETER PAN / QUAL É VOCÊ? | ⭐ 🏴‍☠️ | FAZ O TESTE",
+    "scene": "2LMSyE8Sw5cnC",
+    "q9": "green 🎁 🐊 ✨"
+  },
+  "cover": "cover-s210838465dfd8212.webp"
+}

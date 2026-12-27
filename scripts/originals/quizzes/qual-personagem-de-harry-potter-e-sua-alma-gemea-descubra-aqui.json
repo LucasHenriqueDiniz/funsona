@@ -1,0 +1,695 @@
+{
+  "slug": "qual-personagem-de-harry-potter-e-sua-alma-gemea-descubra-aqui",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Quem é a sua alma gêmea em Harry Potter? A cabine do trem tá quase cheia",
+  "description": "Harry, Hermione, Rony, Luna, Neville ou Gina: quem entende você sem precisar de legenda? Dez perguntas, uma cerveja amanteigada e um dragão.",
+  "tags": [
+    "Filmes",
+    "Cinema",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Alma gêmea, aqui, é amizade: aquela pessoa que sabe o que você ia falar e já separou metade do lanche pra você. Romance a gente deixa pros livros.\n\nSão dez perguntas sobre trem, neve, presente feio e família barulhenta. Nenhuma sobre signo.",
+    "what_youll_learn": "Quem ia guardar lugar pra você no Expresso de Hogwarts pelos sete anos, e o que vocês dois iam aprontar. O resultado também explica por que os outros cinco não aguentariam.",
+    "how_scoring_works": "Cada resposta vale 2 pontos pra uma pessoa e 1 pra outra. Quem somar mais senta do seu lado. O Chapéu Seletor não participou, ele tava dormindo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Vai ter baile e você precisa de companhia",
+      "still": "0nggwDMD8Xk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕺",
+          "label": "Convidei no corredor, travei e falei tudo junto",
+          "outcomeWeights": {
+            "rony": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "Já tinham me convidado, desculpa. Perguntasse antes",
+          "outcomeWeights": {
+            "hermione": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😖",
+          "label": "Fui com quem ninguém tinha chamado",
+          "outcomeWeights": {
+            "neville": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Vou sozinha, com um vestido que parece uma árvore de Natal",
+          "outcomeWeights": {
+            "luna": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪴",
+          "label": "Chamei. Disse que sim. Fomos comer",
+          "outcomeWeights": {
+            "gina": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "Prefiro enfrentar o dragão",
+          "outcomeWeights": {
+            "harry": 2,
+            "neville": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Cerveja amanteigada num dia de neve",
+      "still": "hfhrHLxrhGk.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍺",
+          "label": "Sobrou espuma no meu nariz e a pessoa avisou rindo",
+          "outcomeWeights": {
+            "hermione": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧣",
+          "label": "Pedi três e a conta ficou pra ele",
+          "outcomeWeights": {
+            "rony": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦋",
+          "label": "Ficamos olhando a janela embaçada, sem falar nada",
+          "outcomeWeights": {
+            "harry": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Uma bebida com cebola no palito, por favor. É ótima",
+          "outcomeWeights": {
+            "luna": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🃏",
+          "label": "Esbarrei e derrubei tudo. Ele ajudou a limpar",
+          "outcomeWeights": {
+            "neville": 2,
+            "hermione": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "A pessoa apareceu com um carro que voa",
+      "still": "VOif1FUExu0.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚗",
+          "label": "Entra logo antes que a mãe dele acorde!",
+          "outcomeWeights": {
+            "rony": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚖️",
+          "label": "Isso é ilegal em nove artigos. Tem cinto?",
+          "outcomeWeights": {
+            "hermione": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌌",
+          "label": "Eu dirijo",
+          "outcomeWeights": {
+            "gina": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "Podemos passar por dentro daquela nuvem?",
+          "outcomeWeights": {
+            "luna": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏁",
+          "label": "Fechei os olhos e segurei no banco. Fui",
+          "outcomeWeights": {
+            "neville": 2,
+            "luna": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Primeiro Natal juntos. O presente é...",
+      "still": "jCmClicVDGY.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "Um suéter com a minha inicial. Fiquei com um nó na garganta",
+          "outcomeWeights": {
+            "rony": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧶",
+          "label": "Um livro com anotação nas margens",
+          "outcomeWeights": {
+            "hermione": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📘",
+          "label": "Um amuleto contra um bicho que eu não conhecia",
+          "outcomeWeights": {
+            "luna": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦆",
+          "label": "Uma muda. Ele cuidou dela desde agosto",
+          "outcomeWeights": {
+            "neville": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧹",
+          "label": "Ingresso pro jogo, e a gente vai cedo",
+          "outcomeWeights": {
+            "gina": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌱",
+          "label": "Uma coisa que eu falei uma vez, em março, e ele lembrou",
+          "outcomeWeights": {
+            "harry": 2,
+            "hermione": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "A dupla do laboratório explodiu a poção",
+      "still": "VOif1FUExu0.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💥",
+          "label": "Tava na cara que não era pra mexer com a colher de prata",
+          "outcomeWeights": {
+            "hermione": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧪",
+          "label": "Rimos tanto que perdemos ponto",
+          "outcomeWeights": {
+            "rony": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "Ele levou a culpa no meu lugar",
+          "outcomeWeights": {
+            "harry": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📏",
+          "label": "Pedi desculpa pro caldeirão",
+          "outcomeWeights": {
+            "neville": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧽",
+          "label": "Ficou de uma cor linda, repara",
+          "outcomeWeights": {
+            "luna": 2,
+            "gina": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Final do campeonato",
+      "still": "CpXp1L7xB4o.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏆",
+          "label": "Tô em campo. Não me chama",
+          "outcomeWeights": {
+            "gina": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "Fui com um chapéu de leão que ruge",
+          "outcomeWeights": {
+            "luna": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦁",
+          "label": "Levei sanduíche pra oito",
+          "outcomeWeights": {
+            "rony": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📈",
+          "label": "Fiquei roendo a unha por uma pessoa só",
+          "outcomeWeights": {
+            "harry": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍿",
+          "label": "Trouxe um livro, mas olhei cada lance",
+          "outcomeWeights": {
+            "hermione": 2,
+            "neville": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Conhecer a família",
+      "still": "JRKyEfBcXFQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍲",
+          "label": "A mãe dele já me deu comida duas vezes e eu tô no portão",
+          "outcomeWeights": {
+            "rony": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦷",
+          "label": "Os pais dela são dentistas. Escovei antes",
+          "outcomeWeights": {
+            "hermione": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📰",
+          "label": "O pai dela me mostrou um chifre na sala. Não encostei",
+          "outcomeWeights": {
+            "luna": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "A avó dele me avaliou de cima a baixo e aprovou",
+          "outcomeWeights": {
+            "neville": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖼️",
+          "label": "Ele me mostrou um álbum de fotos e ficou quieto",
+          "outcomeWeights": {
+            "harry": 2,
+            "luna": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Vocês brigaram",
+      "still": "mDf_IhlG98Y.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌧️",
+          "label": "Três semanas sem falar por causa de uma bobagem",
+          "outcomeWeights": {
+            "rony": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "Mandei uma lista do que me chateou, por ordem",
+          "outcomeWeights": {
+            "hermione": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Resolvemos em quatro minutos, gritando",
+          "outcomeWeights": {
+            "gina": 2,
+            "rony": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌕",
+          "label": "Ele sumiu pra pensar. Fui atrás",
+          "outcomeWeights": {
+            "harry": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍫",
+          "label": "Ela perguntou se eu queria ver os testrálios. Fui",
+          "outcomeWeights": {
+            "luna": 2,
+            "neville": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Do que você mais gosta na pessoa?",
+      "still": "ob0G-W1tdzQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "Que ela fica, mesmo com medo",
+          "outcomeWeights": {
+            "neville": 2,
+            "harry": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "Que ela sabe, e quando não sabe vai descobrir",
+          "outcomeWeights": {
+            "hermione": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤣",
+          "label": "Que ela me faz rir quando não pode",
+          "outcomeWeights": {
+            "rony": 2,
+            "gina": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌀",
+          "label": "Que ela é igual em qualquer lugar",
+          "outcomeWeights": {
+            "luna": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌻",
+          "label": "Que ela não me trata como se eu fosse quebrar",
+          "outcomeWeights": {
+            "gina": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚡",
+          "label": "Que ela faria a mesma coisa por qualquer um, e fez por mim",
+          "outcomeWeights": {
+            "harry": 2,
+            "rony": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Dezenove anos depois, na plataforma",
+      "still": "0ZiM_xjECCE.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚂",
+          "label": "Os dois chegando em cima da hora, correndo",
+          "outcomeWeights": {
+            "rony": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👋",
+          "label": "Mala conferida três vezes, e chorei no banheiro",
+          "outcomeWeights": {
+            "hermione": 2,
+            "neville": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "Ela gritando da janela pra não aprontarem, piscando",
+          "outcomeWeights": {
+            "gina": 2,
+            "hermione": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👓",
+          "label": "Um silêncio bom, os dois olhando o trem sair",
+          "outcomeWeights": {
+            "harry": 2,
+            "luna": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧁",
+          "label": "Ele agora é professor e tá do outro lado do vidro",
+          "outcomeWeights": {
+            "neville": 2,
+            "gina": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "harry",
+      "title": "Sua alma gêmea é o Harry",
+      "description": "Vai dar trabalho. Você já sabia.\n\nVocês dois combinam no silêncio. Ele não sabe pedir ajuda e você percebe antes, aparece com um casaco e não faz pergunta. Ia ter aniversário esquecido, ele nunca comemorou direito, e você ia corrigir isso com bolo e vela torta.\n\nDe vez em quando some por um motivo nobre. Combina de avisar.",
+      "still": "7bOB770FcF4.3"
+    },
+    {
+      "key": "hermione",
+      "title": "Sua alma gêmea é a Hermione",
+      "description": "Ela já leu sobre vocês dois. Tem um capítulo.\n\nVocês conversam até a biblioteca fechar e depois na escada. Ela discute com você porque te leva a sério, corrige a sua pronúncia e carrega na bolsa tudo o que você esqueceu. E quando você faz ela rir daquele jeito, de verdade, ganhou o ano.\n\nNunca responda “tanto faz”. Pra ela não tanto faz.",
+      "still": "q6tsk1LhVVM.3"
+    },
+    {
+      "key": "rony",
+      "title": "Sua alma gêmea é o Rony",
+      "description": "Ele dividiu o último sapo de chocolate. Vindo dele, é uma declaração.\n\nCom o Rony a vida é barulhenta e tem comida. Ele vai ter ciúme de um pôster, vai fazer a piada no velório e vai se jogar na frente da peça gigante de xadrez por você sem pensar. A família dele já tricotou o seu suéter.\n\nUsa o suéter. A cor é horrível e você vai usar.",
+      "still": "T2-YCCnWIBQ.3"
+    },
+    {
+      "key": "luna",
+      "title": "Sua alma gêmea é a Luna",
+      "description": "Ela te viu antes de todo mundo, e nem precisou dos óculos.\n\nDo lado dela você não tem que parecer nada. Ela fala uma coisa sem sentido na terça e no sábado você percebe que era a coisa mais certa que te disseram no mês. Vai ter brinco de rabanete, bicho invisível e uma sinceridade que desmonta.\n\nSe roubarem os sapatos dela, você vai procurar junto. É isso.",
+      "still": "0smlGl2DgeE.1"
+    },
+    {
+      "key": "neville",
+      "title": "Sua alma gêmea é o Neville",
+      "description": "Esqueceu a senha, o sapo e o casaco. De você ele não esquece.\n\nEle chega devagar, com uma plantinha, pedindo desculpa por existir. Quem fica pra ver descobre a pessoa mais corajosa da torre, só que sem plateia. Com vocês dois não tem jogo, ninguém faz ninguém de bobo.\n\nPrepara o coração: um dia ele enfrenta uma cobra enorme e volta perguntando se você jantou.",
+      "still": "gRkmcG_qLVo.3"
+    },
+    {
+      "key": "gina",
+      "title": "Sua alma gêmea é a Gina",
+      "description": "Cresceu com seis irmãos. Nada do que você fizer vai assustar.\n\nEla não fica esperando você decidir, ela joga, ganha, volta suada e pergunta se você vai ou não vai. Vocês riem das mesmas maldades e se defendem em público, mesmo quando um tá errado. A bronca vem depois, em casa.\n\nSó não mente pra ela. O feitiço do morcego é real.",
+      "still": "vJAE4OwAano.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Warner Bros., a HBO nem com J.K. Rowling. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Harry Potter, no GIPHY",
+        "source": "https://giphy.com/harrypotter"
+      },
+      {
+        "title": "Harry Potter in Winter | Compilation",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=jCmClicVDGY"
+      },
+      {
+        "title": "Every Dobby Scene In Harry Potter",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=7bOB770FcF4"
+      },
+      {
+        "title": "Hermione Granger's Best Moments",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=q6tsk1LhVVM"
+      },
+      {
+        "title": "Ron 'Drinks' Liquid Luck | Half-Blood Prince",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=T2-YCCnWIBQ"
+      },
+      {
+        "title": "Every Luna Lovegood Scene",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0smlGl2DgeE"
+      },
+      {
+        "title": "'Why is it always me?' | Every Neville Longbottom Scene",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=gRkmcG_qLVo"
+      },
+      {
+        "title": "The Best (And Worst) Harry Potter Kisses | Wizarding World",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=vJAE4OwAano"
+      },
+      {
+        "title": "The Yule Ball Confrontation | Deleted Scene | Harry Potter and the Goblet of Fire",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0nggwDMD8Xk"
+      },
+      {
+        "title": "The Trio Visit Hogsmeade | Half-Blood Prince",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=hfhrHLxrhGk"
+      },
+      {
+        "title": "Harry and Ron Miss the Hogwarts Express | Full Scene | Harry Potter and the Chamber of Secrets",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=VOif1FUExu0"
+      },
+      {
+        "title": "Quidditch World Cup | Harry Potter and the Goblet of Fire",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=CpXp1L7xB4o"
+      },
+      {
+        "title": "Harry Visits The Weasleys | Full Scene | Harry Potter and the Chamber of Secrets",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=JRKyEfBcXFQ"
+      },
+      {
+        "title": "Most Iconic Ron Weasley Scenes",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=mDf_IhlG98Y"
+      },
+      {
+        "title": "The Yule Ball | Full Scene | Harry Potter and the Goblet of Fire",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=ob0G-W1tdzQ"
+      },
+      {
+        "title": "Best Harry Potter Scenes | 12 Hour Livestream",
+        "author": "Harry Potter, no YouTube",
+        "source": "https://www.youtube.com/watch?v=0ZiM_xjECCE"
+      }
+    ]
+  },
+  "art": {
+    "cover": "orange 🦉 | HARRY POTTER / SUA ALMA / GÊMEA É... | 🧣 🍺 | DESCUBRA",
+    "scene": "jCmClicVDGY.2"
+  },
+  "cover": "cover-s763500811e81934b.webp"
+}

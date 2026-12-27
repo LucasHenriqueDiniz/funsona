@@ -53,6 +53,13 @@ The owner asked why Percy Jackson did not have the film's pictures, and for a DM
 
 A trailer in the page was built first and taken out before it was published: the owner wants pictures and GIFs, not a video.
 
+**The fourth way in, for the works with few GIFs: frames of the owner's own videos.** YouTube keeps three frames of every video at
+`i.ytimg.com/vi_webp/<id>/maxres1.webp` to `maxres3.webp`, 1280 x 720 when the upload was that large. `scripts/originals/scenes.mjs`
+searches a channel by the name of the character and puts the GIFs and the frames on one numbered sheet. Measured on 2026-12-27 over the
+34 quizzes about brands of the core: 1,590 addresses at the sizes the page asks for, all of them answered. It is the same case as a
+GIF: published by the owner, shown from where the owner put it, credited with a link to the video, and never on a page with ads. It is
+not a licence. Only the channel of the owner counts, and some names mislead: `@DisneyStudios` is "Disney Studios Fans".
+
 The gods of Percy Jackson are now the actors who play them, in photos of events with a free licence, instead of paintings. Apollo
 is still a painting: no free photo of either of his actors was found.
 

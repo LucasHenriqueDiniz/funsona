@@ -1,0 +1,632 @@
+{
+  "slug": "qual-personagem-e-mais-parecido-com-voce",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual personagem de Hunter x Hunter você é? O exame começa agora",
+  "description": "Gon, Killua, Kurapika, Leorio ou Hisoka? Dez perguntas, nenhuma corrida de oitenta quilômetros, e um palhaço que gostou de você.",
+  "tags": [
+    "Anime",
+    "Séries",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O Exame Hunter já derrubou candidato em túnel, em pântano e em aula de culinária. O nosso só tem dez perguntas e dá pra fazer deitado.\n\nSe você tá esperando capítulo novo do mangá faz tempo, sente aqui com a gente. Tem spoiler até o arco das eleições.",
+    "what_youll_learn": "Se você é do time que vai de peito aberto, do que leva chocolate no bolso, do que anota nome numa lista, do que pergunta quanto paga, ou do que tá sorrindo no canto. Esse último preocupa.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um personagem e 1 pra outro. Fica o que somar mais. Não adianta concentrar a energia nos olhos pra ver a pontuação, a gente escondeu."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Primeira prova do exame: correr sem saber até onde",
+      "still": "2M29n0JpQNk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Que legal! Alguém aposta corrida?",
+          "outcomeWeights": {
+            "gon": 2,
+            "killua": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛹",
+          "label": "Fui de skate",
+          "outcomeWeights": {
+            "killua": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📏",
+          "label": "Guardei energia e contei os quilômetros",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "killua": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩳",
+          "label": "Tirei a camisa, joguei a maleta e continuei",
+          "outcomeWeights": {
+            "leorio": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🃏",
+          "label": "Tô correndo sorrindo, e ninguém corre do meu lado",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "kurapika": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O que tem no seu bolso?",
+      "still": "faqmNf_fZlE.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍫",
+          "label": "Chocolate. Sobrou um. Não dou",
+          "outcomeWeights": {
+            "killua": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐛",
+          "label": "Um besouro que eu achei. Quer ver?",
+          "outcomeWeights": {
+            "gon": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛓️",
+          "label": "Uma foto antiga e uma corrente",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💴",
+          "label": "A nota fiscal de tudo que me devem",
+          "outcomeWeights": {
+            "leorio": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🃏",
+          "label": "Um baralho faltando uma carta. Ela tá na sua porta",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Te apresentaram um desconhecido mal-encarado",
+      "still": "2M29n0JpQNk.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Prazer! Você tem cheiro de mar",
+          "outcomeWeights": {
+            "gon": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Ele tem uma faca no sapato. Vocês não viram?",
+          "outcomeWeights": {
+            "killua": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔍",
+          "label": "Perguntei de onde ele era e o que fazia lá em setembro",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Não fui com a cara dele, e ele me emprestou guarda-chuva. Droga",
+          "outcomeWeights": {
+            "leorio": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😈",
+          "label": "Oitenta e cinco pontos. Vou deixar ele amadurecer",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "O seu amigo sumiu sem avisar",
+      "still": "Kv6GxnoUXCE.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧭",
+          "label": "Fui bater na casa dele. Tinha um portão de toneladas",
+          "outcomeWeights": {
+            "gon": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "Quem some sem avisar sou eu",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☎️",
+          "label": "Mandei mensagem, áudio, e liguei pro hospital",
+          "outcomeWeights": {
+            "leorio": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏔️",
+          "label": "Fui atrás de longe, sem ele saber",
+          "outcomeWeights": {
+            "killua": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎭",
+          "label": "Eu sei onde ele tá. Me pergunta com jeitinho",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Você ganhou um prêmio enorme em dinheiro",
+      "still": "x2Tw0gKHLPU.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎣",
+          "label": "Comprei uma vara nova e dei o resto",
+          "outcomeWeights": {
+            "gon": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎮",
+          "label": "Já gastei. Em doce",
+          "outcomeWeights": {
+            "killua": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏦",
+          "label": "Vai pra uma coisa que eu tô juntando faz anos",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩺",
+          "label": "Faculdade de medicina, e pago um jantar pra vocês",
+          "outcomeWeights": {
+            "leorio": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎪",
+          "label": "Dinheiro é tão sem graça",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Alguém falou mal do seu melhor amigo",
+      "still": "BGuNhZp3zag.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "Pedi pra pessoa pedir desculpa. Vou ficar aqui até pedir",
+          "outcomeWeights": {
+            "gon": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔪",
+          "label": "Sorri. A pessoa entendeu e foi embora",
+          "outcomeWeights": {
+            "killua": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Respondi com calma e três argumentos",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👊",
+          "label": "Dei na cara",
+          "outcomeWeights": {
+            "leorio": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😏",
+          "label": "Anotei. Pode ser divertido depois",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "kurapika": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Descobriram o seu ponto fraco",
+      "still": "WvQuvwGl6Mo.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧱",
+          "label": "Que eu não sei a hora de parar",
+          "outcomeWeights": {
+            "gon": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "Um irmão mais velho",
+          "outcomeWeights": {
+            "killua": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔴",
+          "label": "Uma cor",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤧",
+          "label": "Criança doente. Nem começa",
+          "outcomeWeights": {
+            "leorio": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎈",
+          "label": "Tédio",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Mandaram você treinar um poder novo",
+      "still": "hRd77cVOQ2Y.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✊",
+          "label": "Pedra, papel e tesoura. Confia",
+          "outcomeWeights": {
+            "gon": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌩️",
+          "label": "Aprendi vendo o outro fazer, uma vez só",
+          "outcomeWeights": {
+            "killua": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📿",
+          "label": "Fiz um com regras. Se eu quebrar uma, morro",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "hisoka": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧳",
+          "label": "Um que faz o soco sair em outro lugar",
+          "outcomeWeights": {
+            "leorio": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪀",
+          "label": "Uma coisa que gruda. Só isso. Você vai odiar",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "leorio": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Final de semana livre, até que enfim",
+      "still": "d6kBeJjTGnY.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏕️",
+          "label": "Mato, rio e fogueira",
+          "outcomeWeights": {
+            "gon": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎡",
+          "label": "Fliperama e depois telhado",
+          "outcomeWeights": {
+            "killua": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📚",
+          "label": "Livro. Na verdade, relatório",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "killua": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍻",
+          "label": "Bar com a turma, e eu volto carregando alguém",
+          "outcomeWeights": {
+            "leorio": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💅",
+          "label": "Refiz a minha torre de cartas. Derrubei. Refiz",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual é o motivo de verdade?",
+      "still": "faqmNf_fZlE.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👨‍👦",
+          "label": "Quero saber por que o meu pai preferiu isso a mim",
+          "outcomeWeights": {
+            "gon": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Queria ver como era ter um amigo",
+          "outcomeWeights": {
+            "killua": 2,
+            "gon": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏚️",
+          "label": "Devolver pra casa o que tiraram dela",
+          "outcomeWeights": {
+            "kurapika": 2,
+            "leorio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💊",
+          "label": "Que ninguém mais morra por não ter como pagar",
+          "outcomeWeights": {
+            "leorio": 2,
+            "kurapika": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Precisa de motivo?",
+          "outcomeWeights": {
+            "hisoka": 2,
+            "killua": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gon",
+      "title": "Você é o Gon",
+      "description": "Pescou o monstro do lago com uma vara simples e voltou pra casa pra almoçar.\n\nVocê confia nas pessoas em quatro segundos e quase sempre acerta. Fica feliz com sapo, com chuva, com gente esquisita. Só que tem uma teimosia aí que assusta: quando cisma, não tem amigo, conta nem relógio que te pare.\n\nQuem anda com você já aprendeu a segurar a sua mochila e esperar. Olha pra trás de vez em quando.",
+      "still": "d6kBeJjTGnY.1"
+    },
+    {
+      "key": "killua",
+      "title": "Você é o Killua",
+      "description": "Fugiu da família mais perigosa do mundo e gastou o primeiro dinheiro todo em chocolate.\n\nVocê calcula a saída de qualquer lugar em que entra. Finge preguiça, finge que não liga, e já viu quem ali vai dar problema. Cresceu ouvindo que não podia ter amigos. Teve um, e virou outra pessoa por causa dele.\n\nVocê não precisa ser útil pra ficarem perto de você. Come o seu chocolate.",
+      "still": "FrZHYje8mPc.3"
+    },
+    {
+      "key": "kurapika",
+      "title": "Você é o Kurapika",
+      "description": "Faz três noites que você não dorme e chama isso de foco.\n\nEducado, inteligente, com argumento até pra pedir pizza. Só que tem um assunto que muda a cor dos seus olhos, e quem conhece desvia. Você guarda nome, data e dívida, e não divide o peso com ninguém porque acha que é só seu.\n\nOs seus amigos tão ligando. Atende. A lista espera até amanhã.",
+      "still": "WvQuvwGl6Mo.1"
+    },
+    {
+      "key": "leorio",
+      "title": "Você é o Leorio",
+      "description": "Todo mundo acha que você tem quarenta anos.\n\nFala alto, reclama do preço, diz que só quer dinheiro. Aí alguém fica doente e descobrem pra que era o dinheiro. Você é o que liga pra saber se chegou, o que chora no hospital, o que dá um soco em quem merece na frente de todo mundo e ainda ganha voto por isso.\n\nNo documento, dezenove anos. No resto, o pai da turma.",
+      "still": "2M29n0JpQNk.2"
+    },
+    {
+      "key": "hisoka",
+      "title": "Você é o Hisoka",
+      "description": "Ah. Você ficou com esse.\n\nVocê se diverte com o que faz os outros correrem. Observa, provoca, some por meses e volta com o cabelo de outra cor. É leal ao que te interessa, e isso muda de dono na quinta-feira. As pessoas prestam atenção em você por medo de perder alguma coisa.\n\nSeu amor tem as propriedades da borracha e do chiclete. Gruda, estica e volta. Cuidado com quem tá na outra ponta.",
+      "still": "KQv6hVCI5Eo.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Shueisha, a Viz Media nem com o autor Yoshihiro Togashi. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "All Hunter X Hunter Endings",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=FrZHYje8mPc"
+      },
+      {
+        "title": "Hunter X Hunter Set 1- Official Extended Trailer",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=d6kBeJjTGnY"
+      },
+      {
+        "title": "Kurapika's Judgement Chain | Hunter x Hunter | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=WvQuvwGl6Mo"
+      },
+      {
+        "title": "Hunter X Hunter Set 2- Official Extended Trailer",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=2M29n0JpQNk"
+      },
+      {
+        "title": "Gon vs. Hisoka (English Dub) | Hunter x Hunter | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=KQv6hVCI5Eo"
+      },
+      {
+        "title": "Hunter X Hunter Opening 1 \"Departure!\" by Masatoshi Ono",
+        "author": "Crunchyroll, no YouTube",
+        "source": "https://www.youtube.com/watch?v=faqmNf_fZlE"
+      },
+      {
+        "title": "Official English Trailer | Hunter x Hunter, Set 5 on Blu-ray/DVD | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Kv6GxnoUXCE"
+      },
+      {
+        "title": "Hunter x Hunter, Volume 3 - Official Extended English Trailer",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=x2Tw0gKHLPU"
+      },
+      {
+        "title": "Official English Trailer | Hunter x Hunter, Set 6 on Blu-ray/DVD | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=BGuNhZp3zag"
+      },
+      {
+        "title": "Hunter x Hunter: The Last Mission on Blu-ray | Official English Trailer | VIZ",
+        "author": "vizmedia, no YouTube",
+        "source": "https://www.youtube.com/watch?v=hRd77cVOQ2Y"
+      }
+    ]
+  },
+  "art": {
+    "cover": "green 🎣 | HUNTER / X HUNTER / QUAL É VOCÊ? | ⚡ ⛓️ | FAZ O TESTE",
+    "scene": "FrZHYje8mPc.2"
+  },
+  "cover": "cover-sca89124c14a49c05.webp"
+}

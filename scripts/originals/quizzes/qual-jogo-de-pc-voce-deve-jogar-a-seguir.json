@@ -1,0 +1,718 @@
+{
+  "slug": "qual-jogo-de-pc-voce-deve-jogar-a-seguir",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual jogo de PC você devia jogar agora? Fecha a loja e responde",
+  "description": "Skyrim, Stardew Valley, The Witcher 3, Among Us, Civilization VI ou Hades? Dez perguntas pra tirar um jogo da sua pilha de promoção.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Você tem oitenta jogos que comprou em promoção, abriu quatro e voltou pro mesmo de sempre. Ninguém aqui vai julgar, a nossa lista tá igual.\n\nSão dez perguntas sobre sono, vizinho, bicho e reunião. No fim sai um jogo só, com o aviso do que ele vai fazer com as suas noites.",
+    "what_youll_learn": "Qual dos seis combina com o seu jeito de gastar tempo: sumir num mapa, cuidar de uma horta, caçar monstro, mentir pros amigos, mandar no mundo ou tentar de novo.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um jogo e 1 pra outro, e vence quem juntar mais. Se sair um que você já tem instalado, a gente finge que não viu."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Casamento de um primo distante. Cadê você?",
+      "gif": "U7nOBl4DPGru6C2WHA",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕺",
+          "label": "Na pista, ensinando uma dança que eu inventei",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "Comendo quieto, de olho na porta",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "Ajudando a servir a mesa",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Negociando um terreno com o pai da noiva",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥾",
+          "label": "Saí pra tomar ar e tô numa trilha",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "Discutindo com o meu pai, com carinho",
+          "outcomeWeights": {
+            "hades": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Que bicho você teria?",
+      "still": "Bz8l935Bv0Y.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "Um cachorro com três cabeças. Dá pra coçar as três",
+          "outcomeWeights": {
+            "hades": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐎",
+          "label": "Um cavalo que aparece quando eu assobio",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐔",
+          "label": "Galinha. Umas doze",
+          "outcomeWeights": {
+            "stardew": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤔",
+          "label": "Um que ninguém tenha certeza se é meu",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐘",
+          "label": "Um elefante de guerra",
+          "outcomeWeights": {
+            "civ6": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐺",
+          "label": "Achei um lobo na estrada e agora ele mora comigo",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "witcher3": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "No que você melhorou esse ano?",
+      "gif": "kEX61jJgpvCyFMBBFX",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😇",
+          "label": "Em mentir sorrindo",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤕",
+          "label": "Em cair e levantar",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍞",
+          "label": "Em fazer pão",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "Em juntar dinheiro",
+          "outcomeWeights": {
+            "civ6": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧭",
+          "label": "Em começar coisa nova sem terminar a outra",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👂",
+          "label": "Em ouvir a história inteira antes de falar",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Reunião de condomínio",
+      "still": "sxIxOZnkPoc.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👉",
+          "label": "Foi o do 302. Eu vi",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📈",
+          "label": "Tenho um plano de cinco anos pro prédio",
+          "outcomeWeights": {
+            "civ6": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍯",
+          "label": "Trouxe geleia pra todo mundo",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💰",
+          "label": "Resolvo o barulho do porão. Quanto pagam?",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Cheguei atrasado e saí pela janela",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫥",
+          "label": "Não fui. Nem sabia que tinha",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Dor de cabeça. O que você toma?",
+      "gif": "M8QSmoO5CwNbrDqF8m",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧪",
+          "label": "Uma coisa verde que eu mesmo fiz",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "Chá do quintal",
+          "outcomeWeights": {
+            "stardew": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎒",
+          "label": "Tenho uma poção guardada faz anos. Vai que preciso mais",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Nada, vou assim mesmo",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💧",
+          "label": "Água, e durmo cedo. Mentira",
+          "outcomeWeights": {
+            "civ6": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👉",
+          "label": "Boto a culpa em alguém",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Dez dias de férias",
+      "still": "IOT9T15mkX0.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗓️",
+          "label": "Roteiro impresso, com margem de erro",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏔️",
+          "label": "Sem roteiro, sem mapa, sem sinal",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎣",
+          "label": "Uma casinha, uma rede e uma vara de pescar",
+          "outcomeWeights": {
+            "stardew": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Dez amigos, e três voltam sem se falar",
+          "outcomeWeights": {
+            "among_us": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "Fui visitar uma pessoa que eu não via fazia tempo",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏃",
+          "label": "Fugi de casa. Voltei no jantar. Fugi de novo",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Te acusaram de uma coisa que você não fez",
+      "still": "bqibX3lW6_4.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "Acusei de volta, mais alto",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "Expliquei com gráfico",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Olhei até a pessoa pedir desculpa",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎃",
+          "label": "Tudo bem, já passou. Quer uma abóbora?",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐎",
+          "label": "Fui morar em outra cidade",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙃",
+          "label": "Dessa vez não fui eu. Das outras, fui",
+          "outcomeWeights": {
+            "hades": 2,
+            "skyrim": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O prédio tremeu e passou uma sombra no céu",
+      "gif": "U3n3hOE1mFVeulmpnf",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐉",
+          "label": "Dragão. Finalmente",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💰",
+          "label": "Quanto pagam pela cabeça?",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "skyrim": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛸",
+          "label": "Todo mundo na sala de reunião, agora",
+          "outcomeWeights": {
+            "among_us": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐎",
+          "label": "Já mandei a cavalaria",
+          "outcomeWeights": {
+            "civ6": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐔",
+          "label": "Fui recolher as galinhas",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "Subi correndo pra ver de perto",
+          "outcomeWeights": {
+            "hades": 2,
+            "among_us": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Segunda-feira, sete da manhã",
+      "still": "IcAZXEZQgRw.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌱",
+          "label": "Regar, alimentar, colher, bom dia",
+          "outcomeWeights": {
+            "stardew": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📋",
+          "label": "Lista de metas até dezembro",
+          "outcomeWeights": {
+            "civ6": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦶",
+          "label": "Pé esquerdo, pela nonagésima vez",
+          "outcomeWeights": {
+            "hades": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛁",
+          "label": "Banho de banheira, sem pressa",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "stardew": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏚️",
+          "label": "Saí pro trabalho e parei pra ver uma ruína",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📱",
+          "label": "Falei que acordei agora, mas já tava no grupo",
+          "outcomeWeights": {
+            "among_us": 2,
+            "skyrim": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "O que falam de você no trabalho?",
+      "still": "trNUE32O-do.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✨",
+          "label": "“Some e volta com uma coisa brilhante”",
+          "outcomeWeights": {
+            "skyrim": 2,
+            "hades": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗡️",
+          "label": "“Fala pouco, resolve, cobra caro”",
+          "outcomeWeights": {
+            "witcher3": 2,
+            "civ6": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪴",
+          "label": "“Rega até a planta dos outros”",
+          "outcomeWeights": {
+            "stardew": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♟️",
+          "label": "“Tá sempre duas reuniões na frente”",
+          "outcomeWeights": {
+            "civ6": 2,
+            "among_us": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😇",
+          "label": "“Muito simpático. Suspeito”",
+          "outcomeWeights": {
+            "among_us": 2,
+            "witcher3": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔁",
+          "label": "“Não desiste, e a gente já pediu”",
+          "outcomeWeights": {
+            "hades": 2,
+            "civ6": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "skyrim",
+      "title": "Vai de Skyrim",
+      "description": "Você vai salvar o mundo assim que terminar de guardar esses queijos.\n\nVocê é de explorar. Diz que vai até a cidade e duas horas depois tá numa caverna, de roupa nova, chefe de uma guilda em que nem lembra de ter entrado. O dragão espera. Tá esperando desde 2011 e não reclamou nenhuma vez.\n\nEscolhe um rumo e vai. Se mudar de ideia na primeira placa, tá jogando certo.",
+      "gif": "l1IBigonxrdhk7WyQ"
+    },
+    {
+      "key": "stardew",
+      "title": "Vai de Stardew Valley",
+      "description": "Deita, que amanhã tem que regar os morangos.\n\nVocê cansou de coisa que pisca. Aqui o seu avô te deixou uma fazenda, os vizinhos dizem bom dia e o maior problema da semana é a chuva, que ajuda. Em pouco tempo você vai ter uma galinha com nome e opinião formada sobre couve-flor.\n\nCuidado só com o “mais um dia”. São três da manhã aqui fora.",
+      "still": "IcAZXEZQgRw.2"
+    },
+    {
+      "key": "witcher3",
+      "title": "Vai de The Witcher 3",
+      "description": "Hm.\n\nVocê gosta de conversa com segunda intenção, de escolha que dói dos dois lados e de um bom cavalo, mesmo quando ele aparece em cima do telhado. Vai sair pra procurar uma pessoa desaparecida e passar nove horas jogando carta com um anão.\n\nA pessoa espera. É só uma partidinha. (Não é.)",
+      "gif": "RlxcyVZj971I8emABn"
+    },
+    {
+      "key": "among_us",
+      "title": "Vai de Among Us",
+      "description": "O vermelho entrou no duto. Quer dizer, eu não vi, eu tava fazendo tarefa.\n\nVocê quer gente. Quer acusar o seu melhor amigo com convicção e descobrir que mente bem melhor do que a sua mãe imagina. A partida dura dez minutos e a discussão dura até o almoço de domingo.\n\nChama mais uns sete. Quem chamar primeiro é suspeito.",
+      "still": "sxIxOZnkPoc.3"
+    },
+    {
+      "key": "civ6",
+      "title": "Vai de Civilization VI",
+      "description": "Só mais um turno. Você falou isso às dez, e agora tem luz na janela.\n\nVocê gosta de mandar, de planejar e de ver um plano de quatro mil anos dar certo. Vai começar com uma cabana, brigar com a França por causa de um morro e mandar um foguete pro espaço sem ter jantado.\n\nPõe um despertador. Dois. Um deles na cozinha, pra te obrigar a levantar.",
+      "still": "IOT9T15mkX0.2"
+    },
+    {
+      "key": "hades",
+      "title": "Vai de Hades",
+      "description": "Caiu, levantou, levou bronca do pai, tentou de novo.\n\nVocê tem energia curta e vontade comprida. Cada tentativa dura meia hora, dá errado de um jeito novo e ainda rende fofoca de família, porque a sua casa é o submundo e todos os parentes têm opinião. Perder aqui é metade da graça.\n\nE dá pra fazer carinho no cachorro de três cabeças. Já vale o jogo.",
+      "still": "Bz8l935Bv0Y.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com os estúdios que fizeram os jogos. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "GIFs",
+        "author": "Bethesda, no GIPHY",
+        "source": "https://giphy.com/bethesda"
+      },
+      {
+        "title": "Stardew Valley Trailer (Old Version)",
+        "author": "ConcernedApe, no YouTube",
+        "source": "https://www.youtube.com/watch?v=IcAZXEZQgRw"
+      },
+      {
+        "title": "GIFs",
+        "author": "The Witcher, no GIPHY",
+        "source": "https://giphy.com/witchergame"
+      },
+      {
+        "title": "Among Us Animated Show 📺 SGF Launch Trailer",
+        "author": "Innersloth, no YouTube",
+        "source": "https://www.youtube.com/watch?v=sxIxOZnkPoc"
+      },
+      {
+        "title": "Civilization VI: Rise and Fall Expansion Announcement Trailer",
+        "author": "Sid Meier's Civilization, no YouTube",
+        "source": "https://www.youtube.com/watch?v=IOT9T15mkX0"
+      },
+      {
+        "title": "Hades - v1.0 Launch Trailer",
+        "author": "Supergiant Games, no YouTube",
+        "source": "https://www.youtube.com/watch?v=Bz8l935Bv0Y"
+      },
+      {
+        "title": "Among Us Roles Trailer (Standalone)",
+        "author": "Innersloth, no YouTube",
+        "source": "https://www.youtube.com/watch?v=bqibX3lW6_4"
+      },
+      {
+        "title": "Civilization VI: Gathering Storm Announce Trailer (NEW EXPANSION)",
+        "author": "Sid Meier's Civilization, no YouTube",
+        "source": "https://www.youtube.com/watch?v=trNUE32O-do"
+      }
+    ]
+  },
+  "art": {
+    "cover": "teal 🖥️ | JOGO DE PC / QUAL É / PRA VOCÊ? | 🐉 🌱 | FAZ O TESTE",
+    "scene": "l1IBigonxrdhk7WyQ"
+  },
+  "cover": "cover-s3db50ec2a1b8543c.webp"
+}

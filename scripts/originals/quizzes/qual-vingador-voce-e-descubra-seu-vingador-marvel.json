@@ -1,0 +1,689 @@
+{
+  "slug": "qual-vingador-voce-e-descubra-seu-vingador-marvel",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual Vingador você é? Os seis originais, e alguém tem que ser o do arco",
+  "description": "Homem de Ferro, Capitão América, Hulk, Thor, Viúva Negra ou Gavião Arqueiro. Dez perguntas com alien, elevador lotado e lanche no final.",
+  "tags": [
+    "Filmes",
+    "Cinema",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Depois de trinta e tantos filmes todo mundo esqueceu que no começo eram seis pessoas que mal se aguentavam numa sala. É dessas seis que a gente vai falar.\n\nSão dez perguntas. Tem spoiler até Ultimato, e a gente promete não falar daquela cena. Você sabe qual.",
+    "what_youll_learn": "Qual dos seis é você numa crise e o que os outros cinco falam pelas costas. Se der Gavião Arqueiro, lê até o fim antes de reclamar. É melhor do que parece.",
+    "how_scoring_works": "Cada resposta vale 2 pontos pra um Vingador e 1 pra outro, e ganha quem somar mais. O martelo não interfere no resultado, a gente testou."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Abriu um buraco no céu e tá caindo alien",
+      "gif": "RXQpFsQ8ID9zsVAjyx",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "Voei pra dentro do buraco sem avisar ninguém",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Dividi a equipe por quarteirão",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🟢",
+          "label": "Tava com raiva de outra coisa, serviu",
+          "outcomeWeights": {
+            "hulk": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚡",
+          "label": "Gritei o nome do meu irmão",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕶️",
+          "label": "Subi numa nave deles pra ver aonde ia",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏹",
+          "label": "Achei um telhado bom e contei as flechas",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Festa na cobertura, e alguém largou um martelo na mesa",
+      "still": "qsNCVA85YAw.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔨",
+          "label": "Tem um truque aí, é digital do dedo",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍸",
+          "label": "Puxei. Mexeu um tantinho. Fingi que não",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "Essa pergunta eu não preciso responder",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍻",
+          "label": "O martelo é meu, eu só tô rindo de vocês",
+          "outcomeWeights": {
+            "thor": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "Fui embora cedo, tava muito barulho",
+          "outcomeWeights": {
+            "hulk": 2,
+            "gaviao_arqueiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "O vilão deu aquele sorrisinho",
+      "still": "9pTpDJQ_mKk.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥃",
+          "label": "Ofereci uma bebida e ganhei tempo",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "Bati ele no chão. Várias vezes. Dos dois lados",
+          "outcomeWeights": {
+            "hulk": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "Fingi que ele tava ganhando até ele contar o plano",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "“Você tem até eu contar três”",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤦",
+          "label": "É da família, desculpa",
+          "outcomeWeights": {
+            "thor": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎯",
+          "label": "Mandei uma flecha. Ele pegou. Era essa a ideia",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "homem_de_ferro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Entrou gente demais no elevador",
+      "still": "KYATf2A5GCQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛗",
+          "label": "“Antes de começar, alguém quer descer?”",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "Contei as armas pelo volume do paletó",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "Eu vou de escada, é melhor pra todos",
+          "outcomeWeights": {
+            "hulk": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "Comprei o prédio",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪜",
+          "label": "Que caixa engraçada! Ela sobe!",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Um cara de tapa-olho quer falar com você",
+      "still": "cILXVO90DeI.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏴‍☠️",
+          "label": "Já hackeei o que ele ia me contar",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📁",
+          "label": "Me explica direito, e sem esconder nada",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍩",
+          "label": "Ele quer a mim ou o outro?",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙅",
+          "label": "Eu que trouxe o recado dele",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☕",
+          "label": "Fui, mas preciso estar em casa às seis",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "thor": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Alguém da família aprontou. De novo",
+      "still": "GlKbCEJrJwY.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Quem disse isso? Meu irmão morreu. Ele tá aí, né?",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐍",
+          "label": "Família eu escolhi depois de adulta",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Meu pai deixou um vídeo. Eu só achei anos depois",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❤️",
+          "label": "Cobrei a verdade, na mesa, com todo mundo ali",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📞",
+          "label": "Pus de castigo e depois fui jogar bola com ele",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Final de semana no sítio de um amigo",
+      "still": "c5iO8hEEFbA.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏡",
+          "label": "É o meu sítio. Fica à vontade, tem degrau solto",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪓",
+          "label": "Rachei lenha até rasgar a tora com a mão",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚜",
+          "label": "Consertei o trator dele sem ele pedir",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌾",
+          "label": "Dei uma volta no pasto, sozinho. Que silêncio",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👧",
+          "label": "As crianças me chamam de tia",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧸",
+          "label": "Pisei num brinquedo e escondi embaixo do sofá",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Te tiraram do sério",
+      "still": "zCzkhuW0SQ8.3",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "Pedi pra saírem da sala. Agora",
+          "outcomeWeights": {
+            "hulk": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "Fiz uma piada que doeu",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗯️",
+          "label": "Nuvem preta. Em dez minutos chove",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌩️",
+          "label": "Respirei e falei mais baixo. É pior",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪞",
+          "label": "Fui treinar mira no quintal",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "capitao_america": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "A turma rachou no meio e cada um foi pra um lado",
+      "still": "3Esr1y2ZXIg.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚖️",
+          "label": "Assinei. Alguém tem que responder por isso",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "viuva_negra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤝",
+          "label": "Não assinei, e dormi tranquilo",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Tava de um lado e ajudei o outro",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏠",
+          "label": "Eu tava aposentado e me ligaram",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛵",
+          "label": "Isso foi quando eu tava em outro planeta",
+          "outcomeWeights": {
+            "thor": 2,
+            "hulk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Salvaram o mundo. E agora?",
+      "gif": "TIZ2XjI3vK4ZIZVeEL",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌯",
+          "label": "Um lanche. Todo mundo quieto, mastigando",
+          "outcomeWeights": {
+            "homem_de_ferro": 2,
+            "hulk": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Uma dança que eu tava devendo",
+          "outcomeWeights": {
+            "capitao_america": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Outra! E quebrei o copo",
+          "outcomeWeights": {
+            "thor": 2,
+            "gaviao_arqueiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍻",
+          "label": "Apaguei os arquivos e mudei de nome",
+          "outcomeWeights": {
+            "viuva_negra": 2,
+            "homem_de_ferro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "Dormi catorze horas numa calça que não era minha",
+          "outcomeWeights": {
+            "hulk": 2,
+            "capitao_america": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛠️",
+          "label": "Cheguei a tempo do jantar",
+          "outcomeWeights": {
+            "gaviao_arqueiro": 2,
+            "viuva_negra": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "homem_de_ferro",
+      "title": "Você é o Homem de Ferro",
+      "description": "Resolveu o problema, fez uma piada e mandou a conta.\n\nVocê pensa rápido, dorme mal e fala antes de os outros terminarem. Construiu uma armadura bem bonita em volta de um medo antigo. A parte engraçada todo mundo conhece. A que levanta de madrugada pra consertar uma coisa que nem era culpa sua, quase ninguém viu.\n\nTe amam três mil. Pode desligar a oficina.",
+      "still": "ooOSFvBa55w.2"
+    },
+    {
+      "key": "capitao_america",
+      "title": "Você é o Capitão América",
+      "description": "Dá pra fazer isso o dia inteiro.\n\nVocê é teimoso com causa. Já ficou em minoria de um e não mudou de lugar. Segura porta, cumpre horário, entende metade das referências e fica feliz de verdade quando entende. O que pesa é achar que descansar é coisa pra depois do final feliz.\n\nMarca a dança. Com dia e hora. Não deixa pra daqui a setenta anos.",
+      "still": "cILXVO90DeI.3"
+    },
+    {
+      "key": "hulk",
+      "title": "Você é o Hulk",
+      "description": "O segredo é que você tá com raiva o tempo todo. Ninguém desconfia.\n\nDe dia você fala baixo, usa óculos e evita aglomeração. Aí fazem aquilo. Todo mundo sabe o que é aquilo. Depois você acorda com a roupa rasgada e uma vergonha enorme, e a verdade é que metade das vezes você tava defendendo alguém.\n\nOs dois são você. Eles podiam almoçar juntos.",
+      "still": "DV8kxIXZUgc.2"
+    },
+    {
+      "key": "thor",
+      "title": "Você é o Thor",
+      "description": "Chegou com raio, trovão e uma capa que não passa na porta.\n\nVocê é grande em tudo: na risada, no abraço, no drama com o irmão. Perdeu muita coisa, engordou, sumiu, deixou a barba crescer, e quando chamaram o martelo ainda veio na sua mão. Essa é a notícia mais importante deste resultado.\n\nPede desculpa pra quem perdeu a caneca. Eles vendem no mercado.",
+      "still": "GlKbCEJrJwY.2"
+    },
+    {
+      "key": "viuva_negra",
+      "title": "Você é a Viúva Negra",
+      "description": "Você já tinha saído da sala quando a gente fez a pergunta.\n\nEscuta mais do que fala, percebe a mentira pela mão da pessoa e nunca senta de costas pra porta. Dizem que você é fria. Os seus amigos sabem que foi você quem fez a ponte entre eles, cuidou dos arquivos e trouxe o sanduíche.\n\nVocê não tinha família, aí arranjou duas. Conta isso pra elas.",
+      "still": "65CzisMJpJ0.1"
+    },
+    {
+      "key": "gaviao_arqueiro",
+      "title": "Você é o Gavião Arqueiro",
+      "description": "A cidade tá voando, tem um exército de robô e você tem um arco. E foi trabalhar.\n\nVocê é quem busca os filhos na escola depois de salvar o planeta. Não brilha, não voa, erra pouco e sabe consertar o deck. Fazem piada com você todo ano, e todo ano é você quem levanta a pessoa que travou no meio da batalha.\n\nSaiu pela porta, é um Vingador. Você sempre sai.",
+      "still": "bMO7kc06CmM.1"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Marvel Studios nem com a Disney. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "Hulk Smash! | Compilation",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=DV8kxIXZUgc"
+      },
+      {
+        "title": "Hulkbuster VS Hulk Fight | Avengers: Age of Ultron | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=ooOSFvBa55w"
+      },
+      {
+        "title": "Avengers Assemble Against the Chitauri | The Avengers | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=cILXVO90DeI"
+      },
+      {
+        "title": "Thor and Hulk Fight in the Grandmaster's Arena | Thor: Ragnarok | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=GlKbCEJrJwY"
+      },
+      {
+        "title": "\"You Got A Plan?\" Clip | Marvel Studios' Black Widow",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=65CzisMJpJ0"
+      },
+      {
+        "title": "Hawkeye | Marvel Studios' Legends",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=bMO7kc06CmM"
+      },
+      {
+        "title": "GIFs",
+        "author": "undefined, no GIPHY",
+        "source": "https://giphy.com/undefined"
+      },
+      {
+        "title": "Marvel's Avengers: Age of Ultron - Alliances Featurette",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=qsNCVA85YAw"
+      },
+      {
+        "title": "The Watcher - The Watcher 2012 - Episode 9",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=9pTpDJQ_mKk"
+      },
+      {
+        "title": "Elevator Fight Scene | Captain America: The Winter Soldier | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=KYATf2A5GCQ"
+      },
+      {
+        "title": "Hawkeye's Secret Clip - Marvel's Avengers: Age of Ultron",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=c5iO8hEEFbA"
+      },
+      {
+        "title": "Thor VS Hulk Fight Scene | The Avengers | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=zCzkhuW0SQ8"
+      },
+      {
+        "title": "Iron Man, Captain America, and Winter Soldier Fight | Captain America: Civil War | Official Clip",
+        "author": "Marvel Entertainment, no YouTube",
+        "source": "https://www.youtube.com/watch?v=3Esr1y2ZXIg"
+      }
+    ]
+  },
+  "art": {
+    "cover": "red 🛡️ | QUAL / VINGADOR / É VOCÊ? | 🔨 🏹 | FAZ O TESTE",
+    "scene": "DV8kxIXZUgc.2"
+  },
+  "cover": "cover-s97980e8453cbb2fb.webp"
+}

@@ -1,0 +1,725 @@
+{
+  "slug": "qual-pokemon-voce-deve-jogar-como",
+  "type": "PERSONALITY",
+  "others_work": true,
+  "title": "Qual Pokémon combina com você no Pokémon Unite? Escolhe antes que o jogo feche",
+  "description": "Pikachu, Cinderace, Snorlax, Gengar, Eldegoss, Charizard, Lucario ou Absol? Dez perguntas pra achar o seu principal no Pokémon Unite.",
+  "tags": [
+    "Jogos",
+    "Games",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "No Pokémon Unite são cinco contra cinco, dez minutos no relógio e sempre um time com cinco atacantes. A gente veio evitar isso enquanto dá: o jogo fecha em 22 de março de 2027.\n\nSão dez perguntas sobre bonde, lanche roubado e amizade. No fim sai um Pokémon e o que ele faz no time, pra você já chegar sabendo.",
+    "what_youll_learn": "Se você é de atacar de longe, de segurar a porta, de entrar pelo lado, de cuidar dos outros ou de fazer um pouco de tudo. E qual dos oito tem essa cara.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um Pokémon e 1 pra outro, e o que juntar mais vira o seu principal. A melhor parte: aqui a conexão não cai no fim."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Que horas você abre o jogo?",
+      "still": "oVmrLaTHFGQ.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "Meia-noite. Só uma",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍛",
+          "label": "Depois do almoço, com o prato ainda na mesa",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "Hora marcada com o time, já aquecido",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "Quando os meus amigos chamam",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌅",
+          "label": "Assim que acordo",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫥",
+          "label": "Quando não tem ninguém on-line",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "O bonde chegou lotado",
+      "gif": "7YMl24cX123rI6GVtw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪽",
+          "label": "Fui voando",
+          "outcomeWeights": {
+            "charizard": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Eu caibo em qualquer lugar. No colo, por exemplo",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚪",
+          "label": "Se eu entrar, ninguém mais entra",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💺",
+          "label": "Dei o meu lugar",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "Corri do lado e cheguei antes",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌩️",
+          "label": "Esse eu não pego. Tem alguma coisa estranha",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Pegaram a sua comida",
+      "gif": "Mqs251i12k4TObFQCq",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Choque",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😶",
+          "label": "A minha... comida?",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😜",
+          "label": "Eu já tinha pegado a dele antes",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍲",
+          "label": "Fiz mais, pra ninguém ficar sem",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😤",
+          "label": "Soltei fumaça pelo nariz",
+          "outcomeWeights": {
+            "charizard": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "Eu sabia que isso ia acontecer. Trouxe duas",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Tem uma coisa esquisita embaixo desse pano",
+      "gif": "GcuzKvjb0KemKLSVnz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫳",
+          "label": "Puxei o pano",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎾",
+          "label": "Convidei pra brincar",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✋",
+          "label": "Não puxa!",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💙",
+          "label": "Dá pra sentir que tá triste",
+          "outcomeWeights": {
+            "lucario": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧁",
+          "label": "Deixei um lanchinho do lado",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪽",
+          "label": "Fiquei na frente dos outros, de asa aberta",
+          "outcomeWeights": {
+            "charizard": 2,
+            "snorlax": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Faltam dois minutos e tá empatado",
+      "gif": "IB75LxRqQcAdRgz5l5",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚽",
+          "label": "Me passa a bola",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧱",
+          "label": "Eu fico na frente do gol. Ninguém passa",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👻",
+          "label": "Vou por trás enquanto vocês brigam",
+          "outcomeWeights": {
+            "gengar": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥋",
+          "label": "Treinei pra isso",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Agora eu viro",
+          "outcomeWeights": {
+            "charizard": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚡",
+          "label": "Um raio no meio de todo mundo",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual é o seu jeito de brigar?",
+      "gif": "xAVDmmKv4eH3mtqWEK",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎯",
+          "label": "De longe, com mira",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👁️",
+          "label": "De perto, olho no olho",
+          "outcomeWeights": {
+            "lucario": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Prefiro não. Se precisar, sento em cima",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗡️",
+          "label": "Um golpe, certo, e tchau",
+          "outcomeWeights": {
+            "absol": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤪",
+          "label": "Faço rir até a pessoa esquecer o motivo",
+          "outcomeWeights": {
+            "gengar": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "Cuido de quem se machucou",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como é um domingo perfeito?",
+      "gif": "63nPRhxO8bRvA1Apf7",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌼",
+          "label": "Dormir, comer, dormir na grama",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "Subir num lugar alto e ficar vendo",
+          "outcomeWeights": {
+            "absol": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏟️",
+          "label": "Bater bola com gente assistindo",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "Regar a horta e receber visita",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👟",
+          "label": "Correr dez quilômetros",
+          "outcomeWeights": {
+            "lucario": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏕️",
+          "label": "Fogueira, e quem acende sou eu",
+          "outcomeWeights": {
+            "charizard": 2,
+            "gengar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Te deram um conselho que você não pediu",
+      "still": "fy1hNHxC26c.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙇",
+          "label": "Agradeci e segui à risca",
+          "outcomeWeights": {
+            "lucario": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Espirrei fogo sem querer",
+          "outcomeWeights": {
+            "charizard": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎭",
+          "label": "Fiz uma imitação da pessoa",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Dormi no meio",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥺",
+          "label": "Fiz carinha de quem entendeu",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☁️",
+          "label": "Quem costuma avisar sou eu, e ninguém ouve",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual figurinha você mais manda?",
+      "still": "qXwU4wDSlRo.1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "Um raio",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚽",
+          "label": "Uma bola pegando fogo",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "lucario": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💚",
+          "label": "Um coração com folhinha",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "pikachu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "Um fantasma com a língua pra fora",
+          "outcomeWeights": {
+            "gengar": 2,
+            "cinderace": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍔",
+          "label": "Um prato de comida",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙂",
+          "label": "Nenhuma. Escrevo, com ponto final",
+          "outcomeWeights": {
+            "absol": 2,
+            "lucario": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Você foi pro espaço. Qual é a primeira coisa que faz?",
+      "still": "y1Ezjmfm3rA.2",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👋",
+          "label": "Dou tchau pela janela até cansar",
+          "outcomeWeights": {
+            "pikachu": 2,
+            "eldegoss": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💤",
+          "label": "Durmo flutuando. Sonho antigo",
+          "outcomeWeights": {
+            "snorlax": 2,
+            "gengar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐉",
+          "label": "Voo do lado de fora do foguete",
+          "outcomeWeights": {
+            "charizard": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚽",
+          "label": "Chuto uma bola que nunca mais volta",
+          "outcomeWeights": {
+            "cinderace": 2,
+            "charizard": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧘",
+          "label": "Escuto o silêncio",
+          "outcomeWeights": {
+            "lucario": 2,
+            "absol": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌱",
+          "label": "Planto uma mudinha",
+          "outcomeWeights": {
+            "eldegoss": 2,
+            "snorlax": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pikachu",
+      "title": "Seu principal é o Pikachu",
+      "description": "Choque primeiro, pergunta depois, bochecha sempre.\n\nVocê é pequeno de longe e um problema de perto. As pessoas te subestimam pela cara, e a cara é ótima mesmo. Fica atrás do grandão, mira, solta o raio, comemora com dancinha.\n\nNo time ele é atacante: bate de longe e cai se encostarem. Anda sempre com alguém maior.",
+      "gif": "YRZdqqYimhKYfMN3aE"
+    },
+    {
+      "key": "cinderace",
+      "title": "Seu principal é o Cinderace",
+      "description": "Chutou, foi gol, correu pra torcida.\n\nVocê joga melhor com gente olhando. Começa quietinho, vai pegando confiança, e no final ninguém segura. Adora um lance bonito, às vezes mais do que o ponto. Seus amigos reclamam e depois pedem pra ver de novo.\n\nNo time ele é atacante: começa como um coelhinho e cresce no meio da partida. Tem paciência no comecinho.",
+      "gif": "d27pSq70aCxJeE4fGr"
+    },
+    {
+      "key": "snorlax",
+      "title": "Seu principal é o Snorlax",
+      "description": "Deitou no meio do caminho. Virou estratégia.\n\nVocê é a parede preferida de todo mundo. Não corre, não se irrita, come antes, durante e depois. Quando alguém precisa de proteção, você vai até ali e fica. Ficar é um talento enorme, e pouca gente tem.\n\nNo time ele é defensor: apanha no lugar dos outros. E o golpe mais forte dele é um cochilo. De verdade.",
+      "gif": "HLLAma2MqZNfRi7pe9"
+    },
+    {
+      "key": "gengar",
+      "title": "Seu principal é o Gengar",
+      "description": "Você ouviu uma risada? Então já era.\n\nVocê gosta de entrar pelo lado, fazer a bagunça e sumir antes da conta chegar. É brincalhão, é rápido, e tem uma risadinha que entrega tudo. Ninguém sabe quando você chegou na festa, só quando a luz apagou.\n\nNo time ele é veloz: pega quem ficou sozinho. É difícil de aprender, e você adora que seja.",
+      "gif": "h8obsHVjGJbMFjS5Gz"
+    },
+    {
+      "key": "eldegoss",
+      "title": "Seu principal é o Eldegoss",
+      "description": "Uma bolinha de algodão segurando quatro marmanjos.\n\nVocê lembra do remédio, do aniversário, do casaco. No grupo todo mundo corre pra frente, e você fica atrás mantendo todos de pé, com um sorriso e uma bronca leve. No dia em que você falta, descobrem quanto você fazia.\n\nNo time ele é suporte: cura e protege. De vez em quando, cobra um obrigado.",
+      "still": "R-tSJC_rzXA.2"
+    },
+    {
+      "key": "charizard",
+      "title": "Seu principal é o Charizard",
+      "description": "Demorou pra ganhar asa. Agora aguenta.\n\nVocê foi o menorzinho da turma e guardou isso. Cresceu, abriu o ombro, e hoje entra na sala ocupando espaço. Tem fogo curto pra injustiça e colo largo pra amigo. Lá dentro ainda mora um lagartinho com medo de apagar a chama.\n\nNo time ele é versátil: bate de perto, aguenta bem e, na melhor hora, pega o adversário e sai voando com ele.",
+      "gif": "etTvoBi1Tr3y4vKu5T"
+    },
+    {
+      "key": "lucario",
+      "title": "Seu principal é o Lucario",
+      "description": "Treinou às cinco. Sentiu a sua aura às seis. Já sabe que você dormiu mal.\n\nVocê é disciplina com coração. Percebe o clima de uma sala antes de sentar, se cobra demais e leva amizade como juramento. Quando entra numa coisa, entra inteiro, com faixa na mão e tudo.\n\nNo time ele é versátil: entra, acerta a sequência e sai. Errou? Treina amanhã. Hoje come alguma coisa.",
+      "gif": "mdhj3rmx5OsJTsSps0"
+    },
+    {
+      "key": "absol",
+      "title": "Seu principal é o Absol",
+      "description": "Você avisou. Ninguém ouviu. Deu ruim.\n\nVocê percebe problema de longe e sofre com isso, porque o povo acha que quem avisa é quem causa. Fala pouco, olha do alto, tem um estilo de capa de revista. Chega, resolve em três segundos e volta pra montanha.\n\nNo time ele é veloz: aparece, acerta forte e some. Desce mais vezes. A gente gosta quando você vem.",
+      "still": "SjNw4yL2QaI.2"
+    }
+  ],
+  "credits": {
+    "notice": "Quiz de fã, sem ligação com a Nintendo, a The Pokémon Company nem com a TiMi Studio. As cenas são dos canais oficiais e aparecem direto do GIPHY e do YouTube, sem cópia aqui.",
+    "works": [
+      {
+        "title": "UK: Pokémon UNITE is coming this summer!",
+        "author": "The Official Pokémon YouTube channel, no YouTube",
+        "source": "https://www.youtube.com/watch?v=SjNw4yL2QaI"
+      },
+      {
+        "title": "GIFs",
+        "author": "Pokémon, no GIPHY",
+        "source": "https://giphy.com/pokemon"
+      },
+      {
+        "title": "Battle Pass 31: Noble Style: Leafeon | Pokémon UNITE",
+        "author": "Pokémon UNITE, no YouTube",
+        "source": "https://www.youtube.com/watch?v=R-tSJC_rzXA"
+      },
+      {
+        "title": "Pokémon UNITE | A beginner's guide to victory!",
+        "author": "The Official Pokémon YouTube channel, no YouTube",
+        "source": "https://www.youtube.com/watch?v=oVmrLaTHFGQ"
+      },
+      {
+        "title": "Gossifleur Evolves! | Pokémon Ultimate Journeys: The Series | Official Clip",
+        "author": "The Official Pokémon YouTube channel, no YouTube",
+        "source": "https://www.youtube.com/watch?v=fy1hNHxC26c"
+      },
+      {
+        "title": "The Basics of Pokémon UNITE | Pokémon UNITE Championship Series",
+        "author": "Pokémon UNITE, no YouTube",
+        "source": "https://www.youtube.com/watch?v=qXwU4wDSlRo"
+      },
+      {
+        "title": "PokémonXP & 2026 Pokémon World Championships Opening Cinematic",
+        "author": "The Official Pokémon YouTube channel, no YouTube",
+        "source": "https://www.youtube.com/watch?v=y1Ezjmfm3rA"
+      }
+    ]
+  },
+  "art": {
+    "cover": "purple ⚡ | POKÉMON UNITE / QUEM É O / SEU PRINCIPAL? | 👻 🔥 | FAZ O TESTE",
+    "scene": "SjNw4yL2QaI.1"
+  },
+  "cover": "cover-s8619a79a2e1b2610.webp"
+}
