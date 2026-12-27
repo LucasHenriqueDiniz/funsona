@@ -129,11 +129,13 @@ export function useTestApi() {
     /** A published quiz, written straight to the database. */
     async createQuiz(author: TestUser, options?: Parameters<typeof quizBody>[0]) {
       const id = crypto.randomUUID();
+      // It ends in a letter: the API cuts a dash and ten or more digits from the end of an address, and a uuid may end like that.
+      const slug = `quiz-${id}-x`;
       const quiz = quizBody(options);
       await env.DB.prepare("INSERT INTO quizzes (id, slug, title, type, status, content, others_work, author_id) VALUES (?, ?, ?, ?, ?, ?, 0, ?)")
-        .bind(id, `quiz-${id}`, quiz.title, quiz.type, quiz.status, JSON.stringify(quiz.content), author.id)
+        .bind(id, slug, quiz.title, quiz.type, quiz.status, JSON.stringify(quiz.content), author.id)
         .run();
-      return { id, slug: `quiz-${id}` };
+      return { id, slug };
     },
   };
 }

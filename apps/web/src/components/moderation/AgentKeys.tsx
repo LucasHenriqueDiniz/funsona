@@ -6,6 +6,9 @@ import { apiFetch } from "@/lib/auth-fetch";
 type Key = { id: string; name: string; created_at: string; last_used_at: string | null };
 const day = (value: string) => new Date(value).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" });
 
+/** In `asking`, the key that does not exist yet. The others go by their id. */
+const NEW = "new";
+
 /** The keys an agent moderates with. One is shown when it is created, and never again. */
 export default function AgentKeys() {
   const [keys, setKeys] = useState<Key[] | null>(null);
@@ -22,9 +25,14 @@ export default function AgentKeys() {
   }
   useEffect(() => void load(), []);
 
-  async function create(event: FormSubmitEvent) {
+  function ask(event: FormSubmitEvent) {
     event.preventDefault();
+    setAsking(NEW);
+  }
+  async function create() {
     setError("");
+    // Closed before the request, so that a second click does not create a second key.
+    setAsking(null);
     const res = await apiFetch<{ key: string }>("/moderation/keys", { method: "POST", auth: "required", body: JSON.stringify({ name: name.trim() }) });
     if (!res.data) return setError(res.error || "Não deu para criar a chave.");
     setFresh(res.data.key);
@@ -56,9 +64,19 @@ export default function AgentKeys() {
         </div>
       )}
 
-      <form onSubmit={create} className="flex max-w-xl flex-wrap items-end gap-2.5">
-        <div className="flex-1 basis-64"><Field label="Nome da chave" value={name} onChange={(event) => setName(event.target.value)} maxLength={60} placeholder="Ex.: Agente de moderação" required /></div>
-        <button type="submit" className="btn btn-play" disabled={!name.trim()}>Criar chave</button>
+      <form onSubmit={ask} className="flex max-w-xl flex-wrap items-end gap-2.5">
+        <div className="flex-1 basis-64"><Field label="Nome da chave" value={name} onChange={(event) => { setName(event.target.value); setAsking(null); }} maxLength={60} placeholder="Ex.: Agente de moderação" required /></div>
+        {/* It stays in its place while the question is open, so that a double click does not land on "Criar agora". */}
+        <button type="submit" className="btn btn-play" disabled={!name.trim() || asking === NEW}>Criar chave</button>
+        {asking === NEW && (
+          <div className="basis-full pt-2">
+            <p role="alert" className="text-lg leading-relaxed">Quem tiver esta chave lê e descarta denúncias, e oculta ou devolve comentários e quizzes de fora do catálogo, sem esperar a sua aprovação, até você revogar.</p>
+            <div className="mt-3 flex gap-2">
+              <button type="button" className="btn btn-play" onClick={() => void create()}>Criar agora</button>
+              <button type="button" className="btn btn-quiet" onClick={() => setAsking(null)}>Cancelar</button>
+            </div>
+          </div>
+        )}
       </form>
       <FormError>{error}</FormError>
 
