@@ -7,6 +7,7 @@ import {
   DAILY,
   dayInBrazil,
   joinStreaks,
+  keepsNoResult,
   nextPiece,
   NO_STREAK,
   playOn,
@@ -102,12 +103,13 @@ const piecesAfter = (env: Env["Bindings"], userId: string) =>
   });
 
 /** The settings of a quiz, with its own place and colour when the author is Premium. Without it, what was there stays: it
- *  shows again if they come back. */
+ *  shows again if they come back. Only the platform makes a quiz keep no result, straight in the database, and an edit leaves it. */
 async function settingsToKeep(env: Env["Bindings"], authorId: string, sent: unknown, before?: string | null) {
   const { theme } = (sent ?? {}) as { theme?: QuizTheme | null };
   const premium = (await getProfileById(env, authorId))?.is_premium;
-  const kept = premium && theme !== undefined ? theme : parseJson<{ theme?: QuizTheme | null }>(before, {}).theme;
-  return { ...normalizeSettings(sent), ...(kept && { theme: kept }) };
+  const had = parseJson<{ theme?: QuizTheme | null; private_result?: boolean }>(before, {});
+  const kept = premium && theme !== undefined ? theme : had.theme;
+  return { ...normalizeSettings(sent), ...(kept && { theme: kept }), ...(keepsNoResult({ settings: had }) && { private_result: true }) };
 }
 const DEFAULT_SETTINGS = {
   show_correct_answers: true,
@@ -475,7 +477,8 @@ quizzesApp.post("/:id/results", authMiddleware, async (c) => {
   const limited = await writeLimit(c, "play");
   if (limited) return limited;
 
-  const resultValue = parsed.data.result_value ?? null;
+  const keeps = !keepsNoResult({ settings: parseJson(quiz.settings, {}) });
+  const resultValue = keeps ? (parsed.data.result_value ?? null) : null;
   const content = parseJson<StoredQuizContent>(quiz.content, {});
   const xp = quizXp(quiz.type, partsOf(quiz.type, content), resultValue);
   const { answers, left_at, days, play_id: playId } = parsed.data;

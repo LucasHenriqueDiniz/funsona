@@ -1,4 +1,4 @@
-import { DAILY, dayInBrazil } from "@funsona/shared";
+import { DAILY, dayInBrazil, KEEPS_NO_RESULT_SQL } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { getDb, LISTED } from "./client.js";
 
@@ -8,7 +8,7 @@ import { getDb, LISTED } from "./client.js";
 const OPEN = `${LISTED} AND audience IS NULL`;
 /** A poll is out: people vote in it once, and it has no result to compare. A report keeps a quiz from being chosen, and does not take
  *  the challenge down in the middle of the day, or one person could change it for everybody. */
-const MAY_BE = `${OPEN} AND game IS NOT 'DUEL' AND NOT EXISTS (SELECT 1 FROM content_reports r WHERE r.target_type = 'quiz' AND r.target_id = quizzes.id AND r.resolved_at IS NULL)`;
+const MAY_BE = `${OPEN} AND game IS NOT 'DUEL' AND NOT ${KEEPS_NO_RESULT_SQL} AND NOT EXISTS (SELECT 1 FROM content_reports r WHERE r.target_type = 'quiz' AND r.target_id = quizzes.id AND r.resolved_at IS NULL)`;
 
 /** A quiz about what the person lives with somebody ("Devo terminar meu namoro?") is not a game to open the day with, nor a result to
  *  send to friends. One about loving a character is. */

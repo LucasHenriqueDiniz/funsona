@@ -1,7 +1,7 @@
 // D1 data-access layer. Raw prepared statements (no ORM) — the schema is
 // small and stable enough that this stays readable, and it avoids adding
 // drizzle wiring while the rest of the migration is still moving.
-import { calculateLevel, DAILY, dayInBrazil, hasPointOptions, isPageHandle, LISTED_SQL, matchesSearch, neutralHandle, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
+import { calculateLevel, DAILY, dayInBrazil, hasPointOptions, isPageHandle, KEEPS_NO_RESULT_SQL, LISTED_SQL, matchesSearch, neutralHandle, pieceKey, piecesFor, playOn, publishProblems, SEED_AUTHOR_ID, streakOn, suggestedType, type Counts, type OpenedPieces, type QuizType, type StoredQuizContent } from "@funsona/shared";
 import type { Env } from "../index.js";
 import { friendsOn } from "../lib/env.js";
 import { storedType, typeOf, type StoredType } from "../domain/quiz-types.js";
@@ -605,7 +605,7 @@ export async function publishedQuizAt(env: Env["Bindings"], link: string): Promi
     const row = await db.prepare("SELECT id FROM quizzes WHERE slug = ? AND status = 'PUBLISHED'").bind((await getSlugRedirect(env, slug)) ?? slug).first<{ id: string }>();
     return row?.id ?? null;
   }
-  const picture = link.match(/\/media\/quiz-images\/[\w./-]+/)?.[0].replace(/(\.[wm]\d+)?\.\w+$/, ".");
+  const picture = link.match(/\/media\/quiz-images\/[\w./-]+/)?.[0].replace(/(\.[wm]\d+|\.share)?\.\w+$/, ".");
   if (!picture?.endsWith(".")) return null;
   const row = await db.prepare("SELECT id FROM quizzes WHERE status = 'PUBLISHED' AND (instr(cover_url, ?1) > 0 OR instr(content, ?1) > 0) LIMIT 1").bind(picture).first<{ id: string }>();
   return row?.id ?? null;
@@ -938,7 +938,7 @@ export async function getUserPlayedQuizzes(
   publicView: boolean
 ) {
   const db = getDb(env);
-  const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER}` : "";
+  const visibility = publicView ? `AND ${PUBLIC_QUIZ_FILTER} AND NOT ${KEEPS_NO_RESULT_SQL}` : "";
   const { results } = await db
     .prepare(
       `SELECT qr.quiz_id, qr.created_at, q.id as q_id, q.slug, q.title, q.description, q.cover_url, COALESCE(q.game, q.type) AS type, q.likes_count, q.attempts_count, q.tags

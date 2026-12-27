@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { readPlay, savePlay } from "@/lib/last-play";
 import { medalPicture } from "@/lib/picture";
 import { isAsking } from "./ExitDialog";
-import { outcomePictures, questionsOf, resultOf, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
+import { outcomePictures, questionsOf, resultOf, toKeep, type Answers, type Question, type QuizPayload, type QuizResult } from "./quiz-content";
 import { comesBack, useSavedPlay } from "./use-saved-play";
 
 /** How long the picked answer stays on screen before the next question. Long enough to see it, and to correct it. */
@@ -154,11 +154,12 @@ export function useQuizPlay(quiz: QuizPayload, rehearsal = false) {
   function finish() {
     if (!picked) return;
     const quizResult = resultOf(quiz, answers);
-    const sent = save({ result_type: quizResult.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY", result_value: quizResult.value }, quizResult);
+    const kept = toKeep(quiz, quizResult);
+    const sent = save({ result_type: kept.type === "score" ? "TRIVIA_SUM" : "PERSONALITY_TALLY", result_value: kept.value }, kept);
     if (!sent) return;
     setResult(quizResult);
     setRevealing(hasReveal(quiz, quizResult));
-    if (!rehearsal) savePlay(quiz.slug, { answers, title: quizResult.title, imageUrl: quizResult.type === "outcome" ? quizResult.imageUrl : undefined });
+    if (!rehearsal) savePlay(quiz.slug, { answers, title: kept.title, imageUrl: kept.type === "outcome" ? kept.imageUrl : undefined });
   }
 
   function restart() {

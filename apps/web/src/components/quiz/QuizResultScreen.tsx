@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode, type Ref } from "react";
-import { showsAds, streakOn } from "@funsona/shared";
+import { keepsNoResult, showsAds, streakOn } from "@funsona/shared";
 import AdSlot from "@/components/ads/AdSlot";
 import DailyEnd from "@/components/daily/DailyEnd";
 import { dailyCard, dailyMessage } from "@/components/daily/daily-image";
@@ -166,7 +166,7 @@ export default function QuizResultScreen({ quiz, result, revealed, saved, titleR
             : !currentUserId && saved && <ClimbInvite slug={quiz.slug} />}
         {next && <div className={pieces.length > 0 ? "lg:hidden" : "max-w-[34rem]"}><NextPieceTile next={next} look={me} /></div>}
         <RelatedQuizzes quizId={quiz.id} tags={quiz.tags} onLoaded={showAd} />
-        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
+        <div className="max-w-3xl"><CommentSection quizSlug={quiz.slug} authorId={quiz.author_id} currentUserId={currentUserId} cast={keepsNoResult(quiz) ? [] : castOf(quiz)} result={result.type === "outcome" ? result : null} /></div>
         {showsAds(quiz) && relatedLoaded && (
           // Google asks for 150 px between an ad and what people press, against accidental clicks. The ad waits for the
           // quizzes above to load, or it would jump up when three placeholders give way to one line.
