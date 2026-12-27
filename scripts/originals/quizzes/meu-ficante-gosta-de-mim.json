@@ -1,0 +1,434 @@
+{
+  "slug": "meu-ficante-gosta-de-mim",
+  "type": "PERSONALITY",
+  "title": "Meu ficante gosta de mim? Teste sem passar pano",
+  "description": "10 perguntas sobre o que a pessoa FAZ, porque o que ela fala às 2 da manhã não conta. No fim tem uma mensagem pronta pra você mandar (ou não).",
+  "tags": [
+    "Amor",
+    "Relacionamento",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ficante é aquela coisa: tem intimidade, tem horário, às vezes tem até escova de dente no seu banheiro, mas se alguém pergunta o que vocês são a pessoa começa a tossir. Se você chegou aqui é porque já perguntou pras amigas, já olhou o signo e ninguém resolveu. Vem cá.",
+    "what_youll_learn": "São cinco resultados, do “gosta sim, relaxa” até o “gosta é do seu wi-fi”, e em todos tem uma mensagem pronta pra copiar e mandar. Muda o dia e o lugar, pelo amor de Deus. Frio na barriga de mandar é normal. Medo de como a pessoa vai reagir não é: nesse caso não manda e lê o aviso logo abaixo.",
+    "how_scoring_works": "Vale o que aconteceu nas últimas 3 semanas. Não vale o que a pessoa quis dizer, nem aquele dia bom de agosto. Cada resposta puxa pra um ou dois resultados e ganha o que somar mais. E sem brincadeira agora: se tem ameaça, medo ou alguém mexendo no seu celular, isso já é violência. Mulheres podem ligar no 180 e qualquer pessoa, inclusive menor de idade, pode ligar no 100. Os dois são de graça e funcionam 24 horas. Emergência é 190."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Quem puxou a última conversa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A pessoa, do nada, mandando foto de um cachorro que viu na rua",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Eu. E a outra também. E a outra",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A pessoa, às 23h47, com um “dormiu?”",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A pessoa, pedindo a senha do streaming de novo",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Você mandou um áudio de 2 minutos. O que voltou?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um de 3, respondendo tudo na ordem",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“kkkk sim”. No dia seguinte",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“já já eu escuto”. Isso foi quinta",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“me conta pessoalmente hj”, às 23h",
+          "outcomeWeights": {
+            "noite": 2,
+            "wifi": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Vocês já se viram com sol?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Já, fomos até na feira",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Uma vez, mas o sol já tava indo embora",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já marcamos três vezes e choveu nas três",
+          "outcomeWeights": {
+            "enrola": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Só quando dorme aqui e fica pro almoço",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Você pegou uma gripe daquelas. E a pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Apareceu com sopa e ficou me enchendo pra beber água",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Mandou “melhoras” com aquele emoji do termômetro",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Perguntou se até sábado passa",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Veio, tomou a sopa que a minha mãe fez e foi embora",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Quando vocês encontram os amigos da pessoa, como ela te apresenta?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pelo nome, e eles já sabiam quem era",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Uma amizade aí”",
+          "outcomeWeights": {
+            "enrola": 2,
+            "acabou": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que amigos? Nunca vi ninguém",
+          "outcomeWeights": {
+            "noite": 2,
+            "acabou": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Quem emprestou a casa pra ver o jogo”",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "O que essa pessoa sabe da sua vida?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O nome da minha chefe e por que eu não suporto ela",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O básico, mas pergunta a mesma coisa toda vez",
+          "outcomeWeights": {
+            "enrola": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "O endereço e o código do portão",
+          "outcomeWeights": {
+            "noite": 2,
+            "wifi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A hora que sai o almoço",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Sabia, né. Faz tempo que não pergunta nada",
+          "outcomeWeights": {
+            "acabou": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Vocês tinham marcado sexta. O que rolou?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Fomos e ainda emendou o sábado",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Desmarcou, pediu mil desculpas e já jogou outra data",
+          "outcomeWeights": {
+            "gosta": 2,
+            "enrola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Virou “semana que vem a gente vê”",
+          "outcomeWeights": {
+            "enrola": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Sumiu às 18h e apareceu 1h da manhã",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Eu que lembrei que a gente tinha marcado",
+          "outcomeWeights": {
+            "acabou": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que tem dessa pessoa na sua casa agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Um livro que ela ficou me enchendo pra ler. E eu li",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Nada, ela leva até o carregador embora",
+          "outcomeWeights": {
+            "noite": 2,
+            "acabou": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Um casaco. Já perguntei duas vezes se vem buscar",
+          "outcomeWeights": {
+            "acabou": 2,
+            "enrola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Escova de dente, três meias e o perfil dela na minha TV",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Nada, a gente só se vê na rua",
+          "outcomeWeights": {
+            "gosta": 1,
+            "enrola": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Você postou uma foto MUITO boa",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comentou, na frente de todo mundo",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Viu o story em 9 segundos e não falou nada",
+          "outcomeWeights": {
+            "enrola": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Mandou foguinho no privado de madrugada",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Perguntou que restaurante era e se eu pago",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Nem viu. Antes via",
+          "outcomeWeights": {
+            "acabou": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Se você não mandar NADA essa semana, o que acontece?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Até terça a pessoa pergunta se tá tudo bem",
+          "outcomeWeights": {
+            "gosta": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Some junto comigo e volta como se nada tivesse acontecido",
+          "outcomeWeights": {
+            "enrola": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Sábado à noite brota um “e aí”",
+          "outcomeWeights": {
+            "noite": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Pergunta se pode passar aqui pra lavar roupa",
+          "outcomeWeights": {
+            "wifi": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Acho que nada mesmo",
+          "outcomeWeights": {
+            "acabou": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gosta",
+      "title": "Gosta sim, relaxa",
+      "description": "Já pode parar de mandar print no grupo pedindo opinião, a pessoa gosta de você. Dá pra ver pelas suas respostas e provavelmente os seus amigos já tinham falado isso.\n\nRepara no que ela faz: manda foto de cachorro do nada, lembra o nome da sua chefe, topa passeio de dia. Uma dessas já conta. Ninguém decora nome de chefe dos outros por educação.\n\nSó não inventa de testar. Esse negócio de demorar pra responder de propósito, pra ver se a pessoa sente falta, só serve pra estragar o que tá bom. Quer saber se é namoro? Pergunta. Num dia normal, sem clima de reunião.\n\nMensagem pronta: “tô gostando disso aqui e queria parar de chamar de isso aqui. bora conversar sábado?”"
+    },
+    {
+      "key": "enrola",
+      "title": "Gosta, mas responde igual órgão público",
+      "description": "Interesse tem, o que não tem é atendimento. É aquela pessoa que gosta de você do mesmo jeito que pretende voltar pra academia, de verdade mesmo, só não sabe quando.\n\nPode ser timidez, pode ser trabalho demais, pode ser que esteja esperando você resolver pelos dois. O problema é que daí de onde você tá não dá pra saber qual é, e enquanto isso é você que fica virando o celular pra ver se acendeu.\n\nO que costuma resolver é parar de falar “vamos marcar”. Vamos marcar não existe, ninguém nunca se encontrou no vamos marcar. Fala o dia, a hora e o lugar e vê o que volta.\n\nMensagem pronta: “quinta 19h30, pizza, vc vem? se não der, dessa vez vc que fala um dia”"
+    },
+    {
+      "key": "noite",
+      "title": "Gosta de você das 23h às 5h",
+      "description": "De madrugada é um amor que só vendo. Duas da tarde você manda mensagem e vem aquele “opa” de quem tá falando com o banco.\n\nSe os dois são adultos e combinaram assim, ótimo, ninguém tem nada com isso. Agora, se você tem menos de 18 e a pessoa é adulta, ou se ela pede segredo, aí não é esquema nenhum: conta pra alguém de confiança ou liga no 100, que é de graça.\n\nE se você queria mais do que isso, dá pra descobrir rapidinho: chama pra um negócio de dia. Feira, aniversário da sua tia, levar o cachorro no veterinário, qualquer coisa com sol e sem sofá. Quem tá a fim reclama do horário e vai. Quem não tá sempre tem um primo chegando de viagem, impressionante como viajam esses primos.\n\nMensagem pronta: “domingo 10h, pastel na feira. sim, de manhã”"
+    },
+    {
+      "key": "wifi",
+      "title": "Gosta é do seu wi-fi",
+      "description": "E da sua geladeira, do seu chuveiro, da sua TV, que inclusive agora só recomenda documentário de tubarão por causa de uma certa pessoa.\n\nFaz um teste de memória aí. Quem pagou o gás? Quem fez a lasanha? Quem lavou a forma da lasanha? Se a resposta foi você nas três, parabéns, você abriu uma pousada.\n\nÀs vezes tem carinho no meio, a gente não tá falando que não tem. Só que uma hora a pessoa precisa fazer alguma coisa também. Chama pra um lugar sem o seu sofá e sem a sua geladeira, pode ser de graça, e repara se ela vai.\n\nMensagem pronta: “sábado 16h na praça, e dessa vez o lanche é por sua conta”"
+    },
+    {
+      "key": "acabou",
+      "title": "Já acabou, só faltou avisar",
+      "description": "Poxa. Esse é o resultado que a gente não queria te dar.\n\nPelas suas respostas a pessoa foi sumindo aos pouquinhos, que é o jeito mais covarde que tem, porque aí quem fica achando que é coisa da própria cabeça é você. Não é coisa da sua cabeça.\n\nAntes de qualquer coisa, confere se não aconteceu nada sério com ela. Se não aconteceu, você não precisa marcar uma conversa de duas horas pra isso acabar. Manda uma mensagem curta, arquiva (arquiva mesmo, silenciar não vale porque você vai lá olhar) e liga pra aquela amiga que falou desde o começo que não ia dar em nada. Ela vai falar que avisou. Deixa ela falar, ela merece.\n\nMensagem pronta: “vi que esfriou, tá tudo bem, mas não vou ficar esperando não. se cuida”"
+    }
+  ],
+  "cover": "cover-b2326027e45290b8.webp"
+}

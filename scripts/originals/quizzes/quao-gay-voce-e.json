@@ -1,0 +1,565 @@
+{
+  "slug": "quao-gay-voce-e",
+  "type": "PERSONALITY",
+  "title": "Quão gay você é? Descubra a sua porcentagem",
+  "description": "Onze perguntas nada científicas e no fim sai a sua porcentagem. A gente já avisa que não tem 0%, e que dá pra passar de 100%.",
+  "tags": [
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Antes que alguém pergunte: não, isso aqui não tem base científica nenhuma. A gente olhou pra coisas tipo o seu jeito de ficar na cadeira, o que você faz quando toca diva pop em festa e em quanto tempo você pergunta o signo de alguém, e transformou em porcentagem. Vale pra todo mundo: gay, lésbica, bi, hétero e quem ainda não sabe e não tem pressa nenhuma de saber.",
+    "what_youll_learn": "Você sai daqui com um número entre 7% e 112% (sim, passa de cem) e um textinho explicando de onde saiu essa conta. Se der mais de cem não é defeito do site, é mérito seu. E ó, nenhum resultado é melhor que o outro, a graça é comparar com quem topar brincar também.",
+    "how_scoring_works": "Cada resposta puxa pra uma das cinco porcentagens e dá uns pontinhos pras vizinhas dela, e ganha a que juntar mais. Agora falando sério um segundinho: quiz nenhum descobre a sexualidade de ninguém, nem esse nem aqueles com cara de teste psicológico. Se a dúvida é de verdade, vai no seu tempo, você não deve resposta pra ninguém. Se tiver pesado, o CVV conversa com você de graça no 188, a qualquer hora. Mandar pra um amigo é brincadeira, usar pra zoar alguém que não pediu não é. E o seu resultado não fica guardado aqui, ele some quando você fecha a aba."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sem se ajeitar, hein: como você tá na cadeira AGORA?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Pé no chão, coluna reta, normal ué",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De perna cruzada",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Em cima da minha própria perna, que inclusive dormiu",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que cadeira? Tô de ponta-cabeça no sofá",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Festa em que você não conhece ninguém. Começa a tocar diva pop. E aí?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Boa hora pra ver o que tem pra comer",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Balanço a cabeça, no máximo",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Canto o refrão e enrolo o resto",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Eu SEI a coreografia e agora todo mundo sabe que eu sei",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Churrasco em família. Qual é a sua função?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Cheguei, comi e já perguntei do pudim",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Comprei o gelo, tá ótimo",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "DJ, e não aceito pedido",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Churrasqueira, de camisa xadrez. E não mexe na minha carne",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Vinagrete e comentário sobre a roupa de quem vai chegando",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "As duas vizinhas da sua vó moram juntas faz 19 anos e têm um gato. Segundo a sua vó elas são...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Primas",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Muito amigas. Muito mesmo",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Ela não fala nada, só levanta a sobrancelha",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Casadas, ué, foi ela que fez o bolo",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Você acabou de conhecer alguém. Quanto tempo até perguntar o signo?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nunca perguntei isso na vida",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Só se acabar o assunto",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Uns 5 minutos",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Perguntar pra quê, já olhei o mapa astral inteiro da pessoa",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Qual dessas já saiu da sua boca sem ironia?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Cordialmente”, em voz alta",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Hoje eu só vou passar lá rapidinho”",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Gente, eu tô PASSADA”",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Amiga, senta que lá vem”",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Primeiro crush da vida, em filme ou desenho:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Ninguém, eu tava lá pelas explosões",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tive, mas só conto com muita insistência",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Quem tava de vilão. Que postura, né",
+          "outcomeWeights": {
+            "f1": 1,
+            "f2": 3,
+            "f3": 4,
+            "f4": 3,
+            "f5": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "O casal. Os dois. Juntos",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Até hoje não sei se eu queria namorar aquela pessoa ou SER aquela pessoa",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Imagina: o segundo encontro foi ótimo. E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Espero uns 3 dias pra não parecer que eu gostei",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Chamo pro terceiro, normal",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Mando áudio de 6 minutos pras amigas contando tudo",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A gente já tá vendo de adotar um gato",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Que final você não perde por nada?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Nenhuma, eu durmo antes do intervalo",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "A que estiver passando quando eu ligar a TV",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "A do reality. Tenho favorita desde o primeiro episódio",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "A do futebol feminino, e sei a escalação de cor",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        },
+        {
+          "id": "a5",
+          "label": "A do reality, e não falo com um primo meu até hoje por causa de uma",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Sexta, 23h, alguém manda “bora?” no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Vi a mensagem no sábado de manhã",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Bora dormir",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Depende de quem vai, e disso depende a roupa",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Fui eu que mandei o bora",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "Última, com sinceridade: por que você abriu esse quiz?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Me mandaram no grupo e eu não ia ficar de fora",
+          "outcomeWeights": {
+            "f1": 4,
+            "f2": 3,
+            "f3": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Curiosidade, só isso",
+          "outcomeWeights": {
+            "f1": 3,
+            "f2": 4,
+            "f3": 3,
+            "f4": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pra ver se a conta bate",
+          "outcomeWeights": {
+            "f2": 1,
+            "f3": 3,
+            "f4": 4,
+            "f5": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "É a terceira vez que eu faço hoje, quero passar dos 100",
+          "outcomeWeights": {
+            "f3": 1,
+            "f4": 3,
+            "f5": 4
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "f1",
+      "title": "7% gay",
+      "description": "Ó, a gente tentou. Olhou resposta por resposta procurando alguma coisa e o máximo que deu foi 7%, e a gente desconfia que uns 4 são daquela música de diva pop que você diz que só conhece porque toca no mercado.\n\nVocê é a pessoa que senta certinho na cadeira, que guarda a nota fiscal do liquidificador e que responde “prazer” quando perguntam o signo. Tá tudo certo, alguém precisa mesmo saber onde tá a nota fiscal.\n\nSó que na próxima festa larga esse copo e vai lá pro meio quando começar a tocar música boa. Uma música só. Ninguém vai filmar (vai sim, a sua prima já tá com o celular na mão).\n\nE se você é gay e deu 7%, a conta errou feio. Joga de novo que a gente finge que não viu."
+    },
+    {
+      "key": "f2",
+      "title": "31% gay",
+      "description": "31% é pouco pra virar manchete e muito pra passar batido.\n\nVocê fala que hoje vai dormir cedo, e dorme mesmo. Só que antes viu todos os stories da festa e mandou “quem é essa?” no grupo. Fala que tanto faz a música e o pé já tá batendo no ritmo. No karaokê diz que só veio assistir, e quando alguém erra a letra quem corrige é você.\n\nNão tem nada pra resolver aí, viu. Tem gente que passa a vida toda em 31% e tá ótima, e tem gente que refaz o teste em março, depois do carnaval, e volta com outro número.\n\nEnfim, todo grupo precisa de um 31%, é quem segura a bolsa de todo mundo e tira a foto boa."
+    },
+    {
+      "key": "f3",
+      "title": "54% gay",
+      "description": "Passou da metade!!! E sem fazer campanha.\n\nVocê chega avisando que vai embora cedo. Vinte minutos depois tá na fila do banheiro com uma menina chamada Kelly, que você nunca viu na vida, dando conselho sobre o ex dela. Vai embora às quatro com o telefone da Kelly, que já te chamou pro aniversário, e o pior é que você vai.\n\nA vantagem é que com 54% você funciona em qualquer mesa de casamento. Discute escalação com o pai da noiva, arruma o delineado da madrinha e ainda volta sabendo quem tá brigado com quem na família da outra noiva."
+    },
+    {
+      "key": "f4",
+      "title": "83% gay",
+      "description": "Na apresentação da escola era pra fazer uma coisinha simples e você fez um SHOW. Teve figurino. Teve bis. Ninguém tinha pedido bis.\n\nCom 83% já dá direito a carteirinha. Você tem opinião sobre a ordem das músicas do álbum, sobre a cortina da casa dos outros, sobre o ponto da carne, sobre o cabelo da moça do jornal, e o pior de tudo é que da cortina você tinha razão.\n\nOs 17% que faltam a gente não sabe direito o que é. Deve ser aquela camiseta de corrida de rua que você usa pra dormir, ou você chamando motorista de patrão. Nada que não se resolva até o carnaval."
+    },
+    {
+      "key": "f5",
+      "title": "112% gay",
+      "description": "A gente refez a conta três vezes e dá 112 mesmo. Os doze por cento a mais são juros.\n\nCerteza que você leu as perguntas em voz alta pra alguém e comentou todas. É você que o povo procura pra saber se a franja ficou boa (não ficou), se aquela mensagem tinha segunda intenção (tinha) e que música colocar agora, sendo que você já colocou.\n\nSe você é hétero e tirou 112%, parabéns, alguém te ensinou a se divertir direito. Se não é, parabéns em dobro, e pode cobrar os juros. Tira print e manda pro grupo pra ver quem chega perto."
+    }
+  ],
+  "cover": "cover-05b04349553215ed.webp"
+}

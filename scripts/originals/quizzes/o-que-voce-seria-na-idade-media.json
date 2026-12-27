@@ -1,0 +1,517 @@
+{
+  "slug": "o-que-voce-seria-na-idade-media",
+  "type": "PERSONALITY",
+  "title": "O que você seria na Idade Média? (rei não vale)",
+  "description": "Todo mundo acha que ia ser rei ou rainha. Aqui só tem ocupação que existiu mesmo, de copista de mosteiro até limpador de fossa.",
+  "tags": [
+    "História",
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Engraçado que em todo teste de Idade Média dá cavaleiro, princesa, feiticeiro. Naquela época quase todo mundo vivia da roça e pronto. Esse aqui é mais honesto: são sete ocupações que existiram de verdade, algumas bem piores do que você tá imaginando.",
+    "what_youll_learn": "Dá pra sair daqui na roça, copiando livro em mosteiro, fazendo cerveja, arrancando dente na barbearia, estudando sem rumo, vendendo relíquia falsa ou limpando fossa. Todos os resultados contam o que essa gente fazia no dia a dia, e tem uma morte bem besta em um deles.",
+    "how_scoring_works": "São 10 perguntas sobre a sua vida de hoje, nada de dragão. Cada resposta soma pontos pra uma ou duas ocupações. As informações históricas a gente foi atrás e conferiu, os exageros sobre a sua personalidade não."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O grupo tá combinando uma viagem. Qual é a sua parte?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Levo o isopor, a extensão e o papel higiênico",
+          "outcomeWeights": {
+            "campones": 2,
+            "fossa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Refaço a planilha que alguém fez errado",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Minha casa é o ponto de encontro, sempre",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Só preciso saber a hora. E de uma carona",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Convenço todo mundo a ir pra onde eu quero",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Quebrou a descarga do banheiro no meio da festa",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Arregaço a manga, alguém tem que ir",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Vi um vídeo disso uma vez, deixa comigo",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "fossa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Falo que já tava assim quando eu cheguei",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Passo de mesa em mesa avisando todo mundo",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "barbeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Escrevo um aviso caprichado e colo na porta",
+          "outcomeWeights": {
+            "copista": 2,
+            "cervejeira": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Qual reclamação é mais a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Do tempo. Ou tá seco demais ou tá chovendo demais",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Da minha coluna",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que o povo aparece sem avisar (e eu adoro)",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Que ninguém faz nada se eu não fizer",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Do preço das coisas",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Acabou o dinheiro e ainda é dia 20",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Eu já tinha guardado um pouco",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Faço brigadeiro pra vender",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "reliquias": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Vendo alguma coisa minha contando uma história boa",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "barbeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Hoje eu janto na casa de um amigo. Amanhã na de outro",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "cervejeira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Pego um bico que ninguém quer, paga melhor",
+          "outcomeWeights": {
+            "fossa": 2,
+            "barbeiro": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Alguém acabou de te contar um segredo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Morre comigo. E com a Paula",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "reliquias": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Anoto a data, nunca se sabe",
+          "outcomeWeights": {
+            "copista": 2,
+            "fossa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já ouvi pior, pode falar",
+          "outcomeWeights": {
+            "fossa": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Já vou dando três soluções",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "cervejeira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Escuto sem falar nada e ofereço um bolo",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Dor de dente no domingo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Já tô no espelho com a lanterna do celular",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Chá de cravo, receita da minha vó",
+          "outcomeWeights": {
+            "campones": 2,
+            "cervejeira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Aguento até segunda em silêncio (mentira, todo mundo já sabe)",
+          "outcomeWeights": {
+            "copista": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Faço tanto drama que alguém me leva",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Durmo pra ver se passa",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "fossa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Como você é (ou era) na escola?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Caderno lindo, com título colorido",
+          "outcomeWeights": {
+            "copista": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Passei, não me pergunte como",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "fossa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Convencia a professora a adiar a prova",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Aprendi mais consertando o ventilador da sala",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Eu que limpava a lousa e ainda gostava",
+          "outcomeWeights": {
+            "fossa": 2,
+            "campones": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que falam de você no trabalho (ou na escola)?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Chama que resolve, mas não pergunta como”",
+          "outcomeWeights": {
+            "fossa": 1,
+            "barbeiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Sabe de tudo antes de todo mundo”",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Manda pra revisar que acha erro”",
+          "outcomeWeights": {
+            "copista": 2,
+            "barbeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Vendeu o projeto antes de existir”",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Se faltar um dia isso aqui para”",
+          "outcomeWeights": {
+            "campones": 2,
+            "fossa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Feriado perfeito:",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Mexer com planta e almoçar tarde",
+          "outcomeWeights": {
+            "campones": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Casa cheia e comida pra um batalhão",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Qualquer lugar que eu não conheça, com pouca mala",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "reliquias": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Eu, um livro e ninguém falando comigo",
+          "outcomeWeights": {
+            "copista": 2,
+            "fossa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "Finalmente desmontar aquele ventilador",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "fossa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Qual dessas mentiras você já contou?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“É original, pode confiar”",
+          "outcomeWeights": {
+            "reliquias": 2,
+            "cervejeira": 1
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“Já tô terminando o curso”",
+          "outcomeWeights": {
+            "goliardo": 2,
+            "copista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“Sei sim, já fiz isso várias vezes”",
+          "outcomeWeights": {
+            "barbeiro": 2,
+            "reliquias": 1
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Não tem cheiro nenhum”",
+          "outcomeWeights": {
+            "fossa": 2,
+            "goliardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "label": "“Imagina, não deu trabalho nenhum”",
+          "outcomeWeights": {
+            "cervejeira": 2,
+            "campones": 1
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "campones",
+      "title": "Gente da roça, como quase todo mundo",
+      "description": "É, não foi dessa vez. A enorme maioria das pessoas na Idade Média trabalhava na terra, e pelas suas respostas você ia estar lá junto, reclamando do tempo.\n\nO dia começava com o sol e acabava com o sol. A comida era pão escuro e um ensopado com o que tivesse na horta, e uma parte do que você colhia ia pro senhor das terras. Em compensação tinha um monte de dia santo, tinha festa na aldeia e todo mundo sabia da vida de todo mundo, coisa que, convenhamos, você ia adorar.\n\nE é você que segura as pontas em qualquer lugar. Sem camponês não tinha rei, não tinha cavaleiro, não tinha nem catedral. Se hoje é você que lembra de comprar papel higiênico, é mais ou menos a mesma função."
+    },
+    {
+      "key": "copista",
+      "title": "Copista de mosteiro",
+      "description": "Você ia passar o dia copiando livro à mão, letra por letra, no frio. E ia reclamar. A gente sabe porque eles reclamavam: tem manuscrito medieval com bilhetinho do copista no canto da página, coisa do tipo “graças a Deus, já vai escurecer”. É o avô do “sextou”.\n\nCombina com você porque você faz a coisa direito e sofre o tempo todo enquanto faz. Percebe o erro na linha 3 que ninguém viu, refaz tudo, e depois manda áudio contando que teve que refazer.\n\nO lado bom é que valeu a pena. Um monte de livro da Antiguidade só chegou até hoje porque alguém ficou com dor nas costas copiando. Alonga um pouco, vai."
+    },
+    {
+      "key": "cervejeira",
+      "title": "Quem fazia a cerveja da aldeia",
+      "description": "Na Inglaterra medieval quem fazia a cerveja geralmente era mulher, e fazia em casa mesmo. Quando ficava pronta ela pendurava um ramo num pau na frente da porta e pronto, virava bar. O povo vinha, bebia, contava as novidades e ela sabia de tudo.\n\nOlha a sua casa hoje e fala se não é isso. Seus amigos aparecem sem avisar, você reclama e já tá colocando água pra ferver. Sabe quem terminou, quem voltou, quem tá devendo. E ainda tira um dinheirinho por fora com alguma coisa que começou como hobby.\n\nCuidado só com o prejuízo, porque metade da aldeia ia pedir pra anotar."
+    },
+    {
+      "key": "barbeiro",
+      "title": "Quem corta cabelo e arranca dente",
+      "description": "Nessa época o barbeiro cortava cabelo, fazia barba, arrancava dente e ainda fazia sangria, tudo no mesmo lugar. Médico formado era caro e raro, então o povo ia em quem tinha navalha. Dizem que o poste listrado de vermelho e branco das barbearias vem daí, do sangue e dos panos.\n\nÉ a sua cara. Você não sabe tudo, mas resolve. Assiste um vídeo de 4 minutos e já tá abrindo a máquina de lavar. As pessoas te ligam com problema de encanamento, de relacionamento e de Excel, e você atende os três com a mesma confiança, que é muita.\n\nA gente só pede pra você reconhecer a hora de falar “isso aí é melhor chamar alguém”."
+    },
+    {
+      "key": "goliardo",
+      "title": "Estudante sem rumo",
+      "description": "Eles existiam e tinham até nome: goliardos. Era um pessoal que estudava (ou dizia que estudava), andava de cidade em cidade e escrevia música em latim sobre bebida, azar no jogo e a hipocrisia dos outros. Um monte dessas letras foi parar num manuscrito chamado Carmina Burana, e foi de lá que saiu a letra daquela música de trailer épico que todo mundo conhece e ninguém sabe o nome.\n\nVocê tem três cursos começados e um terminado. Sabe muito de coisas que não caem em prova nenhuma. Chega num lugar sem conhecer ninguém e no dia seguinte tem onde dormir, onde comer e um apelido.\n\nSó que essa vida dependia de ter amigo com casa. Cuida bem dos seus."
+    },
+    {
+      "key": "reliquias",
+      "title": "Quem vendia relíquia falsa",
+      "description": "Olha, é crime, mas você ia ser muito bom nisso.\n\nNa Idade Média tinha gente que viajava longe pra ver relíquia de santo, e onde tem fila tem golpe. Nos Contos da Cantuária, do Chaucer, lá do século 14, tem um personagem que anda com um vidro cheio de osso de porco falando que é de santo e com uma fronha velha que ele jura que é o véu de Nossa Senhora.\n\nVocê nunca fez nada nesse nível (esperamos), mas já convenceu a sala inteira de uma coisa que inventou na hora. Quando você conta uma história ela fica melhor do que foi, e quem tava lá até prefere a sua versão.\n\nUsa esse dom pro bem: pede desconto pros amigos que têm vergonha."
+    },
+    {
+      "key": "fossa",
+      "title": "Quem limpava a fossa",
+      "description": "Calma, lê até o fim.\n\nNa Inglaterra tinha gente contratada só pra esvaziar as fossas, e eles trabalhavam de noite por causa do cheiro. Era um nojo. Mas pagava BEM.\n\nÉ trabalho pra quem tem estômago e você tem. Quando o ralo entope, quando alguém passa mal no carro, quando precisa dar a notícia que ninguém quer dar, sobra pra você, e você vai lá e resolve enquanto os outros ficam falando que horror.\n\nUma história real pra você contar no almoço: em 1326 um londrino conhecido como Richard the Raker, que trabalhava com limpeza de rua, morreu porque a madeira da latrina dele tava podre e ele caiu dentro. Confere a madeira."
+    }
+  ],
+  "cover": "cover-e8ef3fd6815a8559.webp"
+}

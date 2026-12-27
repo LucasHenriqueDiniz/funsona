@@ -21,6 +21,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { hueOf } from "./hue.mjs";
 
 const run = promisify(execFile);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -55,29 +56,6 @@ async function inParallel(items, workers, work) {
   }));
 }
 
-/** The cover's strongest colour, as an OKLCH hue. The page picks lightness and chroma, so text on it stays legible. */
-async function hueOf(file) {
-  const { stdout } = await run("magick", [file, "-resize", "64x64!", "-depth", "8", "rgb:-"], { encoding: "buffer", maxBuffer: 1e6 });
-  let x = 0;
-  let y = 0;
-  for (let i = 0; i < stdout.length; i += 3) {
-    const [r, g, b] = [0, 1, 2].map((k) => {
-      const v = stdout[i + k] / 255;
-      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    });
-    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-    const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-    const chroma = Math.hypot(A, B);
-    // Squared again, so a small vivid area outweighs a large dull one.
-    x += A * chroma * chroma;
-    y += B * chroma * chroma;
-  }
-  return Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
-}
-
 const pictures = new Map();
 const quizzes = await catalogue();
 for (const quiz of quizzes) {
@@ -110,10 +88,10 @@ await inParallel(pictures.values(), 3, async ({ url, kind, key }) => {
   if (kind === "cover") hues[key.split("/").at(-1).replace(/^cover-|\.\w+$/g, "")] = await hueOf(original);
 });
 
-await writeFile(
-  join(root, "apps/web/src/lib/cover-hues.json"),
-  `${JSON.stringify(Object.fromEntries(Object.entries(hues).sort()), null, 2)}\n`,
-);
+// The ones already there stay: a quiz that is not in the listing has a cover too (scripts/originals).
+const hueFile = join(root, "apps/web/src/lib/cover-hues.json");
+const known = JSON.parse(await readFile(hueFile, "utf8"));
+await writeFile(hueFile, `${JSON.stringify(Object.fromEntries(Object.entries({ ...known, ...hues }).sort()), null, 2)}\n`);
 console.log(`${quizzes.length} quizzes, ${pictures.size} pictures, ${made.length} copies in ${folder}`);
 
 if (upload) {

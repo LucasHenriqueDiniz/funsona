@@ -1,0 +1,384 @@
+{
+  "slug": "quatro-cavaleiros-do-apocalipse-do-role",
+  "type": "PERSONALITY",
+  "title": "Os quatro cavaleiros do apocalipse do rolê: qual é você?",
+  "description": "Atraso, Furo, Fome e Mão de Vaca. Todo grupo de amigos tem os quatro. Descobre qual é o seu e manda pros outros três.",
+  "tags": [
+    "Amigos",
+    "Humor",
+    "Personalidade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Na Bíblia são quatro cavaleiros, no capítulo 6 do Apocalipse: um no cavalo branco, um no vermelho, um no preto e um no amarelo, que é o único que tem nome, Morte. No seu grupo de amigos também são quatro, e eles aparecem toda sexta-feira.",
+    "what_youll_learn": "Você descobre qual dos quatro destruidores de rolê é você: quem atrasa, quem fura, quem só pensa em comida ou quem quer dividir a conta no centavo. O ideal é os quatro fazerem e depois se acusarem no grupo.",
+    "how_scoring_works": "10 perguntas sobre o último rolê, da hora de combinar até a hora de pagar. Cada resposta aponta pra um cavaleiro, às vezes dois. Se você jurar que não é nenhum deles, pergunta pros seus amigos, eles sabem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Marcaram 20h. São 20h. Onde você tá?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“Saindo de casa” (no banho)",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Pensando se eu vou mesmo",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Já no lugar, pedi uma porção",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Na porta, cobrando quem me deve da semana passada",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Sua mensagem mais famosa no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "“5 minutinhos”",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "“gente acho que não vou”",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "“lá tem comida?”",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“quanto é pra entrar?”",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Quem escolhe o lugar é você. Vai ser...",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "O que tiver a maior porção",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "O que não cobra couvert",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Qualquer um! (não vou)",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Um bem perto da minha casa",
+          "outcomeWeights": {
+            "atraso": 2,
+            "furo": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Chegou a conta",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Abro a calculadora",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Posso pedir uma sobremesa antes?",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Que conta? Eu acabei de chegar",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Tava boa a noite? Me contem amanhã",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Começou a chover uma hora antes",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Que pena, né gente (já de pijama)",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Agora que eu vou demorar mesmo",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Chuva pede pastel",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Alugo guarda-chuva, dois reais a hora",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Aniversário de um amigo no restaurante",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Comprei o presente e já mandei o rateio, com centavos",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Tô me preparando faz três dias",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Cheguei no parabéns",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Mandei um áudio lindo",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Viagem em grupo. O que você esqueceu?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "A hora do ônibus",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "De avisar que não ia",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Nada, minha mochila é só lanche",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Nada, tá tudo anotado, com valor",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "O que mais te irrita nos outros?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Gente que chega cedo",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Marcar coisa com três semanas de antecedência",
+          "outcomeWeights": {
+            "furo": 2,
+            "atraso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Pegar da minha batata",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "“Depois a gente acerta”",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "Qual foi a sua última desculpa?",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Trânsito",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dor de cabeça",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Minha pressão caiu, preciso comer",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Esqueci a carteira",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Fim da noite",
+      "answers": [
+        {
+          "id": "a1",
+          "label": "Eu fecho o lugar, cheguei agora",
+          "outcomeWeights": {
+            "atraso": 3
+          }
+        },
+        {
+          "id": "a2",
+          "label": "Dormi nove e meia",
+          "outcomeWeights": {
+            "furo": 3
+          }
+        },
+        {
+          "id": "a3",
+          "label": "Cachorro-quente na saída",
+          "outcomeWeights": {
+            "fome": 3
+          }
+        },
+        {
+          "id": "a4",
+          "label": "Racho o carro em quatro, até o centavo",
+          "outcomeWeights": {
+            "maodevaca": 3
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "atraso",
+      "title": "Atraso",
+      "description": "“Tô saindo de casa” é a frase que você mais fala na vida, e nunca foi verdade. Nem uma vez. Você fala isso de toalha.\n\nO cavaleiro do Atraso não faz por mal, ele acredita DE VERDADE que dá pra tomar banho, escolher roupa, achar a chave e atravessar a cidade em 20 minutos. Nunca deu. Todo mundo já marca com você meia hora antes do horário real e você não sabia disso até agora, desculpa.\n\nO seu cavalo é aquele carrinho do aplicativo que no mapa fica rodando em volta do quarteirão.\n\nPra salvar o grupo: avisa a hora que você entrou no BANHO, não a hora que você “tá saindo”. Com o banho a gente consegue fazer a conta."
+    },
+    {
+      "key": "furo",
+      "title": "Furo",
+      "description": "Na quarta você era a pessoa mais animada do grupo. Quem sugeriu o lugar? Você. Quem criou a enquete? Você. Sexta, 19h12: “gente, acho que não vou conseguir”.\n\nE olha que a lista de motivos é boa. Já foi dor de cabeça, já foi chuva, já foi um jantar de família que ninguém da sua família ficou sabendo. Na real o sofá te fez uma proposta melhor e você aceitou na hora.\n\nO seu cavalo tá em casa, de cobertinha, vendo série.\n\nPra salvar o grupo: ninguém liga se você não quiser ir, sério. Só fala na quinta. Quem fura na quinta é gente como a gente, quem fura sexta às 19h12 é cavaleiro do apocalipse."
+    },
+    {
+      "key": "fome",
+      "title": "Fome",
+      "description": "Você não foi ver o filme, foi pela pipoca. Aniversário você foi pelo bolo, e no casamento já perguntou pro garçom por onde ele costuma sair com a bandeja.\n\nO grupo tá tirando foto, contando novidade, alguém tá até chorando, e você no celular vendo se a cozinha fecha às onze. Quando chega a batata pra dividir, misteriosamente ela acaba, e você faz cara de quem também queria mais.\n\nCom fome você fica um perigo: responde atravessado, quer ir embora, briga com quem não tem culpa nenhuma. Dez minutos depois de comer volta a ser um anjo e não lembra de nada.\n\nO seu cavalo parou na barraca de milho e você foi junto.\n\nPra salvar o grupo: come uma banana antes de sair. É só isso. Uma banana e ninguém precisa brigar."
+    },
+    {
+      "key": "maodevaca",
+      "title": "Mão de Vaca",
+      "description": "“Eu não comi a batata.” Pronto, acabou a festa.\n\nVocê sabe de cabeça quanto cada um deve desde o réveillon. Faz a conta no guardanapo, tira o couvert, descobre que a Bia pediu uma água a mais e cobra a água da Bia. Pix de R$ 3,75 você cobra com lembrete e tudo.\n\nAgora, tem que admitir uma coisa: por sua causa o grupo nunca pagou conta errada. Já acharam porção fantasma, já acharam taxa que não existia, e quem achou foi sempre a mesma pessoa.\n\nO seu cavalo é alugado e você pediu desconto. Agora, se a grana tá curta de verdade, isso aqui não é sobre você: fala no grupo, que amigo bom troca o bar pela praça.\n\nPra salvar o grupo: escolhe um dia no ano e fala “hoje é por minha conta”. Pode ser num dia que só vão dois."
+    }
+  ],
+  "cover": "cover-663dadb980008284.webp"
+}
