@@ -131,6 +131,7 @@ name them:
 | 2026-12-23 | the Google Fonts stylesheet comes from a link in the head instead of an `@import` in the CSS (#87). Loads sooner; same fonts, no text or layout change |
 | 2026-12-24 | the whole visual of the site (#91): layout, colours, type, header and footer of every page. Title, description, headings, JSON-LD and quiz text are the same on the 66. The header gains a link to `/leaderboard`, which stays `noindex`, and the interface gains a few words (like, report, the comment box) |
 | 2026-12-27 | ten more quizzes in the lists and in the related quizzes, in both groups (below). The page's own head and text are the same |
+| 2026-12-27 | a `Permissions-Policy` response header turns off camera, microphone and location (#47). Nothing in the HTML changes |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.

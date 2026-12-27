@@ -78,6 +78,9 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-XSS-Protection": "1; mode=block",
   "Referrer-Policy": "no-referrer-when-downgrade",
+  // Off for the page and for every frame in it, ads included: nothing here uses them, and choosing a picture is an
+  // <input type="file">. What ads and Clerk ask for (browsing-topics, publickey-credentials-*) keeps its default.
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 // Protected routes are gated by Clerk directly. They used to be gated by
