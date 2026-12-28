@@ -265,6 +265,13 @@ text of October nor the one of 2026-12-12. What it does to the read, and to the 
 - An agent looked up 387 statements of the texts on the web, from what each god does to the season of the cruises. Nine were wrong and
   twelve doubtful, and all 21 were written again before the write.
 
+The write was on 2026-12-28 at 19:21 UTC, after the deploy of #146, with `publish.mjs update`. The counts stay 698 / 14 / 227, as in the dry
+run, and `others_work` goes from 32 empty / 88 no / 107 yes to 0 / 120 / 107, so the 32 say "Oficial" too. After it the 32 rows equal their
+files and no other row changed, the 32 pages answer 200 with the new title, description and results and no broken picture, the five about a
+relationship have no ads script and the other 27 have it, and the sitemap has the same 263 addresses, with a new date on the 32. To undo it, write the
+rows back from the export, `2026-12-28-before-32-core-quizzes.sql` on the owner's machine. Its 28 tables had the same number of rows as
+production right before the write. The bookmark is `0000c778-00000000-0000514f-840a3380afa58d7ae47aab4edf6806d4`.
+
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
 
