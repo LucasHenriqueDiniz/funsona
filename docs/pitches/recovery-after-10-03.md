@@ -140,6 +140,7 @@ name them:
 | 2026-12-27 | 34 of the 66 are other quizzes at the same address (below, D10). On a computer, a long title on a drawn cover is smaller: Play was under the first screen of a 1366 x 768 laptop on 40 of 54 pages about brands, and now on none of 106. The other 32 pages do not change |
 | 2026-12-27 | the site in English, under `/en`, with 89 quizzes of its own (below). The pages in Portuguese gain a link to the other language in the header and in the menu, and `hreflang` when the page exists in both. In a few places a space that the compiler dropped between two words is back. Title, description and text of the 32 other pages do not change |
 | 2026-12-28 | the other 32 of the 66 are other quizzes at the same address too (below, D12), so no page of either group has a text of the experiment any more. The template does not change: in the site only the list with the colours of the covers does |
+| 2026-12-28 | the 32 of the line above have a version in English (below, D13), so each of the 32 pages gains the link to it and `hreflang`. In `qual-e-o-meu-nome-de-super-heroi` three sentences change: the Brazilian hero in it was never electric, and the page no longer says that nobody else has those eight names. In `devo-terminar-com-meu-namorado-teste-para-ajudar-na-decisao` one emoji changes. Nothing else in the 32 does |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -234,6 +235,14 @@ addresses of the site in English answer 200 with no Portuguese in them but what 
 in Portuguese has an English quiz. Six agents wrote them. The titles and covers of all 89 were read again after
 them, every right answer of the six trivia quizzes, and the whole text of six others. The risk: Google may take 89 pages written in one day for bulk content, and in English there is much more
 competition. To close it: `UPDATE quizzes SET ads_eligible = 0 WHERE language = 'en'`. The sitemap drops `/en` by itself.
+
+**32 more in English on 2026-12-28.** The 32 quizzes of D12 have a version too, so 121 of the 138 open in Portuguese have one, all but the 17 that only
+make sense in Brazil. The pictures, the points and the emoji are the ones of the Portuguese quiz. The words are written for the United
+States: the Texas heat, Black Friday, a sushi bar in Little Tokyo. The five about a relationship keep no result and have no ads there
+either, and say where to call in the United States: 911, the National Domestic Violence Hotline, love is respect for teens, and 988.
+One agent wrote all of them. Four others read them as American readers would, every line twice, and about 170 lines that sounded
+translated were written again. A fifth looked up 30 statements, most of them not in the Portuguese texts: 24 were right, and the other
+six were corrected. The risk is the one of the 89 of the day before: many pages in two days.
 
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
 a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
@@ -425,6 +434,7 @@ own.
 | D10 | Redo now the quizzes of the 66 that are about brands, with the brands' own pictures, and lose Q2? | **Yes, 2026-12-27**, after hearing that they were frozen for the read. 34 quizzes, both groups (above) |
 | D11 | One language to a quiz, and the site in English with quizzes of its own, instead of a translation of each quiz? | **Yes, 2026-12-27**, his own idea: "acho que isso seria bom para aumentar o tráfego". Out the same day (above) |
 | D12 | Redo the other 32 of the 66 too, the ones about no brand, in the look of the new covers? | **Yes, 2026-12-28.** 32 quizzes, both groups (above). Q2 was already over, and Q1 reads the site and not a text |
+| D13 | A version in English of those 32 too? | **Yes, 2026-12-28.** 32 quizzes with addresses of their own (above) |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** nothing until the read. Optional: 2 minutes of

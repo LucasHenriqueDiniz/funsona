@@ -1,0 +1,689 @@
+{
+  "slug": "what-rpg-class-are-you",
+  "language": "en",
+  "version_of": "qual-classe-de-rpg-combina-melhor-com-voce-descubra-sua-classe-ideal",
+  "type": "PERSONALITY",
+  "title": "What RPG class are you? Your D&D party already knew",
+  "description": "Fighter, wizard, cleric, rogue, druid, bard, paladin or ranger? The game master narrates ten scenes, you answer, and your sheet fills itself in.",
+  "tags": [
+    "Games",
+    "Personality",
+    "Fantasy"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "“You come to a bridge,” says the game master. And there it is: one person has already crossed, one wants to know what kind of wood the bridge is made of and another is asking if everybody can swim. You can figure out everyone's class in forty seconds.\n\nThese are ten scenes from one game night, from the suspicious chest to the final battle. You don't have to have played an RPG to answer. If you never have, you might leave here looking for a group.",
+    "what_youll_learn": "Which of the eight classic classes works the way you do, where it came from (three are from 1974, along with the first Dungeons & Dragons) and what the rest of the table thinks of you and never said.",
+    "how_scoring_works": "Each answer gives 2 points to one class and 1 to another that plays like it. No dice needed. If you came out split between two, in RPGs that's called multiclassing, and it's allowed."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "“You come to a bridge,” says the game master",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "I cross it",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪵",
+          "label": "What year is the bridge from? And what kind of wood?",
+          "outcomeWeights": {
+            "mago": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏊",
+          "label": "I ask if everybody can swim",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I look under it. There's always something under it",
+          "outcomeWeights": {
+            "ladino": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "I talk to the tree next to it. It saw who went by",
+          "outcomeWeights": {
+            "druida": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👣",
+          "label": "I look for tracks before I step on it",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "ladino": 1
+          }
+        }
+      ],
+      "image": "question-172e64a847e6fbd8.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Three goblins jump out in front of the party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😁",
+          "label": "Only three?",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "I get behind someone big and start reading out loud",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕊️",
+          "label": "I give them one chance to walk away",
+          "outcomeWeights": {
+            "paladino": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "In five minutes we're childhood friends",
+          "outcomeWeights": {
+            "bardo": 2,
+            "ladino": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌑",
+          "label": "They haven't noticed I'm already behind them",
+          "outcomeWeights": {
+            "ladino": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐻",
+          "label": "My bear doesn't like them. I'm the bear",
+          "outcomeWeights": {
+            "druida": 2,
+            "guerreiro": 1
+          }
+        }
+      ],
+      "image": "question-4970ad114c7fdc08.webp"
+    },
+    {
+      "id": "q3",
+      "title": "There's a chest in the corner of the room",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪓",
+          "label": "Axe",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Already opened it. It was empty. Don't look at my pocket",
+          "outcomeWeights": {
+            "ladino": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔮",
+          "label": "I detect magic first. ALWAYS first",
+          "outcomeWeights": {
+            "mago": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "That belongs to someone. Let's find who lost it",
+          "outcomeWeights": {
+            "paladino": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎭",
+          "label": "I tell the legend of this chest. I just made it up",
+          "outcomeWeights": {
+            "bardo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪤",
+          "label": "Chests don't grow in caves. It's a trap",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "druida": 1
+          }
+        }
+      ],
+      "image": "question-4a7eda5b3609e0b8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You rolled a 1",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "My sword's in the ceiling. I've still got fists",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📐",
+          "label": "I have a theory about this die",
+          "outcomeWeights": {
+            "mago": 2,
+            "ladino": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "I apologize to whoever I hit",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💃",
+          "label": "I fell, but I fell in a pose",
+          "outcomeWeights": {
+            "bardo": 2,
+            "guerreiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥤",
+          "label": "“Doesn't count, it hit the cup”",
+          "outcomeWeights": {
+            "ladino": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫡",
+          "label": "I accept it. Failing is part of the oath",
+          "outcomeWeights": {
+            "paladino": 2,
+            "clerigo": 1
+          }
+        }
+      ],
+      "image": "question-9619778e9e6993a5.webp"
+    },
+    {
+      "id": "q5",
+      "title": "A night at the tavern",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "Arm wrestling the blacksmith",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "On top of the table, third verse",
+          "outcomeWeights": {
+            "bardo": 2,
+            "guerreiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🃏",
+          "label": "I won at cards. Let's go. NOW",
+          "outcomeWeights": {
+            "ladino": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧵",
+          "label": "Stitching up the arm of someone I've never met",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐴",
+          "label": "Sleeping outside, with the horses",
+          "outcomeWeights": {
+            "druida": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥷",
+          "label": "At the corner table, hood up, hearing everything",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-06ca42095b3ff0f3.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do you bring to game night?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😋",
+          "label": "My appetite",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📑",
+          "label": "The printed rules, with colored tabs",
+          "outcomeWeights": {
+            "mago": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍰",
+          "label": "Cake, napkins and something for headaches",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "A song for each character",
+          "outcomeWeights": {
+            "bardo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍎",
+          "label": "Fruit. I picked it today",
+          "outcomeWeights": {
+            "druida": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗺️",
+          "label": "A map I drew during the week",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-205a1a158ae2a59a.webp"
+    },
+    {
+      "id": "q7",
+      "title": "The villain surrendered",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📜",
+          "label": "He gets a trial. I promised",
+          "outcomeWeights": {
+            "paladino": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤥",
+          "label": "It's a lie. I'd do exactly the same",
+          "outcomeWeights": {
+            "ladino": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "I treat his wounds too",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📕",
+          "label": "I want his book. Just the book",
+          "outcomeWeights": {
+            "mago": 2,
+            "ladino": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪢",
+          "label": "I tie him up properly. I know my knots",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "guerreiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😒",
+          "label": "Already? I'm not even tired",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "paladino": 1
+          }
+        }
+      ],
+      "image": "question-728bb5eb167fad92.webp"
+    },
+    {
+      "id": "q8",
+      "title": "The party's lost in the forest",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏞️",
+          "label": "Nobody's lost. The river's that way",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐿️",
+          "label": "I ask a squirrel",
+          "outcomeWeights": {
+            "druida": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪓",
+          "label": "I clear a path in a straight line",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎵",
+          "label": "I sing really loud to scare off the fear. And the bear",
+          "outcomeWeights": {
+            "bardo": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "I made a magic fire. Now there's a tree on fire. Sorry",
+          "outcomeWeights": {
+            "mago": 2,
+            "druida": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍞",
+          "label": "I split the last loaf six ways",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "paladino": 1
+          }
+        }
+      ],
+      "image": "question-de78dde162a868c1.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You leveled up! What do you pick?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "More strength. I know, I know",
+          "outcomeWeights": {
+            "guerreiro": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌌",
+          "label": "A useless and gorgeous spell",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛡️",
+          "label": "Protecting more people at once",
+          "outcomeWeights": {
+            "paladino": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐾",
+          "label": "Walking without a single sound",
+          "outcomeWeights": {
+            "ladino": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦣",
+          "label": "Turning into a bigger animal",
+          "outcomeWeights": {
+            "druida": 2,
+            "guerreiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕯️",
+          "label": "Bringing back whoever went down",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "druida": 1
+          }
+        }
+      ],
+      "image": "question-b4b35bad9e6f34f2.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Final battle. What's your line?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "“Get behind me”",
+          "outcomeWeights": {
+            "paladino": 2,
+            "guerreiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤓",
+          "label": "“I read about this”",
+          "outcomeWeights": {
+            "mago": 2,
+            "patrulheiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❤️",
+          "label": "“Nobody dies today. I counted the bandages”",
+          "outcomeWeights": {
+            "clerigo": 2,
+            "paladino": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎼",
+          "label": "“If we get out of this, I'm writing the song”",
+          "outcomeWeights": {
+            "bardo": 2,
+            "clerigo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗝️",
+          "label": "“I already have his key”",
+          "outcomeWeights": {
+            "ladino": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏹",
+          "label": "“Left wing. Give me a second”",
+          "outcomeWeights": {
+            "patrulheiro": 2,
+            "ladino": 1
+          }
+        }
+      ],
+      "image": "question-395de9174ac5182c.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "guerreiro",
+      "title": "Fighter, already gone",
+      "description": "When Dungeons & Dragons came out, in 1974, there were only three classes, and one was yours. Fifty years later it's still the one that gets the most done.\n\nThe game master hadn't finished the sentence and you'd already crossed the bridge. It's not that there's no plan: the plan is you. You take the hit, get up, split your snacks and have never let anyone in the party take a beating alone.\n\nA tip from whoever sits next to you: ask “is there a trap?” once a night. Just once. The cleric would weep.",
+      "image": "outcome-22a3990cf77193c4.webp"
+    },
+    {
+      "key": "mago",
+      "title": "Wizard, with the book open",
+      "description": "Another of the three classes from 1974, which back then went by the very plain name of magic-user. Many pages of spells and almost no hit points.\n\nThat's you. You know the rule, the exception and the page number. You spend fifteen minutes on your turn and then settle the whole battle with one fireball. Almost always away from your friends.\n\nWhen it gets rough, remember there are people in front of you for that, and ask for cover without shame. Nobody becomes a wizard for the cardio.",
+      "image": "outcome-ee3370b9d9d08de8.webp"
+    },
+    {
+      "key": "clerigo",
+      "title": "Cleric, with the full kit",
+      "description": "The third original class, and the one every party only appreciates when it's missing.\n\nYou count the bandages, split the bread and ask “are you okay?” already knowing the answer is no. If the group made it to the end of the adventure in one piece, it's because someone remembered the food, the rope and the time. That was you. And there's nothing soft about it: clerics wear armor too, and they hit hard.\n\nThere's one spell you never use on yourself. Use it. The long rest was invented for that.",
+      "image": "outcome-5df1aad33457860a.webp"
+    },
+    {
+      "key": "ladino",
+      "title": "Rogue, with a key in every pocket",
+      "description": "In the early days the name was more direct: thief. Later they changed it, and now it even sounds elegant.\n\nYou find the shortcut, the discount, the empty chair and the only outlet in the airport. You've figured people out before they sit down. The party complains about your methods until the door won't open, and then everyone looks at you at the same time.\n\nWhen you find gold, say so. They always find out, and then it hurts more.",
+      "image": "outcome-5e7de0e34a4f3cde.webp"
+    },
+    {
+      "key": "druida",
+      "title": "Druid, sometimes in bear form",
+      "description": "Druids really existed: they were priests and teachers among the Celtic peoples, and very little is known about them. In RPGs they became the class that talks to the forest and turns into animals.\n\nYou talk to plants, to stray dogs and to the computer when it freezes. You do better in the woods than at the mall, have a calm that's contagious and a limit that's very well hidden. Cross it, and here comes the bear.\n\nThe party likes you in human form too. Say something before you vanish into the forest, and come back for dinner.",
+      "image": "outcome-d03d688d10857408.webp"
+    },
+    {
+      "key": "bardo",
+      "title": "Bard, with or without an audience",
+      "description": "Real bards sang to praise their chiefs and to ruin a rival's reputation. The class joined RPGs in 1976, and the idea is still the same.\n\nYou rolled a 1 and the table applauded. That's it, that's the class. You know the whole village, talk your way through what they were about to settle with an axe and make the adventure sound better than it was. Without you it'd be a list of fights.\n\nLet a scene go by without a joke sometimes. The game master spent all week writing that.",
+      "image": "outcome-0489f71a1fe92d91.webp"
+    },
+    {
+      "key": "paladino",
+      "title": "Paladin, oath and all",
+      "description": "It comes from Charlemagne's knights, the ones in the old songs, and joined the game in 1975. Ever since, it's been the person who says “we promised” when the rest are already on their way out.\n\nYou give back the extra change, defend people you don't even know and are on time in a way that's honestly annoying. And when it gets really ugly, you're who the party wants to stand behind.\n\nJust remember nobody else took the oath. Forgive whoever ate the last cookie. And if it was you, forgive yourself too.",
+      "image": "outcome-734689460b012296.webp"
+    },
+    {
+      "key": "patrulheiro",
+      "title": "Ranger, who already knew the way",
+      "description": "If you thought of Aragorn, you thought right: he's who everyone pictures when this class comes up, and it's been around since 1975.\n\nYou don't get lost. You know where the river is, the exit, the mall bathroom and that friend who disappeared ten minutes ago. You watch, walk ahead and speak when it's needed. Half the party is only alive because of you, and they have no idea.\n\nYou don't have to spend the whole night at the corner table. There's a chair saved by the fire, and it's yours.",
+      "image": "outcome-2643ee0ea4361004.webp"
+    }
+  ],
+  "credits": {
+    "notice": "A quiz about tabletop RPGs in general, with no ties to Wizards of the Coast or Dungeons & Dragons.",
+    "works": []
+  },
+  "art": {
+    "cover": "orange tree-frog | WHICH / RPG CLASS / ARE YOU? | 🎲 🧙 ⚔️ | ROLL FOR IT"
+  },
+  "cover": "cover-se6bd64ff2b9b69b4.webp"
+}

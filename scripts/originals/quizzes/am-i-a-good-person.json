@@ -1,0 +1,672 @@
+{
+  "slug": "am-i-a-good-person",
+  "language": "en",
+  "version_of": "quao-boa-pessoa-voce-e-quiz-interativo-de-autoconhecimento",
+  "type": "PERSONALITY",
+  "title": "Am I a good person? There are six kinds, and one nobody ever sees",
+  "description": "Some people fix things, some listen, some give you the container too and some do it in secret. Ten situations to find out which kind of good you are.",
+  "tags": [
+    "Personality",
+    "Friendship"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "We were going to give you a score from zero to a hundred and gave up. Kindness doesn't fit in a score: there are people who've never said a sweet word in their lives but have changed tires for half the street.\n\nSo the quiz changed its question. These are ten ordinary situations, with a storm, a lost dog and somebody's first day, and none of them has a wrong answer. What changes is the style, and yours shows up at the end. Read the others too: somebody from your family is in there.",
+    "what_youll_learn": "Whether your kindness is hands-on, a listening kind, the kind that gives away the container too, the fair kind, the kind that brings people together or the kind done in secret. And what each one should watch out for, because even good things wear out the person doing them.",
+    "how_scoring_works": "Each answer gives 2 points to one style and 1 to a similar one. The biggest one shows up as your result, and the others count too. There's no bad result here, and we're not being nice. There really isn't one."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Big storm, and your neighbor lost power",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔌",
+          "label": "I bring a flashlight and a cord, and look at the breaker",
+          "outcomeWeights": {
+            "pratica": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "I stay and talk until the lights come back",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "“Have dinner at my place”",
+          "outcomeWeights": {
+            "generosa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "I call the power company and write down the ticket number",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "I start a group chat for the street, for next time",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕯️",
+          "label": "I leave a candle at the door and don't ring",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-cb1551f51cc5d4bc.webp"
+    },
+    {
+      "id": "q2",
+      "title": "It's somebody's first day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧭",
+          "label": "I show them where everything is, including the good bathroom",
+          "outcomeWeights": {
+            "pratica": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "I ask where they're from and listen to the whole answer",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥪",
+          "label": "I share my lunch",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛑",
+          "label": "I don't let anyone joke about their accent",
+          "outcomeWeights": {
+            "justa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "I introduce them to everyone and we all go to lunch",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "I leave them the chair by the window and don't mention it",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-d71b0937c796dce9.webp"
+    },
+    {
+      "id": "q3",
+      "title": "There's a lost dog on your street",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💧",
+          "label": "Water, food and a photo of the collar",
+          "outcomeWeights": {
+            "pratica": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧎",
+          "label": "I sit on the ground until the dog trusts me",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "It's already on my couch",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😠",
+          "label": "Who let this dog out? I'd like a word",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "Posters, the neighborhood app and a search party",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩺",
+          "label": "I paid the vet and didn't tell anyone",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-b79a0bb6740322df.webp"
+    },
+    {
+      "id": "q4",
+      "title": "One of your friends really hurt another one",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "I help them fix it. Today",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I listen to both, and don't carry messages",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "I stay by their side, even if I think they were wrong",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "I tell them they were wrong. To their face, with love",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "I get everyone together over pizza to sort it out",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✉️",
+          "label": "I send an “I'm here” and nothing else",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-f32ab5b22e57944e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "There's a lot of food left after the party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥡",
+          "label": "Twenty to-go boxes in fifteen minutes",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "I save a plate for someone who couldn't make it",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "Take it all! Take the container too",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "I split it evenly. Nobody gets two",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏠",
+          "label": "I know a place that takes donations",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "I leave it at the front desk, no note",
+          "outcomeWeights": {
+            "discreta": 2,
+            "comunitaria": 1
+          }
+        }
+      ],
+      "image": "question-b301a06ea1c84531.webp"
+    },
+    {
+      "id": "q6",
+      "title": "People are laughing at someone in front of you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔀",
+          "label": "I change the subject and get them out of there",
+          "outcomeWeights": {
+            "pratica": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Later, I ask them how they're doing",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "I sit next to them for the rest of the day",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✋",
+          "label": "“What's so funny? Explain it to me”",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👭",
+          "label": "I call more people over to be with them",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👁️",
+          "label": "I give them a look that says “I saw that”",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-cb638f998508d5d2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "You got a free hour today",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "I fix that thing at my mom's house",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "I call someone who's been quiet lately",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎂",
+          "label": "I bake a cake for someone who isn't expecting it",
+          "outcomeWeights": {
+            "generosa": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "I report the pothole, with a photo and a case number",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌱",
+          "label": "I look after the community garden",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧤",
+          "label": "I pick up trash at the playground with nobody watching",
+          "outcomeWeights": {
+            "discreta": 2,
+            "comunitaria": 1
+          }
+        }
+      ],
+      "image": "question-bf24afc40355cfa1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What wears you out the most?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📅",
+          "label": "People who say “let's hang out” and never do",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Leaving a conversation carrying the other person's problem",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📤",
+          "label": "Realizing I gave away what I was going to use",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Watching whoever was wrong come out ahead",
+          "outcomeWeights": {
+            "justa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📊",
+          "label": "Meetings to schedule meetings",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👏",
+          "label": "Being praised in public",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-9e6b1030d6fdb9a5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone thanks you for something big",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛠️",
+          "label": "“Need anything else?”",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "“And you, how are you doing now?”",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "“Oh, stop! Here, take this too”",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📏",
+          "label": "“It was the right thing to do”",
+          "outcomeWeights": {
+            "justa": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "“It wasn't me. It was everybody”",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "“I don't know what you're talking about”",
+          "outcomeWeights": {
+            "discreta": 2,
+            "justa": 1
+          }
+        }
+      ],
+      "image": "question-07fc3732177ef98f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What kind of world would you like to live in?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚙️",
+          "label": "One where things work",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "One where people listen to the end before they answer",
+          "outcomeWeights": {
+            "escuta": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "One where nobody has to eat dinner alone",
+          "outcomeWeights": {
+            "generosa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "One with the same rules for everyone",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏘️",
+          "label": "One where the whole street knows each other's names",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍃",
+          "label": "One where nobody needs a sign to be kind",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-a600172427d48c2b.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pratica",
+      "title": "Good person, hands-on edition",
+      "description": "While everyone else was sending emoji to the group, you'd already found the extension cord.\n\nYour way of loving is fixing. You measure, carry, repair, show up with the right tool and leave before the coffee. A lot of people only notice the second time they need something, when yours is the first name that comes to mind.\n\nBut some pain doesn't have a screw. When they cry, leave the screwdriver in your pocket and ask: “do you want help or do you want company?” Both count.",
+      "image": "outcome-304329edbd2fd7d5.webp"
+    },
+    {
+      "key": "escuta",
+      "title": "Good person who listens to the end",
+      "description": "You do something extremely rare: you wait for people to finish their sentence.\n\nAround you, people say what they haven't even told their pillow. You don't rush to give advice, you remember the sister's name and, three weeks later, you ask “hey, how did that turn out?” That changes somebody's month, and you think you did nothing.\n\nThe problem is that the weight stays with you. Pick someone to listen to you too, and this time don't answer “I'm fine.” We know that's your line.",
+      "image": "outcome-f07f8c2b704eab04.webp"
+    },
+    {
+      "key": "generosa",
+      "title": "Good person who gives you the container too",
+      "description": "“Take it. Take this too.” There are containers of yours in eleven kitchens.\n\nYou don't keep count. You share your lunch, your couch, your coat and your weekend, and you're truly happy when it goes well for someone else. People who grow up around someone like that spend their lives trying to copy it.\n\nJust watch out for the ones who take and never look back. Giving is beautiful, and running on empty doesn't help anyone. Set aside your slice of cake before you serve. Before, okay? There's never any left after.",
+      "image": "outcome-198ea8170758b17d.webp"
+    },
+    {
+      "key": "justa",
+      "title": "Good person who says “that's not right”",
+      "description": "“What's so funny? Explain it to me.” Silence at the table.\n\nNot everybody finds you charming, and you prefer it that way. You defend people who aren't even in the room and use the same rule for friends, for enemies and for yourself. When everyone pretends they didn't see, it's good to have someone who did.\n\nSometimes the person got it wrong and already knows. Then justice can take a break and send kindness instead. They live together, and it works.",
+      "image": "outcome-d40e478722b79156.webp"
+    },
+    {
+      "key": "comunitaria",
+      "title": "Good person who calls the whole street",
+      "description": "The power went out? You made a group chat. Lost dog? Search party. New coworker? Already having lunch with eight people.\n\nYou think almost everything gets lighter with more hands on it, and you're right. You know who has a ladder, who has a truck and who makes cake, and you get all three together on the same afternoon. Without you, the street's just a bunch of houses.\n\nAnd you can miss a meeting, okay? The neighborhood will survive. One night with no group, with just one person, does a world of good.",
+      "image": "outcome-1a1eff96f08e69ab.webp"
+    },
+    {
+      "key": "discreta",
+      "title": "Good person nobody saw",
+      "description": "You left the candle at the door and walked away without ringing the bell. To this day the neighbor thinks it was Mrs. Patterson.\n\nYou do it and don't tell. You paid, you cleaned, you left the good chair, and when people thank you, you say you don't know what they're talking about. It's kindness with no audience, the hardest kind to find, precisely because it hides.\n\nBut the people who love you would want to know. Not so they can clap. So they can do the same for you. Let one slip now and then.",
+      "image": "outcome-956ed5e0eea16faf.webp"
+    }
+  ],
+  "art": {
+    "cover": "green elephant | AM I / A GOOD / PERSON? | 💚 🤝 | TAKE THE TEST"
+  },
+  "cover": "cover-sc9640898e800f9d2.webp"
+}

@@ -1,0 +1,592 @@
+{
+  "slug": "who-would-you-be-in-a-fantasy-world",
+  "language": "en",
+  "version_of": "avalie-estas-10-declaracoes-e-nos-revelaremos-quem-voce-seria-em-um-mundo-de-fantasia",
+  "type": "PERSONALITY",
+  "title": "Who would you be in a fantasy world? Rate 10 sayings to find out",
+  "description": "Elf, dwarf, orc, halfling, human or dragon? Rate 10 sayings everybody repeats, from zero to ten, and find out where you live on the map.",
+  "tags": [
+    "Personality",
+    "Fantasy",
+    "Books"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "“A watched pot never boils.” An elf gives it a ten. An orc wants to know why you're boiling it. That's roughly how this quiz works.\n\nThese are ten lines somebody in your family has said. You don't pick a class or a power: you just pick the score each one deserves, honestly. We look at what you praised and what annoyed you and put you in the right spot on the map, in the forest, in the mountain or on top of the gold.",
+    "what_youll_learn": "Whether you'd be an elf, a mountain dwarf, a human, an orc, a halfling or a dragon, and what that has to do with how you handle money, guests, hurry and promises. There's a detail about each one that comes from the books and the games.",
+    "how_scoring_works": "Every score comes with a comment, and the comment is what counts: it gives 2 points to one of the six and 1 to another. The number alone never turned anybody into a dragon. The highest total wins."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "“A penny saved is a penny earned”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐲",
+          "label": "10/10. Saved right here, underneath me",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧮",
+          "label": "9/10. I counted it this morning",
+          "outcomeWeights": {
+            "anao": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧀",
+          "label": "6/10. Does good cheese count as savings?",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "5/10. Money's good when it turns into something",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "3/10. I buy records, books and plants",
+          "outcomeWeights": {
+            "elfo": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💨",
+          "label": "0/10. I had one yesterday",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        }
+      ],
+      "image": "question-10d2986c31bd2fc0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "“A watched pot never boils”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "10/10. I'll check on it in thirty years",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍞",
+          "label": "9/10. So stop watching and have some bread",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔧",
+          "label": "8/10. Rushed jobs come back to the shop",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "3/10. I have three pots going, let's move",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥩",
+          "label": "0/10. Boil it? Raw is fine",
+          "outcomeWeights": {
+            "orc": 2,
+            "dragao": 1
+          }
+        }
+      ],
+      "image": "question-1e0f3368774b29f6.webp"
+    },
+    {
+      "id": "q3",
+      "title": "“It's easier to ask forgiveness than permission”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "10/10. I'm already inside",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "8/10. That's how I got my first job",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦴",
+          "label": "4/10. The last one who tried it is still here",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔨",
+          "label": "2/10. Sorry doesn't un-dent a door",
+          "outcomeWeights": {
+            "anao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "0/10. Knock, come in and wipe your feet",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-d41ef878a09547be.webp"
+    },
+    {
+      "id": "q4",
+      "title": "“The more, the merrier”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍰",
+          "label": "10/10. There's cake, there's coffee and there's more cake",
+          "outcomeWeights": {
+            "halfling": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧰",
+          "label": "9/10. Just don't touch my tools",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "8/10. Every guest knows a guy who fixes something",
+          "outcomeWeights": {
+            "humano": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍂",
+          "label": "4/10. One visitor per season is plenty",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "0/10. Who are you and how did you find the entrance?",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        }
+      ],
+      "image": "question-64c03762b9a2f119.webp"
+    },
+    {
+      "id": "q5",
+      "title": "“A promise is a promise”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📒",
+          "label": "10/10. And I write them down",
+          "outcomeWeights": {
+            "anao": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "9/10. Said it, meant it",
+          "outcomeWeights": {
+            "orc": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "8/10. I'll keep it. I never said which century",
+          "outcomeWeights": {
+            "elfo": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖋️",
+          "label": "6/10. We can always renegotiate",
+          "outcomeWeights": {
+            "humano": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎂",
+          "label": "7/10. I promised one cake and brought two",
+          "outcomeWeights": {
+            "halfling": 2,
+            "orc": 1
+          }
+        }
+      ],
+      "image": "question-8de1111d1a516f60.webp"
+    },
+    {
+      "id": "q6",
+      "title": "“It's not about winning”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥪",
+          "label": "10/10. It's about the snacks after",
+          "outcomeWeights": {
+            "halfling": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "7/10. I lost, changed tactics and came back",
+          "outcomeWeights": {
+            "humano": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "4/10. It's about grace. You people run terribly",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "1/10. Then what did I go there for?",
+          "outcomeWeights": {
+            "orc": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "0/10. I only enter what I already own",
+          "outcomeWeights": {
+            "dragao": 2,
+            "orc": 1
+          }
+        }
+      ],
+      "image": "question-50414803660aca67.webp"
+    },
+    {
+      "id": "q7",
+      "title": "“They don't make them like they used to”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "10/10. Hinges used to last",
+          "outcomeWeights": {
+            "anao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌲",
+          "label": "8/10. I was there. It's true",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥧",
+          "label": "6/10. The pie, definitely",
+          "outcomeWeights": {
+            "halfling": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚀",
+          "label": "2/10. The best one is the next one",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👑",
+          "label": "9/10. People used to fear me properly",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-a5c69b6550aa2103.webp"
+    },
+    {
+      "id": "q8",
+      "title": "“Better alone than in bad company”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏔️",
+          "label": "10/10. Better alone, period",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "8/10. Trees are excellent company",
+          "outcomeWeights": {
+            "elfo": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "4/10. Bad company once got me a good business partner",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪵",
+          "label": "3/10. And who holds the other end of the table?",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "0/10. Without my crew I don't even eat lunch",
+          "outcomeWeights": {
+            "orc": 2,
+            "halfling": 1
+          }
+        }
+      ],
+      "image": "question-6c472178e4bf5933.webp"
+    },
+    {
+      "id": "q9",
+      "title": "“Never change a winning team”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚒️",
+          "label": "10/10. Same way for forty years",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "9/10. This couch has been winning since 2015",
+          "outcomeWeights": {
+            "halfling": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "7/10. I am the team",
+          "outcomeWeights": {
+            "dragao": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📈",
+          "label": "2/10. Change it. You could win by more",
+          "outcomeWeights": {
+            "humano": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥁",
+          "label": "0/10. We're winning? ATTACK",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        }
+      ],
+      "image": "question-0e2053a7d3b38c95.webp"
+    },
+    {
+      "id": "q10",
+      "title": "“Life is short”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎬",
+          "label": "10/10. That's why I started three things today",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏇",
+          "label": "9/10. So let's go already",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧈",
+          "label": "7/10. Pass the butter",
+          "outcomeWeights": {
+            "halfling": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍃",
+          "label": "2/10. Short for whom?",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪨",
+          "label": "0/10. Mine's not in any hurry",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-76237e2bf53ed0a8.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "elfo",
+      "title": "Elf, in absolutely no hurry",
+      "description": "In The Lord of the Rings, elves don't die of old age. In Dungeons & Dragons they live past seven hundred. And you take three days to answer “sure, works.” It adds up.\n\nYou reread books, notice the afternoon light and sleep on every decision. A well-made song knocks you flat. People think you're far away, and you are, but you come back with a line so right that somebody writes it down.\n\nWhen someone shows up with a silly emergency, remember that other people don't live as long as you do. Help today.",
+      "image": "outcome-bf574c8c7cd379ae.webp"
+    },
+    {
+      "key": "anao",
+      "title": "Mountain dwarf, with factory warranty",
+      "description": "In Tolkien's stories the dwarves carve whole cities inside the rock, with halls, pillars and stairs. And you won't let anybody change a showerhead without having a look first.\n\nThings made well are your love language. You check, tighten, check again, and anyone who has your friendship has the extended warranty: they can call at 3 a.m. It's just that you also remember who didn't help. All of them. With dates.\n\nGrudges rust the tools. Pick one, the oldest, and leave it down in the mine.",
+      "image": "outcome-40f13519cb5d73c6.webp"
+    },
+    {
+      "key": "humano",
+      "title": "Human, always starting something",
+      "description": "No pointy ears, no fire and no three hundred years to live. Even so, on every fantasy map, whoever founded the city, lost the city and founded another one next door was a human.\n\nYou're always in a hurry and always with an idea. You opened another tab while reading this. You land somewhere new and in two weeks you know where the good bread is and who can fix your paperwork. It goes wrong a lot, and you call it experience.\n\nFinish one of the three projects you started. Any of them. The elves bet you won't.",
+      "image": "outcome-439184bdd07fd165.webp"
+    },
+    {
+      "key": "orc",
+      "title": "Orc, with the whole crew behind you",
+      "description": "In the older books the orc was just the villain in the back. Then the games gave orcs a clan, a history and a mom, and a lot of people found out they were the most loyal ones at the table.\n\nThere are no hints with you. Liked it, yelled. Didn't like it, also yelled, and five minutes later it's over. Messing with one of yours is a terrible idea, because the response arrives before the plan. And nobody celebrates other people's wins that loudly.\n\nNot everyone hears yelling as affection. With the ones who startle easily, open with the hug.",
+      "image": "outcome-5a8345ea9f7f8d35.webp"
+    },
+    {
+      "key": "halfling",
+      "title": "Halfling, with the kettle on",
+      "description": "The hobbit's close relative. D&D used the word “hobbit” and had to change it in the 1970s, because the word had an owner. Nobody banned second breakfast.\n\nYour idea of luxury is something on the stove, good socks and company that stays late in the kitchen. You look like you avoid adventure, but when it really counts you're the one who goes, complaining about your shoes, with snacks for everybody.\n\nLeave the burrow without waiting for a wizard to knock. A two-hour outing counts.",
+      "image": "outcome-24d68525b2ddc2cd.webp"
+    },
+    {
+      "key": "dragao",
+      "title": "Dragon, and that treasure is taken",
+      "description": "Smaug, in The Hobbit, slept on a mountain of gold and noticed when a cup went missing. One cup. You know exactly who has your umbrella.\n\nPresence, you've got: you walk in, warm up the room and don't take a bad deal just to be polite. You look after what's yours like nobody else, and that includes people. Nobody who lives in your cave has ever been cold.\n\nBut it's quiet on a tall mountain. Invite someone to see the treasure and let them hold it. They'll give it back. You'll be watching, but they'll give it back.",
+      "image": "outcome-537b1aec2f2b4d62.webp"
+    }
+  ],
+  "art": {
+    "cover": "green deer | WHO'D YOU BE / IN A FANTASY / WORLD? | 🧝 🐉 🪓 | GIVE IT A SCORE"
+  },
+  "cover": "cover-s0280742c2a7f12a5.webp"
+}

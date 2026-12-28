@@ -1,0 +1,487 @@
+{
+  "slug": "should-i-get-a-cat",
+  "language": "en",
+  "version_of": "devo-adotar-um-gato-quiz-para-quem-ama-felinos",
+  "type": "PERSONALITY",
+  "title": "Should I get a cat? Take this before one is in charge of you",
+  "description": "Windows, money, travel, three in the morning and fifteen years ahead. Ten questions to see if your home is ready for a cat, or almost.",
+  "tags": [
+    "Personality",
+    "Animals",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "The video shows the purring. It doesn't show the glass falling at three in the morning, the litter box, the vet bill and the look of somebody who thinks the couch is theirs. We like cats, and that's why we're going to ask about both parts.\n\nThese are ten everyday scenes with an animal that lives around fifteen years and doesn't take orders. Answer with the home and the life you have today, not the ones you'll have once everything settles down.",
+    "what_youll_learn": "Whether you can go to the shelter this weekend, whether you're missing about three things, whether it's better to try it out first or whether now isn't the time. Each result tells you what to do first, from the window screens to the vet visit.",
+    "how_scoring_works": "Each answer gives 2 points to one result and 1 to its neighbor. Some weigh more, like someone at home who doesn't want one or a cat that was going to be a gift. The quiz helps you think. The ones who know the animal and your health are the vet and your doctor."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What are the windows like at your place?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Strong screens on all of them. Even the bathroom",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "It's a house with a yard, and the cat could get out to the street",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "No screens yet. How much is that?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Do I need them? Cats always land on their feet",
+          "outcomeWeights": {
+            "esperar": 4,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-6f4fb2d9fee023c5.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The cat got up on the dinner table",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "It was the cat's table. I just didn't know",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "I put it down. It gets up. We have all night",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😳",
+          "label": "Does that happen a lot?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚫",
+          "label": "Not on my table. No way",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-6e4b8fe72cd4c885.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Who else lives with you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📝",
+          "label": "I've talked to everyone. There's a list of names",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐕",
+          "label": "A dog, who hasn't been told yet",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤨",
+          "label": "People who “think it's fine”",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤧",
+          "label": "Someone who doesn't want one, or has a serious allergy",
+          "outcomeWeights": {
+            "esperar": 6
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪴",
+          "label": "Just me, with time and space",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        }
+      ],
+      "image": "question-3a44fb7939436b29.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Three in the morning. Something hits the floor. Then something else",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "Good night to you too",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "I get up, check that the cat's okay and go back to sleep",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📈",
+          "label": "They grow out of that, right?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "I wake up at five. That won't work",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-0ca5fe3fa5c9c851.webp"
+    },
+    {
+      "id": "q5",
+      "title": "How much does a cat cost a month?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧮",
+          "label": "I did the math: food, litter, shots and one scare a year",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "More than I thought, but it fits",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❓",
+          "label": "No idea",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪙",
+          "label": "This month I'm counting coins",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-89841395b55ca1fd.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A ten-day trip comes up",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔑",
+          "label": "I've got someone who'll come daily, with a key and instructions",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "I'll ask my sister. She'll probably say yes",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥣",
+          "label": "I leave a lot of food out and that's it",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "I travel every month",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-d93f56acb69a5efb.webp"
+    },
+    {
+      "id": "q7",
+      "title": "This cat will live around fifteen years. Where are you in 2041?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "On a scratched-up couch, with the cat on top of me",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚚",
+          "label": "I don't know where, but the cat's coming too",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤯",
+          "label": "I've never thought that far ahead",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌫️",
+          "label": "I don't even know where I'm living in March",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-7d996742acbaa5b1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What do you picture when you think of a cat?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😼",
+          "label": "An animal that ignores me and sleeps on my feet",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📦",
+          "label": "A few months of adjusting and a lot of cardboard boxes",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥰",
+          "label": "Purring, cute photos and cuddles whenever I want",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎁",
+          "label": "A gift for someone",
+          "outcomeWeights": {
+            "esperar": 6
+          }
+        }
+      ],
+      "image": "question-e9e10e74b051a90f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Day three, and the cat's still under the bed",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "I sit on the floor with a book and pretend I don't see it",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥣",
+          "label": "I leave water, food and litter nearby and wait",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫳",
+          "label": "I pull it out, gently",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📦",
+          "label": "Can I exchange it?",
+          "outcomeWeights": {
+            "esperar": 4
+          }
+        }
+      ],
+      "image": "question-afe8878c4399a02f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Why now?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "I've thought about it for a year, and the house is ready",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "There's one at the shelter I can't stop thinking about",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "I saw a video yesterday",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌧️",
+          "label": "I went through something hard and wanted company",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        }
+      ],
+      "image": "question-e43f24c09a7a25bc.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pronto",
+      "title": "Go for it. The cat already picked the couch",
+      "description": "Screens on the windows, money set aside, people informed and no illusions about the dinner table. This goes past wanting a cat. You've got a position to fill.\n\nFor day one: a carrier, one small room to start in, the litter box far from the food and a lot of patience. In the first week, the vet: ask about FIV and FeLV tests, vaccines and spaying or neutering. And get the lilies out of the living room. They're poison for cats.\n\nIf you can, look at the shelter's adult cats too. They come with the personality already installed, and almost everybody only looks at the kittens.",
+      "image": "outcome-a1452c110668d5a9.webp"
+    },
+    {
+      "key": "com_cuidado",
+      "title": "Almost. You're missing about three things",
+      "description": "You really want a cat, and your head's in the right place. What's missing fits on a weekend to-do list.\n\nSturdy screens on every window before the cat arrives, including the bathroom: cats do fall, and from an upper floor it's serious. Someone with a key, for when you travel. And a conversation with the people you live with. If there's a dog, they meet little by little, first by smell, with the door closed.\n\nAll crossed off? Then go to the shelter. The one you can't stop thinking about is probably thinking the same thing.",
+      "image": "outcome-dfd5c829411b79b7.webp"
+    },
+    {
+      "key": "ainda_nao",
+      "title": "Not yet, but it's coming",
+      "description": "You saw a video, melted and ended up here. It happens to everyone.\n\nBut a cat lives around fifteen years, wakes the house up before dawn, needs screens, a vet visit every year and someone who likes them when they don't want to be held. Which is a lot of the time.\n\nA great way to test it is fostering: plenty of shelters and rescues look for people to take care of one for a few weeks, and they often help with food and the vet. Or watch a friend's cat over a long weekend. If at the end you don't want to give it back, there's your answer.",
+      "image": "outcome-beaea866115a6db8.webp"
+    },
+    {
+      "key": "esperar",
+      "title": "Not now, and that's caring too",
+      "description": "Saying “not now” is a way of loving animals. What's worse is having to return one.\n\nIf someone at home doesn't want it, if there's a serious allergy, a tight month or a move coming up, the cat would feel all of that along with you. And if it was supposed to be a gift, swap it for a visit to the shelter with the person, because whoever's going to do fifteen years of care should be the one who decides. Abandoning a pet is against the law in most states.\n\nIn the meantime you can help: donate food, share the posts about the ones still waiting, spend an afternoon with them. They'll take affection with no commitment. And next year you come back here.",
+      "image": "outcome-a4bf987be980a9ff.webp"
+    }
+  ],
+  "art": {
+    "cover": "purple calico | SHOULD I / GET / A CAT? | 🐾 📦 🧶 | MEOW OR NOT YET"
+  },
+  "cover": "cover-sed925333f8268fb0.webp"
+}

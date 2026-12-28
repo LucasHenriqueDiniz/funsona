@@ -1,0 +1,673 @@
+{
+  "slug": "what-japanese-food-are-you",
+  "language": "en",
+  "version_of": "desvende-sua-personalidade-culinaria",
+  "type": "PERSONALITY",
+  "title": "What Japanese food are you? Not everybody gets sushi",
+  "description": "Sushi, ramen, mochi, tempura, yakitori or okonomiyaki? One Sunday in Little Tokyo in ten questions, to find out which dish is most like you.",
+  "tags": [
+    "Personality",
+    "Food",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In the 1960s, a restaurant in Little Tokyo, in Los Angeles, opened one of the first sushi bars in the United States. A few decades later, gas stations sell sushi and your cousin has opinions about ramen broth. It worked out.\n\nThis quiz is a Sunday walk through Little Tokyo: the train, the line, the stationery store, giant drums in the plaza. Answer the way you'd really do it, and the dish shows up at the end. Come hungry.",
+    "what_youll_learn": "Which of the six dishes is most like you, where it came from (one got to Japan with the Portuguese) and the part almost nobody knows, like the fact that sushi isn't the fish.",
+    "how_scoring_works": "Each answer gives 2 points to one dish and 1 to another that sits at the same table. The highest total wins. If you and your friend get different dishes, great: you can share."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sunday, 11 a.m., you just got off the train in Little Tokyo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I have a plan: market, shop, lunch",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍲",
+          "label": "Where can I warm up?",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐱",
+          "label": "There's something cute over there. There too",
+          "outcomeWeights": {
+            "mochi": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Run, before it fills up!",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "I ran into three people I know on the escalator",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "Let's just walk and see",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-153934f98fc7f5bb.webp"
+    },
+    {
+      "id": "q2",
+      "title": "There are forty people in line at the restaurant",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📅",
+          "label": "I booked on Tuesday",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "I'll wait. If there's broth, I'll wait",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍬",
+          "label": "The lady ahead of me already gave me a piece of candy",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍤",
+          "label": "I can't take it. Food stand, now",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Great, there's time to tell you that story",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥟",
+          "label": "I'll snack my way door to door until it's our turn",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-43285679bc0e0b20.webp"
+    },
+    {
+      "id": "q3",
+      "title": "A two-story stationery store",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖋️",
+          "label": "One pen. The right one",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📔",
+          "label": "A really thick notebook, to last for years",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍙",
+          "label": "Stickers of rice balls with little faces",
+          "outcomeWeights": {
+            "mochi": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "In and out in four minutes with what I wanted",
+          "outcomeWeights": {
+            "tempura": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖍️",
+          "label": "Colored pens for everyone at work",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✂️",
+          "label": "Paper, tape and no idea what I'm going to make",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "mochi": 1
+          }
+        }
+      ],
+      "image": "question-9c0b97ca21ddb8f7.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The taiko drums start up in the plaza",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎯",
+          "label": "I don't even blink. What precision",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥹",
+          "label": "I felt it in my chest and almost cried",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙉",
+          "label": "I covered my ears, smiling",
+          "outcomeWeights": {
+            "mochi": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "I want to try. Can I try?",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👏",
+          "label": "I got the whole plaza clapping",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥢",
+          "label": "I'm playing along with two chopsticks",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-354af7aa8e7f74cb.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What do people complain about when it comes to you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧐",
+          "label": "That I take forever to approve anything",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐢",
+          "label": "That I'm never in a hurry",
+          "outcomeWeights": {
+            "ramen": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👍",
+          "label": "That I say yes to everything",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📉",
+          "label": "That I start at full speed and cool off in half an hour",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "That I invite too many people",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎲",
+          "label": "That it never comes out the same twice",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "mochi": 1
+          }
+        }
+      ],
+      "image": "question-65f9cffba5d212c1.webp"
+    },
+    {
+      "id": "q6",
+      "title": "You're cooking and you're missing an ingredient",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "Then I'm not making it",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕛",
+          "label": "There's time to get it, the broth needs hours anyway",
+          "outcomeWeights": {
+            "ramen": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍪",
+          "label": "I ask the neighbor and bring a little treat",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "I make it without, fast, so nobody notices",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Somebody here has it. You just ask loudly",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔀",
+          "label": "What ingredient? Whatever's there goes in",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "ramen": 1
+          }
+        }
+      ],
+      "image": "question-b46a420b4370f3dc.webp"
+    },
+    {
+      "id": "q7",
+      "title": "How do you take care of someone who's sad?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "With something small, at the right time",
+          "outcomeWeights": {
+            "sushi": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥣",
+          "label": "Big bowl, blanket and no questions",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐨",
+          "label": "I cling to them until they laugh",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☀️",
+          "label": "I get them out of the house. It's sunny out",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "I call four more people",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "I make up a game with whatever's in the living room",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-997b23cc969c8404.webp"
+    },
+    {
+      "id": "q8",
+      "title": "How do you pack a suitcase?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📐",
+          "label": "Folded, counted and with room to spare",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "In layers, with the coat at the bottom",
+          "outcomeWeights": {
+            "ramen": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌀",
+          "label": "Everything in little rolls",
+          "outcomeWeights": {
+            "mochi": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏰",
+          "label": "In five minutes, on my way out",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "I pack for me and for whoever forgets",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "I sit on it until it closes",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-38b2a65f83ac2ac0.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What do you remember about your grandma's house?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧺",
+          "label": "The table already set, tablecloth ironed",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍲",
+          "label": "The pot that stayed on the stove all day",
+          "outcomeWeights": {
+            "ramen": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍬",
+          "label": "The candy hidden just for me",
+          "outcomeWeights": {
+            "mochi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍳",
+          "label": "Something frying, and us stealing from the plate",
+          "outcomeWeights": {
+            "tempura": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "Everybody talking at once",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥘",
+          "label": "Yesterday's leftovers turning into something new",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-ca317ed2c1174a00.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What would the sign on your restaurant say?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "“Six seats”",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "“We open when the broth is ready”",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "“Take one home to your mom”",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "“Eat now, it's getting cold”",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "“There's room for one more”",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "“However you like it”",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-9e87ba2e34e1abc9.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sushi",
+      "title": "Sushi, exactly right",
+      "description": "A lot of people think sushi is the fish. It's the rice, seasoned with vinegar. There's sushi without fish. Without rice, there isn't.\n\nYou're the one holding everything together too, and hardly anyone notices. You pick one pen instead of ten, book the table on Tuesday and only hand it in when it's right. They say you're too demanding. Look at your sock drawer and tell us they're wrong.\n\nThe kind with the fish on top was fast street food in Tokyo, about two hundred years ago. Even the fanciest thing on the table started at a little stand. Let something come out a little crooked this week.",
+      "image": "outcome-a46019600527e31b.webp"
+    },
+    {
+      "key": "ramen",
+      "title": "Ramen, with the broth on",
+      "description": "It came out of Chinese cooking, in port cities like Yokohama, and became an obsession all over Japan. The instant kind is from 1958, invented by a man who tested everything in a little shed in his backyard.\n\nYou also take hours to be just right, and every one is worth it. You've got thick notebooks, long friendships and a bowl for anyone who shows up sad. You don't ask questions. You add more broth.\n\nJust don't turn into the instant version to please people in a hurry. The ones who like you will wait.",
+      "image": "outcome-1a5dfbb64bec7455.webp"
+    },
+    {
+      "key": "mochi",
+      "title": "Mochi, sticks to the people it loves",
+      "description": "It's rice pounded in a mortar until it becomes a dough that stretches and won't let go. At the end of the year there are get-togethers just for it: one person pounds, the other turns the dough between hits, and everyone worries about their fingers.\n\nYou stick too, with love. You take one home for somebody else's mom, keep candy in your pocket and have a sticker for every emotion. It looks like pure cuteness. But a lot of hard work went into being this soft.\n\nAnd you don't have to say yes to everything. The people who like you can take a “not today.”",
+      "image": "outcome-0e070377902d39a2.webp"
+    },
+    {
+      "key": "tempura",
+      "title": "Tempura, hot and right now",
+      "description": "The idea of battering and frying came to Japan with the Portuguese, in the 1500s. So it's basically a distant cousin of your onion rings.\n\nIt has to be eaten on the spot, and you're like that: a crust of excitement, speed and zero patience for lines. When you want it, it's now, and it's contagious. The group only left the house because you opened the door and said “let's go.”\n\nThe problem is the half hour after, when it cools down. Finish one lukewarm thing this week, just to find out that lukewarm is good too.",
+      "image": "outcome-ac8239d452c8636e.webp"
+    },
+    {
+      "key": "yakitori",
+      "title": "Yakitori, everyone around the grill",
+      "description": "It's chicken skewers over charcoal, eaten at a cramped counter, next to people you met eight minutes ago.\n\nYou are that counter. You run into friends on the escalator, start the clapping, buy colored pens for the whole office and have never understood the phrase “there are already too many people.” One piece of chicken on a stick just looks lonely. You don't do well alone either.\n\nTry dinner for two. Without an audience, the conversation goes somewhere else.",
+      "image": "outcome-88b8c13fcdc54955.webp"
+    },
+    {
+      "key": "okonomiyaki",
+      "title": "Okonomiyaki, whatever's in the fridge",
+      "description": "The name means more or less “grilled however you like it.” Cabbage goes in, egg goes in, whatever you've got goes in. In Osaka they mix it all together, in Hiroshima they build it in layers, and both sides are certain theirs is the right way.\n\nYou don't follow a recipe, you negotiate with it. You make dinner out of leftovers, games out of bottle caps and costumes out of trash bags, and it never comes out the same as last time. That's why they invite you back.\n\nWrite down what you put in, just once. The one in March was amazing and nobody can repeat it. Not even you.",
+      "image": "outcome-f5ec46bd3dd99cb3.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan seal*1.4 | WHAT / JAPANESE FOOD / ARE YOU? | 🍣 🍜 🍡 | TAKE THE TEST"
+  },
+  "cover": "cover-s63846f304b5d05c8.webp"
+}

@@ -1,0 +1,673 @@
+{
+  "slug": "which-ancient-god-should-you-worship",
+  "language": "en",
+  "version_of": "a-qual-divindade-voce-deve-rezar",
+  "type": "PERSONALITY",
+  "title": "Which ancient god should you worship? One has a chariot pulled by cats",
+  "description": "Athena, Apollo, Hermes, Freyja, Thor or Anubis? Ten questions to see who'd adopt you, featuring one hammer, two cats and a pair of scales.",
+  "tags": [
+    "Personality",
+    "Mythology",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "The Greeks had a god for people who travel, the Norse had a goddess who rode in a chariot pulled by cats and the Egyptians had one whose job was making sure nobody made the last trip alone. That's a lot of staff.\n\nWe gathered six of them, from three mythologies, and we ask what you need on a bad day, what kind of present you give and what drives you up the wall. It's mythology and it's a game, with full respect for the people who follow these traditions today.",
+    "what_youll_learn": "Which of the six would recognize you from far away, the strangest story about them (one stole a herd of cattle the day he was born) and the advice they'd give you for this week.",
+    "how_scoring_works": "Each answer gives 2 points to one god and 1 to another. The highest total adopts you. If you got Thor and were hoping for Athena, try opening a jar without using force and then we'll talk."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Everything went wrong today. What do you need?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "A plan, with an item 1 and an item 2",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛁",
+          "label": "A bath, a song and a clean bedroom",
+          "outcomeWeights": {
+            "apolo": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "To laugh about it with someone, right now",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐱",
+          "label": "A cat in my lap",
+          "outcomeWeights": {
+            "freyja": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚪",
+          "label": "A door to slam",
+          "outcomeWeights": {
+            "thor": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤫",
+          "label": "Silence, with someone next to me",
+          "outcomeWeights": {
+            "anubis": 2,
+            "atena": 1
+          }
+        }
+      ],
+      "image": "question-876e6f55844497d2.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A talent of yours everybody's seen",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "♟️",
+          "label": "Winning an argument without raising my voice",
+          "outcomeWeights": {
+            "atena": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "Singing in the car like there's an audience",
+          "outcomeWeights": {
+            "apolo": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎟️",
+          "label": "Scoring rides, discounts and tickets",
+          "outcomeWeights": {
+            "hermes": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌷",
+          "label": "Making any corner look good",
+          "outcomeWeights": {
+            "freyja": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💪",
+          "label": "Opening, lifting and pushing",
+          "outcomeWeights": {
+            "thor": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔒",
+          "label": "Hearing a secret and keeping it",
+          "outcomeWeights": {
+            "anubis": 2,
+            "atena": 1
+          }
+        }
+      ],
+      "image": "question-c8eb5c9a3de63369.webp"
+    },
+    {
+      "id": "q3",
+      "title": "You get a text: “we need to talk”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗂️",
+          "label": "I think of five reasons and prep five answers",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎭",
+          "label": "I've already pictured the whole scene, with crying",
+          "outcomeWeights": {
+            "apolo": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "I call right away. I can't take it",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👗",
+          "label": "I'll be there, but in my best outfit",
+          "outcomeWeights": {
+            "freyja": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Who do I have to defend?",
+          "outcomeWeights": {
+            "thor": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "I sit and listen. Serious or not",
+          "outcomeWeights": {
+            "anubis": 2,
+            "hermes": 1
+          }
+        }
+      ],
+      "image": "question-b2ce61c83879bec9.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Which animal would walk with you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦉",
+          "label": "An owl that doesn't blink",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐦‍⬛",
+          "label": "A raven that reports everything it sees",
+          "outcomeWeights": {
+            "apolo": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐢",
+          "label": "A tortoise. I'll give it a ride",
+          "outcomeWeights": {
+            "hermes": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈",
+          "label": "Two cats, pulling my car",
+          "outcomeWeights": {
+            "freyja": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐐",
+          "label": "A goat. A goat can handle a trip",
+          "outcomeWeights": {
+            "thor": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐕",
+          "label": "A quiet black dog that never leaves my side",
+          "outcomeWeights": {
+            "anubis": 2,
+            "freyja": 1
+          }
+        }
+      ],
+      "image": "question-185ffbb2cb85c5bd.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What kind of present do you give?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📚",
+          "label": "A book, with a note on the right page",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎧",
+          "label": "A playlist made just for them",
+          "outcomeWeights": {
+            "apolo": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧲",
+          "label": "Something I found on the way. It's a magnet",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📿",
+          "label": "A necklace. And a matching one for me",
+          "outcomeWeights": {
+            "freyja": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍖",
+          "label": "Food, a lot of it",
+          "outcomeWeights": {
+            "thor": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖼️",
+          "label": "An old photo they thought they'd lost",
+          "outcomeWeights": {
+            "anubis": 2,
+            "hermes": 1
+          }
+        }
+      ],
+      "image": "question-5e3ddf20bec054d4.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Somebody lied to you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔎",
+          "label": "I ask three questions and the lie falls over by itself",
+          "outcomeWeights": {
+            "atena": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "I tell the truth, loud enough for the back row",
+          "outcomeWeights": {
+            "apolo": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "I caught it instantly. I know the technique",
+          "outcomeWeights": {
+            "hermes": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥶",
+          "label": "I go cold. You can feel the breeze",
+          "outcomeWeights": {
+            "freyja": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👁️",
+          "label": "“Say that again, looking at me”",
+          "outcomeWeights": {
+            "thor": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚖️",
+          "label": "I weigh it against the good they've done",
+          "outcomeWeights": {
+            "anubis": 2,
+            "freyja": 1
+          }
+        }
+      ],
+      "image": "question-447ed5978bfaff69.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Sunday afternoon",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧩",
+          "label": "A thousand-piece puzzle",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎸",
+          "label": "Sun, a guitar and someone to listen to me",
+          "outcomeWeights": {
+            "apolo": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "I went out for bread at two. It's seven",
+          "outcomeWeights": {
+            "hermes": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "A nap, with the cat on top",
+          "outcomeWeights": {
+            "freyja": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍗",
+          "label": "A big table and people talking loud",
+          "outcomeWeights": {
+            "thor": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏺",
+          "label": "A nice empty museum",
+          "outcomeWeights": {
+            "anubis": 2,
+            "atena": 1
+          }
+        }
+      ],
+      "image": "question-9fefb1e2c0a54ba4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What drives you up the wall?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📰",
+          "label": "People who didn't read it and have an opinion",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎼",
+          "label": "An off-key note",
+          "outcomeWeights": {
+            "apolo": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚶",
+          "label": "A line that isn't moving",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👠",
+          "label": "Comments about my outfit",
+          "outcomeWeights": {
+            "freyja": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥊",
+          "label": "Picking on someone smaller",
+          "outcomeWeights": {
+            "thor": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕊️",
+          "label": "Trash-talking someone who isn't there to answer",
+          "outcomeWeights": {
+            "anubis": 2,
+            "apolo": 1
+          }
+        }
+      ],
+      "image": "question-b11653ce63bd9cd4.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What do you want in a friend?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧭",
+          "label": "Someone who tells me when I'm getting it wrong",
+          "outcomeWeights": {
+            "atena": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👏",
+          "label": "Someone who claps and also says I was off-key",
+          "outcomeWeights": {
+            "apolo": 2,
+            "atena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏃",
+          "label": "Someone who can be ready in ten minutes",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💇",
+          "label": "Someone who likes me on a terrible hair day",
+          "outcomeWeights": {
+            "freyja": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "Someone to hold the other end of the fridge",
+          "outcomeWeights": {
+            "thor": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌌",
+          "label": "Someone who stays until the end",
+          "outcomeWeights": {
+            "anubis": 2,
+            "freyja": 1
+          }
+        }
+      ],
+      "image": "question-b1247359637111b0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "They built you a temple. What do people leave at the door?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫒",
+          "label": "Olives and a hard problem",
+          "outcomeWeights": {
+            "atena": 2,
+            "apolo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "A laurel leaf and some song lyrics",
+          "outcomeWeights": {
+            "apolo": 2,
+            "hermes": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪙",
+          "label": "A coin and a pair of sneakers",
+          "outcomeWeights": {
+            "hermes": 2,
+            "thor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍯",
+          "label": "Honey, flowers and cat food",
+          "outcomeWeights": {
+            "freyja": 2,
+            "anubis": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐟",
+          "label": "A whole fish and a bottle opener",
+          "outcomeWeights": {
+            "thor": 2,
+            "freyja": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕯️",
+          "label": "A candle, asking for nothing",
+          "outcomeWeights": {
+            "anubis": 2,
+            "atena": 1
+          }
+        }
+      ],
+      "image": "question-d5895a11781b4e2c.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "atena",
+      "title": "Athena, on the side of the thinkers",
+      "description": "The story goes that she came out of Zeus's head fully grown and in armor. No childhood, no pajamas, straight to work.\n\nAthena would like you because you don't fight, you make your case. You write lists, have a plan B and, when everyone's yelling, ask the one question that matters. She's a goddess of war too, but the kind you win before it starts.\n\nHer first piece of advice would be to put the list down for a minute. Even Athena did some weaving on the side.",
+      "image": "outcome-e9e6c0646b4617ea.webp"
+    },
+    {
+      "key": "apolo",
+      "title": "Apollo, with lighting and a soundtrack",
+      "description": "God of music, light and prophecy, a résumé nobody reads to the end. In Delphi, in Greece, important people traveled for days to hear his answer, and the answer came as a riddle.\n\nYou change the light in a room when you walk in, too. You sing in the car, set a nice table to eat instant noodles and give very specific compliments. And you suffer for three days if you went off-key in front of someone.\n\nHe'd remind you that not every day needs a show. Some days are just rehearsal, and that's great.",
+      "image": "outcome-f05fbd676b714c89.webp"
+    },
+    {
+      "key": "hermes",
+      "title": "Hermes, already around the corner",
+      "description": "The day he was born, he got out of the crib, invented the lyre out of a tortoise shell and stole his brother's cattle. On the day. He was born.\n\nHe's the god of people who travel, people who sell, people who carry messages and, yes, thieves. You got the good part: you can find a ride, a ticket, a discount and a job for your cousin in one afternoon.\n\nWith him looking after you, you'll never get lost. You just need to eat lunch sitting in a chair. A chair is that thing with four legs.",
+      "image": "outcome-47c40fe160d5e6ba.webp"
+    },
+    {
+      "key": "freyja",
+      "title": "Freyja, and the cats come too",
+      "description": "Norse goddess of love, with a chariot pulled by cats. By cats! Anyone who's ever tried to take one to the vet understands that level of power.\n\nAnd it wasn't only love: half of those who fell in battle went to her, not to Odin. You're like that too, sweet right up until you're not. You look after people, you decorate, you hug, and nobody tells you what to wear.\n\nShe'd look after you her way: necklace on, chin up and no apologies for taking up space.",
+      "image": "outcome-d38ca9d9f5e4df30.webp"
+    },
+    {
+      "key": "thor",
+      "title": "Thor, with a hammer behind the door",
+      "description": "People wore his hammer as a pendant, for protection. And it wasn't just a thing for kings: Thor was the god of people who farmed, fished and were scared of storms.\n\nThat's you, showing up loud and staying to carry the fridge. You eat well, laugh hard, stand up for anyone smaller and force open a door that had a key. It was in your other pocket.\n\nIn one of the stories his hammer gets stolen, and he dresses up as a bride to get it back. He went, and he got it. Courage is also embarrassing yourself for something that matters.",
+      "image": "outcome-a3a0f72b5ee7cbf9.webp"
+    },
+    {
+      "key": "anubis",
+      "title": "Anubis, right there beside you",
+      "description": "A jackal's head, a serious face and the most delicate job in Egypt: walking the dead to the scales, where the heart was weighed against a feather. He stood there, checking, never rushing anyone.\n\nYou're the one who stays, too. In the waiting room, on the phone at four in the morning, at the end of the party stacking chairs. You don't say much, and people tell you everything.\n\nHe'd look after you without asking questions. And he'd let you know that your heart, on the scales, is light. You can rest.",
+      "image": "outcome-17566ff90956328f.webp"
+    }
+  ],
+  "art": {
+    "cover": "orange peacock | WHICH / ANCIENT GOD / IS YOURS? | ⚡ 🏛️ 🔨 | TAKE THE TEST"
+  },
+  "cover": "cover-s0fafc44aa5e9aafd.webp"
+}

@@ -1,0 +1,673 @@
+{
+  "slug": "what-medieval-role-are-you",
+  "language": "en",
+  "version_of": "quem-voce-teria-sido-na-idade-media-quiz-interativo",
+  "type": "PERSONALITY",
+  "title": "What medieval role are you? From the throne to the tavern",
+  "description": "Knight, wizard, ruler, jester, bard or healer? Ten scenes inside the castle, with a questionable dragon and a pig, to find out who you'd have been.",
+  "tags": [
+    "History",
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Close your eyes and open them in a castle. It's five in the morning, it's cold, the rooster already crowed and somebody's yelling about a pig. The question is simple: who are you in this story?\n\nThese are ten scenes from back then, not from now. You decide what to do about the king's letter, the traveler at the gate and a dragon that might just be a cow. There is a throne available, but you have to earn it.",
+    "what_youll_learn": "Whether you'd have lived by the sword, the book, the crown, the joke, the song or the herb. Each result tells you something that really happened back then, like the ten-year internship knights went through and the king who wrote a song from prison, and then it talks about you.",
+    "how_scoring_works": "Each answer adds 2 points to one character and 1 to another. Whoever ends up with the most gets the good room in the castle. The history part, we checked. The part about you, check with a friend."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The rooster crowed. It's five a.m. Where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚔️",
+          "label": "Done training and done bathing. In a bucket",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌠",
+          "label": "Never went to bed. There was a weird star",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Reading the day's to-do list to everybody",
+          "outcomeWeights": {
+            "governante": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐓",
+          "label": "That was me crowing. The rooster's asleep",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪕",
+          "label": "In the tavern, face down on my lute",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌿",
+          "label": "In the woods. Some herbs you pick before sunrise",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-cca5b3260c7dbefa.webp"
+    },
+    {
+      "id": "q2",
+      "title": "There's a dragon on the road. At least that's what they say",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐎",
+          "label": "Where's my horse?",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Let me look up whether it's a cow with a fever",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚧",
+          "label": "I close the road and send two serious people to look",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I do my dragon impression. Half the village ran",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "It had one head? In my song it has seven",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "I'm already making burn cream, just in case",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "governante": 1
+          }
+        }
+      ],
+      "image": "question-c47793e305200775.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Feast in the great hall. Where do you sit?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Back to the wall, eyes on the door",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "By the fire, with a book under the table",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👑",
+          "label": "At the head. Somebody has to say when it's over",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙃",
+          "label": "On the table, doing a handstand",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Wherever everybody can hear me",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥣",
+          "label": "Next to whoever's eating too fast",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "governante": 1
+          }
+        }
+      ],
+      "image": "question-d10249db4826bdbd.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Two neighbors are fighting over a pig",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧱",
+          "label": "I stand between them until the pitchforks go down",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐷",
+          "label": "I ask how old the pig is. That changes everything",
+          "outcomeWeights": {
+            "mago": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚖️",
+          "label": "Six months each. Next!",
+          "outcomeWeights": {
+            "governante": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "I speak for the pig. The pig has a point",
+          "outcomeWeights": {
+            "bobo": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎼",
+          "label": "I sing about it in the square. Shame does the rest",
+          "outcomeWeights": {
+            "bardo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩺",
+          "label": "I check on the pig. Nobody checked on the pig",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-6074b8d5ddfcee20.webp"
+    },
+    {
+      "id": "q5",
+      "title": "The king wants to know what you think of his new outfit",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "“Your Majesty, can you run in that?”",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧐",
+          "label": "“Interesting.” And I change the subject",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "I tell him the truth, but with the door closed",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😂",
+          "label": "“Was it on sale?” Everybody laughs, even him",
+          "outcomeWeights": {
+            "bobo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "I rhyme majesty with travesty and run",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧵",
+          "label": "I ask if it itches",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-987008171daf8b4e.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A letter arrives with the royal seal",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫡",
+          "label": "If it says go, I go. I didn't finish reading it",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔍",
+          "label": "I hold it up to the light. There could be more",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖋️",
+          "label": "I answer today. Unanswered letters turn into wars",
+          "outcomeWeights": {
+            "governante": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I read it out loud in the king's voice",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "I tell it in the square, slightly improved",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍞",
+          "label": "I ask if the messenger has eaten",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-9991bc574ca63346.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your weak spot, no lying",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥊",
+          "label": "I can't turn down a dare. Not even rock-paper-scissors",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "I overexplain",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "I'm in charge even at other people's parties",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤭",
+          "label": "I crack the joke at the wrong time",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎣",
+          "label": "My stories grow a little every time",
+          "outcomeWeights": {
+            "bardo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍽️",
+          "label": "I take care of everybody and forget lunch",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-f2aa6c91ff8596ad.webp"
+    },
+    {
+      "id": "q8",
+      "title": "The castle ran out of bread",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "I take the cart out for flour, rain or wolves",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌰",
+          "label": "I invent chestnut bread. It's purple, but it's food",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "I open the barn and share out the grain, with a list",
+          "outcomeWeights": {
+            "governante": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎈",
+          "label": "I hand out jokes. They're free and never go moldy",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "I play until everyone forgets they're hungry",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍲",
+          "label": "Soup. Nobody needs to know what kind",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "bardo": 1
+          }
+        }
+      ],
+      "image": "question-2ae4de98111a964b.webp"
+    },
+    {
+      "id": "q9",
+      "title": "A tired traveler knocks at the gate at night",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "I go down with a torch and ask who it is",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗺️",
+          "label": "I want to see their map",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📰",
+          "label": "Come in. You're paying in news",
+          "outcomeWeights": {
+            "governante": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "I say it's haunted and open the door very slowly",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "I pull up a stool. People who walk far have stories",
+          "outcomeWeights": {
+            "bardo": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦶",
+          "label": "Hot water for the feet first, then we talk",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-a02bdb63d7a3f701.webp"
+    },
+    {
+      "id": "q10",
+      "title": "In six hundred years, they'll remember you as…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌉",
+          "label": "The one who held the bridge",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "The one who was right, just way too early",
+          "outcomeWeights": {
+            "mago": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪧",
+          "label": "The name of a town square",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😛",
+          "label": "The portrait with its tongue out",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "The song signed “Anonymous”",
+          "outcomeWeights": {
+            "bardo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍯",
+          "label": "The tea recipe every grandma swears by",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "bobo": 1
+          }
+        }
+      ],
+      "image": "question-22684f78266dae7d.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "cavaleiro",
+      "title": "Knight",
+      "description": "It wasn't just hopping on a horse. A kid left home at around seven to wait tables in a castle, became a squire as a teenager, and only after a whole lot of saddle got the sword. A ten-plus-year internship, no dental.\n\nYou'd have made it, because your word is a contract: you said you'd be there, so you're there, in the rain, with a cold, in traffic. You'll even take on a fight that isn't yours if it looks unfair.\n\nEvery so often, check whether the dragon is real. About three times this year it was a misunderstanding in the group chat.",
+      "image": "outcome-f719719767aea98c.webp"
+    },
+    {
+      "key": "mago",
+      "title": "Wizard, up in the tower",
+      "description": "There was no magic, but there was the next best thing: plenty of kings kept an astrologer at court to ask which day was best to travel, get married or start a war. The astrologer was wrong a lot. The astrologer kept the job.\n\nYour tower is a bedroom with fourteen open tabs. You want to know why things happen, you read the footnotes, and you're the one people text “quick question” at eleven at night. It's never quick, and you love it.\n\nCome down for lunch. The people downstairs like you, even when they only follow half.",
+      "image": "outcome-7fc4b46b0459b0bb.webp"
+    },
+    {
+      "key": "governante",
+      "title": "The one on the throne",
+      "description": "Yes, you got the throne. Breathe.\n\nEleanor of Aquitaine was queen of France, then queen of England, and past the age of seventy she still crossed the Pyrenees to fetch a granddaughter and seal a royal marriage. You read that and think “sure, somebody had to go.” You're the one who makes the list, books the van and knows who's allergic to shrimp.\n\nRuling is tiring and hardly anyone says thanks on the spot. Let someone else pick the restaurant once. It'll be bad, and that's okay.",
+      "image": "outcome-d191d75d32dd78b7.webp"
+    },
+    {
+      "key": "bobo",
+      "title": "Court jester, the smartest one in the castle",
+      "description": "Sounds like a demotion. It isn't. The jester was one of the few people who could tell the king to his face that he was wrong, as long as the room laughed first.\n\nThat's your job everywhere. You feel the tension, find the right joke and, by the time everyone stops laughing, the problem has been said out loud. Genius. And a little risky in a job interview.\n\nJust don't hide everything inside the joke. When it's serious and it's about you, you can say it without the bells. We're listening.",
+      "image": "outcome-faf495d5c8c9a825.webp"
+    },
+    {
+      "key": "bardo",
+      "title": "Bard, with a story for every stop",
+      "description": "Stories went from town to town with musicians. And it wasn't only for people who slept by the road: Richard the Lionheart wrote a song while he was held prisoner, complaining that his friends were slow with the ransom. A king. Subtweeting.\n\nYou show up not knowing anybody and leave with two dinner invitations. A three-hour drive, told by you, has a storm, a goat on the highway and an ending, and the people who were in the car prefer your version.\n\nLet someone else tell one sometimes. Maybe their goat was better.",
+      "image": "outcome-744d85e47e4c1b34.webp"
+    },
+    {
+      "key": "curandeiro",
+      "title": "Village healer",
+      "description": "Doctors were rare, so this was the door the village knocked on. A lot of the herbs did nothing, but science confirmed a few: willow bark, for one, is related to aspirin.\n\nYou can tell somebody's not okay by how they close a door. You've got medicine in your bag, soup in the freezer and the right line, which is almost always “want me to come over?”\n\nAnd who takes care of the one who takes care? That question's about a thousand years old. Answer it by booking the appointment you keep putting off.",
+      "image": "outcome-b85d3e5c437ce190.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue lion~ | KNIGHT, / WIZARD OR / JESTER? | 👑 🏰 🃏 | MEDIEVAL TEST"
+  },
+  "cover": "cover-sf71ac4a749f6cbc8.webp"
+}

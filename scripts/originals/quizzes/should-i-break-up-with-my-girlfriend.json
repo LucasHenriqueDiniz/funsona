@@ -1,0 +1,496 @@
+{
+  "slug": "should-i-break-up-with-my-girlfriend",
+  "language": "en",
+  "version_of": "devo-terminar-com-minha-namorada-teste-para-tomar-a-decisao-certa",
+  "type": "PERSONALITY",
+  "title": "Should I break up with my girlfriend? Think before you text her",
+  "description": "Mad today or really over? Ten questions to tell one from the other before you type “we need to talk.” The result stays with you.",
+  "tags": [
+    "Love",
+    "Relationships"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "“We need to talk.” You typed it, deleted it, typed it again and ended up here. Good. Ten questions take less time than cleaning up after an angry text.\n\nAnswer for the whole month, not for the last hour. Some answers are about fear, insults and checking phones. If it happens between you two, in either direction, mark it: that weighs more than everything else put together.",
+    "what_youll_learn": "Whether what you have is a fight that's passing, a conversation that's missing, a crossroads or the end. Each result comes with the next step and, in the goodbye one, with a way to end it that doesn't hurt more than it has to.",
+    "how_scoring_works": "Each answer gives 2 points to one path and 1 to its neighbor. The ones about fear, aggression and control count for much more, and one is enough. The result only shows up for you and isn't saved. The decision is still yours, and hers. The phone numbers are for the US. Anywhere else, go with your local emergency number."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Why this question, and why today?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "We had a fight two hours ago",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪨",
+          "label": "Something won't go away, and I haven't said it",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛒",
+          "label": "I saw a couple laughing at the store and felt empty",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "I ask myself this every month",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-3ea3214c84446831.webp"
+    },
+    {
+      "id": "q2",
+      "title": "She just walked through the door",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "My day gets a little better. Or a lot",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📌",
+          "label": "I'm glad, and I remember what we left hanging",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "I say hi and go back to what I was doing",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕙",
+          "label": "I wish she'd taken longer",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😰",
+          "label": "I go on alert. It depends on how she comes in",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-620ad996f61e5237.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The last time you two laughed until it hurt",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤣",
+          "label": "Yesterday, at something dumb only we get",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "A few weeks ago. There hasn't been room for it",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "I had to stop and think",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "I laugh plenty with other people",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-4bef0dd3b523e0fc.webp"
+    },
+    {
+      "id": "q4",
+      "title": "She's upset with you. Do you know why?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "I do, and she's right. I'm working on it",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔄",
+          "label": "I do. We keep talking about it and getting nowhere",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "I don't. And I didn't ask",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "She always is. I stopped listening",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-1d9620ff168fe35e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Her phone just buzzed on the table",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "I tell her it buzzed",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❓",
+          "label": "I want to know who it is, so I ask",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😑",
+          "label": "I don't even care who it is anymore",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔓",
+          "label": "We check phones: she checks mine, or I check hers",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-947de42566efd17a.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Plans for six months from now",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎟️",
+          "label": "The tickets are bought, and I'm counting the days",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔧",
+          "label": "I'd like that, if we sort out a few things first",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "I change the subject when she brings it up",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Mine don't have her in them. I just noticed",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-47f91ddcc2bd1e2f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Something she does that gets on your nerves",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "She chews ice. I love a person who chews ice",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤞",
+          "label": "She promises and forgets. We can talk about it",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😵",
+          "label": "Lately, everything. Even what I used to find cute",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😞",
+          "label": "She insults me or puts me down in front of people",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-0b84600f0d82fa22.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Picture your life without her. What comes first?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕳️",
+          "label": "A hole",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "Wondering if I gave up too soon",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Quiet. I don't know if it's the good kind",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😮‍💨",
+          "label": "Relief, and then guilt about the relief",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😨",
+          "label": "Fear of what she might do",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-a1e30db4ce180184.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What do you still need to decide?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗣️",
+          "label": "Nothing. I just needed to vent",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💭",
+          "label": "To tell her what I just thought",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔮",
+          "label": "A sign. Any sign",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "The courage to say it",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-50180ae6b2ec09fa.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What if she broke up with you today?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥺",
+          "label": "I'd ask to talk. A lot",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "It would hurt, and I'd know why",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "I don't know what I'd feel. Weird, right?",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍂",
+          "label": "It'd be easier than me doing it",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-f10fad0ced6b96e1.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "firme",
+      "title": "Looks like you're staying",
+      "description": "Two hours after a fight, every relationship feels over. Yours, from your answers, isn't.\n\nYou laugh with her, you know when she's right and you love a person who chews ice. You don't find that on every corner. Let the anger sleep for one night before you write anything.\n\nTomorrow, just one job: apologize for your part, with no “but” at the end.\n\nAnd this goes for everybody: if there's fear, threats, aggression or control, in either direction, a nice result doesn't erase it. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-6bfcf6e90f1aee59.webp"
+    },
+    {
+      "key": "conversa",
+      "title": "Before you break up, talk",
+      "description": "There's something that won't go away, and maybe she doesn't even know. Or she half knows, the way it comes out in the middle of a fight.\n\nSet up a talk, which is very different from “we need to talk” at eleven at night. In the daytime, walking, one topic only. Say what happened, how you felt and what you'd like to change. Then listen to the end, including the part that's about you.\n\nIf a month goes by and nothing has moved, you have your answer.\n\nThis only works where you can both talk without fear. If you can't, skip the talk and get help: the National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-557ad60709c08a17.webp"
+    },
+    {
+      "key": "encruzilhada",
+      "title": "You're right in the middle of the intersection",
+      "description": "No big fights and no joy either. You say hi and go back to what you were doing, and that's what brought you here.\n\nBeing worn out in general and being tired of the relationship feel exactly the same. To tell them apart: one week of sleeping properly and seeing your friends, and then a date with her like in the beginning, no phones. If it gets better, it was life. If you spend the night checking the time, it wasn't.\n\nJust don't leave her in limbo for months. The person on the other side can feel it, and gets to choose too.\n\nIf what keeps you there is fear of how she'd react, or if she's afraid of how you would, that isn't doubt anymore. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-3710d2610eeef65e.webp"
+    },
+    {
+      "key": "despedida",
+      "title": "It's time to say goodbye",
+      "description": "The serious part first. If there are threats, violence, insults or someone being watched, end it safely: don't be alone for that talk and tell someone you trust beforehand. In danger, call 911. The National Domestic Violence Hotline is free, 24/7, for anyone, men included: 1-800-799-7233. If you're under 18, go to an adult you trust, or call love is respect, the helpline for teens: 1-866-331-9474. If someone says they'll hurt themselves if it ends, take it seriously and tell their family: in danger, 911, and to talk it through, call or text 988.\n\nAnd if the one who yells, watches or threatens is you, stop today and get help. The domestic violence hotline also talks with people who want to change.\n\nIf it's none of that, and it's only the relief that came when you pictured life without her, don't wait for her to do it for you. Say it in person, short, without making up flaws. “I care about you and I don't want to be together anymore” hurts less than three months of one-word texts.\n\nThen sit with missing her without sending a “hey” at 2 a.m. For both your sakes.",
+      "image": "outcome-b952fe8b474c437e.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal border-collie | BREAK UP / WITH HER / OR NOT? | 💔 ❓ ⏳ | 10 QUESTIONS"
+  },
+  "cover": "cover-s839a8413efc4eed1.webp"
+}

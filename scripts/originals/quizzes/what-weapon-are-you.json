@@ -1,0 +1,686 @@
+{
+  "slug": "what-weapon-are-you",
+  "language": "en",
+  "version_of": "que-arma-voce-tem-descubra-sua-arma-interior",
+  "type": "PERSONALITY",
+  "title": "What weapon are you? Your mom's flip-flop got disqualified",
+  "description": "Sword, bow, spear, shield, dagger or quill? Ten everyday scenes, zero blood, to find out which weapon from the old stories is yours.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Fantasy"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "No guns here. These are the weapons from the old stories, the kind with a castle, a map and a forest, and each one solves problems its own way. The sword gets close, the bow watches from far away and the shield doesn't even attack.\n\nYou get ten scenes from everyday life, like the bakery line, a friend's moving day and a flying cockroach, and we tell you which one you'd carry. Your mom's flip-flop was disqualified for never missing.",
+    "what_youll_learn": "Whether you're a sword, bow, spear, shield, dagger, hammer, staff or quill, and how that shows up in your week: who says it to your face, who warned everybody back in March, who packs a jacket for other people. Every result comes with a compliment and a gentle scolding.",
+    "how_scoring_works": "Each answer gives 2 points to one weapon and 1 to a similar one. The highest total wins. Pick what you actually do, not what you'd do if you had a soundtrack."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Somebody cut the bakery line right in front of you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗣️",
+          "label": "I say it right there: “line starts back there, friend”",
+          "outcomeWeights": {
+            "espada": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "I saw it coming from the door",
+          "outcomeWeights": {
+            "arco": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧓",
+          "label": "I hold the spot for the older lady behind me",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤏",
+          "label": "I say one quiet sentence. They'll think about it all day",
+          "outcomeWeights": {
+            "adaga": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥐",
+          "label": "I stay put. Good bread is worth the wait",
+          "outcomeWeights": {
+            "martelo": 2,
+            "escudo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✍️",
+          "label": "The neighborhood app gets the full story, semicolons included",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-7c6ed3177ef8622f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Furniture to build, and the manual is in German",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "I start. We'll see what's left over later",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📺",
+          "label": "Three videos, plus the comments on all three",
+          "outcomeWeights": {
+            "arco": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔩",
+          "label": "I sort the screws by size on a saucer",
+          "outcomeWeights": {
+            "martelo": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫱",
+          "label": "I've been holding this shelf for fifteen minutes",
+          "outcomeWeights": {
+            "escudo": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "I build it at midnight, with nobody giving opinions",
+          "outcomeWeights": {
+            "adaga": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤔",
+          "label": "“Could that one go on the other side?” And I wait",
+          "outcomeWeights": {
+            "cajado": 2,
+            "lanca": 1
+          }
+        }
+      ],
+      "image": "question-b70d747709899224.webp"
+    },
+    {
+      "id": "q3",
+      "title": "This meeting just hit an hour and forty minutes",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "“I vote option two. Anybody against?”",
+          "outcomeWeights": {
+            "espada": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "I brought this up in March. It's in the notes",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I defend whoever's taking blame that isn't theirs",
+          "outcomeWeights": {
+            "escudo": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧮",
+          "label": "I stay quiet until it's time to say the math is off",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❓",
+          "label": "I ask one question and everyone realizes we're done",
+          "outcomeWeights": {
+            "cajado": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📧",
+          "label": "I'm already writing the email this should've been",
+          "outcomeWeights": {
+            "pena": 2,
+            "martelo": 1
+          }
+        }
+      ],
+      "image": "question-813817bb2775386b.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Flying cockroach in the living room",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "I charge with a flip-flop. Yes, the disqualified one",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎯",
+          "label": "From on top of the table, with the spray, taking aim",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧒",
+          "label": "In front of the kids and the dog, arms out",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "Lights off, I wait, it's handled. Nobody saw",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔁",
+          "label": "Swing, miss, swing, miss, swing. Got it",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎙️",
+          "label": "I narrate it live in a voice memo to my sister",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-e21c99616ba024a1.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Two friends had a fight and both came to you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👉",
+          "label": "I tell them both the same thing, to their faces",
+          "outcomeWeights": {
+            "espada": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "I already knew. Since the cookout",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "I stay with whoever's worse off until it passes",
+          "outcomeWeights": {
+            "escudo": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "All three of us, same table, tonight at seven",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💭",
+          "label": "“And what did you want to happen?”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕊️",
+          "label": "I translate each one for the other, minus the venom",
+          "outcomeWeights": {
+            "pena": 2,
+            "cajado": 1
+          }
+        }
+      ],
+      "image": "question-094a1d45a03e1e9d.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A friend is moving. What's your job?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "I'm already downstairs with the first box",
+          "outcomeWeights": {
+            "lanca": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📐",
+          "label": "I look at the door, look at the couch and say it won't fit",
+          "outcomeWeights": {
+            "arco": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "Water, bandages and a phone charger for everybody",
+          "outcomeWeights": {
+            "escudo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛗",
+          "label": "I find the freight elevator nobody knew about",
+          "outcomeWeights": {
+            "adaga": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "The fridge. Slowly, but it's going",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖊️",
+          "label": "I label every box. With jokes",
+          "outcomeWeights": {
+            "pena": 2,
+            "adaga": 1
+          }
+        }
+      ],
+      "image": "question-9a35a2601b7e6fb7.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What do people say about you when you're not there?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😬",
+          "label": "“At least they say it to your face”",
+          "outcomeWeights": {
+            "espada": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "“They called it. They totally called it”",
+          "outcomeWeights": {
+            "arco": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "“With them next to me, I'd walk into anything”",
+          "outcomeWeights": {
+            "escudo": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "“I'd barely asked and they were already back”",
+          "outcomeWeights": {
+            "lanca": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "“Took a while, but look how it turned out”",
+          "outcomeWeights": {
+            "martelo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💡",
+          "label": "“I left with the answer and didn't even notice”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        }
+      ],
+      "image": "question-dc6d0ae2af4aea18.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Video games with friends. How do you play?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Running ahead. Sometimes the team finds me later",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "From inside a bush, very far away",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💊",
+          "label": "I carry the med kit and never use it on me",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔂",
+          "label": "The same level nineteen times, until I beat it",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "I don't. I sit there saying “there's a chest behind you”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📖",
+          "label": "I read all the dialogue. ALL of it",
+          "outcomeWeights": {
+            "pena": 2,
+            "martelo": 1
+          }
+        }
+      ],
+      "image": "question-a1c07a54f48256d0.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You got blamed for something you didn't do",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👁️",
+          "label": "“Wasn't me.” With full eye contact",
+          "outcomeWeights": {
+            "espada": 2,
+            "escudo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "I pull up the text. Tuesday, 2:32 p.m.",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Fix it first, argue later",
+          "outcomeWeights": {
+            "lanca": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧒",
+          "label": "If it gets a little kid off the hook, I let it go",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "I repair what broke. Arguing doesn't glue a vase",
+          "outcomeWeights": {
+            "martelo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✉️",
+          "label": "I reply in one paragraph. Nobody had a comeback",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-f5e62475cb188b7d.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Pick a trophy for your shelf",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "A photo of me holding the microphone",
+          "outcomeWeights": {
+            "espada": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "The view from the top of the highest rock",
+          "outcomeWeights": {
+            "arco": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "A card that says “thanks for staying”",
+          "outcomeWeights": {
+            "escudo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗝️",
+          "label": "The key to a door they swore would never open",
+          "outcomeWeights": {
+            "adaga": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪵",
+          "label": "The shelf. I built it",
+          "outcomeWeights": {
+            "martelo": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍎",
+          "label": "A note from someone who learned it from me",
+          "outcomeWeights": {
+            "cajado": 2,
+            "escudo": 1
+          }
+        }
+      ],
+      "image": "question-6e20f61bde81935a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "espada",
+      "title": "Sword, no hints, just words",
+      "description": "A sword only reaches whoever's close. You have to get one step away and look them in the eye, and that's how you handle everything, including the pizza bill somebody split wrong.\n\nWhen the meeting goes around for the fourth time, you're the one who says “so, option two?” and people start breathing again. You get it wrong sometimes, sure, but you're wrong out loud and you own it at the same volume.\n\nJust leave it in the sheath at Thanksgiving. Your aunt only wanted to tell you about her knee.",
+      "image": "outcome-69d878f8fccfc5e3.webp"
+    },
+    {
+      "key": "arco",
+      "title": "Bow and arrow, from way over there",
+      "description": "You can't take an arrow back. That's why you compare five phones, read every one-star review and only then buy one. Seven months later.\n\nFrom the outside it looks like you don't care. You do, and you see everything: you're the one who said in March that July was going to be a problem. Nobody wrote it down.\n\nAt some point you have to let go of the string, okay? Not every target stands still while you make sure.",
+      "image": "outcome-9e41a5c82a9e7c24.webp"
+    },
+    {
+      "key": "lanca",
+      "title": "Spear, out ahead of everybody",
+      "description": "“Let's go” is the first thing you say anywhere, and sometimes people are still sitting down.\n\nA spear is a long stick with one point, made to open the way. You call the cable company everyone else was avoiding, send the hard text before coffee and, on moving day, you're already downstairs with the first box. It's an empty one, but still.\n\nLook over your shoulder now and then. There are people coming with you, and some of them are in flip-flops.",
+      "image": "outcome-84600d414c765200.webp"
+    },
+    {
+      "key": "escudo",
+      "title": "Shield, with a spare jacket",
+      "description": "You leave the house with an extra jacket because somebody's going to be cold. Somebody always is.\n\nOn the trail you count heads, at the party you notice who's stuck in the corner, and if anyone talks trash about a friend of yours, that conversation is over. People like that are rare, and whoever has one nearby sleeps better.\n\nBut a shield gets heavy, and you never say when your arm's tired. Say it. There's a line of people who'd love to hold it for a while.",
+      "image": "outcome-955b1d8f2d158162.webp"
+    },
+    {
+      "key": "adaga",
+      "title": "Dagger, tucked in the boot",
+      "description": "It fits in a boot and only comes out at the right moment. Half an hour without a word and then: “the bill's been wrong since the second line.” Silence. It was.\n\nYou notice everything and you keep it: who paid, who said they paid, the shortcut, the good taco place behind the gas station. Arguing with you is dangerous, because you remember what they said on Tuesday.\n\nTell people the good things you notice too. They'd like to know you saw.",
+      "image": "outcome-45b2b546813d3570.webp"
+    },
+    {
+      "key": "martelo",
+      "title": "Hammer, one more time",
+      "description": "One hit doesn't drive a nail. So what? You hit it again.\n\nThe recipe that failed twice gets a third shot, the bookcase with no manual is standing, and the door that had squeaked since 2019 stopped one Sunday. Nobody saw it happen. Everybody uses the door.\n\nJust one warning: when you're a hammer, everything looks like a nail. Sometimes they wanted to vent, not a repair.",
+      "image": "outcome-ef557d351a64351a.webp"
+    },
+    {
+      "key": "cajado",
+      "title": "Staff, with the right question",
+      "description": "Nobody looks at a staff and thinks of a fight. It holds you up, tests the ground and points the way, and you do that with people.\n\nYour friend showed up gushing about the new job and all you asked was “and your boss?” Forty minutes later she had her whole life figured out and you had finished her coffee. Winning by yelling? Exhausting.\n\nWhen the doubt is yours, you say “I'm fine” and change the subject. We noticed. Use the staff on yourself too.",
+      "image": "outcome-3dd8051cb99ff12d.webp"
+    },
+    {
+      "key": "pena",
+      "title": "Quill, commas and all",
+      "description": "They say the pen is mightier than the sword, and anyone who's ever gotten one of your long texts agrees.\n\nYou turn seventy group chat messages into “Sunday, noon, everybody bring a dish.” You save lines you overhear on the bus, write a birthday card like nobody else and have three drafts you never sent. For everyone's sake.\n\nJust don't take so long finding the perfect word that they've already left. Send it with the typo. They only want to know you thought of them.",
+      "image": "outcome-762101bdeb937c17.webp"
+    }
+  ],
+  "art": {
+    "cover": "red kangaroo | WHAT / WEAPON / ARE YOU? | ⚔️ 🏹 🛡️ | TAKE THE TEST",
+    "q3": "blue 💼 😴 \"1:40\""
+  },
+  "cover": "cover-s64882fc8e4f593b4.webp"
+}

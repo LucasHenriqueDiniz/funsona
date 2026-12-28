@@ -1,0 +1,685 @@
+{
+  "slug": "where-should-you-live-in-the-world",
+  "language": "en",
+  "version_of": "onde-devo-viver-descubra-o-lugar-ideal-para-morar",
+  "type": "PERSONALITY",
+  "title": "Where should you live in the world? One has penguins on the beach",
+  "description": "Lisbon, Vienna, Osaka, Vancouver, New York, Sydney, Cape Town or Florianópolis? Ten questions about your everyday life to find your city.",
+  "tags": [
+    "Personality",
+    "Travel",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody's opened a rental site for a place they've never set foot in. The window was gorgeous, you pictured the coffee, you pictured the cat, closed the tab and went to do the dishes.\n\nWe gathered eight cities that cause that kind of daydream and changed the question: instead of “which one's prettiest,” we ask how you wake up, what you want to see out the window and what kind of winter you can take. One of them is on an island in Brazil that you may be hearing about for the first time.",
+    "what_youll_learn": "Which of the eight has the rhythm of your day, something true about it (one has penguins on the beach) and the downside, which the rental site won't mention.",
+    "how_scoring_works": "Each answer is worth 2 points for one city and 1 for another with the same vibe. At the end you get the one with the most. The quiz doesn't look at visas, salaries or plane tickets. That's between you and your spreadsheet."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What wakes you up on a good morning?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔔",
+          "label": "A church bell and someone singing in the stairwell",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "The silence. It's like there are no neighbors",
+          "outcomeWeights": {
+            "viena": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍜",
+          "label": "The smell of street food, at seven",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌲",
+          "label": "The smell of wet pine",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚨",
+          "label": "Horns, sirens and the urge to go out",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦜",
+          "label": "Colorful birds screaming on the power line",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        }
+      ],
+      "image": "question-ab0518b9fb720f17.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Pick your ride for life",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚋",
+          "label": "A little yellow tram that climbs hills",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "A tram that's on time. ON TIME",
+          "outcomeWeights": {
+            "viena": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛴️",
+          "label": "The ferry, with a board under my arm",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥾",
+          "label": "My own two feet, on a trail",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚇",
+          "label": "The subway, even at 3 a.m.",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚙",
+          "label": "A car with sand on the seats",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-c43d36e79caf55bf.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Sunday, one in the afternoon",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐟",
+          "label": "A lunch that ends at five",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍰",
+          "label": "Cake and a newspaper, nobody rushing me",
+          "outcomeWeights": {
+            "viena": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍢",
+          "label": "I've tried six things at six stands",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "The grill's on, with the ocean right there",
+          "outcomeWeights": {
+            "sydney": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "On top of a rock, with a sandwich",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥞",
+          "label": "I just woke up. How late do they serve breakfast?",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-5cc05ee1f41595e4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Which animal do you want as a neighbor?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐧",
+          "label": "A penguin. On the beach. I'm serious",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐈",
+          "label": "A cat asleep in a window with painted tiles",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦝",
+          "label": "A raccoon that goes through the trash and stares at me",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐀",
+          "label": "A subway rat with a slice of pizza",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦜",
+          "label": "A parrot on the balcony. Not a kangaroo. Everyone asks",
+          "outcomeWeights": {
+            "sydney": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦀",
+          "label": "A crab at the edge of the lagoon",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-82179bd6a6699425.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What kind of winter will you accept?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "None",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌤️",
+          "label": "One that's almost spring",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏔️",
+          "label": "Rain in the city and snow on the mountain next door",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎄",
+          "label": "Snow, Christmas lights and hot chocolate in the square",
+          "outcomeWeights": {
+            "viena": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍜",
+          "label": "The kind of cold that ends in boiling broth",
+          "outcomeWeights": {
+            "osaka": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧥",
+          "label": "Coat in the morning, short sleeves by lunch",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-6f4948a9754b8430.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do you want to see out the window?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👕",
+          "label": "A river, orange roofs and laundry on the line",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "A mountain that's flat on top, like a table",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏮",
+          "label": "Neon signs blinking until the middle of the night",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏰",
+          "label": "A palace. It can be a small one",
+          "outcomeWeights": {
+            "viena": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌲",
+          "label": "Forest on one side and skyscrapers on the other",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌃",
+          "label": "A thousand other windows, all lit up",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        }
+      ],
+      "image": "question-bb14d55a1a8de80d.webp"
+    },
+    {
+      "id": "q7",
+      "title": "You're invited to something at six in the morning",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏄",
+          "label": "Surfing before work? I'm in",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌄",
+          "label": "Sunrise from the top. My shoes are already on",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐟",
+          "label": "The fish market. That's where breakfast is",
+          "outcomeWeights": {
+            "osaka": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Only if it's on my way home from a night out",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛶",
+          "label": "Paddling on a freezing lake. Why not?",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎣",
+          "label": "Helping pull a fishing net in on the beach",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "cidade_do_cabo": 1
+          }
+        }
+      ],
+      "image": "question-3d18b67e2a41cef2.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What do you want to overhear on the bus?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👴",
+          "label": "“My grandpa used to complain about this too”",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍚",
+          "label": "“Have you eaten today?”",
+          "outcomeWeights": {
+            "osaka": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Nothing. Everyone's reading",
+          "outcomeWeights": {
+            "viena": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌐",
+          "label": "Six languages at once",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙏",
+          "label": "“Sorry.” “No, no, I'm sorry”",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "“How's the ocean looking today?”",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-7aa6dadfa5b8f52a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "There's money left at the end of the month. Where does it go?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍣",
+          "label": "Food. Again. No regrets",
+          "outcomeWeights": {
+            "osaka": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎻",
+          "label": "A concert in a hall with a chandelier",
+          "outcomeWeights": {
+            "viena": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥾",
+          "label": "New hiking boots",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "A musical, in the last row",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏄‍♀️",
+          "label": "A used surfboard",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛽",
+          "label": "Gas, to drive the coast with nowhere to be",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-f2b18bf246077d03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What would make you stay forever?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥖",
+          "label": "The bakery knowing my order",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚙️",
+          "label": "Everything working. Everything",
+          "outcomeWeights": {
+            "viena": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "Laughing out loud in the street and nobody staring",
+          "outcomeWeights": {
+            "osaka": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "Green as far as I can see",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚦",
+          "label": "Every corner feeling like a beginning",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👵",
+          "label": "Somebody's grandma deciding I'm family now",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-3a4839510070f5c4.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lisboa",
+      "title": "Lisbon, with hills and custard tarts",
+      "description": "It gets over 2,800 hours of sun a year, and you'd spend a good share of them at a sidewalk table, swearing you're about to leave.\n\nThe city collapsed in an earthquake in 1755, got back up and hung the laundry out again. You understand that kind of thing. You like a long lunch, people who turn their complaints into songs and a neighbor who knows your business from her window.\n\nThe downside is the climb. Every street goes uphill, including the way back. Bring good shoes.",
+      "image": "outcome-50de539337bd1516.webp"
+    },
+    {
+      "key": "viena",
+      "title": "Vienna, where everything works",
+      "description": "There's a British ranking of the best cities in the world to live in, and Vienna came first in 2018, 2019, 2022, 2023 and 2024. You read that and thought “okay, but what about the tram?” It's on time.\n\nYou can spend a whole afternoon in a café there, with one slice of cake and one newspaper, and nobody gives you a look. You like quiet, old buildings that are well kept and saying four o'clock and it being four o'clock.\n\nThe downside: on Sundays almost every store is closed. Buy your bread on Saturday.",
+      "image": "outcome-28e87e1624aa97ca.webp"
+    },
+    {
+      "key": "osaka",
+      "title": "Osaka, eat until you're broke",
+      "description": "They have a word for it, kuidaore: spending everything on food until you've got nothing left. They say it with pride.\n\nSince the days of the samurai the city's been called the kitchen of Japan, and it's known for being the funniest in the country. You'd do well: you eat standing up, laugh loudly, point at the picture on the menu and in a week the guy at the stand calls you by name. The wrong name, but still.\n\nThe downside is the summer, so humid that Florida would show some respect.",
+      "image": "outcome-9e17a99d07ebe91a.webp"
+    },
+    {
+      "key": "vancouver",
+      "title": "Vancouver, between the mountain and the sea",
+      "description": "There's an enormous park, almost all of it forest, right up against downtown. You leave work, walk a little and you're in the woods.\n\nIt's for people who need green nearby and neighbors who apologize when you step on their foot. Trail in the morning, coffee in the afternoon, rain at any time. Your mood goes up ten points around trees, and Vancouver has the trees for it.\n\nThe downside is that it rains for most of the winter. Buy a good raincoat. A really good one.",
+      "image": "outcome-635bc1caec006721.webp"
+    },
+    {
+      "key": "nova_york",
+      "title": "New York, at three in the morning",
+      "description": "More than eight million people live there, and at three in the morning about twenty of them are on the same corner as you, eating.\n\nYou want to start over every Monday, see a musical from the last row, eat dinner from a country you can't find on a map and walk home talking. Small towns make you itch. Silence puts you to sleep.\n\nThe downside is the rent. We're not even going to type the number here, so we don't ruin the moment.",
+      "image": "outcome-a1220d64fe7e61b2.webp"
+    },
+    {
+      "key": "sydney",
+      "title": "Sydney, with a surfboard on the ferry",
+      "description": "There are more than a hundred beaches. You could go all summer without repeating one, and summer there starts in December, so Christmas comes in a swimsuit.\n\nYou wake up early without an alarm when there's an ocean on the way. People there surf before work, cross the harbor by ferry and show up to the meeting with wet hair. Nobody mentions it.\n\nThe downside is the distance: from almost anywhere, it's most of a day on a plane. But remember it's already tomorrow there. You can call home and tell them how it went.",
+      "image": "outcome-0b1c1ca42f084989.webp"
+    },
+    {
+      "key": "cidade_do_cabo",
+      "title": "Cape Town, with penguins on the beach",
+      "description": "The mountain there is flat on top, like a table. When the clouds roll down over it, people say somebody put the tablecloth on.\n\nThere are penguins living on the beach, flowers that grow nowhere else in the world and a road along the ocean you'd want to drive with the windows down. Fixed schedules annoy you. You want to wake up and decide: rock or water?\n\nThe downside is the water, gorgeous and freezing. Scream once and get in.",
+      "image": "outcome-72063909b0314902.webp"
+    },
+    {
+      "key": "florianopolis",
+      "title": "Florianópolis, Brazil's island of magic",
+      "description": "You went around the entire world and ended up on an island in Brazil.\n\nAlmost the whole city sits on it, with dozens of beaches, and in May the mullet season starts, with everybody on the sand helping to pull in the net. The nickname, Island of Magic, caught on with help from the witch stories that an artist named Franklin Cascaes spent his life writing down. You want to change everything, as long as there's home cooking, sand in the car and somebody's grandma nearby.\n\nThe downside is the bridge at six in the evening. Not even a witch can fix that.",
+      "image": "outcome-6bd66e29d3befd4c.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan snail*1.6 | WHERE / SHOULD YOU / LIVE? | 🌍 🧳 🏠 | 8 CITIES"
+  },
+  "cover": "cover-s1ff37109fd333673.webp"
+}
