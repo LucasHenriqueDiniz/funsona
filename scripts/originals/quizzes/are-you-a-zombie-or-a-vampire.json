@@ -1,0 +1,458 @@
+{
+  "slug": "are-you-a-zombie-or-a-vampire",
+  "language": "en",
+  "version_of": "voce-e-mais-como-um-zumbi-ou-um-vampiro-quiz-divertido",
+  "type": "PERSONALITY",
+  "title": "Are you a zombie or a vampire? Depends when you wake up",
+  "description": "Some people shuffle to the coffee maker and some only come alive after ten at night. Ten questions: are you a zombie, a vampire or the dreaded zompire?",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Horror"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "There are two kinds of undead: the kind that doesn't work in the morning and the kind that doesn't work in the daytime. The first one walks with its arms out toward the coffee maker. The second has its best ideas at midnight and none at nine.\n\nAnd there's a third kind that science hasn't wanted to look into yet: the zompire, which doesn't work in the morning, doesn't sleep at night and gets two good hours a day. We figure out which one is holding your phone.",
+    "what_youll_learn": "Whether your clock is a zombie's, a vampire's or a zompire's, what the movies made up about both (the Dracula of the book walked around in the daytime!) and a piece of advice to get each one to Friday alive.",
+    "how_scoring_works": "Each answer gives 2 points to one type and sometimes 1 to another. It's normal to come out a vampire on Saturday and a zombie on Monday. What counts is the day you're answering."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Six thirty in the morning",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧟",
+          "label": "I got up, but whoever got up wasn't me",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "I haven't gone to bed yet",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "I opened one eye. The other one's still asleep",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "My body's in the shower. My soul's on the next bus",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-63d62b2d2fdfaf5f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "First coffee of the day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫴",
+          "label": "I walk toward it with my arms out",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "At eleven at night, to start off right",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "♾️",
+          "label": "One to get up and one at night, because",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤯",
+          "label": "I've had three and still don't get the question",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-ec836c212c0e6949.webp"
+    },
+    {
+      "id": "q3",
+      "title": "It's past midnight. What happens to you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "Ideas. All the good ones",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔌",
+          "label": "Nothing. I shut down at ten, wherever I am",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👕",
+          "label": "I reorganize my closet with energy I didn't have all day",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💅",
+          "label": "My skin gets better, I swear",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-e533786c4fcf5547.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your driver's license photo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😪",
+          "label": "Eyes half open, mouth half open",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "It came out great. It's honestly annoying",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌗",
+          "label": "One side of my face is awake",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "I blinked. They took another. I blinked",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-09666b24501e8b48.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody asks you something at 8:15 a.m.",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "“Hmmm”",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌇",
+          "label": "Seen. I'll answer when it gets dark",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "I answered. I don't remember what I said",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐢",
+          "label": "I turned my head very slowly toward the voice",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "vampiro": 1
+          }
+        }
+      ],
+      "image": "question-62a6cf43f2135310.webp"
+    },
+    {
+      "id": "q6",
+      "title": "How do you move through a packed mall?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍔",
+          "label": "Dragging my feet, toward the food court",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "Along the edges, without touching anyone",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "I follow whoever's ahead of me. I don't know them",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌚",
+          "label": "I show up at closing time. It's nicer",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        }
+      ],
+      "image": "question-26c44e71ba7c6436.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What are you hungry for?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍳",
+          "label": "Brains. I mean, an egg sandwich",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "A 3 a.m. snack, by the light of the fridge",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "I eat dinner at six and again at one",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥤",
+          "label": "Red juice. It's beet, you guys",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-5e97521385bba5c0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Class or meeting on video",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📵",
+          "label": "Camera off. So is everything else",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕯️",
+          "label": "Camera on, low light, high collar",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👔",
+          "label": "Button-down on top, pajamas below",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "I talked for five minutes on mute",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-0ca25c63811ed7ea.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You're invited out at ten p.m. on a Wednesday",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚰️",
+          "label": "Wednesday? I died on Monday",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦇",
+          "label": "Finally, a decent hour",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "I'm in. We don't talk about Thursday",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "I replied Thursday morning, eyes closed",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-f8375e0d6c8095cd.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Pick a really bad superpower",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚌",
+          "label": "Sleeping on my feet on the bus and never missing my stop",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "Seeing in the dark, but only the way to the fridge",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔄",
+          "label": "Being sleepy by day and wired at night",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Vanishing from a party with nobody noticing when",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-537f8e8e7d484913.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "zumbi",
+      "title": "Zombie, until further notice",
+      "description": "You woke up at seven. Your head stayed on the pillow and sent word that it'll be in at ten.\n\nIn the movie that invented the zombie as we know it, Night of the Living Dead, from 1968, nobody says “zombie” even once. You don't need an introduction either: people hear the slippers dragging and start the coffee.\n\nWhat nobody tells you is that zombies don't quit. Sleepy, cold, in mismatched socks, you go, and you get there.\n\nGo to bed fifteen minutes earlier tonight. Just tonight. We'll talk tomorrow.",
+      "image": "outcome-bb85b393cb459036.webp"
+    },
+    {
+      "key": "vampiro",
+      "title": "Vampire, night shift",
+      "description": "Before lunch you're a rumor. After ten at night, a presence.\n\nNight is when you get the good idea, the deep clean and the conversation that matters. And hey, turning to dust in the sun isn't even in the Dracula book: he walked around by day, just weaker. That part came from a 1922 movie, Nosferatu. So your problem with mornings is all yours.\n\nYour friends know that at three in the morning there's somebody awake to listen. That has saved a lot of people's nights.\n\nClose the curtains tight and don't schedule anything at eight. Ever again.",
+      "image": "outcome-072b4ac5d203b6e8.webp"
+    },
+    {
+      "key": "zompiro",
+      "title": "Zompire, the worst of both schedules",
+      "description": "Congratulations, you're a new species. By day you drag your feet, at night you don't sleep, and between five and seven in the evening there are two wonderful hours when everything works.\n\nAt seven in the morning you swear you're going to bed early. At one, you're sorting photos from 2018 by color. The body is a zombie's and the calendar is a vampire's.\n\nThe good part is that you get along with everyone: coffee with the early birds and snacks with the night owls.\n\nPick a side for one week, just to see. If it's the side with the bed, even better.",
+      "image": "outcome-1c63aeaeb54f75a6.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime cat-asleep*1.35 | ZOMBIE / OR / VAMPIRE? | 🧟 🧛 ☕ | TAKE THE TEST"
+  },
+  "cover": "cover-s7a25b1c24b57aa86.webp"
+}

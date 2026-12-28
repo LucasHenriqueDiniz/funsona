@@ -1,0 +1,481 @@
+{
+  "slug": "which-horseman-of-the-apocalypse-are-you",
+  "language": "en",
+  "version_of": "quem-sao-voces-entre-os-quatro-cavaleiros-do-apocalipse",
+  "type": "PERSONALITY",
+  "title": "Which horseman of the apocalypse are you? Your horse is waiting",
+  "description": "Conquest, War, Famine or Death? One of them is a lot calmer than he sounds. Ten questions, no jump scares, to see which of the four horses is yours.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "All four are in chapter 6 of Revelation, the last book of the Bible. Each one rides a horse of a different color. Three of them carry something: a bow, a sword, a pair of scales. The fourth carries nothing, and he's the only one whose name is written down.\n\nThere are no predictions here and no end of the world. We took the horses, the colors and what each one carries, and asked about HOA meetings, board games and leftovers in the fridge.",
+    "what_youll_learn": "Which horse you'd be on, what the text says about each rider and where he shows up in your week. As a bonus, why Death's horse is almost the color of a fern.",
+    "how_scoring_works": "Each answer gives 2 points to one horseman and 1 to another. The highest total takes the saddle. Get three friends to play and see if you complete the set. If two of you match, share the horse."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "First things first: pick a horse",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤍",
+          "label": "The white one. Photographs beautifully",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❤️",
+          "label": "The red one, it's already trying to leave",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖤",
+          "label": "The black one, it doesn't eat much",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💚",
+          "label": "The greenish one nobody picked",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-cc657af8e4bd4957.webp"
+    },
+    {
+      "id": "q2",
+      "title": "HOA meeting",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗝️",
+          "label": "I left running the building. I was only dropping off a key",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥊",
+          "label": "My parking spot? Oh, let's talk about my parking spot",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "I want to see the elevator invoice, line by line",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "I spoke once, at the end, and the meeting was over",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-b8455c92346c2154.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Board game night with the family",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚩",
+          "label": "I already own half the map",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "The board got flipped. Who did it isn't important",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏦",
+          "label": "I'm the bank, and the bank doesn't make mistakes",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "I wait for everyone to get tired and win at 2 a.m.",
+          "outcomeWeights": {
+            "morte": 2,
+            "conquista": 1
+          }
+        }
+      ],
+      "image": "question-d129c423c5d98dc1.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Nobody can pick a movie",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "▶️",
+          "label": "I picked. It's already playing",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "I defended mine until somebody cried",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🆓",
+          "label": "Whatever's included. Renting? Never",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💤",
+          "label": "Doesn't matter, all movies end",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-3e7333299739a715.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody touched your leftovers in the fridge",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏴",
+          "label": "The entire fridge is mine now",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔎",
+          "label": "Who was it? WHO WAS IT?",
+          "outcomeWeights": {
+            "guerra": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫒",
+          "label": "I had counted the olives",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "I just smiled. It was back the same day",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-df8eac8014407fc8.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do people feel when you walk into a room?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "That it's finally happening",
+          "outcomeWeights": {
+            "conquista": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍿",
+          "label": "That there's about to be something to talk about",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💳",
+          "label": "That they should hide the receipt",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "A silence. Then somebody offers me coffee",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-8d418514fee5f759.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Flash sale at the mall",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥇",
+          "label": "I was first through the door. No idea what they sell",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍟",
+          "label": "A lady and I grabbed the same air fryer. What a warrior",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "It was cheaper in August. I have a photo",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "I'll wait. Stores close too",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-f83700d063cf41ee.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Group project",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I already split up the parts. You're welcome",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "I argued with the one who did nothing. It felt good",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📊",
+          "label": "I have a record of who did how much",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏰",
+          "label": "I am the deadline. People see me and remember",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-258ff088e9c1b130.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Bathroom line at the party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪜",
+          "label": "I started another line, for the one upstairs",
+          "outcomeWeights": {
+            "conquista": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✊",
+          "label": "“SOMEBODY'S TAKING THEIR TIME IN THERE!”",
+          "outcomeWeights": {
+            "guerra": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚱",
+          "label": "I don't need it. Water was six dollars",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "My turn will come. Everyone's does",
+          "outcomeWeights": {
+            "morte": 2,
+            "conquista": 1
+          }
+        }
+      ],
+      "image": "question-dc7ca6216f6575ad.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What lets you sleep in peace?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "The whole to-do list, crossed off",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Having said what I thought",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💡",
+          "label": "Checking that every light is off",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Having called my grandma. That one I don't put off",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-8cbd57a6ba2d67aa.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "conquista",
+      "title": "Conquest, on the white horse",
+      "description": "First in line: he shows up with a bow in his hand and a crown somebody gave him. The book never even says his name. “Conquest” is what people started calling him later.\n\nIt fits. You also end up with titles nobody voted on. You helped out at the school bake sale one afternoon and within a month it was yours, with a logo. Some people grumble. Everybody goes to the bake sale.\n\nA crown is heavy. Now and then, ask if people actually want to go where you're taking them. They almost always do, and they like being asked.",
+      "image": "outcome-f0864fe0115e61c4.webp"
+    },
+    {
+      "key": "guerra",
+      "title": "War, on the red horse",
+      "description": "They gave him a big sword, and the text says he takes peace from the earth. You took peace from a customer service rep, which is a start.\n\nYou argue about prices, you argue about the ref, you argue about whether a hot dog is a sandwich. But it's not out of meanness: half your fights were for somebody else, somebody shyer who was about to get ripped off.\n\nSave some peace for the people who live with you. At home you can lower the sword and ask “you didn't mean it, right?” They almost never did.",
+      "image": "outcome-533aba021eaa8b7f.webp"
+    },
+    {
+      "key": "fome",
+      "title": "Famine, on the black horse",
+      "description": "No sword on this one. He's holding a pair of scales, and a voice calls out the price of wheat and barley. He's the horseman of inflation. Literally.\n\nThat's you at the store, announcing that the bag got smaller and the price didn't. You make the month stretch, know what's in the pantry and have never thrown out half a lemon. The people you live with complain until the day money's short and you have some.\n\nScales work both ways. Buy the good cheese once a month. You've earned it.",
+      "image": "outcome-12e75900ef22b6be.webp"
+    },
+    {
+      "key": "morte",
+      "title": "Death, on the pale green horse",
+      "description": "Relax! He's the calmest of the four, and the only one whose name is in the book. The horse's color, in Greek, is chloros, a pale green, from the same family as chlorophyll. The animal is practically a fern.\n\nYou're the one who doesn't panic. Deadlines end, lines end and meetings, thank God, end too. When everyone's yelling, people look at your face to see if it's serious.\n\nAnd because you know everything passes, you're the one who calls, who goes to the graduation, who says “I love you” at the airport. Keep going.\n\nIf this subject is heavy for you right now, for real, talk to someone. In the US and Canada you can call or text 988, any time.",
+      "image": "outcome-3f37e157d0dae83b.webp"
+    }
+  ],
+  "art": {
+    "cover": "grape horse | WAR, / FAMINE / OR DEATH? | ⚔️ ⚖️ 💀 👑 | WHICH HORSEMAN?"
+  },
+  "cover": "cover-s486364193a01fc6d.webp"
+}

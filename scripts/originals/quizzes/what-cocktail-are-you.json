@@ -1,0 +1,685 @@
+{
+  "slug": "what-cocktail-are-you",
+  "language": "en",
+  "version_of": "qual-e-o-seu-coquetel-exclusivo-descubra-seu-drink-perfeito",
+  "type": "PERSONALITY",
+  "title": "What cocktail are you? Negroni, margarita and 6 more (21+)",
+  "description": "Caipirinha, mojito, margarita, negroni or Moscow mule? Ten questions about your personality, and every result has an alcohol-free version. 21+ only.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Food"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "This one's for people 21 and over, and it's about personality, so nobody here is telling you to drink. There's a cocktail that came out of unsold stock, one that started as a customer complaint and one that, by decree, can only be from Brazil. Each has its own way of being, like people.\n\nThe questions are about costume parties, living rooms and the end of the night. And every result comes with an alcohol-free version that suits you just as well. If you drink, don't drive, and if you don't want to drink, you don't have to explain.",
+    "what_youll_learn": "Which of the eight classics has your personality, a short story about it (some were made up by the bars themselves) and how to make an alcohol-free version at home.",
+    "how_scoring_works": "Each answer gives 2 points to one cocktail and 1 to another. The highest total wins. Nothing here measures how much you drink, or wants to know. It only measures how long you take to get ready."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Costume party. What are you going as?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪘",
+          "label": "A drum",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌺",
+          "label": "Flower behind my ear, done",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕴️",
+          "label": "All black. The costume is “none of your business”",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎩",
+          "label": "Same one as in 1998. It still fits",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💀",
+          "label": "A skeleton, with a lot of glitter",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☕",
+          "label": "A mug. Yes, a mug",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        }
+      ],
+      "image": "question-d35b5e1938977b59.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What's your spot in the house?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "The backyard",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪴",
+          "label": "The porch, with the plants",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "The armchair. It's shaped like me",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍳",
+          "label": "Standing in the kitchen, where the conversation's better",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪞",
+          "label": "In front of the mirror, fixing my collar",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫒",
+          "label": "At the table, with cheese, olives and opinions",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        }
+      ],
+      "image": "question-19efe96da94e019d.webp"
+    },
+    {
+      "id": "q3",
+      "title": "“You're difficult,” they said",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "“How nice of you to notice”",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "“Me? Come sit, eat something”",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍋",
+          "label": "“Not difficult. It's just the lime”",
+          "outcomeWeights": {
+            "margarita": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💭",
+          "label": "I think about it for a week",
+          "outcomeWeights": {
+            "mojito": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "“Good ice is difficult. I'm fine”",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔁",
+          "label": "“Try again”",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        }
+      ],
+      "image": "question-5f2753d842475ee2.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What song plays when you walk in?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪘",
+          "label": "Live drums, mistakes and all",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "Salsa, at eleven in the morning",
+          "outcomeWeights": {
+            "mojito": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎷",
+          "label": "Jazz, very low",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎤",
+          "label": "The one everyone sings wrong",
+          "outcomeWeights": {
+            "margarita": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕵️",
+          "label": "A spy movie soundtrack",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "A beach song, even in January",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        }
+      ],
+      "image": "question-dfc4ab62a6da863a.webp"
+    },
+    {
+      "id": "q5",
+      "title": "You're meeting someone at eight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "7:55, wearing perfume",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛁",
+          "label": "Eight is when I start getting ready",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙋",
+          "label": "I'm there, and I already know the whole place",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Eight-ish. I brought people",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕗",
+          "label": "Eight on the dot, at the back table",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "I walked over and stopped to look at the water",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-a489639c8b54ee53.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What do you notice first about someone?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😄",
+          "label": "If they laugh easily",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👞",
+          "label": "Their shoes",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏳",
+          "label": "If there's still something to talk about after ten minutes",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤵",
+          "label": "How they treat the person serving them",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔀",
+          "label": "If they're okay changing the plan halfway",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌳",
+          "label": "If the sun's in their eyes. I give them my spot",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-7bf9802eef0078c1.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Which vacation photo do you post?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦶",
+          "label": "Hammock, ocean and my foot",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "None. I send it to three people",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛲",
+          "label": "An old square and a table on the sidewalk",
+          "outcomeWeights": {
+            "negroni": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👯",
+          "label": "Me with five people I met yesterday",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍉",
+          "label": "A market, fruit and my sunburned face",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥶",
+          "label": "Somewhere freezing. I was in flip-flops",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-f01ffb71c497b55e.webp"
+    },
+    {
+      "id": "q8",
+      "title": "The dinner you cooked went completely wrong",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍋",
+          "label": "I squeeze one more lime and serve it",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥘",
+          "label": "I invent another dish with what's left",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "I act like it was meant to be that way",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "I go back to the original recipe",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤌",
+          "label": "I complain, elegantly",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌿",
+          "label": "I go get some air and come back with a leaf in my hair",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-6ec06887da389f4f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which compliment gets you every time?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "“It's never a bad time with you”",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "“So classy”",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "“You haven't changed a bit”",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "“Everything's a story with you”",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "“I can breathe when you're around”",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎓",
+          "label": "“You're an acquired taste, and I studied”",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        }
+      ],
+      "image": "question-d6a8bce6b8cb6a33.webp"
+    },
+    {
+      "id": "q10",
+      "title": "End of the night. Where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Singing on the sidewalk",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💨",
+          "label": "Gone. Nobody saw when",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏖️",
+          "label": "Asleep in a beach chair",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "In the last conversation, the one that matters",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥐",
+          "label": "Rounding everyone up for breakfast",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Helping stack the chairs",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "mojito": 1
+          }
+        }
+      ],
+      "image": "question-c8415c0cceb347cc.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "caipirinha",
+      "title": "Caipirinha, life of the backyard",
+      "description": "There's an actual decree: a caipirinha is Brazilian, made with Brazil's own sugarcane liquor, lime and sugar. Everything else is an imitation with a tiny umbrella.\n\nYou're easy to make and impossible to copy. You show up with extra people, sing on the sidewalk, laugh at your own disasters and turn a driveway into an event. You go a little sour when the line doesn't move, and it passes.\n\nJust don't confuse “it's all good” with “I'm good.” The first one is what you tell other people.\n\nAlcohol-free: lime squeezed on the spot, sugar, lots of ice and sparkling water.",
+      "image": "outcome-ff820fb461f372de.webp"
+    },
+    {
+      "key": "mojito",
+      "title": "Mojito, with a leaf in your hair",
+      "description": "It's from Cuba: mint, lime, sugar, rum and soda water. It's refreshing even in a photo.\n\nYou air the place out. You walk into a stuffy room and somebody opens a window without knowing why. You like plants, porches, taking the long way so you pass by the water, and don't understand people who eat lunch facing a wall.\n\nJust watch out for anyone who crushes you too hard. Good mint only needs a gentle press.\n\nAlcohol-free it even has its own name, nojito: mint, lime, sugar, bubbles and ice. Hardly anyone can tell.",
+      "image": "outcome-2503e22380b61d54.webp"
+    },
+    {
+      "key": "margarita",
+      "title": "Margarita, salt on the rim",
+      "description": "About five people swear they invented this one, and each story is better than the last. It could only be you.\n\nYou're up for anything, change the plan halfway, meet five strangers and take them all to breakfast. Inside it's pure balance: sweet, sour and salty in the same sentence. People who only saw the glitter missed the best part.\n\nGo to bed early once this week. The party won't end without you, we'll hold it down.\n\nAlcohol-free: lime and orange juice, a little sugar, crushed ice and the salt on the rim, which is what matters.",
+      "image": "outcome-365a18551585f920.webp"
+    },
+    {
+      "key": "pina_colada",
+      "title": "Piña colada, on beach time",
+      "description": "It's been Puerto Rico's official drink since 1978, and there's more than one place there fighting to say they invented it. While they fight, you're in the hammock.\n\nPineapple, coconut and no hurry at all. You say eight, start getting ready at eight and show up in such a good mood that nobody remembers to complain. You've got sweetness to spare and don't apologize for it.\n\nOne favor: answer whoever's waiting. “On my way” doesn't count. We know you're in a towel.\n\nAlcohol-free it's almost dessert: pineapple, coconut milk and ice in the blender.",
+      "image": "outcome-62455671dc595386.webp"
+    },
+    {
+      "key": "negroni",
+      "title": "Negroni, an acquired taste",
+      "description": "The story goes that it was born in Florence around 1919, when a count asked for his usual drink, only stronger. Nobody can quite prove there was a count. The recipe is real, though, and it's stubborn: three equal parts and done.\n\nYou don't sweeten yourself to please anyone either. You've got opinions, you've got bitterness and you've got a table in the back where the best conversation of the night happens. Anyone who didn't like you right away comes back in two years to apologize.\n\nSmile when you walk in. It saves the two years.\n\nAlcohol-free: orange juice, a little grapefruit and tonic water, which brings the bitterness.",
+      "image": "outcome-176d20d99d88c056.webp"
+    },
+    {
+      "key": "old_fashioned",
+      "title": "Old fashioned, the old way",
+      "description": "The name started as a complaint: in the 1800s bars began getting creative, and customers asked for it “the old-fashioned way.” That's you at a restaurant when they swap the menu for a QR code.\n\nYou've got an armchair, one good jacket and five friendships that are twenty years old. You notice how someone treats the waiter and decide everything from there. You stay to the end to help stack the chairs.\n\nTry something new this month. If it's bad, you get a new complaint.\n\nAlcohol-free: strong black tea, iced, orange peel and a tiny bit of sugar. In the short glass, of course.",
+      "image": "outcome-5d31227b18bbacb8.webp"
+    },
+    {
+      "key": "dry_martini",
+      "title": "Dry martini, one olive",
+      "description": "There was already a recipe by that name in a Paris book in 1904. Ever since, people have argued about one thing: how much vermouth. A little. No, less.\n\nYou're like that, always taking away instead of adding. Simple clothes that fit, short sentences, leaving without a goodbye. People call it cold. It's editing.\n\nLet something spill over now and then: a dumb joke, one extra hour. Elegant people get crumbs in their laps too.\n\nAlcohol-free: very cold tonic water, a few drops of lemon and a little olive brine, in the pretty glass.",
+      "image": "outcome-99caea7f4434461a.webp"
+    },
+    {
+      "key": "moscow_mule",
+      "title": "Moscow mule, in the copper mug",
+      "description": "There's nothing Moscow about it. It's American, from the 1940s, and the story is that it came out of unsold stock: one guy had vodka nobody was buying, the other had ginger beer nobody was buying.\n\nIt's your biography. You put leftovers together and a good idea comes out. You fit in anywhere, go out in the cold in flip-flops and find improvising more fun than planning.\n\nFinish one plan all the way, just to see what it's like. Some people say it's nice.\n\nAlcohol-free it's almost the same: ginger beer, lime and lots of ice, in the mug. The mug does half the work.",
+      "image": "outcome-cab4ca0348c0d775.webp"
+    }
+  ],
+  "art": {
+    "cover": "orange toucan | WHAT / COCKTAIL / ARE YOU? | 🍹 🍋 🧊 | 21+ ONLY"
+  },
+  "cover": "cover-s5aa8d6a62f3ea323.webp"
+}

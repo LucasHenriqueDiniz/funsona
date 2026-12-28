@@ -1,0 +1,483 @@
+{
+  "slug": "is-it-love-or-friendship",
+  "language": "en",
+  "version_of": "e-amor-ou-amizade-desvende-suas-verdadeiras-emocoes",
+  "type": "PERSONALITY",
+  "title": "Is it love or friendship? For people who've already asked everybody",
+  "description": "You thought the sauce stain on their shirt was cute. Is that friendship? Ten questions about what you feel for that person. The result stays with you.",
+  "tags": [
+    "Love",
+    "Friendship",
+    "Relationships"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "You've already asked three friends, your sister and the mirror. It was a tie. Now ask us, since we don't know either of you and aren't on anybody's side.\n\nThese are ten scenes with that person: a hug that lasted one second too long, a text that just said “hey,” a sauce stain. Think about them, not about how you'd like it to be, and pick fast.",
+    "what_youll_learn": "Whether this is friendship, a crush, love or everything mixed together, and what you can do with the answer without ruining what you two already have. There's one small step in each result.",
+    "how_scoring_works": "Each answer adds 2 points to one feeling and 1 to another. The one with the most wins. The result only shows up for you and isn't saved, so you can be honest without fear of a screenshot. And nobody feels just one thing: this is a clue, not a verdict. The phone numbers are for the US. Anywhere else, go with your local emergency number."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You got a text from them",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐸",
+          "label": "A meme. I sent one back",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "I read it four times. It said “hey”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "I already know we'll be talking until late",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "It made me happy, and I got mad that it made me happy",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-2540ccdf45bdf76e.webp"
+    },
+    {
+      "id": "q2",
+      "title": "They spilled sauce on their shirt",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "I took a picture and sent it to the group",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😍",
+          "label": "It was cute. I thought SAUCE was cute",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧻",
+          "label": "I passed them a napkin and we laughed together",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥤",
+          "label": "I went to help, froze and offered water",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-af230bb60390ef23.webp"
+    },
+    {
+      "id": "q3",
+      "title": "They've got a date tonight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👗",
+          "label": "I help pick the outfit",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "My stomach feels weird. And we barely know each other",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌧️",
+          "label": "It hurts, and I still want it to go well for them",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "I help pick the outfit and then stare at a wall",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-17769fccd22e9a8f.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What do you really know about them?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗃️",
+          "label": "Everything. Including what they wish I'd forget",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚌",
+          "label": "Their name, their smile and which bus they take",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "Their fears, their quirks and their sandwich order",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "A lot, but lately they seem like someone else",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-434905caea1703fa.webp"
+    },
+    {
+      "id": "q5",
+      "title": "The goodbye hug",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "A fist bump and three pats on the back",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "I spent three days remembering the perfume",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "♾️",
+          "label": "Nobody let go first",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "It lasted one second too long. Was it just me?",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-b5616bec712100ab.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Your day was awful. What do you want?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍟",
+          "label": "To complain to them and eat something fried",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "For them not to see me looking like this",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "To sit next to them without having to talk",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "To call. But what if they think I call too much?",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-127143f908f7342d.webp"
+    },
+    {
+      "id": "q7",
+      "title": "And their flaws?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "I have a list, and they have mine",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😇",
+          "label": "What flaws?",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "I know them, they annoy me, and I stay",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😬",
+          "label": "Some turned into charm. That worries me",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-a00e8983ab3361d4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Picture them in five years, at a wedding",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "I give the toast, and it's funny",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "I can't even picture next week",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💞",
+          "label": "In my head, it's our wedding",
+          "outcomeWeights": {
+            "romance": 2,
+            "encantamento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "I give the toast, and my voice is a little weird",
+          "outcomeWeights": {
+            "misturado": 2,
+            "amizade": 1
+          }
+        }
+      ],
+      "image": "question-ef75b74acdd7abb7.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What do your friends say about it?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👫",
+          "label": "“You two are like siblings”",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "“But you don't even really know them”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙄",
+          "label": "“When are you two going to admit it?”",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "I asked everyone. It was a tie",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-3de50e0fd92b77c0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "If you told them how you feel, what would scare you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Told them what?",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "Them asking “sorry, who are you?”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❤️",
+          "label": "Nothing that hurts more than not saying it",
+          "outcomeWeights": {
+            "romance": 2,
+            "encantamento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💔",
+          "label": "Losing the friendship. That's what stops me",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-1c2e89d9427886f5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "amizade",
+      "title": "It's friendship, one of the good ones",
+      "description": "Three pats on the back and a meme. Question answered.\n\nYou know this person's worst flaws, you've helped them pick an outfit to go out with someone else, and you didn't feel a thing. What you've got is just as rare: someone who laughs at you to your face and shows up when there's trouble. Some people spend their whole lives looking for a relationship and never find that.\n\nIf anyone asks “so, you two?”, you can say it's better than that. Then take them out for something fried.\n\nA good friend doesn't threaten you or control you. If that happens, tell someone. The National Domestic Violence Hotline is 1-800-799-7233, and love is respect, for teens, is 1-866-331-9474. Both are free, 24/7.",
+      "image": "outcome-ef4484284b47ac89.webp"
+    },
+    {
+      "key": "encantamento",
+      "title": "It's a crush, and it's still loading",
+      "description": "You read a text four times, and the text said “hey.”\n\nIt's delicious, and it's real: your heart races, even sauce is cute. But half of this person is your imagination, filling in the blanks. You still need to see how they treat the waiter, what they do when they lose a game and whether they laugh at your bad jokes.\n\nHold the big confession for now and just talk. Bring up something other than the bus and see if the real person is as good as the one in your head. Sometimes they're better.\n\nJust don't let the crush excuse somebody who humiliates you, controls you or scares you. If that happens, tell someone. The National Domestic Violence Hotline is 1-800-799-7233, and love is respect, for teens, is 1-866-331-9474. Both are free, 24/7.",
+      "image": "outcome-81439f606d99b624.webp"
+    },
+    {
+      "key": "romance",
+      "title": "It's love. There, we said it",
+      "description": "You know the quirks, the fears and the sandwich order, and you stay. It hurts to picture them with someone else, and you'd still want it to go well for them.\n\nThis stopped being a crush a while ago. And from your answers, the people around you have noticed. The only one who doesn't know is them.\n\nTell them. No speech and no audience, somewhere they can say yes, no or “I need to think.” If it's no, respect it and let time do its work. If it's yes, we want an invitation.\n\nLove doesn't use fear, threats or control. If there's any of that in there, tell someone. The National Domestic Violence Hotline is 1-800-799-7233, and love is respect, for teens, is 1-866-331-9474. Both are free, 24/7.",
+      "image": "outcome-1d8014f04838fb53.webp"
+    },
+    {
+      "key": "misturado",
+      "title": "It's mixed, and even your friends are split",
+      "description": "One extra second in a hug, and you spent the week doing the math.\n\nFriendship and love are built from the same parts: texts, laughing, missing someone, taking care. That's why it's so confusing when one starts turning into the other, or when you're lonely and the coolest person in your life is right there.\n\nGive yourself three weeks, without telling anyone. Notice whether you miss them or just miss company, and whether the idea of seeing them with someone bothers you every day or only when you're bored. Then you'll know.\n\nA strong friendship can usually take an honest question. What nobody has to take is fear, threats or control. If that happens, tell someone. The National Domestic Violence Hotline is 1-800-799-7233, and love is respect, for teens, is 1-866-331-9474. Both are free, 24/7.",
+      "image": "outcome-c4a47085558f1894.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink+blue ducklings | LOVE / OR JUST / FRIENDS? | ❤️ 🤝 ❓ | TAKE THE TEST"
+  },
+  "cover": "cover-sb341bc9dd9f8049f.webp"
+}

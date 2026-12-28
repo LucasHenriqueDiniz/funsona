@@ -1,0 +1,577 @@
+{
+  "slug": "truth-or-dare-personality-test",
+  "language": "en",
+  "version_of": "teste-de-personalidade-divertido-e-revelador-3",
+  "type": "PERSONALITY",
+  "title": "Truth or dare personality test: what you pick gives you away",
+  "description": "The bottle stopped on you. Ten rounds of truth or dare that show which of the Big Five personality traits is the loudest one in you.",
+  "tags": [
+    "Personality",
+    "Party",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody lies as badly as in a circle of truth or dare. Someone swears they're chill, the bottle stops on them, and in three seconds the whole room knows who they are.\n\nThere's a way of describing personality with five big traits: openness, conscientiousness, extraversion, agreeableness and emotional stability. Everybody has all five, in different amounts. Here there are ten rounds to see which one shows up first in you. It's a game, not an exam.",
+    "what_youll_learn": "Which of the five traits is the loudest in you, what it means without big words and a dare to take home, since the bottle did stop on you.",
+    "how_scoring_works": "Each answer gives 2 points to one trait and 1 to another. The highest total is your result, and the other four are still in there, just quieter. None is better. A good circle has all five."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The bottle stopped on you. Truth or dare?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "Dare, but one I've never done",
+          "outcomeWeights": {
+            "abertura": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📏",
+          "label": "What are the rules? Is there a time limit?",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "DARE!",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "Whatever you all want",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Truth. Go ahead and ask",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "conscienciosidade": 1
+          }
+        }
+      ],
+      "image": "question-18425f1fe3d55422.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Truth: what still embarrasses you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Nothing. It turned into my best story",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📓",
+          "label": "My poetry phase. I kept the notebooks",
+          "outcomeWeights": {
+            "abertura": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📄",
+          "label": "A paper I turned in with the wrong name on it. In 2014",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💔",
+          "label": "Something I said that hurt someone",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "conscienciosidade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "There used to be something. It passed",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "extroversao": 1
+          }
+        }
+      ],
+      "image": "question-c6c2448abac2143f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Dare: call someone and sing “Happy Birthday”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👽",
+          "label": "In a language I just made up",
+          "outcomeWeights": {
+            "abertura": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "First I check it isn't actually their birthday",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "On speaker, with the whole room as the choir",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "To my grandma. She's going to love it",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏱️",
+          "label": "Call, sing, hang up. Next",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "conscienciosidade": 1
+          }
+        }
+      ],
+      "image": "question-73687b47962601e7.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Truth: what's in your last open tab?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐙",
+          "label": "“Do octopuses dream?”",
+          "outcomeWeights": {
+            "abertura": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📊",
+          "label": "A spreadsheet. Don't judge me",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎟️",
+          "label": "Three parties on the same day",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎁",
+          "label": "A present for a friend. It's two months away",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "conscienciosidade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌦️",
+          "label": "The weather",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "amabilidade": 1
+          }
+        }
+      ],
+      "image": "question-513a996ff49b6f7d.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Dare: swap something you're wearing with the person next to you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "I always wanted to know what wearing this is like",
+          "outcomeWeights": {
+            "abertura": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⌚",
+          "label": "I'll swap my watch. It's an item",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "I'm already on the runway",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧣",
+          "label": "I give them my scarf. They're cold",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "Swapped a sock. Shall we go on?",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "conscienciosidade": 1
+          }
+        }
+      ],
+      "image": "question-2242d35d8f9abfeb.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Truth: what do you do when it all goes wrong?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔬",
+          "label": "I want to know why, and then I start something else",
+          "outcomeWeights": {
+            "abertura": 2,
+            "conscienciosidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "A list of what's left",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📞",
+          "label": "I call five people",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫂",
+          "label": "First I check if everyone else is okay",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "I sleep. I'll deal with it tomorrow",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "abertura": 1
+          }
+        }
+      ],
+      "image": "question-8a7cd751a8001047.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Dare: start a conversation with a stranger",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦑",
+          "label": "I ask what's the weirdest thing they've ever eaten",
+          "outcomeWeights": {
+            "abertura": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧾",
+          "label": "I prepare my line first",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📇",
+          "label": "I came back with their number and their cousin's",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐶",
+          "label": "I complimented their dog. They were so happy",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👍",
+          "label": "“Hi, this is a dare.” Done",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "conscienciosidade": 1
+          }
+        }
+      ],
+      "image": "question-b92f6d983e5184d1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Truth: what annoys you the most?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔁",
+          "label": "Every day being the same",
+          "outcomeWeights": {
+            "abertura": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕰️",
+          "label": "Making a plan and not sticking to it",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛗",
+          "label": "Silence in an elevator",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "Seeing someone treated badly",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "conscienciosidade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌬️",
+          "label": "Not much, and not for long",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "amabilidade": 1
+          }
+        }
+      ],
+      "image": "question-81ad42a9547c712a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Dare: ten minutes without your phone",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎲",
+          "label": "I've already invented a game with a bottle cap",
+          "outcomeWeights": {
+            "abertura": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "Nine minutes and forty seconds left. I'm counting",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😄",
+          "label": "Ten minutes talking to you all? Easy",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👩‍👧",
+          "label": "Great. Tell me how your mom's doing",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "It's over? I didn't notice",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "abertura": 1
+          }
+        }
+      ],
+      "image": "question-15f45418279fe9b0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Last round, and you pick everybody's dare",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎓",
+          "label": "Everyone teaches something nobody here knows",
+          "outcomeWeights": {
+            "abertura": 2,
+            "amabilidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧹",
+          "label": "Clean up the living room. I'm serious",
+          "outcomeWeights": {
+            "conscienciosidade": 2,
+            "estabilidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕺",
+          "label": "Dance. On the sidewalk",
+          "outcomeWeights": {
+            "extroversao": 2,
+            "abertura": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "Compliment the person next to you, eye contact included",
+          "outcomeWeights": {
+            "amabilidade": 2,
+            "extroversao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛏️",
+          "label": "Go to bed. It's three in the morning",
+          "outcomeWeights": {
+            "estabilidade": 2,
+            "conscienciosidade": 1
+          }
+        }
+      ],
+      "image": "question-e17cc5d56f1948f2.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "abertura",
+      "title": "Openness, with a tab open about octopuses",
+      "description": "This trait is about curiosity, imagination and a taste for new things. Yours is way up there.\n\nYou ask for the dare you've never done, keep old poetry notebooks and start five things with the same spark in your eye. Nobody gets bored next to you. The price is the sixth thing, which also looks amazing.\n\nYour dare: pick one of the five and finish it this month. There'll be a boring part in the middle. That's normal. The good part comes after it.",
+      "image": "outcome-3abaebf17e7aa491.webp"
+    },
+    {
+      "key": "conscienciosidade",
+      "title": "Conscientiousness, who asked about the rules",
+      "description": "It's a long word, and you read it to the end, which says it all. It's about organization, discipline and keeping your word. In a 1991 review of studies, it was the trait linked to doing well at work in every kind of job they looked at.\n\nYou swapped your watch because “it's an item.” Genius, technically. You're who the group trusts with the money, the keys and the schedule.\n\nYour dare: one afternoon with no plan. Planning the afternoon with no plan doesn't count.",
+      "image": "outcome-52e265d1a7e9cfd6.webp"
+    },
+    {
+      "key": "extroversao",
+      "title": "Extraversion, already dancing on the sidewalk",
+      "description": "It's not just talking a lot. It's liking people, movement and things happening, and leaving the party with more energy than you brought.\n\nYou came back from the dare with their number and their cousin's number. You get the chorus going, introduce everybody, turn embarrassment into a good story, and on the night you don't show up people go home early without knowing why.\n\nYour dare: ride an elevator in silence with somebody. Sometimes the other person is just resting. It's four floors. You can do it.",
+      "image": "outcome-3937f83cf1d8c1aa.webp"
+    },
+    {
+      "key": "amabilidade",
+      "title": "Agreeableness, who gave away the scarf",
+      "description": "It's about cooperation, trust and taking care of others. If this trait were a person, it'd be asking if you want some water.\n\nYou called your grandma in the middle of the game, complimented a stranger's dog and already bought a present two months early. People let their guard down around you, and that's worth more than winning the game.\n\nYour dare: the next time someone asks “what do you want?”, answer. With one thing. “Whatever you want” doesn't count anymore.",
+      "image": "outcome-a47844f968f3e7ad.webp"
+    },
+    {
+      "key": "estabilidade",
+      "title": "Emotional stability, who answered and spun again",
+      "description": "It's about how much we wobble when things get rough. You wobble very little.\n\nCalled, sang, hung up. Next. While the group was yelling, you'd already checked the weather. You're not cold. You just know that almost everything passes, and people breathe easier when they look at your face. And there's nothing wrong with people who wobble more, okay? They just feel it louder.\n\nYour dare: say something when it doesn't pass. From the outside nobody can tell. An “I'm not okay today” from you is worth a siren.",
+      "image": "outcome-7337154e1f8f1c68.webp"
+    }
+  ],
+  "art": {
+    "cover": "indigo grey-parrot | TRUTH OR / DARE: / WHO ARE YOU? | 🤫 🎲 🔥 | 10 ROUNDS"
+  },
+  "cover": "cover-s815046dd9ec3fff5.webp"
+}

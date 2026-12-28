@@ -1,0 +1,468 @@
+{
+  "slug": "are-you-a-werewolf-or-a-vampire",
+  "language": "en",
+  "version_of": "voce-e-um-lobisomem-ou-um-vampiro-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Are you a werewolf or a vampire? One side is already howling",
+  "description": "Some people howl and some vanish in a cape. Answer 11 scenes, from the blood test to the road trip, and find out which side you were born on.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Horror"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "This feud is old and nobody gets to stay neutral. On one side, the howlers: noise, hugs, hunger and a pack. On the other, the cape crowd: silence, elegance, a long memory and no patience whatsoever for the sun.\n\nThere are eleven questions, an odd number on purpose, so there's no tie. There's no “a little of both” here. Pick a side and own it.",
+    "what_youll_learn": "Whether there's a werewolf or a vampire living inside you, and what that explains: why you're loud when you arrive, why you disappear for three weeks, why you apologized with food or why you still haven't apologized.",
+    "how_scoring_works": "Each answer gives 2 points to one side and nothing to the other. With 11 questions, somebody always wins. If it was 6 answers to 5, make peace with your other side, because it eats dinner there too."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You're invited to a house you've never been to",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "I only come in if I'm properly invited. Manners",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "I stand on the porch until somebody insists",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍗",
+          "label": "I'm already in, and I already found the kitchen",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "First I talk to the dog",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-89369b42b6a7d106.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Haircuts",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦁",
+          "label": "Got one Thursday. I need another one",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍃",
+          "label": "It's loose, it's alive, leave it alone",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📏",
+          "label": "Half an inch, straight, same person as always",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕰️",
+          "label": "Same cut since 1814. I mean, 2014",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-a4e104ef103b8d6e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What are you like when you're mad?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "The whole building hears it. Then it's over",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "I have to go walk it off or I'll growl",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫖",
+          "label": "More polite than ever. Run",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "I write it down. I have eternity",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-bb77b4af6656374a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Pick a place to live",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕯️",
+          "label": "Old building, heavy curtains, an elevator that creaks",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "Way up high, with the city lit up below",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦗",
+          "label": "By the woods, with a yard and crickets",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "Anywhere the whole family fits",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-2630c40cd4afe783.webp"
+    },
+    {
+      "id": "q5",
+      "title": "You're getting your blood drawn",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "What a beautiful color",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "I booked the last slot. I don't do mornings",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥪",
+          "label": "Fasting? What do you mean, FASTING?",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "It took three people to hold my arm",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-11b5d174e88b7a54.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Somebody in your crew is heartbroken",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤗",
+          "label": "I hug them until something pops",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍕",
+          "label": "I show up with pizza and five more people",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "“It passes. Trust me, I've seen a lot”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧥",
+          "label": "I lend them a nice coat and we walk around at night",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-1dec779189f2a48f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Five-hour road trip",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐶",
+          "label": "Head out the window",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥟",
+          "label": "We stop at every gas station. They all have snacks",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌌",
+          "label": "Only if we leave in the middle of the night",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "I slept with my arms crossed and never moved once",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-63aefcfa29aabc79.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Which of these have you heard about yourself?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "“Where did you come from? I didn't hear a thing”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "“Do you just not age?”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "“Slow down, there's enough for everybody”",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔊",
+          "label": "“We could hear you coming from the lobby”",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-4746f6875a74c587.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone found a photo of you as a kid",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩹",
+          "label": "Skinned knee, missing tooth, extremely happy",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦷",
+          "label": "Biting something that wasn't food",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Dead serious, staring at the camera. Kind of scary",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖤",
+          "label": "Already wearing black",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-73ceaa287c64f3c8.webp"
+    },
+    {
+      "id": "q10",
+      "title": "How do you apologize?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔄",
+          "label": "I circle around them until they notice",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "I show up with food",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "A short note, nice handwriting, under the door",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐢",
+          "label": "It took about three years, but I did it",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-e8f90df3828be7de.webp"
+    },
+    {
+      "id": "q11",
+      "title": "It's a full moon. Now what?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "I round everybody up and we go out",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "I've got more energy than I have body",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪟",
+          "label": "Lights off, by the window, in socks",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚶",
+          "label": "A walk, no company, no hurry",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-9b1d31b9d80bf201.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lobisomem",
+      "title": "Werewolf, and the pack's coming too",
+      "description": "The food ran out, somebody talked trash about your brother or that song came on. That's it: you've turned.\n\nThe word is Old English. “Wer” meant man, so a werewolf is just a man-wolf. In your case it was mostly hunger. You're noise in the hallway, a hug that pops your back and a door that's always open. You fight in the morning and by the afternoon you're splitting a sandwich, because holding a grudge is work and there's a whole pack to look after.\n\nOnce the moon's gone, check if the howling scared anybody. “Sorry, I was hungry” fixes almost everything.",
+      "image": "outcome-0039d03b446435ec.webp"
+    },
+    {
+      "key": "vampiro",
+      "title": "Vampire, with impeccable manners",
+      "description": "You're never late. The right time is whenever you appear.\n\nThe Dracula of the book, from 1897, has no reflection and only comes in where he's been invited. You wait for the invitation too. You say little, notice everything, remember a promise from 2016 and make any old cardigan look like a cape. And you're loyal, in your own way: you vanish for three weeks and turn up the exact minute somebody needed you.\n\nGet a little sun now and then. Ten minutes, sleeves up. Nothing will happen. We think.",
+      "image": "outcome-570c39052c11926e.webp"
+    }
+  ],
+  "art": {
+    "cover": "red+black bat | WEREWOLF / OR / VAMPIRE? | 🌕 🐺 🩸 | PICK A SIDE"
+  },
+  "cover": "cover-scbc7d1afe6382d70.webp"
+}

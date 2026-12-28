@@ -1,0 +1,579 @@
+{
+  "slug": "do-i-still-love-my-ex",
+  "language": "en",
+  "version_of": "ainda-amo-meu-ex-teste-para-descobrir-seus-sentimentos",
+  "type": "PERSONALITY",
+  "title": "Do I still love my ex? Take this before you text them",
+  "description": "Is it love, nostalgia, fondness or just a rainy Sunday? Answer 10 questions about your ex before you hit send. The result stays with you.",
+  "tags": [
+    "Love",
+    "Relationships"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "There's a thumb hovering over “send” and a question: is it love, or did it just rain today and the couch got too big? Both hurt about the same, which is why they're so easy to mix up.\n\nThese are ten small scenes, the kind where we give ourselves away by accident: a note that fell out of a book, a photo you deleted and then went digging for in the trash. Answer with what happened, not with what you tell your friends.",
+    "what_youll_learn": "Whether what's left is love, missing a time in your life, fondness, one big tangle, or nothing at all except a cake pan that's still at their place. Every result comes with one thing to do before you decide about that text.",
+    "how_scoring_works": "Each answer gives 2 points to one feeling and 1 to its neighbor. The highest total wins, and it's normal to have a little of the others. The result shows up for you and isn't saved. It's a game to help you think, and you're still the one who decides. The phone numbers are for the US. Anywhere else, go with your local emergency number."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Their name just popped up on your phone",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💓",
+          "label": "My heart relocated to my ears",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📜",
+          "label": "I opened the chat and read from the beginning. The actual beginning",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "Oh nice, let me see if they're okay",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "I put it face down. Face up. Face down",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "I answered after lunch, I'd forgotten",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-a601c19c7ed85502.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Sunday, five p.m., raining",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "If they knocked right now, I'd open the door",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "I need someone to share the blanket. Anyone, I think",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👕",
+          "label": "I wonder if they remembered to bring the laundry in",
+          "outcomeWeights": {
+            "carinho": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I want them to show up and I want them not to",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "I took a nap. It was great",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-4326856fcc32f8fa.webp"
+    },
+    {
+      "id": "q3",
+      "title": "An old note from them fell out of a book",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "I smelled the paper. Don't judge me",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧎",
+          "label": "I sat on the floor and went far away",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗃️",
+          "label": "I put it back. Those were good times",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩹",
+          "label": "I tore it up, gathered it and taped it together",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔖",
+          "label": "It's my bookmark now. It was already in there",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-c4d76bd9f5216e39.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Your friend asks if you'd get back together",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "“Yes.” It came out before I could think",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏖️",
+          "label": "“To that one July, yes. Only to that July”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "“No, but I'm really rooting for them”",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "“It depends.” And I talked for an hour and a half",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "“Back together with who?”",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-eb12bb1cc56562dc.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What do you miss the most?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "Them. Even the annoying chewing",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "Having someone ask if I got home",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☕",
+          "label": "Talking. We could honestly still do that",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎢",
+          "label": "It changes daily. Yesterday it was anger",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍰",
+          "label": "The cake pan I left over there",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-8b0217e09c231e17.webp"
+    },
+    {
+      "id": "q6",
+      "title": "And their flaws, do you remember those?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💘",
+          "label": "All of them. And I'd still say yes",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "What flaws? Funny, they vanished",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕊️",
+          "label": "I do, and I've forgiven most of them",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "On Tuesdays, yes. By Friday I forget",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗑️",
+          "label": "I do, and they're not my problem anymore",
+          "outcomeWeights": {
+            "superado": 2,
+            "confuso": 1
+          }
+        }
+      ],
+      "image": "question-9eb56ca3d8f80b5b.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Somebody tells you they're seeing someone",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "I had to sit down",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎞️",
+          "label": "“We were like that at the start too”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "I was happy. It took about ten seconds, but I was",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "I laughed, cried and changed the subject, in that order",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥟",
+          "label": "“Oh, cool.” And back to my dumplings",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-fb17fbde79684316.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Your phone served you a photo of you two",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔍",
+          "label": "I zoomed in on their face",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏡",
+          "label": "I looked at the place more than at us",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📤",
+          "label": "I sent it to them: “remember this day?” No agenda",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♻️",
+          "label": "I deleted it, opened the trash and got it back",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✂️",
+          "label": "I cropped out the other half and used mine",
+          "outcomeWeights": {
+            "superado": 2,
+            "confuso": 1
+          }
+        }
+      ],
+      "image": "question-424bd601e7a9bbe3.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Your plans for next year",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👤",
+          "label": "They're in the corner of every single one",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏪",
+          "label": "I wish it could be like a year I already had",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "A trip, a class and their party, if I'm invited",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌁",
+          "label": "I can't think about next year yet",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "It's packed. There's no room left",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-a9f0ced40ab26e33.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Your thumb is over “send.” What does the text say?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💗",
+          "label": "“I still think about you”",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎞️",
+          "label": "“I remembered us today”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌤️",
+          "label": "“Are you doing okay? Like, really?”",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "I type, delete, type, delete",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Nothing. I was ordering pizza",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-fb893e6ff6858972.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "amor",
+      "title": "Yes, you still love them",
+      "description": "You already knew. You came here to see if we'd give you a different answer.\n\nIt isn't just being lonely: it's that person, annoying chewing and all, and your answers went back to them even when the question was about rain. Loving someone who left isn't embarrassing and it doesn't mean you're behind.\n\nBefore the text, one question: did the thing that broke you up change, or has it just been a while? If it changed, write in the daytime, calmly. If it didn't, you can love someone and not go back. It hurts, and it'll fade more than you'd believe right now.\n\nAnd if there was fear, threats or control, don't go back for love. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-1d8014f04838fb53.webp"
+    },
+    {
+      "key": "saudade",
+      "title": "You miss a time, not a person",
+      "description": "Notice something: we asked about the person and you answered about the place, the dog, that one July.\n\nNostalgia is a great editor. It cuts the fight in the parking lot, turns up the light and adds music. What you miss might be having somebody on Sundays, a text asking if you got home, and that doesn't live in only one person.\n\nRun a test: ask a friend to do the thing you two used to do on Sundays. If it helps, it wasn't love. It was Sunday.\n\nNostalgia also forgets the serious stuff. If there was fear, threats or control, remember that first. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-af16cd2f0c1153c5.webp"
+    },
+    {
+      "key": "carinho",
+      "title": "The fondness stayed",
+      "description": "The relationship ended and the caring didn't, which is rare and even something to be a little proud of.\n\nYou want to know they're okay, you root for them and you don't need anything back. The thing is, nobody watching gets it, and sometimes neither do they: a sweet text at midnight looks like something else.\n\nSend it in the morning. By day it's kindness, at 1 a.m. it's an invitation.\n\nAnd being fond of someone never means putting up with threats or being followed. If that happens, tell somebody. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-204046610483e642.webp"
+    },
+    {
+      "key": "confuso",
+      "title": "It's all tangled up",
+      "description": "Tuesday you love them, Thursday you can't stand them, and Saturday you opened the chat three times and didn't type a word.\n\nThat's not a flaw. Anger, missing someone, pride and habit all make the same noise when they show up together, and deciding now is picking an outfit in the dark.\n\nMake yourself a deal: thirty days without checking their profile and without a final answer. Write down what you felt, with the date. At the end of the month, read it all and see which word shows up most.\n\nIf one of those words is fear, that's a different story: tell someone you trust. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-73a80f825b7a0f64.webp"
+    },
+    {
+      "key": "superado",
+      "title": "You're over it. Put the phone away",
+      "description": "You took a quiz about your ex while thinking about pizza. I think we can wrap this up.\n\nIt didn't happen overnight, and nobody clapped when you realized you'd gone a whole week without remembering. So here: applause.\n\nBeing over it doesn't erase it. Someday something will squeeze your chest for five seconds. That's a memory, not a relapse.\n\nAnd if they push, threaten or show up uninvited, don't handle that alone: 911 if you're in danger, and the National Domestic Violence Hotline to talk it through, free, 24/7, for anyone: 1-800-799-7233.",
+      "image": "outcome-bd132c689fb2c16e.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue puppy-lying*1.5 | DO I STILL / LOVE / MY EX? | 💔 📱 🎧 | TAKE THE TEST",
+    "q1": "blue 📱 💬 \"1 NEW\""
+  },
+  "cover": "cover-sde520848e062012f.webp"
+}

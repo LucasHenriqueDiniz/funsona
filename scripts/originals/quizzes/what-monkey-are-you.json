@@ -1,0 +1,679 @@
+{
+  "slug": "what-monkey-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-macaco-voce-e",
+  "type": "PERSONALITY",
+  "title": "What monkey are you? (Yes, we know most of these are apes)",
+  "description": "Gorilla, chimp, bonobo, orangutan, capuchin, lemur or golden lion tamarin? Ten questions and one mystery: who has the scissors?",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Animals"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "First things first: people are primates too. Gorillas and chimps are closer relatives of yours than of the tamarin. So this quiz is basically a family album, just with more trees. And yes, only two of the seven are actually monkeys. The apes have been informed.\n\nWe gathered seven relatives, from the golden lion tamarin at under a pound and a half to the gorilla at up to 440 pounds, and each one handles life its own way: one by talking, one with a rock, one with a hug and one by sunbathing.",
+    "what_youll_learn": "Which of the seven you're most like in how you eat, sleep, fight and make up. Every result tells you something the animal really does, including the one that made it onto a banknote.",
+    "how_scoring_works": "Each answer adds 2 points to one primate and 1 to a similar one. At the end you get the one with the most. Send it to your family and see who gets the capuchin, because that's the person who has your scissors."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "A fight broke out in the group",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "I stand up. Standing up usually does it",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕵️",
+          "label": "I find out who started it and who they've been talking to",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "I hug both of them at the same time",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "I climb one more branch and watch from there",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "I use the chaos to grab the last slice",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "I yell louder than both of them",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        }
+      ],
+      "image": "question-005ed3da57c42b79.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Lunchtime",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥬",
+          "label": "Salad. A bucket of it",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "One eye on my plate, one on yours",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤲",
+          "label": "I share before I taste it",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Slowly, no company, no guilt",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☀️",
+          "label": "Only if there's sun on the table",
+          "outcomeWeights": {
+            "lemure": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛠️",
+          "label": "I brought the right tool to open the jar",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        }
+      ],
+      "image": "question-ebd2ee132a3c85e0.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What's your bed like?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍂",
+          "label": "I remake it from scratch every night, my way",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐘",
+          "label": "Big, and I take up all of it",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👨‍👩‍👧",
+          "label": "The family fits. It has happened",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "Doesn't matter, as long as someone's next to me",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Under the window, for the morning sun",
+          "outcomeWeights": {
+            "lemure": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔨",
+          "label": "There are crumbs and a hammer. I can't explain the hammer",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-ab54ba6dd06c10b4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The pickle jar won't open",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "Give it here. Done",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪨",
+          "label": "A good rock will fix that",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥄",
+          "label": "Knife, spoon, towel, hot water. I test everything",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "I ask the neighbor, and we end up talking",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "I stare at the jar. It'll get tired eventually",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👪",
+          "label": "The whole family pulls, each from one side",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        }
+      ],
+      "image": "question-7ab62e7b6c8ace7c.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody hands you a wrapped present",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "I sniff it, shake it and hit it on the table",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "I want to know who it's from and why",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "I'm already hugging whoever brought it",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☔",
+          "label": "I open it without tearing. That paper's good for rain",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎊",
+          "label": "I make a scene, the happy kind",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗿",
+          "label": "I nod. Inside, I'm crying",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-5e4ea8fa06d35a82.webp"
+    },
+    {
+      "id": "q6",
+      "title": "First day somewhere new",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Within an hour I know who's in charge",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌞",
+          "label": "I find the sunny corner",
+          "outcomeWeights": {
+            "lemure": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "I greet everybody one by one, with a hug",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "I keep to myself until someone needs help",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗄️",
+          "label": "I've already opened three drawers",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👣",
+          "label": "I arrive with my people. We travel as a group",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "gorila": 1
+          }
+        }
+      ],
+      "image": "question-0fa2d0c800c7d36f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What do people say about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧸",
+          "label": "“Looks ready to fight, just wanted a hug”",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "“I never know what they're thinking”",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌶️",
+          "label": "“Tiny, but watch out”",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧠",
+          "label": "“Never does anything for no reason”",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😇",
+          "label": "“It's impossible to stay mad at them”",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔋",
+          "label": "“Only works after sun and coffee”",
+          "outcomeWeights": {
+            "lemure": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-b2209bc5ef8e0538.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You're mad. Now what?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥁",
+          "label": "I make noise, beat my chest and leave",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "I wait for the right time. I remember",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥥",
+          "label": "I crack a coconut. Or two",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "I sit, open my arms and breathe",
+          "outcomeWeights": {
+            "lemure": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌿",
+          "label": "I climb, and nobody finds me for two days",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📣",
+          "label": "I complain so high the neighbor's dog answers",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        }
+      ],
+      "image": "question-9d23c3eead9c3fd5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Who's in charge at your place?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤨",
+          "label": "Me, but nobody needs to bring it up",
+          "outcomeWeights": {
+            "gorila": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👭",
+          "label": "The women. Thank goodness",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📈",
+          "label": "It changes every week, and I know exactly when",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪴",
+          "label": "I live with plants",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👶",
+          "label": "The baby. The rest of us just carry",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔑",
+          "label": "Whoever has the pantry key. I have the key",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        }
+      ],
+      "image": "question-fdf3d95c50a786d0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Your perfect day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌞",
+          "label": "Sun on my belly until I'm too lazy to move",
+          "outcomeWeights": {
+            "lemure": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌧️",
+          "label": "Rain, a hammock and zero notifications",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎒",
+          "label": "A trip with the whole crew, nobody left behind",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧩",
+          "label": "A really hard problem and a whole afternoon for it",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏡",
+          "label": "Company from breakfast on",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍇",
+          "label": "My people nearby, eating in silence",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        }
+      ],
+      "image": "question-92ec0db9cc452bcd.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gorila",
+      "title": "Gorilla, gentle at this size",
+      "description": "Chest-beating is more of a message than a fight: you can hear it from far away, and it tells everybody how big you are.\n\nThat's you. You put on the serious face, fill the doorway, and inside you're wondering if everyone's eaten. People who've known you a week are a little nervous. People who've known you a year have a cute nickname for you.\n\nThe biggest primate in the world spends a good part of the day eating leaves and resting. Just a tip for your calendar.",
+      "image": "outcome-1835d7f437c1f414.webp"
+    },
+    {
+      "key": "chimpanze",
+      "title": "Chimp, always with a plan",
+      "description": "A chimpanzee strips the leaves off a twig, sticks it in a termite mound and pulls: termite kebab. The little ones watch and learn.\n\nYou've always got a tool and an ally too. You know who's mad at who, the right moment to ask for things and the best seat in the bleachers. At Thanksgiving other people gossip. You collect data.\n\nBut sometimes the other person isn't plotting anything, okay? They really did forget to text back.",
+      "image": "outcome-2435d50d7385ea29.webp"
+    },
+    {
+      "key": "bonobo",
+      "title": "Bonobo, settles it with a hug",
+      "description": "The chimp's cousin lives wild in just one country, the Democratic Republic of the Congo, and is famous for easing tension with affection instead of fists. The females team up and, together, they run things.\n\nWith you around, nobody stays mad for long. You share your fries, sit on the arm of the couch, ask about somebody's mom and, before you know it, the two who weren't speaking are laughing at the same photo.\n\nYou just don't have to be everybody's bridge. Some fights aren't yours, and even a shoulder to cry on has closing hours.",
+      "image": "outcome-0a9beb211599204b.webp"
+    },
+    {
+      "key": "orangotango",
+      "title": "Orangutan, on the top branch",
+      "description": "The name comes from Malay and means “person of the forest.” They live in the trees of Borneo and Sumatra, mostly without company, and build a new bed out of leaves practically every night.\n\nYou need your branch too. You drop out of the group chat for two days and come back with no explanation and a great idea. It's not a bad mood, silence is how you charge.\n\nGive a heads-up before you climb. “I'm fine, I just don't feel like talking” does it, and nobody calls the fire department.",
+      "image": "outcome-00cce48375d7bddc.webp"
+    },
+    {
+      "key": "macaco_prego",
+      "title": "Capuchin, rock in hand",
+      "description": "It weighs less than eight pounds and cracks nuts with rocks: sets one on a stone, lifts another and bam. In Brazil they dug up stones that capuchins were already using as tools some three thousand years ago.\n\nYou're duct tape with a diploma. A paper clip becomes a key, a hanger becomes an antenna, and you open other people's drawers “just to see.” That kind of curiosity is hard on your mother and saves everybody later.\n\nNow give back the scissors. We know you have them.",
+      "image": "outcome-468a5e47b91ef0b7.webp"
+    },
+    {
+      "key": "lemure",
+      "title": "Lemur, arms open to the sun",
+      "description": "It's from Madagascar, and in the morning it does something lovely: it sits down, opens its arms and lets the sun hit its belly, looking like somebody on day three of a retreat.\n\nYou run on light. Before the curtains are open there's no point talking to you. After ten you're someone else: jumping, chatting, up for anything and even saving a sunny spot for whoever's coming.\n\nOh, and a lemur isn't a monkey or an ape, it's a more distant cousin. If there's someone a little different in your family, send them this with love.",
+      "image": "outcome-f6143b97ebe09e25.webp"
+    },
+    {
+      "key": "mico_leao",
+      "title": "Golden lion tamarin, a pound and change of courage",
+      "description": "It only lives in the Atlantic Forest of the state of Rio de Janeiro, in Brazil, and it almost disappeared: in the 1970s there were only a couple hundred left. A lot of people kept at it, and today there are a few thousand. It's even on Brazil's 20-real bill.\n\nYou also make more noise than your size suggests. You travel with your people, spot trouble before everyone else and, at your place, kids belong to whoever has a free lap. Same at theirs: the dad carries the twins on his back.\n\nWhen it feels like you against the world, remember the tamarin. It was the tamarin against the world, and now it's on the money.",
+      "image": "outcome-92d460e2ae2f0a00.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime tamarin | WHAT / MONKEY / ARE YOU? | 🍌 🌴 🥥 | TAKE THE TEST"
+  },
+  "cover": "cover-s852da356b6494a28.webp"
+}

@@ -1,0 +1,685 @@
+{
+  "slug": "what-condiment-are-you",
+  "language": "en",
+  "version_of": "qual-condimento-voce-e-descubra-seu-tempero-ideal",
+  "type": "PERSONALITY",
+  "title": "What condiment are you? From ketchup to the hot sauce nobody ordered",
+  "description": "Ketchup, mayo, mustard, honey mustard, soy sauce, hot sauce, vinegar or barbecue? Ten questions about people to find out what you bring to the table.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Food"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Look at the table at a burger place. There's one that goes with everybody, one that holds the whole sandwich together, one that hits you in the nose and one nobody asked for that changed the night. Now look at your group of friends. Same thing.\n\nWe're not going to ask what you put on your fries. We ask how you give advice, how long it takes you to like someone and what you do when you get hurt. The sauce comes out at the end.",
+    "what_youll_learn": "Whether you're ketchup, mayo, mustard, soy sauce, hot sauce, honey mustard, vinegar or barbecue, and something curious about each one, like the ketchup that existed before it had any tomato in it.",
+    "how_scoring_works": "Each answer gives 2 points to one sauce and 1 to another. The highest total goes on the table. If you want a second opinion, ask someone you live with. They've had a taste."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "First dinner with somebody's family",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐶",
+          "label": "I got along with everyone, even the dog",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "I sat next to whoever looked most uncomfortable",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧂",
+          "label": "I complimented the food and said it needed salt",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "I didn't say much. They asked me to come back",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗳️",
+          "label": "I argued with the grandpa. He adores me",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👨‍🍳",
+          "label": "I'm already at the grill, in the dad's apron",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "ketchup": 1
+          }
+        }
+      ],
+      "image": "question-318412638e6e5c64.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Your friend shows you their date outfit. It's terrible",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "“It's great! Go like that!”",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙅",
+          "label": "“No.”",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👟",
+          "label": "“I love the shoes. What if you changed everything else?”",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "“Can I be honest?” I already was",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👕",
+          "label": "I lend them mine",
+          "outcomeWeights": {
+            "maionese": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📸",
+          "label": "“It'll be unforgettable, that I can promise”",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "ketchup": 1
+          }
+        }
+      ],
+      "image": "question-1cfbb57fac8fa47d.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The group chat's been silent for three days",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤪",
+          "label": "I send a sticker. Then another one",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥺",
+          "label": "“Is everybody okay?”",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📅",
+          "label": "I set up a lunch, with a date, a time and a list",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I noticed. But it won't be me",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💣",
+          "label": "I drop a hot take and put the phone down",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚰️",
+          "label": "“Did everyone die?”",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "pimenta": 1
+          }
+        }
+      ],
+      "image": "question-a7efe8e77e2224a2.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What can't you stand?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Being left out",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥊",
+          "label": "Fights at the table",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌀",
+          "label": "People who beat around the bush",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📢",
+          "label": "Overdoing it",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😐",
+          "label": "Bland food and bland conversation",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏩",
+          "label": "Rushing",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "shoyu": 1
+          }
+        }
+      ],
+      "image": "question-45a9d09107ca8dcc.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody asks for your advice",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😂",
+          "label": "I tell them something that happened to me, laughing",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍬",
+          "label": "The truth, with a little sugar",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "The truth. We're out of sugar",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "❓",
+          "label": "I ask one question and let them think",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚀",
+          "label": "“Drop everything and go”",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "ketchup": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍋",
+          "label": "“This is going to go sour. I've seen it before”",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        }
+      ],
+      "image": "question-9eae00bf82301b49.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What's your bedroom like?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧸",
+          "label": "Colorful, with stuff from when I was eight",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧣",
+          "label": "Three blankets in July",
+          "outcomeWeights": {
+            "maionese": 2,
+            "ketchup": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⬜",
+          "label": "Clean, bright, almost empty",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "Incense and a red light",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏷️",
+          "label": "Everything has a label",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫧",
+          "label": "It smells like cleaning day. I like it",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "maionese": 1
+          }
+        }
+      ],
+      "image": "question-b3aee6fb4fae78b0.webp"
+    },
+    {
+      "id": "q7",
+      "title": "How long does it take you to like someone?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏱️",
+          "label": "Three minutes",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌱",
+          "label": "As long as they need",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "About twelve hours, on low heat",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕰️",
+          "label": "Years. And then it's forever",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⚡",
+          "label": "It's instant, or it isn't happening",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤐",
+          "label": "I've liked them for a while. I just didn't say so",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "maionese": 1
+          }
+        }
+      ],
+      "image": "question-6f2c58a61d51e89f.webp"
+    },
+    {
+      "id": "q8",
+      "title": "New recipe. How do you do it?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔀",
+          "label": "I swap half of it and it tastes like it always does",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧈",
+          "label": "I follow it all and double the creamy part",
+          "outcomeWeights": {
+            "maionese": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌶️",
+          "label": "A little bit of chili. It wasn't a little bit",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👅",
+          "label": "I taste it every two minutes and adjust",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖐️",
+          "label": "Five ingredients, tops",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌙",
+          "label": "I start the night before",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "vinagre": 1
+          }
+        }
+      ],
+      "image": "question-721ab9e72ecb4221.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Someone hurt your feelings",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚿",
+          "label": "I joke about it on the spot and cry in the shower",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "I say it's nothing and act different for a week",
+          "outcomeWeights": {
+            "maionese": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗯️",
+          "label": "I say it right away, and then it's over",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫙",
+          "label": "I keep it in a jar. With the date on it",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "shoyu": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍯",
+          "label": "I say it nicely, but I say it",
+          "outcomeWeights": {
+            "mostarda_mel": 2,
+            "mostarda": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌋",
+          "label": "I EXPLODE. Fifteen minutes later I apologize",
+          "outcomeWeights": {
+            "pimenta": 2,
+            "ketchup": 1
+          }
+        }
+      ],
+      "image": "question-aee7bb27e2a467bc.webp"
+    },
+    {
+      "id": "q10",
+      "title": "If they took you off the table, what would be missing?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎈",
+          "label": "The fun",
+          "outcomeWeights": {
+            "ketchup": 2,
+            "barbecue": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧩",
+          "label": "What holds it all together",
+          "outcomeWeights": {
+            "maionese": 2,
+            "mostarda_mel": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦁",
+          "label": "The nerve",
+          "outcomeWeights": {
+            "mostarda": 2,
+            "pimenta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✨",
+          "label": "Something nobody can put a name to",
+          "outcomeWeights": {
+            "shoyu": 2,
+            "vinagre": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "Dinner. I'm the one who made it",
+          "outcomeWeights": {
+            "barbecue": 2,
+            "maionese": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⚖️",
+          "label": "The balance. The rest is way too sweet",
+          "outcomeWeights": {
+            "vinagre": 2,
+            "mostarda": 1
+          }
+        }
+      ],
+      "image": "question-4ea3f305a21ded9d.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "ketchup",
+      "title": "Ketchup, everybody's friend",
+      "description": "The word is older than the tomato in it: it comes from a fish sauce in Asia. The first published recipe with tomato is from 1812. You also started out one way, and now you're at every party.\n\nYou're easy to like. You go with fries, with eggs and with people who just got here, and even those who say they don't like you have a packet in a drawer. But getting along with everyone is tiring, and some days you crack a joke so you don't have to say it hurt.\n\nThe people who like you can handle the real flavor. Go ahead and say it.",
+      "image": "outcome-96b783400004a220.webp"
+    },
+    {
+      "key": "maionese",
+      "title": "Mayo, holding it all together",
+      "description": "Oil and water don't mix, period. Then an egg yolk walks in, somebody whisks it slowly, and it becomes one thing. That's chemistry. It's also what you do at Thanksgiving with both sides of the family.\n\nYou make people feel welcome, fill the awkward silence and fit in any sandwich. Legend has it the recipe was born in the middle of a war, in 1756. Makes sense: you also do your best work in a conflict zone.\n\nWatch out for strong sun and people who take advantage. Both are bad for you. Go back in the fridge for a while and let them figure it out.",
+      "image": "outcome-affe3f7633d122e0.webp"
+    },
+    {
+      "key": "mostarda",
+      "title": "Mustard, straight to the point",
+      "description": "It goes right up your nose. No warning.\n\nThe whole seed barely burns. It only burns when someone crushes it and adds water, and you're the same: as long as nobody messes with you, total peace. Mess with you, and here comes the truth, all of it. Your friends are grateful, because you say to their face what others say in the car.\n\nJust one detail: the truth burns the same with or without the “you always do this.” Take that part out. You can leave the rest.",
+      "image": "outcome-02bded2ec2d84fd8.webp"
+    },
+    {
+      "key": "shoyu",
+      "title": "Soy sauce, just enough",
+      "description": "A sauce that spends months fermenting and doesn't mention it to anyone. Its ancestors are from China, from over two thousand years ago, and today there's a drawer full of the packets in your kitchen. Don't deny it.\n\nYou're the one people only notice when you're missing. You say little, you say it right, and the place gets better without anyone being able to explain why. Too much of anything makes you thirsty.\n\nSometimes you hold so much back that nobody can guess. “I like you” isn't too much salt. You can add it.",
+      "image": "outcome-caab74463db0f067.webp"
+    },
+    {
+      "key": "pimenta",
+      "title": "Hot sauce, that nobody ordered",
+      "description": "Nobody ordered it, and the party only started when you showed up.\n\nSpicy isn't even a taste, did you know? It's an alarm: your mouth thinks it's on fire. And people still go back for a second bite. That's you. You blow up, apologize in fifteen minutes, love loudly and give courage to people who were going to stay home.\n\nJust give a warning first. “I'm about to say something strong” gives people time to grab a glass of milk. Milk works. Water doesn't.",
+      "image": "outcome-4d0db9f05ea2980e.webp"
+    },
+    {
+      "key": "mostarda_mel",
+      "title": "Honey mustard, the truth with sugar",
+      "description": "One burns, the other sweetens, and together they can get a kid to eat almost anything. Somebody was already mixing the two in a cookbook from ancient Rome.\n\nThat's your talent: saying the hard thing in a way that gets a thank-you. “I love the shoes. What if you changed everything else?” Nobody else can pull that off. You're who they send to talk to the teacher, the boss and the aunt.\n\nJust don't use so much honey that they miss the mustard. Sometimes the message was serious and they left thinking it was a compliment.",
+      "image": "outcome-6c6a77793f169810.webp"
+    },
+    {
+      "key": "vinagre",
+      "title": "Vinegar, sour for a reason",
+      "description": "The name means “sour wine,” and that's not an insult. Without it there are no pickles, no vinaigrette and a very sad bag of chips.\n\nYou notice before anyone else that something's about to go sour, you say so, and nobody likes hearing it. You've got a dry sense of humor, a long memory and a loyalty that gets better with age: in Italy there's vinegar that spends twelve years in barrels before it reaches the table.\n\nPeople who rush in only taste the acid. Give them a second chance. And a smile by the third.",
+      "image": "outcome-10d9af8dd0079cf8.webp"
+    },
+    {
+      "key": "barbecue",
+      "title": "Barbecue, low and slow",
+      "description": "Barbecue meat spends eight, ten, twelve hours over a gentle heat. Nobody rushes it. You know about waiting.\n\nYou start the night before, answer the door in an apron, set one more plate and don't let anybody leave without leftovers. It takes you a while to like someone and, once you do, they're family, with a nickname and a permanent seat at the table.\n\nOne note from the kitchen: the person who watches the fire has to eat too. Sit down. We'll flip the meat.",
+      "image": "outcome-98c8d42653622343.webp"
+    }
+  ],
+  "art": {
+    "cover": "red+yellow dachshund | WHAT / CONDIMENT / ARE YOU? | 🌭 🍅 🌶️ | TAKE THE TEST"
+  },
+  "cover": "cover-s5417dc8df8b4aedb.webp"
+}

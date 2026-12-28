@@ -1,0 +1,454 @@
+{
+  "slug": "are-you-an-angel-or-a-demon",
+  "language": "en",
+  "version_of": "voce-e-um-anjo-ou-um-demonio-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Are you an angel or a demon? For people who are sure they're angels",
+  "description": "The extra change, the broken glass and the last brownie know the truth. Ten questions: are you an angel, a demon or both, in business together?",
+  "tags": [
+    "Personality",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody comes in here thinking they're an angel. So did we. Then comes the question about the extra change, the person thinks for half a second longer than normal, and there it is, a little tail showing.\n\nThese are ten small situations, the kind that never become a police matter, just a matter of conscience. Mark the first answer that came to you, not the one you'd tell your grandma.",
+    "what_youll_learn": "Whether it's the little angel, the little devil or a partnership of the two running things from your shoulders, where those words come from (the origin of “demon” will surprise you) and what to do about your sister's shoe.",
+    "how_scoring_works": "Each answer gives 2 points to one side and sometimes 1 to the other. If you thought about lying on any of them, add 2 more for the demon. Kidding. We have no way of knowing. You do."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The cashier gave you ten dollars too much",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "I came back from the parking lot to return it",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙌",
+          "label": "That's the universe helping me out",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "I returned it, and told four people I returned it",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😰",
+          "label": "I kept it and didn't sleep",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-0835642022930aa1.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The last brownie at the party",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤲",
+          "label": "I offer it",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😋",
+          "label": "Already ate it, and there's another in my pocket",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "I offer it, hoping nobody says yes",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧒",
+          "label": "I split it with a kid. The kid got the sprinkles",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-7e86864fefb5844f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "They're trash-talking someone you can't stand either",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕊️",
+          "label": "“Aw, but they have a good side”",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪑",
+          "label": "I pulled up a chair",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👏",
+          "label": "I defended them. Inside, I was clapping",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "I said nothing. My face said it",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-6c58af4244ca9b11.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You broke a glass at someone's house",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "I say so, clean it up and bring a new one",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "What glass?",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "I said so. About twenty minutes later, pieces in my pocket",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈",
+          "label": "It was the cat. They don't have a cat",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-a8731e1bbaa79ab1.webp"
+    },
+    {
+      "id": "q5",
+      "title": "The only empty seat on the bus is priority seating",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "I stand. Someone who needs it might get on",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "I sat down and “fell asleep”",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "I sit, and jump up if anyone looks at me",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "I stand, looking like I just saved the planet",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        }
+      ],
+      "image": "question-8d19c305e04f6054.webp"
+    },
+    {
+      "id": "q6",
+      "title": "You found out how the show ends before everyone else",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔐",
+          "label": "I won't tell. Not even for money",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💀",
+          "label": "“I wouldn't get too attached to that one”",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "I won't tell, but I watch your face during episode 6",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙊",
+          "label": "Half of it slipped out. An accident, I swear",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-77c1f00ea9d23280.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your sister wore your shirt without asking",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💖",
+          "label": "It looks better on her",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👠",
+          "label": "One of her shoes went missing. Weird, huh",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "“It's fine,” in a voice that says it isn't",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "She can borrow it. I write down the return date",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        }
+      ],
+      "image": "question-af639d83798773d1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "You saw your friend's ex with someone new",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍫",
+          "label": "I tell her gently and bring chocolate",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔍",
+          "label": "I zoomed in, and I know the name and where they work",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "I tell her gently. And with a photo",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "I gave him a little wave, so he knows I saw",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-57907405be258929.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What's the little angel on your shoulder doing right now?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Reminding me to call my grandma",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📄",
+          "label": "It quit in 2019",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🃏",
+          "label": "Playing cards with the devil",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "Yelling. I've got headphones on",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-d163fed0ed222add.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What goes through your head at bedtime?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥺",
+          "label": "Whether I hurt somebody without noticing",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "The great comeback I should have used",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Nothing. I sleep like a baby",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Both, until three in the morning",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-6652650b3e2a412e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "anjo",
+      "title": "Angel, officially notarized",
+      "description": "The word comes from Greek and means “messenger.” Nothing about wings or a halo: an angel is the one who delivers the message. And you deliver it, carefully, and with chocolate.\n\nYou walked back from the parking lot to return ten dollars. You thought the shirt looked better on your sister. Some people don't believe you exist, and some people take advantage, and you know very well who.\n\nKindness isn't a 24-hour shift. Pick one person to hear a “no” from you this week. You can say it with love. The halo stays on.",
+      "image": "outcome-217f12ee77eb47ee.webp"
+    },
+    {
+      "key": "demonio",
+      "title": "Demon, the likable kind",
+      "description": "The origin is actually on your side: for the Greeks, a daimon was a spirit, and not necessarily a bad one. Socrates said a voice like that warned him when he was about to mess up. Yours talks too. And it's funny.\n\nYou pulled up a chair for the gossip, ate the brownie and blamed a cat that doesn't exist. But nobody laughs as much as whoever's next to you, and when someone messes with a friend of yours, all of hell lines up to help.\n\nUse that talent to defend the ones who are too shy to defend themselves. And give your sister her shoe back.",
+      "image": "outcome-9e39fb3a3a8122bf.webp"
+    },
+    {
+      "key": "os_dois",
+      "title": "Both, and they play cards together",
+      "description": "The angel and the devil on your shoulders gave up fighting years ago. They split the rent now.\n\nYou do the right thing and tell four people. You defend someone while clapping on the inside. You mention the broken glass after twenty minutes of hiding the pieces. Shakespeare knew the type: his Puck ruins the butter, sends travelers the wrong way and brings good luck to whoever's nice to him.\n\nRelax, that's just called being a person. Just try to keep the angel at the wheel. The other one can pick the music.",
+      "image": "outcome-66f02d2a5334bace.webp"
+    }
+  ],
+  "art": {
+    "cover": "#7fd6ff+#ff1f4b pinscher | ANGEL / OR / DEMON? | 😇 😈 🔥 | CONFESS"
+  },
+  "cover": "cover-s97f29fcdfcee1d11.webp"
+}

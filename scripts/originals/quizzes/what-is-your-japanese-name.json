@@ -1,0 +1,685 @@
+{
+  "slug": "what-is-your-japanese-name",
+  "language": "en",
+  "version_of": "qual-e-o-teu-nome-japones",
+  "type": "PERSONALITY",
+  "title": "What is your Japanese name? With the kanji and what it means",
+  "description": "Sora, Hikari, Ren, Aoi, Hinata, Akira, Kaede or Yuki? Ten questions to get your Japanese name, with the kanji, the meaning and a story.",
+  "tags": [
+    "Personality",
+    "Fun Facts",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "In Japan a family doesn't only choose how a name sounds. They also choose the characters it's written with, and that's where the meaning lives: the same sound can be “snow” or “happiness,” depending on the kanji.\n\nAll eight names here are real, and anybody can get any of them. You tell us about times of day, trains, silence and dry leaves, and we hand you a name with its kanji, a translation and a story.",
+    "what_youll_learn": "Your name in our alphabet and in kanji, and what it means, plus something curious about each one: the one that became a bullet train, the one that's the sun and the moon in a single character and the one people take trips just to watch change color.",
+    "how_scoring_works": "Each answer adds 2 points to one name and 1 to another. You keep the one with the most. It's a game about meanings, not a translation of your actual name. If your name is Yuki and you got Yuki, please tell us."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Which time of day is yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌞",
+          "label": "Noon, without a single cloud",
+          "outcomeWeights": {
+            "sora": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌄",
+          "label": "The first ray, before everybody else",
+          "outcomeWeights": {
+            "hikari": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌧️",
+          "label": "Right after the rain, with everything dripping",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Four p.m., with sun on the living room floor",
+          "outcomeWeights": {
+            "hinata": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌇",
+          "label": "When the sky turns orange",
+          "outcomeWeights": {
+            "kaede": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌃",
+          "label": "A cold night and a foggy window",
+          "outcomeWeights": {
+            "yuki": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-4ca54dcc780934d0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "It all went sideways. What do you do?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔭",
+          "label": "I look from far away. Problems shrink from there",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "I turn on the light and see what broke",
+          "outcomeWeights": {
+            "hikari": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "I wade through. I'll breathe on the other side",
+          "outcomeWeights": {
+            "ren": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "I ask one question and everyone gets what happened",
+          "outcomeWeights": {
+            "akira": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛱️",
+          "label": "I take everybody to go sit in the sun",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌀",
+          "label": "I change along with the problem",
+          "outcomeWeights": {
+            "kaede": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-64d954c03b9973cb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Which present is so you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎫",
+          "label": "A one-way ticket",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏺",
+          "label": "A pot with a flower that grows where it shouldn't",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "A plant that turns toward the sun",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "A notebook with the first page already written",
+          "outcomeWeights": {
+            "akira": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧣",
+          "label": "A scarf big enough to be a blanket",
+          "outcomeWeights": {
+            "yuki": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧥",
+          "label": "A red coat",
+          "outcomeWeights": {
+            "kaede": 2,
+            "akira": 1
+          }
+        }
+      ],
+      "image": "question-f6eeeb8429d9e73c.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What do people say about you most?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "“Are you even on this planet?”",
+          "outcomeWeights": {
+            "sora": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "“You left? You're back already?”",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪄",
+          "label": "“I don't know how you always come out fine”",
+          "outcomeWeights": {
+            "ren": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔍",
+          "label": "“How did you even notice that?”",
+          "outcomeWeights": {
+            "akira": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "“I just like being near you”",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤫",
+          "label": "“Doesn't say much, but when they do…”",
+          "outcomeWeights": {
+            "yuki": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-cd7021b61841b27e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Pick a train ride",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "The fastest one there is",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌊",
+          "label": "The coast, with the whole sky in the window",
+          "outcomeWeights": {
+            "sora": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍁",
+          "label": "The fall one, with the red trees",
+          "outcomeWeights": {
+            "kaede": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏔️",
+          "label": "The one that stops in a town full of snow",
+          "outcomeWeights": {
+            "yuki": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎎",
+          "label": "The one to an old festival, with leaves on the hats",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌗",
+          "label": "The one at dawn, with the sun and the moon both up",
+          "outcomeWeights": {
+            "akira": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-000f402eae09953e.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What was in your childhood bedroom?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "Glow-in-the-dark stars on the ceiling",
+          "outcomeWeights": {
+            "hikari": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪟",
+          "label": "A window I spent hours at",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍂",
+          "label": "A dried leaf collection",
+          "outcomeWeights": {
+            "kaede": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐠",
+          "label": "A fish tank, and I was the one who cleaned it",
+          "outcomeWeights": {
+            "ren": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌱",
+          "label": "A bean growing in a wet paper towel",
+          "outcomeWeights": {
+            "aoi": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👧",
+          "label": "Every kid on the block, all at once",
+          "outcomeWeights": {
+            "hinata": 2,
+            "kaede": 1
+          }
+        }
+      ],
+      "image": "question-2ca5827e25d30918.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Which flaw is yours?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎈",
+          "label": "I promise and then float away",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "I do everything in a rush",
+          "outcomeWeights": {
+            "hikari": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "I don't say when it's bad",
+          "outcomeWeights": {
+            "ren": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍿",
+          "label": "I explain the movie in the middle of the movie",
+          "outcomeWeights": {
+            "akira": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫂",
+          "label": "I want everybody to be okay right now, this minute",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "I change my mind with the seasons",
+          "outcomeWeights": {
+            "kaede": 2,
+            "sora": 1
+          }
+        }
+      ],
+      "image": "question-fa27daf1ef7fb479.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Someone let you down",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☁️",
+          "label": "I stay away for a while, up high",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌱",
+          "label": "It takes time, but I come back better",
+          "outcomeWeights": {
+            "ren": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "I look after whoever got hurt with me",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "I want to understand it all, with dates",
+          "outcomeWeights": {
+            "akira": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "I keep being nice. It makes them squirm",
+          "outcomeWeights": {
+            "hinata": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌨️",
+          "label": "Silence, the kind that covers everything",
+          "outcomeWeights": {
+            "yuki": 2,
+            "akira": 1
+          }
+        }
+      ],
+      "image": "question-8f05a75949c26cb9.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Which sound calms you down?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✈️",
+          "label": "A plane, very far away",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐸",
+          "label": "Frogs in the pond, at night",
+          "outcomeWeights": {
+            "ren": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚿",
+          "label": "A watering can over leaves",
+          "outcomeWeights": {
+            "aoi": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍁",
+          "label": "Dry leaves under my feet",
+          "outcomeWeights": {
+            "kaede": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔇",
+          "label": "None. That silence when the power goes out",
+          "outcomeWeights": {
+            "yuki": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👶",
+          "label": "Kids laughing in the neighbor's yard",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        }
+      ],
+      "image": "question-60781d821e8373b7.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Ten years from now, what's the news about you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌍",
+          "label": "“Living in another country. Again”",
+          "outcomeWeights": {
+            "sora": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "“Discovered something. It was even in the paper”",
+          "outcomeWeights": {
+            "akira": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍜",
+          "label": "“Opened a tiny place and it's always full”",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "“Went through all that, and look now”",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛠️",
+          "label": "“Switched careers and got even better”",
+          "outcomeWeights": {
+            "kaede": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥇",
+          "label": "“Got there before everybody, as usual”",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        }
+      ],
+      "image": "question-3094b4a665fefa93.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sora",
+      "title": "Sora (空), the sky",
+      "description": "Sora is sky. The same character, 空, also means “empty”: open space with nothing in the way. A plane fits. You fit.\n\nIf you're a Sora on the inside, you look up in the middle of conversations. Are you back? So: you think big, handle change like it's just crossing the street and feel like fresh air to people who are boxed in.\n\nJust send word when you travel. The sky is beautiful, but your mom wants to know you landed.",
+      "image": "outcome-3d4d7e69ca572bd5.webp"
+    },
+    {
+      "key": "hikari",
+      "title": "Hikari (光), the light",
+      "description": "光 is light. It was also the name of Japan's fastest bullet train when the first line opened, in 1964: Hikari. It fits, because by the time people blink you've left and come back with the bread.\n\nYou fix things, cheer people up and light the room without noticing. The trouble is that light doesn't turn itself off, and you're the last one to remember the switch.\n\nPick one night a week in the dark. The room can take it, and the next day you'll shine brighter.",
+      "image": "outcome-567fdf7621756f4e.webp"
+    },
+    {
+      "key": "ren",
+      "title": "Ren (蓮), the lotus",
+      "description": "The lotus starts in the mud, rises and opens clean, and water rolls off its leaf without wetting it. That's Ren: 蓮. In recent years it's been one of Japan's favorite names for boys, but it isn't only theirs.\n\nYou've come out of things that could've been a whole TV drama, and you came out as the same person. People ask how, and you say “I don't know, I just kept going.” It's true, and it's the strongest thing anyone can say.\n\nTell people when you're in the muddy part, too. We only see the flower and think it was easy.",
+      "image": "outcome-193f63c0681881d1.webp"
+    },
+    {
+      "key": "aoi",
+      "title": "Aoi (葵), the plant with its own festival",
+      "description": "葵 is what Japanese calls the mallow, and also a little plant with heart-shaped leaves, the star of one of Kyoto's oldest festivals, the Aoi Matsuri, in May: people parade with its leaves on their clothes and hats. And the word for sunflower, in Japanese, ends with this same character.\n\nYou take care of things too, and turn toward wherever there's life. You water, you remember, you show up with a cutting as a gift and know the history of the whole street. Things grow near you.\n\nBut whoever does the watering needs water too. When somebody offers, say yes.",
+      "image": "outcome-fb436f564d763a8f.webp"
+    },
+    {
+      "key": "hinata",
+      "title": "Hinata (日向), the place where the sun lands",
+      "description": "You know that patch of living room floor where the sun hits and the cat sleeps? Japanese has a word just for that: hinata, 日向.\n\nThat's what you are to other people. They show up cold, sit down, talk a lot and leave better, not quite sure what happened. You include everyone, share dessert and laugh at your own joke before the end.\n\nRemember you can sit in other people's sun too. Somebody wants to warm you up.",
+      "image": "outcome-824e2862fd70c950.webp"
+    },
+    {
+      "key": "akira",
+      "title": "Akira (明), the sun and the moon together",
+      "description": "明 is made of two characters side by side: the sun and the moon. Put both lights together and you get “bright.” It's how the filmmaker Akira Kurosawa wrote his name.\n\nYou're the one who gets it. You connect something you heard on Tuesday with something you read in 2019 and explain it to the group in two sentences. Sometimes you explain the ending in the middle of the movie, and then it's hard to defend you.\n\nLet other people get to the answer. Watching their faces light up beats being right.",
+      "image": "outcome-8ea752d7e4d1ad7a.webp"
+    },
+    {
+      "key": "kaede",
+      "title": "Kaede (楓), the tree that changes color",
+      "description": "楓 is the maple, the tree that turns red in the fall. Japan even has a word for going out to see the leaves change: momijigari. People take trains for it.\n\nAnd some people stick around just to see what you'll do next. You've had three hairstyles, four life plans and a pottery phase, and you were yourself in all of them. Changing doesn't scare you. Staying the same does.\n\nKeep one little thing from each phase. Pretty leaves go inside a book.",
+      "image": "outcome-8a78749f55e8179d.webp"
+    },
+    {
+      "key": "yuki",
+      "title": "Yuki (雪), the snow",
+      "description": "雪 is snow. But the same sound, written 幸, is happiness, so plenty of people named Yuki spend their lives explaining which one.\n\nYou arrive without making a sound. You say little, notice a lot, and when you leave, the whole place has changed color. From far away it looks cold. Up close you learn that snow holds the heat in: there are animals that spend the winter underneath it, nice and warm.\n\nLeave footprints. A “good to see you” out loud can fix somebody's month.",
+      "image": "outcome-1f9738f601d4fbba.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink shiba | WHAT'S YOUR / JAPANESE / NAME? | 🌸 🏮 🎌 | FIND YOURS"
+  },
+  "cover": "cover-s663b778eefa78225.webp"
+}

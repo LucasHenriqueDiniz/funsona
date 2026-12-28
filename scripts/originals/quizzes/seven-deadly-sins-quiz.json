@@ -1,0 +1,679 @@
+{
+  "slug": "seven-deadly-sins-quiz",
+  "language": "en",
+  "version_of": "qual-pecado-mortal-voce-e-descubra-seu-lado-sombrio",
+  "type": "PERSONALITY",
+  "title": "Seven deadly sins quiz: Dante already booked your floor",
+  "description": "Picture a seven-story hotel, one floor per sin. You check in, complain about the breakfast, and we find out which floor Dante would put you on.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Books"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Seven hundred years ago an Italian named Dante Alighieri wrote about a mountain with seven levels, one for each deadly sin. Each one has a custom-made punishment, and he walked around writing everything down, like a guy reviewing a motel.\n\nWe turned the mountain into a hotel. There are ten scenes, from check-in to the gift shop. At the end you get your key, your floor and your penance, which is light. Ours is. Dante's isn't.",
+    "what_youll_learn": "Which of the seven floors you'd stay on, what Dante came up with for the people there (the one for sloth is just mean) and the good side nobody mentions about each sin. They all have one.",
+    "how_scoring_works": "Each answer adds 2 points to one sin and 1 to its neighbor down the hall. The highest total wins. It's common to get a sin you didn't expect, and the reaction usually confirms the result."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "There's an angel at the front desk with a clipboard. What do you say?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "“There must be a VIP list”",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "“Is there a fee to get in?”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😍",
+          "label": "“I love the wings”",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😡",
+          "label": "“I've been in this line for half an hour”",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍟",
+          "label": "“What time does the snack bar close?”",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙄",
+          "label": "“And that guy, why did he go first?”",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-a07b6f56a47c2638.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Seven floors and the elevator's broken",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "I'll wait for the repair. There's a couch here",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥇",
+          "label": "I go first. Somebody has to lead",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "WHO'S IN CHARGE HERE?",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "I stop on every floor for a good photo",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "I packed snacks for seven floors. I ate them on the first",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧳",
+          "label": "I charge to carry other people's bags",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        }
+      ],
+      "image": "question-67778212380587be.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The hotel breakfast",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👜",
+          "label": "Three muffins in my bag. They were already paid for",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩴",
+          "label": "I came down at the last minute, in flip-flops",
+          "outcomeWeights": {
+            "preguica": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤵",
+          "label": "The waiter already knows my name",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💢",
+          "label": "They're out of waffles. AGAIN",
+          "outcomeWeights": {
+            "ira": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔄",
+          "label": "I went three times. For the fourth, I changed shirts",
+          "outcomeWeights": {
+            "gula": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍹",
+          "label": "The next table got a drink with an umbrella. Why didn't we?",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-750108ffdffc78a8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You're sharing a room with a total stranger",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪟",
+          "label": "The bed by the window is mine, obviously",
+          "outcomeWeights": {
+            "soberba": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "I already know their name, their sign and if they're single",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "They snore. This is war",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💤",
+          "label": "I fell asleep before they said their name",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👜",
+          "label": "Their suitcase is so much nicer than mine",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧮",
+          "label": "I split the AC bill by hours of use",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-442f9cd6b69b00e7.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Gift shop",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📷",
+          "label": "Bought nothing. Took photos of everything",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "A hand mirror with my name on it",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌹",
+          "label": "Perfume, and a scarf that catches the wind",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "I argued over the price of a magnet until they calmed me down",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍫",
+          "label": "The chocolate that was a gift. Was",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👯",
+          "label": "What the lady in front of me got, but bigger",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          }
+        }
+      ],
+      "image": "question-58bef7e9cc0d5225.webp"
+    },
+    {
+      "id": "q6",
+      "title": "The hotel has a pool",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛟",
+          "label": "I got on the float at ten. It's four in the afternoon",
+          "outcomeWeights": {
+            "preguica": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "I got out of the water in slow motion",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💦",
+          "label": "There are kids jumping ON me",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥟",
+          "label": "Dumplings by the pool just taste better",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "I'm watching the good chair. She has to get up sometime",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏅",
+          "label": "Nobody here can really swim. I'll show them",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-151d620f4fda76fa.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Karaoke night",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎙️",
+          "label": "I sang the hardest one. Everyone filmed it, I think",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😉",
+          "label": "I sang it to three different people",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😠",
+          "label": "Somebody took my song",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👏",
+          "label": "I clapped, and it stung a little. She's good",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍢",
+          "label": "I sang backup from the snack table",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "I didn't go down. I could hear it from bed",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-390f5d66fd0c6e85.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Write a postcard home",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗽",
+          "label": "“They still haven't built a statue of me. Odd”",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✂️",
+          "label": "“Stamps are expensive, so in short: hi”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💞",
+          "label": "“I met someone. I also met someone else”",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "“The shower. THE SHOWER”",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍮",
+          "label": "“The dessert deserves its own letter”",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "“Carla's hotel has an ocean view”",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-c404f9d6d3115e0b.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What did you write in the guest book?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "The bed's too good. I missed every tour",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧂",
+          "label": "They charge for salt packets",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Four pages, in all caps",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "Not enough mirrors",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "The kitchen closes at eleven",
+          "outcomeWeights": {
+            "gula": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📏",
+          "label": "The room upstairs is bigger. I measured",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-d3ed3c6e38315e03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Checkout time. What are you taking with you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "The tiny shampoos, the shower caps and the stationery",
+          "outcomeWeights": {
+            "avareza": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Four phone numbers",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Nothing. I left an apology at the front desk",
+          "outcomeWeights": {
+            "ira": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "The cake recipe",
+          "outcomeWeights": {
+            "gula": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏰",
+          "label": "Checkout? What day is it?",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖼️",
+          "label": "I'm leaving something: my photo, in the lobby. I hung it up",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        }
+      ],
+      "image": "question-8db703ec701378b2.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "soberba",
+      "title": "Pride, presidential suite",
+      "description": "In Dante, the pride crowd climbs the mountain with a huge rock on their backs, staring at the ground. You, of all people, who walk around gazing at the horizon like in your profile picture.\n\nYou do it well, you know you do it well and you don't fake surprise at a compliment. Sometimes it's annoying. And sometimes you're the only person in the room brave enough to say “I can do it,” and you really can.\n\nPenance: ask for help with something you know how to do. Let them get it a little wrong. Don't touch the screw. We saw your hand.",
+      "image": "outcome-1d243dcbf1315467.webp"
+    },
+    {
+      "key": "avareza",
+      "title": "Greed, free breakfast only",
+      "description": "Dante leaves this crowd face down in the dirt, because they spent their lives looking down, at what was theirs.\n\nYou took photos of the entire gift shop and didn't even buy the magnet. You know what the same loaf of bread cost in March, you save ribbons, you save rubber bands, you save the receipt for a washing machine that's long gone. And when someone in the family is short on cash, who has some? You do. You always did.\n\nPenance: use the good towel. The one that's been in the closet waiting for guests since 2018.",
+      "image": "outcome-04c15b36c469af6a.webp"
+    },
+    {
+      "key": "luxuria",
+      "title": "Lust, with a sunset view",
+      "description": "In Dante's Inferno, the ones who lost themselves in passion spin in a wind that never stops. In Purgatory there's a wall of fire to walk through. A bit much? A little. You know about a bit much.\n\nYou're easily enchanted: by people, by perfume, by the voice on the airport speaker. You compliment the waiter, the bride and the angel's wings, all with eye contact. The world gets prettier next to you, and nobody can take that away.\n\nPenance: finish one story before you smile at the next one. It hurts for about a block.",
+      "image": "outcome-939379902aa0e53b.webp"
+    },
+    {
+      "key": "ira",
+      "title": "Wrath, facing the parking lot",
+      "description": "On Dante's mountain, the wrath crowd walks through black smoke that stings and hides everything. You know that smoke. It's what sent that email.\n\nBut you don't get mad for nothing: you get mad at wrong prices, at people cutting in line, at guests being rude to the kid at the front desk. Half of what got better in your building got better because you wrote four pages in all caps.\n\nPenance: twenty minutes between the draft and “send.” If it still makes sense, send it. And lose the caps.",
+      "image": "outcome-441a26f1c95796d4.webp"
+    },
+    {
+      "key": "gula",
+      "title": "Gluttony, next to the kitchen",
+      "description": "The punishment is cruel: a tree loaded with fruit, fresh water falling, and nobody can touch any of it. They only get the smell. Breathe. It's just a book.\n\nYou don't eat just to eat, you pay attention. You remember what they served at every wedding, know who makes the best mac and cheese on the block and have never let anyone have dinner alone. Your joy comes with silverware.\n\nPenance: offer the last piece before you look at it. After you've looked, it doesn't count.",
+      "image": "outcome-6f5645323d597ada.webp"
+    },
+    {
+      "key": "inveja",
+      "title": "Envy, with a view of everyone else's room",
+      "description": "Dante's hard on this one: their eyes are sewn shut with wire, because they spent their lives staring at other people's plates. The word itself, in Latin, has to do with giving somebody the side-eye.\n\nYou see everything that's good. The suitcase, Carla's view, the way she sings. But that same aim finds good ideas everywhere, and half the cool things you've done started with “why don't I have that?”\n\nPenance: one compliment, out loud, for whoever made you jealous today. It burns for two seconds and sometimes it turns into a friendship.",
+      "image": "outcome-d203deb9701fef99.webp"
+    },
+    {
+      "key": "preguica",
+      "title": "Sloth, do not disturb",
+      "description": "Sit down, this one's good: in Dante, the sloth crowd pays off its debt by RUNNING. One of them goes by yelling at the others to hurry up. Good luck on the fourth floor.\n\nLazy is such a strong word. You're on low power mode. You find the shortest route, wait for the dust to settle, and half your problems solve themselves while you decide whether to get up. Your mom solves the other half.\n\nPenance: answer that text. No, now. Two words. We'll wait.",
+      "image": "outcome-4e29f30b38da0caf.webp"
+    }
+  ],
+  "art": {
+    "cover": "purple goat | THE 7 / DEADLY / SINS | 😈 🔥 🍎 | WHICH IS YOURS?"
+  },
+  "cover": "cover-sa242b0ae664cec56.webp"
+}

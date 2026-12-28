@@ -1,0 +1,488 @@
+{
+  "slug": "does-my-husband-love-me",
+  "language": "en",
+  "version_of": "meu-marido-me-ama-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Does my husband love me? The dishes, the fever and the last slice know",
+  "description": "Married love shows up in the dishes, the fever and the last slice of cake. Ten questions about what he does, not just what he says. Only you see it.",
+  "tags": [
+    "Love",
+    "Relationships",
+    "Family"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "After a few years nobody asks “do you love me?” anymore. They ask “did you pay the electric bill?” And then, some random night, the question comes back, and that's why you're here.\n\nSo we're not going to ask about grand speeches. We're going to ask about dishes, fevers, money and who got the last slice. That's where it shows. If one of the answers is about fear or control and it's true for you, mark it: one already changes everything.",
+    "what_youll_learn": "Whether he loves you and shows it, whether he loves you in a language of his own, whether the marriage went on autopilot or whether things are truly heavy. Every result comes with one small step for this week and a phone number, for anyone who needs it.",
+    "how_scoring_works": "Each answer adds 2 points to one result and 1 to its neighbor. The ones about fear, insults and control count for much more, because even one matters. The result shows up for you and isn't saved. A quiz can't see inside your house: you can. The phone numbers are for the US. Anywhere else, go with your local emergency number."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "There's one last slice of cake",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔪",
+          "label": "He cut it in half and gave me the bigger piece",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "He ate it, and showed up with a new cake the next day",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "He ate it and said “oh, did you want that?”",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "We hardly ever eat together anymore",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-a40f3f436cb5d1fb.webp"
+    },
+    {
+      "id": "q2",
+      "title": "You've got a nasty fever",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏱️",
+          "label": "He checked it every half hour and argued with the thermometer",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "He came back with medicine, soup and the wrong magazine",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍝",
+          "label": "He asked what was for dinner",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛏️",
+          "label": "He didn't ask how I was until the next day",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-ee2bf0762fdfe235.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What about the dishes?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Whoever gets home first. Nobody keeps score",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "They're his. It's the “I love you” he knows how to say",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "He does them if I ask. Three times",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "The sink is a banned topic",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-52fa3b811d37f3fd.webp"
+    },
+    {
+      "id": "q4",
+      "title": "You're telling him a story from work",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "He knows everyone's name and can't stand my boss",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "He said “uh-huh.” Three days later he asked how it ended",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "He checked his phone right at the best part",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "I stopped telling him stories",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-bcbf4810cb3334f5.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Your anniversary",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "He remembered before I did",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💐",
+          "label": "He forgot the day and showed up with flowers on Saturday",
+          "outcomeWeights": {
+            "jeito": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "I remembered it, I booked it and I paid for it",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗓️",
+          "label": "It went by, and nobody said anything",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-b161d20f9cd80515.webp"
+    },
+    {
+      "id": "q6",
+      "title": "You two disagreed about money",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✏️",
+          "label": "We sat down with pen and paper. We even laughed",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌥️",
+          "label": "He sulked for two days and then worked it out",
+          "outcomeWeights": {
+            "jeito": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "We each pay our own half, and nobody brings it up",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔐",
+          "label": "He controls my money, or leaves me without any",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-4eecb4206c4a33cb.webp"
+    },
+    {
+      "id": "q7",
+      "title": "You went out with your friends",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "He said “have fun,” and he meant it",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍳",
+          "label": "He sent a photo of the dinner he burned without me",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "He was weirdly blank when I got home",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚫",
+          "label": "I don't go out. He calls, follows me or makes a scene",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-f7a64be2abc0cde0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What was the last sweet thing?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😘",
+          "label": "Today. A kiss on the forehead, out of nowhere",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛽",
+          "label": "He filled up my tank and never mentioned it",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📆",
+          "label": "A few weeks ago. We've been short on time",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "I don't remember, and thinking about it made me sad",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-34c2a45fe2c6cc9c.webp"
+    },
+    {
+      "id": "q9",
+      "title": "You told him you miss him",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "He dropped what he was doing and came to sit with me",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛒",
+          "label": "He got shy and asked me to come to the store with him",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙄",
+          "label": "“This again?”",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😞",
+          "label": "He laughed at me, or called me names",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-b9c67d8d2059882c.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Keys in the door. It's him",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏡",
+          "label": "Now the house is complete",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😄",
+          "label": "Oh good, I've got something dumb to tell him",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "I need to remind him about the gas bill",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "I don't feel anything",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😰",
+          "label": "My chest tightens. First I check what mood he's in",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-247eca83b7841e04.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "presente",
+      "title": "He loves you, and he's not hiding it",
+      "description": "The bigger half of the cake. You read that answer and already knew where this was going.\n\nHe shows up: during the fever, with your boss's name, in the “have fun” he actually means. Love like that barely makes a sound, and you could even think it's normal. It's normal at your place. In a lot of houses it isn't.\n\nDo something just as sweet for him today. Silly counts. He probably has his own doubts now and then.\n\nAnd what we say in every result: sweetness one day doesn't erase fear the next. If there are threats or control, the National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-c21111d4094083bd.webp"
+    },
+    {
+      "key": "jeito",
+      "title": "He loves you, in his own language",
+      "description": "He's not going to write you a poem. He's going to fill up your tank.\n\nSome people say “I love you” by changing the light bulb, by coming home with the right medicine and the wrong magazine. If you only look for the words, it feels like something's missing. If you look at what he does, it's all there.\n\nGuessing is tiring, though. Tell him what you like to hear, with an example ready to go. He'll get embarrassed, and he'll try.\n\nBeing closed off is one thing, being scary is another. Threats, humiliation and control aren't “just how he is,” they're abuse. The National Domestic Violence Hotline is free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-b4ce15c6acb088c7.webp"
+    },
+    {
+      "key": "cuidado",
+      "title": "There's love, but it's on autopilot",
+      "description": "He does the dishes after the third time you ask and listens to your story while looking at his phone. It might not be a lack of love. It's the house, the bills, the exhaustion and two people who turned into business partners.\n\nA plant doesn't die overnight, and it doesn't come back with one whole bucket of water either. Ask for something small, with a time on it: twenty minutes after dinner, no screens, three times this week.\n\nNotice if he shows up. That's worth more than a promise and more than this quiz.\n\nThis is advice for someone who misses him, not for someone who's afraid of him. If there's fear, don't set up anything: call the National Domestic Violence Hotline, free, 24/7, for anyone: 1-800-799-7233. In danger, call 911.",
+      "image": "outcome-19f66140467d1902.webp"
+    },
+    {
+      "key": "desgaste",
+      "title": "It's heavy, and you don't have to carry it alone",
+      "description": "The serious part first: if you marked fear, insults, controlled money or friends you're not allowed to see, that has a name. It's abuse, even if nobody ever raised a hand. The National Domestic Violence Hotline is free and confidential, 24/7, for anyone, and they'll go over your options with you: 1-800-799-7233. In danger, call 911. Tell someone you trust today.\n\nIf it isn't fear, it's the silence of somebody who stopped telling the stories. Marriage is tiring, and that doesn't mean you failed.\n\nThen it's worth a talk in the daytime, without a list of faults: “I haven't been happy. Have you?” Couples therapy helps when both of you want it and neither is afraid of the other.\n\nAnd if the night gets too long, you can call or text 988.",
+      "image": "outcome-2c6d2934c2a4e3b9.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink swan | DOES MY / HUSBAND / LOVE ME? | 💍 🍽️ ❤️ | READ THE SIGNS"
+  },
+  "cover": "cover-s1e579ebac0cd8d7b.webp"
+}

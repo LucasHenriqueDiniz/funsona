@@ -1,0 +1,673 @@
+{
+  "slug": "what-vacation-should-you-go-on",
+  "language": "en",
+  "version_of": "posso-adivinhar-qual-e-o-seu-tipo-de-ferias-favorito-com-base-nos-emojis-que-voce-escolher-neste-quiz",
+  "type": "PERSONALITY",
+  "title": "What vacation should you go on? Pick 10 emojis and we'll guess",
+  "description": "One snack, one animal, one face, one sound. Pick ten emojis and we'll say if you need a beach, mountains, a city, the woods, a theme park or a cruise.",
+  "tags": [
+    "Personality",
+    "Travel",
+    "Funny"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody needs to ask “beach or mountains?” Just look at which emoji a person picks when you ask for an animal. Whoever goes with the crab already has sand on their feet. Whoever goes with the pigeon wants a museum and doesn't know it yet.\n\nThere are ten quick picks. Don't think: look, tap and move on. We do the math and guess where you should be headed right now, instead of being here.",
+    "what_youll_learn": "Whether you belong at the beach, in the mountains, in a big city, in the woods, at a theme park or on a cruise, with an idea for a real place in every one and a reminder from your mom at the end.",
+    "how_scoring_works": "Each emoji gives 2 points to one kind of vacation and 1 to another. If we missed, it was close: second place tends to be what you wanted. If we got it right, tell someone and send them the link to the tickets."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "One for your feet",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "Flip-flops, about to snap",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "Thick socks, no shoes at all",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👟",
+          "label": "Sneakers. My feet hurt and I'm happy",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👞",
+          "label": "A nice pair of shoes. I'll regret it",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥾",
+          "label": "Boots with yesterday's mud",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👠",
+          "label": "Heels, just for dinner",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "cidade": 1
+          }
+        }
+      ],
+      "image": "question-46b8fed8750ceb8f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "One thing to eat or drink",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥥",
+          "label": "Coconut water",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫕",
+          "label": "Fondue",
+          "outcomeWeights": {
+            "serra": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "Popcorn that cost a fortune",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥐",
+          "label": "Something from a bakery I can't pronounce",
+          "outcomeWeights": {
+            "cidade": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍌",
+          "label": "A backpack banana, squashed",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍤",
+          "label": "All of it. It's a buffet",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-46e750c11d91b5fd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "One animal",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦀",
+          "label": "A crab running from my foot",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐑",
+          "label": "A sheep that looks sleepy",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "A stuffed one, as big as me",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐦",
+          "label": "A pigeon. It's what they have",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐒",
+          "label": "A monkey eyeing my snack",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐬",
+          "label": "A dolphin swimming next to the ship",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-ce5f685eeae33244.webp"
+    },
+    {
+      "id": "q4",
+      "title": "One kind of weather",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "Blazing sun",
+          "outcomeWeights": {
+            "praia": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Fog on the window",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛅",
+          "label": "Doesn't matter. I'll be in line",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☔",
+          "label": "Fifteen minutes of rain, between two museums",
+          "outcomeWeights": {
+            "cidade": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌈",
+          "label": "Sun and rain at once, deep in the woods",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌬️",
+          "label": "Wind in my face and ocean all around",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-765ca01321e8ec2b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "One to carry",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏐",
+          "label": "A ball",
+          "outcomeWeights": {
+            "praia": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☕",
+          "label": "A mug, with both hands",
+          "outcomeWeights": {
+            "serra": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "The park map, already ripped",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📷",
+          "label": "A camera, and it's already full",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "A flashlight",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🃏",
+          "label": "A deck of cards, for by the pool",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "serra": 1
+          }
+        }
+      ],
+      "image": "question-48117e9a038144f6.webp"
+    },
+    {
+      "id": "q6",
+      "title": "One sound",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌊",
+          "label": "Waves",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Firewood crackling",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😱",
+          "label": "People screaming on the way down",
+          "outcomeWeights": {
+            "parque": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎷",
+          "label": "A saxophone on the corner",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦗",
+          "label": "Crickets and nothing else",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "“Good evening, passengers”",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "cidade": 1
+          }
+        }
+      ],
+      "image": "question-c50d2fc26fc650c3.webp"
+    },
+    {
+      "id": "q7",
+      "title": "One way to get there",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏄",
+          "label": "On a board. Very slowly",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚙",
+          "label": "By car. Winding road, somebody carsick in the back",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎢",
+          "label": "In the front seat, hands up",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚇",
+          "label": "By subway, in the wrong direction",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛶",
+          "label": "By canoe",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚢",
+          "label": "I don't get there. The hotel takes me",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-bdad276f7fc8b178.webp"
+    },
+    {
+      "id": "q8",
+      "title": "One face",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "This one, with my nose peeling",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥰",
+          "label": "This one, under three blankets",
+          "outcomeWeights": {
+            "serra": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤪",
+          "label": "This one, upside down",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤓",
+          "label": "This one, reading every little sign",
+          "outcomeWeights": {
+            "cidade": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "This one, with no signal",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤩",
+          "label": "This one, seeing the size of the buffet",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-0a04cee16f9b47bf.webp"
+    },
+    {
+      "id": "q9",
+      "title": "One time of day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌇",
+          "label": "Late afternoon, with salt on my skin",
+          "outcomeWeights": {
+            "praia": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "A cold night, no rush",
+          "outcomeWeights": {
+            "serra": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕗",
+          "label": "Eight on the dot, at the gate",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌃",
+          "label": "Midnight, walking and eating",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌄",
+          "label": "Five in the morning, on the trail",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "After dinner, at showtime",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-ab70ac8fda8afb9f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "One souvenir to bring back",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐚",
+          "label": "A little seashell in my pocket",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "Fudge. It didn't make it home",
+          "outcomeWeights": {
+            "serra": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐰",
+          "label": "A headband with ears I'll never wear again",
+          "outcomeWeights": {
+            "parque": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧲",
+          "label": "A magnet from every place",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "Seven hundred photos of the same tree",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦢",
+          "label": "A photo of the towel folded like a swan",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-a115b5ef431e7119.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "praia",
+      "title": "Beach, and no plan needed",
+      "description": "Did we get it? Flip-flops about to snap, salt on your skin and no schedule.\n\nSightseeing? No. Lying down on things: sand, water, chair. The itinerary is wake up, ocean, eat, ocean, sleep. And you come home with a book read up to page 12.\n\nIf you want a different one, Punaluu, in Hawaii, has black sand, made from lava. If you don't, the usual one is great too.\n\nPut sunscreen on your feet. Every year you forget your feet.",
+      "image": "outcome-b3fa3dd5cf7e3821.webp"
+    },
+    {
+      "key": "serra",
+      "title": "Mountains, under three blankets",
+      "description": "Did we get it? You travel to get cold and warm up again. That's the whole activity.\n\nThick socks, a mug in both hands, fog on the window and a conversation that starts at eight and ends at two. Nobody's going to convince you that resting requires sun.\n\nLeadville, in Colorado, is the highest incorporated city in the United States, more than 10,000 feet up. And every mountain town sells fudge. It never makes it home.\n\nBring an extra coat to lend. There's always someone who “doesn't really get cold.”",
+      "image": "outcome-b40c7e6677964614.webp"
+    },
+    {
+      "key": "cidade",
+      "title": "Big city, until your feet swell",
+      "description": "Did we get it? The subway in the wrong direction, a museum, rain, a bakery with a name you couldn't pronounce and nine miles on the step counter. You call that rest.\n\nIt's just that your head rests when it sees new things. You read every little sign, pick the table on the sidewalk and make up lives for the people walking by.\n\nThe Guggenheim, in New York, is one long spiral ramp: Frank Lloyd Wright's idea was to take the elevator up and stroll down past the art. You could spend the whole afternoon in there.\n\nBring comfortable shoes. We're begging you.",
+      "image": "outcome-8e1b9d1ec9c7a620.webp"
+    },
+    {
+      "key": "natureza",
+      "title": "The woods, no signal",
+      "description": "Did we get it? Mud on your boots, crickets, a squashed banana and the best night of sleep of the year.\n\nPeople are fine. It's the notifications you're running from. By the second day your voice gets quieter and you start saying hi to trees.\n\nYellowstone, from 1872, is considered the first national park in the world, and it has geysers, trails and bison that always have the right of way.\n\nTell someone your trail and what time you'll be back. Disappearing is great. Disappearing for real isn't.",
+      "image": "outcome-8a03e557a3601b0d.webp"
+    },
+    {
+      "key": "parque",
+      "title": "Theme park, back in the same line",
+      "description": "Did we get it? Eight on the dot at the gate, map ripped, expensive popcorn, and you in the front seat, hands up.\n\nAge has nothing to do with it. You like screaming for a reason, making friends in line and wearing ridiculous ears with no shame. Whoever goes with you comes back ten years younger.\n\nThere's a park in a town called Santa Claus, Indiana, that's been open since 1946 and gives out free soda. We're not making that up.\n\nEat light before the loop. Your aunt still remembers.",
+      "image": "outcome-77f426d43b1792d4.webp"
+    },
+    {
+      "key": "cruzeiro",
+      "title": "Cruise, the hotel that moves",
+      "description": "Did we get it? You want to fall asleep in one place and wake up in another without packing. It's a brilliant idea, and there's also a buffet.\n\nPool at three, show at nine, dancing at eleven, and you already know the name of the waiter, the bandleader and a couple from Ohio who's coming to visit you in March. It's easy to like people when nobody has to do the dishes.\n\nIf you're tired of the heat, Alaska's season runs roughly from May to September, with glaciers next to the buffet.\n\nGet off at the stops too. The buffet will wait. It always waits.",
+      "image": "outcome-a4339b8877512f1b.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan capybara-lying*1.75 | YOUR / VACATION / IN 10 EMOJIS | 🏖️ 🏔️ 🎢 | START PICKING"
+  },
+  "cover": "cover-s35141a95c9fe9ff9.webp"
+}

@@ -33,7 +33,7 @@ const TAGS = {
   Relacionamento: "Relationships", Livros: "Books", Amizade: "Friendship", Desenho: "Cartoon", Música: "Music", Festa: "Party", "Ano Novo": "New Year",
   Amigos: "Friends", Animais: "Animals", História: "History", Brasil: "Brazil", Escola: "School", Mitologia: "Mythology", Carros: "Cars",
   "Estilo de vida": "Lifestyle", Trabalho: "Work", Estilo: "Style", HQ: "Comics", Moda: "Fashion", Comida: "Food", Família: "Family", Signos: "Zodiac",
-  Esportes: "Sports", Terror: "Horror",
+  Esportes: "Sports", Terror: "Horror", Viagem: "Travel", Fantasia: "Fantasy",
 };
 /** In a quiz with right answers "Curiosidades" is the name of its category. */
 const tagOf = (tag, type) => (tag === "Curiosidades" ? (type === "TRIVIA" ? "Trivia" : "Fun Facts") : (TAGS[tag] ?? tag));

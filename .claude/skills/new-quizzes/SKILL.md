@@ -138,6 +138,10 @@ node scripts/originals/versions.mjs make en.txt                    # the same li
 - The names of a work are the ones of its English edition. Check them on the web, and the emergency numbers of a serious quiz too.
 - Leave out what is only for Brazil: a joke about corno, BBB, football from here, the Portuguese language.
 - Three or four agents at once, one group of quizzes each, wrote 89 on 2026-12-27. Read the titles and the covers of all, and whole only a few.
+- Have another agent read every line as an American editor, twice, before `publish.mjs insert`. On 2026-12-28 two passes over 32 quizzes found about
+  170 lines that sounded translated, and the same five habits: two sentences joined by a comma, "it's not this, it's that", a word that
+  exists and nobody says ("close a wedding"), an answer that lost its question, and a phrase with a second meaning. The emoji comes from the
+  Portuguese quiz, so an answer that says another thing has to fit it.
 - Then the steps above, from `check`. `publish.mjs open` also tells the Portuguese page that it has a version. Open only after the deploy of the API.
 
 New photo: `node scripts/originals/stickers/photo.mjs` says how. Only CC0, and one `add` at a time.

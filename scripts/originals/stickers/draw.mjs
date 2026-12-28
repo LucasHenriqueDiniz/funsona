@@ -5,9 +5,9 @@
 //   node scripts/originals/stickers/draw.mjs --sheet <folder> <sheet.jpg> [part of the names]      a contact sheet, to look at
 
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { ROOT } from "../../adsense-core/rewrite/lib.mjs";
 import { emojiFile, fontFile, photoFile } from "./assets.mjs";
 import { page } from "./kit.mjs";
@@ -96,7 +96,15 @@ async function chrome() {
     socket.send(JSON.stringify({ id: last, method, params }));
   });
   const run = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
-  return { send, run, sleep, close: () => (socket.close(), child.kill()) };
+  /** Chrome writes in its folder until it ends, so the folder goes after it. */
+  const close = async () => {
+    const ended = new Promise((done) => child.once("exit", done));
+    socket.close();
+    child.kill();
+    await ended;
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  };
+  return { send, run, sleep, close };
 }
 
 const [first, ...rest] = process.argv.slice(2);
@@ -134,7 +142,8 @@ try {
     }
   }
 } finally {
-  close();
+  await close();
+  rmSync(dirname(html), { recursive: true, force: true });
 }
 console.log(`${jobs.length - failed} pictures in ${folder}${failed ? `, ${failed} FAILED` : ""}`);
 process.exitCode = failed ? 1 : 0;

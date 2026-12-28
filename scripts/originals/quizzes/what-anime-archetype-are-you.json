@@ -1,0 +1,690 @@
+{
+  "slug": "what-anime-archetype-are-you",
+  "language": "en",
+  "version_of": "qual-e-o-seu-nome-de-anime",
+  "type": "PERSONALITY",
+  "title": "What anime archetype are you? With your own anime name, in kanji",
+  "description": "Toast in your mouth, an attack with a very long name or a shadow on the roof? Ten anime scenes to find your role in the story and your anime name.",
+  "tags": [
+    "Anime",
+    "Series",
+    "Personality"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every anime has someone running to class with toast in their mouth, someone on the roof with the wind in their hair and someone who knew everything by episode 2. The art changes, the sword changes, and those people are always there.\n\nWe put you in a story from the first episode to the last, with training, a festival, a fight and a final battle. You answer and get a role and a Japanese name that fits it.",
+    "what_youll_learn": "Which of the eight roles is yours, with your anime name in kanji and what it means. Anybody can get any name. Several results come with a famous character who plays the same part as you.",
+    "how_scoring_works": "Each answer gives 2 points to one role and 1 to another. The highest total goes in the opening. If you got comic relief, don't be sad: that's the one everybody misses when they're not in the episode."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Episode 1. How do we first see you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍞",
+          "label": "Running to class, toast in my mouth",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌬️",
+          "label": "From behind, on the roof, in the wind",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏆",
+          "label": "Already beating somebody",
+          "outcomeWeights": {
+            "rival": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤕",
+          "label": "Falling down the stairs",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📖",
+          "label": "Reading the book that saves everyone in episode 8",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👤",
+          "label": "Just my shadow",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        }
+      ],
+      "image": "question-ed600b649d0bcb72.webp"
+    },
+    {
+      "id": "q2",
+      "title": "The villain attacks the city",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "I don't stand a chance. I'm going",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧠",
+          "label": "I know the weak spot. I need three minutes and a rope",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧒",
+          "label": "I stand in front of the kids",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "I get there at the last second. “I didn't do it for you”",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍵",
+          "label": "“You go. I've taught you everything”",
+          "outcomeWeights": {
+            "mentor": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙃",
+          "label": "I yell, run the wrong way and hit him by accident",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        }
+      ],
+      "image": "question-d835a94eba959e5e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Training montage",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌚",
+          "label": "Before dawn, so nobody knows I train",
+          "outcomeWeights": {
+            "rival": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Until I drop. I wake up and train more",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "I hold the stopwatch and the tea",
+          "outcomeWeights": {
+            "mentor": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍜",
+          "label": "Five minutes in and I'm already eating",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "♟️",
+          "label": "I train my brain. In a chair",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎒",
+          "label": "I climb the mountain with everyone's backpacks",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "protagonista": 1
+          }
+        }
+      ],
+      "image": "question-7f02d1ec7679dff8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What's your special move?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "The same as always, just yelled louder",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "One I haven't shown yet",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪞",
+          "label": "A better version of yours",
+          "outcomeWeights": {
+            "rival": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛡️",
+          "label": "A shield. A really big one",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💬",
+          "label": "One sentence. They sit down and cry",
+          "outcomeWeights": {
+            "mentor": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩸",
+          "label": "One that hurts me too",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "guardiao": 1
+          }
+        }
+      ],
+      "image": "question-927d2e9cd4a320e0.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Festival night, with fireworks",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐠",
+          "label": "I ate at every stand and won a goldfish",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "I watch from far away, up in a tree",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎯",
+          "label": "Three hours at ring toss. I don't lose to a ring",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👀",
+          "label": "I keep an eye on whoever might get lost",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍦",
+          "label": "I buy everyone ice cream and say I won it",
+          "outcomeWeights": {
+            "mentor": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📸",
+          "label": "Nobody saw me there. But I'm in the photo",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "estrategista": 1
+          }
+        }
+      ],
+      "image": "question-cf86075cd35d48c4.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Your secret",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😨",
+          "label": "I'm scared I won't be enough",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "I like these people. Don't tell them",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔮",
+          "label": "I've known the ending since episode 2",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤡",
+          "label": "The joke is so I don't cry",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏚️",
+          "label": "I was the main character once, and it went wrong",
+          "outcomeWeights": {
+            "mentor": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "There are three. This answer isn't any of them",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "estrategista": 1
+          }
+        }
+      ],
+      "image": "question-0942524d527a9540.webp"
+    },
+    {
+      "id": "q7",
+      "title": "The group had a huge fight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌧️",
+          "label": "I give a speech in the rain",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "I leave a note and walk out. I'm back by episode 19",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "I stay. Someone has to be here when they come back",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍵",
+          "label": "I talk to them one at a time, with tea",
+          "outcomeWeights": {
+            "mentor": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "I burn dinner, and they unite against me",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📊",
+          "label": "I calculated two days. It took two days",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "rival": 1
+          }
+        }
+      ],
+      "image": "question-f758bbc26a047c02.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What's in your backpack?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍙",
+          "label": "Food, food and one sock",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "Bandages, a flashlight and someone else's coat",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "✉️",
+          "label": "A letter I haven't opened",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "A notebook with everyone's weak spot",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖼️",
+          "label": "An old photo with a piece torn off",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "mentor": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥈",
+          "label": "The second-place medal. So I don't forget",
+          "outcomeWeights": {
+            "rival": 2,
+            "estrategista": 1
+          }
+        }
+      ],
+      "image": "question-86a1487a9c789b45.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Final battle, and you're down",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎶",
+          "label": "I get up. The opening theme starts playing",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😏",
+          "label": "I smile. It was part of the plan",
+          "outcomeWeights": {
+            "estrategista": 2,
+            "misterioso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "I only get up because the other one did",
+          "outcomeWeights": {
+            "rival": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "“It's up to you from here”",
+          "outcomeWeights": {
+            "mentor": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎭",
+          "label": "I take off the mask",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "anti_heroi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "I hold the door so the others get through",
+          "outcomeWeights": {
+            "guardiao": 2,
+            "anti_heroi": 1
+          }
+        }
+      ],
+      "image": "question-0dd6b8abd688d5ea.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Final episode. Where are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Running somewhere new, with fresh toast",
+          "outcomeWeights": {
+            "protagonista": 2,
+            "alivio_comico": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙄",
+          "label": "On the same team, swearing it's temporary",
+          "outcomeWeights": {
+            "anti_heroi": 2,
+            "rival": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "Teaching. Someone just walked in with toast in their mouth",
+          "outcomeWeights": {
+            "mentor": 2,
+            "protagonista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "Scheduling the rematch",
+          "outcomeWeights": {
+            "rival": 2,
+            "estrategista": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😆",
+          "label": "In the middle of the photo, eyes closed",
+          "outcomeWeights": {
+            "alivio_comico": 2,
+            "guardiao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "❔",
+          "label": "Nobody knows. They saved it for season two",
+          "outcomeWeights": {
+            "misterioso": 2,
+            "estrategista": 1
+          }
+        }
+      ],
+      "image": "question-3aed917f8a1a07fa.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "protagonista",
+      "title": "Main character, toast in mouth",
+      "description": "Your anime name: Asahi (旭), the morning sun.\n\nYou're the one who oversleeps, trips, promises something impossible in episode 1 and delivers in episode 24. It's not that you're stronger than the others. It's that nobody's been able to explain to you what giving up is. Naruto spent his childhood hearing no and saying that one day he'd lead the village. You get that kid.\n\nBut main characters have a habit of trying to save everyone without help. When the battle comes, look to your side: there's a whole cast there, and they trained too.",
+      "image": "outcome-fb66e9021a4b8de5.webp"
+    },
+    {
+      "key": "rival",
+      "title": "Rival, training in secret",
+      "description": "Your anime name: Tsubasa (翼), wing.\n\nIf someone climbs one step, you climb two and say you didn't even notice. You train before dawn, keep the second-place medal and take ring toss seriously. Vegeta arrived on Earth as an enemy and spent the rest of his life chasing Goku. Along the way, he became a giant.\n\nWhat almost nobody sees is the respect: you only compete with people you admire. Say it out loud one day. They're training because of you, too.",
+      "image": "outcome-cfb6240fbc4c31e3.webp"
+    },
+    {
+      "key": "mentor",
+      "title": "Mentor, with tea and a stopwatch",
+      "description": "Your anime name: Makoto (誠), sincerity.\n\nYou've been through this. Through almost everything, actually, and instead of bragging you warn people about the hole you fell in. You buy the ice cream and say you won it in a raffle, ask the question nobody wanted to hear and smile when they get it right without help.\n\nAnime mentors have a serious survival problem, so stay away from speeches in the rain. And learn something from scratch this year. It's good to be the worst one in the room sometimes.",
+      "image": "outcome-6be38170e54d27cd.webp"
+    },
+    {
+      "key": "estrategista",
+      "title": "Strategist, three moves ahead",
+      "description": "Your anime name: Tomo (智), wisdom.\n\n“I knew it” is your line, and the worst part is that you did. You don't run, don't yell and don't give your attacks long names. You ask for three minutes and a rope. Shikamaru, from Naruto, is always complaining that everything's a drag, and he's who everyone looks at when the plan falls apart.\n\nYour weak spot is people, who don't move like game pieces. Sometimes they just want ice cream, for no reason at all. Go with them. Without calculating.",
+      "image": "outcome-e14a79528566747d.webp"
+    },
+    {
+      "key": "alivio_comico",
+      "title": "Comic relief, the heart of the cast",
+      "description": "Your anime name: Haru (晴), clear skies.\n\nYou fell down the stairs in the first scene, and by the second everybody loved you. It looks like a small part. It isn't: take you out of the story and there are seven serious people staring at the rain.\n\nAnd every good anime has that episode where the funny one stops laughing, stands in front of their friends and makes the whole audience cry. It's because we know what it cost.\n\nLet someone see that episode of yours. You don't have to save it for the season finale.",
+      "image": "outcome-20aac475d5f61bdd.webp"
+    },
+    {
+      "key": "anti_heroi",
+      "title": "Antihero, “I didn't do it for you”",
+      "description": "Your anime name: Rin (凛), as in biting cold and standing tall.\n\nYou did do it for them. Everybody saw.\n\nYou help and leave before the thank-you, disagree with the plan and show up at the last second to save the plan. You can take a group hug for about four seconds, timed. Hiei, from Yu Yu Hakusho, started as an enemy, switched sides and never gave a speech about it.\n\nNobody's asking for a speech. Just an “I'm here” once in a while. It fits in a text and won't ruin the cape.",
+      "image": "outcome-68c1ad3b0f91e2ba.webp"
+    },
+    {
+      "key": "guardiao",
+      "title": "Guardian, who won't step aside",
+      "description": "Your anime name: Nao (直), straight, honest.\n\nYou don't have a named attack, a mysterious past or your own theme song. What you've got is you, in the doorway, and nobody gets past.\n\nZoro, from One Piece, gets lost walking in a straight line, but when the crew needs him he's in the exact right spot. So are you: you forget birthdays, take the wrong exit, and have never missed anybody's bad day.\n\nTell the group when it gets heavy. Walls have a right to lean on a wall too.",
+      "image": "outcome-955b1d8f2d158162.webp"
+    },
+    {
+      "key": "misterioso",
+      "title": "The mysterious one, gone by episode 3",
+      "description": "Your anime name: Chihiro (千尋), “a thousand fathoms,” an old way of saying very, very deep.\n\nYou show up, say one line, vanish, and the forum argues for two weeks. Kakashi, from Naruto, has worn a mask since the beginning, and the anime only showed his face in 2016. Some things are worth the wait.\n\nYou open up to the people who stay through the credits, and that's a fair rule. But sometimes someone did stay, they're sitting right there, and you didn't notice. Show them a piece. The rest can wait for season two.",
+      "image": "outcome-6453b6f6aa002511.webp"
+    }
+  ],
+  "credits": {
+    "notice": "A quiz about the kinds of characters that show up in a lot of anime, with no ties to the authors or studios of the works mentioned.",
+    "works": []
+  },
+  "art": {
+    "cover": "hot puppy-blue-eyes | WHAT ANIME / ARCHETYPE / ARE YOU? | ⚔️ 💥 🌸 | TAKE THE TEST",
+    "q10": "teal 🌅 🎬 \"THE END\""
+  },
+  "cover": "cover-s637ff6f18e9bd42c.webp"
+}

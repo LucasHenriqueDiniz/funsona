@@ -1,0 +1,689 @@
+{
+  "slug": "what-is-your-superhero-name",
+  "language": "en",
+  "version_of": "qual-e-o-meu-nome-de-super-heroi",
+  "type": "PERSONALITY",
+  "title": "What is your superhero name? The power comes with it",
+  "description": "Tailwind, Cornerstone, Backtalk, Penumbra… Ten scenes from the double life of someone who saves the city and still does their own laundry.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Comics"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nobody picks their own hero name. The city does, after seeing what you do when a cat's stuck in a tree or when the villain decides to give a speech.\n\nThese are ten scenes from that double life: a secret base, a suit that won't dry, food after the battle. Answer as the person you are on a regular Thursday, and we give you back the name, the power and the weakness, because every good hero has one.",
+    "what_youll_learn": "Your code name, your power, your weakness and, in almost all of them, a comic book hero who came before you, including one from Brazil in the 1960s and one who got famous for a sad reason.",
+    "how_scoring_works": "Each answer gives 2 points to one name and 1 to a similar one. The highest total goes on the cover of the comic. Go ahead and use yours: in a game, in the group chat, on a costume."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The signal's in the sky. What were you doing?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Already out the door. Sometimes I leave before the signal",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "A cake for a neighbor who's having a rough time",
+          "outcomeWeights": {
+            "aurora": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏊",
+          "label": "Floating in the kiddie pool",
+          "outcomeWeights": {
+            "mare": 2,
+            "penumbra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Holding up a bookcase while the glue dries",
+          "outcomeWeights": {
+            "granito": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Three things, and one's on fire",
+          "outcomeWeights": {
+            "faisca": 2,
+            "vendaval": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌃",
+          "label": "I was already on the roof, watching",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "granito": 1
+          }
+        }
+      ],
+      "image": "question-90bcf2d0d115c673.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What's wrong with your suit?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚌",
+          "label": "The cape gets caught in the bus doors",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌟",
+          "label": "It glows. I can't hide anywhere",
+          "outcomeWeights": {
+            "aurora": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💧",
+          "label": "It never dries in time",
+          "outcomeWeights": {
+            "mare": 2,
+            "vendaval": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈‍⬛",
+          "label": "It's all black and always covered in cat hair",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⚡",
+          "label": "It shocks everyone who hugs me",
+          "outcomeWeights": {
+            "faisca": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "It ripped at the shoulder. Again",
+          "outcomeWeights": {
+            "granito": 2,
+            "mare": 1
+          }
+        }
+      ],
+      "image": "question-7815abc793be2df2.webp"
+    },
+    {
+      "id": "q3",
+      "title": "The villain wants to talk before the fight",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Great, I prepared a speech too",
+          "outcomeWeights": {
+            "eco": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔓",
+          "label": "While he talks, I free the hostages",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "penumbra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "I ask what happened to him",
+          "outcomeWeights": {
+            "aurora": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥱",
+          "label": "I let him talk. He'll get tired eventually",
+          "outcomeWeights": {
+            "granito": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✋",
+          "label": "I interrupt at the second sentence",
+          "outcomeWeights": {
+            "faisca": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👤",
+          "label": "He thinks I'm standing there in front of him",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "cometa": 1
+          }
+        }
+      ],
+      "image": "question-043d4edd8e368a31.webp"
+    },
+    {
+      "id": "q4",
+      "title": "What good is your power around the house?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧺",
+          "label": "Bringing the towel before anyone asks for it",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔋",
+          "label": "Charging people's phones with my hand",
+          "outcomeWeights": {
+            "faisca": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "Washing dishes without touching them",
+          "outcomeWeights": {
+            "mare": 2,
+            "vendaval": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Lifting the couch with the family on it",
+          "outcomeWeights": {
+            "granito": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "Calling everyone to dinner from the kitchen",
+          "outcomeWeights": {
+            "eco": 2,
+            "granito": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤫",
+          "label": "Coming home late without a sound",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "mare": 1
+          }
+        }
+      ],
+      "image": "question-b35e041699db9071.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Where's your secret base?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔭",
+          "label": "Way up high, with a view of the entire city",
+          "outcomeWeights": {
+            "cometa": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌉",
+          "label": "Under the bridge, by the water",
+          "outcomeWeights": {
+            "mare": 2,
+            "penumbra": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "In a bakery. Nobody suspects a bakery",
+          "outcomeWeights": {
+            "aurora": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Behind a wall in the library",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "granito": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📻",
+          "label": "In an old radio station that still works",
+          "outcomeWeights": {
+            "eco": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪨",
+          "label": "In a quarry. The couch is also made of rock",
+          "outcomeWeights": {
+            "granito": 2,
+            "cometa": 1
+          }
+        }
+      ],
+      "image": "question-1c560441d33b0d02.webp"
+    },
+    {
+      "id": "q6",
+      "title": "The city wrote a song about you",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎶",
+          "label": "I sing along, and I do the harmony",
+          "outcomeWeights": {
+            "eco": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏩",
+          "label": "Three notes and it's over, just like me",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😢",
+          "label": "It's slow, and everybody cries at the end",
+          "outcomeWeights": {
+            "mare": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✊",
+          "label": "It's all chorus, and the chorus is “hold on!”",
+          "outcomeWeights": {
+            "granito": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙊",
+          "label": "The lyrics are wrong, I was never there. I was there",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧳",
+          "label": "It's about when I'm coming back. I'm always traveling",
+          "outcomeWeights": {
+            "cometa": 2,
+            "vendaval": 1
+          }
+        }
+      ],
+      "image": "question-8ee23e3e24552644.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your secret weakness",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "Lines",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙅",
+          "label": "Saying no",
+          "outcomeWeights": {
+            "aurora": 2,
+            "granito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Crowds",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "A whole minute of silence",
+          "outcomeWeights": {
+            "eco": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧩",
+          "label": "Finishing one thing before starting another",
+          "outcomeWeights": {
+            "faisca": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📦",
+          "label": "Two months in the same place",
+          "outcomeWeights": {
+            "cometa": 2,
+            "vendaval": 1
+          }
+        }
+      ],
+      "image": "question-9d349efbb663ebd7.webp"
+    },
+    {
+      "id": "q8",
+      "title": "After the battle, the team goes out to eat",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "I ordered. It came. I ate it",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩹",
+          "label": "I check who's hurt before I sit down",
+          "outcomeWeights": {
+            "aurora": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍟",
+          "label": "Nobody knew I was at the table until I ordered fries",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎬",
+          "label": "I retell the fight, with sound effects",
+          "outcomeWeights": {
+            "eco": 2,
+            "faisca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💳",
+          "label": "I eat for three and pay for five",
+          "outcomeWeights": {
+            "granito": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📝",
+          "label": "I plan the next one on a napkin",
+          "outcomeWeights": {
+            "cometa": 2,
+            "penumbra": 1
+          }
+        }
+      ],
+      "image": "question-e7e3650ca7cc8433.webp"
+    },
+    {
+      "id": "q9",
+      "title": "A cat's up a tree and won't come down",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏳",
+          "label": "I wait. It wants to come down. It's just proud",
+          "outcomeWeights": {
+            "mare": 2,
+            "penumbra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤲",
+          "label": "I stand below, arms out, for as long as it takes",
+          "outcomeWeights": {
+            "granito": 2,
+            "aurora": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗣️",
+          "label": "I call it. No cat resists my voice",
+          "outcomeWeights": {
+            "eco": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✅",
+          "label": "Went up, came down, it's already in your lap",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕊️",
+          "label": "I fly up there, and we go for a spin first",
+          "outcomeWeights": {
+            "cometa": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💥",
+          "label": "I tried to help and the tree lit up",
+          "outcomeWeights": {
+            "faisca": 2,
+            "eco": 1
+          }
+        }
+      ],
+      "image": "question-a6e380e6817cc8f7.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What did they carve under your statue?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥇",
+          "label": "“Got here first”",
+          "outcomeWeights": {
+            "vendaval": 2,
+            "cometa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "“Left the light on”",
+          "outcomeWeights": {
+            "aurora": 2,
+            "eco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌊",
+          "label": "“Came back every time, like the sea”",
+          "outcomeWeights": {
+            "mare": 2,
+            "granito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "“Nobody got past this point”",
+          "outcomeWeights": {
+            "granito": 2,
+            "penumbra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❔",
+          "label": "“We don't know who it was”",
+          "outcomeWeights": {
+            "penumbra": 2,
+            "mare": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚀",
+          "label": "“Went further than they were told to”",
+          "outcomeWeights": {
+            "cometa": 2,
+            "vendaval": 1
+          }
+        }
+      ],
+      "image": "question-76b711b2db54f9da.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "vendaval",
+      "title": "Tailwind",
+      "description": "Power: speed and wind. You can leave the house after everyone else and get there first.\n\nThere's been a hero running through comic books since 1940, when the first Flash debuted, and every group needs someone like that: who decides on the way, fixes it at the corner and comes back with bagels. In your group it's you. When you walk into a room, papers fly.\n\nWeakness: lines, waiting and people who explain things twice. Practice spending five minutes in a chair. Without bouncing your leg.",
+      "image": "outcome-2d82c842e2ed3361.webp"
+    },
+    {
+      "key": "aurora",
+      "title": "Porchlight",
+      "description": "Power: a light that heals. You walk in and people remember they haven't had any water today.\n\nIn the comics there's Dagger, from 1982, who uses her own light to heal and also to fight. That's you: it looks like pure sweetness, until someone messes with your people. Then the light goes up and everybody needs sunglasses.\n\nWeakness: saying no. Every battery runs out, and yours warns you with a headache. When the little light starts blinking, go home.",
+      "image": "outcome-9673d4efa7e99b05.webp"
+    },
+    {
+      "key": "mare",
+      "title": "High Tide",
+      "description": "Power: water. Calm, calm, calm and, out of nowhere, a twenty-foot wave.\n\nAquaman has been swimming through comics since 1941 and put up with decades of jokes until somebody showed how much ocean he had behind him. You let people talk, too. You don't argue, you don't raise your voice, and they mistake that for not caring. But you come back. You always come back, like the sea.\n\nWeakness: only speaking up when you're already overflowing. Open the tap a little at a time. There's less to mop.",
+      "image": "outcome-819f24a8b26439c0.webp"
+    },
+    {
+      "key": "granito",
+      "title": "Cornerstone",
+      "description": "Power: nobody moves you. Not a monster, not the wind, not an uncle with opinions.\n\nThe Thing, from the Fantastic Four, has been made of rock since 1961 and has the softest heart on the team. So do you. You hold up the bookcase, you hold it together and you hold your tears until you're in the car. When disaster hits, you're the one people stand behind.\n\nWeakness: thinking rocks don't get tired. They do, and they crack. Tell someone where it hurts and let them hold the bookcase for a bit.",
+      "image": "outcome-6f0b204c42eabf6d.webp"
+    },
+    {
+      "key": "faisca",
+      "title": "Jumpstart",
+      "description": "Power: electricity. You have one idea per minute, and about two a day work. Those two change everything.\n\nBrazil got to the name first: Raio Negro, “Black Lightning” in Portuguese, was created by Gedeone Malagola in the 1960s, years before DC came up with a Black Lightning. Energy like that shows up anywhere, without asking. You bring back dead group chats, dead parties and Mondays.\n\nWeakness: short circuits. Finish idea 14 before you start idea 15. We were really enjoying 14.",
+      "image": "outcome-3465d75fb7b1db49.webp"
+    },
+    {
+      "key": "eco",
+      "title": "Backtalk",
+      "description": "Power: the voice. You say it here and they're repeating it down the block, sometimes improved.\n\nBlack Canary debuted in 1947 with just her fists and her nerve. The scream that brings down walls came more than twenty years later. Your voice grew over time too: now you speak up for people who can't, win over landlords, start the “Happy Birthday” and don't let unfairness go by quietly.\n\nWeakness: silence. It doesn't bite. Sometimes the other person is just looking for the word, and you've already answered for them.",
+      "image": "outcome-e66f54a37b02f4d4.webp"
+    },
+    {
+      "key": "penumbra",
+      "title": "Penumbra",
+      "description": "Power: nobody saw you. And it was you.\n\nWhile the team gives interviews, you're on the roof checking that it's really over. You notice what nobody notices, fix it without signing it and guard your secret identity so well that your mom thinks you fix printers.\n\nWeakness: disappearing even on the people who like you. Let one person know who's behind the mask. Even one makes a difference.",
+      "image": "outcome-6c65b81b445b5ade.webp"
+    },
+    {
+      "key": "cometa",
+      "title": "Long Haul",
+      "description": "Power: long-distance flight. You go by, everyone looks up and, by the time they ask where you went, you're in another country.\n\nThere was once a hero called the Comet, in 1940, and he made history for a sad reason: he was the first superhero to die in a story, the following year. You've got better luck and better sense. You dream big, pack fast and lift people up just by telling them the plan.\n\nWeakness: forgetting that comets come back. Set a date. There's someone with a telescope, waiting for you to pass by.",
+      "image": "outcome-fa4b24eb79b61998.webp"
+    }
+  ],
+  "credits": {
+    "notice": "A FunSona quiz with no ties to Marvel or DC. The heroes mentioned belong to their owners.",
+    "works": []
+  },
+  "art": {
+    "cover": "blue goose-flying*1.8 | YOUR / SUPERHERO / NAME | 💥 ⚡ 🦸 | FIND YOURS"
+  },
+  "cover": "cover-s2d5a8ae279b8e7f7.webp"
+}

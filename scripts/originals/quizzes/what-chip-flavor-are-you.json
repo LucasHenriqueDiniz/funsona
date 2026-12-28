@@ -1,0 +1,685 @@
+{
+  "slug": "what-chip-flavor-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-sabor-de-batata-frita-voce-tem-descubra-seu-sabor-ideal",
+  "type": "PERSONALITY",
+  "title": "What chip flavor are you? One of them is gone first at every party",
+  "description": "Original, barbecue, sour cream and onion, salt and vinegar or truffle? One party at a friend's place, from the invite to the morning after.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Food"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Put eight bowls of chips on a table and walk away. In twenty minutes you'll know everything: there's one everybody grabs without looking, one that makes people wince and then go back for more, one that stays on your fingers and one nobody asked for that's gone first.\n\nPeople at a party are exactly the same. There are ten scenes here, from the invite to what they said about you the next day. At the end we read your bag.",
+    "what_youll_learn": "Which of the eight flavors is yours, what people feel on the first bite and a true story about each one, like the legend of the angry cook and the secret behind truffle flavor.",
+    "how_scoring_works": "Each answer adds 2 points to one flavor and 1 to another from the same side of the shelf. The biggest number goes on the bag. May contain traces of the other seven."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "The invite says: “Saturday, my place”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👍",
+          "label": "“I'm in”",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "sal_vinagre": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧹",
+          "label": "“I'm in! Want me to come early and help?”",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔊",
+          "label": "“I'm bringing the speaker, the grill and my cousin”",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "“Who else is going?”",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "trufa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "“ALREADY ON MY WAY”",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "pimenta_limao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👔",
+          "label": "“Is there a dress code?”",
+          "outcomeWeights": {
+            "trufa": 2,
+            "creme_cebola": 1
+          }
+        }
+      ],
+      "image": "question-fc77ac18697a2514.webp"
+    },
+    {
+      "id": "q2",
+      "title": "You're here. Who noticed first?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👩‍🍳",
+          "label": "The mom of the house. She adores me",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👃",
+          "label": "Nobody saw me. They smelled the perfume",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "trufa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "Everyone, I came in yelling",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐶",
+          "label": "The dog that hates everybody. He liked me",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤝",
+          "label": "Whoever was stealing snacks in the kitchen. I knew the technique",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪞",
+          "label": "The mirror in the hallway",
+          "outcomeWeights": {
+            "trufa": 2,
+            "pimenta_limao": 1
+          }
+        }
+      ],
+      "image": "question-e16345f22f3c1cdb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What did you bring?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "Soda and ice. There's never enough ice",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "A cake my grandma sent",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏆",
+          "label": "Something nobody asked for that was gone first",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧀",
+          "label": "A cheese. Open a window",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "trufa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕯️",
+          "label": "A scented candle for the house",
+          "outcomeWeights": {
+            "trufa": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌶️",
+          "label": "A sauce that comes with a warning",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "pimenta_limao": 1
+          }
+        }
+      ],
+      "image": "question-14f7421b0bf7cbc0.webp"
+    },
+    {
+      "id": "q4",
+      "title": "It's mid-party. What's going through your head?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😊",
+          "label": "It's so nice to be here",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥺",
+          "label": "Is Bea okay? She's been in the bedroom for a while",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎧",
+          "label": "This music is bad. Should I say it? I said it",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔊",
+          "label": "LOUDER",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😳",
+          "label": "I think I told that person way too much",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "pimenta_limao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖼️",
+          "label": "That painting's crooked",
+          "outcomeWeights": {
+            "trufa": 2,
+            "sal_vinagre": 1
+          }
+        }
+      ],
+      "image": "question-e954d4393f7957f9.webp"
+    },
+    {
+      "id": "q5",
+      "title": "A card game starts",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "I explain the rules, patiently",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧒",
+          "label": "I lose to the kid on purpose",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "I win on the last card and yell out the window",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕵️",
+          "label": "I know who's cheating. Since round two",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "trufa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💡",
+          "label": "I invent a new rule, and it's great",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤗",
+          "label": "I hug whoever's losing",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "creme_cebola": 1
+          }
+        }
+      ],
+      "image": "question-5d586cad158c4075.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Photo time",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙂",
+          "label": "I look the same in every one",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "sal_vinagre": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤳",
+          "label": "This was my idea. Now another. And another",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤪",
+          "label": "Funny face",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💅",
+          "label": "Only from this side",
+          "outcomeWeights": {
+            "trufa": 2,
+            "sal_vinagre": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📷",
+          "label": "I'll take it, so nobody gets left out",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙄",
+          "label": "“Do we have to?” And it was my best photo of the year",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "trufa": 1
+          }
+        }
+      ],
+      "image": "question-60157b7264d67270.webp"
+    },
+    {
+      "id": "q7",
+      "title": "The neighbor came over to complain about the noise",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍽️",
+          "label": "I apologize and offer him a plate",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎉",
+          "label": "I invite him in. He came in",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕘",
+          "label": "“It's nine o'clock, Mr. Henderson”",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔊",
+          "label": "I am the noise",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😂",
+          "label": "I made him laugh. I don't know how",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎷",
+          "label": "I turn it down a little and put on some jazz",
+          "outcomeWeights": {
+            "trufa": 2,
+            "sal_vinagre": 1
+          }
+        }
+      ],
+      "image": "question-687c77fd83c82cbf.webp"
+    },
+    {
+      "id": "q8",
+      "title": "The power went out",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕯️",
+          "label": "Candle, match, done",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "sal_vinagre": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Everybody on the same couch",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👻",
+          "label": "Ghost story, and I do the voices",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "It looks nice. Leave it like this",
+          "outcomeWeights": {
+            "trufa": 2,
+            "pimenta_limao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏃",
+          "label": "I ran out to see if it's the whole block",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔥",
+          "label": "I'm already lighting the grill",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "tradicional": 1
+          }
+        }
+      ],
+      "image": "question-1dd5ba4b3f99d9a8.webp"
+    },
+    {
+      "id": "q9",
+      "title": "The party's thinning out. Which one are you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧽",
+          "label": "The one washing the glasses",
+          "outcomeWeights": {
+            "creme_cebola": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "The one who stayed. Just a little longer",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💬",
+          "label": "The one telling the truth at two in the morning",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "queijo_cebola": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💌",
+          "label": "Gone, no goodbye. I'll send a lovely text later",
+          "outcomeWeights": {
+            "trufa": 2,
+            "pimenta_limao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌃",
+          "label": "The one asking “so where are we going next?”",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "churrasco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎙️",
+          "label": "The one telling the story that changes the night",
+          "outcomeWeights": {
+            "pimenta_limao": 2,
+            "sal_vinagre": 1
+          }
+        }
+      ],
+      "image": "question-16dc6c4f7e0a304f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What did people say about you the next day?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😊",
+          "label": "“It was so good to have them there”",
+          "outcomeWeights": {
+            "tradicional": 2,
+            "creme_cebola": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "“I can still smell the perfume”",
+          "outcomeWeights": {
+            "queijo_cebola": 2,
+            "trufa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔄",
+          "label": "“At first I wasn't sure. Then I didn't want to leave their side”",
+          "outcomeWeights": {
+            "sal_vinagre": 2,
+            "jalapeno": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎊",
+          "label": "“We have to invite them EVERY time”",
+          "outcomeWeights": {
+            "churrasco": 2,
+            "tradicional": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥛",
+          "label": "“I needed a glass of milk”",
+          "outcomeWeights": {
+            "jalapeno": 2,
+            "pimenta_limao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥟",
+          "label": "“So classy. Ate three dumplings”",
+          "outcomeWeights": {
+            "trufa": 2,
+            "creme_cebola": 1
+          }
+        }
+      ],
+      "image": "question-43e8093d2ccbd20f.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "tradicional",
+      "title": "Original, just salt and honesty",
+      "description": "Potatoes, fat and salt. A recipe like that shows up in a London cookbook from 1817, and that story about the angry cook who invented chips in 1853 is a legend.\n\nYou're that type: no frills, no gold packaging, and you're who everyone's happy to see. You remember the ice, find the candle and get there on time. The mom of the house adores you, and moms of the house are never wrong.\n\nJust don't confuse being simple with being invisible. Ask for something for yourself now and then. People will run to get it.",
+      "image": "outcome-e92726c62135c960.webp"
+    },
+    {
+      "key": "creme_cebola",
+      "title": "Sour cream and onion, a hug in a bag",
+      "description": "The sour cream exists to calm the onion down. That's its job in the world, and a little bit yours.\n\nYou get there early to help, know who went to cry in the bedroom and lose to the kids on purpose. Nobody announces it, but the party works because of you.\n\nOnions have layers, and so do you. Sometimes the inside one is tired, angry, missing someone, and the outside one says “everything's great.” Peel one layer today, with someone you trust. You can cry. It's onion.",
+      "image": "outcome-0adbc63134446563.webp"
+    },
+    {
+      "key": "churrasco",
+      "title": "Barbecue, and it brought the speaker",
+      "description": "This flavor's been around since the 1950s, in the United States, when they figured out you could put the smell of smoke in a bag.\n\nYou're the smoke: the whole street knows there's a party. You bring the grill, the cousin and the joke, invite in the neighbor who came to complain, and he stays until one. Without you it's a get-together. With you it's an event.\n\nOn Sunday you disappear and nobody gets it. We do: coals go out too. Rest without guilt, because by Monday somebody's already calling you.",
+      "image": "outcome-92471c2d1fa1baac.webp"
+    },
+    {
+      "key": "sal_vinagre",
+      "title": "Salt and vinegar, on the second bite",
+      "description": "On the first bite, people make a face. The second is curiosity. By the third the bag's gone. The British and the Irish have been eating these for decades and won't stop.\n\nYou don't try to please anyone in the first minute. You say the music's bad, notice who's cheating at cards and complain while the photo's being taken. And then, around two in the morning, you say the most honest thing of the night, and that person never lets you go.\n\nA smile at the door won't ruin the recipe. Try it.",
+      "image": "outcome-e2a7a55a5b117121.webp"
+    },
+    {
+      "key": "queijo_cebola",
+      "title": "Cheese and onion, the one that lingers",
+      "description": "It was in Dublin, in 1954, that a small factory started putting the seasoning right on the chips, and this was one of the first flavors. Everyone ended up with bad breath. Happy, but with bad breath.\n\nYou linger too: on the couch, in the hug, in people's memory. You get up close, tell everything, cry along, and the next day they're still thinking about what you said.\n\nSome people need three feet of distance before they can start to like someone. Give them the three feet. They'll come closer.",
+      "image": "outcome-4454b3cba055af67.webp"
+    },
+    {
+      "key": "jalapeno",
+      "title": "Jalapeño, with a warning on the bag",
+      "description": "The name comes from Xalapa, a city in Mexico, and on the heat scale it isn't even one of the bad ones. But nobody forgets it.\n\nGood heart, high volume. “ON MY WAY,” “WHERE ARE WE GOING NEXT,” all in caps. You keep the night moving, defend your friends in front of anyone and have an energy that should show up on the electric bill.\n\nThe person next to you sometimes needs a glass of milk. Go get it. That's how you look after the people who can take the heat.",
+      "image": "outcome-1ac3c10c7e83d019.webp"
+    },
+    {
+      "key": "trufa",
+      "title": "Truffle, who ate three dumplings",
+      "description": "A secret: a lot of truffle flavor has never met a truffle. It's made in a lab. And it's still delicious. Meaning half of fancy is attitude, and you know about that.\n\nYou notice the crooked painting at other people's houses, bring a scented candle and only appear from one side in photos. Then the tray goes by and you eat three dumplings, standing up, with a napkin. It's the best part of you.\n\nLet more people see the dumpling part. That's what brings them closer, not the outfit.",
+      "image": "outcome-c7c1237eaef2e218.webp"
+    },
+    {
+      "key": "pimenta_limao",
+      "title": "Chili lime, that nobody saw coming",
+      "description": "It burns, then cools, then burns. And the regular lime at your supermarket? It's a hybrid, part key lime and part lemon. Even the lime is a plot twist.\n\nYou change the rules of the game, and the game gets better. You made the neighbor laugh, told the story that became the night and brought the thing nobody asked for that was gone first. Nobody can predict you, and that's why they call.\n\nEvery now and then, tell people the plan in advance. You've got friends who adore you and also adore knowing what time you're getting back.",
+      "image": "outcome-06d94360ac1aa59a.webp"
+    }
+  ],
+  "art": {
+    "cover": "orange gull | WHAT / CHIP FLAVOR / ARE YOU? | 🥔 🧂 🧀 | OPEN THE BAG"
+  },
+  "cover": "cover-s761216c7e4da06c7.webp"
+}

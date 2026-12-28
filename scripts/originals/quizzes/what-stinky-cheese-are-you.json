@@ -1,0 +1,673 @@
+{
+  "slug": "what-stinky-cheese-are-you",
+  "language": "en",
+  "version_of": "que-tipo-de-queijo-malcheiroso-voce-e-descubra-agora",
+  "type": "PERSONALITY",
+  "title": "What stinky cheese are you? One of them attracts malaria mosquitoes",
+  "description": "Époisses, Limburger, Stinking Bishop, Vieux-Boulogne, Taleggio or Munster? Ten questions to find the strong-smelling cheese with your personality.",
+  "tags": [
+    "Personality",
+    "Funny",
+    "Food"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "There's a group of cheeses you smell before you see. The rind gets washed for weeks, with salt water, beer or brandy, and bacteria grow on it, close relatives of the ones that live on feet. Yes, feet. That's where the smell comes from.\n\nAnd they're delicious! People who try them once tend to come back. We thought that sounded like a lot of people we know: scary at the door, irresistible at the table. And you can relax, nobody here is going to smell you.",
+    "what_youll_learn": "Which of these six famously stinky European cheeses you are, the story behind each one (there's a science prize, there are monks and there's a claymation movie) and why the people who really know you would never trade you for mozzarella.",
+    "how_scoring_works": "Each answer gives 2 points to one cheese and 1 to another from the same shelf. The highest score is you. A strong smell is a compliment here. On the bus, it isn't."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "You just got on the elevator",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "They knew it was me before the doors opened",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "I say hi to everyone, from very close up",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "I don't say a word. My lunch speaks for me",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏢",
+          "label": "I explain what this building was like in 1982",
+          "outcomeWeights": {
+            "munster": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "They made a face. I know my worth",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "I laugh at something I remembered. They join in, nervously",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-b79b66584858b213.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Your sneakers after a full day",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚷",
+          "label": "They live on the porch, by family vote",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "Normal. NORMAL. Why are you all laughing?",
+          "outcomeWeights": {
+            "limburger": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧴",
+          "label": "I use powder. I have a ritual",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Awful on the outside. Inside, not so bad",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "Same pair since high school. They have history",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌧️",
+          "label": "Got wet, dried, got wet, dried. Now they're perfect",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-d1057071ce7f2bcb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "What first impression do you make?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "Shock",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "“Wow. Who is that?”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "The wrong one. Wait until I talk",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "Like I was here before the party started",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Half love me, half open a window",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "A loud laugh from across the room",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "munster": 1
+          }
+        }
+      ],
+      "image": "question-a139f35888e63b71.webp"
+    },
+    {
+      "id": "q4",
+      "title": "The party's winding down. And you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥄",
+          "label": "Talking very close to someone, holding a spoon",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "I haven't left. I'm not going to",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧽",
+          "label": "Washing dishes and explaining how it used to be",
+          "outcomeWeights": {
+            "munster": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "With more friends than when I came. It was gradual",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪩",
+          "label": "On top of a chair",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "In the middle of an argument about me",
+          "outcomeWeights": {
+            "limburger": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-354e8b775070570c.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Somebody criticized you in front of everyone",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📜",
+          "label": "Thanks, that's going on my résumé",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫠",
+          "label": "I melt. First out of anger, then out of love",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍴",
+          "label": "“Try it before you talk”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "“They said the same about my grandma”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😏",
+          "label": "“And yet you're still here”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "I laugh so loud that they apologize",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "munster": 1
+          }
+        }
+      ],
+      "image": "question-eff1d01889b3a9d8.webp"
+    },
+    {
+      "id": "q6",
+      "title": "What's in your fridge?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☣️",
+          "label": "A container we all agreed not to open",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛍️",
+          "label": "Something wrapped in three bags. It didn't help",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍮",
+          "label": "A dessert hidden behind the kale",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏷️",
+          "label": "My mom's food, with labels",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "It looks empty. Dinner's ready in ten minutes",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍐",
+          "label": "One pear. Don't ask me why a pear",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-847172771c185c09.webp"
+    },
+    {
+      "id": "q7",
+      "title": "A talent of yours",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Walking into a packed room and getting space",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧲",
+          "label": "Winning over whoever was making a face",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌤️",
+          "label": "Getting better after a hard week",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍚",
+          "label": "Doing it the same way for years, because it works",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Taking a joke without losing sleep",
+          "outcomeWeights": {
+            "limburger": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Turning a sad movie into a comedy",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-f23bdeb1bca7dc01.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Six hours on a bus. Who's sitting next to you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "Nobody. I've got both seats",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "Someone who gave me their number by the end",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "A lady who shared her lunch",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "A cousin. I have a cousin on every bus",
+          "outcomeWeights": {
+            "munster": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦟",
+          "label": "A mosquito",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧒",
+          "label": "A little kid, and we made noise for all six hours",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "taleggio": 1
+          }
+        }
+      ],
+      "image": "question-95121e496f9d63ce.webp"
+    },
+    {
+      "id": "q9",
+      "title": "How do people introduce you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "“Don't be scared, this one's great”",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍯",
+          "label": "“Careful, it's addictive”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌋",
+          "label": "“Quiet now, but give it a minute”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏠",
+          "label": "“This friendship runs in the family”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❤️",
+          "label": "“Some people can't handle it. I love it”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎬",
+          "label": "“Remember that story? This is who did it”",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "limburger": 1
+          }
+        }
+      ],
+      "image": "question-7df7b077b6a7383f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What does your packaging say?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪟",
+          "label": "“Open near an open window”",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥄",
+          "label": "“Serve with a spoon”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "“Better than it looks”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⛪",
+          "label": "“Monastery recipe”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "“No refunds”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "“May contain cackling”",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-956c96008654bf03.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "epoisses",
+      "title": "Époisses, eaten with a spoon",
+      "description": "It's from Burgundy, in France, washed with a grape brandy, and it gets so creamy you eat it with a spoon. They say Napoleon loved it. They also say it's banned on public transit over there, and that one's a myth.\n\nYou're the same: people sense you from far away, think it's too much, come closer and never let go. You hug tight, talk up close and cry at commercials.\n\nSome people can only handle one spoonful a day, and that's fine. Give them time to digest.",
+      "image": "outcome-e6b6a492654704e6.webp"
+    },
+    {
+      "key": "limburger",
+      "title": "Limburger, the mosquitoes' favorite",
+      "description": "Scientists ran a test and found that the malaria mosquito likes its smell about as much as it likes the smell of feet. The study won an Ig Nobel, the prize for research that makes you laugh first and think second.\n\nYou've been the joke too, and you made it work for you. You don't change to please company, you don't lose sleep over nicknames, and the people who like you like you with conviction.\n\nStay like that. Just let your shoes get some sun.",
+      "image": "outcome-0f398ac5ee65992a.webp"
+    },
+    {
+      "key": "stinking_bishop",
+      "title": "Stinking Bishop, best name on the shelf",
+      "description": "The name sounds like an insult, but it comes from an English pear. The drink made from that pear is what they wash the rind with. And in a claymation movie, the smell of this cheese is what brings Wallace, of Wallace and Gromit, back to life.\n\nThat's a lot of story for one cheese, and you're like that too. Everything that happens to you turns into a story, you laugh before the end, and the next day the whole table is quoting you.\n\nEvery now and then, tell one without a funny ending. People want to hear that one too.",
+      "image": "outcome-ebbed3cc9fe09f9c.webp"
+    },
+    {
+      "key": "vieux_boulogne",
+      "title": "Vieux-Boulogne, the champion of smell",
+      "description": "In 2004 an English university made fifteen stinky cheeses compete, with an electronic nose and a panel of brave people sniffing. This one came first. It was created in 1982, it's washed with beer, and it showed up and beat cheeses with centuries of history.\n\nYou walk in and the room knows. You're loud, you take up space, you have opinions, and the first reaction is one small step back. The second is to come closer, because things happen when you're around.\n\nWith people who just met you, let them get there at their own speed. They'll get there.",
+      "image": "outcome-5f5d192d5da8de79.webp"
+    },
+    {
+      "key": "taleggio",
+      "title": "Taleggio, only the smell is scary",
+      "description": "It's from Lombardy, in Italy, and it rests while somebody washes the rind with salt water. The smell says one thing and the taste says another: inside it's mild, soft, almost shy.\n\nYour face gives the wrong idea too. You look angry and you're just thinking about the bus. Anyone who makes it past the first ten minutes discovers the easiest person in the world to be around.\n\nHelp them out a little: saying “hi” when you walk in saves about six months of misunderstandings.",
+      "image": "outcome-34fdb9d17f90da52.webp"
+    },
+    {
+      "key": "munster",
+      "title": "Munster, the family recipe",
+      "description": "It was born in the Vosges mountains, in France, and the name comes from “monastery,” because monks were the ones making it. The mild one with the orange edge at your deli is Muenster, an American cousin. Back home they still serve it with potatoes and cumin, the way they always have.\n\n“The way they always have” is your religion. You make your grandma's recipe, kept her notebook, know who's whose cousin and suffer when somebody moves the couch. The family works because you remember.\n\nInvent a new recipe this month. Your grandma's was new once too.",
+      "image": "outcome-2718f66fa0ae2659.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow llama-laughing | WHAT / STINKY CHEESE / ARE YOU? | 🧀 👃 🤢 | HOLD YOUR NOSE"
+  },
+  "cover": "cover-s116880151fb3cd92.webp"
+}

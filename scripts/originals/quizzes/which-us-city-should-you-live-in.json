@@ -1,0 +1,679 @@
+{
+  "slug": "which-us-city-should-you-live-in",
+  "language": "en",
+  "version_of": "qual-cidade-dos-eua-voce-deveria-morar-descubra-sua-combinacao-metropolitana-ideal",
+  "type": "PERSONALITY",
+  "title": "Which US city should you live in? Rent not included",
+  "description": "New York, Los Angeles, Chicago, Seattle, Austin, Miami or Denver? Ten questions to find yours. The rent, the boxes and the moving truck are on you.",
+  "tags": [
+    "Personality",
+    "Travel",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Everybody has a cousin who's been “moving next year” since 2016. If that cousin is you, at least now you'll know where to.\n\nThese are seven very different cities: one that doesn't sleep, one where it drizzles, one where the coffee could wake the dead and one that sits a mile up. We ask about Saturdays, neighbors and commutes, and not about your income, because then nobody would go.",
+    "what_youll_learn": "Which of the seven fits your pace, the weather you can stand and your idea of dinner. Every result tells you something true about the city, like the bridge with more than a million bats under it, and one thing that's wrong with it.",
+    "how_scoring_works": "Each answer adds 2 points to one city and 1 to a similar one. The quiz measures your style, not rent prices or job offers. For those two you'll have to do the research."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Saturday, eight in the morning",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌃",
+          "label": "I'm on my way home",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥾",
+          "label": "Halfway up a trail, posting the mountain",
+          "outcomeWeights": {
+            "denver": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "In line at a tiny coffee shop, with a book and an umbrella",
+          "outcomeWeights": {
+            "seattle": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "Beach, in sunglasses bigger than my face",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📀",
+          "label": "At a used record fair, with a dog that isn't even mine",
+          "outcomeWeights": {
+            "austin": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥶",
+          "label": "Asleep. It snowed, and there's leftover pizza",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        }
+      ],
+      "image": "question-3f4a728a06208481.webp"
+    },
+    {
+      "id": "q2",
+      "title": "What goes in the suitcase first?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👟",
+          "label": "Sneakers. It's thirty blocks a day",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧴",
+          "label": "Sunscreen, sunglasses and a script I wrote",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧥",
+          "label": "A coat that makes me look like a bear",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "A raincoat and really good headphones",
+          "outcomeWeights": {
+            "seattle": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎸",
+          "label": "One pair of boots and my cousin's guitar",
+          "outcomeWeights": {
+            "austin": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩳",
+          "label": "Swimsuits and a speaker",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        }
+      ],
+      "image": "question-31cadc6ca7dbde57.webp"
+    },
+    {
+      "id": "q3",
+      "title": "How do you get to work?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚇",
+          "label": "On the subway, standing up, eating",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚗",
+          "label": "By car. An hour and a half, but the podcast is great",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚴",
+          "label": "By bike, with the mountains right there",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⛴️",
+          "label": "By ferry, looking at gray, gorgeous water",
+          "outcomeWeights": {
+            "seattle": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌊",
+          "label": "After lunch. In the morning I was in the ocean",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏠",
+          "label": "I work from home, next to a band that rehearses",
+          "outcomeWeights": {
+            "austin": 2,
+            "miami": 1
+          }
+        }
+      ],
+      "image": "question-e37d61394bbee6d8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Friday dinner",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍕",
+          "label": "A slice folded in half, while walking",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥧",
+          "label": "Deep dish, the kind with a fork and a nap after",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌮",
+          "label": "Tacos from a truck that's changed corners three times",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍖",
+          "label": "Brisket. The line started at ten in the morning",
+          "outcomeWeights": {
+            "austin": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "A Cuban sandwich and a tiny coffee that wakes the dead",
+          "outcomeWeights": {
+            "miami": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐟",
+          "label": "Fresh fish, at a table with a view of the rain",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        }
+      ],
+      "image": "question-4c06652ed8b2c7a6.webp"
+    },
+    {
+      "id": "q5",
+      "title": "What weather can you live with?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌧️",
+          "label": "A light drizzle all month. I like it",
+          "outcomeWeights": {
+            "seattle": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏂",
+          "label": "Snow in the morning, sun in the afternoon",
+          "outcomeWeights": {
+            "denver": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "Wind that takes your hat and your dignity",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩴",
+          "label": "Humid, hot and flip-flops in December",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌤️",
+          "label": "Seventy-two and not a cloud, forever",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥵",
+          "label": "A hundred and four, as long as there's a show at night",
+          "outcomeWeights": {
+            "austin": 2,
+            "miami": 1
+          }
+        }
+      ],
+      "image": "question-7c66ea06775947bf.webp"
+    },
+    {
+      "id": "q6",
+      "title": "A neighbor knocks on your door",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "To complain about the noise. I like them already",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥁",
+          "label": "To invite me to a show in their garage",
+          "outcomeWeights": {
+            "austin": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Holding a movie script",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "To lend me a snow shovel",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍛",
+          "label": "Speaking Spanish, with a covered plate",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📝",
+          "label": "They didn't knock. They left a very polite note",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        }
+      ],
+      "image": "question-bc4bd6a8fc334ca9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Your Brazilian roommate is homesick",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥐",
+          "label": "I find a Brazilian bakery within twenty minutes",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "I make cheese bread for the entire building",
+          "outcomeWeights": {
+            "miami": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "I throw a samba night. Nobody on the block can samba",
+          "outcomeWeights": {
+            "austin": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📹",
+          "label": "We video call their mom and I show her the mountains",
+          "outcomeWeights": {
+            "denver": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "I make coffee, put on bossa nova and we watch the rain",
+          "outcomeWeights": {
+            "seattle": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "We go see the sun set over the ocean. It's the same sun",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "seattle": 1
+          }
+        }
+      ],
+      "image": "question-737977f74155da4a.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Your family's in town. First stop:",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥾",
+          "label": "Walking until our feet swell and seeing it all in one day",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🖐️",
+          "label": "Comparing our hands to a movie star's, in the cement",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏙️",
+          "label": "A very tall building with a glass floor",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦇",
+          "label": "The bats coming out from under the bridge",
+          "outcomeWeights": {
+            "austin": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏖️",
+          "label": "The beach and the pink buildings. My mom wants to stay",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦌",
+          "label": "A huge park. My dad saw an elk and couldn't speak",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        }
+      ],
+      "image": "question-2402e335995bf966.webp"
+    },
+    {
+      "id": "q9",
+      "title": "What job would you take there?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Anything described as “hectic, but fun”",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "Movie extra. I was tree number two",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💻",
+          "label": "Something with computers, in silence",
+          "outcomeWeights": {
+            "seattle": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎿",
+          "label": "Teaching people to ski, as soon as I learn",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "The kitchen of a place with a line out the door",
+          "outcomeWeights": {
+            "chicago": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗣️",
+          "label": "One where I speak three languages in one day",
+          "outcomeWeights": {
+            "miami": 2,
+            "nova_york": 1
+          }
+        }
+      ],
+      "image": "question-13fca125e5d99c9a.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What would send you running back home?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "Everything closing at nine at night",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☁️",
+          "label": "A whole week without sun",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛗",
+          "label": "Nobody saying good morning in the elevator",
+          "outcomeWeights": {
+            "chicago": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎊",
+          "label": "A surprise party, with my face on the cake",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏢",
+          "label": "A building blocking my view",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👔",
+          "label": "Everybody wearing the same outfit",
+          "outcomeWeights": {
+            "austin": 2,
+            "los_angeles": 1
+          }
+        }
+      ],
+      "image": "question-44983b16aab83689.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "nova_york",
+      "title": "New York, and you're already late",
+      "description": "The subway there runs 24 hours a day, and so do you.\n\nYou walk fast even when you've got nowhere to be, eat standing up, follow three conversations at once and find silence a little suspicious. There are five boroughs, hundreds of languages and nobody looking at your outfit. You can be yourself at four in the morning with a folded slice in your hand.\n\nThe downside: your bedroom will be the size of this screen. But who stays home in New York?",
+      "image": "outcome-721a11214b99ae7b.webp"
+    },
+    {
+      "key": "los_angeles",
+      "title": "Los Angeles: lights, camera, traffic",
+      "description": "It's sunny, there's an ocean, and the guy at the coffee shop has a script to show you. You have one too. It's been ready for two years. It just needs an ending.\n\nYou like good light, fresh starts and people who dream with no shame at all. Nobody there laughs when you say “I want to be.” At most they'll ask who your agent is.\n\nThe downside is the car: everything is forty minutes away, including the place next door. Put some work into the playlist.",
+      "image": "outcome-d69809640bea1433.webp"
+    },
+    {
+      "key": "chicago",
+      "title": "Chicago, in a coat the size of a bear",
+      "description": "One of the world's first skyscrapers went up there, in 1885. It had ten stories, and people thought that was ridiculous. The pizza's tall too: you eat it with a fork and then you sit down.\n\nIt's a big city that acts like a neighborhood, which is why it fits you. You say hi in the elevator, dig a stranger's car out of the snow and complain about winter with enormous pride, like someone talking about a difficult uncle.\n\nThe downside is the wind off the lake. It takes your hat, your umbrella and part of your dignity.",
+      "image": "outcome-9c0565bd6dfd0e94.webp"
+    },
+    {
+      "key": "seattle",
+      "title": "Seattle, with rain and headphones",
+      "description": "The rain there barely gets you wet. It's thin, it's polite, it lasts for months and it's the best excuse in the world to stay home with a book. You read “lasts for months” and smiled.\n\nSeattle is where the first Starbucks opened, in 1971, and its scene is where Nirvana blew up, which tells you about the mood. There's a snowy mountain in the background, ferries, bookstores and neighbors who leave a note instead of knocking.\n\nThe downside: making friends takes a while. But the ones you make will share a couch with you and not say a word. The dream.",
+      "image": "outcome-6b8753b676ccc9cc.webp"
+    },
+    {
+      "key": "austin",
+      "title": "Austin, the weirder the better",
+      "description": "The city's unofficial motto is “Keep Austin Weird.” It comes on a T-shirt. You should own one already.\n\nThere's a band playing at the grocery store, barbecue with a line that starts in the morning and, in summer, more than a million bats flying out from under a bridge around sunset while people clap. You'd clap. You'd bring a chair.\n\nThe downside is the Texas heat, which is really an oven with traffic signs. The nights make up for it.",
+      "image": "outcome-f08a7076b54022ca.webp"
+    },
+    {
+      "key": "miami",
+      "title": "Miami, in flip-flops in December",
+      "description": "You can spend an entire day there in Spanish and never need a word of English. The Cuban coffee comes in a tiny cup and solves your week.\n\nYou're a beach person, a loud music person, a kiss-everyone-hello person and a lunch-at-four person. You need warmth, both kinds. Your family would visit constantly, and by month two there'd be a cousin living in the building.\n\nThe downside is that nobody takes you seriously when you say you live there and work. Send a photo of your badge.",
+      "image": "outcome-7ce757e8b2439313.webp"
+    },
+    {
+      "key": "denver",
+      "title": "Denver, a little closer to the sky",
+      "description": "The city sits a mile up, 5,280 feet, and the baseball stadium has a row of purple seats marking the exact spot. It's the kind of detail you'd love telling visitors.\n\nFriday you work, Saturday you're on the mountain. You need a view, cold air and somewhere to walk until your head goes quiet. You come back with mud on your shoes, feeling like a different person.\n\nThe downside: for the first two weeks, one flight of stairs feels like a marathon. It's the altitude. Tell everyone.",
+      "image": "outcome-52fab0a0d425eddd.webp"
+    }
+  ],
+  "art": {
+    "cover": "#e0102c+#ffffff+#1b5cff blue-jay | WHICH / US CITY / IS YOURS? | 🗽 🏙️ 🌴 | PACK YOUR BAGS"
+  },
+  "cover": "cover-s60330332438e468e.webp"
+}

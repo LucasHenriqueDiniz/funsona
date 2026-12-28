@@ -1,0 +1,673 @@
+{
+  "slug": "which-mythology-are-you",
+  "language": "en",
+  "version_of": "qual-mitologia-de-civilizacao-antiga-combina-com-sua-personalidade",
+  "type": "PERSONALITY",
+  "title": "Which mythology are you? The Greek one's a soap opera",
+  "description": "Greek, Norse, Japanese, Egyptian, Aztec or Celtic? Ten questions to find the world of gods, monsters and family dinners where you'd fit right in.",
+  "tags": [
+    "Personality",
+    "Mythology",
+    "Fun Facts"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Every mythology started the same way: somebody next to a fire trying to explain why it rains, why the sun disappears and why the family is like this. What changes is the tone. The Greeks made a soap opera, the Norse threw a party with an end date and the Egyptians wrote a manual.\n\nYou tell us about cousins, presents and front doors, and we find the world that fits your temperament. The stories are told with affection, and some of them are still a living faith for a lot of people.",
+    "what_youll_learn": "Which of the six mythologies you'd live in, one good story from each (the sun goddess who locked herself in a cave is a great one) and what it has to do with the way you fight and make up.",
+    "how_scoring_works": "Each answer gives 2 points to one mythology and 1 to a neighbor. The highest total wins. No gods were consulted, so any complaints are on us."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "What's your family like?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📺",
+          "label": "A soap opera. With reruns",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "Loud, always fighting and united against outsiders",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "Everyone has a job, and heaven help you if you skip yours",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏺",
+          "label": "There's a story behind every object in the house",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍵",
+          "label": "Quiet and full of little rituals",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "Up early and working together",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-e31231402ba591a3.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Your cousin did something incredibly dumb",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐷",
+          "label": "I turn him into a pig. I'm kidding. I think",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "I laugh, yell at him and go help fix it",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "He's going to explain it all, item by item",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "I lock myself in my room until he apologizes",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "I write a song about it. It'll last generations",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧹",
+          "label": "He fixes it himself, starting early tomorrow",
+          "outcomeWeights": {
+            "asteca": 2,
+            "japonesa": 1
+          }
+        }
+      ],
+      "image": "question-fcd6c98fdc7cacf6.webp"
+    },
+    {
+      "id": "q3",
+      "title": "How do you feel about things ending?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "It's a drama, and I deserve an audience",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍗",
+          "label": "It's going to end anyway. So tonight there's a party",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "It's a trip, and I'm already packing",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌸",
+          "label": "Beautiful, like petals falling",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌫️",
+          "label": "They don't end. They move to the other side of the fog",
+          "outcomeWeights": {
+            "celta": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌞",
+          "label": "The sun leaves and comes back too. But someone has to help",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-774a10e90b41c751.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Pick a place to live",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏝️",
+          "label": "A sunny island with a nosy neighbor",
+          "outcomeWeights": {
+            "grega": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "A longhouse, with the fire in the middle",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏞️",
+          "label": "On a river that floods right on schedule",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛶",
+          "label": "An entire city on top of a lake",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "Near a forest, with one strange rock",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛩️",
+          "label": "A mountain with a red gate at the bottom",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        }
+      ],
+      "image": "question-6423333c5b90a2e4.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Which animal guards your door?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "A dog with three heads. He's sweet",
+          "outcomeWeights": {
+            "grega": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐦‍⬛",
+          "label": "Two ravens that tell me everything",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐈",
+          "label": "A cat. Just one cat. That's enough",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦊",
+          "label": "A very polite white fox",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦌",
+          "label": "A stag that shows up when it feels like it",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐍",
+          "label": "A snake with feathers. Gorgeous",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-015dc59c45df8b5b.webp"
+    },
+    {
+      "id": "q6",
+      "title": "How do you solve a problem?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "With a genius plan that creates two more",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔨",
+          "label": "Hammer",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗂️",
+          "label": "With patience, paper and a stamp",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧼",
+          "label": "I clean the house first. Then I think",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌀",
+          "label": "I speak in riddles until they figure out what to do",
+          "outcomeWeights": {
+            "celta": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏰",
+          "label": "I wake up before it does",
+          "outcomeWeights": {
+            "asteca": 2,
+            "nordica": 1
+          }
+        }
+      ],
+      "image": "question-8d25beed76367cf4.webp"
+    },
+    {
+      "id": "q7",
+      "title": "What does every party need?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "Somebody arriving in disguise",
+          "outcomeWeights": {
+            "grega": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "Food for three days and a silly contest",
+          "outcomeWeights": {
+            "nordica": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Assigned seats",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "A beautiful silence before it starts",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "A bonfire and a story that goes past midnight",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌺",
+          "label": "Flowers. In people's hair, on the floor, on the table",
+          "outcomeWeights": {
+            "asteca": 2,
+            "japonesa": 1
+          }
+        }
+      ],
+      "image": "question-0c22930c3ca421f1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "What gift would the gods give you?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💎",
+          "label": "Beauty, with a warning in the fine print",
+          "outcomeWeights": {
+            "grega": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "A coat that can take winter and a fight",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪶",
+          "label": "A very light heart",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "A mirror that shows who I am",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍲",
+          "label": "A cauldron that's never empty",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍫",
+          "label": "Corn and cacao. I'm set for life",
+          "outcomeWeights": {
+            "asteca": 2,
+            "celta": 1
+          }
+        }
+      ],
+      "image": "question-7ae547134f0deb6d.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Your biggest flaw",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦚",
+          "label": "Pride. But it's gorgeous pride",
+          "outcomeWeights": {
+            "grega": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎲",
+          "label": "I'd bet the house to win an argument",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📒",
+          "label": "I never forget a debt",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌪️",
+          "label": "I hold it all in until it's a storm",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤞",
+          "label": "I promise without reading the terms",
+          "outcomeWeights": {
+            "celta": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏋️",
+          "label": "I demand too much, starting with me",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-406a60cdf3b34e03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "What do you want to leave the world?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "A constellation with my name",
+          "outcomeWeights": {
+            "grega": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "One great line said at the worst possible time",
+          "outcomeWeights": {
+            "nordica": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪨",
+          "label": "My name in stone, spelled correctly",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "One festival a year, with lanterns",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "A place where people lower their voice without knowing why",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏙️",
+          "label": "A city that works",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-9a9c85ea8e4d4333.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "grega",
+      "title": "Greek, the best soap opera in the world",
+      "description": "Around 700 BC, a poet named Hesiod decided to write down who was whose child among the gods. Basically the first family group chat, and people were already leaving and coming back.\n\nIt suits you, since you feel everything in episodes. You love a lot, fight a lot, make up right before the credits and have a genius plan that creates two more problems. Around you, Tuesdays have a soundtrack.\n\nGreek heroes tend to fall because of pride. Listen to that friend who warned you. They're not an extra.",
+      "image": "outcome-177c379bde3d4331.webp"
+    },
+    {
+      "key": "nordica",
+      "title": "Norse, partying before the end",
+      "description": "In this mythology even the gods know it ends one day. The last battle has a name, Ragnarök, and everyone already knows the script. And what do they do until then? Feasts, bets and road trips.\n\nYou don't waste time being scared of what's coming either. You fix it now, laugh loud, give your coat to whoever's cold and treat friends like family. Odin and Loki were blood brothers, by oath. We know how that turned out, but the intention was good.\n\nNot everything's a hammer job. Sometimes the door just needed somebody to turn the knob.",
+      "image": "outcome-deb28b4fad74a98d.webp"
+    },
+    {
+      "key": "japonesa",
+      "title": "Japanese, where everything has a soul",
+      "description": "One day the sun goddess got angry with her brother and locked herself in a cave. The world went dark. What got her to peek out was a party at the door, with dancing and loud laughter. It's in a book from the year 712.\n\nYou get Amaterasu. When somebody hurts you, you disappear, and the whole room goes dim. You only come back when you hear real laughter. You notice silence, take care of old things and give thanks for the food. For a lot of people this is a living faith today, and you'd respect it without being asked.\n\nNext time, leave the cave door cracked.",
+      "image": "outcome-4150af71a6526cf7.webp"
+    },
+    {
+      "key": "egipcia",
+      "title": "Egyptian, everything in order",
+      "description": "More than four thousand years ago, they wrote instructions inside the pyramids so the king wouldn't get lost after he died. The full itinerary, on the wall.\n\nThat's you. You know where the document is, remember who owes what and think the world works better when everybody does their part. They had a word for it, maat: truth, justice and order all at once, with the weight of a feather.\n\nJust don't put other people's hearts on the scale every week. Save that scale for the serious stuff.",
+      "image": "outcome-ad92644a2b157986.webp"
+    },
+    {
+      "key": "asteca",
+      "title": "Aztec, up before the sun",
+      "description": "They built their capital on top of a lake, with streets, canals and a gigantic market. They said the spot was chosen by a sign: an eagle sitting on a cactus. It's on the Mexican flag to this day.\n\nYou also build where nobody thought you could. You get up early, demand more of yourself than of anyone else and bring flowers to whoever's tired, because hard work without beauty is no fun.\n\nThe sun comes up tomorrow even if you sleep until nine. They've tested it.",
+      "image": "outcome-5dbe14ca6b24846f.webp"
+    },
+    {
+      "key": "celta",
+      "title": "Celtic, one foot in the otherworld",
+      "description": "The Celts passed their stories along by word of mouth, and the ones who put a lot of them on paper were monks, centuries later. That's why so many pieces are missing. You'd love to fill them in.\n\nIn these stories the otherworld is right there, inside a hill, behind the fog, and there's a cauldron that never runs empty. That's your mood: you believe in coincidences, know the story of every mug and lose track of time talking by the fire.\n\nJust read the terms before you promise. In these stories, and with your phone company, that's where people get into trouble.",
+      "image": "outcome-1cd5ceaf79564358.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal scarlet-ibis | WHICH / MYTHOLOGY / ARE YOU? | ⚡ 🐍 🏛️ | TAKE THE TEST"
+  },
+  "cover": "cover-s6f061051296fc763.webp"
+}
