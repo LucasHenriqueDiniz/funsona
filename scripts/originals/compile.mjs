@@ -45,6 +45,7 @@ function withScenes(quiz, folder, wrong) {
     const scene = sheet[Number(number.slice(1)) - 1];
     if (!scene) return void wrong.push(`the sheet has no picture ${number}`);
     const { gif, still, title, author, channel } = scene;
+    if (gif && !(author && channel)) return void wrong.push(`picture ${number} does not say whose channel it is from`);
     if (still) works.set(still.slice(0, 11), { title: title.replace(/https?:\S+/g, "").trim(), author: `${author}, no YouTube`, source: `https://www.youtube.com/watch?v=${still.slice(0, 11)}` });
     else works.set(channel, { title: "GIFs", author: `${author}, no GIPHY`, source: `https://giphy.com/${channel}` });
     return gif ? { gif } : { still };

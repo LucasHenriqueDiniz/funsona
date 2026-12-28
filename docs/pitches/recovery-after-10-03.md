@@ -252,6 +252,20 @@ relationship have no ads script and the other 27 have it, and no list in Portugu
 Portuguese from the export, `2026-12-28-before-32-english-quizzes.sql` on the owner's machine, which had the same rows as production in its
 28 tables right before the write. The bookmark is `0000c7b4-00000000-0000514f-a7b39440aa2c1c2df7ae69d3ced71ee3`.
 
+**The 89 of the day before were read again the same night.** Four agents read them once, at low effort, by the owner's choice. 90 pieces of
+text changed in 54 quizzes. Two pairs, Sanrio and The Vampire Diaries, had 18 emoji beside the wrong answer in both languages; the answers
+and their points were in the right order. And 20 pages about brands said "GIFs, by undefined" at the end, with a dead link, since the day
+they went in. All those GIFs are from official channels, and the credit names them now. `publish.mjs check` refuses a quiz with that word,
+and `compile.mjs` a GIF whose channel is not known.
+
+| UTC | what | `ARCHIVED` / closed / open | export, on the owner's machine | bookmark |
+|---|---|---|---|---|
+| 23:25 | the texts of 54 quizzes, and the emoji in the Portuguese ones of the two pairs: 56 rows | 698 / 14 / 259, no change | `2026-12-28-before-second-reading.sql` | `0000c7b7-00000000-0000514f-9a141c30800d17a94f8f91944308a67f` |
+| 23:30 | the credits of 20 | 698 / 14 / 259, no change | `2026-12-28-before-gif-credits.sql` | `0000c7b8-00000000-0000514f-be6c22690f86ae02d90e38ebf8e61b47` |
+
+Each export restored with the same rows as production, and each dry run gave the same counts. After them only those rows had changed, each
+equals its file, and the 73 pages answer with no broken picture. To undo it, write the rows back from the export.
+
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
 a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
 address: 14 of the treatment group and 20 of the control. They are in `scripts/originals/quizzes/`, with scenes of the owners' official
