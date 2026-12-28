@@ -77,10 +77,9 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
   while `LISTS_OTHERS_WORK` is false (`packages/shared/src/listing.ts`). It is true since 2026-12-27, when the owner chose readers
   before AdSense, and goes to false before asking AdSense again. Null counts as 1 in a user's quiz and as 0 in the catalogue,
   so a script that hands a quiz to another author changes where it shows.
-- **A recovery experiment is under way** (`docs/pitches/recovery-after-10-03.md`): half of the curated
-  quizzes were rewritten on 2026-12-12, half are the control, and none of the 66 changes until the read. Read
-  its scope before changing a published quiz or anything that alters public pages. A change to a control quiz
-  ends the experiment for its pair.
+- **The recovery from the October drop is read on 2027-02-06 at the earliest** (`docs/pitches/recovery-after-10-03.md`), over
+  the site as a whole. The two groups of the experiment ended on 2026-12-28, when the last of the 66 old quizzes got another text,
+  so no quiz is frozen. The two weeks that it reads are 2027-01-18 to 2027-01-31: do not change every quiz page at once in them.
 - **Cloudflare puts a BOM (U+FEFF) in front of the variables it injects.** It has broken Clerk and the
   ad slots. Read API secrets through `secret()` in `apps/api/src/lib/env.ts`; `astro.config.mjs` and
   `middleware.ts` clean the web ones.
