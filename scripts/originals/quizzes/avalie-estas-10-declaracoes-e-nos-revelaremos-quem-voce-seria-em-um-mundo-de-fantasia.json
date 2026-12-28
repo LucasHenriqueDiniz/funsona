@@ -1,0 +1,606 @@
+{
+  "slug": "avalie-estas-10-declaracoes-e-nos-revelaremos-quem-voce-seria-em-um-mundo-de-fantasia",
+  "type": "PERSONALITY",
+  "title": "Quem você seria num mundo de fantasia? Dá nota pra 10 frases",
+  "description": "Elfo, anão, orc, halfling, humano ou dragão? Dá uma nota de zero a dez pra 10 frases que todo mundo repete e descubra quem você seria nesse mapa.",
+  "tags": [
+    "Personalidade",
+    "Fantasia",
+    "Livros"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "“Quem tem pressa come cru.” Um elfo dá dez. Um orc pergunta qual é o problema de comer cru. É mais ou menos assim que funciona esse teste.\n\nSão dez frases que alguém da sua família já falou. Você não escolhe classe nem poder: só dá a nota, de zero a dez, com sinceridade. A gente olha o que você elogiou e o que te irritou e te coloca no lugar certo do mapa, na floresta, na montanha ou em cima do ouro.",
+    "what_youll_learn": "Se você seria elfo, anão da montanha, humano, orc, halfling ou dragão, e o que isso tem a ver com o seu jeito de lidar com dinheiro, visita, pressa e promessa. Tem um detalhe de cada povo que veio dos livros e dos jogos.",
+    "how_scoring_works": "Cada nota vem com um comentário, e é o comentário que conta: ele dá 2 pontos pra um povo e 1 pra outro. A nota sozinha não faz ninguém virar dragão. No fim ganha quem somou mais."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "“Dinheiro bom é dinheiro guardado”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐲",
+          "label": "Nota 10. Guardado embaixo de mim",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧮",
+          "label": "Nota 9. Contei hoje de manhã",
+          "outcomeWeights": {
+            "anao": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧀",
+          "label": "Nota 6. O queijo bom entra nessa conta?",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌱",
+          "label": "Nota 5. Bom é o que vira alguma coisa",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "Nota 3. Eu compro disco, livro e planta",
+          "outcomeWeights": {
+            "elfo": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💨",
+          "label": "Zero. Tive ontem",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        }
+      ],
+      "image": "question-10d2986c31bd2fc0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "“Quem tem pressa come cru”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "Nota 10. Volto nesse assunto daqui a trinta anos",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍞",
+          "label": "Nota 9. E come mal, coitado. Senta aqui",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔧",
+          "label": "Nota 8. Serviço com pressa volta pra oficina",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Nota 3. Quem demora perde a vaga",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥩",
+          "label": "Zero. Cru também é bom",
+          "outcomeWeights": {
+            "orc": 2,
+            "dragao": 1
+          }
+        }
+      ],
+      "image": "question-1e0f3368774b29f6.webp"
+    },
+    {
+      "id": "q3",
+      "title": "“É melhor pedir desculpa do que pedir licença”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Nota 10. Eu já tô aqui dentro",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💼",
+          "label": "Nota 8. Foi assim que eu arrumei meu primeiro emprego",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦴",
+          "label": "Nota 4. O último que entrou sem licença continua aqui",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔨",
+          "label": "Nota 2. Desculpa não desamassa porta",
+          "outcomeWeights": {
+            "anao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧦",
+          "label": "Zero. Bate, entra e limpa o pé no tapete",
+          "outcomeWeights": {
+            "halfling": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-d41ef878a09547be.webp"
+    },
+    {
+      "id": "q4",
+      "title": "“Casa cheia é casa feliz”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍰",
+          "label": "Nota 10. Tem bolo, tem café e tem outro bolo",
+          "outcomeWeights": {
+            "halfling": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧰",
+          "label": "Nota 9. Só não mexe nas minhas ferramentas",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Nota 8. Cada visita conhece alguém que resolve alguma coisa",
+          "outcomeWeights": {
+            "humano": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍂",
+          "label": "Nota 4. Uma visita por estação tá ótimo",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Zero. Quem é você e como achou a entrada?",
+          "outcomeWeights": {
+            "dragao": 2,
+            "anao": 1
+          }
+        }
+      ],
+      "image": "question-64c03762b9a2f119.webp"
+    },
+    {
+      "id": "q5",
+      "title": "“Promessa é dívida”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📒",
+          "label": "Nota 10. E eu anoto",
+          "outcomeWeights": {
+            "anao": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👊",
+          "label": "Nota 9. Falei, tá falado",
+          "outcomeWeights": {
+            "orc": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "Nota 8. Vou cumprir. Só não disse em que século",
+          "outcomeWeights": {
+            "elfo": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖋️",
+          "label": "Nota 6. Dívida a gente renegocia",
+          "outcomeWeights": {
+            "humano": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎂",
+          "label": "Nota 7. Prometi um bolo e levei dois",
+          "outcomeWeights": {
+            "halfling": 2,
+            "orc": 1
+          }
+        }
+      ],
+      "image": "question-8de1111d1a516f60.webp"
+    },
+    {
+      "id": "q6",
+      "title": "“O importante é participar”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥪",
+          "label": "Nota 10. E o lanche no final",
+          "outcomeWeights": {
+            "halfling": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Nota 7. Perdi, mudei a tática e voltei",
+          "outcomeWeights": {
+            "humano": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Nota 4. Importante é a elegância. Vocês correm muito feio",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "Nota 1. E eu fui lá fazer o quê, então?",
+          "outcomeWeights": {
+            "orc": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙅",
+          "label": "Zero. Eu só entro no que é meu",
+          "outcomeWeights": {
+            "dragao": 2,
+            "orc": 1
+          }
+        }
+      ],
+      "image": "question-50414803660aca67.webp"
+    },
+    {
+      "id": "q7",
+      "title": "“No meu tempo era melhor”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Nota 10. No meu tempo dobradiça durava",
+          "outcomeWeights": {
+            "anao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌲",
+          "label": "Nota 8. Eu tava lá. Era mesmo",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥧",
+          "label": "Nota 6. A comida era, sim",
+          "outcomeWeights": {
+            "halfling": 2,
+            "anao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚀",
+          "label": "Nota 2. Melhor é o que vem agora",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👑",
+          "label": "Nota 9. Tinham mais respeito por mim",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-a5c69b6550aa2103.webp"
+    },
+    {
+      "id": "q8",
+      "title": "“Antes só do que mal acompanhado”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏔️",
+          "label": "Nota 10. Antes só, ponto final",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "Nota 8. Árvore é ótima companhia",
+          "outcomeWeights": {
+            "elfo": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💼",
+          "label": "Nota 4. De má companhia já me saiu um bom sócio",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪵",
+          "label": "Nota 3. E quem segura o outro lado da mesa?",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "Zero. Sem a minha turma eu nem almoço",
+          "outcomeWeights": {
+            "orc": 2,
+            "halfling": 1
+          }
+        }
+      ],
+      "image": "question-6c472178e4bf5933.webp"
+    },
+    {
+      "id": "q9",
+      "title": "“Em time que tá ganhando não se mexe”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚒️",
+          "label": "Nota 10. Faço assim há quarenta anos",
+          "outcomeWeights": {
+            "anao": 2,
+            "halfling": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Nota 9. Esse sofá tá ganhando desde 2015",
+          "outcomeWeights": {
+            "halfling": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😏",
+          "label": "Nota 7. O time sou eu",
+          "outcomeWeights": {
+            "dragao": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📈",
+          "label": "Nota 2. Mexe, sim. Dá pra ganhar de mais",
+          "outcomeWeights": {
+            "humano": 2,
+            "elfo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥁",
+          "label": "Zero. Ganhando é que se ataca",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        }
+      ],
+      "image": "question-0e2053a7d3b38c95.webp"
+    },
+    {
+      "id": "q10",
+      "title": "“A vida é curta”",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎬",
+          "label": "Nota 10. Por isso eu comecei três coisas hoje",
+          "outcomeWeights": {
+            "humano": 2,
+            "orc": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏇",
+          "label": "Nota 9. Então vamos logo",
+          "outcomeWeights": {
+            "orc": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧈",
+          "label": "Nota 7. Passa a manteiga",
+          "outcomeWeights": {
+            "halfling": 2,
+            "humano": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍃",
+          "label": "Nota 2. Curta pra quem?",
+          "outcomeWeights": {
+            "elfo": 2,
+            "dragao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪨",
+          "label": "Zero. A minha não tem pressa nenhuma",
+          "outcomeWeights": {
+            "dragao": 2,
+            "elfo": 1
+          }
+        }
+      ],
+      "image": "question-76237e2bf53ed0a8.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "elfo",
+      "title": "Elfo, sem pressa nenhuma",
+      "description": "Em O Senhor dos Anéis os elfos não morrem de velhice. Em Dungeons & Dragons passam dos setecentos anos. E você demora três dias pra responder “pode ser”. Faz sentido.\n\nVocê relê livro, repara na luz da tarde e dorme antes de decidir qualquer coisa. Uma música bem feita te derruba. O povo acha que você tá longe, e tá mesmo, mas volta com uma frase tão certa que alguém anota.\n\nQuando chegarem com um problema urgente e bobo, lembra que os outros vivem menos que você. Ajuda hoje.",
+      "image": "outcome-bf574c8c7cd379ae.webp"
+    },
+    {
+      "key": "anao",
+      "title": "Anão da montanha, com garantia de fábrica",
+      "description": "Nas histórias do Tolkien os anões abrem uma cidade inteira dentro da pedra, com salão, coluna e escada. E você não deixa ninguém trocar o chuveiro sem dar uma olhada antes.\n\nCoisa bem feita é a sua língua. Você confere, aperta, confere de novo, e quem tem a sua amizade tem garantia estendida: pode ligar de madrugada. Só que você também lembra de quem não ajudou. De todos. Com data.\n\nRancor enferruja ferramenta. Escolhe um, o mais antigo, e deixa lá na mina.",
+      "image": "outcome-40f13519cb5d73c6.webp"
+    },
+    {
+      "key": "humano",
+      "title": "Humano, que inventa moda",
+      "description": "Sem orelha pontuda, sem fogo e sem trezentos anos de vida. Mesmo assim, em todo mapa de fantasia, quem fundou a cidade, perdeu a cidade e fundou outra do lado foi um humano.\n\nVocê é pressa com ideia. Abriu outra aba enquanto lia isso. Chega num lugar novo e em duas semanas já sabe onde tem pão bom e quem resolve documento. Dá errado bastante, e você chama de experiência.\n\nTermina um dos três projetos que você começou. Qualquer um. Os elfos apostaram que não.",
+      "image": "outcome-439184bdd07fd165.webp"
+    },
+    {
+      "key": "orc",
+      "title": "Orc, com a turma toda atrás",
+      "description": "Nos livros mais antigos o orc era só o vilão do fundo. Aí os jogos deram a ele clã, história e mãe, e muita gente descobriu que ele era o mais leal da mesa.\n\nCom você não tem indireta. Gostou, gritou. Não gostou, gritou também, e em cinco minutos passou. Mexer com alguém seu é péssima ideia, porque a resposta chega antes do plano. E ninguém comemora a vitória dos outros com tanto barulho.\n\nNem todo mundo lê grito como carinho. Com quem se assusta fácil, começa pelo abraço.",
+      "image": "outcome-5a8345ea9f7f8d35.webp"
+    },
+    {
+      "key": "halfling",
+      "title": "Halfling, com a chaleira no fogo",
+      "description": "É o parente do hobbit. O D&D usava a palavra “hobbit” e teve que trocar nos anos 1970, porque ela tinha dono. O segundo café da manhã ninguém proibiu.\n\nSeu luxo é panela no fogo, meia boa e visita que fica até tarde na cozinha. Parece que você foge de aventura, mas quando aperta de verdade é você que vai, reclamando do sapato e com lanche pra todo mundo.\n\nSai da toca sem esperar um mago bater na porta. Um passeio de duas horas já conta.",
+      "image": "outcome-24d68525b2ddc2cd.webp"
+    },
+    {
+      "key": "dragao",
+      "title": "Dragão, e esse tesouro tem dono",
+      "description": "Smaug, em O Hobbit, dormia em cima de uma montanha de ouro e deu falta de uma taça. Uma. Você sabe exatamente quem tá com o seu guarda-chuva.\n\nPresença você tem: entra, esquenta a sala e não aceita negócio ruim só por educação. O que é seu você cuida como ninguém, e isso inclui gente. Quem mora na sua caverna nunca passou frio.\n\nSó que montanha alta é silenciosa. Convida alguém pra ver o tesouro e deixa pegar na mão. Vão devolver. Você vai ficar vigiando, mas vão devolver.",
+      "image": "outcome-537b1aec2f2b4d62.webp"
+    }
+  ],
+  "art": {
+    "cover": "green deer | QUEM VOCÊ / SERIA NUM / MUNDO MÁGICO? | 🧝 🐉 🪓 | DÁ A SUA NOTA",
+    "q1": "gold 💰 🔒 🪙",
+    "q2": "orange ⏰ 🍲 🐌",
+    "q3": "red 🚪 😅 💥",
+    "q4": "hot 🏠 🎉 🍲",
+    "q5": "blue 🤝 📜 ⚖️",
+    "q6": "green 🏅 🏃 😅",
+    "q7": "brown 📻 🕰️ 🎞️",
+    "q8": "indigo 🌙 🏔️ 🧍",
+    "q9": "teal ⚽ 🏆 ✋",
+    "q10": "purple ⏳ ✨ 🌍",
+    "elfo": "green 🧝 🌿",
+    "anao": "brown ⛏️ 💎",
+    "humano": "blue 🗺️ 🔥",
+    "orc": "red 🪓 💪",
+    "halfling": "yellow 🧀 🏡",
+    "dragao": "orange 🐉 💰"
+  },
+  "cover": "cover-sa413eadc5924a9d2.webp"
+}

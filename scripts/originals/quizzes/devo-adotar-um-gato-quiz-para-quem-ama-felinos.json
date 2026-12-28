@@ -1,0 +1,499 @@
+{
+  "slug": "devo-adotar-um-gato-quiz-para-quem-ama-felinos",
+  "type": "PERSONALITY",
+  "title": "Devo adotar um gato? Teste pra fazer antes de ele mandar em você",
+  "description": "Janela, dinheiro, viagem, três da manhã e quinze anos pela frente. Dez perguntas pra saber se a sua casa já tá pronta pra receber um gato, ou quase.",
+  "tags": [
+    "Personalidade",
+    "Animais",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "O vídeo mostra o ronronar. Não mostra o copo caindo às três da manhã, a areia, a conta do veterinário e o olhar de quem acha que o sofá é dele. A gente gosta de gato, e é por isso que vai perguntar das duas partes.\n\nSão dez cenas do dia a dia com um bicho que vive uns quinze anos e não aceita ordens. Responde com a casa e a vida que você tem hoje, e não com as que vai ter quando tudo se ajeitar.",
+    "what_youll_learn": "Se dá pra ir no abrigo nesse fim de semana, se faltam umas três coisas, se é melhor testar antes ou se agora não é a hora. Cada resultado vem com o que fazer primeiro, da tela na janela ao exame no veterinário.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um resultado e 1 pro vizinho. Algumas pesam mais, como alguém em casa que não quer ou o gato que ia ser presente. O teste ajuda a pensar, e quem conhece o bicho e a sua saúde é o veterinário e o médico."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como são as janelas da sua casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "Todas com tela. Até a do banheiro",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚪",
+          "label": "É casa baixa, com quintal, e ele podia fugir pra rua",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "Sem tela ainda. Quanto custa isso?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Precisa? Gato sempre cai de pé",
+          "outcomeWeights": {
+            "esperar": 4,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-6f4fb2d9fee023c5.webp"
+    },
+    {
+      "id": "q2",
+      "title": "O gato subiu na mesa do jantar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "A mesa era dele, eu que não sabia",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Desço ele. Ele sobe. A gente tem a noite toda",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😳",
+          "label": "Isso acontece muito?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚫",
+          "label": "Na minha mesa, não. De jeito nenhum",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-6e4b8fe72cd4c885.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Quem mais mora com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📝",
+          "label": "Já falei com todo mundo. Tem até lista de nome",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐕",
+          "label": "Um cachorro, que ainda não foi avisado",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤨",
+          "label": "Gente que “acha que tudo bem”",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤧",
+          "label": "Alguém que não quer, ou que tem alergia forte",
+          "outcomeWeights": {
+            "esperar": 6
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪴",
+          "label": "Só eu, com tempo e espaço",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        }
+      ],
+      "image": "question-3a44fb7939436b29.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Três da manhã. Caiu uma coisa no chão. Depois outra",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😴",
+          "label": "Boa noite pra você também",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "Levanto, vejo se ele tá bem e volto a dormir",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📈",
+          "label": "Isso passa com a idade, né?",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Eu acordo às cinco. Não dá",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-0ca5fe3fa5c9c851.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Quanto custa um gato por mês?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧮",
+          "label": "Já fiz a conta: ração, areia, vacina e um susto por ano",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "Mais do que eu pensava, mas cabe",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❓",
+          "label": "Não faço ideia",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪙",
+          "label": "Esse mês eu tô contando moeda",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-89841395b55ca1fd.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Apareceu uma viagem de dez dias",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔑",
+          "label": "Tenho quem venha todo dia, com chave e instrução",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Peço pra minha irmã. Ela deve topar",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "ainda_nao": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥣",
+          "label": "Ponho bastante ração e pronto",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "Eu viajo todo mês",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-d93f56acb69a5efb.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Ele vai viver uns quinze anos. Onde você tá em 2041?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "Num sofá arranhado, com ele em cima",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚚",
+          "label": "Não sei onde, mas ele vai junto",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤯",
+          "label": "Nunca pensei tão longe",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌫️",
+          "label": "Não sei nem onde eu vou morar em março",
+          "outcomeWeights": {
+            "esperar": 2,
+            "ainda_nao": 1
+          }
+        }
+      ],
+      "image": "question-7d996742acbaa5b1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que você imagina quando pensa num gato?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😼",
+          "label": "Um bicho que me ignora e dorme no meu pé",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📦",
+          "label": "Uns meses de adaptação e muita caixa de papelão",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥰",
+          "label": "Ronronar, foto bonita e colo na hora que eu quiser",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎁",
+          "label": "Um presente pra alguém",
+          "outcomeWeights": {
+            "esperar": 6
+          }
+        }
+      ],
+      "image": "question-e9e10e74b051a90f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Terceiro dia, e ele continua debaixo da cama",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Sento no chão com um livro e finjo que nem vi",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥣",
+          "label": "Deixo água, comida e areia por perto e espero",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫳",
+          "label": "Puxo pra fora, com carinho",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📦",
+          "label": "Será que dá pra trocar?",
+          "outcomeWeights": {
+            "esperar": 4
+          }
+        }
+      ],
+      "image": "question-afe8878c4399a02f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Por que agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏠",
+          "label": "Penso nisso faz um ano, e a casa tá pronta",
+          "outcomeWeights": {
+            "pronto": 2,
+            "com_cuidado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "Tem um no abrigo que não sai da minha cabeça",
+          "outcomeWeights": {
+            "com_cuidado": 2,
+            "pronto": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Vi um vídeo ontem",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "esperar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌧️",
+          "label": "Passei por uma coisa difícil e queria companhia",
+          "outcomeWeights": {
+            "ainda_nao": 2,
+            "com_cuidado": 1
+          }
+        }
+      ],
+      "image": "question-e43f24c09a7a25bc.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pronto",
+      "title": "Pode adotar. Ele já escolheu o sofá",
+      "description": "Tela na janela, dinheiro separado, gente avisada e nenhuma ilusão sobre a mesa do jantar. Você nem quer um gato: você já tem a vaga aberta.\n\nNo dia, caixa de transporte, um quarto pequeno pra começar, areia longe da comida e muita paciência. Na primeira semana, veterinário: pergunta dos testes de FIV e FeLV, das vacinas e da castração. E tira o lírio da sala, que é veneno pra gato.\n\nSe puder, olha também pros adultos do abrigo. Já vêm com a personalidade pronta, e quase todo mundo só olha pro filhote.",
+      "image": "outcome-a1452c110668d5a9.webp"
+    },
+    {
+      "key": "com_cuidado",
+      "title": "Quase. Faltam umas três coisas",
+      "description": "A vontade é de verdade e a cabeça tá no lugar. O que falta cabe numa lista de fim de semana.\n\nTela em todas as janelas antes de ele chegar, inclusive na do banheiro: gato cai, sim, e de prédio é grave. Uma pessoa com a chave, pra quando você viajar. E uma conversa com quem mora aí. Se tiver cachorro, os dois se conhecem aos poucos, primeiro pelo cheiro, com a porta fechada.\n\nRiscou tudo? Então vai no abrigo. Aquele que não sai da sua cabeça deve estar pensando a mesma coisa.",
+      "image": "outcome-dfd5c829411b79b7.webp"
+    },
+    {
+      "key": "ainda_nao",
+      "title": "Ainda não, mas tá chegando",
+      "description": "Você viu um vídeo, derreteu e veio parar aqui. Acontece com todo mundo.\n\nSó que gato vive uns quinze anos, acorda a casa de madrugada, precisa de tela, de veterinário todo ano e de alguém que goste dele quando ele não quiser colo. Que é bastante.\n\nUm jeito ótimo de testar é o lar temporário: muita ONG procura gente que cuide de um por algumas semanas, e às vezes ajuda com a ração e o veterinário. Ou fica com o gato de um amigo num feriado. Se no fim você não quiser devolver, já tem a sua resposta.",
+      "image": "outcome-beaea866115a6db8.webp"
+    },
+    {
+      "key": "esperar",
+      "title": "Agora não, e isso também é cuidar",
+      "description": "Dizer “agora não” é um jeito de gostar de bicho. Pior é ter que devolver.\n\nSe alguém em casa não quer, se tem alergia forte, mês apertado ou mudança marcada, o gato ia sentir tudo isso junto com você. E se era pra ser presente, troca por uma visita ao abrigo com a pessoa, porque quem vai cuidar quinze anos é que tem que decidir. Abandonar animal é crime no Brasil.\n\nEnquanto isso dá pra ajudar: doar ração, divulgar os que tão esperando, passar uma tarde com eles. Carinho sem compromisso eles aceitam. E ano que vem você volta aqui.",
+      "image": "outcome-a4bf987be980a9ff.webp"
+    }
+  ],
+  "art": {
+    "cover": "purple calico | DEVO / ADOTAR / UM GATO? | 🐾 📦 🧶 | MIAU OU AINDA NÃO",
+    "q1": "cyan 🪟 🐈 🏢",
+    "q2": "orange 🐱 🍽️ 😼",
+    "q3": "purple 👨‍👩‍👧 🏠 💬",
+    "q4": "indigo 🌙 💥 😾",
+    "q5": "green 💰 🐟 🧾",
+    "q6": "teal 🧳 ✈️ 🐾",
+    "q7": "blue 🗓️ ⏳ 🏡",
+    "q8": "pink 🐱 💭 ✨",
+    "q9": "grape 🛏️ 👀 🐈",
+    "q10": "hot ❤️ 🐾 ❓",
+    "pronto": "green kitten ✅",
+    "com_cuidado": "yellow 🐈 📝",
+    "ainda_nao": "orange 📦 ⏳",
+    "esperar": "blue 🕰️ 💙"
+  },
+  "cover": "cover-sa3d3f56e33615580.webp"
+}

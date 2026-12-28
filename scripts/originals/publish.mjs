@@ -4,8 +4,8 @@
 //
 // A quiz goes in published and closed (ads_eligible = 0): the link opens and plays, and it is out of the lists, the sitemap and
 // Google, with no ads. `open` is for the ones the owner played and approved, by name. It never touches a quiz that is not in
-// quizzes/. Since 2026-12-27 that folder also has the 34 of the 66 of the core that are about brands, at the address they had
-// (docs/pitches/recovery-after-10-03.md, D10): the other 32 are not here.
+// quizzes/. Since 2026-12-28 that folder also has the 66 of the core, at the address they had: the 34 about brands since the day
+// before, and then the other 32 (docs/pitches/recovery-after-10-03.md, D10 and D12).
 //
 //   node scripts/originals/publish.mjs check
 //   node scripts/originals/publish.mjs insert --target local|remote <slug> [...]   refuses a slug that exists
@@ -20,7 +20,7 @@ import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { executeFile, query, ROOT, sqlString } from "../adsense-core/rewrite/lib.mjs";
-import { problemsOf, toRow } from "./quiz.mjs";
+import { problemsOf, toRow, undrawn } from "./quiz.mjs";
 
 const DIR = join(ROOT, "scripts/originals/quizzes");
 const [command, ...rest] = process.argv.slice(2);
@@ -50,6 +50,8 @@ if (!["insert", "update", "open"].includes(command) || !["local", "remote"].incl
   stop("usage: publish.mjs check | insert|update|open --target local|remote <slug> [...]");
 }
 const quizzes = named.map((slug) => all.find(({ quiz }) => quiz.slug === slug)?.quiz ?? stop(`no quizzes/${slug}.json`));
+const bare = quizzes.flatMap((quiz) => undrawn(quiz).map((id) => `${quiz.slug}.${id}`));
+if (bare.length) stop(`with no picture yet, run stickers/draw.mjs and pictures.mjs: ${bare.join(" ")}`);
 const list = named.map(sqlString).join(",");
 const { SEED_AUTHOR_ID } = await import("../../packages/shared/dist/index.js");
 const seed = sqlString(SEED_AUTHOR_ID);

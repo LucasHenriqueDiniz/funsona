@@ -1,0 +1,500 @@
+{
+  "slug": "meu-marido-me-ama-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Meu marido me ama? A louça, a febre e o último pedaço respondem",
+  "description": "Amor de casado aparece na louça, na febre e no último pedaço do bolo. Dez perguntas pra olhar o que ele faz, e não só o que ele fala. Só você vê.",
+  "tags": [
+    "Amor",
+    "Relacionamento",
+    "Família"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Depois de uns anos ninguém pergunta mais “você me ama?”. Pergunta “você pagou a luz?”. E aí, numa noite qualquer, a dúvida volta, e é por isso que você tá aqui.\n\nEntão a gente não vai perguntar de declaração. Vai perguntar de louça, de febre, de dinheiro e de quem ficou com o último pedaço. É nessas horas que dá pra ver. Se alguma resposta falar de medo ou de controle e for o seu caso, marca: uma já muda tudo.",
+    "what_youll_learn": "Se ele ama e mostra, se ama num idioma próprio, se o casamento entrou no piloto automático ou se a coisa tá pesada de verdade. Todo resultado traz um passo pequeno pra dar essa semana e um telefone, pra quem precisar.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um resultado e 1 pro vizinho. As que falam de medo, xingamento e controle valem muito mais, porque uma só já importa. O resultado aparece pra você e não fica guardado. Um teste não enxerga a sua casa por dentro: você enxerga."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sobrou o último pedaço do bolo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔪",
+          "label": "Ele cortou no meio e me deu a parte maior",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎂",
+          "label": "Ele comeu, e no outro dia chegou com um bolo novo",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤷",
+          "label": "Ele comeu e falou “ah, você queria?”",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍽️",
+          "label": "A gente quase não come mais junto",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-a40f3f436cb5d1fb.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Você pegou uma febre daquelas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏱️",
+          "label": "Mediu de meia em meia hora e brigou com o termômetro",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💊",
+          "label": "Saiu sem falar nada e voltou com remédio, sopa e a revista errada",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍝",
+          "label": "Perguntou o que tinha pro jantar",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛏️",
+          "label": "Só perguntou como eu tava no dia seguinte",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-ee2bf0762fdfe235.webp"
+    },
+    {
+      "id": "q3",
+      "title": "E a louça?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤝",
+          "label": "Quem chega primeiro lava. Ninguém anota",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "É dele. É o “eu te amo” que ele sabe falar",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "Lava se eu pedir. Três vezes",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "A pia virou assunto proibido",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-52fa3b811d37f3fd.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Você contou uma história do trabalho",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😤",
+          "label": "Ele sabe o nome de todo mundo e não suporta a minha chefe",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "Fez “aham”. Três dias depois perguntou como terminou",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📱",
+          "label": "Olhou o celular bem na melhor parte",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "Eu parei de contar",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-bcbf4810cb3334f5.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Aniversário de casamento",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⏰",
+          "label": "Ele lembrou antes de mim",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💐",
+          "label": "Esqueceu o dia e apareceu com flor no sábado",
+          "outcomeWeights": {
+            "jeito": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "Eu lembrei, eu marquei e eu paguei",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗓️",
+          "label": "Passou, e ninguém falou nada",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-b161d20f9cd80515.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Vocês discordaram por causa de dinheiro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✏️",
+          "label": "Sentamos com papel e caneta. Teve até risada",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌥️",
+          "label": "Ficou de cara fechada dois dias e depois resolveu",
+          "outcomeWeights": {
+            "jeito": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "Cada um paga o seu, e não se fala nisso",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔐",
+          "label": "Ele controla o meu dinheiro, ou me deixa sem",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-4eecb4206c4a33cb.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Você saiu com as suas amigas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "Ele falou “aproveita”, e era de verdade",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍳",
+          "label": "Mandou foto do jantar que queimou sem mim",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Ficou com cara de paisagem quando eu voltei",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚫",
+          "label": "Eu não saio. Ele liga, segue ou faz escândalo",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-f7a64be2abc0cde0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual foi o último carinho?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😘",
+          "label": "Hoje. Um beijo na testa, do nada",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛽",
+          "label": "Encheu o tanque do carro e não falou nada",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📆",
+          "label": "Faz umas semanas, a gente anda sem tempo",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😢",
+          "label": "Não lembro, e pensar nisso me deixou triste",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        }
+      ],
+      "image": "question-34c2a45fe2c6cc9c.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Você falou que sente falta dele",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛋️",
+          "label": "Largou o que tava fazendo e veio sentar comigo",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛒",
+          "label": "Ficou sem jeito e me chamou pra ir no mercado junto",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙄",
+          "label": "“De novo isso?”",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "desgaste": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😞",
+          "label": "Riu de mim, ou me xingou",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-b9c67d8d2059882c.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Barulho de chave na porta. É ele",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏡",
+          "label": "Agora a casa tá completa",
+          "outcomeWeights": {
+            "presente": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😄",
+          "label": "Que bom, tenho uma bobagem pra contar",
+          "outcomeWeights": {
+            "jeito": 2,
+            "presente": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "Preciso lembrar ele do gás",
+          "outcomeWeights": {
+            "cuidado": 2,
+            "jeito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "Não sinto nada",
+          "outcomeWeights": {
+            "desgaste": 2,
+            "cuidado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😰",
+          "label": "Um aperto. Primeiro eu vejo como tá o humor dele",
+          "outcomeWeights": {
+            "desgaste": 40
+          }
+        }
+      ],
+      "image": "question-247eca83b7841e04.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "presente",
+      "title": "Ama, e não esconde",
+      "description": "A metade maior do bolo. Você leu essa resposta e já sabia onde isso ia dar.\n\nEle aparece: na febre, no nome da sua chefe, no “aproveita” que é de verdade. Amor assim quase não faz barulho, e dá até pra achar que é normal. É normal aí. Em muita casa não é.\n\nDevolve do mesmo tamanho hoje, com uma coisa boba. Ele também deve ter as dúvidas dele de vez em quando.\n\nE o que a gente diz em todos os resultados: carinho num dia não apaga medo no outro. Se tem ameaça ou controle, liga 180, central da mulher, de graça, 24 horas. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-c21111d4094083bd.webp"
+    },
+    {
+      "key": "jeito",
+      "title": "Ama, no idioma dele",
+      "description": "Ele não vai escrever um poema. Vai encher o tanque do carro.\n\nTem gente que diz “eu te amo” trocando a lâmpada, trazendo o remédio certo e a revista errada. Se você procurar só a frase, parece que falta. Se olhar o que ele faz, tá tudo lá.\n\nSó que adivinhar cansa. Fala pra ele o que você gosta de ouvir, já com o exemplo pronto. Ele vai ficar sem graça, e vai tentar.\n\nSer fechado é uma coisa, dar medo é outra. Ameaça, humilhação e controle não são “o jeito dele”, são violência: 180, central da mulher, de graça, 24 horas. No perigo, 190, pra qualquer pessoa.",
+      "image": "outcome-b4ce15c6acb088c7.webp"
+    },
+    {
+      "key": "cuidado",
+      "title": "Tem amor, mas tá no piloto automático",
+      "description": "Ele lava a louça depois do terceiro pedido e escuta a sua história olhando pro celular. Pode não ser falta de amor. É casa, conta, cansaço e duas pessoas que viraram sócias.\n\nPlanta não morre de um dia pro outro, e também não volta com um balde de água de uma vez. Pede uma coisa pequena e com hora marcada: vinte minutos depois do jantar, sem tela, três vezes nessa semana.\n\nRepara se ele aparece. Isso vale mais do que promessa e mais do que esse teste.\n\nÉ conselho pra quem tá com saudade, e não pra quem tá com medo. Se tem medo aí, não combina nada: liga 180, central da mulher, de graça. No perigo, 190, pra qualquer pessoa.",
+      "image": "outcome-19f66140467d1902.webp"
+    },
+    {
+      "key": "desgaste",
+      "title": "Tá pesado, e não é pra carregar sem ajuda",
+      "description": "Primeiro o mais sério: se você marcou medo, xingamento, dinheiro controlado ou amiga proibida, isso tem nome. É violência, mesmo que ninguém tenha levantado a mão. O 180, central da mulher, atende de graça, 24 horas, em segredo, e explica o que dá pra fazer. Perigo na hora, 190, pra qualquer pessoa. Conta pra alguém de confiança ainda hoje.\n\nSe não é medo, é aquele silêncio de quem parou de contar as coisas. Casamento cansa, e isso não quer dizer que você falhou.\n\nAí vale uma conversa de dia, sem lista de culpa: “eu tô triste aqui, e você?”. Terapia de casal ajuda quando os dois querem e ninguém tem medo do outro.\n\nE se a noite ficar comprida demais, o CVV escuta no 188.",
+      "image": "outcome-2c6d2934c2a4e3b9.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink swan | MEU MARIDO / ME AMA? | 💍 🍽️ ❤️ | VÊ OS SINAIS",
+    "q1": "hot 🍰 👀 🍽️",
+    "q2": "red 🤒 🌡️ 🍲",
+    "q3": "cyan 🧽 🫧 🍽️",
+    "q4": "blue 💼 🗣️ 👂",
+    "q5": "pink 💍 🎂 📅",
+    "q6": "green 💸 🧾 🤔",
+    "q7": "purple 👯 🍕 🌃",
+    "q8": "orange 🤗 ☕ 🛋️",
+    "q9": "indigo 💬 🥺 🌙",
+    "q10": "yellow 🔑 🚪 🏠",
+    "presente": "red heart 🍰",
+    "jeito": "blue 🔧 ☕",
+    "cuidado": "orange 🪴 💬",
+    "desgaste": "grape 🥀 🕯️"
+  },
+  "cover": "cover-s9e04fbe988729381.webp"
+}

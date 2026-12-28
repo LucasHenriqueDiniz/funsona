@@ -1,0 +1,508 @@
+{
+  "slug": "devo-terminar-com-minha-namorada-teste-para-tomar-a-decisao-certa",
+  "type": "PERSONALITY",
+  "title": "Devo terminar com minha namorada? Pensa antes de mandar mensagem",
+  "description": "Raiva de hoje ou fim de verdade? Dez perguntas pra separar uma coisa da outra antes de escrever “precisamos conversar”. O resultado fica só com você.",
+  "tags": [
+    "Amor",
+    "Relacionamento"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "“Precisamos conversar.” Você escreveu, apagou, escreveu de novo e veio parar aqui. Boa. Dez perguntas demoram menos do que o estrago de uma mensagem mandada com raiva.\n\nResponde pelo mês inteiro, e não pela última hora. Algumas respostas falam de medo, de xingamento e de vigiar o celular. Se acontece com vocês, de qualquer lado, marca: isso pesa mais do que todo o resto junto.",
+    "what_youll_learn": "Se o que tem aí é uma briga passando, uma conversa que tá faltando, um meio do caminho ou o fim. Cada resultado vem com o próximo passo e, na despedida, com um jeito de terminar sem machucar mais do que precisa.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um caminho e 1 pro vizinho. As de medo, agressão e controle valem muito mais, e uma basta. O resultado só aparece pra você e não fica guardado. A decisão continua sendo sua, e dela."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Por que essa pergunta justo hoje?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💢",
+          "label": "A gente brigou faz duas horas",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪨",
+          "label": "Tem uma coisa que não passa, e eu não falei",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛒",
+          "label": "Vi um casal rindo no mercado e senti um vazio",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "Eu me pergunto isso todo mês",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-3ea3214c84446831.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Ela acabou de entrar pela porta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "Meu dia melhora um pouco. Ou muito",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📌",
+          "label": "Que bom, e já lembro do que ficou pendente",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👋",
+          "label": "Digo oi e volto pro que eu tava fazendo",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕙",
+          "label": "Queria que ela tivesse demorado mais",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😰",
+          "label": "Fico em alerta. Depende de como ela chegou",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-620ad996f61e5237.webp"
+    },
+    {
+      "id": "q3",
+      "title": "A última vez que vocês riram de doer a barriga",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤣",
+          "label": "Ontem, de uma bobagem que só a gente entende",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "Faz umas semanas. Anda sem espaço pra isso",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "Precisei parar pra pensar",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Com outras pessoas eu rio bastante",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-4bef0dd3b523e0fc.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Ela tá chateada com você. Sabe por quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙋",
+          "label": "Sei, e ela tem razão. Vou lá",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔄",
+          "label": "Sei, a gente fala disso e não sai do lugar",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "Não sei. E não perguntei",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "Ela sempre tá. Eu parei de ouvir",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-1d9620ff168fe35e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O celular dela apitou em cima da mesa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📣",
+          "label": "Aviso que apitou",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❓",
+          "label": "Dá vontade de saber quem é, e eu pergunto",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😑",
+          "label": "Já nem me importa quem é",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔓",
+          "label": "A gente vigia o celular: ela o meu, ou eu o dela",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-947de42566efd17a.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Planos pra daqui a seis meses",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎟️",
+          "label": "Já tem passagem comprada, e eu conto os dias",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔧",
+          "label": "Quero, se a gente acertar umas coisas antes",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙊",
+          "label": "Mudo de assunto quando ela fala disso",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗺️",
+          "label": "Os meus não têm ela. Percebi agora",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-47f91ddcc2bd1e2f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Uma coisa que ela faz e te irrita",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧊",
+          "label": "Mastiga gelo. Eu amo uma pessoa que mastiga gelo",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤞",
+          "label": "Promete e esquece. Dá pra conversar",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😵",
+          "label": "Ultimamente, tudo. Até o que eu achava graça",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😞",
+          "label": "Me xinga ou me diminui na frente dos outros",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-0b84600f0d82fa22.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Pensa na sua vida sem ela. O que vem primeiro?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕳️",
+          "label": "Um buraco",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "A dúvida de ter desistido cedo demais",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Um silêncio. Não sei se é bom",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😮‍💨",
+          "label": "Alívio, e depois culpa pelo alívio",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😨",
+          "label": "Medo do que ela pode fazer",
+          "outcomeWeights": {
+            "despedida": 40
+          }
+        }
+      ],
+      "image": "question-a1e30db4ce180184.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que falta pra você decidir?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗣️",
+          "label": "Nada. Eu só precisava desabafar",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💭",
+          "label": "Dizer pra ela o que eu acabei de pensar",
+          "outcomeWeights": {
+            "conversa": 2,
+            "firme": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔮",
+          "label": "Um sinal. Qualquer um",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Coragem pra falar",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-50180ae6b2ec09fa.webp"
+    },
+    {
+      "id": "q10",
+      "title": "E se ela terminasse com você hoje?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥺",
+          "label": "Eu ia pedir pra gente conversar. Muito",
+          "outcomeWeights": {
+            "firme": 2,
+            "conversa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📝",
+          "label": "Ia doer, e eu ia saber o motivo",
+          "outcomeWeights": {
+            "conversa": 2,
+            "encruzilhada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Não sei o que eu ia sentir. Estranho, né?",
+          "outcomeWeights": {
+            "encruzilhada": 2,
+            "despedida": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍂",
+          "label": "Ia ser mais fácil do que eu terminar",
+          "outcomeWeights": {
+            "despedida": 2,
+            "encruzilhada": 1
+          }
+        }
+      ],
+      "image": "question-f10fad0ced6b96e1.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "firme",
+      "title": "Parece que é pra ficar",
+      "description": "Duas horas depois de uma briga, todo namoro parece que acabou. O seu, pelas respostas, não.\n\nVocê ri com ela, sabe quando ela tem razão e ama uma pessoa que mastiga gelo. Isso não se acha em qualquer esquina. Deixa a raiva dormir uma noite antes de escrever qualquer coisa.\n\nAmanhã, uma tarefa só: pede desculpa pela sua parte, sem “mas” no final.\n\nE vale pra todo mundo: se tem medo, ameaça, agressão ou controle, de qualquer lado, um resultado bonito não apaga isso. O 180, central da mulher, orienta de graça, 24 horas. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-6bfcf6e90f1aee59.webp"
+    },
+    {
+      "key": "conversa",
+      "title": "Antes de terminar, falta falar",
+      "description": "Tem uma coisa que não passa, e talvez ela nem saiba. Ou sabe pela metade, do jeito que sai no meio da briga.\n\nMarca uma conversa, que é bem diferente de “precisamos conversar” às onze da noite. De dia, andando, um assunto só. Diz o que aconteceu, o que você sentiu e o que gostaria que mudasse. Aí escuta até o fim, inclusive a parte que é sobre você.\n\nSe em um mês ninguém tiver mexido em nada, você já tem uma resposta.\n\nIsso só serve onde os dois podem falar sem medo. Se não podem, pula a conversa e procura ajuda: 180, central da mulher, de graça. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-557ad60709c08a17.webp"
+    },
+    {
+      "key": "encruzilhada",
+      "title": "Você tá bem no meio do cruzamento",
+      "description": "Nem briga feia nem alegria. Você diz oi e volta pro que tava fazendo, e foi isso que te trouxe aqui.\n\nCansaço da vida e cansaço do namoro dão o mesmo sono. Pra separar um do outro: uma semana dormindo direito e vendo os seus amigos, e depois um programa com ela como no começo, sem celular. Se melhorar, era a vida. Se você passar a noite olhando a hora, não era.\n\nSó não deixa ela morando na sua dúvida por meses. Quem tá do outro lado sente, e também pode escolher.\n\nSe o que te prende é medo da reação dela, ou se ela tem medo da sua, isso já não é dúvida. O 180, central da mulher, orienta de graça, e o 190 é pra perigo na hora, de qualquer pessoa.",
+      "image": "outcome-3710d2610eeef65e.webp"
+    },
+    {
+      "key": "despedida",
+      "title": "Tá na hora de se despedir",
+      "description": "Primeiro o mais sério. Se tem ameaça, agressão, xingamento ou vigilância, termina com segurança: não fica a sós pra essa conversa e conta antes pra alguém de confiança. Perigo na hora, 190. Pra mulher em situação de violência, 180, de graça, 24 horas. Se você tem menos de 18, fala com um adulto de confiança ou liga 100. Se alguém diz que vai se machucar caso acabe, leva a sério e avisa a família: no perigo, 192, e pra conversar, 188, do CVV.\n\nE se quem grita, vigia ou ameaça é você, para hoje e procura um psicólogo. No posto de saúde dizem onde tem de graça.\n\nSe não é nada disso, e é só o alívio que veio quando você pensou na vida sem ela, não espera ela terminar por você. Fala pessoalmente, curto, sem inventar defeito. “Eu gosto de você e não quero mais namorar” dói menos do que três meses de resposta seca.\n\nDepois aguenta a saudade sem mandar “oi” de madrugada. Pelos dois lados.",
+      "image": "outcome-b952fe8b474c437e.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal border-collie | TERMINO / COM ELA / OU NÃO? | 💔 ❓ ⏳ | 10 PERGUNTAS",
+    "q1": "teal 🤔 📅 💭",
+    "q2": "yellow 🚪 🥰 👀",
+    "q3": "orange 😂 🍕 📆",
+    "q4": "red 💢 💬 🤷",
+    "q5": "cyan 📱 🔔 👀",
+    "q6": "blue 🗓️ ✈️ 🏖️",
+    "q7": "purple 😤 🧦 🍽️",
+    "q8": "indigo 🌙 🏠 🍃",
+    "q9": "green ⚖️ ❓ 🧭",
+    "q10": "pink 💔 😮 🌧️",
+    "firme": "green 💚 🧊",
+    "conversa": "orange 💬 ☕",
+    "encruzilhada": "indigo 🧭 🌫️",
+    "despedida": "red 🚪 🌅"
+  },
+  "cover": "cover-sd46bb6abfbd182f8.webp"
+}

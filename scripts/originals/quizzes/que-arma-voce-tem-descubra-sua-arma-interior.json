@@ -1,0 +1,701 @@
+{
+  "slug": "que-arma-voce-tem-descubra-sua-arma-interior",
+  "type": "PERSONALITY",
+  "title": "Qual arma combina com você? A chinela da sua mãe ficou de fora",
+  "description": "Espada, arco, lança, escudo, adaga ou pena? Dez cenas do dia a dia, sem sangue nenhum, pra saber qual arma das histórias antigas é a sua cara.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Fantasia"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Nada de pistola aqui. São as armas das histórias antigas, daquelas de castelo, mapa e floresta, e cada uma resolve problema de um jeito. A espada chega perto, o arco olha de longe e o escudo nem ataca.\n\nVocê responde dez cenas de agora, como a fila do pão, a mudança do amigo e a barata voadora, e a gente diz qual delas você carregaria. A chinela da sua mãe foi desclassificada por excesso de força.",
+    "what_youll_learn": "Se você é espada, arco, lança, escudo, adaga, martelo, cajado ou pena, e como isso aparece na sua semana: quem fala na cara, quem avisou em março, quem leva casaco pros outros. Todo resultado tem um elogio e um puxão de orelha.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma arma e 1 pra outra parecida. No fim ganha a que somou mais. Marca o que você faz de verdade, e não o que faria se tivesse trilha sonora."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Alguém furou a fila do pão bem na sua frente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗣️",
+          "label": "Falo na hora: “a fila é ali, viu?”",
+          "outcomeWeights": {
+            "espada": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Eu vi que isso ia acontecer desde a porta",
+          "outcomeWeights": {
+            "arco": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧓",
+          "label": "Seguro o lugar da senhora que tá atrás de mim",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤏",
+          "label": "Digo uma frase baixinho. A pessoa vai lembrar dela o dia todo",
+          "outcomeWeights": {
+            "adaga": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥐",
+          "label": "Continuo ali. Pão bom eu espero",
+          "outcomeWeights": {
+            "martelo": 2,
+            "escudo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✍️",
+          "label": "Conto tudo no grupo do bairro, com ponto e vírgula",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-7c6ed3177ef8622f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Móvel pra montar, e o manual veio em alemão",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "Começo. Depois a gente vê o que sobrou",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📺",
+          "label": "Três vídeos e os comentários dos três vídeos",
+          "outcomeWeights": {
+            "arco": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔩",
+          "label": "Separo os parafusos por tamanho num pires",
+          "outcomeWeights": {
+            "martelo": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫱",
+          "label": "Tô segurando a prateleira faz uns quinze minutos",
+          "outcomeWeights": {
+            "escudo": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "Monto de madrugada, sem ninguém dando palpite",
+          "outcomeWeights": {
+            "adaga": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤔",
+          "label": "“Será que essa não vai do outro lado?” E espero",
+          "outcomeWeights": {
+            "cajado": 2,
+            "lanca": 1
+          }
+        }
+      ],
+      "image": "question-b70d747709899224.webp"
+    },
+    {
+      "id": "q3",
+      "title": "A reunião já passou de uma hora e quarenta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "“Eu voto na segunda opção. Alguém é contra?”",
+          "outcomeWeights": {
+            "espada": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📅",
+          "label": "Falei disso em março. Tá no histórico",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Defendo quem tá levando a culpa por tabela",
+          "outcomeWeights": {
+            "escudo": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧮",
+          "label": "Fico na minha até a hora de dizer que a conta tá errada",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❓",
+          "label": "Faço uma pergunta só e todo mundo percebe que já acabou",
+          "outcomeWeights": {
+            "cajado": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📧",
+          "label": "Já tô escrevendo o e-mail que ela devia ter sido",
+          "outcomeWeights": {
+            "pena": 2,
+            "martelo": 1
+          }
+        }
+      ],
+      "image": "question-e4eaaf5185574401.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Barata voadora na sala",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "Vou pra cima com a chinela. Sim, a que ficou de fora",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎯",
+          "label": "De cima da mesa, com o spray, mirando",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧒",
+          "label": "Na frente das crianças e do cachorro",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌑",
+          "label": "Apago a luz, espero e resolvo sem ninguém ver",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔁",
+          "label": "Bato, erro, bato, erro, bato. Foi",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎙️",
+          "label": "Narro ao vivo em áudio pra minha irmã",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-e21c99616ba024a1.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Dois amigos brigaram e os dois vieram falar com você",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👉",
+          "label": "Falo na cara dos dois a mesma coisa",
+          "outcomeWeights": {
+            "espada": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "Eu já sabia. Desde o churrasco",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "Fico do lado de quem tá pior até passar",
+          "outcomeWeights": {
+            "escudo": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "Os três na mesma mesa, hoje, às sete",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💭",
+          "label": "“E o que você queria que tivesse acontecido?”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕊️",
+          "label": "Traduzo um pro outro, sem o veneno",
+          "outcomeWeights": {
+            "pena": 2,
+            "cajado": 1
+          }
+        }
+      ],
+      "image": "question-094a1d45a03e1e9d.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Mudança de um amigo. Qual é a sua parte?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Já desci com a primeira caixa",
+          "outcomeWeights": {
+            "lanca": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📐",
+          "label": "Olho a porta, olho o sofá e aviso que não passa",
+          "outcomeWeights": {
+            "arco": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "Água, esparadrapo e carregador pra todo mundo",
+          "outcomeWeights": {
+            "escudo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛗",
+          "label": "Descubro o elevador de serviço que ninguém conhecia",
+          "outcomeWeights": {
+            "adaga": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "A geladeira. Devagar, mas vai",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖊️",
+          "label": "Escrevo em cada caixa o que tem dentro, com piada",
+          "outcomeWeights": {
+            "pena": 2,
+            "adaga": 1
+          }
+        }
+      ],
+      "image": "question-9a35a2601b7e6fb7.webp"
+    },
+    {
+      "id": "q7",
+      "title": "O que falam de você quando você não tá?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😬",
+          "label": "“Pelo menos fala na cara”",
+          "outcomeWeights": {
+            "espada": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "“Avisou, hein. Bem que avisou”",
+          "outcomeWeights": {
+            "arco": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔥",
+          "label": "“Do lado dessa pessoa eu ia até pro inferno”",
+          "outcomeWeights": {
+            "escudo": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "“Mal chamou, já foi e já voltou”",
+          "outcomeWeights": {
+            "lanca": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧱",
+          "label": "“Demorou, mas olha como ficou”",
+          "outcomeWeights": {
+            "martelo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "💡",
+          "label": "“Saí da conversa com a resposta e nem percebi”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        }
+      ],
+      "image": "question-dc6d0ae2af4aea18.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Videogame com os amigos. Como você joga?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Correndo na frente. Às vezes a equipe me acha depois",
+          "outcomeWeights": {
+            "lanca": 2,
+            "espada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌿",
+          "label": "De dentro de uma moita, bem longe",
+          "outcomeWeights": {
+            "arco": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💊",
+          "label": "Carrego o kit de cura e não uso em mim",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔂",
+          "label": "A mesma fase dezenove vezes, até passar",
+          "outcomeWeights": {
+            "martelo": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛋️",
+          "label": "Não jogo. Fico no sofá dizendo “tem um baú ali atrás”",
+          "outcomeWeights": {
+            "cajado": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📖",
+          "label": "Leio todos os diálogos. TODOS",
+          "outcomeWeights": {
+            "pena": 2,
+            "martelo": 1
+          }
+        }
+      ],
+      "image": "question-a1c07a54f48256d0.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Te cobraram uma coisa que não foi você que fez",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👁️",
+          "label": "“Não fui eu.” Olhando no olho",
+          "outcomeWeights": {
+            "espada": 2,
+            "escudo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "Mostro a mensagem de terça, 14h32",
+          "outcomeWeights": {
+            "adaga": 2,
+            "arco": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Resolvo primeiro, discuto depois",
+          "outcomeWeights": {
+            "lanca": 2,
+            "martelo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧒",
+          "label": "Se for pra livrar alguém mais novo, deixo pra lá",
+          "outcomeWeights": {
+            "escudo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔧",
+          "label": "Arrumo o que quebrou. Discussão não cola vaso",
+          "outcomeWeights": {
+            "martelo": 2,
+            "cajado": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✉️",
+          "label": "Respondo num parágrafo só. Ninguém teve o que dizer",
+          "outcomeWeights": {
+            "pena": 2,
+            "espada": 1
+          }
+        }
+      ],
+      "image": "question-f5e62475cb188b7d.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Escolhe um troféu pra pôr na estante",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Uma foto minha com o microfone na mão",
+          "outcomeWeights": {
+            "espada": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "A vista do alto da pedra mais alta",
+          "outcomeWeights": {
+            "arco": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "Um cartão escrito “obrigado por ter ficado”",
+          "outcomeWeights": {
+            "escudo": 2,
+            "pena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗝️",
+          "label": "A chave de uma porta que juravam que não abria",
+          "outcomeWeights": {
+            "adaga": 2,
+            "lanca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪵",
+          "label": "A estante. Fui eu que fiz",
+          "outcomeWeights": {
+            "martelo": 2,
+            "adaga": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍎",
+          "label": "O bilhete de alguém que aprendeu comigo",
+          "outcomeWeights": {
+            "cajado": 2,
+            "escudo": 1
+          }
+        }
+      ],
+      "image": "question-6e20f61bde81935a.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "espada",
+      "title": "Espada, sem indireta",
+      "description": "Espada só alcança quem tá perto. Tem que chegar a um passo e olhar no olho, e é assim que você resolve tudo, até a conta dividida errado na pizzaria.\n\nQuando a reunião dá a quarta volta, é você que diz “então fica a segunda opção?” e o povo respira. Erra também, claro, mas erra em voz alta e assume na mesma altura.\n\nSó guarda ela na bainha no almoço de família. Sua tia só queria contar do joelho.",
+      "image": "outcome-69d878f8fccfc5e3.webp"
+    },
+    {
+      "key": "arco",
+      "title": "Arco e flecha, de longe",
+      "description": "Flecha solta não volta. Por isso você compara cinco celulares, lê todas as avaliações de uma estrela e só então compra. Sete meses depois.\n\nDe fora parece que você não tá nem aí. Tá, e tá vendo tudo: foi você que avisou em março que julho ia dar problema. Ninguém anotou.\n\nUma hora tem que soltar a corda, viu? Nem todo alvo fica parado esperando você ter certeza.",
+      "image": "outcome-9e41a5c82a9e7c24.webp"
+    },
+    {
+      "key": "lanca",
+      "title": "Lança, na frente de todo mundo",
+      "description": "“Vamos?” é a sua primeira palavra em qualquer lugar, e às vezes o povo ainda tá sentado.\n\nLança é um cabo comprido com uma ponta só, feita pra abrir caminho. Você liga pra operadora que todo mundo tava empurrando, manda a mensagem difícil antes do café e, na mudança, já tá na escada com a primeira caixa. Vazia, mas tá.\n\nDá uma olhada pra trás de vez em quando. Tem gente vindo com você, e de chinelo.",
+      "image": "outcome-84600d414c765200.webp"
+    },
+    {
+      "key": "escudo",
+      "title": "Escudo, com casaco reserva",
+      "description": "Você sai de casa com um casaco a mais porque alguém vai passar frio. Alguém sempre passa.\n\nNa trilha conta as cabeças, na festa vê quem ficou no canto, e se falarem mal de um amigo seu a conversa acaba ali. Gente assim é rara, e quem tem uma por perto dorme melhor.\n\nSó que escudo pesa no braço, e você não avisa quando cansa. Avisa. Tem uma fila querendo segurar um pouco pra você.",
+      "image": "outcome-955b1d8f2d158162.webp"
+    },
+    {
+      "key": "adaga",
+      "title": "Adaga, escondida na bota",
+      "description": "Cabe na bota e só sai na hora certa. Meia hora sem abrir a boca e, de repente: “a conta tá errada desde a segunda linha”. Silêncio. Tava mesmo.\n\nVocê repara em tudo e guarda: quem pagou, quem disse que pagou, o atalho, a padaria boa do beco. Discutir com você é perigoso, porque você lembra do que a pessoa falou na terça.\n\nConta também as coisas boas que você repara. O pessoal ia gostar de saber que você viu.",
+      "image": "outcome-45b2b546813d3570.webp"
+    },
+    {
+      "key": "martelo",
+      "title": "Martelo, mais uma vez",
+      "description": "Prego não entra na primeira. E daí? Você bate de novo.\n\nReceita que desandou duas vezes ganha a terceira, estante sem manual fica em pé, e a porta que rangia desde 2019 parou de ranger num domingo. Ninguém viu acontecer. Todo mundo usa a porta.\n\nCuidado só com uma coisa: pra quem é martelo, tudo parece prego. Às vezes a pessoa queria desabafar, e não um conserto.",
+      "image": "outcome-ef557d351a64351a.webp"
+    },
+    {
+      "key": "cajado",
+      "title": "Cajado, com a pergunta certa",
+      "description": "Ninguém olha pra um cajado e pensa em briga. Ele apoia, testa o chão e aponta o caminho, e você faz isso com gente.\n\nSua amiga chegou contando do emprego novo e você só perguntou “e a chefe?”. Quarenta minutos depois ela tinha resolvido a vida e você tinha tomado o café dela. Ganhar no grito? Que preguiça.\n\nQuando a dúvida é sua, você diz “tô bem” e muda de assunto. A gente percebeu. Usa o cajado em você também.",
+      "image": "outcome-3dd8051cb99ff12d.webp"
+    },
+    {
+      "key": "pena",
+      "title": "Pena, com vírgula e tudo",
+      "description": "Dizem que a pena é mais forte que a espada, e quem já recebeu um textão seu confirma.\n\nÉ você que transforma setenta mensagens do grupo em “domingo, meio-dia, cada um leva um prato”. Guarda frase que ouviu no ônibus, escreve cartão de aniversário como ninguém e tem três rascunhos que nunca mandou. Pelo bem de todos.\n\nSó não demora tanto na palavra perfeita que a pessoa já foi embora. Manda com erro mesmo. Ela só quer saber que você lembrou dela.",
+      "image": "outcome-762101bdeb937c17.webp"
+    }
+  ],
+  "art": {
+    "cover": "red kangaroo | QUAL ARMA / COMBINA / COM VOCÊ? | ⚔️ 🏹 🛡️ | FAZ O TESTE",
+    "q1": "orange 🥖 😤 🧍",
+    "q2": "yellow 🪛 📦 🤯",
+    "q3": "blue 💼 😴 \"1H40\"",
+    "q4": "lime 🪳 😱 💨",
+    "q5": "purple 💬 😡 🤐",
+    "q6": "teal 📦 🚚 💪",
+    "q7": "hot 🗣️ 👂 👀",
+    "q8": "indigo 🎮 👾 🔥",
+    "q9": "red 😠 👉 ❗",
+    "q10": "gold trophy ⭐ ✨",
+    "espada": "red ⚔️ 🔥",
+    "arco": "green 🏹 🎯",
+    "lanca": "orange 🔱 💨",
+    "escudo": "blue 🛡️ 💙",
+    "adaga": "purple 🗡️ 🤫",
+    "martelo": "yellow 🔨 💪",
+    "cajado": "teal 🧙 🌿",
+    "pena": "grape 🪶 📜"
+  },
+  "cover": "cover-s68487fb4ad9d7250.webp"
+}

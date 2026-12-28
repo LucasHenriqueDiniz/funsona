@@ -1,0 +1,694 @@
+{
+  "slug": "qual-pecado-mortal-voce-e-descubra-seu-lado-sombrio",
+  "type": "PERSONALITY",
+  "title": "Qual dos sete pecados capitais é você? Dante já guardou o seu lugar",
+  "description": "Imagina um hotel de sete andares, um pra cada pecado. Você faz o check-in, reclama do café e a gente descobre em qual andar Dante ia te hospedar.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Livros"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Há setecentos anos um italiano chamado Dante Alighieri escreveu sobre uma montanha com sete andares, um pra cada pecado capital. Em cada um tem um castigo feito sob medida, e ele andou por lá anotando tudo, tipo quem avalia pousada.\n\nA gente transformou a montanha em hotel. São dez cenas, do check-in à lojinha de lembranças. No fim você recebe a chave, o andar e a penitência, que é leve. A nossa. A de Dante não é.",
+    "what_youll_learn": "Em qual dos sete andares você ia ficar, o que Dante inventou pra quem tá lá (o da preguiça é uma maldade) e o lado bom que ninguém conta de cada pecado. Todos têm um.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um pecado e 1 pro vizinho de corredor. Ganha o que somar mais. É comum sair um pecado que você não esperava, e a reação costuma confirmar o resultado."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Tem um anjo na recepção, com uma prancheta. O que você fala?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "“Deve ter uma lista VIP”",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💳",
+          "label": "“É paga, a entrada?”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😍",
+          "label": "“Adorei a asa”",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😡",
+          "label": "“Faz meia hora que eu tô nessa fila”",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍟",
+          "label": "“Que horas fecha a lanchonete?”",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🙄",
+          "label": "“E aquele ali, por que entrou antes?”",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-a07b6f56a47c2638.webp"
+    },
+    {
+      "id": "q2",
+      "title": "São sete andares e o elevador quebrou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "Espero o conserto. Aqui tem sofá",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥇",
+          "label": "Vou na frente, alguém tem que puxar",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📢",
+          "label": "QUEM É O RESPONSÁVEL?",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📸",
+          "label": "Paro em cada andar pra uma foto boa",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "Levei lanche pra sete andares. Comi no primeiro",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧳",
+          "label": "Cobro pra carregar a mala dos outros",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        }
+      ],
+      "image": "question-67778212380587be.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O café da manhã do hotel",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👜",
+          "label": "Três pãezinhos na bolsa. Já tava pago",
+          "outcomeWeights": {
+            "avareza": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🩴",
+          "label": "Desci no último minuto, de chinelo",
+          "outcomeWeights": {
+            "preguica": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤵",
+          "label": "O garçom já sabe o meu nome",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💢",
+          "label": "Acabou o bolo. DE NOVO",
+          "outcomeWeights": {
+            "ira": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔄",
+          "label": "Fui três vezes. Na quarta eu troquei de blusa",
+          "outcomeWeights": {
+            "gula": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍹",
+          "label": "A mesa do lado ganhou suco colorido. Por que a minha não?",
+          "outcomeWeights": {
+            "inveja": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-750108ffdffc78a8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Você vai dividir o quarto com uma pessoa que nunca viu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪟",
+          "label": "A cama da janela é minha, claro",
+          "outcomeWeights": {
+            "soberba": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Já sei o nome, o signo e se tem alguém",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😤",
+          "label": "Ela ronca. Uma de nós não amanhece",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💤",
+          "label": "Dormi antes de ela dizer o nome",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👜",
+          "label": "A mala dela é muito melhor que a minha",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧮",
+          "label": "Dividi o ar-condicionado por hora de uso",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-442f9cd6b69b00e7.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Lojinha de lembranças",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📷",
+          "label": "Não comprei nada. Fotografei tudo",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪞",
+          "label": "Um espelho de mão com o meu nome",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌹",
+          "label": "Um perfume e um lenço que voa",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "Discuti o preço do ímã até virem me acalmar",
+          "outcomeWeights": {
+            "ira": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍫",
+          "label": "O chocolate que era presente. Era",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👯",
+          "label": "O mesmo que a moça da frente levou, só que maior",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          }
+        }
+      ],
+      "image": "question-58bef7e9cc0d5225.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O hotel tem piscina",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛟",
+          "label": "Subi na boia às dez. São quatro da tarde",
+          "outcomeWeights": {
+            "preguica": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "Saí da água em câmera lenta",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💦",
+          "label": "Tem criança pulando EM CIMA de mim",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥟",
+          "label": "Pastel na beira da piscina é outro pastel",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👀",
+          "label": "Tô de olho na cadeira boa. Ela levanta uma hora",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏅",
+          "label": "Ninguém aqui sabe nadar direito. Eu mostro",
+          "outcomeWeights": {
+            "soberba": 2,
+            "ira": 1
+          }
+        }
+      ],
+      "image": "question-151d620f4fda76fa.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Noite de caraoquê",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎙️",
+          "label": "Cantei a mais difícil. Todo mundo filmou, eu acho",
+          "outcomeWeights": {
+            "soberba": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😉",
+          "label": "Cantei olhando pra três pessoas",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😠",
+          "label": "Pegaram a minha música",
+          "outcomeWeights": {
+            "ira": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👏",
+          "label": "Bati palma com um negócio ruim no peito. Ela canta bem",
+          "outcomeWeights": {
+            "inveja": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍢",
+          "label": "Fiz o coro da mesa dos petiscos",
+          "outcomeWeights": {
+            "gula": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😴",
+          "label": "Nem desci. Dava pra ouvir da cama",
+          "outcomeWeights": {
+            "preguica": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-390f5d66fd0c6e85.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Escreve um cartão-postal pra casa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗽",
+          "label": "“Ainda não fizeram uma estátua minha. Estranho”",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✂️",
+          "label": "“O selo tá caro, então vou resumir: oi”",
+          "outcomeWeights": {
+            "avareza": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💞",
+          "label": "“Conheci uma pessoa. Conheci outra também”",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "“O chuveiro. O CHUVEIRO”",
+          "outcomeWeights": {
+            "ira": 2,
+            "preguica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍮",
+          "label": "“A sobremesa merece uma carta separada”",
+          "outcomeWeights": {
+            "gula": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "“O hotel da Carla tem vista pro mar”",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-c404f9d6d3115e0b.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que você escreveu no livro de reclamações?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛌",
+          "label": "A cama é boa demais. Perdi todos os passeios",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧂",
+          "label": "Cobram pelo sachê de açúcar",
+          "outcomeWeights": {
+            "avareza": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Quatro páginas, em maiúscula",
+          "outcomeWeights": {
+            "ira": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "Tem pouco espelho",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌙",
+          "label": "Fecham a cozinha às onze",
+          "outcomeWeights": {
+            "gula": 2,
+            "ira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📏",
+          "label": "O quarto de cima é maior. Eu medi",
+          "outcomeWeights": {
+            "inveja": 2,
+            "avareza": 1
+          }
+        }
+      ],
+      "image": "question-d3ed3c6e38315e03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Hora de ir embora. O que você leva?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "Os xampuzinhos, as toucas e o papel de carta",
+          "outcomeWeights": {
+            "avareza": 2,
+            "inveja": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Quatro telefones anotados",
+          "outcomeWeights": {
+            "luxuria": 2,
+            "soberba": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙏",
+          "label": "Nada. Deixei um pedido de desculpa na recepção",
+          "outcomeWeights": {
+            "ira": 2,
+            "luxuria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "A receita do bolo",
+          "outcomeWeights": {
+            "gula": 2,
+            "avareza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏰",
+          "label": "Ir embora? Que dia é hoje?",
+          "outcomeWeights": {
+            "preguica": 2,
+            "gula": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🖼️",
+          "label": "Uma foto minha na parede da entrada. Eu que pendurei",
+          "outcomeWeights": {
+            "soberba": 2,
+            "inveja": 1
+          }
+        }
+      ],
+      "image": "question-8db703ec701378b2.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "soberba",
+      "title": "Soberba, suíte presidencial",
+      "description": "Em Dante, a turma da soberba sobe a montanha com uma pedra enorme nas costas, olhando pro chão. Justo você, que anda olhando pro horizonte igual na foto do perfil.\n\nVocê faz bem feito, sabe que faz e não finge surpresa com elogio. Tem hora que irrita. E tem hora que você é a única pessoa da sala com coragem de dizer “eu consigo”, e consegue mesmo.\n\nPenitência: pedir ajuda numa coisa que você sabe fazer. Deixa a pessoa errar um pouquinho. Não encosta no parafuso. A gente viu a sua mão.",
+      "image": "outcome-1d243dcbf1315467.webp"
+    },
+    {
+      "key": "avareza",
+      "title": "Avareza, só o café incluso",
+      "description": "Dante deixa essa turma de bruços, com a cara na terra, porque passou a vida olhando pra baixo, pro que era seu.\n\nVocê fotografou a lojinha inteira e não comprou nem o ímã. Sabe quanto custava o mesmo pão em março, guarda laço, guarda elástico, guarda a nota da máquina de lavar que já foi embora. E quando alguém da família aperta, quem é que tem? Você tem. Sempre teve.\n\nPenitência: usar a toalha boa. Aquela que tá no armário esperando visita desde 2018.",
+      "image": "outcome-04c15b36c469af6a.webp"
+    },
+    {
+      "key": "luxuria",
+      "title": "Luxúria, com vista pro pôr do sol",
+      "description": "No Inferno de Dante, quem se perdeu por paixão gira num vento que não para nunca. No Purgatório tem uma parede de fogo pra atravessar. Exagerado? Um pouco. Você entende de exagero.\n\nVocê se encanta fácil: com gente, com perfume, com a voz da moça do aeroporto. Elogia o garçom, a noiva e a asa do anjo, tudo olhando no olho. Do seu lado o mundo fica mais bonito, isso ninguém tira.\n\nPenitência: terminar uma história antes de sorrir pra próxima. Dói só até a esquina.",
+      "image": "outcome-939379902aa0e53b.webp"
+    },
+    {
+      "key": "ira",
+      "title": "Ira, de frente pro estacionamento",
+      "description": "Na montanha de Dante, a turma da ira anda dentro de uma fumaça preta que arde e não deixa ver nada. Você conhece essa fumaça. Foi ela que mandou aquele e-mail.\n\nSó que você não se irrita à toa: se irrita com preço errado, com gente furando fila, com hóspede destratando o moço da recepção. Metade do que melhorou no seu prédio foi porque você escreveu quatro páginas em maiúscula.\n\nPenitência: vinte minutos entre o rascunho e o “enviar”. Se ainda fizer sentido, manda. E tira as maiúsculas.",
+      "image": "outcome-441a26f1c95796d4.webp"
+    },
+    {
+      "key": "gula",
+      "title": "Gula, do lado da cozinha",
+      "description": "O castigo é cruel: árvore carregada de fruta, água fresca caindo, e ninguém pode encostar. Só sentem o cheiro. Respira. É só um livro.\n\nVocê não come por comer, você presta atenção. Lembra do que serviram em cada casamento, sabe quem faz o melhor arroz da rua e nunca deixou uma pessoa jantar sem companhia. A sua alegria tem talher.\n\nPenitência: oferecer o último pedaço antes de olhar pra ele. Depois de olhar já não vale.",
+      "image": "outcome-6f5645323d597ada.webp"
+    },
+    {
+      "key": "inveja",
+      "title": "Inveja, de janela pro quarto dos outros",
+      "description": "Dante é duro com essa: os olhos ficam costurados com arame, porque passaram a vida no prato do vizinho. A própria palavra, em latim, tem a ver com olhar torto.\n\nVocê enxerga tudo o que é bom. A mala, a vista da Carla, o jeito que ela canta. Só que a mesma mira acha ideia boa em todo canto, e metade das coisas legais que você fez começou com um “por que eu não tenho isso?”.\n\nPenitência: um elogio em voz alta pra quem te deu inveja hoje. Arde dois segundos e às vezes vira amizade.",
+      "image": "outcome-d203deb9701fef99.webp"
+    },
+    {
+      "key": "preguica",
+      "title": "Preguiça, favor não perturbar",
+      "description": "Senta que essa é boa: em Dante, a turma da preguiça paga o que deve CORRENDO. Um passa gritando pro outro andar logo. Boa sorte no quarto andar.\n\nVocê não faz corpo mole, você economiza bateria. Acha o caminho mais curto, espera a poeira baixar, e metade dos problemas se resolve enquanto você decide se levanta. A outra metade a sua mãe resolve.\n\nPenitência: responder aquela mensagem. Não, agora. Duas palavras. A gente espera.",
+      "image": "outcome-4e29f30b38da0caf.webp"
+    }
+  ],
+  "art": {
+    "cover": "purple goat | OS 7 / PECADOS / CAPITAIS | 😈 🔥 🍎 | QUAL É O SEU?",
+    "q1": "purple 😇 📋 🚪",
+    "q2": "teal 🏨 🪜 🥵",
+    "q3": "orange 🥐 🍳 ☕",
+    "q4": "indigo 🛏️ 🧳 😐",
+    "q5": "hot 🛍️ 🧲 💸",
+    "q6": "cyan 🏊 ☀️ 🕶️",
+    "q7": "grape 🎤 🎶 ✨",
+    "q8": "yellow ✉️ 🖋️ 🏝️",
+    "q9": "red 📕 ✍️ 😤",
+    "q10": "green 🧳 👋 🏨",
+    "soberba": "gold 👑 🪞",
+    "avareza": "green 💰 🔒",
+    "luxuria": "hot 🌹 💋",
+    "ira": "red 🔥 😤",
+    "gula": "orange 🍰 🍗",
+    "inveja": "teal 👀 💚",
+    "preguica": "blue sloth 🛏️"
+  },
+  "cover": "cover-s19df00dd9a5efe31.webp"
+}

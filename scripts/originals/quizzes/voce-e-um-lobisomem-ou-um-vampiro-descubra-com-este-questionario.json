@@ -1,0 +1,479 @@
+{
+  "slug": "voce-e-um-lobisomem-ou-um-vampiro-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Lobisomem ou vampiro: de que lado você está nessa briga?",
+  "description": "Tem gente que uiva e tem gente que some de capa. Responda 11 cenas, do laboratório de sangue à viagem de carro, e descubra de que lado você nasceu.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Terror"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Essa briga é antiga e ninguém fica em cima do muro. De um lado, o pessoal do uivo: barulho, abraço, fome e matilha. Do outro, o pessoal da capa: silêncio, elegância, memória e uma preguiça enorme de sol.\n\nSão onze perguntas, um número ímpar de propósito, pra não dar empate. Aqui não tem “um pouco dos dois”. Escolhe um lado e assume.",
+    "what_youll_learn": "Se dentro de você mora um lobisomem ou um vampiro, e o que isso explica: por que você faz barulho quando chega, por que some três semanas, por que pediu desculpa com comida ou por que ainda não pediu.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um dos lados e nada pro outro. Como são 11 perguntas, alguém sempre ganha. Se foi por 6 a 5, faz as pazes com o seu outro lado, porque ele também janta aí."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Te chamaram pra uma casa que você não conhece",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "Só entro se me convidarem direito. É educação",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "Fico no portão até alguém insistir",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍗",
+          "label": "Já entrei, e já achei a cozinha",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐕",
+          "label": "Primeiro eu falo com o cachorro",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-89369b42b6a7d106.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Cortar o cabelo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦁",
+          "label": "Cortei quinta. Já precisa de novo",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍃",
+          "label": "Tá solto, tá vivo, deixa ele",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📏",
+          "label": "Dois dedos, reto, com a mesma pessoa de sempre",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕰️",
+          "label": "Igualzinho desde 1814. Digo, 2014",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-a4e104ef103b8d6e.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Como você fica com raiva?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📢",
+          "label": "O prédio inteiro ouve. Depois passa",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐾",
+          "label": "Preciso sair andando, senão eu rosno",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫖",
+          "label": "Fico com mais educação do que nunca. Corre",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "Anoto. Eu tenho a eternidade",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-bb77b4af6656374a.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Escolhe uma casa pra morar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕯️",
+          "label": "Prédio antigo, cortina grossa e elevador que range",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "Bem no alto, com a cidade acesa lá embaixo",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦗",
+          "label": "Perto do mato, com quintal e barulho de grilo",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "Qualquer uma que caiba a família inteira",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-2630c40cd4afe783.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Dia de tirar sangue no laboratório",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "Que cor bonita, né",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Marquei pro último horário. De manhã não funciono",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥪",
+          "label": "Jejum? Como assim, JEJUM?",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💪",
+          "label": "Precisou de três pessoas pra segurar o meu braço",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-11b5d174e88b7a54.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Alguém da sua turma tá sofrendo por amor",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤗",
+          "label": "Abraço até estalar",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍕",
+          "label": "Apareço com pizza e mais cinco pessoas",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "“Isso passa. Confia em quem já viu muita coisa”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧥",
+          "label": "Empresto um casaco bonito e a gente anda de noite",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-1dec779189f2a48f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Viagem de carro, cinco horas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐶",
+          "label": "Cabeça pra fora da janela",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥟",
+          "label": "Paramos em todos os postos. Todos têm salgado",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌌",
+          "label": "Só vou se for de madrugada",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😴",
+          "label": "Dormi de braços cruzados e não me mexi nenhuma vez",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-63aefcfa29aabc79.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Qual dessas já falaram de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👻",
+          "label": "“De onde você saiu? Eu nem ouvi”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "“Você não envelhece, não?”",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "“Calma, tem pra todo mundo”",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔊",
+          "label": "“Dá pra ouvir você chegando lá do térreo”",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        }
+      ],
+      "image": "question-4746f6875a74c587.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Acharam uma foto sua de criança",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩹",
+          "label": "Joelho ralado, um dente a menos e muito feliz",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦷",
+          "label": "Mordendo alguma coisa que não era comida",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Cara séria, olhando direto pra câmera. Dá um medinho",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🖤",
+          "label": "Já usava preto",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-73ceaa287c64f3c8.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Como você pede desculpa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔄",
+          "label": "Fico rondando até a pessoa perceber",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "Chego com comida",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "Um bilhete curto, letra bonita, por baixo da porta",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐢",
+          "label": "Levou uns três anos, mas eu pedi",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-e8f90df3828be7de.webp"
+    },
+    {
+      "id": "q11",
+      "title": "É noite de lua cheia. E aí?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎉",
+          "label": "Chamo o povo e vou pra rua",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "Fico com uma energia que não cabe em mim",
+          "outcomeWeights": {
+            "lobisomem": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪟",
+          "label": "Apago a luz e fico na janela, de meia",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚶",
+          "label": "Um passeio sem companhia e sem pressa",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-9b1d31b9d80bf201.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lobisomem",
+      "title": "Lobisomem, e a matilha vem junto",
+      "description": "Acabou a comida, falaram mal do seu irmão ou tocou aquela música. Pronto: transformou.\n\nNo Brasil contam que vira lobisomem o menino que nasce depois de sete irmãs. No seu caso foi só fome mesmo. Você é barulho no corredor, abraço que estala e portão aberto. Briga de manhã e à tarde já tá dividindo o lanche, porque guardar rancor dá trabalho e tem uma matilha inteira pra cuidar.\n\nQuando a lua passar, vê se alguém se assustou com o uivo. Um “foi mal, eu tava com fome” resolve quase tudo.",
+      "image": "outcome-0039d03b446435ec.webp"
+    },
+    {
+      "key": "vampiro",
+      "title": "Vampiro, com toda a educação do mundo",
+      "description": "Você não se atrasa. O horário certo é a hora em que você aparece.\n\nO Drácula do livro, de 1897, não tem reflexo e só entra onde foi convidado. Você também espera o convite. Fala pouco, repara em tudo, lembra de uma promessa de 2016 e faz qualquer casaquinho parecer uma capa. E é leal, do seu jeito: some três semanas e surge no minuto exato em que a pessoa precisava.\n\nToma um solzinho de vez em quando. Dez minutos, de braço de fora. Não vai acontecer nada. A gente acha.",
+      "image": "outcome-570c39052c11926e.webp"
+    }
+  ],
+  "art": {
+    "cover": "red+black bat | LOBISOMEM / OU / VAMPIRO? | 🌕 🐺 🩸 | ESCOLHE UM LADO",
+    "q1": "purple 🚪 🏠 🌙",
+    "q2": "hot 💈 ✂️ 😬",
+    "q3": "red 😡 🔥 💢",
+    "q4": "indigo 🏰 🌲 🔑",
+    "q5": "cyan 🩸 💉 😱",
+    "q6": "pink 💔 😢 🫂",
+    "q7": "teal 🚗 🛣️ 🌤️",
+    "q8": "orange 🗣️ 👀 😮",
+    "q9": "yellow 📷 👶 😂",
+    "q10": "green 🙏 😔 💐",
+    "q11": "grape moon 🌲 ✨",
+    "lobisomem": "red 🐺 🌕",
+    "vampiro": "purple 🧛 🦇"
+  },
+  "cover": "cover-s58f213597b1ef305.webp"
+}

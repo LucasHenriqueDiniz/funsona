@@ -1,0 +1,469 @@
+{
+  "slug": "voce-e-mais-como-um-zumbi-ou-um-vampiro-quiz-divertido",
+  "type": "PERSONALITY",
+  "title": "Você é zumbi ou vampiro? Depende da hora que você acorda",
+  "description": "Tem quem arraste o pé até o café e tem quem só viva depois das dez da noite. Dez perguntas pra saber se você é zumbi, vampiro ou o terrível zompiro.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Terror"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Existem dois tipos de morto-vivo: o que não funciona de manhã e o que não funciona de dia. O primeiro anda de braço esticado na direção da cafeteira. O segundo tem as melhores ideias à meia-noite e nenhuma às nove.\n\nE existe um terceiro, que a ciência ainda não quis estudar: o zompiro, que não funciona de manhã, não dorme de noite e tem duas horas boas por dia. A gente descobre qual deles tá segurando o seu celular.",
+    "what_youll_learn": "Se o seu relógio é de zumbi, de vampiro ou de zompiro, o que o cinema inventou sobre os dois (o Drácula do livro andava de dia!) e um conselho pra cada um chegar vivo na sexta-feira.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um tipo e, às vezes, 1 pra outro. É normal sair vampiro no sábado e zumbi na segunda. Vale o dia em que você tá respondendo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Seis e meia da manhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧟",
+          "label": "Levantei, mas quem levantou não fui eu",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌃",
+          "label": "Ainda nem deitei",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "Abri um olho. O outro ficou",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚿",
+          "label": "Meu corpo tá no chuveiro. A alma vem no próximo ônibus",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-63d62b2d2fdfaf5f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "O primeiro café do dia",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫴",
+          "label": "Vou na direção dele de braço esticado",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Às onze da noite, pra começar bem",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "♾️",
+          "label": "Um pra levantar e um de noite, porque sim",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤯",
+          "label": "Tomei três e ainda não entendi a pergunta",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-ec836c212c0e6949.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Passou da meia-noite. O que acontece com você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "As ideias. Todas as boas",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔌",
+          "label": "Nada. Eu desligo às dez, onde estiver",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👕",
+          "label": "Arrumo o guarda-roupa com uma força que eu não tinha de dia",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💅",
+          "label": "Minha pele melhora, eu juro",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-e533786c4fcf5547.webp"
+    },
+    {
+      "id": "q4",
+      "title": "A sua foto do documento",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😪",
+          "label": "Olho meio aberto, boca meio aberta",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😎",
+          "label": "Ficou ótima. Dá até raiva",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌗",
+          "label": "Um lado do rosto tá acordado",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😑",
+          "label": "Pisquei. Tiraram outra. Pisquei",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-09666b24501e8b48.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Te perguntaram uma coisa às oito e quinze",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😶",
+          "label": "“Hmmm”",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌇",
+          "label": "Vi, e respondo quando escurecer",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧠",
+          "label": "Respondi. Não lembro o que eu respondi",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐢",
+          "label": "Virei a cabeça bem devagar na direção da voz",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "vampiro": 1
+          }
+        }
+      ],
+      "image": "question-62a6cf43f2135310.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Como você anda no shopping lotado?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍔",
+          "label": "Arrastando o pé, na direção da comida",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧍",
+          "label": "Pelas beiradas, sem encostar em ninguém",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👥",
+          "label": "Sigo quem tá na frente. Não sei quem é",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌚",
+          "label": "Chego quando tá fechando, que é mais gostoso",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        }
+      ],
+      "image": "question-26c44e71ba7c6436.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Qual é a sua fome?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍳",
+          "label": "Cérebro. Digo, pão com ovo",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧊",
+          "label": "Petisco de madrugada, na luz da geladeira",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍽️",
+          "label": "Janto às seis e janto de novo à uma",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥤",
+          "label": "Suco vermelho. É de beterraba, gente",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-5e97521385bba5c0.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Aula ou reunião por vídeo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📵",
+          "label": "Câmera desligada. O resto também",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕯️",
+          "label": "Câmera ligada, luz baixa, gola alta",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👔",
+          "label": "Camisa em cima, pijama embaixo",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "zumbi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔇",
+          "label": "Falei cinco minutos no mudo",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-0ca25c63811ed7ea.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Te chamaram pra sair às dez da noite de uma quarta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚰️",
+          "label": "Quarta? Eu morri na segunda",
+          "outcomeWeights": {
+            "zumbi": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦇",
+          "label": "Finalmente um horário decente",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Vou. Da quinta-feira a gente não fala",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "Respondi na quinta de manhã, de olho fechado",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        }
+      ],
+      "image": "question-f8375e0d6c8095cd.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Escolhe um poder bem ruim",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚌",
+          "label": "Dormir em pé no ônibus sem perder o ponto",
+          "outcomeWeights": {
+            "zumbi": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "Enxergar no escuro, mas só o caminho da geladeira",
+          "outcomeWeights": {
+            "vampiro": 2,
+            "zompiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔄",
+          "label": "Ter sono de dia e energia de noite",
+          "outcomeWeights": {
+            "zompiro": 2,
+            "vampiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Sumir da festa sem ninguém ver a hora",
+          "outcomeWeights": {
+            "vampiro": 2
+          }
+        }
+      ],
+      "image": "question-537f8e8e7d484913.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "zumbi",
+      "title": "Zumbi, até segunda ordem",
+      "description": "Você acordou às sete. A sua cabeça ficou no travesseiro e mandou avisar que chega às dez.\n\nNo filme que inventou o zumbi como a gente conhece, A Noite dos Mortos-Vivos, de 1968, ninguém fala “zumbi” nem uma vez. Você também não precisa de apresentação: o povo ouve o chinelo arrastando e já passa o café.\n\nO que ninguém diz é que zumbi não desiste. Com sono, com frio, com meia trocada, você vai, e chega.\n\nDorme quinze minutos mais cedo hoje. Só hoje. Amanhã a gente conversa.",
+      "image": "outcome-bb85b393cb459036.webp"
+    },
+    {
+      "key": "vampiro",
+      "title": "Vampiro, turno da noite",
+      "description": "Antes do almoço você é um boato. Depois das dez, uma presença.\n\nÉ de noite que vem a ideia boa, a faxina e a conversa que importa. E olha, virar pó no sol nem tá no livro do Drácula: ele andava de dia, só ficava mais fraco. Quem inventou essa parte foi um filme de 1922, Nosferatu. Então o problema com a manhã é seu mesmo.\n\nQuem é seu amigo sabe que às três da madrugada tem alguém acordado pra ouvir. Isso já salvou a noite de muita gente.\n\nFecha bem a cortina e não marca nada às oito. Nunca mais.",
+      "image": "outcome-072b4ac5d203b6e8.webp"
+    },
+    {
+      "key": "zompiro",
+      "title": "Zompiro, o pior dos dois horários",
+      "description": "Parabéns, você é uma espécie nova. De dia arrasta o pé, de noite não dorme, e entre as cinco e as sete da tarde tem duas horas maravilhosas em que tudo funciona.\n\nÀs sete da manhã você jura que hoje dorme cedo. À uma, tá organizando foto de 2018 por cor. O corpo é de zumbi e a agenda é de vampiro.\n\nA parte boa é que você se dá com todo mundo: toma café com quem madruga e lancha com quem vira a noite.\n\nEscolhe um lado por uma semana, pra ver. Se for o da cama, melhor ainda.",
+      "image": "outcome-1c63aeaeb54f75a6.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime cat-asleep*1.35 | ZUMBI / OU / VAMPIRO? | 🧟 🧛 ☕ | FAZ O TESTE",
+    "q1": "lime ⏰ \"6:30\" 😵",
+    "q2": "brown coffee",
+    "q3": "indigo 🌙 ✨ \"00:01\"",
+    "q4": "cyan 📷 😐 🪪",
+    "q5": "yellow 🗣️ ❓ \"8:15\"",
+    "q6": "hot 🛍️ 🚶 🎄",
+    "q7": "red 🍔 🧠 🍫",
+    "q8": "blue 💻 🎥 😴",
+    "q9": "purple 🌃 👯 📱",
+    "q10": "green ⚡ 🙃 🦇",
+    "zumbi": "lime 🧟 ☕",
+    "vampiro": "purple 🧛 🌙",
+    "zompiro": "teal 🧟 🦇"
+  },
+  "cover": "cover-sab56d8fd6f882c1e.webp"
+}

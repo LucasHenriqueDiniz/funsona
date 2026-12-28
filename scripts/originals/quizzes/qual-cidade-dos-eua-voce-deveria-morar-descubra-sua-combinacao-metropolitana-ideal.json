@@ -1,0 +1,694 @@
+{
+  "slug": "qual-cidade-dos-eua-voce-deveria-morar-descubra-sua-combinacao-metropolitana-ideal",
+  "type": "PERSONALITY",
+  "title": "Em qual cidade dos EUA você deveria morar? O visto é com você",
+  "description": "Nova York, Los Angeles, Chicago, Seattle, Austin, Miami ou Denver? Dez perguntas pra achar a sua. O visto, o aluguel e a mudança ficam por sua conta.",
+  "tags": [
+    "Personalidade",
+    "Viagem",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo tem um primo que “vai morar fora ano que vem” desde 2016. Se o primo for você, pelo menos vai sabendo pra onde.\n\nSão sete cidades bem diferentes umas das outras: tem uma que não dorme, uma que chove fininho, uma em que o café levanta defunto e uma a 1.600 metros de altura. A gente pergunta de sábado, de vizinho e de saudade de casa, e não de renda, porque aí ninguém ia.",
+    "what_youll_learn": "Qual das sete combina com o seu ritmo, com o clima que você aguenta e com o seu jeito de jantar. Cada resultado conta uma coisa verdadeira da cidade, como a ponte de onde sai mais de um milhão de morcegos, e um defeito dela.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra uma cidade e 1 pra outra parecida. O teste mede jeito, e não preço de aluguel nem chance de visto. Pra essas duas coisas, só pesquisando mesmo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Sábado, oito da manhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌃",
+          "label": "Tô voltando pra casa",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥾",
+          "label": "No meio de uma trilha, postando a montanha",
+          "outcomeWeights": {
+            "denver": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Fila de um café pequeno, com livro e guarda-chuva",
+          "outcomeWeights": {
+            "seattle": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😎",
+          "label": "Praia, com um óculos maior que a minha cara",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📀",
+          "label": "Feirinha de disco usado, com um cachorro que nem é meu",
+          "outcomeWeights": {
+            "austin": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥶",
+          "label": "Dormindo. Nevou, e ainda tem pizza de ontem",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        }
+      ],
+      "image": "question-3f4a728a06208481.webp"
+    },
+    {
+      "id": "q2",
+      "title": "O que vai primeiro na mala?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👟",
+          "label": "Tênis. São trinta quarteirões por dia",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧴",
+          "label": "Protetor, óculos e um roteiro que eu escrevi",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧥",
+          "label": "Um casaco que me deixa com cara de urso",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "Capa de chuva e um fone muito bom",
+          "outcomeWeights": {
+            "seattle": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎸",
+          "label": "Uma bota e o violão do meu primo",
+          "outcomeWeights": {
+            "austin": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩳",
+          "label": "Roupa de praia e caixinha de som",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        }
+      ],
+      "image": "question-31cadc6ca7dbde57.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Como você vai pro trabalho?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚇",
+          "label": "De metrô, em pé, comendo",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚗",
+          "label": "De carro. Uma hora e meia, mas o podcast é ótimo",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚴",
+          "label": "De bicicleta, com a montanha do lado",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⛴️",
+          "label": "De balsa, olhando uma água cinza e linda",
+          "outcomeWeights": {
+            "seattle": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌊",
+          "label": "Depois do almoço. De manhã eu tava no mar",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏠",
+          "label": "De casa mesmo, com a banda do vizinho ensaiando",
+          "outcomeWeights": {
+            "austin": 2,
+            "miami": 1
+          }
+        }
+      ],
+      "image": "question-e37d61394bbee6d8.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O jantar de sexta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍕",
+          "label": "Uma fatia de pizza dobrada no meio, andando",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥧",
+          "label": "Pizza funda, de comer com garfo e deitar depois",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌮",
+          "label": "Taco de um carrinho que já mudou de esquina três vezes",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍖",
+          "label": "Carne defumada. A fila começou às dez da manhã",
+          "outcomeWeights": {
+            "austin": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "Sanduíche cubano e um cafezinho que levanta defunto",
+          "outcomeWeights": {
+            "miami": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐟",
+          "label": "Peixe fresco, numa mesa com vista pra chuva",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        }
+      ],
+      "image": "question-4c06652ed8b2c7a6.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Qual clima você aguenta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌧️",
+          "label": "Chuvinha fina o mês inteiro. Eu gosto",
+          "outcomeWeights": {
+            "seattle": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏂",
+          "label": "Neve de manhã e sol de tarde",
+          "outcomeWeights": {
+            "denver": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💨",
+          "label": "Vento que leva o chapéu e a dignidade",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩴",
+          "label": "Calor úmido e chinelo em dezembro",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌤️",
+          "label": "Vinte e dois graus e nenhuma nuvem, pra sempre",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥵",
+          "label": "Quarenta graus, contanto que tenha show de noite",
+          "outcomeWeights": {
+            "austin": 2,
+            "miami": 1
+          }
+        }
+      ],
+      "image": "question-7c66ea06775947bf.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Um vizinho bateu na sua porta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😠",
+          "label": "Pra reclamar do barulho. Já gostei dele",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥁",
+          "label": "Pra me chamar pra um show na garagem",
+          "outcomeWeights": {
+            "austin": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Com um roteiro de filme na mão",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧤",
+          "label": "Pra me emprestar uma pá de neve",
+          "outcomeWeights": {
+            "chicago": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍛",
+          "label": "Falando espanhol, com um prato coberto",
+          "outcomeWeights": {
+            "miami": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📝",
+          "label": "Não bateu. Deixou um bilhete muito educado",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        }
+      ],
+      "image": "question-bc4bd6a8fc334ca9.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Apertou a saudade do Brasil",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥐",
+          "label": "Descubro uma padaria brasileira em vinte minutos",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧀",
+          "label": "Faço pão de queijo pro prédio inteiro",
+          "outcomeWeights": {
+            "miami": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💃",
+          "label": "Ensino a rua a sambar. Mal, mas ensino",
+          "outcomeWeights": {
+            "austin": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📹",
+          "label": "Ligo pra casa com vídeo, mostrando a montanha",
+          "outcomeWeights": {
+            "denver": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Faço um café, ponho Djavan e olho a chuva",
+          "outcomeWeights": {
+            "seattle": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "Vou ver o sol se pôr no mar. É o mesmo sol",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "seattle": 1
+          }
+        }
+      ],
+      "image": "question-737977f74155da4a.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Sua família veio visitar. Primeiro passeio:",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥾",
+          "label": "Andar até o pé inchar e ver tudo num dia só",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "chicago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🖐️",
+          "label": "Medir a mão com a de um ator, no cimento",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏙️",
+          "label": "Um prédio altíssimo com chão de vidro",
+          "outcomeWeights": {
+            "chicago": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦇",
+          "label": "Os morcegos saindo de baixo da ponte",
+          "outcomeWeights": {
+            "austin": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏖️",
+          "label": "Praia e prédio cor-de-rosa. Minha mãe quis ficar",
+          "outcomeWeights": {
+            "miami": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦌",
+          "label": "Um parque enorme. Meu pai viu um alce e perdeu a fala",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        }
+      ],
+      "image": "question-2402e335995bf966.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que emprego você pegava lá?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Qualquer um que seja “correria, mas é legal”",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "los_angeles": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌳",
+          "label": "Figurante. Fui a árvore número dois",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💻",
+          "label": "Alguma coisa de computador, em silêncio",
+          "outcomeWeights": {
+            "seattle": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎿",
+          "label": "Ensinar gente a esquiar, assim que eu aprender",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "Cozinha de restaurante que tem fila na porta",
+          "outcomeWeights": {
+            "chicago": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗣️",
+          "label": "Um em que eu fale três línguas no mesmo dia",
+          "outcomeWeights": {
+            "miami": 2,
+            "nova_york": 1
+          }
+        }
+      ],
+      "image": "question-13fca125e5d99c9a.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que te faria voltar correndo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "Tudo fechado às nove da noite",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☁️",
+          "label": "Uma semana inteira sem sol",
+          "outcomeWeights": {
+            "los_angeles": 2,
+            "miami": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛗",
+          "label": "Ninguém dizer bom dia no elevador",
+          "outcomeWeights": {
+            "chicago": 2,
+            "austin": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎊",
+          "label": "Festa surpresa, com a minha cara no bolo",
+          "outcomeWeights": {
+            "seattle": 2,
+            "denver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏢",
+          "label": "Um prédio tampando a vista",
+          "outcomeWeights": {
+            "denver": 2,
+            "seattle": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👔",
+          "label": "Todo mundo com a mesma roupa",
+          "outcomeWeights": {
+            "austin": 2,
+            "los_angeles": 1
+          }
+        }
+      ],
+      "image": "question-44983b16aab83689.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "nova_york",
+      "title": "Nova York, e já era pra ontem",
+      "description": "O metrô de lá funciona 24 horas por dia, e você também.\n\nVocê anda rápido até quando não tem pra onde ir, come em pé, ouve três conversas ao mesmo tempo e acha silêncio meio suspeito. Lá são cinco distritos, centenas de línguas e ninguém olhando pra sua roupa. Dá pra ser você às quatro da manhã com uma fatia de pizza dobrada na mão.\n\nO defeito: o seu quarto vai ter o tamanho dessa tela. Mas quem fica em casa em Nova York?",
+      "image": "outcome-721a11214b99ae7b.webp"
+    },
+    {
+      "key": "los_angeles",
+      "title": "Los Angeles, luz, câmera e trânsito",
+      "description": "Faz sol, tem mar, e o moço do café tem um roteiro pra te mostrar. Você também tem um. Tá pronto faz dois anos, falta o final.\n\nVocê gosta de luz boa, de recomeço e de gente que sonha sem vergonha nenhuma. Lá ninguém ri de quem diz “eu quero ser”. No máximo perguntam quem é o seu agente.\n\nO defeito é o carro: tudo fica a quarenta minutos, inclusive o que fica do lado. Capricha na playlist.",
+      "image": "outcome-d69809640bea1433.webp"
+    },
+    {
+      "key": "chicago",
+      "title": "Chicago, com casaco de urso",
+      "description": "Foi lá que subiu um dos primeiros arranha-céus do mundo, em 1885. Tinha dez andares, e o povo achou um absurdo. A pizza também é alta: come de garfo e depois senta.\n\nÉ cidade grande com jeito de bairro, e é por isso que combina com você. Você cumprimenta no elevador, ajuda a desatolar o carro da neve e fala mal do inverno com um orgulho enorme, como quem fala de um tio difícil.\n\nO defeito é o vento que vem do lago. Leva o chapéu, o guarda-chuva e um pouco da dignidade.",
+      "image": "outcome-9c0565bd6dfd0e94.webp"
+    },
+    {
+      "key": "seattle",
+      "title": "Seattle, com chuva e fone de ouvido",
+      "description": "A chuva de lá quase não molha. É fina, educada, dura meses e dá a melhor desculpa do mundo pra ficar em casa com um livro. Você leu “dura meses” e sorriu.\n\nFoi em Seattle que abriu a primeira loja da Starbucks, em 1971, e foi na cena de lá que o Nirvana estourou, pra você ter ideia do clima. Tem montanha com neve no fundo, balsa, livraria e vizinho que deixa bilhete em vez de bater na porta.\n\nO defeito: fazer amigo demora. Mas quando faz, é daqueles que ficam no mesmo sofá sem falar nada. O sonho.",
+      "image": "outcome-6b8753b676ccc9cc.webp"
+    },
+    {
+      "key": "austin",
+      "title": "Austin, quanto mais esquisito melhor",
+      "description": "O lema não oficial da cidade é “mantenha Austin esquisita”. Vem em camiseta. Você já devia ter uma.\n\nTem banda tocando no mercado, churrasco com fila desde cedo e, no verão, mais de um milhão de morcegos saindo de baixo de uma ponte no fim da tarde, com gente batendo palma. Você ia bater palma. Ia levar cadeira.\n\nO defeito é o calor do Texas, que não é calor, é um forno com placa de trânsito. Compensa de noite.",
+      "image": "outcome-f08a7076b54022ca.webp"
+    },
+    {
+      "key": "miami",
+      "title": "Miami, de chinelo em dezembro",
+      "description": "Dá pra passar o dia inteiro lá falando espanhol, e um pedaço dele falando português. O café cubano vem num copinho minúsculo e resolve a sua semana.\n\nVocê é de praia, de som alto, de chegar beijando todo mundo e de almoçar às quatro. Precisa de calor, dos dois tipos. Lá a sua família ia visitar toda hora, e já ia ter um primo morando no prédio.\n\nO defeito é que ninguém te leva a sério quando você diz que mora lá e trabalha. Manda foto do crachá.",
+      "image": "outcome-7ce757e8b2439313.webp"
+    },
+    {
+      "key": "denver",
+      "title": "Denver, um pouco mais perto do céu",
+      "description": "A cidade fica a uma milha de altura, uns 1.600 metros, e no estádio de beisebol tem uma fileira de cadeiras roxas marcando o ponto certinho. É o tipo de detalhe que você ia adorar contar pra visita.\n\nSexta você trabalha, sábado tá na montanha. Você precisa de vista, de ar gelado e de um lugar pra andar até a cabeça calar a boca. Volta com barro no tênis e outra pessoa por dentro.\n\nO defeito: nas primeiras duas semanas, subir uma escada cansa igual maratona. É a altitude. Fala isso pra todo mundo.",
+      "image": "outcome-52fab0a0d425eddd.webp"
+    }
+  ],
+  "art": {
+    "cover": "#e0102c+#ffffff+#1b5cff blue-jay | QUAL CIDADE / DOS EUA / É A SUA? | 🗽 🏙️ 🌴 | FAZ AS MALAS",
+    "q1": "yellow ☀️ ☕ 🥐",
+    "q2": "teal 🧳 ✈️ 🧦",
+    "q3": "blue 🚇 🚗 🚲",
+    "q4": "hot 🍕 🌮 🍔",
+    "q5": "cyan 🌦️ ❄️ ☀️",
+    "q6": "purple 🚪 👋 🏢",
+    "q7": "green 🇧🇷 😢 📞",
+    "q8": "orange 👨‍👩‍👧 📸 🗺️",
+    "q9": "indigo 💼 💡 🧑‍🍳",
+    "q10": "red 😱 🏃 🛫",
+    "nova_york": "yellow 🗽 🚕",
+    "los_angeles": "hot 🎬 🌴",
+    "chicago": "blue 🏙️ 🍕",
+    "seattle": "indigo ☕ 🌧️",
+    "austin": "orange 🎸 🦇",
+    "miami": "pink 🏖️ ☕",
+    "denver": "teal 🏔️ 🎿"
+  },
+  "cover": "cover-s5f727080458cc41a.webp"
+}

@@ -139,6 +139,7 @@ name them:
 | 2026-12-27 | the cards of drawn covers show their category again, and the 52 new quizzes about nobody else's work say "Oficial", on the card and beside the author. Not the 20 about brands, where the word would look like the brand's, nor the 66. On every card narrower than 192 px the category is a little smaller. "Trivia" and "Conhecimentos" take only quizzes with a right answer: eight personality tests left them. The 66 pages, and the 198 cards on them, say what they said |
 | 2026-12-27 | 34 of the 66 are other quizzes at the same address (below, D10). On a computer, a long title on a drawn cover is smaller: Play was under the first screen of a 1366 x 768 laptop on 40 of 54 pages about brands, and now on none of 106. The other 32 pages do not change |
 | 2026-12-27 | the site in English, under `/en`, with 89 quizzes of its own (below). The pages in Portuguese gain a link to the other language in the header and in the menu, and `hreflang` when the page exists in both. In a few places a space that the compiler dropped between two words is back. Title, description and text of the 32 other pages do not change |
+| 2026-12-28 | the other 32 of the 66 are other quizzes at the same address too (below, D12), so no page of either group has a text of the experiment any more. The template does not change: in the site only the list with the colours of the covers does |
 
 **New addresses, by the owner's decision of 2026-12-26.** Ten joke quizzes went in outside the 66 (`scripts/originals/`), closed:
 `noindex`, no ads, out of the lists, the related quizzes and the sitemap, so the pages of both groups are the same as before.
@@ -243,9 +244,26 @@ channels on GIPHY and YouTube, and with `others_work = 1`, so they carry no ads 
   that a verdict asks for, so it reads "inconclusive" whatever the numbers. Whether a rewrite for value helps will not be known.
 - **Q1, the site, can still be read**, over the 66 addresses. The 34 had 803 of the 1,316 impressions of the baseline month, so a return
   would be of the new pages as much as of the old.
-- The other 32 pages say what they said, but for one card of their related quizzes: the 34 have their tags in Portuguese now, and left it.
+- The other 32 pages say what they said (until the next day, below), but for one card of their related quizzes: the 34 have their tags in
+  Portuguese now, and left it.
 - Ten results are gone, most of them for another character, because no official picture of the first one was found. A count kept under an
   old key is not shown (`outcomesOf` in `quiz-counts.ts` lists the results that the quiz has now).
+
+**The other 32 are written again on 2026-12-28.** Asked whether the old ones that are not about a brand get the new look too, the owner said
+yes. Same address and same result keys, and all the rest is new: title, questions, answers and results, a drawn cover, and a picture in every
+question and result. 19 were of the treatment group and 13 of the control. So the 66 are in `scripts/originals/quizzes/`, and none has the
+text of October nor the one of 2026-12-12. What it does to the read, and to the pages:
+
+- **Q2** was over since the day before. The two groups mean nothing now.
+- **Q1 can still be read**, over the same 66 addresses. A return would say that the site is back with new pages, and nothing about the old
+  text. The 32 had 513 of the 1,316 impressions of the baseline month.
+- **Five have no ads and keep no result** (`private_result`): the ones about an ex, a boyfriend, a husband, a girlfriend, and love or
+  friendship. In them one answer about fear, threat or control decides the result alone, and every result says where to call (190, 180, 100).
+- The pages about superheroes, RPG classes and anime name somebody else's work in the text and show no picture of it. They say at the end that
+  the quiz has no link with the owners, and keep their ads.
+- No result is gone, and one is new: the golden lion tamarin (`mico_leao`) in the quiz about primates.
+- An agent looked up 387 statements of the texts on the web, from what each god does to the season of the cruises. Nine were wrong and
+  twelve doubtful, and all 21 were written again before the write.
 
 **Guides:** split in the file, not rewritten, and outside the read. Six guides held 6 impressions
 in the baseline month, and three have never been fetched: no split of them can be read.
@@ -399,6 +417,7 @@ own.
 | D9 | 22 of the 33 drafts are light edits of the live text (slice 02). Run the experiment as it is, or rewrite those further first? | **Rewrite first, 2026-12-12.** The agent's recommendation, taken under Lucas's "vai fazendo automático o que precisa". He was not asked this one directly. Done the same day: 51% → 6% of the live wording on average, 18% at most. Limit and numbers in slice 02 |
 | D10 | Redo now the quizzes of the 66 that are about brands, with the brands' own pictures, and lose Q2? | **Yes, 2026-12-27**, after hearing that they were frozen for the read. 34 quizzes, both groups (above) |
 | D11 | One language to a quiz, and the site in English with quizzes of its own, instead of a translation of each quiz? | **Yes, 2026-12-27**, his own idea: "acho que isso seria bom para aumentar o tráfego". Out the same day (above) |
+| D12 | Redo the other 32 of the 66 too, the ones about no brand, in the look of the new covers? | **Yes, 2026-12-28.** 32 quizzes, both groups (above). Q2 was already over, and Q1 reads the site and not a text |
 | D6 | Sign in to Cloudflare (2 min) and Bing Webmaster Tools (10 min)? | optional. Without Cloudflare, AdSense line 3 cannot be measured |
 
 **Lucas's time:** nothing until the read. Optional: 2 minutes of

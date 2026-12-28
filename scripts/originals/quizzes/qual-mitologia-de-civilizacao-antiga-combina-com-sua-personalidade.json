@@ -1,0 +1,687 @@
+{
+  "slug": "qual-mitologia-de-civilizacao-antiga-combina-com-sua-personalidade",
+  "type": "PERSONALITY",
+  "title": "Qual mitologia antiga combina com você? A grega é uma novela",
+  "description": "Grega, nórdica, japonesa, egípcia, asteca ou celta? Dez perguntas pra saber em qual mundo de deuses, monstros e almoço de família você ia se dar bem.",
+  "tags": [
+    "Personalidade",
+    "Mitologia",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Toda mitologia começou do mesmo jeito: alguém perto do fogo tentando explicar por que chove, por que o sol some e por que a família é assim. O que muda é o tom. Os gregos fizeram novela, os nórdicos fizeram festa com data pra acabar, os egípcios fizeram um manual.\n\nVocê responde sobre primo, presente e porta de casa, e a gente encontra o mundo que combina com o seu temperamento. As histórias são contadas com carinho, e em alguns casos são fé viva de muita gente até hoje.",
+    "what_youll_learn": "Em qual das seis mitologias você ia morar, uma história boa de cada uma (a deusa do sol que se trancou numa caverna é ótima) e o que ela tem a ver com o seu jeito de brigar e de fazer as pazes.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra uma mitologia e 1 pra outra vizinha. Ganha a que somar mais. Nenhum deus foi consultado, então qualquer reclamação é com a gente mesmo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Como é a sua família?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📺",
+          "label": "Uma novela. Com reprise",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📣",
+          "label": "Barulhenta, briguenta e unida contra os de fora",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "Cada um tem uma função, e ai de quem não faz",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏺",
+          "label": "Tem uma história pra cada objeto da casa",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍵",
+          "label": "Quieta e cheia de pequenos rituais",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "Acorda cedo e trabalha junto",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-e31231402ba591a3.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Seu primo fez uma besteira enorme",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐷",
+          "label": "Transformo ele num porco. É brincadeira. Eu acho",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😂",
+          "label": "Rio, xingo e vou ajudar a consertar",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Vai explicar tudo, item por item",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Me tranco no quarto até ele pedir desculpa",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "Faço uma música sobre isso. Vai durar gerações",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧹",
+          "label": "Ele conserta, com trabalho, a partir de amanhã cedo",
+          "outcomeWeights": {
+            "asteca": 2,
+            "japonesa": 1
+          }
+        }
+      ],
+      "image": "question-fcd6c98fdc7cacf6.webp"
+    },
+    {
+      "id": "q3",
+      "title": "O que você acha das coisas que acabam?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "Um drama, e eu mereço plateia",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍗",
+          "label": "Vai acabar mesmo. Então hoje tem festa",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧳",
+          "label": "É uma viagem, e eu já tô fazendo a mala",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌸",
+          "label": "Bonito, igual flor caindo",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌫️",
+          "label": "Não acabam. Mudam pro outro lado da neblina",
+          "outcomeWeights": {
+            "celta": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌞",
+          "label": "O sol também vai embora e volta. Mas alguém tem que ajudar",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-774a10e90b41c751.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Escolhe um lugar pra morar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏝️",
+          "label": "Uma ilha com sol e vizinho fofoqueiro",
+          "outcomeWeights": {
+            "grega": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Uma casa comprida, com o fogo no meio",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏞️",
+          "label": "Na beira de um rio que enche na hora certa",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛶",
+          "label": "Uma cidade inteira em cima de um lago",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍄",
+          "label": "Perto de um bosque, com uma pedra estranha",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛩️",
+          "label": "Uma montanha com um portão vermelho embaixo",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        }
+      ],
+      "image": "question-6423333c5b90a2e4.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Que bicho guarda a sua porta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐕",
+          "label": "Um cachorro de três cabeças. É manso",
+          "outcomeWeights": {
+            "grega": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐦‍⬛",
+          "label": "Dois corvos que me contam tudo",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐈",
+          "label": "Um gato. Só um gato. Basta",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🦊",
+          "label": "Uma raposa branca muito educada",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦌",
+          "label": "Um cervo, que aparece quando quer",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐍",
+          "label": "Uma cobra com penas. Linda",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-015dc59c45df8b5b.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Como você resolve um problema?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💡",
+          "label": "Com um plano genial que cria outros dois",
+          "outcomeWeights": {
+            "grega": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔨",
+          "label": "Martelo",
+          "outcomeWeights": {
+            "nordica": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗂️",
+          "label": "Com paciência, papel e carimbo",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧼",
+          "label": "Limpo a casa primeiro. Depois eu penso",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌀",
+          "label": "Falo por enigma até a pessoa perceber o que fazer",
+          "outcomeWeights": {
+            "celta": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏰",
+          "label": "Acordo antes dele",
+          "outcomeWeights": {
+            "asteca": 2,
+            "nordica": 1
+          }
+        }
+      ],
+      "image": "question-8d25beed76367cf4.webp"
+    },
+    {
+      "id": "q7",
+      "title": "O que não pode faltar numa festa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎭",
+          "label": "Alguém chegando disfarçado",
+          "outcomeWeights": {
+            "grega": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍖",
+          "label": "Comida pra três dias e uma disputa boba",
+          "outcomeWeights": {
+            "nordica": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Lugar marcado",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Um silêncio bonito antes de começar",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "Fogueira e uma história que passa da meia-noite",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌺",
+          "label": "Flor. No cabelo, no chão, na mesa",
+          "outcomeWeights": {
+            "asteca": 2,
+            "japonesa": 1
+          }
+        }
+      ],
+      "image": "question-0c22930c3ca421f1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Que presente os deuses te dariam?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💎",
+          "label": "Beleza, com um aviso em letra miúda",
+          "outcomeWeights": {
+            "grega": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "Um casaco que aguenta inverno e briga",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪶",
+          "label": "Um coração bem leve",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪞",
+          "label": "Um espelho que mostra quem eu sou",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍲",
+          "label": "Um caldeirão que nunca fica vazio",
+          "outcomeWeights": {
+            "celta": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍫",
+          "label": "Milho e cacau. Ganhei na vida",
+          "outcomeWeights": {
+            "asteca": 2,
+            "celta": 1
+          }
+        }
+      ],
+      "image": "question-7ae547134f0deb6d.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Seu maior defeito",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦚",
+          "label": "Orgulho. Mas é um orgulho lindo",
+          "outcomeWeights": {
+            "grega": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎲",
+          "label": "Aposto a casa por causa de uma frase",
+          "outcomeWeights": {
+            "nordica": 2,
+            "celta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📒",
+          "label": "Não esqueço dívida",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌪️",
+          "label": "Guardo tudo até virar tempestade",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "nordica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤞",
+          "label": "Prometo sem ler as condições",
+          "outcomeWeights": {
+            "celta": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏋️",
+          "label": "Cobro demais, começando por mim",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-406a60cdf3b34e03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que você quer deixar pro mundo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "Uma constelação com o meu nome",
+          "outcomeWeights": {
+            "grega": 2,
+            "egipcia": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Uma frase boa dita na pior hora",
+          "outcomeWeights": {
+            "nordica": 2,
+            "grega": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪨",
+          "label": "Meu nome na pedra, sem erro de escrita",
+          "outcomeWeights": {
+            "egipcia": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏮",
+          "label": "Uma festa por ano, com lanterna",
+          "outcomeWeights": {
+            "japonesa": 2,
+            "asteca": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "Um lugar onde o povo baixa a voz sem saber por quê",
+          "outcomeWeights": {
+            "celta": 2,
+            "japonesa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🏙️",
+          "label": "Uma cidade funcionando",
+          "outcomeWeights": {
+            "asteca": 2,
+            "egipcia": 1
+          }
+        }
+      ],
+      "image": "question-9a9c85ea8e4d4333.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "grega",
+      "title": "Grega, a melhor novela do mundo",
+      "description": "Lá por 700 antes de Cristo, um poeta chamado Hesíodo resolveu escrever quem era filho de quem entre os deuses. Praticamente o primeiro grupo da família, e já tinha gente saindo e voltando.\n\nCombina com você, que sente tudo em capítulos. Ama muito, briga muito, faz as pazes no último bloco e tem um plano genial que cria outros dois problemas. Do seu lado, terça-feira tem trilha sonora.\n\nHerói grego costuma cair por orgulho. Escuta aquele amigo que te avisou. Ele não é figurante.",
+      "image": "outcome-177c379bde3d4331.webp"
+    },
+    {
+      "key": "nordica",
+      "title": "Nórdica, com festa antes do fim",
+      "description": "Nessa mitologia até os deuses sabem que um dia acaba. A última batalha tem nome, Ragnarök, e todo mundo já conhece o roteiro. E o que eles fazem até lá? Banquete, aposta e viagem.\n\nVocê também não perde tempo com medo do que vem. Resolve na hora, ri alto, dá o casaco pra quem tá com frio e trata amigo como família. O Odin e o Loki eram irmãos de sangue, por juramento. Deu no que deu, mas a intenção era boa.\n\nNem tudo é martelo. Às vezes a porta só precisava que alguém girasse a maçaneta.",
+      "image": "outcome-deb28b4fad74a98d.webp"
+    },
+    {
+      "key": "japonesa",
+      "title": "Japonesa, onde tudo tem alma",
+      "description": "Um dia a deusa do sol se irritou com o irmão e se trancou numa caverna. O mundo ficou no escuro. O que fez ela espiar pra fora foi uma festa na porta, com dança e gargalhada. Tá num livro do ano 712.\n\nVocê entende a Amaterasu. Quando te machucam, some, e o ambiente inteiro escurece. Só volta quando ouve riso de verdade. Repara no silêncio, cuida de coisa velha e agradece a comida. Pra muita gente isso é fé até hoje, e você ia respeitar sem ninguém pedir.\n\nDa próxima vez, deixa a porta da caverna encostada.",
+      "image": "outcome-4150af71a6526cf7.webp"
+    },
+    {
+      "key": "egipcia",
+      "title": "Egípcia, com tudo em ordem",
+      "description": "Mais de quatro mil anos atrás, eles escreviam dentro das pirâmides instruções pro rei não se perder depois de morto. Roteiro completo, na parede.\n\nÉ você. Sabe onde tá o documento, lembra de quem deve e acha que o mundo anda melhor quando cada um faz a sua parte. Eles tinham uma palavra pra isso, maat: verdade, justiça e ordem ao mesmo tempo, com o peso de uma pena.\n\nSó não põe o coração dos outros na balança toda semana. Guarda essa balança pro que é grave.",
+      "image": "outcome-ad92644a2b157986.webp"
+    },
+    {
+      "key": "asteca",
+      "title": "Asteca, que acorda antes do sol",
+      "description": "Eles ergueram a capital em cima de um lago, com rua, canal e um mercado gigante. Contavam que o lugar foi escolhido por um sinal: uma águia pousada num cacto. Tá na bandeira do México até hoje.\n\nVocê também constrói onde ninguém achava que dava. Levanta cedo, exige de si antes de exigir dos outros e leva flor pra quem tá cansado, porque trabalho duro sem beleza não tem graça.\n\nO sol nasce amanhã mesmo se você dormir até as nove. Já testaram.",
+      "image": "outcome-5dbe14ca6b24846f.webp"
+    },
+    {
+      "key": "celta",
+      "title": "Celta, com um pé no outro mundo",
+      "description": "Os celtas passavam as histórias de boca em boca, e quem pôs boa parte delas no papel foram monges, séculos depois. Por isso falta tanto pedaço. Você ia adorar completar.\n\nNelas o outro mundo fica logo ali, dentro de um morro, atrás da neblina, e tem um caldeirão que nunca esvazia. É o seu clima: você acredita em coincidência, sabe a história de cada xícara e perde a hora conversando perto do fogo.\n\nSó lê as condições antes de prometer. Nessas histórias, e na operadora do celular, é aí que a pessoa se complica.",
+      "image": "outcome-1cd5ceaf79564358.webp"
+    }
+  ],
+  "art": {
+    "cover": "teal scarlet-ibis | QUAL / MITOLOGIA / É A SUA? | ⚡ 🐍 🏛️ | FAZ O TESTE",
+    "q1": "yellow 👨‍👩‍👧‍👦 ⚡ 🍽️",
+    "q2": "red 😱 🔥 🤦",
+    "q3": "purple 🌅 🍂 ⏳",
+    "q4": "green 🏠 🌲 🌊",
+    "q5": "orange 🐺 🐈 🐍",
+    "q6": "blue 🧩 🔨 📜",
+    "q7": "hot 🎉 🎶 🔥",
+    "q8": "gold 🎁 ✨ 🌟",
+    "q9": "teal 😅 🪞 🙈",
+    "q10": "indigo 📜 🌌 🗿",
+    "grega": "blue ⚡ 🏛️",
+    "nordica": "ice 🔨 🪓",
+    "japonesa": "red ⛩️ 🦊",
+    "egipcia": "gold ☀️ 🪶",
+    "asteca": "teal 🦅 🌽",
+    "celta": "green 🌳 🎶"
+  },
+  "cover": "cover-saedc291bc8446ff8.webp"
+}

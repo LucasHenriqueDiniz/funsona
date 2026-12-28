@@ -1,0 +1,687 @@
+{
+  "slug": "que-tipo-de-cha-voce-e-descubra-com-nosso-quiz-divertido",
+  "type": "PERSONALITY",
+  "title": "Que chá é você? Tem um que nem chá é",
+  "description": "Earl Grey, camomila, chá verde, bubble tea, chai ou matcha? Dez perguntas pra saber o que tem na sua xícara. Se ferver demais, amarga.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Comida"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Tem gente que é xícara de porcelana, com pires e silêncio. Tem gente que é copo de plástico com canudo grosso e bolinha no fundo. As duas são ótimas, e não dá pra servir uma no copo da outra.\n\nSão dez perguntas sobre visita, barulho e almoço de família. E um aviso: um dos seis resultados não é chá, tecnicamente. Ele sabe, e não liga.",
+    "what_youll_learn": "Se você é Earl Grey, camomila, chá verde, bubble tea, chai ou matcha, de onde vem cada um, quem foi o tal conde Grey e por que água fervendo estraga dois deles. E a hora de tirar você do fogo.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um chá e 1 pra outro. Ganha a xícara mais cheia. Pode refazer com a pessoa que mora com você e descobrir por que vocês brigam por causa da chaleira."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Chegou visita sem avisar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫖",
+          "label": "Sirvo na xícara boa, com pires",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "“Senta, tira o sapato, respira”",
+          "outcomeWeights": {
+            "camomila": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💧",
+          "label": "Tem água. Água faz bem",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛵",
+          "label": "Bora sair e tomar alguma coisa na rua",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍲",
+          "label": "Que bom, eu já tava cozinhando pra dez",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏱️",
+          "label": "Me dá vinte minutos. Exatos",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-6b2c72311771d2b0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Que barulho você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥄",
+          "label": "Colherinha batendo na porcelana",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "“Shhh”",
+          "outcomeWeights": {
+            "camomila": 2,
+            "earl_grey": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐦",
+          "label": "Passarinho às seis da manhã",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🫧",
+          "label": "Ploc, ploc, ploc, ploc",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Feira de sábado",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧘",
+          "label": "Nenhum. Mas dá pra ouvir a concentração",
+          "outcomeWeights": {
+            "matcha": 2,
+            "cha_verde": 1
+          }
+        }
+      ],
+      "image": "question-9313955d677081a9.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Um amigo não consegue dormir",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Conto uma história comprida, com final previsível",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Fico no telefone até a respiração ficar lenta",
+          "outcomeWeights": {
+            "camomila": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📵",
+          "label": "Falo pra largar o celular às nove",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐹",
+          "label": "Já que ninguém dorme, vídeo de hamster",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥛",
+          "label": "Levo leite quente, canela e uma fofoca leve",
+          "outcomeWeights": {
+            "chai": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫁",
+          "label": "Ensino a respirar contando até quatro",
+          "outcomeWeights": {
+            "matcha": 2,
+            "cha_verde": 1
+          }
+        }
+      ],
+      "image": "question-c1892884b66c089d.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Sua mesa de trabalho ou de estudo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖋️",
+          "label": "Caneta boa, agenda e uma foto na moldura",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪴",
+          "label": "Plantinha, lencinho e uma manta na cadeira",
+          "outcomeWeights": {
+            "camomila": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚰",
+          "label": "Uma garrafa de dois litros. Só",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍬",
+          "label": "Quatro canetas de bichinho e um doce aberto",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☕",
+          "label": "Três xícaras. Uma é de ontem",
+          "outcomeWeights": {
+            "chai": 2,
+            "earl_grey": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📐",
+          "label": "Tudo alinhado com a quina da mesa",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-120dfd4365cb6554.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Discussão no almoço de família",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "“Interessante o seu ponto.” Ninguém percebeu que era ofensa",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤲",
+          "label": "Passo a salada e ponho a mão no ombro de quem tá pior",
+          "outcomeWeights": {
+            "camomila": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚶",
+          "label": "Vou dar uma volta no quarteirão",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📱",
+          "label": "Mostro um vídeo engraçado pra mesa inteira",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔥",
+          "label": "Eu sou a discussão",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏸️",
+          "label": "Espero. Falo uma frase. Acabou",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-ff3ec22432c245ea.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Se você fosse uma temperatura…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "Morna, com classe",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛏️",
+          "label": "Cobertor",
+          "outcomeWeights": {
+            "camomila": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌿",
+          "label": "Setenta graus. Se passar disso, amarga",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧊",
+          "label": "Gelo até a borda",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "♨️",
+          "label": "Fervendo e subindo pela beirada da panela",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎯",
+          "label": "A certa. Eu medi",
+          "outcomeWeights": {
+            "matcha": 2,
+            "cha_verde": 1
+          }
+        }
+      ],
+      "image": "question-9dac268ff1b74379.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um sábado ideal",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☂️",
+          "label": "Livraria, guarda-chuva e bolo às cinco",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧸",
+          "label": "Pijama até segunda",
+          "outcomeWeights": {
+            "camomila": 2,
+            "earl_grey": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛰️",
+          "label": "Trilha cedo e cama às dez",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🕹️",
+          "label": "Fliperama, loja de adesivo e foto na cabine",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛒",
+          "label": "Mercado cheio, panela grande, casa cheia",
+          "outcomeWeights": {
+            "chai": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "Uma coisa só, bem feita, com o celular longe",
+          "outcomeWeights": {
+            "matcha": 2,
+            "cha_verde": 1
+          }
+        }
+      ],
+      "image": "question-0737998cb58685b4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que dizem que você tem de sobra?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎩",
+          "label": "Postura",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Colo",
+          "outcomeWeights": {
+            "camomila": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚡",
+          "label": "Disposição antes das sete",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💫",
+          "label": "Assunto. E adesivo",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌶️",
+          "label": "Tempero",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⏳",
+          "label": "Paciência. Com coisa, não com gente",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-c0beb78a612cb3b1.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Como são os seus áudios?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✍️",
+          "label": "Eu escrevo. Com ponto final",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥣",
+          "label": "“Oi, é só pra saber se você comeu”",
+          "outcomeWeights": {
+            "camomila": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "Onze segundos",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😂",
+          "label": "Risada, barulho de rua e o assunto no finalzinho",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "chai": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎬",
+          "label": "Seis minutos, com três personagens",
+          "outcomeWeights": {
+            "chai": 2,
+            "bubble_tea": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔁",
+          "label": "Gravo de novo até ficar bom",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-bf7315d10de8bf71.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Do que você não abre mão?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤐",
+          "label": "De um minuto de silêncio antes de responder",
+          "outcomeWeights": {
+            "earl_grey": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💤",
+          "label": "De dormir bem, e de que os outros durmam também",
+          "outcomeWeights": {
+            "camomila": 2,
+            "cha_verde": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌅",
+          "label": "De acordar antes do trânsito",
+          "outcomeWeights": {
+            "cha_verde": 2,
+            "earl_grey": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧋",
+          "label": "Da última bolinha do fundo. Eu vou atrás dela",
+          "outcomeWeights": {
+            "bubble_tea": 2,
+            "matcha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍛",
+          "label": "De repetir o prato",
+          "outcomeWeights": {
+            "chai": 2,
+            "camomila": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥢",
+          "label": "Do meu jeito de fazer",
+          "outcomeWeights": {
+            "matcha": 2,
+            "earl_grey": 1
+          }
+        }
+      ],
+      "image": "question-7bc6399fa56a8c4b.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "earl_grey",
+      "title": "Earl Grey, com o dedinho pra cima",
+      "description": "Chá preto perfumado com bergamota. O nome homenageia um conde inglês, o Grey, primeiro-ministro nos anos 1830. O que ele tinha a ver com o chá ninguém sabe direito. Ficou o nome.\n\nVocê também tem uma elegância que ninguém sabe de onde veio. Escreve mensagem com ponto final, ofende com educação e guarda a xícara boa pra quem merece. Por dentro tem um cheirinho de casca de laranja, que só quem chega perto sente.\n\nUsa a xícara boa numa terça. A visita importante é você.",
+      "image": "outcome-a594aba80198d2a0.webp"
+    },
+    {
+      "key": "camomila",
+      "title": "Camomila, a que nem chá é",
+      "description": "Era de você que a gente falava no título. Chá, chá mesmo, vem de uma planta só, a Camellia sinensis. Camomila é infusão de flor. E alguém já te tratou diferente por isso? Nunca.\n\nÉ que você acalma. Fala baixo, passa a mão no ombro, pergunta se a pessoa comeu. Gente nervosa senta do seu lado e nem sabe por quê.\n\nSó que quem acalma todo mundo fica com um pouco do nervoso de cada um. Faz uma xícara pra você, e toma quente, antes de levar a dos outros.",
+      "image": "outcome-7ee14e7a70c6381e.webp"
+    },
+    {
+      "key": "cha_verde",
+      "title": "Chá verde, de pé desde as seis",
+      "description": "Ele vem da mesma planta do chá preto. A diferença é que alguém para o processo na hora certa e a folha continua verde. Você também sabe a hora de parar: dez da noite, luz apagada.\n\nDois litros de água, escada em vez de elevador, áudio de onze segundos. Tem quem ache sem graça, até o dia em que precisa de alguém que funcione antes do almoço.\n\nCom água fervendo ele amarga. Você também. Quando a semana esquentar demais, sai do fogo e espera um pouco.",
+      "image": "outcome-338b1cc1f7ca958d.webp"
+    },
+    {
+      "key": "bubble_tea",
+      "title": "Bubble tea, com bolinha no fundo",
+      "description": "Nasceu em Taiwan nos anos 1980, quando alguém resolveu jogar bolinha de tapioca no chá gelado. Duas casas brigam até hoje pra dizer que foi lá.\n\nVocê é essa ideia. Ninguém pediu, ninguém entendeu, e em cinco minutos tava todo mundo rindo com um canudo enorme na mão. Tem adesivo na garrafa, opinião sobre tudo e mais uma foto pra tirar.\n\nMas as bolinhas ficam no fundo, e só acha quem vai até o fim. Mostra essa parte também. Ela é a melhor.",
+      "image": "outcome-2967e5df2e2a145e.webp"
+    },
+    {
+      "key": "chai",
+      "title": "Chai, com a panela inteira",
+      "description": "Masala chai é chá preto fervido com leite, gengibre, cardamomo e o que mais a família puser. Nas ruas da Índia, quem vende tem até nome: chaiwala. Cada um jura que o seu é o melhor.\n\nIgualzinho a você na cozinha. E na sala. E no áudio de seis minutos com três personagens. Você esquenta qualquer lugar, alimenta quem aparecer e discute com amor, de colher na mão.\n\nDe vez em quando baixa o fogo. Se derramar, quem limpa o fogão é você.",
+      "image": "outcome-d8a2f129bb4a38d6.webp"
+    },
+    {
+      "key": "matcha",
+      "title": "Matcha, do jeito certo",
+      "description": "A planta passa as últimas semanas na sombra, a folha vira pó, e alguém bate com um pincel de bambu até fazer espuma. No Japão tem uma cerimônia inteira em volta disso, e gente que estuda a vida toda.\n\nVocê leu e pensou “faz sentido”. Faz poucas coisas e faz bem, regrava o áudio até ficar bom e enxerga um quadro torto do outro lado da rua.\n\nUm segredo dos mestres de lá: a tigela meio torta também é bonita, e eles gostam dela assim. Deixa uma coisa imperfeita essa semana. De propósito.",
+      "image": "outcome-c1cbf88f8ce3a49f.webp"
+    }
+  ],
+  "art": {
+    "cover": "hot hummingbird | QUE / CHÁ / É VOCÊ? | 🍵 🧋 🌼 | PÕE A ÁGUA",
+    "q1": "orange 🚪 😳 🍪",
+    "q2": "purple 🔊 🎵 👂",
+    "q3": "indigo 🌙 😵 🛏️",
+    "q4": "teal 💻 ✏️ 📚",
+    "q5": "red 🍽️ 🗣️ 💢",
+    "q6": "cyan 🌡️ 🔥 🧊",
+    "q7": "yellow ☀️ 🧺 🎈",
+    "q8": "hot 💬 ⭐ 😄",
+    "q9": "green 🎙️ 📱 💬",
+    "q10": "grape 🔒 💜 ✨",
+    "earl_grey": "indigo 🫖 🍋",
+    "camomila": "yellow 🌼 😴",
+    "cha_verde": "green 🍃 🚲",
+    "bubble_tea": "pink 🧋 ✨",
+    "chai": "orange ☕ 🔥",
+    "matcha": "lime 🍵 🎋"
+  },
+  "cover": "cover-scc461009ddc530c5.webp"
+}

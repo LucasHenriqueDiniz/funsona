@@ -1,0 +1,701 @@
+{
+  "slug": "qual-e-o-teu-nome-japones",
+  "type": "PERSONALITY",
+  "title": "Qual é o seu nome japonês? Com o kanji e o que ele quer dizer",
+  "description": "Sora, Hikari, Ren, Aoi, Hinata, Akira, Kaede ou Yuki? Dez perguntas pra descobrir o seu nome japonês, com o kanji, o significado e uma história.",
+  "tags": [
+    "Personalidade",
+    "Curiosidades",
+    "Anime"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "No Japão a família não escolhe só o som do nome. Escolhe também os desenhos com que ele se escreve, e é aí que mora o significado: o mesmo som pode ser “neve” ou “felicidade”, conforme o kanji.\n\nOs oito nomes daqui existem de verdade, e qualquer pessoa pode tirar qualquer um. Você responde sobre horas do dia, trem, silêncio e folha seca, e a gente devolve um nome com desenho, tradução e história.",
+    "what_youll_learn": "O seu nome em português, em kanji e o que ele quer dizer, mais uma curiosidade de cada um: o que virou trem-bala, o que é sol e lua no mesmo desenho e o que tem até viagem só pra ver a cor das folhas.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um nome e 1 pra outro. Fica o que juntar mais. É uma brincadeira com significado, e não uma tradução do seu nome de verdade. Se você se chama Yuki e saiu Yuki, conta pra gente."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Qual hora do dia é a sua?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌞",
+          "label": "Meio-dia, céu sem nuvem nenhuma",
+          "outcomeWeights": {
+            "sora": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌄",
+          "label": "O primeiro raio, antes de todo mundo",
+          "outcomeWeights": {
+            "hikari": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌧️",
+          "label": "Logo depois da chuva, com tudo pingando",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛋️",
+          "label": "Quatro da tarde, com sol no chão da sala",
+          "outcomeWeights": {
+            "hinata": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌇",
+          "label": "Quando o céu fica laranja",
+          "outcomeWeights": {
+            "kaede": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌃",
+          "label": "Noite fria e janela embaçada",
+          "outcomeWeights": {
+            "yuki": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-4ca54dcc780934d0.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Deu ruim. O que você faz?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔭",
+          "label": "Olho de longe. De longe o problema encolhe",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔦",
+          "label": "Acendo a luz e vejo o que quebrou",
+          "outcomeWeights": {
+            "hikari": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐸",
+          "label": "Atravesso. Do outro lado eu respiro",
+          "outcomeWeights": {
+            "ren": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧐",
+          "label": "Faço uma pergunta e todo mundo entende o que houve",
+          "outcomeWeights": {
+            "akira": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⛱️",
+          "label": "Levo o pessoal pra sentar no sol",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌀",
+          "label": "Mudo junto com o problema",
+          "outcomeWeights": {
+            "kaede": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-64d954c03b9973cb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Que presente tem a sua cara?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎫",
+          "label": "Uma passagem só de ida",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏺",
+          "label": "Um vaso de flor que nasce em lugar improvável",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "Uma planta que vira pro sol",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📓",
+          "label": "Um caderno com a primeira página já escrita",
+          "outcomeWeights": {
+            "akira": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧣",
+          "label": "Um cobertor",
+          "outcomeWeights": {
+            "yuki": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧥",
+          "label": "Um casaco vermelho",
+          "outcomeWeights": {
+            "kaede": 2,
+            "akira": 1
+          }
+        }
+      ],
+      "image": "question-f6eeeb8429d9e73c.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O que mais falam de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "“Vive no mundo da lua”",
+          "outcomeWeights": {
+            "sora": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚡",
+          "label": "“Já foi? Já voltou?”",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪄",
+          "label": "“Não sei como você sai bem de tudo”",
+          "outcomeWeights": {
+            "ren": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔍",
+          "label": "“Como é que você percebeu isso?”",
+          "outcomeWeights": {
+            "akira": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤗",
+          "label": "“Dá vontade de ficar perto”",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤫",
+          "label": "“Fala pouco, mas quando fala…”",
+          "outcomeWeights": {
+            "yuki": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-cd7021b61841b27e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Escolhe uma viagem de trem",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "A mais rápida que tiver",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌊",
+          "label": "A do litoral, com o céu inteiro na janela",
+          "outcomeWeights": {
+            "sora": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍁",
+          "label": "A de outono, com as árvores vermelhas",
+          "outcomeWeights": {
+            "kaede": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏔️",
+          "label": "A que para numa cidade cheia de neve",
+          "outcomeWeights": {
+            "yuki": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎎",
+          "label": "A que vai pra uma festa antiga, com flor no chapéu",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌗",
+          "label": "A da madrugada, com sol e lua no mesmo céu",
+          "outcomeWeights": {
+            "akira": 2,
+            "ren": 1
+          }
+        }
+      ],
+      "image": "question-000f402eae09953e.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que tinha no seu quarto de criança?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⭐",
+          "label": "Estrelinha no teto, daquelas que brilham no escuro",
+          "outcomeWeights": {
+            "hikari": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪟",
+          "label": "Uma janela em que eu ficava horas",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍂",
+          "label": "Uma coleção de folha seca",
+          "outcomeWeights": {
+            "kaede": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐠",
+          "label": "Um aquário, e era eu que limpava",
+          "outcomeWeights": {
+            "ren": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌱",
+          "label": "Feijão no algodão",
+          "outcomeWeights": {
+            "aoi": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👧",
+          "label": "A rua inteira, brincando",
+          "outcomeWeights": {
+            "hinata": 2,
+            "kaede": 1
+          }
+        }
+      ],
+      "image": "question-2ca5827e25d30918.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Qual defeito é o seu?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎈",
+          "label": "Prometo e saio voando",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏃",
+          "label": "Faço tudo correndo",
+          "outcomeWeights": {
+            "hikari": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "Não aviso quando tá ruim",
+          "outcomeWeights": {
+            "ren": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍿",
+          "label": "Explico o filme no meio do filme",
+          "outcomeWeights": {
+            "akira": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🫂",
+          "label": "Quero que todo mundo fique bem agora, já",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "Mudo de ideia conforme a estação",
+          "outcomeWeights": {
+            "kaede": 2,
+            "sora": 1
+          }
+        }
+      ],
+      "image": "question-fa27daf1ef7fb479.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Alguém te decepcionou",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☁️",
+          "label": "Fico longe um tempo, no alto",
+          "outcomeWeights": {
+            "sora": 2,
+            "yuki": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌱",
+          "label": "Demora, mas eu volto melhor",
+          "outcomeWeights": {
+            "ren": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🩹",
+          "label": "Cuido de quem se machucou junto",
+          "outcomeWeights": {
+            "aoi": 2,
+            "hinata": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "Quero entender tudo, com data",
+          "outcomeWeights": {
+            "akira": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙂",
+          "label": "Continuo tratando bem. A pessoa fica sem graça",
+          "outcomeWeights": {
+            "hinata": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌨️",
+          "label": "Silêncio, do tipo que cobre tudo",
+          "outcomeWeights": {
+            "yuki": 2,
+            "akira": 1
+          }
+        }
+      ],
+      "image": "question-8f05a75949c26cb9.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Que som te acalma?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✈️",
+          "label": "Avião bem longe",
+          "outcomeWeights": {
+            "sora": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐸",
+          "label": "Sapo no lago, de noite",
+          "outcomeWeights": {
+            "ren": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚿",
+          "label": "Regador em cima de folha",
+          "outcomeWeights": {
+            "aoi": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍁",
+          "label": "Folha seca no pé",
+          "outcomeWeights": {
+            "kaede": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔇",
+          "label": "Nenhum. Aquele silêncio de quando acaba a luz",
+          "outcomeWeights": {
+            "yuki": 2,
+            "akira": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👶",
+          "label": "Criança rindo no quintal do vizinho",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        }
+      ],
+      "image": "question-60781d821e8373b7.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Daqui a dez anos, que notícia sua vai correr?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌍",
+          "label": "“Tá morando em outro país. De novo”",
+          "outcomeWeights": {
+            "sora": 2,
+            "kaede": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔬",
+          "label": "“Descobriu um negócio, saiu até no jornal”",
+          "outcomeWeights": {
+            "akira": 2,
+            "hikari": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍜",
+          "label": "“Abriu um lugar pequeno e vive cheio”",
+          "outcomeWeights": {
+            "hinata": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏆",
+          "label": "“Passou por tudo aquilo, e olha agora”",
+          "outcomeWeights": {
+            "ren": 2,
+            "aoi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛠️",
+          "label": "“Mudou de carreira e ficou melhor ainda”",
+          "outcomeWeights": {
+            "kaede": 2,
+            "ren": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥇",
+          "label": "“Chegou antes de todo mundo, como sempre”",
+          "outcomeWeights": {
+            "hikari": 2,
+            "sora": 1
+          }
+        }
+      ],
+      "image": "question-3094b4a665fefa93.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sora",
+      "title": "Sora (空), o céu",
+      "description": "Sora é céu. O mesmo desenho, 空, também quer dizer “vazio”: espaço aberto, sem nada na frente. Cabe um avião. Cabe você.\n\nQuem é Sora por dentro olha pra cima no meio da conversa. Voltou? Então: você pensa grande, encara mudança como quem troca de calçada e dá uma sensação de ar pra quem vive apertado.\n\nSó manda notícia quando viajar. O céu é lindo, mas a sua mãe quer saber se você chegou.",
+      "image": "outcome-3d4d7e69ca572bd5.webp"
+    },
+    {
+      "key": "hikari",
+      "title": "Hikari (光), a luz",
+      "description": "光 é luz. Foi também o nome do trem-bala mais rápido do Japão quando a primeira linha abriu, em 1964: Hikari. Combina, porque quando alguém pisca você já foi e voltou com o pão.\n\nVocê resolve, anima e acende a sala sem perceber. O problema é que luz não desliga por conta própria, e você é a última pessoa a lembrar do interruptor.\n\nEscolhe uma noite por semana no escuro. A sala aguenta, e no outro dia você acende melhor.",
+      "image": "outcome-567fdf7621756f4e.webp"
+    },
+    {
+      "key": "ren",
+      "title": "Ren (蓮), o lótus",
+      "description": "O lótus nasce na lama, sobe e abre limpo, e a água escorre da folha sem molhar. Ren é ele: 蓮. Nos últimos anos foi um dos nomes preferidos pra meninos no Japão, mas não é só deles.\n\nVocê já saiu de cada uma que dava novela, e saiu com o mesmo jeito de antes. Perguntam como, e você diz “não sei, fui indo”. É verdade, e é a coisa mais forte que alguém pode dizer.\n\nConta também quando tiver na parte da lama. A gente só vê a flor e acha que foi fácil.",
+      "image": "outcome-193f63c0681881d1.webp"
+    },
+    {
+      "key": "aoi",
+      "title": "Aoi (葵), a planta que virou festa",
+      "description": "葵 é como o japonês chama a malva, e também uma plantinha de folha em forma de coração, estrela de uma das festas mais antigas de Quioto, o Aoi Matsuri, em maio: o povo desfila com as folhas dela na roupa e no chapéu. E o nome do girassol, em japonês, termina com esse mesmo desenho.\n\nVocê também cuida, e vira pro lado onde tem vida. Rega, lembra, leva muda de presente e sabe a história da rua inteira. Perto de você as coisas pegam.\n\nSó que quem rega também precisa de água. Quando oferecerem, aceita.",
+      "image": "outcome-fb436f564d763a8f.webp"
+    },
+    {
+      "key": "hinata",
+      "title": "Hinata (日向), o lugar que pega sol",
+      "description": "Sabe aquele pedaço de chão da sala onde bate sol e o gato dorme? Em japonês tem uma palavra só pra isso: hinata, 日向.\n\nÉ o que você é pros outros. A pessoa chega com frio, senta, fala um monte e vai embora melhor, sem saber direito o que aconteceu. Você inclui, divide a sobremesa e ri da própria piada antes do final.\n\nLembra que você também pode sentar no sol dos outros. Tem gente querendo te esquentar.",
+      "image": "outcome-824e2862fd70c950.webp"
+    },
+    {
+      "key": "akira",
+      "title": "Akira (明), o sol e a lua juntos",
+      "description": "明 é feito de dois desenhos lado a lado: o do sol e o da lua. Juntou as duas luzes, deu “claro”. É assim que se escreve o nome do cineasta Akira Kurosawa.\n\nVocê é quem entende. Junta uma coisa que ouviu na terça com outra que leu em 2019 e explica pro grupo em duas frases. Às vezes explica o fim do filme no meio do filme, e aí fica difícil te defender.\n\nDeixa os outros chegarem na resposta. Ver a cara deles acendendo é melhor do que acertar.",
+      "image": "outcome-8ea752d7e4d1ad7a.webp"
+    },
+    {
+      "key": "kaede",
+      "title": "Kaede (楓), a árvore que muda de cor",
+      "description": "楓 é o bordo, aquela árvore que fica vermelha no outono. O Japão tem até palavra pro passeio de ver as folhas mudando: momijigari. Gente pega trem pra isso.\n\nE tem gente que te acompanha só pra ver o que vem agora. Você já teve três cabelos, quatro planos de vida e uma fase de cerâmica, e em todas era você. Mudar não te assusta. Ficar igual, sim.\n\nGuarda uma coisinha de cada fase. Folha bonita a gente põe dentro do livro.",
+      "image": "outcome-8a78749f55e8179d.webp"
+    },
+    {
+      "key": "yuki",
+      "title": "Yuki (雪), a neve",
+      "description": "雪 é neve. Mas o mesmo som, escrito 幸, é felicidade, então muita gente chamada Yuki vive explicando qual dos dois.\n\nVocê chega sem fazer barulho. Fala pouco, repara em muito, e quando vai embora o lugar inteiro mudou de cor. De longe parece frio. De perto a gente descobre que neve guarda calor: tem bicho que passa o inverno embaixo dela, quentinho.\n\nDeixa pegada. Um “gostei de te ver” em voz alta às vezes resolve o mês de alguém.",
+      "image": "outcome-1f9738f601d4fbba.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink shiba | QUAL É O SEU / NOME / JAPONÊS? | 🌸 🏮 🎌 | DESCOBRE O SEU",
+    "q1": "cyan 🌅 ⏰ 🌤️",
+    "q2": "red 🚨 😬 ☎️",
+    "q3": "hot 🎁 🎀 🌸",
+    "q4": "purple 💬 👂 😊",
+    "q5": "blue 🚄 🗻 🎫",
+    "q6": "yellow 🧸 🪁 🌟",
+    "q7": "orange 🙈 😅 💭",
+    "q8": "indigo 💔 🌧️ 🍃",
+    "q9": "teal 🎧 🌊 🎐",
+    "q10": "green 📰 ✨ 🗾",
+    "sora": "cyan ☁️ 🕊️",
+    "hikari": "yellow 🚄 ✨",
+    "ren": "pink 🪷 💧",
+    "aoi": "green 🌿 🌻",
+    "hinata": "orange ☀️ 🐈",
+    "akira": "indigo 🌗 💡",
+    "kaede": "red 🍁 🍂",
+    "yuki": "ice ❄️ 🤍"
+  },
+  "cover": "cover-sa8937415e1012e75.webp"
+}

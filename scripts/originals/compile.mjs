@@ -6,7 +6,7 @@
 //   cover: red bull | VOCÊ É / CORNO? | 💔 ❓   the art of the cover, and `scene:` the id of the GIF that goes on it
 //   R key {cyan seal} | title | text            a result, with the art of its medal. In a SCALE they are the steps, from the lowest
 //   Q question {indigo 📱 "00:00" | 👵 ⚽ 😴}     the art of the question, and a sticker for each answer in the order below
-//   > answer @ a b                              PERSONALITY: two points for a, one for b
+//   > answer @ a b                              PERSONALITY: two points for a, one for b. "a*40" is an answer that decides on its own
 //   > answer @ 3                                SCALE: most of the points for step 3, and the rest for its neighbours
 //   * right answer   - wrong answer             TRIVIA: the order is drawn here, and numbers go from the smallest
 //   - side                                      DUEL, and "Q question {red 🐔 | blue 🐟}" has the art of each side
@@ -33,7 +33,7 @@ function tail(text) {
   const [, words, inside] = text.match(/^(.*?)\s*(?:\{([^{}]*)\})?$/);
   const sides = (inside ?? "").split("|").map((part) => part.trim());
   const [art, stickers = ""] = sides;
-  return { words, ...(art.startsWith("g:") ? { gif: art.slice(2) } : art.startsWith("#") ? { scene: art } : art && { art }), stickers: stickers.split(/\s+/).filter(Boolean), sides };
+  return { words, ...(art.startsWith("g:") ? { gif: art.slice(2) } : /^#\d{1,3}$/.test(art) ? { scene: art } : art && { art }), stickers: stickers.split(/\s+/).filter(Boolean), sides };
 }
 
 /** The pictures of the sheet in the places that name them, and whose they are in the credits. */
@@ -91,7 +91,12 @@ function* quizzesOf(path) {
 
 function weightsOf(quiz, spec) {
   const keys = quiz.results.map(({ key }) => key);
-  if (quiz.kind !== "SCALE") return Object.fromEntries(spec.split(/\s+/).map((key, i) => [key, i === 0 ? 2 : 1]));
+  if (quiz.kind !== "SCALE") {
+    return Object.fromEntries(spec.split(/\s+/).map((one, i) => {
+      const [key, points = i === 0 ? 2 : 1] = one.split("*");
+      return [key, Number(points)];
+    }));
+  }
   const at = Number(spec) - 1;
   // The two ends have one neighbour only, so their own answers are worth one point more.
   const points = [at === 0 || at === keys.length - 1 ? 5 : 4, 3, 1];

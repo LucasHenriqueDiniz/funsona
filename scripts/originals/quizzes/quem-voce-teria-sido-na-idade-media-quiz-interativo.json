@@ -1,0 +1,687 @@
+{
+  "slug": "quem-voce-teria-sido-na-idade-media-quiz-interativo",
+  "type": "PERSONALITY",
+  "title": "Quem você seria na Idade Média? Do trono à taverna",
+  "description": "Cavaleiro, mago, rainha, bobo da corte, bardo ou curandeira? Dez cenas dentro do castelo, com um dragão duvidoso e um porco, pra saber quem você seria.",
+  "tags": [
+    "História",
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Fecha os olhos e abre num castelo. São cinco da manhã, tá frio, o galo já cantou e alguém tá gritando por causa de um porco. A pergunta é simples: quem é você nessa história?\n\nSão dez cenas de lá, e não daqui. Você decide o que faz com a carta do rei, com o viajante no portão e com um dragão que talvez seja só uma vaca. Tem trono pra dar, mas tem que merecer.",
+    "what_youll_learn": "Se você teria vivido de espada, de livro, de coroa, de piada, de música ou de erva. Cada resultado conta uma coisa que acontecia de verdade na época, como o estágio de mais de dez anos dos cavaleiros e o rei que escrevia cantiga, e depois fala de você.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um personagem e 1 pra outro. Quem juntar mais fica com o quarto do castelo. O que é história a gente conferiu. O que é sobre você, confere aí com um amigo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O galo cantou, são cinco da manhã. Cadê você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚔️",
+          "label": "Já treinei e já tomei banho. De balde",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌠",
+          "label": "Nem dormi, tinha uma estrela esquisita",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📜",
+          "label": "Passando a lista do dia pra todo mundo",
+          "outcomeWeights": {
+            "governante": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐓",
+          "label": "Quem cantou fui eu. O galo tá dormindo",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪕",
+          "label": "Na taverna, com a cara no alaúde",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌿",
+          "label": "No mato. Tem erva que se colhe antes do sol",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-cca5b3260c7dbefa.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Tem um dragão na estrada. Pelo menos é o que disseram",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐎",
+          "label": "Cadê o meu cavalo?",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📖",
+          "label": "Vou olhar no livro se não é uma vaca com febre",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚧",
+          "label": "Fecho a estrada e mando duas pessoas sérias irem ver",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Imito o dragão. Fica igual, metade da vila correu",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "Tinha uma cabeça? Na minha música ele tem sete",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩹",
+          "label": "Já tô fazendo pomada de queimadura, por garantia",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "governante": 1
+          }
+        }
+      ],
+      "image": "question-c47793e305200775.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Banquete no salão. Onde você senta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "De costas pra parede, vendo a porta",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📚",
+          "label": "Perto da lareira, com um livro embaixo da mesa",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👑",
+          "label": "Na ponta. Alguém tem que dizer quando acaba",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙃",
+          "label": "Em cima da mesa",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎤",
+          "label": "Onde der pra todo mundo me ouvir",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥣",
+          "label": "Do lado de quem tá comendo rápido demais",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "governante": 1
+          }
+        }
+      ],
+      "image": "question-d10249db4826bdbd.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Dois vizinhos brigam por causa de um porco",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧱",
+          "label": "Fico no meio até os dois baixarem a enxada",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐷",
+          "label": "Pergunto a idade do porco. Isso muda tudo",
+          "outcomeWeights": {
+            "mago": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⚖️",
+          "label": "Seis meses com cada um. Próximo!",
+          "outcomeWeights": {
+            "governante": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "Falo pelo porco. Ele tem razão",
+          "outcomeWeights": {
+            "bobo": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎼",
+          "label": "Canto a briga na praça. Eles se acertam de vergonha",
+          "outcomeWeights": {
+            "bardo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩺",
+          "label": "Vou ver o porco. Ninguém olhou o porco",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-6074b8d5ddfcee20.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O rei quer saber o que você achou da roupa nova",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "“Majestade, dá pra correr com isso?”",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧐",
+          "label": "“Interessante.” E mudo de assunto",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤫",
+          "label": "Digo a verdade, só que com a porta fechada",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😂",
+          "label": "“Tava em promoção, né?” Todo mundo ri, até ele",
+          "outcomeWeights": {
+            "bobo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎶",
+          "label": "Rimo majestade com vaidade e saio correndo",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧵",
+          "label": "Pergunto se não tá pinicando",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-987008171daf8b4e.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Chegou uma carta com o selo real",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🫡",
+          "label": "Se é pra ir, eu vou. Nem li até o fim",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔍",
+          "label": "Olho contra a luz, pode ter outra coisa escrita",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖋️",
+          "label": "Respondo hoje. Carta parada vira guerra",
+          "outcomeWeights": {
+            "governante": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Leio em voz alta com a voz do rei",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "Conto na praça, melhorando um pouco",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍞",
+          "label": "Vejo se o mensageiro já comeu",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-9991bc574ca63346.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Seu ponto fraco, sem mentira",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥊",
+          "label": "Não recuso desafio. Nem de par ou ímpar",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗣️",
+          "label": "Explico demais",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☝️",
+          "label": "Mando até na festa dos outros",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤭",
+          "label": "Faço graça na hora errada",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎣",
+          "label": "Aumento um pouquinho as histórias",
+          "outcomeWeights": {
+            "bardo": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍽️",
+          "label": "Cuido de todo mundo e esqueço de almoçar",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "mago": 1
+          }
+        }
+      ],
+      "image": "question-f2aa6c91ff8596ad.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Acabou o pão do castelo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛡️",
+          "label": "Vou com a carroça buscar farinha, faça chuva ou lobo",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌰",
+          "label": "Invento um pão de castanha. Ficou roxo, mas alimenta",
+          "outcomeWeights": {
+            "mago": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📋",
+          "label": "Abro o celeiro e divido por casa, com lista",
+          "outcomeWeights": {
+            "governante": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎈",
+          "label": "Distribuo piada. É de graça e não mofa",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎻",
+          "label": "Toco até o povo esquecer que tá com fome",
+          "outcomeWeights": {
+            "bardo": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍲",
+          "label": "Sopa. Do que é, ninguém precisa saber",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "bardo": 1
+          }
+        }
+      ],
+      "image": "question-2ae4de98111a964b.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Um viajante cansado bate no portão de noite",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔥",
+          "label": "Desço com a tocha e pergunto quem é",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🗺️",
+          "label": "Quero ver o mapa que ele tem",
+          "outcomeWeights": {
+            "mago": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📰",
+          "label": "Pode entrar. Ele paga com notícia",
+          "outcomeWeights": {
+            "governante": 2,
+            "bobo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👻",
+          "label": "Digo que o castelo é assombrado e abro a porta bem devagar",
+          "outcomeWeights": {
+            "bobo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "Puxo um banco. Quem anda muito tem história",
+          "outcomeWeights": {
+            "bardo": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦶",
+          "label": "Água quente pros pés, depois a gente conversa",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "cavaleiro": 1
+          }
+        }
+      ],
+      "image": "question-a02bdb63d7a3f701.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Daqui a seiscentos anos vão lembrar de você como…",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌉",
+          "label": "Quem segurou a ponte",
+          "outcomeWeights": {
+            "cavaleiro": 2,
+            "curandeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💡",
+          "label": "Quem tava certo, só que cedo demais",
+          "outcomeWeights": {
+            "mago": 2,
+            "governante": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪧",
+          "label": "O nome de uma praça",
+          "outcomeWeights": {
+            "governante": 2,
+            "cavaleiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😛",
+          "label": "O retrato que tá mostrando a língua",
+          "outcomeWeights": {
+            "bobo": 2,
+            "bardo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎵",
+          "label": "A música que ninguém sabe quem fez",
+          "outcomeWeights": {
+            "bardo": 2,
+            "mago": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍯",
+          "label": "A receita de chá que a avó de todo mundo jura que funciona",
+          "outcomeWeights": {
+            "curandeiro": 2,
+            "bobo": 1
+          }
+        }
+      ],
+      "image": "question-22684f78266dae7d.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "cavaleiro",
+      "title": "Cavaleiro ou cavaleira",
+      "description": "Não era só subir no cavalo. A criança ia lá pelos sete anos servir mesa num castelo, virava escudeiro na adolescência e só depois de muita sela ganhava a espada. Um estágio de mais de dez anos, sem vale-transporte.\n\nVocê aguentaria, porque a sua palavra é contrato: disse que vai, vai, com chuva, gripe e ônibus lotado. E ainda compra briga que não é sua quando acha injusto.\n\nDe vez em quando confere se o dragão existe mesmo. Esse ano, umas três vezes, era só um mal-entendido no grupo.",
+      "image": "outcome-f719719767aea98c.webp"
+    },
+    {
+      "key": "mago",
+      "title": "Mago ou maga da torre",
+      "description": "Magia não tinha, mas tinha o mais parecido: muito rei mantinha astrólogo na corte pra perguntar o melhor dia de viajar, de casar e de começar guerra. O astrólogo errava bastante. Continuava no emprego.\n\nA sua torre é um quarto com catorze abas abertas. Você quer saber por que as coisas acontecem, lê até o rodapé, e é pra você que mandam “uma dúvida rapidinha” às onze da noite. Não é rapidinha, e você adora.\n\nDesce na hora do almoço. O povo lá embaixo gosta de você, mesmo sem entender metade.",
+      "image": "outcome-7fc4b46b0459b0bb.webp"
+    },
+    {
+      "key": "governante",
+      "title": "Quem senta no trono",
+      "description": "Sim, deu trono. Respira.\n\nLeonor da Aquitânia foi rainha da França, depois da Inglaterra, e com mais de setenta anos ainda atravessou os Pireneus pra buscar uma neta e fechar um casamento. Você lê isso e pensa “normal, alguém tinha que ir”. É você que faz a lista, chama a van e sabe quem é alérgico a camarão.\n\nReinar cansa e quase ninguém agradece na hora. Deixa outra pessoa escolher o restaurante uma vez. Vai ser ruim, e tudo bem.",
+      "image": "outcome-d191d75d32dd78b7.webp"
+    },
+    {
+      "key": "bobo",
+      "title": "Bobo da corte, o mais esperto do castelo",
+      "description": "Parece rebaixamento. Não é. O bobo era das poucas pessoas que podiam dizer na cara do rei que ele tava errado, desde que o salão risse antes.\n\nÉ o seu cargo em qualquer lugar. Você sente o clima pesado, acha a piada certa e, quando todo mundo para de rir, o problema já foi dito. Genial. E meio perigoso em entrevista de emprego.\n\nSó não esconde tudo na piada. Quando a coisa for séria com você, pode falar sem guizo. A gente escuta.",
+      "image": "outcome-faf495d5c8c9a825.webp"
+    },
+    {
+      "key": "bardo",
+      "title": "Bardo, com história pra cada parada",
+      "description": "Quem levava as histórias de vila em vila era músico. E não era coisa só de quem dormia na estrada: o rei D. Dinis, de Portugal, deixou mais de cem cantigas. No meio do expediente, provavelmente.\n\nVocê chega sem conhecer ninguém e sai com dois convites pra jantar. A viagem de três horas, contada por você, tem tempestade, bode na pista e um final, e quem tava junto prefere essa versão.\n\nÀs vezes deixa o outro contar também. Vai que o bode dele era melhor.",
+      "image": "outcome-744d85e47e4c1b34.webp"
+    },
+    {
+      "key": "curandeiro",
+      "title": "Curandeiro ou curandeira da aldeia",
+      "description": "Médico era raro, então era nessa porta que a aldeia batia. Muita erva não servia pra nada, mas algumas a ciência confirmou: a casca do salgueiro, por exemplo, é parente da aspirina.\n\nVocê percebe que alguém não tá bem pelo jeito de fechar a porta. Tem remédio na bolsa, caldo no congelador e a frase certa, que quase sempre é “quer que eu vá aí?”.\n\nE quem cuida de quem cuida? Essa pergunta tem uns mil anos. Responde ela marcando aquela consulta que você tá empurrando.",
+      "image": "outcome-b85d3e5c437ce190.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue lion~ | CAVALEIRO, / MAGO OU / BOBO? | 👑 🏰 🃏 | IDADE MÉDIA",
+    "q1": "gold rooster \"5:00\"",
+    "q2": "green 🐉 🔥 😱",
+    "q3": "hot 🍗 🕯️ 🎉",
+    "q4": "orange pug-pig 😤",
+    "q5": "purple 👑 👗 🤐",
+    "q6": "red 📜 👑 ✉️",
+    "q7": "grape 😬 🤫 ⚡",
+    "q8": "yellow 🍞 😢 🏰",
+    "q9": "indigo 🌙 🚪 🏰",
+    "q10": "teal 📜 🏛️ ⭐",
+    "cavaleiro": "blue 🐴 ⚔️",
+    "mago": "indigo 🔮 📖",
+    "governante": "gold 👑 📋",
+    "bobo": "hot 🃏 🤡",
+    "bardo": "orange 🪕 🎶",
+    "curandeiro": "green 🌿 🍵"
+  },
+  "cover": "cover-sf4162380f2790739.webp"
+}

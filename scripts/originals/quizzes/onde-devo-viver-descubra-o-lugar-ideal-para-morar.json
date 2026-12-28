@@ -1,0 +1,701 @@
+{
+  "slug": "onde-devo-viver-descubra-o-lugar-ideal-para-morar",
+  "type": "PERSONALITY",
+  "title": "Onde você deveria morar? Tem Lisboa, Osaka e uma cidade daqui",
+  "description": "Lisboa, Viena, Osaka, Vancouver, Nova York, Sydney, Cidade do Cabo ou Florianópolis? Dez perguntas sobre a sua rotina pra achar a sua cidade.",
+  "tags": [
+    "Personalidade",
+    "Viagem",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo já abriu um site de aluguel de um lugar em que nunca pisou. A janela era linda, você imaginou o café, imaginou o gato, fechou a aba e foi lavar a louça.\n\nA gente juntou oito cidades que dão esse tipo de sonho e trocou a pergunta: em vez de “qual é a mais bonita”, como você acorda, o que quer ver da janela e que inverno você aguenta. Uma delas dá pra ir de ônibus.",
+    "what_youll_learn": "Qual das oito tem o ritmo do seu dia, uma coisa verdadeira sobre ela (tem uma com pinguim na praia) e o defeito, que o site de aluguel não conta.",
+    "how_scoring_works": "Cada resposta vale 2 pontos pra uma cidade e 1 pra outra com o mesmo clima. No fim aparece a que somou mais. O teste não olha visto, salário nem passagem. Isso é com você e com a planilha."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "O que te acorda numa manhã boa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔔",
+          "label": "Um sino de igreja e alguém cantando na escada",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "O silêncio. Nem parece que tem vizinho",
+          "outcomeWeights": {
+            "viena": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍜",
+          "label": "Cheiro de comida na rua, às sete",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌲",
+          "label": "Cheiro de pinheiro molhado",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚨",
+          "label": "Buzina, sirene e vontade de sair",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦜",
+          "label": "Passarinho colorido gritando no fio",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        }
+      ],
+      "image": "question-ab0518b9fb720f17.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Escolhe um transporte pra vida",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚋",
+          "label": "Um bondinho amarelo que sobe ladeira",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏱️",
+          "label": "Um bonde que chega na hora. Na HORA",
+          "outcomeWeights": {
+            "viena": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛴️",
+          "label": "Balsa, com a prancha embaixo do braço",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥾",
+          "label": "O meu pé, numa trilha",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚇",
+          "label": "Metrô, inclusive de madrugada",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚙",
+          "label": "Um carro com areia no banco",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-c43d36e79caf55bf.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Domingo, uma da tarde",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐟",
+          "label": "Almoço que só acaba às cinco",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍰",
+          "label": "Bolo e jornal, sem ninguém me apressar",
+          "outcomeWeights": {
+            "viena": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍢",
+          "label": "Provei seis coisas em seis barracas",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "Grelha acesa, com o mar na frente",
+          "outcomeWeights": {
+            "sydney": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥪",
+          "label": "No alto de uma pedra, com um sanduíche",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥞",
+          "label": "Acordei agora. Até que horas servem café da manhã?",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-5cc05ee1f41595e4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Que bicho você quer de vizinho?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐧",
+          "label": "Pinguim. Na praia. É sério",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐈",
+          "label": "Um gato dormindo numa janela com azulejo",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🦝",
+          "label": "Um guaxinim que mexe no lixo e me encara",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐀",
+          "label": "Um rato de metrô com uma fatia de pizza",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦜",
+          "label": "Papagaio na varanda. Canguru não, todo mundo pergunta",
+          "outcomeWeights": {
+            "sydney": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦀",
+          "label": "Siri na beira da lagoa",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-82179bd6a6699425.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Que inverno você aceita?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "Nenhum",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌤️",
+          "label": "Um que seja quase primavera",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏔️",
+          "label": "Chuva na cidade e neve na montanha do lado",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎄",
+          "label": "Neve, luzinha de Natal e chocolate quente na praça",
+          "outcomeWeights": {
+            "viena": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍜",
+          "label": "Um frio que acaba num caldo fervendo",
+          "outcomeWeights": {
+            "osaka": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧥",
+          "label": "Casaco de manhã, manga curta no almoço",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-6f4948a9754b8430.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que você quer ver da janela?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👕",
+          "label": "Um rio, telhado laranja e roupa no varal",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⛰️",
+          "label": "Uma montanha reta em cima, feito mesa",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏮",
+          "label": "Letreiro piscando até de madrugada",
+          "outcomeWeights": {
+            "osaka": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏰",
+          "label": "Um palácio. Pode ser pequeno",
+          "outcomeWeights": {
+            "viena": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌲",
+          "label": "Floresta de um lado e prédio do outro",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌃",
+          "label": "Outras mil janelas acesas",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "osaka": 1
+          }
+        }
+      ],
+      "image": "question-bb14d55a1a8de80d.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Te chamaram pra um programa às seis da manhã",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏄",
+          "label": "Surfe antes do trabalho? Vou",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌄",
+          "label": "Ver o sol nascer do alto. Já tô de tênis",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐟",
+          "label": "Mercado de peixe. O café da manhã é lá",
+          "outcomeWeights": {
+            "osaka": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Só se for voltando da noite",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛶",
+          "label": "Remar num lago gelado. Por que não?",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎣",
+          "label": "Ajudar a puxar rede de pesca na praia",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "cidade_do_cabo": 1
+          }
+        }
+      ],
+      "image": "question-3d18b67e2a41cef2.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Que conversa você quer ouvir no ônibus?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👴",
+          "label": "“Meu avô já reclamava disso”",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍚",
+          "label": "“Você já comeu hoje?”",
+          "outcomeWeights": {
+            "osaka": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📖",
+          "label": "Nenhuma. Tá todo mundo lendo",
+          "outcomeWeights": {
+            "viena": 2,
+            "vancouver": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌐",
+          "label": "Seis línguas ao mesmo tempo",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🙏",
+          "label": "“Desculpa.” “Imagina, desculpa você”",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "“Como é que tá o mar hoje?”",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "sydney": 1
+          }
+        }
+      ],
+      "image": "question-7aa6dadfa5b8f52a.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Sobrou dinheiro no fim do mês. Foi pra onde?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍣",
+          "label": "Comida. De novo. Sem arrependimento",
+          "outcomeWeights": {
+            "osaka": 2,
+            "lisboa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎻",
+          "label": "Um concerto numa sala com lustre",
+          "outcomeWeights": {
+            "viena": 2,
+            "nova_york": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥾",
+          "label": "Uma bota nova de trilha",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Um musical, na última fila",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "viena": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏄‍♀️",
+          "label": "Uma prancha usada",
+          "outcomeWeights": {
+            "sydney": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "⛽",
+          "label": "Gasolina, pra ir sem destino pela costa",
+          "outcomeWeights": {
+            "cidade_do_cabo": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-f2b18bf246077d03.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que te faria ficar pra sempre?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥖",
+          "label": "Saberem o meu pedido na padaria",
+          "outcomeWeights": {
+            "lisboa": 2,
+            "florianopolis": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⚙️",
+          "label": "Tudo funcionar. Tudo",
+          "outcomeWeights": {
+            "viena": 2,
+            "osaka": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😂",
+          "label": "Rir alto na rua e ninguém estranhar",
+          "outcomeWeights": {
+            "osaka": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "Verde até onde a vista alcança",
+          "outcomeWeights": {
+            "vancouver": 2,
+            "cidade_do_cabo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚦",
+          "label": "Cada esquina parecer um começo",
+          "outcomeWeights": {
+            "nova_york": 2,
+            "sydney": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👵",
+          "label": "Dar pra almoçar com a minha mãe no feriado",
+          "outcomeWeights": {
+            "florianopolis": 2,
+            "lisboa": 1
+          }
+        }
+      ],
+      "image": "question-3a4839510070f5c4.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "lisboa",
+      "title": "Lisboa, com ladeira e pastel de nata",
+      "description": "São mais de 2.800 horas de sol por ano, e você ia passar boa parte delas numa mesa na calçada, jurando que já vai.\n\nA cidade desabou num terremoto em 1755, se levantou e pendurou a roupa no varal outra vez. Você entende desse tipo de coisa. Gosta de almoço comprido, de gente que reclama cantando e de falar português com quem vai fingir que não entendeu.\n\nO defeito é a subida. Toda rua é subida, inclusive a de volta. Leva um tênis bom.",
+      "image": "outcome-50de539337bd1516.webp"
+    },
+    {
+      "key": "viena",
+      "title": "Viena, onde tudo funciona",
+      "description": "Tem um ranking inglês das melhores cidades pra viver, e Viena ficou em primeiro em 2018, 2019, 2022, 2023 e 2024. Você leu isso e pensou “tá, mas e o bonde?”. Chega na hora.\n\nLá dá pra passar a tarde num café, com um bolo e um jornal, sem ninguém te olhar torto. Você gosta de silêncio, de prédio antigo bem cuidado e de marcar às quatro e ser às quatro.\n\nO defeito: no domingo o comércio fecha quase todo. Compra o pão no sábado.",
+      "image": "outcome-28e87e1624aa97ca.webp"
+    },
+    {
+      "key": "osaka",
+      "title": "Osaka, comer até falir",
+      "description": "Eles têm uma palavra pra isso, kuidaore: gastar tudo em comida até ficar sem nada. Falam com orgulho.\n\nDesde o tempo dos samurais a cidade é chamada de cozinha do Japão, e tem fama de ser a mais engraçada do país. Você ia se dar bem: come em pé, ri alto, aponta pra foto do cardápio e em uma semana o dono da barraca te chama pelo nome. Errado, mas chama.\n\nO defeito é o verão, abafado de um jeito que até brasileiro respeita.",
+      "image": "outcome-9e17a99d07ebe91a.webp"
+    },
+    {
+      "key": "vancouver",
+      "title": "Vancouver, entre a montanha e o mar",
+      "description": "Tem um parque enorme, quase todo de floresta, encostado no centro da cidade. Você sai do trabalho, anda um pouco e tá no mato.\n\nÉ pra quem precisa de verde por perto e de gente que pede desculpa quando você pisa no pé dela. Trilha de manhã, café de tarde, chuva em qualquer horário. Seu humor melhora dez pontos quando tem árvore, e lá tem árvore pra isso.\n\nO defeito é que chove quase o inverno inteiro. Compra uma capa boa. Boa mesmo.",
+      "image": "outcome-635bc1caec006721.webp"
+    },
+    {
+      "key": "nova_york",
+      "title": "Nova York, às três da manhã",
+      "description": "Mais de oito milhões de habitantes, e às três da manhã uns vinte tão na mesma esquina que você, comendo.\n\nVocê quer começar de novo toda segunda, ver um musical da última fila, jantar comida de um país que não sabe achar no mapa e voltar a pé conversando. Cidade pequena te dá coceira. Silêncio te dá sono.\n\nO defeito é o aluguel. A gente nem vai escrever o valor aqui, pra não estragar o momento.",
+      "image": "outcome-a1220d64fe7e61b2.webp"
+    },
+    {
+      "key": "sydney",
+      "title": "Sydney, com a prancha na balsa",
+      "description": "São mais de cem praias. Dá pra passar o verão sem repetir, e o verão deles é em dezembro, igual ao seu.\n\nVocê acorda cedo sem despertador quando tem mar no caminho. Lá tem quem surfe antes do expediente, atravesse a baía de balsa e chegue na reunião com o cabelo molhado. Ninguém comenta.\n\nO defeito é a distância: é quase um dia inteiro de avião. Mas pensa que lá já é amanhã. Você liga pra casa e conta como foi.",
+      "image": "outcome-0b1c1ca42f084989.webp"
+    },
+    {
+      "key": "cidade_do_cabo",
+      "title": "Cidade do Cabo, com pinguim na praia",
+      "description": "A montanha de lá tem o topo reto, feito mesa. Quando a nuvem desce por cima, o povo diz que puseram a toalha.\n\nTem pinguim morando na praia, flor que não nasce em nenhum outro lugar do mundo e uma estrada colada no mar que você ia querer fazer com o vidro aberto. Roteiro fechado te irrita. Você quer acordar e decidir: pedra ou água?\n\nO defeito é a água, linda e gelada. Dá um grito e entra.",
+      "image": "outcome-72063909b0314902.webp"
+    },
+    {
+      "key": "florianopolis",
+      "title": "Florianópolis, que dá pra ir de ônibus",
+      "description": "Você rodou o mundo inteiro e era aqui.\n\nQuase toda a cidade fica numa ilha, com dezenas de praias, e no outono começa a pesca da tainha, com o povo na areia ajudando a puxar a rede. O apelido, Ilha da Magia, pegou com a ajuda das histórias de bruxa que o Franklin Cascaes passou a vida anotando. Você quer mudar tudo, contanto que tenha feijão, sotaque e a sua família a uma passagem de distância.\n\nO defeito é a ponte às seis da tarde. Nem bruxa resolve.",
+      "image": "outcome-6bd66e29d3befd4c.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan snail*1.6 | ONDE VOCÊ / DEVERIA / MORAR? | 🌍 🧳 🏠 | 8 CIDADES",
+    "q1": "yellow 🌅 🪟 ☕",
+    "q2": "teal 🚋 🚲 ⛴️",
+    "q3": "orange 🍽️ ☀️ 😌",
+    "q4": "green 🐾 🏡 👀",
+    "q5": "cyan ❄️ 🧣 🌧️",
+    "q6": "purple 🪟 🌆 ⛰️",
+    "q7": "blue ⏰ \"6:00\" 🎒",
+    "q8": "hot 🚌 💬 👂",
+    "q9": "lime 💸 🛍️ 🎭",
+    "q10": "grape 🏠 ❤️ 🗝️",
+    "lisboa": "orange 🚋 ☀️",
+    "viena": "red 🎻 ☕",
+    "osaka": "hot 🍢 🏮",
+    "vancouver": "green 🌲 🏔️",
+    "nova_york": "yellow 🗽 🌃",
+    "sydney": "cyan 🏄 🌊",
+    "cidade_do_cabo": "teal ⛰️ 🐧",
+    "florianopolis": "lime 🏝️ 🌉"
+  },
+  "cover": "cover-se0bf9374e0ca3dc2.webp"
+}
