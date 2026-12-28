@@ -1,0 +1,701 @@
+{
+  "slug": "qual-e-o-seu-coquetel-exclusivo-descubra-seu-drink-perfeito",
+  "type": "PERSONALITY",
+  "title": "Qual drink é você? Caipirinha, negroni e mais 6 (só pra maior de 18)",
+  "description": "Caipirinha, mojito, margarita, negroni ou moscow mule? Dez perguntas sobre o seu jeito, e todo resultado vem com a versão sem álcool. Pra maiores de 18.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Comida"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Esse é pra quem já fez 18, e não é convite pra beber: é sobre personalidade. Tem drink que nasceu de um encalhe de estoque, tem um que virou reclamação de freguês e tem um que, por decreto, só pode ser do Brasil. Cada um tem um jeito, igual gente.\n\nAs perguntas são de festa à fantasia, de sala e de fim de noite. E todos os resultados trazem uma versão sem álcool, que combina com você do mesmo jeito. Quem bebe não dirige, e quem não quer beber não precisa explicar.",
+    "what_youll_learn": "Qual dos oito clássicos tem a sua personalidade, uma história curta dele (algumas o próprio bar inventou) e como fazer uma versão sem álcool em casa.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um drink e 1 pra outro. Ganha o que somar mais. Nada aqui mede quanto você bebe, nem quer saber. Só mede quanto tempo você demora pra se arrumar."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Festa à fantasia. Você vai de quê?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪘",
+          "label": "De pandeiro",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌺",
+          "label": "Flor na orelha e pronto",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕴️",
+          "label": "De preto. A fantasia é “não interessa”",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎩",
+          "label": "A mesma de 1998, que ainda serve",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "💀",
+          "label": "Caveira mexicana, com muito glitter",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "☕",
+          "label": "De caneca. Sim, de caneca",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        }
+      ],
+      "image": "question-d35b5e1938977b59.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Qual é o seu lugar na casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌳",
+          "label": "O quintal",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪴",
+          "label": "A varanda, com as plantas",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "A poltrona. Ela tem a minha forma",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍳",
+          "label": "Em pé na cozinha, onde a conversa é melhor",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪞",
+          "label": "Na frente do espelho, ajeitando a gola",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🫒",
+          "label": "Na mesa, com queijo, azeitona e opinião",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        }
+      ],
+      "image": "question-19efe96da94e019d.webp"
+    },
+    {
+      "id": "q3",
+      "title": "“Você é uma pessoa difícil”, disseram",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😌",
+          "label": "“Que bom que você notou”",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "“Eu? Senta aqui, come um negócio”",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍋",
+          "label": "“Difícil não. É só o limão”",
+          "outcomeWeights": {
+            "margarita": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💭",
+          "label": "Fico uma semana pensando nisso",
+          "outcomeWeights": {
+            "mojito": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🧊",
+          "label": "“Difícil é achar gelo bonito”",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔁",
+          "label": "“Prova de novo”",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        }
+      ],
+      "image": "question-5f2753d842475ee2.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Que música toca quando você entra?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪘",
+          "label": "Samba de roda, com erro e tudo",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💃",
+          "label": "Salsa, às onze da manhã",
+          "outcomeWeights": {
+            "mojito": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎷",
+          "label": "Jazz, bem baixinho",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎤",
+          "label": "Aquela que todo mundo canta errado",
+          "outcomeWeights": {
+            "margarita": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕵️",
+          "label": "Trilha de filme de espião",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌊",
+          "label": "Uma de praia, mesmo em julho",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        }
+      ],
+      "image": "question-dfc4ab62a6da863a.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Você marcou com alguém às oito",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧴",
+          "label": "19h55, com perfume",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛁",
+          "label": "Oito é quando eu começo a me arrumar",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙋",
+          "label": "Cheguei e já conheço o lugar inteiro",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👥",
+          "label": "Oito e pouco. Levei gente",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🕗",
+          "label": "Oito em ponto, na mesa do fundo",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌅",
+          "label": "Fui andando e parei pra ver o mar",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-a489639c8b54ee53.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que você repara primeiro numa pessoa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😄",
+          "label": "Se ri fácil",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👞",
+          "label": "O sapato",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏳",
+          "label": "Se ainda tem assunto depois de dez minutos",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤵",
+          "label": "Como ela trata quem tá servindo",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔀",
+          "label": "Se topa mudar o plano no meio",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌳",
+          "label": "Se tá com calor. Aí eu ofereço a sombra",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-7bf9802eef0078c1.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Que foto das férias você posta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦶",
+          "label": "Rede, mar e o meu pé",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤫",
+          "label": "Nenhuma. Mando pra três pessoas",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛲",
+          "label": "Uma praça velha e uma mesa na calçada",
+          "outcomeWeights": {
+            "negroni": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👯",
+          "label": "Eu com cinco pessoas que conheci ontem",
+          "outcomeWeights": {
+            "margarita": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍉",
+          "label": "Feira, fruta e a minha cara queimada de sol",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥶",
+          "label": "Um lugar gelado. Eu tava de chinelo",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-f01ffb71c497b55e.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Deu tudo errado no jantar que você fez",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍋",
+          "label": "Espremo mais um limão e sirvo",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥘",
+          "label": "Invento outro prato com o que sobrou",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😎",
+          "label": "Finjo que era pra ser assim",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "Volto pra receita original",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤌",
+          "label": "Reclamo, com elegância",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌿",
+          "label": "Vou tomar um ar e volto com folha no cabelo",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        }
+      ],
+      "image": "question-6ec06887da389f4f.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Qual elogio acerta em cheio?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "“Com você não tem tempo ruim”",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👑",
+          "label": "“Que classe”",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕰️",
+          "label": "“Você não mudou nada”",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "caipirinha": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📖",
+          "label": "“Com você tudo vira história”",
+          "outcomeWeights": {
+            "margarita": 2,
+            "moscow_mule": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍃",
+          "label": "“Dá vontade de respirar fundo perto de você”",
+          "outcomeWeights": {
+            "mojito": 2,
+            "pina_colada": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎓",
+          "label": "“Demorei pra te entender, e valeu a pena”",
+          "outcomeWeights": {
+            "negroni": 2,
+            "dry_martini": 1
+          }
+        }
+      ],
+      "image": "question-d6a8bce6b8cb6a33.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Fim de noite. Cadê você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Cantando na calçada",
+          "outcomeWeights": {
+            "caipirinha": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💨",
+          "label": "Já fui. Ninguém viu a hora",
+          "outcomeWeights": {
+            "dry_martini": 2,
+            "negroni": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏖️",
+          "label": "Dormindo na cadeira de praia",
+          "outcomeWeights": {
+            "pina_colada": 2,
+            "mojito": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "Na última conversa, a que importa",
+          "outcomeWeights": {
+            "negroni": 2,
+            "old_fashioned": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥐",
+          "label": "Chamando o pessoal pra tomar café da manhã",
+          "outcomeWeights": {
+            "moscow_mule": 2,
+            "margarita": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Ajudando a guardar as cadeiras",
+          "outcomeWeights": {
+            "old_fashioned": 2,
+            "mojito": 1
+          }
+        }
+      ],
+      "image": "question-c8415c0cceb347cc.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "caipirinha",
+      "title": "Caipirinha, patrimônio da laje",
+      "description": "Tem até decreto: caipirinha é bebida típica do Brasil, com cachaça, limão e açúcar. O resto é imitação com guarda-chuvinha.\n\nVocê é fácil de fazer e impossível de copiar. Chega com gente, canta na calçada, ri da própria desgraça e transforma laje em evento. Azeda um pouco quando a fila não anda, e passa.\n\nSó não confunde “tá tudo bem” com “eu tô bem”. A primeira você fala pros outros.\n\nSem álcool: limão espremido na hora, açúcar, muito gelo e água com gás.",
+      "image": "outcome-ff820fb461f372de.webp"
+    },
+    {
+      "key": "mojito",
+      "title": "Mojito, com folha no cabelo",
+      "description": "É de Cuba: hortelã, limão, açúcar, rum e água com gás. Refresca até em foto.\n\nVocê areja o lugar. Chega num ambiente pesado e alguém abre a janela sem saber por quê. Gosta de planta, de varanda, de mudar o caminho pra passar perto da água, e não entende quem almoça olhando pra parede.\n\nSó cuidado com quem te amassa demais. Hortelã boa a gente aperta de leve.\n\nSem álcool ele tem até nome próprio, nojito: hortelã, limão, açúcar, gás e gelo. Quase ninguém percebe a diferença.",
+      "image": "outcome-2503e22380b61d54.webp"
+    },
+    {
+      "key": "margarita",
+      "title": "Margarita, com sal na borda",
+      "description": "Umas cinco pessoas juram que inventaram essa, e cada uma tem uma história melhor que a outra. Só podia ser você.\n\nTopa tudo, muda o plano no meio, conhece cinco desconhecidos e leva todos pro café da manhã. Por dentro é puro equilíbrio: doce, azedo e salgado na mesma frase. Quem só viu o glitter perdeu a melhor parte.\n\nDorme cedo uma vez essa semana. A festa não acaba sem você, a gente segura.\n\nSem álcool: suco de limão e de laranja, um pouco de açúcar, gelo batido e o sal na borda, que é o que importa.",
+      "image": "outcome-365a18551585f920.webp"
+    },
+    {
+      "key": "pina_colada",
+      "title": "Piña colada, em horário de praia",
+      "description": "É a bebida oficial de Porto Rico desde 1978, e lá tem mais de um lugar brigando pra dizer que inventou. Enquanto eles brigam, você tá na rede.\n\nAbacaxi, coco e nenhuma pressa. Você marca às oito, começa a se arrumar às oito e chega tão de bem com a vida que ninguém lembra de reclamar. Tem doçura de sobra e não pede desculpa por isso.\n\nUm favor: responde quem tá esperando. “Tô chegando” não vale. A gente sabe que você tá de toalha.\n\nSem álcool é quase uma sobremesa: abacaxi, leite de coco e gelo no liquidificador.",
+      "image": "outcome-62455671dc595386.webp"
+    },
+    {
+      "key": "negroni",
+      "title": "Negroni, gosto que se aprende",
+      "description": "Contam que nasceu em Florença, por volta de 1919, quando um conde pediu o drink de sempre, só que mais forte. O conde ninguém consegue provar direito. A receita, sim, e é teimosa: três partes iguais e pronto.\n\nVocê também não se adoça pra agradar. Tem opinião, tem amargor e tem uma mesa no fundo onde acontece a melhor conversa da noite. Quem não gostou de cara volta em dois anos pedindo desculpa.\n\nDá um sorriso na chegada. Economiza os dois anos.\n\nSem álcool: suco de laranja, um pouco de toranja e água tônica, que já vem com o amargo.",
+      "image": "outcome-176d20d99d88c056.webp"
+    },
+    {
+      "key": "old_fashioned",
+      "title": "Old fashioned, do jeito antigo",
+      "description": "O nome nasceu de uma reclamação: no século 19 os bares começaram a inventar moda, e o freguês pedia “faz do jeito antigo”. É você no restaurante quando trocam o cardápio por um código.\n\nTem uma poltrona, uma jaqueta boa e cinco amizades de vinte anos. Repara em como a pessoa trata o garçom e decide tudo por aí. Fica até o fim pra ajudar a guardar as cadeiras.\n\nExperimenta uma novidade esse mês. Se for ruim, você ganha uma reclamação nova.\n\nSem álcool: chá preto forte e gelado, casca de laranja e um tiquinho de açúcar. No copo baixo, claro.",
+      "image": "outcome-5d31227b18bbacb8.webp"
+    },
+    {
+      "key": "dry_martini",
+      "title": "Dry martini, com uma azeitona só",
+      "description": "Já tinha receita com esse nome num livro de Paris em 1904. Desde então o povo discute um assunto só: quanto de vermute. Pouco. Não, menos.\n\nVocê é assim, de tirar em vez de pôr. Roupa simples e certa, frase curta, saída sem despedida. Dizem que é frieza. É edição.\n\nDe vez em quando deixa sobrar alguma coisa: uma piada boba, uma hora a mais. Elegância também derruba farelo no colo.\n\nSem álcool: água tônica bem gelada, umas gotas de limão e um pouco da água da azeitona, na taça bonita.",
+      "image": "outcome-99caea7f4434461a.webp"
+    },
+    {
+      "key": "moscow_mule",
+      "title": "Moscow mule, na caneca de cobre",
+      "description": "De Moscou não tem nada. É dos Estados Unidos, dos anos 1940, e contam que nasceu de um encalhe: um tinha vodca parada, o outro tinha refrigerante de gengibre parado.\n\nÉ a sua biografia. Você junta sobra com sobra e sai uma ideia boa. Se enturma em qualquer lugar, vai pro frio de chinelo e acha improvisar mais divertido do que planejar.\n\nTermina um plano até o fim, só pra ver como é. Tem gente que diz que é bom.\n\nSem álcool é quase igual: refrigerante de gengibre, limão e muito gelo, na caneca. A caneca faz metade do serviço.",
+      "image": "outcome-cab4ca0348c0d775.webp"
+    }
+  ],
+  "art": {
+    "cover": "orange toucan | QUAL / DRINK / É VOCÊ? | 🍹 🍋 🧊 | SÓ PRA +18",
+    "q1": "hot 🎭 🎉 👗",
+    "q2": "orange 🏠 🪑 🛋️",
+    "q3": "red 😏 🗣️ 💅",
+    "q4": "purple 🎧 🎶 💿",
+    "q5": "teal ⏰ \"20:00\" 🚪",
+    "q6": "pink 👀 💬 ✨",
+    "q7": "cyan 📸 🏖️ 🌅",
+    "q8": "blue 🌧️ 🔧 😅",
+    "q9": "yellow ⭐ 💛 😊",
+    "q10": "indigo 🌙 🌃 👋",
+    "caipirinha": "lime 🍋 🎉",
+    "mojito": "green 🌿 💧",
+    "margarita": "yellow 🧂 🍋",
+    "pina_colada": "gold 🍍 🥥",
+    "negroni": "red 🍊 😏",
+    "old_fashioned": "brown 🥃 🧊",
+    "dry_martini": "ice 🍸 🫒",
+    "moscow_mule": "orange 🧊 🍋"
+  },
+  "cover": "cover-scc01969489116dfd.webp"
+}

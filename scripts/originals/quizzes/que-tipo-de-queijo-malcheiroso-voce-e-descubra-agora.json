@@ -1,0 +1,687 @@
+{
+  "slug": "que-tipo-de-queijo-malcheiroso-voce-e-descubra-agora",
+  "type": "PERSONALITY",
+  "title": "Que queijo fedido é você? Um deles atrai mosquito da malária",
+  "description": "Époisses, Limburger, Stinking Bishop, Vieux-Boulogne, Taleggio ou Munster? Dez perguntas pra saber que queijo de cheiro forte tem a sua personalidade.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Comida"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Existe um grupo de queijos que o povo sente antes de ver. A casca é lavada durante semanas, com água e sal, com cerveja ou com aguardente, e nela cresce uma bactéria parente daquela que mora no pé. Sim, no pé. É dali que vem o cheiro.\n\nE são deliciosos! Quem prova uma vez costuma voltar. A gente achou isso a cara de muita gente: assusta na porta e conquista na mesa. E pode ficar em paz, que ninguém aqui vai cheirar você.",
+    "what_youll_learn": "Qual dos seis queijos mais fedidos da Europa é você, a história de cada um (tem prêmio de ciência, tem monge e tem desenho de massinha) e por que quem te conhece de verdade não troca por mussarela.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um queijo e 1 pra outro da mesma prateleira. O mais pontuado é você. Cheiro forte aqui é elogio. No ônibus, não."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Você entrou no elevador",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💨",
+          "label": "Já sabiam que era eu antes de a porta abrir",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤗",
+          "label": "Cumprimento todo mundo de bem perto",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "Não falo nada. O meu almoço fala por mim",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏢",
+          "label": "Conto como era esse prédio em 1982",
+          "outcomeWeights": {
+            "munster": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Fizeram cara feia. Eu sei o meu valor",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "Rio de uma coisa que eu lembrei. O povo ri junto, com medo",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-b79b66584858b213.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Seu tênis depois de um dia inteiro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚷",
+          "label": "Mora na varanda, por decisão da família",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "Normal. NORMAL. Por que vocês tão rindo?",
+          "outcomeWeights": {
+            "limburger": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧴",
+          "label": "Passo talco. Tenho um ritual",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Por fora é um horror. Por dentro até que não",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "É o mesmo desde a escola. Tem história",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌧️",
+          "label": "Molhou, secou, molhou, secou. Ficou perfeito",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-d1057071ce7f2bcb.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Que primeira impressão você causa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😱",
+          "label": "Susto",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💘",
+          "label": "“Nossa. Quem é?”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤐",
+          "label": "A errada. Espera eu falar",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪑",
+          "label": "A de quem já tava aqui antes de a festa começar",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Metade ama, metade abre a janela",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤣",
+          "label": "Gargalhada",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "munster": 1
+          }
+        }
+      ],
+      "image": "question-a139f35888e63b71.webp"
+    },
+    {
+      "id": "q4",
+      "title": "A festa tá acabando. E você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥄",
+          "label": "Conversando bem pertinho, com uma colher na mão",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛋️",
+          "label": "Não fui embora. Nem vou",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧽",
+          "label": "Lavando a louça e contando como era antigamente",
+          "outcomeWeights": {
+            "munster": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤝",
+          "label": "Com mais amigos do que quando cheguei. Foi devagar",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪩",
+          "label": "Em cima da cadeira",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗯️",
+          "label": "No meio de uma discussão sobre mim",
+          "outcomeWeights": {
+            "limburger": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-354e8b775070570c.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Alguém te criticou na frente dos outros",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📜",
+          "label": "Valeu, vou pôr no currículo",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫠",
+          "label": "Derreto. Primeiro de raiva, depois de carinho",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍴",
+          "label": "“Prova antes de falar”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👵",
+          "label": "“Diziam a mesma coisa da minha avó”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😏",
+          "label": "“E você continua aqui, né?”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "Rio tão alto que a pessoa pede desculpa",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "munster": 1
+          }
+        }
+      ],
+      "image": "question-eff1d01889b3a9d8.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que tem na sua geladeira?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☣️",
+          "label": "Um pote que a gente combinou de não abrir",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛍️",
+          "label": "Uma coisa embrulhada em três sacos. Não adiantou",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍮",
+          "label": "Uma sobremesa escondida atrás da couve",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏷️",
+          "label": "Comida da minha mãe, com etiqueta",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍳",
+          "label": "Parece que não tem nada. Sai um jantar em dez minutos",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍐",
+          "label": "Uma pera. Não me pergunta por que uma pera",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-847172771c185c09.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um talento seu",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚶",
+          "label": "Entrar num lugar lotado e ganhar espaço",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧲",
+          "label": "Convencer quem tava de cara feia",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌤️",
+          "label": "Melhorar depois de uma semana difícil",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍚",
+          "label": "Fazer do mesmo jeito há anos e dar certo",
+          "outcomeWeights": {
+            "munster": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛡️",
+          "label": "Aguentar piada sem perder o sono",
+          "outcomeWeights": {
+            "limburger": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Transformar filme triste em comédia",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "epoisses": 1
+          }
+        }
+      ],
+      "image": "question-f23bdeb1bca7dc01.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Seis horas de ônibus. Quem sentou do seu lado?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "Ninguém. Eu viajo com duas poltronas",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📱",
+          "label": "Alguém que no fim me deu o telefone",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍱",
+          "label": "Uma senhora que dividiu a marmita",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Um primo. Eu tenho primo em todo ônibus",
+          "outcomeWeights": {
+            "munster": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦟",
+          "label": "Um mosquito",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧒",
+          "label": "Uma criança, e a gente fez barulho as seis horas",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "taleggio": 1
+          }
+        }
+      ],
+      "image": "question-95121e496f9d63ce.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Como te apresentam?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🙌",
+          "label": "“Não se assusta, é gente boa”",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍯",
+          "label": "“Cuidado que vicia”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌋",
+          "label": "“Fala baixinho assim, mas espera”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "munster": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏠",
+          "label": "“Essa amizade vem de família”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "❤️",
+          "label": "“Tem gente que não aguenta. Eu amo”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "vieux_boulogne": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎬",
+          "label": "“Lembra daquela história? Foi essa pessoa”",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "limburger": 1
+          }
+        }
+      ],
+      "image": "question-7df7b077b6a7383f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Que frase vai na sua embalagem?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪟",
+          "label": "“Abrir com a janela aberta”",
+          "outcomeWeights": {
+            "vieux_boulogne": 2,
+            "limburger": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥄",
+          "label": "“Servir de colher”",
+          "outcomeWeights": {
+            "epoisses": 2,
+            "taleggio": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "“Melhor do que parece”",
+          "outcomeWeights": {
+            "taleggio": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⛪",
+          "label": "“Receita de mosteiro”",
+          "outcomeWeights": {
+            "munster": 2,
+            "epoisses": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚫",
+          "label": "“Não devolvemos o dinheiro”",
+          "outcomeWeights": {
+            "limburger": 2,
+            "stinking_bishop": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "😂",
+          "label": "“Pode conter gargalhada”",
+          "outcomeWeights": {
+            "stinking_bishop": 2,
+            "vieux_boulogne": 1
+          }
+        }
+      ],
+      "image": "question-956c96008654bf03.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "epoisses",
+      "title": "Époisses, de comer de colher",
+      "description": "É da Borgonha, na França, lavado com aguardente de uva, e fica tão cremoso que se come de colher. Contam que Napoleão adorava. Contam também que é proibido levar no transporte público de lá, e essa é lenda.\n\nVocê é igual: sentem de longe, acham que é demais, chegam perto e não largam mais. Abraça apertado, fala pertinho e chora em propaganda de margarina.\n\nTem gente que só aguenta uma colherada por dia, e tudo bem. Não é rejeição, é digestão.",
+      "image": "outcome-e6b6a492654704e6.webp"
+    },
+    {
+      "key": "limburger",
+      "title": "Limburger, o preferido dos mosquitos",
+      "description": "Cientistas testaram e viram que o mosquito da malária gosta do cheiro dele tanto quanto gosta do cheiro de chulé. O estudo ganhou o Ig Nobel, aquele prêmio pra pesquisa que primeiro faz rir e depois faz pensar.\n\nVocê também já virou piada e usou a piada a seu favor. Não muda de jeito pra agradar visita, aguenta apelido sem perder o sono, e quem gosta de você gosta com convicção.\n\nContinua assim. Só põe o tênis pra tomar um sol.",
+      "image": "outcome-0f398ac5ee65992a.webp"
+    },
+    {
+      "key": "stinking_bishop",
+      "title": "Stinking Bishop, o bispo fedorento",
+      "description": "O nome parece ofensa, mas vem de uma pera inglesa. É com a bebida feita dela que lavam a casca. E num filme de massinha é o cheiro dele que ressuscita o Wallace, o do Wallace e Gromit.\n\nÉ muita história pra um queijo só, e você é assim. Tudo o que te acontece vira caso, você ri antes de terminar, e no dia seguinte a mesa inteira tá repetindo a sua frase.\n\nDe vez em quando conta uma sem final engraçado. O pessoal também quer ouvir essa.",
+      "image": "outcome-ebbed3cc9fe09f9c.webp"
+    },
+    {
+      "key": "vieux_boulogne",
+      "title": "Vieux-Boulogne, o campeão do cheiro",
+      "description": "Em 2004 uma universidade inglesa botou quinze queijos fedidos pra competir, com um nariz eletrônico e um grupo de gente corajosa cheirando. Ele ficou em primeiro. Nasceu em 1982, é lavado com cerveja, e já chegou ganhando de queijo com séculos de história.\n\nVocê entra e o lugar percebe. Fala alto, ocupa, opina, e a primeira reação é um passinho pra trás. A segunda é voltar, porque é do seu lado que as coisas acontecem.\n\nCom quem acabou de te conhecer, deixa a pessoa chegar no tempo dela. Ela chega.",
+      "image": "outcome-5f5d192d5da8de79.webp"
+    },
+    {
+      "key": "taleggio",
+      "title": "Taleggio, só o cheiro assusta",
+      "description": "Vem da Lombardia, na Itália, e fica descansando enquanto alguém lava a casca com água e sal. O cheiro avisa uma coisa e o gosto diz outra: por dentro ele é suave, macio, quase tímido.\n\nVocê também tem a cara errada. Parece que tá com raiva e só tá pensando no ônibus. Quem passa dos primeiros dez minutos descobre a pessoa mais fácil do mundo de conviver.\n\nDá uma ajudinha: um “oi” na chegada economiza uns seis meses de mal-entendido.",
+      "image": "outcome-34fdb9d17f90da52.webp"
+    },
+    {
+      "key": "munster",
+      "title": "Munster, receita de família",
+      "description": "Nasceu nos Vosges, na França, e o nome vem de “mosteiro”, porque eram os monges que faziam. Lá ainda servem com batata e cominho, do jeito de sempre.\n\n“Do jeito de sempre” é a sua religião. Você faz o arroz da sua avó, guarda o caderno dela, sabe quem é primo de quem e sofre quando trocam o sofá de lugar. A família funciona porque você lembra.\n\nInventa uma receita nova esse mês. A da sua avó também foi nova um dia.",
+      "image": "outcome-2718f66fa0ae2659.webp"
+    }
+  ],
+  "art": {
+    "cover": "yellow llama-laughing | QUE QUEIJO / FEDIDO / É VOCÊ? | 🧀 👃 🤢 | TAMPA O NARIZ",
+    "q1": "yellow 🛗 👃 😳",
+    "q2": "lime 👟 🤢 ☁️",
+    "q3": "hot 👀 😬 💬",
+    "q4": "orange 🎈 🌙 🍽️",
+    "q5": "red 😤 💬 🔥",
+    "q6": "cyan 🧊 🧀 👀",
+    "q7": "green ⭐ 😎 🎯",
+    "q8": "blue 🚌 🪟 😴",
+    "q9": "purple 🗣️ 🎤 ✨",
+    "q10": "brown 📦 🏷️ 🧀",
+    "epoisses": "orange 🧀 🥄",
+    "limburger": "lime 🧀 🦟",
+    "stinking_bishop": "purple 🧀 🍐",
+    "vieux_boulogne": "hot 🧀 💨",
+    "taleggio": "yellow 🧀 🤫",
+    "munster": "green 🧀 ⛪"
+  },
+  "cover": "cover-sbd172e9179b77b94.webp"
+}

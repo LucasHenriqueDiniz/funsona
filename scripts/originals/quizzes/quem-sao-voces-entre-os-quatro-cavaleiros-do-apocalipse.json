@@ -1,0 +1,493 @@
+{
+  "slug": "quem-sao-voces-entre-os-quatro-cavaleiros-do-apocalipse",
+  "type": "PERSONALITY",
+  "title": "Qual cavaleiro do Apocalipse você é? O cavalo já tá esperando",
+  "description": "Conquista, Guerra, Fome ou Morte? Um deles é bem mais calmo do que parece. Dez perguntas sem susto pra saber em qual dos quatro cavalos você monta.",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Os quatro estão no capítulo 6 do Apocalipse, o último livro da Bíblia. Cada um vem num cavalo de uma cor. Três trazem uma coisa na mão: um arco, uma espada, uma balança. O quarto não traz nada, e é o único com o nome escrito.\n\nAqui não tem previsão nem fim do mundo. A gente pegou os cavalos, as cores e o que cada um carrega, e perguntou de reunião de condomínio, jogo de tabuleiro e pote na geladeira.",
+    "what_youll_learn": "Em qual cavalo você ia, o que o texto conta de cada cavaleiro e onde ele aparece na sua semana. De brinde, por que o cavalo da Morte tem quase a cor de uma samambaia.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um cavaleiro e 1 pra outro. Quem somar mais leva a sela. Vale chamar mais três amigos e ver se fecha o quarteto. Se saírem dois iguais, dividam o cavalo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Primeiro o mais importante: escolhe um cavalo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤍",
+          "label": "O branco. Fica ótimo em foto",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "❤️",
+          "label": "O vermelho, que já tá querendo sair",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🖤",
+          "label": "O preto, que come pouco",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💚",
+          "label": "Aquele meio esverdeado que ninguém escolheu",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-cc657af8e4bd4957.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Reunião de condomínio",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗝️",
+          "label": "Saí de lá mandando no prédio. Eu só fui entregar uma chave",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥊",
+          "label": "A vaga da garagem é comigo mesmo. Pode vir",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧾",
+          "label": "Quero ver a nota do elevador, item por item",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤫",
+          "label": "Falei uma vez só, no fim, e a reunião acabou",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-b8455c92346c2154.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Jogo de tabuleiro com a família",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚩",
+          "label": "Já tô com metade do mapa",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💥",
+          "label": "A mesa virou. Quem virou não importa",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏦",
+          "label": "Eu sou o banco, e o banco não erra",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌙",
+          "label": "Espero todo mundo cansar e ganho às duas da manhã",
+          "outcomeWeights": {
+            "morte": 2,
+            "conquista": 1
+          }
+        }
+      ],
+      "image": "question-d129c423c5d98dc1.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Ninguém consegue escolher o filme",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "▶️",
+          "label": "Escolhi. Já tá passando",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📢",
+          "label": "Defendi o meu até alguém chorar",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🆓",
+          "label": "O que já tá incluso. Alugar, jamais",
+          "outcomeWeights": {
+            "fome": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💤",
+          "label": "Tanto faz, todo filme acaba",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-3e7333299739a715.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Mexeram no seu pote na geladeira",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏴",
+          "label": "Agora a geladeira inteira é minha",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔎",
+          "label": "Quem foi? QUEM FOI?",
+          "outcomeWeights": {
+            "guerra": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫒",
+          "label": "Eu tinha contado as azeitonas",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙂",
+          "label": "Só sorri. Devolveram no mesmo dia",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-df8eac8014407fc8.webp"
+    },
+    {
+      "id": "q6",
+      "title": "O que o povo sente quando você entra na sala?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚀",
+          "label": "Que agora vai",
+          "outcomeWeights": {
+            "conquista": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍿",
+          "label": "Que vai ter assunto",
+          "outcomeWeights": {
+            "guerra": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💳",
+          "label": "Que é melhor esconder o recibo",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Um silêncio. Aí alguém oferece café",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-8d418514fee5f759.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Promoção relâmpago no shopping",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥇",
+          "label": "Fui a primeira pessoa a entrar. Nem sei o que vende",
+          "outcomeWeights": {
+            "conquista": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍟",
+          "label": "Disputei uma fritadeira com uma senhora. Que guerreira aquela senhora",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "Tava mais barato em agosto. Tenho foto",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Eu espero. Loja também fecha",
+          "outcomeWeights": {
+            "morte": 2,
+            "fome": 1
+          }
+        }
+      ],
+      "image": "question-f83700d063cf41ee.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Trabalho em grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Já dividi as partes. De nada",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😤",
+          "label": "Discuti com quem não fez nada. Foi bom",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📊",
+          "label": "Tenho anotado quem fez quanto",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏰",
+          "label": "Eu sou o prazo. O povo me vê e lembra",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-258ff088e9c1b130.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Fila do banheiro na festa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪜",
+          "label": "Abri outra fila, no banheiro de cima",
+          "outcomeWeights": {
+            "conquista": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "✊",
+          "label": "“TEM GENTE DEMORANDO AÍ DENTRO!”",
+          "outcomeWeights": {
+            "guerra": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🚱",
+          "label": "Nem bebi nada, a água tava seis reais",
+          "outcomeWeights": {
+            "fome": 2,
+            "guerra": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "A minha vez chega. A de todo mundo chega",
+          "outcomeWeights": {
+            "morte": 2,
+            "conquista": 1
+          }
+        }
+      ],
+      "image": "question-dc7ca6216f6575ad.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que te faz dormir em paz?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✅",
+          "label": "A lista do dia toda riscada",
+          "outcomeWeights": {
+            "conquista": 2,
+            "fome": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Ter falado o que eu pensava",
+          "outcomeWeights": {
+            "guerra": 2,
+            "morte": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💡",
+          "label": "Conferir que apagaram todas as luzes",
+          "outcomeWeights": {
+            "fome": 2,
+            "conquista": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Ter ligado pra minha avó. Isso eu não deixo pra depois",
+          "outcomeWeights": {
+            "morte": 2,
+            "guerra": 1
+          }
+        }
+      ],
+      "image": "question-8cbd57a6ba2d67aa.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "conquista",
+      "title": "Conquista, no cavalo branco",
+      "description": "É o primeiro da fila: vem com um arco na mão e uma coroa que deram pra ele. O livro nem diz como ele se chama. “Conquista” foi nome que o povo pôs depois.\n\nCombina. Você também ganha cargo em que ninguém votou. Foi ajudar uma tarde no bazar da escola e em um mês o bazar era seu, com logotipo. Tem gente que resmunga. E todo mundo vai no bazar.\n\nCoroa pesa. Pergunta de vez em quando se o povo queria mesmo ir pra onde você tá levando. Quase sempre quer, e gosta da pergunta.",
+      "image": "outcome-f0864fe0115e61c4.webp"
+    },
+    {
+      "key": "guerra",
+      "title": "Guerra, no cavalo vermelho",
+      "description": "Deram a ele uma espada grande, e o texto diz que ele tira a paz da Terra. Você tirou a paz do atendimento da operadora, que já é alguma coisa.\n\nDiscute preço, discute pênalti, discute se é biscoito ou bolacha. Só que não é por maldade: metade das suas brigas foi por outra pessoa, alguém mais tímido que ia ficar no prejuízo.\n\nGuarda um pouco de paz pra quem mora com você. Em casa dá pra baixar a espada e perguntar “foi sem querer, né?”. Quase sempre foi.",
+      "image": "outcome-533aba021eaa8b7f.webp"
+    },
+    {
+      "key": "fome",
+      "title": "Fome, no cavalo preto",
+      "description": "Esse não tem espada, tem uma balança, e uma voz anuncia o preço do trigo e da cevada. É o cavaleiro da inflação. Literalmente.\n\nÉ você no mercado, avisando que o pacote diminuiu e o preço não. Você estica o mês, sabe o que tem no armário e nunca jogou fora meio limão. Quem mora com você reclama até o dia em que falta dinheiro e você tem.\n\nBalança serve pros dois lados. Compra o queijo bom uma vez por mês. Você fez por merecer.",
+      "image": "outcome-12e75900ef22b6be.webp"
+    },
+    {
+      "key": "morte",
+      "title": "Morte, no cavalo esverdeado",
+      "description": "Calma! É o mais tranquilo dos quatro, e o único com o nome escrito no livro. A cor do cavalo, em grego, é chlorós, um verde pálido, da mesma família de clorofila. O bicho é quase uma samambaia.\n\nVocê é a pessoa que não se desespera. Prazo acaba, fila acaba, reunião, graças a Deus, também acaba. Quando todo mundo tá gritando, o povo olha pra sua cara pra saber se é grave.\n\nE por saber que tudo passa, é você que liga, que vai na formatura, que diz “te amo” na rodoviária. Continua.\n\nSe esse assunto estiver pesado por aí, de verdade, conversa com o CVV: 188, de graça, a qualquer hora.",
+      "image": "outcome-3f37e157d0dae83b.webp"
+    }
+  ],
+  "art": {
+    "cover": "grape horse | OS 4 / CAVALEIROS DO / APOCALIPSE | ⚔️ ⚖️ 💀 👑 | QUAL É VOCÊ?",
+    "q1": "orange horse",
+    "q2": "teal 🏢 🗣️ 😴",
+    "q3": "green 🎲 🗺️ 😤",
+    "q4": "indigo 🍿 🎬 🤷",
+    "q5": "cyan 🧊 🍱 😠",
+    "q6": "purple 🚪 👀 ⚡",
+    "q7": "yellow 🛍️ ⚡ \"70%\"",
+    "q8": "lime 📚 👥 ✏️",
+    "q9": "hot 🚻 😖 🎈",
+    "q10": "blue 🌙 🛏️ 😌",
+    "conquista": "ice 🏹 👑",
+    "guerra": "red 🗡️ 🔥",
+    "fome": "black ⚖️ 🌾",
+    "morte": "#7fa86a+#cfe3a5 💀 ⏳"
+  },
+  "cover": "cover-sb6cb64ef4f22b2ca.webp"
+}

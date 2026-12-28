@@ -1,6 +1,6 @@
 ---
 name: new-quizzes
-description: Make new FunSona quizzes in bulk and for few tokens - one short text per quiz with the questions, the results and the sticker art of the cover, of every question, answer and result, which scripts draw, check and publish. Use for "mais quizzes", "faz um quiz de X", "faz a capa", a picture in the sticker style (the S2 and S4 sheets), a brand quiz with the brand's own scenes, or to redo the pictures of a quiz of scripts/originals/. Not for the 32 core quizzes that are not in that folder (quiz-authoring).
+description: Make new FunSona quizzes in bulk and for few tokens - one short text per quiz with the questions, the results and the sticker art of the cover, of every question, answer and result, which scripts draw, check and publish. Use for "mais quizzes", "faz um quiz de X", "faz a capa", a picture in the sticker style (the S2 and S4 sheets), a brand quiz with the brand's own scenes, or to redo the text or the pictures of a quiz of scripts/originals/, where the 66 of the core are too.
 ---
 
 # New quizzes
@@ -38,7 +38,7 @@ Q Chegou mensagem pro seu amor à meia-noite. De quem era? {indigo 📱 "00:00" 
 | kind | answers |
 |---|---|
 | `SCALE` | `> answer @ 3`: the step of the scale, 1 is the first `R` |
-| `PERSONALITY` | `> answer @ a b`: two points for the result `a`, one for `b` |
+| `PERSONALITY` | `> answer @ a b`: two points for the result `a`, one for `b`. `a*40` is an answer that decides alone: fear or threat in a quiz about a relationship |
 | `TRIVIA` | `* the right one`, `- the others`. The script draws the order |
 | `DUEL` | `- side`, two to a question, 32 letters at most. No results. The art is one for each side: `Q O que é pior? {red 🐔 \| blue 🐟}` |
 | `ART` | dresses a quiz that exists: only `cover:`, `scene:`, `R key \| {art}` and one `Q {art \| stickers}` for each of its questions, in order (`Q -` leaves one as it is) |
@@ -112,6 +112,8 @@ node scripts/originals/stickers/draw.mjs <folder> <slug> [...]     # or slug.q3,
 node scripts/originals/stickers/draw.mjs --sheet <folder> <sheet.jpg> [.q]
 node scripts/originals/pictures.mjs <folder> --upload              # copies, names in the JSON, R2
 ```
+
+`insert` and `update` refuse a quiz that has art in the text and no picture yet.
 
 A quiz about a date gets the tag of its season as the last one (`apps/web/src/lib/season.ts`): the home opens with it in those weeks.
 

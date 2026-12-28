@@ -1,0 +1,591 @@
+{
+  "slug": "ainda-amo-meu-ex-teste-para-descobrir-seus-sentimentos",
+  "type": "PERSONALITY",
+  "title": "Ainda amo meu ex? Teste pra fazer antes de mandar mensagem",
+  "description": "É amor, saudade, carinho ou só um domingo chuvoso? Responda 10 perguntas sobre o seu ex antes de apertar “enviar”. O resultado fica só com você.",
+  "tags": [
+    "Amor",
+    "Relacionamento"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Tem um dedo em cima do “enviar” e uma dúvida: é amor, ou é porque hoje choveu e o sofá ficou grande? As duas coisas doem quase igual, e por isso é tão fácil confundir.\n\nSão dez cenas pequenas, daquelas em que a gente se entrega sem querer: um bilhete que caiu do livro, uma foto que você apagou e foi buscar na lixeira. Responde com o que aconteceu, e não com o que você conta pros amigos.",
+    "what_youll_learn": "Se o que sobrou é amor, saudade de uma época, carinho, uma confusão danada ou nada além de uma forma de bolo que ficou na casa da pessoa. Cada resultado traz uma coisa pra fazer antes de decidir se manda a mensagem.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um sentimento e 1 pro vizinho dele. Ganha o que somar mais, e é normal ter um pouco dos outros. O resultado aparece pra você e não fica guardado. É uma brincadeira pra pensar, e quem decide continua sendo você."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Apareceu o nome da pessoa no seu celular",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💓",
+          "label": "O coração foi parar na orelha",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📜",
+          "label": "Abri a conversa e li desde o começo. Desde o começo mesmo",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "Que bom, vou ver se tá tudo bem",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙈",
+          "label": "Virei a tela pra baixo. Pra cima. Pra baixo",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "Respondi depois do almoço, eu tinha esquecido",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-51fa538eed07308e.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Domingo, cinco da tarde, chovendo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🚪",
+          "label": "Se a pessoa batesse aqui agora, eu abria",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫂",
+          "label": "Falta alguém pra dividir o cobertor. Qualquer alguém, acho",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👕",
+          "label": "Será que ela lembrou de tirar a roupa do varal?",
+          "outcomeWeights": {
+            "carinho": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Quero que apareça e quero que não apareça",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😴",
+          "label": "Dormi. Foi ótimo",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-4326856fcc32f8fa.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Caiu um bilhete antigo da pessoa de dentro de um livro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "Cheirei o papel. Não me julga",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧎",
+          "label": "Sentei no chão e fui longe",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗃️",
+          "label": "Guardei de volta. Foi uma época boa",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🩹",
+          "label": "Rasguei, juntei e colei com fita",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔖",
+          "label": "Virou marcador de página, já tava ali mesmo",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-c4d76bd9f5216e39.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Sua amiga pergunta se você voltaria",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚡",
+          "label": "“Voltaria.” Saiu antes de eu pensar",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏖️",
+          "label": "“Pra aquele janeiro, sim. Só pra aquele janeiro”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "“Não, mas torço muito por ela”",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗯️",
+          "label": "“Depende.” E falei por uma hora e meia",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🤷",
+          "label": "“Voltar pra onde?”",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-eb12bb1cc56562dc.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Do que você mais sente falta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😮‍💨",
+          "label": "Dela. Até do jeito irritante de mastigar",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏠",
+          "label": "De ter alguém perguntando se eu cheguei",
+          "outcomeWeights": {
+            "saudade": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "☕",
+          "label": "Da conversa. Essa a gente ainda podia ter",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎢",
+          "label": "Muda todo dia. Ontem era raiva",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍰",
+          "label": "Da forma de bolo que ficou lá",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-8b0217e09c231e17.webp"
+    },
+    {
+      "id": "q6",
+      "title": "E os defeitos da pessoa, você lembra?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💘",
+          "label": "De todos. E mesmo assim",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Que defeitos? Engraçado, sumiram",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕊️",
+          "label": "Lembro, e já perdoei quase tudo",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📅",
+          "label": "Nas terças, sim. Nas sextas eu esqueço",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗑️",
+          "label": "Lembro, e não são mais problema meu",
+          "outcomeWeights": {
+            "superado": 2,
+            "confuso": 1
+          }
+        }
+      ],
+      "image": "question-9eb56ca3d8f80b5b.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Contaram que ela tá namorando",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🪑",
+          "label": "Precisei sentar",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎞️",
+          "label": "“A gente também era assim no começo”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌻",
+          "label": "Fiquei feliz. Demorou uns dez segundos, mas fiquei",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Ri, chorei e pedi pra mudar de assunto, nessa ordem",
+          "outcomeWeights": {
+            "confuso": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥟",
+          "label": "“Ah, legal.” E voltei pra minha coxinha",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-fb17fbde79684316.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O celular te mostrou uma foto de vocês dois",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔍",
+          "label": "Dei zoom no rosto",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏡",
+          "label": "Olhei mais o lugar do que a gente",
+          "outcomeWeights": {
+            "saudade": 2,
+            "carinho": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📤",
+          "label": "Mandei pra pessoa: “lembra desse dia?”. Sem segunda intenção",
+          "outcomeWeights": {
+            "carinho": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "♻️",
+          "label": "Apaguei, fui na lixeira e recuperei",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "✂️",
+          "label": "Cortei a outra metade e usei a minha",
+          "outcomeWeights": {
+            "superado": 2,
+            "confuso": 1
+          }
+        }
+      ],
+      "image": "question-424bd601e7a9bbe3.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Seus planos pro ano que vem",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👤",
+          "label": "Em todos ela aparece num cantinho",
+          "outcomeWeights": {
+            "amor": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏪",
+          "label": "Queria que fosse igual a um ano que já passou",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎓",
+          "label": "Tem viagem, tem curso e tem a festa dela, se me chamar",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌁",
+          "label": "Ainda não consigo pensar no ano que vem",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "Tá cheio. Nem cabe",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-a9f0ced40ab26e33.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O dedo tá em cima do “enviar”. O que tá escrito?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💗",
+          "label": "“Ainda penso em você”",
+          "outcomeWeights": {
+            "amor": 2,
+            "confuso": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎞️",
+          "label": "“Lembrei da gente hoje”",
+          "outcomeWeights": {
+            "saudade": 2,
+            "amor": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌤️",
+          "label": "“Tá tudo bem por aí? De verdade?”",
+          "outcomeWeights": {
+            "carinho": 2,
+            "superado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💬",
+          "label": "Escrevo, apago, escrevo, apago",
+          "outcomeWeights": {
+            "confuso": 2,
+            "saudade": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Nada, eu tava pedindo pizza",
+          "outcomeWeights": {
+            "superado": 2,
+            "carinho": 1
+          }
+        }
+      ],
+      "image": "question-fb893e6ff6858972.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "amor",
+      "title": "Ainda ama, sim",
+      "description": "Você já sabia. Veio aqui ver se a gente dava outra resposta.\n\nNão é só falta de companhia: é daquela pessoa, com o jeito irritante de mastigar e tudo, e as suas respostas voltaram pra ela até quando a pergunta era sobre chuva. Amar quem foi embora não é vergonha nem atraso.\n\nAntes da mensagem, uma pergunta só: o que fez vocês terminarem mudou, ou só faz tempo? Se mudou, escreve de dia, com calma. Se não mudou, dá pra amar e não voltar. Dói, e passa mais do que parece agora.\n\nE se lá tinha medo, ameaça ou controle, não volta por amor. O 180, central da mulher, atende de graça a qualquer hora. No perigo, 190, pra qualquer pessoa.",
+      "image": "outcome-1d8014f04838fb53.webp"
+    },
+    {
+      "key": "saudade",
+      "title": "É saudade, e é de uma época",
+      "description": "Repara: a gente perguntou da pessoa e você respondeu do lugar, do cachorro, daquele janeiro.\n\nSaudade edita muito bem. Corta a briga no estacionamento, aumenta a luz e põe uma música. O que faz falta talvez seja o domingo com alguém, a mensagem perguntando se você chegou, e isso não mora numa pessoa só.\n\nFaz um teste: chama um amigo pra fazer no domingo o que vocês faziam. Se melhorar, não era amor. Era domingo.\n\nSaudade também esquece coisa grave. Se tinha medo, ameaça ou controle, lembra disso primeiro. O 180, central da mulher, orienta de graça, 24 horas. No perigo, 190, pra qualquer pessoa.",
+      "image": "outcome-af16cd2f0c1153c5.webp"
+    },
+    {
+      "key": "carinho",
+      "title": "Ficou o carinho",
+      "description": "Acabou o namoro e sobrou o bem-querer, o que é raro e dá até um certo orgulho.\n\nVocê quer saber se a pessoa tá bem, torce por ela e não precisa de nada em troca. Só que quem olha de fora não entende, e às vezes nem ela: mensagem carinhosa à meia-noite parece outra coisa.\n\nManda de manhã. De dia é carinho, de madrugada é convite.\n\nE carinho não obriga ninguém a aguentar ameaça ou perseguição. Se isso acontecer, conta pra alguém. O 180, central da mulher, orienta de graça, e o 190 é pro perigo, de qualquer pessoa.",
+      "image": "outcome-204046610483e642.webp"
+    },
+    {
+      "key": "confuso",
+      "title": "Tá tudo misturado",
+      "description": "Terça você ama, quinta você odeia e sábado abriu a conversa três vezes sem escrever nada.\n\nNão é defeito. Raiva, falta, orgulho e costume fazem o mesmo barulho quando chegam juntos, e decidir agora é escolher roupa no escuro.\n\nCombina uma coisa com você: trinta dias sem olhar o perfil e sem resposta definitiva. Anota o que sentiu, com a data. No fim do mês lê tudo e vê qual palavra apareceu mais.\n\nSe uma das palavras for medo, a história é outra: conta pra alguém de confiança. O 180, central da mulher, orienta de graça, 24 horas. No perigo, 190, pra qualquer pessoa.",
+      "image": "outcome-73a80f825b7a0f64.webp"
+    },
+    {
+      "key": "superado",
+      "title": "Superou. Pode guardar o celular",
+      "description": "Você fez um teste sobre o seu ex pensando em pizza. Acho que a gente já pode encerrar.\n\nNão foi de um dia pro outro, e ninguém bateu palma quando você percebeu que tinha passado uma semana inteira sem lembrar. Então toma: palmas.\n\nSuperar não apaga. Um dia alguma coisa vai dar um aperto de cinco segundos. É memória, não é recaída.\n\nE se essa pessoa insistir, ameaçar ou aparecer sem ser chamada, não aguenta isso sem ajuda: 190 no perigo, pra qualquer pessoa, e o 180, central da mulher, pra orientação.",
+      "image": "outcome-bd132c689fb2c16e.webp"
+    }
+  ],
+  "art": {
+    "cover": "blue puppy-lying*1.5 | AINDA / AMO / MEU EX? | 💔 📱 🎧 | FAZ O TESTE",
+    "q1": "blue 📱 💬 \"1 NOVA\"",
+    "q2": "indigo 🌧️ 🛋️ \"17:00\"",
+    "q3": "purple 📖 💌 😮",
+    "q4": "hot 💬 ❓ 👭",
+    "q5": "teal 🫂 🍳 💭",
+    "q6": "orange 🤔 📝 💢",
+    "q7": "red 👀 💍 😶",
+    "q8": "cyan 📸 🖼️ 💙",
+    "q9": "yellow 📅 ✈️ ✨",
+    "q10": "grape 📱 👆 ⏳",
+    "amor": "red heart 🔥",
+    "saudade": "orange 📷 🌅",
+    "carinho": "green 💚 🌱",
+    "confuso": "purple 🌀 😵‍💫",
+    "superado": "cyan 🚲 ✨"
+  },
+  "cover": "cover-s630d8d71ff4758b0.webp"
+}

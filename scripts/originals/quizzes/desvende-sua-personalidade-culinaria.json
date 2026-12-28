@@ -1,0 +1,687 @@
+{
+  "slug": "desvende-sua-personalidade-culinaria",
+  "type": "PERSONALITY",
+  "title": "Qual prato japonês é você? Nem todo mundo é sushi",
+  "description": "Sushi, lámen, mochi, tempurá, yakitori ou okonomiyaki? Um domingo no bairro da Liberdade em dez perguntas, pra saber qual prato tem o seu jeito.",
+  "tags": [
+    "Personalidade",
+    "Comida",
+    "Curiosidades"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Em 1908 um navio chamado Kasato Maru chegou em Santos com os primeiros imigrantes japoneses. Mais de um século depois tem temaki em praça de alimentação e gente do interior discutindo o ponto do lámen. Deu certo.\n\nO teste é um passeio de domingo na Liberdade, em São Paulo: metrô, fila, papelaria, tambor na praça. Você responde como ia ser de verdade, e o prato aparece no final. Já vem com fome.",
+    "what_youll_learn": "Qual dos seis pratos tem o seu jeito, de onde ele veio (um chegou ao Japão com os portugueses) e a parte que quase ninguém sabe, como o fato de sushi não ser o peixe.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um prato e 1 pra outro que senta na mesma mesa. Ganha o que somar mais. Se você e a sua dupla saírem com pratos diferentes, ótimo: dá pra dividir."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Domingo, onze da manhã, saída do metrô na Liberdade",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Já tenho a ordem: feira, loja, almoço",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍲",
+          "label": "Cadê o lugar quentinho?",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐱",
+          "label": "Tem uma coisa fofa ali. Ali também",
+          "outcomeWeights": {
+            "mochi": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃",
+          "label": "Corre, antes que encha!",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👋",
+          "label": "Achei três conhecidos na escada rolante",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "Vamos andando e a gente vê",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-153934f98fc7f5bb.webp"
+    },
+    {
+      "id": "q2",
+      "title": "A fila do restaurante tem quarenta pessoas",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📅",
+          "label": "Fiz reserva na terça",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍜",
+          "label": "Eu espero. Se tem caldo, eu espero",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍬",
+          "label": "A senhora da frente já me deu uma bala",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍤",
+          "label": "Não aguento. Barraquinha, agora",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗣️",
+          "label": "Que bom, dá tempo de contar aquela história",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥟",
+          "label": "Vou beliscando de porta em porta até a nossa vez",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-43285679bc0e0b20.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Papelaria de dois andares",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🖋️",
+          "label": "Uma caneta. A certa",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📔",
+          "label": "Um caderno bem grosso, pra durar anos",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍙",
+          "label": "Adesivo de arroz com carinha",
+          "outcomeWeights": {
+            "mochi": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Entrei e saí em quatro minutos com o que eu queria",
+          "outcomeWeights": {
+            "tempura": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🖍️",
+          "label": "Caneta colorida pra todo mundo do trabalho",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✂️",
+          "label": "Papel, fita e nenhuma ideia do que eu vou fazer",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "mochi": 1
+          }
+        }
+      ],
+      "image": "question-9c0b97ca21ddb8f7.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Começou o taiko na praça, aquele tambor enorme",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎯",
+          "label": "Nem pisco. Que precisão",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥹",
+          "label": "Senti no peito e quase chorei",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙉",
+          "label": "Tapei o ouvido, sorrindo",
+          "outcomeWeights": {
+            "mochi": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙋",
+          "label": "Quero tentar. Posso tentar?",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👏",
+          "label": "Puxei a palma da praça inteira",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥢",
+          "label": "Tô acompanhando com dois hashis",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-354af7aa8e7f74cb.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O que o povo reclama de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧐",
+          "label": "Que eu demoro pra aprovar qualquer coisa",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐢",
+          "label": "Que eu nunca tô com pressa",
+          "outcomeWeights": {
+            "ramen": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👍",
+          "label": "Que eu digo sim pra tudo",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📉",
+          "label": "Que eu começo a mil e esfrio em meia hora",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👯",
+          "label": "Que eu chamo gente demais",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎲",
+          "label": "Que nunca sai igual à vez passada",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "mochi": 1
+          }
+        }
+      ],
+      "image": "question-65f9cffba5d212c1.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Você tá cozinhando e faltou um ingrediente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "✋",
+          "label": "Então não faço",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕛",
+          "label": "Dá tempo de buscar, o caldo ainda leva horas",
+          "outcomeWeights": {
+            "ramen": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍪",
+          "label": "Peço pro vizinho e já levo um docinho",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💨",
+          "label": "Faço sem, e rápido, que ninguém nota",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📣",
+          "label": "Alguém aqui tem. É só perguntar alto",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔀",
+          "label": "Que ingrediente? Vai o que tiver",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "ramen": 1
+          }
+        }
+      ],
+      "image": "question-b46a420b4370f3dc.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Como você cuida de quem tá triste?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎁",
+          "label": "Com uma coisa pequena, na hora certa",
+          "outcomeWeights": {
+            "sushi": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥣",
+          "label": "Tigela grande, cobertor e nenhuma pergunta",
+          "outcomeWeights": {
+            "ramen": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐨",
+          "label": "Grudo até a pessoa rir",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☀️",
+          "label": "Tiro de casa. Tá sol lá fora",
+          "outcomeWeights": {
+            "tempura": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "Chamo mais quatro pessoas",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Invento um jogo com o que tem na sala",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-997b23cc969c8404.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Como você arruma a mala?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📐",
+          "label": "Dobrado, contado e com espaço sobrando",
+          "outcomeWeights": {
+            "sushi": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧥",
+          "label": "Em camadas, com o casaco no fundo",
+          "outcomeWeights": {
+            "ramen": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌀",
+          "label": "Tudo em rolinho",
+          "outcomeWeights": {
+            "mochi": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏰",
+          "label": "Em cinco minutos, na hora de sair",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎒",
+          "label": "Levo pra mim e pra quem esquecer",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Sento em cima até fechar",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-38b2a65f83ac2ac0.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que você lembra da casa da sua avó?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧺",
+          "label": "A mesa posta desde cedo, toalha passada",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍲",
+          "label": "A panela que ficava no fogo o dia inteiro",
+          "outcomeWeights": {
+            "ramen": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍬",
+          "label": "O doce escondido só pra mim",
+          "outcomeWeights": {
+            "mochi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍳",
+          "label": "O barulho da fritura, e a gente roubando do prato",
+          "outcomeWeights": {
+            "tempura": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "Todo mundo falando junto",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "tempura": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🥘",
+          "label": "A sobra de ontem virando uma coisa nova",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "yakitori": 1
+          }
+        }
+      ],
+      "image": "question-ca317ed2c1174a00.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Que placa ia ter na porta do seu restaurante?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤫",
+          "label": "“Seis lugares”",
+          "outcomeWeights": {
+            "sushi": 2,
+            "ramen": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "⏳",
+          "label": "“Abrimos quando o caldo ficar pronto”",
+          "outcomeWeights": {
+            "ramen": 2,
+            "sushi": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💌",
+          "label": "“Leva um pra sua mãe”",
+          "outcomeWeights": {
+            "mochi": 2,
+            "yakitori": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔥",
+          "label": "“Come logo, que esfria”",
+          "outcomeWeights": {
+            "tempura": 2,
+            "okonomiyaki": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪑",
+          "label": "“Cabe mais gente”",
+          "outcomeWeights": {
+            "yakitori": 2,
+            "mochi": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎨",
+          "label": "“Do jeito que você quiser”",
+          "outcomeWeights": {
+            "okonomiyaki": 2,
+            "tempura": 1
+          }
+        }
+      ],
+      "image": "question-9e87ba2e34e1abc9.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sushi",
+      "title": "Sushi, no ponto exato",
+      "description": "Muita gente acha que sushi é o peixe. É o arroz, temperado com vinagre. Tem sushi sem peixe. Sem arroz, não tem.\n\nVocê também segura tudo, e quase ninguém repara. Escolhe uma caneta em vez de dez, faz reserva na terça e só entrega quando tá certo. Dizem que você exige demais. Olha a sua gaveta de meias e diz que não.\n\nO sushi de mão, aquele com o peixe por cima, era comida rápida de rua em Tóquio, uns duzentos anos atrás. Até o mais chique da mesa começou numa barraquinha. Deixa uma coisa sair meio torta essa semana.",
+      "image": "outcome-a46019600527e31b.webp"
+    },
+    {
+      "key": "ramen",
+      "title": "Lámen, com o caldo no fogo",
+      "description": "Nasceu da cozinha chinesa, em cidades de porto como Yokohama, e virou paixão do Japão inteiro. O instantâneo é de 1958, invenção de um senhor que testou tudo num galpãozinho no quintal de casa.\n\nVocê também leva horas pra ficar no ponto, e vale cada uma. Tem caderno grosso, amizade comprida e uma tigela pra quem chega triste. Não faz pergunta. Põe mais caldo.\n\nSó não vira versão instantânea pra agradar quem tem pressa. Quem gosta de você espera.",
+      "image": "outcome-1a5dfbb64bec7455.webp"
+    },
+    {
+      "key": "mochi",
+      "title": "Mochi, que gruda em quem gosta",
+      "description": "É arroz socado num pilão até virar uma massa que estica e não solta. No fim do ano tem encontro só pra isso: um bate, o outro vira a massa no meio das batidas, e todo mundo torce pelos dedos dele.\n\nVocê também gruda, com amor. Leva um pra mãe dos outros, guarda bala no bolso e tem adesivo pra cada emoção. Parece que é só fofura. Só que pra chegar nesse ponto bateram bastante, e você não endureceu.\n\nE não precisa dizer sim pra tudo. Quem gosta de você aguenta um “hoje não”.",
+      "image": "outcome-0e070377902d39a2.webp"
+    },
+    {
+      "key": "tempura",
+      "title": "Tempurá, quente e agora",
+      "description": "Essa ideia de empanar e fritar chegou ao Japão com os portugueses, no século 16. Quer dizer, é quase parente do nosso bolinho.\n\nTem que comer na hora, e você é assim: casca de animação, rapidez e zero paciência com fila. Quando você quer, é já, e contagia. O grupo só saiu de casa porque você abriu a porta e falou “bora”.\n\nO problema é a meia hora seguinte, quando esfria. Termina uma coisa morna essa semana, só pra descobrir que morna também é boa.",
+      "image": "outcome-ac8239d452c8636e.webp"
+    },
+    {
+      "key": "yakitori",
+      "title": "Yakitori, todo mundo em volta da brasa",
+      "description": "É espetinho de frango na brasa, comido num balcão apertado, do lado de gente que você conheceu faz oito minutos.\n\nVocê é esse balcão. Encontra conhecido na escada rolante, puxa palma, compra caneta colorida pro trabalho inteiro e nunca entendeu a frase “já tem gente demais”. Um pedaço só no palito nem é espetinho. Você também não funciona por unidade.\n\nExperimenta um jantar pra dois. Sem plateia, a conversa vai pra outro lugar.",
+      "image": "outcome-88b8c13fcdc54955.webp"
+    },
+    {
+      "key": "okonomiyaki",
+      "title": "Okonomiyaki, do jeito que der",
+      "description": "O nome quer dizer mais ou menos “grelhado do jeito que você quiser”. Vai repolho, vai ovo, vai o que tiver. Em Osaka misturam tudo, em Hiroshima montam em camadas, e os dois lados têm certeza de que o certo é o seu.\n\nVocê não segue receita, você conversa com ela. Faz jantar de sobra, jogo de tampinha e fantasia de saco de lixo, e nunca sai igual à vez passada. Por isso te chamam de novo.\n\nAnota uma vez o que você pôs. Aquela de março ficou ótima e ninguém consegue repetir. Nem você.",
+      "image": "outcome-f5ec46bd3dd99cb3.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan seal*1.4 | QUAL PRATO / JAPONÊS / É VOCÊ? | 🍣 🍜 🍡 | FAZ O TESTE",
+    "q1": "cyan 🚇 🏮 👥",
+    "q2": "orange 🍽️ 👥 😩",
+    "q3": "pink ✏️ 📓 🌸",
+    "q4": "red 🥁 🏮 😮",
+    "q5": "grape 🙄 💬 😅",
+    "q6": "green 🥬 🛒 🤔",
+    "q7": "blue 😢 🍲 🫂",
+    "q8": "teal 🧳 👕 📏",
+    "q9": "yellow 🏡 👵 🍚",
+    "q10": "brown 🏮 🪧 🍜",
+    "sushi": "red 🍣 ✨",
+    "ramen": "orange 🍜 ♨️",
+    "mochi": "pink 🍡 💗",
+    "tempura": "yellow 🍤 ⚡",
+    "yakitori": "hot 🍢 🔥",
+    "okonomiyaki": "green 🥬 🍳"
+  },
+  "cover": "cover-s553635bc418db470.webp"
+}

@@ -70,6 +70,14 @@ export function shares({ questions, outcomes }, plays = 4000) {
   return won;
 }
 
+/** What has art in the file and no picture yet: the cover, a question, a result, a side or an item, by its id. */
+export function undrawn({ art = {}, cover, questions = [], outcomes = [], items = [] }) {
+  const { cover: words, scene, ...inside } = art;
+  const sides = questions.flatMap(({ id, options = [] }) => options.map((one) => ({ ...one, id: `${id}-${one.id}` })));
+  const drawn = new Set([...questions, ...sides, ...outcomes, ...items].filter(({ image, gif, still }) => image || gif || still).map(({ key, id }) => key ?? id));
+  return [...(words && !cover ? ["cover"] : []), ...Object.keys(inside).filter((id) => !drawn.has(id))];
+}
+
 /** Every reason the quiz may not be written. An empty list is the only pass. */
 export function problemsOf(quiz) {
   const problems = [];

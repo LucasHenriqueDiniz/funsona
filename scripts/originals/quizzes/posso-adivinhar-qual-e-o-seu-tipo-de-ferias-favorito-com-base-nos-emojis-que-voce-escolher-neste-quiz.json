@@ -1,0 +1,687 @@
+{
+  "slug": "posso-adivinhar-qual-e-o-seu-tipo-de-ferias-favorito-com-base-nos-emojis-que-voce-escolher-neste-quiz",
+  "type": "PERSONALITY",
+  "title": "Escolhe 10 emojis e a gente adivinha as suas férias",
+  "description": "Um emoji pra comer, um bicho, uma cara, um barulho. Escolhe dez e a gente diz se as suas férias são de praia, serra, cidade, mato, parque ou navio.",
+  "tags": [
+    "Personalidade",
+    "Viagem",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Ninguém precisa perguntar “praia ou montanha?”. É só ver qual emoji a pessoa escolhe quando pedem um bicho. Quem vai de caranguejo já tá com areia no pé. Quem vai de pombo quer museu, e ainda não sabe.\n\nSão dez escolhas rápidas. Não pensa: olha, toca e segue. A gente faz a conta e chuta pra onde você devia estar indo agora, em vez de estar aqui.",
+    "what_youll_learn": "Se as suas férias são de praia, serra, cidade grande, mato, parque de diversão ou cruzeiro, com uma ideia de lugar no Brasil em quase todos e um lembrete de mãe no final.",
+    "how_scoring_works": "Cada emoji dá 2 pontos pra um tipo de férias e 1 pra outro. Se a gente errou, foi por pouco: o segundo colocado costuma ser o que você queria. Se acertou, conta pra alguém e manda o link da passagem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Um pra pôr no pé",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🩴",
+          "label": "Chinelo, quase arrebentando",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧦",
+          "label": "Meia grossa, sem sapato nenhum",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👟",
+          "label": "Tênis, com dor no pé e felicidade",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👞",
+          "label": "Um sapato bonito. Eu vou me arrepender",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🥾",
+          "label": "Bota com o barro de ontem",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👠",
+          "label": "Salto, só pro jantar",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "cidade": 1
+          }
+        }
+      ],
+      "image": "question-46b8fed8750ceb8f.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Um pra comer",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥥",
+          "label": "Água de coco",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🫕",
+          "label": "Fondue",
+          "outcomeWeights": {
+            "serra": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍿",
+          "label": "Pipoca que custou uma fortuna",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥐",
+          "label": "Uma coisa de padaria com nome difícil",
+          "outcomeWeights": {
+            "cidade": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍌",
+          "label": "Banana da mochila, amassada",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍤",
+          "label": "Tudo. É bufê",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-46e750c11d91b5fd.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Um bicho",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🦀",
+          "label": "Caranguejo correndo do meu pé",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐑",
+          "label": "Ovelha com cara de sono",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧸",
+          "label": "Um de pelúcia, do meu tamanho",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐦",
+          "label": "Pombo. É o que tem",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🐒",
+          "label": "Macaco de olho no meu lanche",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🐬",
+          "label": "Golfinho nadando do lado do navio",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-ce5f685eeae33244.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Um clima",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "☀️",
+          "label": "Sol de rachar",
+          "outcomeWeights": {
+            "praia": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Neblina na janela",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⛅",
+          "label": "Tanto faz, eu vou estar na fila",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☔",
+          "label": "Chuva de quinze minutos, entre dois museus",
+          "outcomeWeights": {
+            "cidade": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌈",
+          "label": "Sol com chuva, no meio do mato",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🌬️",
+          "label": "Vento na cara e mar em volta",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-765ca01321e8ec2b.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Um pra levar na mão",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏐",
+          "label": "Bola",
+          "outcomeWeights": {
+            "praia": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "☕",
+          "label": "Caneca, com as duas mãos",
+          "outcomeWeights": {
+            "serra": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🗺️",
+          "label": "O mapa do parque, já rasgado",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📷",
+          "label": "Câmera, e já acabou o espaço",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔦",
+          "label": "Lanterna",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🃏",
+          "label": "Baralho, pra jogar na beira da piscina",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "serra": 1
+          }
+        }
+      ],
+      "image": "question-48117e9a038144f6.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Um barulho",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌊",
+          "label": "Onda",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔥",
+          "label": "Lenha estalando",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😱",
+          "label": "Gente gritando numa descida",
+          "outcomeWeights": {
+            "parque": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎷",
+          "label": "Um saxofone na esquina",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🦗",
+          "label": "Grilo e mais nada",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "“Senhores passageiros, boa noite”",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "cidade": 1
+          }
+        }
+      ],
+      "image": "question-c50d2fc26fc650c3.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Um jeito de chegar",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏄",
+          "label": "Na prancha. Bem devagar",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚙",
+          "label": "De carro, com curva e alguém passando mal atrás",
+          "outcomeWeights": {
+            "serra": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎢",
+          "label": "Na primeira cadeira, de mão pra cima",
+          "outcomeWeights": {
+            "parque": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚇",
+          "label": "De metrô, na direção errada",
+          "outcomeWeights": {
+            "cidade": 2,
+            "parque": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🛶",
+          "label": "De canoa",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚢",
+          "label": "Eu não chego. O hotel me leva",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "praia": 1
+          }
+        }
+      ],
+      "image": "question-bdad276f7fc8b178.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Uma cara",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😎",
+          "label": "Essa, com o nariz descascando",
+          "outcomeWeights": {
+            "praia": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥰",
+          "label": "Essa, embaixo de três cobertores",
+          "outcomeWeights": {
+            "serra": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤪",
+          "label": "Essa, de cabeça pra baixo",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤓",
+          "label": "Essa, lendo todas as plaquinhas",
+          "outcomeWeights": {
+            "cidade": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😌",
+          "label": "Essa, sem sinal no celular",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤩",
+          "label": "Essa, olhando o tamanho do bufê",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-0a04cee16f9b47bf.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Uma hora do dia",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌇",
+          "label": "Fim de tarde, com sal na pele",
+          "outcomeWeights": {
+            "praia": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌙",
+          "label": "Noite fria, sem pressa",
+          "outcomeWeights": {
+            "serra": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🕗",
+          "label": "Oito em ponto, na frente do portão",
+          "outcomeWeights": {
+            "parque": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌃",
+          "label": "Meia-noite, andando e comendo",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌄",
+          "label": "Cinco da manhã, na trilha",
+          "outcomeWeights": {
+            "natureza": 2,
+            "serra": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🎭",
+          "label": "Depois do jantar, na hora do show",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-ab70ac8fda8afb9f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Uma lembrança pra trazer",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐚",
+          "label": "Uma conchinha no bolso",
+          "outcomeWeights": {
+            "praia": 2,
+            "natureza": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍫",
+          "label": "Chocolate. Não chegou em casa",
+          "outcomeWeights": {
+            "serra": 2,
+            "cidade": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🐰",
+          "label": "Uma tiara de orelha que eu nunca mais vou usar",
+          "outcomeWeights": {
+            "parque": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧲",
+          "label": "Um ímã de cada lugar",
+          "outcomeWeights": {
+            "cidade": 2,
+            "cruzeiro": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌳",
+          "label": "Setecentas fotos da mesma árvore",
+          "outcomeWeights": {
+            "natureza": 2,
+            "praia": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🦢",
+          "label": "A foto da toalha dobrada em forma de cisne",
+          "outcomeWeights": {
+            "cruzeiro": 2,
+            "parque": 1
+          }
+        }
+      ],
+      "image": "question-a115b5ef431e7119.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "praia",
+      "title": "Praia, e nem precisa de plano",
+      "description": "Acertamos? Chinelo quase arrebentando, sal na pele e nenhum horário.\n\nVocê não quer conhecer nada, quer encostar em tudo: areia, água, cadeira. O roteiro é acordar, mar, comer, mar, dormir. E volta com um livro lido até a página 12.\n\nSe quiser uma diferente, os Lençóis Maranhenses viraram patrimônio da Unesco em 2024: duna até perder de vista, com lagoa de chuva no meio. Se não quiser, a de sempre também tá ótima.\n\nPassa protetor no pé. Todo ano você esquece o pé.",
+      "image": "outcome-b3fa3dd5cf7e3821.webp"
+    },
+    {
+      "key": "serra",
+      "title": "Serra, com três cobertores",
+      "description": "Acertamos? Você viaja pra sentir frio e se esquentar de novo. O passeio é esse.\n\nMeia grossa, caneca com as duas mãos, neblina na janela e uma conversa que começa às oito e acaba às duas. Ninguém te convence de que descansar precisa de sol.\n\nUrupema, em Santa Catarina, tem até título de capital nacional do frio, e Gramado, no Rio Grande do Sul, faz o Natal Luz desde 1986. O chocolate nunca chega em casa.\n\nLeva um casaco pra emprestar. Sempre vai alguém que “nem sente frio”.",
+      "image": "outcome-b40c7e6677964614.webp"
+    },
+    {
+      "key": "cidade",
+      "title": "Cidade grande, até o pé inchar",
+      "description": "Acertamos? Metrô na direção errada, museu, chuva, padaria com nome difícil e quinze quilômetros no contador. Você chama isso de descanso.\n\nÉ que a sua cabeça descansa quando vê coisa nova. Você lê todas as plaquinhas, escolhe a mesa na calçada e inventa a vida de quem passa.\n\nNem precisa de avião pra longe: o Masp, em São Paulo, é um prédio suspenso com um vão enorme embaixo, desenho da Lina Bo Bardi. Dá pra passar a tarde só ali.\n\nLeva um tênis confortável. A gente implora.",
+      "image": "outcome-8e1b9d1ec9c7a620.webp"
+    },
+    {
+      "key": "natureza",
+      "title": "Mato, sem sinal no celular",
+      "description": "Acertamos? Barro na bota, grilo, banana amassada e a melhor noite de sono do ano.\n\nVocê não foge das pessoas, foge da notificação. Lá pelo segundo dia a sua voz fica mais baixa e você começa a cumprimentar árvore.\n\nO parque nacional mais antigo do Brasil é o do Itatiaia, de 1937, entre o Rio e Minas, e tem cachoeira, trilha e macaco de olho no lanche dos outros.\n\nAvisa alguém da trilha e da hora de voltar. Sumir é ótimo. Sumir de verdade, não.",
+      "image": "outcome-8a03e557a3601b0d.webp"
+    },
+    {
+      "key": "parque",
+      "title": "Parque, e de novo na mesma fila",
+      "description": "Acertamos? Oito em ponto na frente do portão, mapa rasgado, pipoca cara, e você na primeira cadeira, de mão pra cima.\n\nIdade não tem nada a ver com isso. Você gosta de gritar com motivo, de fazer amizade em fila e de usar uma orelha ridícula sem vergonha nenhuma. Quem vai com você volta com dez anos a menos.\n\nO Beto Carrero World, em Santa Catarina, abriu no fim de 1991, e tem gente que vai desde então.\n\nCome leve antes do looping. A sua tia ainda lembra.",
+      "image": "outcome-77f426d43b1792d4.webp"
+    },
+    {
+      "key": "cruzeiro",
+      "title": "Cruzeiro, o hotel que anda",
+      "description": "Acertamos? Você quer dormir num lugar e acordar em outro sem arrumar a mala. É uma ideia brilhante, e ainda tem bufê.\n\nPiscina às três, show às nove, dança às onze, e você já sabe o nome do garçom, do maestro e de um casal de Goiânia que vai te visitar em março. É fácil gostar de gente quando ninguém precisa lavar a louça.\n\nNo Brasil a temporada costuma ir da primavera até abril.\n\nDesce nas paradas também. O bufê espera. Ele sempre espera.",
+      "image": "outcome-a4339b8877512f1b.webp"
+    }
+  ],
+  "art": {
+    "cover": "cyan capybara-lying*1.75 | SUAS FÉRIAS / EM / 10 EMOJIS | 🏖️ 🏔️ 🎢 | ESCOLHE AÍ",
+    "q1": "cyan 👟 🩴 🥾",
+    "q2": "orange 🍽️ 😋 🍴",
+    "q3": "green 🐾 🔎 🌴",
+    "q4": "yellow 🌤️ 🌡️ 🌈",
+    "q5": "pink 🤲 🎒 ✨",
+    "q6": "purple 🔊 👂 🎵",
+    "q7": "blue 🧭 🛣️ 🚦",
+    "q8": "red 😎 😴 🤯",
+    "q9": "indigo ⏰ 🌗 ✨",
+    "q10": "lime 🎁 🧳 💝",
+    "praia": "cyan 🏖️ 🩴",
+    "serra": "indigo 🏔️ ☕",
+    "cidade": "purple 🏙️ 🎷",
+    "natureza": "green 🥾 🌿",
+    "parque": "hot 🎢 🍿",
+    "cruzeiro": "blue 🚢 🍤"
+  },
+  "cover": "cover-sba9a13f157f6d7aa.webp"
+}

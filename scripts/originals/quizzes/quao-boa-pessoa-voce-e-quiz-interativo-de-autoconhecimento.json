@@ -1,0 +1,686 @@
+{
+  "slug": "quao-boa-pessoa-voce-e-quiz-interativo-de-autoconhecimento",
+  "type": "PERSONALITY",
+  "title": "Quão boa pessoa você é? Tem seis jeitos, e um deles ninguém vê",
+  "description": "Tem quem resolva, quem escute, quem dê até o pote e quem faça escondido. Dez situações pra descobrir que tipo de boa pessoa você é no dia a dia.",
+  "tags": [
+    "Personalidade",
+    "Amizade"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "A gente ia dar uma nota de zero a cem e desistiu. Bondade não cabe em nota: tem gente que nunca disse uma palavra bonita na vida e trocou o pneu de meia rua.\n\nEntão o teste mudou de pergunta. São dez situações comuns, com temporal, cachorro perdido e colega nova, e em nenhuma tem resposta errada. O que muda é o jeito, e o seu aparece no final. O de alguém da sua família também, você vai ver.",
+    "what_youll_learn": "Se a sua bondade é de mão na massa, de escuta, de dar até o pote, de justiça, de juntar gente ou de fazer escondido. E o cuidado de cada uma, porque até coisa boa cansa quem faz.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um jeito e 1 pra outro parecido. O maior aparece como resultado, e os outros também contam. Não existe resultado ruim aqui, e a gente não tá sendo gentil. É que não existe mesmo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Caiu um temporal e o vizinho ficou sem luz",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔌",
+          "label": "Levo lanterna, extensão e já olho o disjuntor",
+          "outcomeWeights": {
+            "pratica": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Fico lá conversando até a luz voltar",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "“Janta aqui em casa”",
+          "outcomeWeights": {
+            "generosa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Ligo pra companhia de luz e anoto o protocolo",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👥",
+          "label": "Monto um grupo da rua, pra próxima vez",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🕯️",
+          "label": "Deixo uma vela na porta e saio sem tocar",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-cb1551f51cc5d4bc.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Primeiro dia da colega nova",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧭",
+          "label": "Mostro onde fica tudo, inclusive o banheiro bom",
+          "outcomeWeights": {
+            "pratica": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "Pergunto de onde ela veio e escuto a resposta inteira",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥪",
+          "label": "Divido o meu lanche",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🛑",
+          "label": "Não deixo fazerem piada com o sotaque dela",
+          "outcomeWeights": {
+            "justa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍽️",
+          "label": "Apresento pra todo mundo e chamo pro almoço",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🪑",
+          "label": "Deixo a cadeira da janela pra ela e não comento",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-d71b0937c796dce9.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Tem um cachorro perdido na sua rua",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💧",
+          "label": "Água, comida e foto da coleira",
+          "outcomeWeights": {
+            "pratica": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🧎",
+          "label": "Sento no chão até ele confiar em mim",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🛋️",
+          "label": "Já tá no meu sofá",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😠",
+          "label": "Quem soltou esse cachorro? Quero ter uma conversa",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📢",
+          "label": "Cartaz, grupo do bairro e mutirão",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🩺",
+          "label": "Paguei o veterinário e não falei pra ninguém",
+          "outcomeWeights": {
+            "discreta": 2,
+            "generosa": 1
+          }
+        }
+      ],
+      "image": "question-b79a0bb6740322df.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Um amigo seu errou feio com outro",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔧",
+          "label": "Ajudo ele a consertar. Hoje",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "Ouço os dois, e não levo recado",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "Continuo do lado dele, mesmo achando que errou",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🗣️",
+          "label": "Digo que errou. Na cara, e com carinho",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Junto todo mundo numa pizza pra resolver",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "✉️",
+          "label": "Mando um “tô aqui” e mais nada",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-f32ab5b22e57944e.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Sobrou muita comida da festa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥡",
+          "label": "Vinte marmitas em quinze minutos",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🍽️",
+          "label": "Separo um prato pra quem não conseguiu vir",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "Leva tudo! Leva o pote também",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "Divido certinho, sem ninguém levar dois",
+          "outcomeWeights": {
+            "justa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏠",
+          "label": "Já sei de um lugar que recebe doação",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🚪",
+          "label": "Deixo na portaria, sem bilhete",
+          "outcomeWeights": {
+            "discreta": 2,
+            "comunitaria": 1
+          }
+        }
+      ],
+      "image": "question-b301a06ea1c84531.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Estão rindo de alguém na sua frente",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔀",
+          "label": "Mudo de assunto e tiro a pessoa dali",
+          "outcomeWeights": {
+            "pratica": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💬",
+          "label": "Depois eu pergunto pra ela como ficou",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Sento do lado dela o resto do dia",
+          "outcomeWeights": {
+            "generosa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "✋",
+          "label": "“Qual é a graça? Explica pra mim”",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👭",
+          "label": "Chamo mais gente pra ficar com ela",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👁️",
+          "label": "Olho pra ela de um jeito que diz “eu vi”",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-cb638f998508d5d2.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Você ganhou uma hora livre hoje",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔩",
+          "label": "Conserto aquela coisa na casa da minha mãe",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📞",
+          "label": "Ligo pra quem anda sumido",
+          "outcomeWeights": {
+            "escuta": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎂",
+          "label": "Faço um bolo pra alguém que não tá esperando",
+          "outcomeWeights": {
+            "generosa": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📝",
+          "label": "Reclamo do buraco da rua, com foto e protocolo",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌱",
+          "label": "Cuido da horta do prédio",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🧤",
+          "label": "Cato o lixo do parquinho sem ninguém ver",
+          "outcomeWeights": {
+            "discreta": 2,
+            "comunitaria": 1
+          }
+        }
+      ],
+      "image": "question-bf24afc40355cfa1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "O que mais te cansa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📅",
+          "label": "Gente que diz “vamos marcar” e não marca",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎒",
+          "label": "Sair de uma conversa carregando o problema do outro",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📤",
+          "label": "Perceber que eu dei o que ia usar",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Ver quem errou sair ganhando",
+          "outcomeWeights": {
+            "justa": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📊",
+          "label": "Reunião pra marcar reunião",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👏",
+          "label": "Elogio em público",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-9e6b1030d6fdb9a5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Te agradeceram por uma coisa grande",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🛠️",
+          "label": "“Precisa de mais alguma coisa?”",
+          "outcomeWeights": {
+            "pratica": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💙",
+          "label": "“E você, como é que tá agora?”",
+          "outcomeWeights": {
+            "escuta": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎁",
+          "label": "“Imagina! Toma, leva isso também”",
+          "outcomeWeights": {
+            "generosa": 2,
+            "pratica": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📏",
+          "label": "“Era o certo”",
+          "outcomeWeights": {
+            "justa": 2,
+            "discreta": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👨‍👩‍👧‍👦",
+          "label": "“Não fui eu. Foi todo mundo”",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "escuta": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🤷",
+          "label": "“Não sei do que você tá falando”",
+          "outcomeWeights": {
+            "discreta": 2,
+            "justa": 1
+          }
+        }
+      ],
+      "image": "question-07fc3732177ef98f.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Em que mundo você queria morar?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "⚙️",
+          "label": "Um em que as coisas funcionassem",
+          "outcomeWeights": {
+            "pratica": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👂",
+          "label": "Um em que ouvissem até o fim antes de responder",
+          "outcomeWeights": {
+            "escuta": 2,
+            "justa": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🍲",
+          "label": "Um em que ninguém jantasse sem companhia",
+          "outcomeWeights": {
+            "generosa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "Um com a mesma regra pra todo mundo",
+          "outcomeWeights": {
+            "justa": 2,
+            "comunitaria": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏘️",
+          "label": "Um em que a rua inteira se conhecesse pelo nome",
+          "outcomeWeights": {
+            "comunitaria": 2,
+            "generosa": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍃",
+          "label": "Um em que ninguém precisasse de placa pra ser gentil",
+          "outcomeWeights": {
+            "discreta": 2,
+            "escuta": 1
+          }
+        }
+      ],
+      "image": "question-a600172427d48c2b.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "pratica",
+      "title": "Boa pessoa com a mão na massa",
+      "description": "Enquanto o povo mandava emoji no grupo, você já tinha achado a extensão.\n\nSeu jeito de gostar é resolver. Mede, carrega, conserta, chega com a ferramenta certa e vai embora antes do café. Muita gente só percebe na segunda vez que precisa, quando o seu nome é o primeiro que vem na cabeça.\n\nSó que tem dor que não tem parafuso. Quando a pessoa chorar, deixa a chave de fenda no bolso e pergunta: “você quer ajuda ou quer companhia?”. As duas valem.",
+      "image": "outcome-304329edbd2fd7d5.webp"
+    },
+    {
+      "key": "escuta",
+      "title": "Boa pessoa que escuta até o fim",
+      "description": "Você faz uma coisa raríssima: espera a pessoa terminar a frase.\n\nPerto de você o povo conta o que não contou nem pro travesseiro. Você não corre pra dar conselho, lembra do nome da irmã e, três semanas depois, pergunta “e aquilo, como ficou?”. Isso muda o mês de alguém, e você acha que não fez nada.\n\nO problema é que o peso fica com você. Escolhe alguém pra te ouvir também, e dessa vez não responde “tá tudo bem”. A gente sabe que essa é a sua frase.",
+      "image": "outcome-f07f8c2b704eab04.webp"
+    },
+    {
+      "key": "generosa",
+      "title": "Boa pessoa que dá até o pote",
+      "description": "“Leva. Leva isso também.” Tem pote seu em onze cozinhas.\n\nVocê não faz conta. Divide o lanche, o sofá, o casaco e o fim de semana, e fica feliz de verdade quando o outro ganha. Quem cresceu perto de gente assim passa a vida tentando imitar.\n\nCuidado só com quem leva e nem olha pra trás. Dar é lindo, e se esvaziar não ajuda ninguém. Separa o seu pedaço do bolo antes de servir. Antes, viu? Depois nunca sobra.",
+      "image": "outcome-198ea8170758b17d.webp"
+    },
+    {
+      "key": "justa",
+      "title": "Boa pessoa que fala “isso tá errado”",
+      "description": "“Qual é a graça? Explica pra mim.” Silêncio na mesa.\n\nNem todo mundo te acha simpatia em pessoa, e você prefere assim. Defende gente que nem tá na sala e usa a mesma regra pra amigo, pra inimigo e pra você. Quando todo mundo finge que não viu, é bom ter alguém que viu.\n\nÀs vezes a pessoa errou e já sabe. Aí a justiça pode descansar e mandar a gentileza no lugar. As duas moram juntas, e dá certo.",
+      "image": "outcome-d40e478722b79156.webp"
+    },
+    {
+      "key": "comunitaria",
+      "title": "Boa pessoa que chama a rua inteira",
+      "description": "Faltou luz? Você fez um grupo. Cachorro perdido? Mutirão. Colega nova? Já tá almoçando com oito pessoas.\n\nVocê acha que quase tudo fica mais leve com mais gente segurando, e tem razão. Sabe quem tem escada, quem tem carro e quem faz bolo, e junta os três na mesma tarde. Sem você, a rua é só um monte de casa.\n\nE pode faltar numa reunião, viu? O mutirão anda. Uma noite sem grupo, com uma pessoa só, faz um bem danado.",
+      "image": "outcome-1a1eff96f08e69ab.webp"
+    },
+    {
+      "key": "discreta",
+      "title": "Boa pessoa que ninguém viu",
+      "description": "Você deixou a vela na porta e saiu sem tocar a campainha. Até hoje o vizinho acha que foi a dona Célia.\n\nVocê faz e não conta. Pagou, limpou, deixou a cadeira boa, e quando agradecem você diz que não sabe do que tão falando. É bondade sem plateia, a mais difícil de achar, justamente porque se esconde.\n\nMas quem gosta de você queria saber. Não é pra bater palma. É pra poder fazer o mesmo por você. Deixa escapar uma, de vez em quando.",
+      "image": "outcome-956ed5e0eea16faf.webp"
+    }
+  ],
+  "art": {
+    "cover": "green elephant | QUÃO BOA / PESSOA / VOCÊ É? | 💚 🤝 | FAZ O TESTE",
+    "q1": "indigo ⛈️ 🔦 🏠",
+    "q2": "yellow 👋 🏫 😟",
+    "q3": "orange caramelo ❓",
+    "q4": "red 💔 🤦 💬",
+    "q5": "hot 🍰 🥡 🎈",
+    "q6": "purple 😠 👥 🗣️",
+    "q7": "cyan ⏰ 🍃 \"+1H\"",
+    "q8": "grape 😮‍💨 🔋 🌙",
+    "q9": "gold 🙏 ⭐ 😊",
+    "q10": "green 🌍 🕊️ 🌱",
+    "pratica": "orange 🔧 🧤",
+    "escuta": "blue 👂 💙",
+    "generosa": "pink 🎁 ❤️",
+    "justa": "red ⚖️ 🗣️",
+    "comunitaria": "green 🏘️ 🤝",
+    "discreta": "purple 🕯️ 🤫"
+  },
+  "cover": "cover-s248d017c831a84cb.webp"
+}

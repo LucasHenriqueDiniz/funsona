@@ -1,0 +1,542 @@
+{
+  "slug": "devo-terminar-com-meu-namorado-teste-para-ajudar-na-decisao",
+  "type": "PERSONALITY",
+  "title": "Devo terminar com meu namorado? 10 perguntas antes de decidir",
+  "description": "Foi só uma briga de toalha ou já acabou e ninguém avisou? Dez perguntas pra olhar o seu namoro de fora antes de decidir. O resultado fica só com você.",
+  "tags": [
+    "Amor",
+    "Relacionamento"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Quem digita essa pergunta às onze da noite quase sempre acabou de brigar. Então respira, bebe uma água, e vamos olhar o namoro inteiro, e não só o dia de hoje.\n\nSão dez cenas comuns: um domingo livre, uma notícia boa, uma reclamação. Em algumas tem uma resposta mais séria, sobre medo e controle. Se for o seu caso, marca sem dó, porque uma só já muda o resultado.",
+    "what_youll_learn": "Se o que tem aí é um namoro bom num dia ruim, uma coisa que precisa de conserto, um silêncio que merece atenção ou a hora de sair. Cada resultado traz um próximo passo e um telefone, pra quem precisar de mais do que um teste.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um caminho e 1 pro que fica do lado. As respostas de medo, humilhação e controle valem muito mais: uma basta. O resultado aparece pra você e não fica guardado. Nenhum teste conhece o seu namoro melhor do que você."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Ele mandou “chego em 10 minutos”. O que você sente?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥰",
+          "label": "Vontade de que sejam cinco",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚿",
+          "label": "Vou tomar banho, vão ser quarenta",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "continuar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😶",
+          "label": "Nada, pra falar a verdade",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😮‍💨",
+          "label": "Preguiça. Queria ter a casa só pra mim",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😨",
+          "label": "Medo do humor que ele vai chegar",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-bb029f82853ab742.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Você recebeu uma notícia ótima. Pra quem conta?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📞",
+          "label": "Pra ele, gritando",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎮",
+          "label": "Pra ele. Ele responde “boa” e volta pro jogo",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👭",
+          "label": "Pra minha amiga. Pra ele eu conto de noite",
+          "outcomeWeights": {
+            "refletir": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤐",
+          "label": "Pra ele, não. Ele ia achar um defeito",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        }
+      ],
+      "image": "question-8a0fa41c000ca455.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Como foi a última briga?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😂",
+          "label": "Por causa de toalha molhada. A gente riu depois",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "A de sempre, eu sei as falas de cor",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧊",
+          "label": "Nem tem mais. A gente desistiu de brigar",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤷",
+          "label": "Eu pedi desculpa e não sei do quê",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😞",
+          "label": "Ele me humilhou ou me ameaçou",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-309574024007d691.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Vocês têm um domingo inteiro livre",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧺",
+          "label": "O plano é não fazer nada, e é um ótimo plano",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙋",
+          "label": "Eu chamo e ele vai. Nunca é ele que chama",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📵",
+          "label": "Cada um no seu celular, no mesmo sofá",
+          "outcomeWeights": {
+            "refletir": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚽",
+          "label": "Torço pra ele ter futebol",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        }
+      ],
+      "image": "question-3aa0dab9e805f3be.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Você falou de uma coisa que te incomoda. E ele?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👂",
+          "label": "Escutou, ficou sem graça e mudou",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "Mudou por duas semanas",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙄",
+          "label": "“Lá vem você”",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📚",
+          "label": "Listou tudo que eu faço de errado desde 2022",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😰",
+          "label": "Eu nem falo. Da última vez ele gritou ou quebrou alguma coisa",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-7c8b68430bf7dd9a.webp"
+    },
+    {
+      "id": "q6",
+      "title": "E os seus amigos nessa história?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "😍",
+          "label": "Gostam dele. Às vezes mais do que de mim",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🥱",
+          "label": "Gostam, mas já ouviram essa reclamação nove vezes",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🔇",
+          "label": "Pararam de perguntar",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🚪",
+          "label": "Falam pra eu sair dessa faz tempo",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🚷",
+          "label": "Quase não vejo. Ele não gosta que eu saia",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-45f96e7e03b740ec.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Imagina a sua vida daqui a dois anos. Cadê ele?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐶",
+          "label": "No sofá, reclamando do nosso cachorro",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🛠️",
+          "label": "Tá lá, se a gente resolver umas coisas",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "continuar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌫️",
+          "label": "A imagem fica embaçada",
+          "outcomeWeights": {
+            "refletir": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌅",
+          "label": "Não tá. E eu tava bem na imagem",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        }
+      ],
+      "image": "question-17cd2ca535950065.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Por que você ainda tá nesse namoro?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "❤️",
+          "label": "Porque eu gosto dele. Era pra ser difícil essa?",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌱",
+          "label": "Porque tem coisa boa que merece uma chance",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "continuar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📦",
+          "label": "Porque faz tempo, tem a família, tem os planos",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥀",
+          "label": "Por pena",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🔒",
+          "label": "Por medo do que ele faz se eu sair",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-b998cbfe4971777e.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Uns dias longe dele",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌙",
+          "label": "Fico guardando as histórias do dia pra contar",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🏝️",
+          "label": "No primeiro dia é férias. No segundo já sinto falta",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "continuar": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😐",
+          "label": "Fico igual",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🍃",
+          "label": "Respiro melhor",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "📍",
+          "label": "Ele liga toda hora e quer foto de onde eu tô",
+          "outcomeWeights": {
+            "terminar": 40
+          }
+        }
+      ],
+      "image": "question-cdba61e0736f2409.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Se o seu namoro fosse o de uma amiga, o que você diria pra ela?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👏",
+          "label": "“Esse aí é bom, viu”",
+          "outcomeWeights": {
+            "continuar": 2,
+            "ajustar": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪑",
+          "label": "“Senta com ele e fala de uma vez”",
+          "outcomeWeights": {
+            "ajustar": 2,
+            "refletir": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤔",
+          "label": "“Isso é felicidade ou é costume?”",
+          "outcomeWeights": {
+            "refletir": 2,
+            "terminar": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🏃‍♀️",
+          "label": "“Amiga, sai daí”",
+          "outcomeWeights": {
+            "terminar": 2,
+            "refletir": 1
+          }
+        }
+      ],
+      "image": "question-c1c4c91375b78a74.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "continuar",
+      "title": "Pelo jeito, não é pra terminar",
+      "description": "Foi a briga da toalha, né?\n\nNas suas respostas tem conversa, risada depois da discussão e um cara que aparece nos seus planos sem você precisar empurrar. Não quer dizer que tá perfeito. Quer dizer que dá pra resolver falando.\n\nConta pra ele a parte boa também, ainda hoje. A gente esquece de avisar quando tá gostando.\n\nNenhum teste vê tudo: se tem medo, ameaça ou controle que não coube nas perguntas, isso vale mais que esse resultado. O 180, central da mulher, atende de graça, 24 horas. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-d115c8d18ae380f1.webp"
+    },
+    {
+      "key": "ajustar",
+      "title": "Tem conserto, mas tem que consertar",
+      "description": "Gostar, vocês gostam. O problema é aquele assunto que já tá na nona temporada.\n\nSerá que ele sabe o que te incomoda, com todas as letras, ou só conhece a sua cara fechada? Escolhe uma coisa, uma só, e fala num dia bom, de barriga cheia. Combinem um prazo. Um mês depois você olha o que mudou, e não o que foi prometido. Quem responde esse teste, na prática, é ele.\n\nConversa assim só serve onde não existe medo. Se tem grito, ameaça ou controle, não tenta consertar: conta pra alguém e liga 180, a central da mulher, de graça. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-f4eec013f77cfd88.webp"
+    },
+    {
+      "key": "refletir",
+      "title": "Pensa um pouco longe dele",
+      "description": "“Nada.” “Fico igual.” Você respondeu sem raiva, e é isso que chama a atenção.\n\nNamoro também acaba em silêncio, com os dois no mesmo sofá vendo coisas diferentes. Às vezes é cansaço, é trabalho, é uma fase, e volta. Às vezes já foi, e ninguém quis ser a pessoa que avisa.\n\nTira uns dias pra você. Dorme em casa, vê aquela amiga, faz uma coisa que era sua antes dele. Depois repara se deu vontade de contar pra ele.\n\nSe o que te segura é medo dele, a conta é outra: 180, central da mulher, de graça e em segredo, 24 horas. Perigo na hora, 190, pra qualquer pessoa.",
+      "image": "outcome-bdf11f1d95109590.webp"
+    },
+    {
+      "key": "terminar",
+      "title": "Do jeito que tá, é hora de sair",
+      "description": "Primeiro o mais sério: se você marcou medo, humilhação ou controle, já basta. Não precisa de mais prova nem de mais uma conversa. Não avisa que vai sair e não termina a sós com ele: conta pra alguém de confiança e planeja antes. O 180, central da mulher, orienta de graça, 24 horas. Perigo na hora, 190, pra qualquer pessoa. Se você tem menos de 18, procura um adulto de confiança ou o Disque 100.\n\nSe não é medo, é aquele outro cansaço: você torce pra ele ter compromisso e respira melhor longe. Não precisa de um motivo enorme. “Não tô feliz” é motivo.\n\nNesse caso, fala curto, num lugar tranquilo, sem deixar uma porta aberta por pena. Dói uns domingos. Depois o domingo volta a ser seu, e se a cabeça pesar no caminho, o 188, do CVV, escuta.",
+      "image": "outcome-3dadb1cfd70746a7.webp"
+    }
+  ],
+  "art": {
+    "cover": "purple street-dog | DEVO / TERMINAR / O NAMORO? | 💔 🤔 | PENSA COMIGO",
+    "q1": "purple 📱 ⏰ \"10 MIN\"",
+    "q2": "yellow 🎉 📣 😄",
+    "q3": "red 💢 🗣️ 🍽️",
+    "q4": "teal ☀️ 🛋️ 🥐",
+    "q5": "orange 💬 👂 🤔",
+    "q6": "hot 👯 💬 🍕",
+    "q7": "indigo 🔮 🏠 ✨",
+    "q8": "blue 🤷 💙 ❓",
+    "q9": "cyan 🧳 🌊 🌴",
+    "q10": "pink 👭 💗 🗣️",
+    "continuar": "green 💚 ☀️",
+    "ajustar": "orange 🔧 💬",
+    "refletir": "indigo 🤔 ⏳",
+    "terminar": "red 🚪 ✨"
+  },
+  "cover": "cover-sfa17ae5da16a393b.webp"
+}

@@ -12,18 +12,15 @@ human read is what the policy asks for ("manual review or curation"), so this sk
 
 ## Where it stands
 
-The core is done: 66 of 66 quizzes rewritten by 2026-10-22, with a cover and outcome images. `core.csv`
-has no next batch.
+The core has no text of its own any more. The 66 quizzes were rewritten by 2026-10-22, and on 2026-12-27 and 28 the owner had
+all of them made again in the sticker look, at the same addresses (D10 and D12 in `docs/pitches/recovery-after-10-03.md`). Their
+text is in `scripts/originals/quizzes/<slug>.json`, one file per quiz, with the other original quizzes.
 
-Open work is the recovery experiment, `docs/pitches/recovery-after-10-03.md` with its slices in
-`docs/plans/recovery-after-10-03/`. Read the pitch before touching any published quiz:
-
-- The 33 **control** quizzes do not change until the experiment is read. A fix to one ends its pair.
-- The 33 **treatment** quizzes were rewritten in a single write on 2026-12-12 (slice 04). They do not change
-  again until the read either.
-- Their texts are unreviewed by the owner's decision of 2026-12-02. On 2026-12-12 the owner allowed
-  `apply.mjs --unreviewed-experiment` for these 33 and no other draft. Marking them `reviewed` would make
-  the record false.
+- **To fix or redo one of the 66, use the `new-quizzes` skill**: the file, then `publish.mjs update`. `apply.mjs` with an old draft
+  would put the old text back.
+- No quiz is frozen now. The recovery experiment reads the site as a whole (Q1), on 2027-02-06 at the earliest. The two weeks that
+  it reads start on 2027-01-18: no change to every quiz page at once from then to 2027-01-31, or later if the read moves.
+- The drafts, the batches and the gate below are for a rewrite that the owner wants to read before it goes out.
 
 ## Hard stops
 

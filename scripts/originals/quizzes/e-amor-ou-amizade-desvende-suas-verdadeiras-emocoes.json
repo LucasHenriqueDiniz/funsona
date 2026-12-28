@@ -1,0 +1,495 @@
+{
+  "slug": "e-amor-ou-amizade-desvende-suas-verdadeiras-emocoes",
+  "type": "PERSONALITY",
+  "title": "É amor ou amizade? Teste pra quem já perguntou pra todo mundo",
+  "description": "Você achou fofa a mancha de molho na camiseta. Isso é amizade? Dez perguntas pra saber o que você sente por aquela pessoa. O resultado fica só com você.",
+  "tags": [
+    "Amor",
+    "Amizade",
+    "Relacionamento"
+  ],
+  "settings": {
+    "private_result": true
+  },
+  "intro_content": {
+    "context": "Você já perguntou pra três amigos, pra sua irmã e pro espelho. Deu empate. Agora pergunta pra gente, que não conhece nenhum dos dois e por isso não tem lado.\n\nSão dez cenas com aquela pessoa: um abraço que durou um segundo a mais, uma mensagem que só dizia “oi”, uma mancha de molho. Pensa nela, e não em como você queria que fosse, e marca rápido.",
+    "what_youll_learn": "Se isso é amizade, encantamento, amor ou tudo misturado, e o que dá pra fazer com a resposta sem estragar o que vocês já têm. Tem um passo pequeno em cada resultado.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um sentimento e 1 pra outro. Ganha o que juntar mais. O resultado só aparece pra você e não fica guardado, então pode ser sincero sem medo de print. E ninguém sente uma coisa só: isso aqui é uma pista, e não uma sentença."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Chegou mensagem da pessoa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🐸",
+          "label": "Um meme. Mandei outro",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔁",
+          "label": "Li quatro vezes. Dizia “oi”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌙",
+          "label": "Já sei que a gente vai falar até tarde",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😤",
+          "label": "Fiquei feliz, e com raiva de ter ficado feliz",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-2540ccdf45bdf76e.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Ela deixou cair molho na camiseta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📸",
+          "label": "Tirei foto e mandei no grupo",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😍",
+          "label": "Achei fofo. Eu achei fofo o MOLHO",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🧻",
+          "label": "Passei o guardanapo e a gente riu junto",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🥤",
+          "label": "Fui limpar, travei e ofereci água",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-af230bb60390ef23.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Ela vai sair com alguém hoje",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👗",
+          "label": "Ajudo a escolher a roupa",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🦋",
+          "label": "Estômago esquisito. E a gente mal se conhece",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌧️",
+          "label": "Dói, e mesmo assim eu queria que fosse bom pra ela",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "Ajudo a escolher a roupa e depois fico olhando pra parede",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-17769fccd22e9a8f.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O que você sabe dela de verdade?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🗃️",
+          "label": "Tudo. Inclusive o que ela queria que eu esquecesse",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🚌",
+          "label": "O nome, o sorriso e o horário do ônibus",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥖",
+          "label": "Os medos, as manias e o pedido na padaria",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎭",
+          "label": "Muito, mas ultimamente parece outra pessoa",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-434905caea1703fa.webp"
+    },
+    {
+      "id": "q5",
+      "title": "O abraço de despedida",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👊",
+          "label": "Com três tapas nas costas",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌸",
+          "label": "Fiquei três dias lembrando do perfume",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "♾️",
+          "label": "Ninguém soltou primeiro",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⏱️",
+          "label": "Durou um segundo a mais. Só eu reparei?",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-b5616bec712100ab.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Seu dia foi péssimo. O que você quer?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍟",
+          "label": "Reclamar com ela e comer uma coisa frita",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙈",
+          "label": "Que ela não me veja com essa cara",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🪑",
+          "label": "Ficar do lado dela sem precisar falar",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📞",
+          "label": "Ligar. Mas e se ela achar que eu ligo demais?",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-127143f908f7342d.webp"
+    },
+    {
+      "id": "q7",
+      "title": "E os defeitos dela?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📋",
+          "label": "Tenho uma lista, e ela tem a minha",
+          "outcomeWeights": {
+            "amizade": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😇",
+          "label": "Que defeitos?",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🏠",
+          "label": "Conheço, me irritam, e eu fico",
+          "outcomeWeights": {
+            "romance": 2,
+            "amizade": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😬",
+          "label": "Alguns viraram charme. Isso me preocupa",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-a00e8983ab3361d4.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Imagina ela daqui a cinco anos, numa festa de casamento",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🎤",
+          "label": "Eu faço o discurso, e é engraçado",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌫️",
+          "label": "Não consigo imaginar nem a semana que vem",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "💞",
+          "label": "Na minha cabeça, quem casa sou eu",
+          "outcomeWeights": {
+            "romance": 2,
+            "encantamento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "Eu faço o discurso, com a voz meio estranha",
+          "outcomeWeights": {
+            "misturado": 2,
+            "amizade": 1
+          }
+        }
+      ],
+      "image": "question-ef75b74acdd7abb7.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que os seus amigos falam disso?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👫",
+          "label": "“Vocês parecem irmãos”",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "“Mas você nem conhece a pessoa direito”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "romance": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙄",
+          "label": "“Quando é que vocês vão assumir?”",
+          "outcomeWeights": {
+            "romance": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "⚖️",
+          "label": "Perguntei pra todos. Deu empate",
+          "outcomeWeights": {
+            "misturado": 2,
+            "encantamento": 1
+          }
+        }
+      ],
+      "image": "question-3de50e0fd92b77c0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Se você contasse o que sente, do que ia ter medo?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤷",
+          "label": "Contar o quê?",
+          "outcomeWeights": {
+            "amizade": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😳",
+          "label": "De ela perguntar “desculpa, quem é você?”",
+          "outcomeWeights": {
+            "encantamento": 2,
+            "misturado": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "❤️",
+          "label": "De nada que doa mais do que não falar",
+          "outcomeWeights": {
+            "romance": 2,
+            "encantamento": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "💔",
+          "label": "De perder a amizade. É isso que me segura",
+          "outcomeWeights": {
+            "misturado": 2,
+            "romance": 1
+          }
+        }
+      ],
+      "image": "question-1c2e89d9427886f5.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "amizade",
+      "title": "É amizade, e das boas",
+      "description": "Três tapas nas costas e um meme. Tá respondido.\n\nVocê conhece os piores defeitos dessa pessoa, já ajudou a escolher a roupa pra ela sair com outra, e o seu estômago nem se mexeu. O que tem aí é raro do mesmo jeito: alguém que ri de você na sua cara e aparece quando dá problema. Tem gente que passa a vida procurando namoro e não acha isso.\n\nSe perguntarem “e vocês dois?”, pode responder que é melhor que isso. Depois chama ela pra comer uma coisa frita.\n\nAmizade boa não ameaça nem controla. Se acontecer, conta pra alguém: o 180 é a central da mulher, e o 100 também atende criança e adolescente. De graça.",
+      "image": "outcome-ef4484284b47ac89.webp"
+    },
+    {
+      "key": "encantamento",
+      "title": "É encantamento, e ainda tá carregando",
+      "description": "Você leu quatro vezes uma mensagem que dizia “oi”.\n\nÉ uma delícia, e é de verdade: o coração dispara, até o molho fica fofo. Só que metade dessa pessoa é você que tá desenhando. Falta saber como ela trata o garçom, o que faz quando perde no jogo e se ri das suas piadas ruins.\n\nO próximo passo não é se declarar, é conversar. Puxa um assunto que não seja o ônibus e vê se a pessoa de verdade é tão boa quanto a da sua cabeça. Às vezes é melhor.\n\nSó não deixa o encanto desculpar quem humilha, controla ou dá medo. Nesse caso, conta pra alguém: 180, central da mulher, ou 100, que também atende criança e adolescente. De graça.",
+      "image": "outcome-81439f606d99b624.webp"
+    },
+    {
+      "key": "romance",
+      "title": "É amor. Pronto, falamos",
+      "description": "Você sabe as manias, os medos e o pedido na padaria, e fica. Dói pensar nela com outra pessoa, e mesmo assim você queria que fosse bom pra ela.\n\nIsso já passou de encanto faz tempo. E, pelo que você respondeu, o pessoal em volta já viu. Só falta avisar a pessoa.\n\nConta. Sem discurso e sem plateia, num lugar em que ela possa dizer sim, não ou “preciso pensar”. Se for não, respeita e deixa o tempo trabalhar. Se for sim, a gente quer convite.\n\nAmor não usa medo, ameaça nem controle. Se tiver isso no meio, conta pra alguém: 180, central da mulher, ou 100, que também atende criança e adolescente. De graça.",
+      "image": "outcome-1d8014f04838fb53.webp"
+    },
+    {
+      "key": "misturado",
+      "title": "Tá misturado, e até os seus amigos empataram",
+      "description": "Um segundo a mais no abraço, e você passou a semana calculando.\n\nAmizade e amor usam as mesmas peças: mensagem, risada, saudade, cuidado. Por isso confunde tanto quando uma começa a virar a outra, ou quando bate carência e a pessoa mais legal da sua vida tá logo ali.\n\nSe dá três semanas, sem contar pra ninguém. Repara se você sente falta dela ou de companhia, e se a ideia de ver ela com alguém incomoda todo dia ou só quando bate o tédio. Aí você vai saber.\n\nAmizade forte costuma aguentar uma pergunta sincera. O que ninguém tem que aguentar é medo, ameaça ou controle: aí conta pra alguém e liga 180, central da mulher, ou 100, que também atende criança e adolescente. De graça.",
+      "image": "outcome-c4a47085558f1894.webp"
+    }
+  ],
+  "art": {
+    "cover": "pink+blue ducklings | AMOR / OU / AMIZADE? | ❤️ 🤝 ❓ | FAZ O TESTE",
+    "q1": "hot 📱 💬 😳",
+    "q2": "red 👕 🍅 😂",
+    "q3": "purple 👀 🌃 💔",
+    "q4": "yellow 📖 🔎 💭",
+    "q5": "orange 🫂 👋 💗",
+    "q6": "blue 🌧️ 😢 🧸",
+    "q7": "green 🤔 📝 🙈",
+    "q8": "indigo 🔮 💍 🎉",
+    "q9": "teal 🗣️ 👯 😏",
+    "q10": "grape 💌 😨 💬",
+    "amizade": "yellow 🤝 🍟",
+    "encantamento": "pink ✨ 😍",
+    "romance": "red heart 🔥",
+    "misturado": "purple 🌀 💭"
+  },
+  "cover": "cover-s2510815686f59638.webp"
+}

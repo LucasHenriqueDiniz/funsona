@@ -85,9 +85,13 @@ async function sticker(emoji) {
   files.push({ key: `editorial/stickers/${name}`, file });
 }
 
-const names = await readdir(folder);
+// The key of a result may have an underscore. A picture that no quiz takes stops the script, since a result without one looks fine here.
+const NAME = /^([a-z0-9-]+)\.(?:([a-z0-9_-]+)\.)?png$/;
+const names = (await readdir(folder)).filter((name) => name.endsWith(".png"));
+const odd = names.filter((name) => !NAME.test(name));
+if (odd.length) throw new Error(`The name of a picture is <slug>.<result, question or format>.png, and not ${odd.join(", ")}`);
 const EXTRA = ["share", "desk", "wide", "tall"];
-for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-z0-9-]+\.)?png$/)?.[1]).filter(Boolean))) {
+for (const slug of new Set(names.map((name) => name.match(NAME)[1]))) {
   const path = join(ROOT, "scripts/originals/quizzes", `${slug}.json`);
   const quiz = JSON.parse(await readFile(path, "utf8"));
 
@@ -102,7 +106,7 @@ for (const slug of new Set(names.map((name) => name.match(/^([a-z0-9-]+)\.(?:[a-
     quiz.cover = `cover-${id}.webp`;
   }
 
-  const own = names.map((name) => name.match(new RegExp(`^${slug}\\.([a-z0-9-]+)\\.png$`))?.[1]).filter((id) => id && !EXTRA.includes(id));
+  const own = names.map((name) => name.match(NAME)).filter(([, of, id]) => of === slug && id && !EXTRA.includes(id)).map(([, , id]) => id);
   await each(own, async (id) => {
     const [, asked, chosen] = id.match(/^(q\d+)-(a\d)$/) ?? [];
     const side = quiz.questions?.find((one) => one.id === asked)?.options?.find((one) => one.id === chosen);

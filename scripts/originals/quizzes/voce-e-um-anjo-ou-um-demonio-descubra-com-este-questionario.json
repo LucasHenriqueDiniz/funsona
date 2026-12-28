@@ -1,0 +1,465 @@
+{
+  "slug": "voce-e-um-anjo-ou-um-demonio-descubra-com-este-questionario",
+  "type": "PERSONALITY",
+  "title": "Você é anjo ou demônio? Teste pra quem se acha anjo",
+  "description": "O troco a mais, o copo quebrado e o último brigadeiro sabem a verdade. Dez perguntas pra descobrir se você é anjo, demônio ou os dois, em sociedade.",
+  "tags": [
+    "Personalidade",
+    "Humor"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Todo mundo entra aqui achando que é anjo. A gente também achava. Aí vem a pergunta do troco a mais, a pessoa pensa meio segundo além do normal, e pronto, já tem um rabinho aparecendo.\n\nSão dez situações pequenas, daquelas que não viram caso de polícia, só de consciência. Marca a primeira resposta que veio, e não a que você contaria pra sua avó.",
+    "what_youll_learn": "Se quem manda no seu ombro é o anjinho, o diabinho ou uma parceria dos dois, de onde vieram essas palavras (a origem de demônio vai te surpreender) e o que fazer com o sapato da sua irmã.",
+    "how_scoring_works": "Cada resposta dá 2 pontos pra um lado e, às vezes, 1 pro outro. Se você pensou em mentir em alguma, soma mais 2 pro demônio. Brincadeira. A gente não tem como saber. Você tem."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Te deram dez reais a mais de troco",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🏃",
+          "label": "Voltei do estacionamento pra devolver",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🙌",
+          "label": "É o universo me ajudando",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📣",
+          "label": "Devolvi, e contei pra quatro pessoas que devolvi",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😰",
+          "label": "Fiquei com ele e não dormi",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-0835642022930aa1.webp"
+    },
+    {
+      "id": "q2",
+      "title": "O último brigadeiro da festa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤲",
+          "label": "Ofereço",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😋",
+          "label": "Já comi, e tem outro no bolso",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤞",
+          "label": "Ofereço, torcendo pra ninguém querer",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧒",
+          "label": "Dividi com uma criança. Ela ficou com o granulado",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-7e86864fefb5844f.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Falaram mal de alguém que você também não suporta",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🕊️",
+          "label": "“Ah, mas ela tem um lado bom”",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪑",
+          "label": "Puxei uma cadeira",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👏",
+          "label": "Defendi. Por dentro eu tava batendo palma",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😶",
+          "label": "Não falei nada. A minha cara falou",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-6c58af4244ca9b11.webp"
+    },
+    {
+      "id": "q4",
+      "title": "Você quebrou um copo na casa dos outros",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧹",
+          "label": "Aviso, limpo e levo um novo",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤷",
+          "label": "Que copo?",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "⏱️",
+          "label": "Avisei. Uns vinte minutos depois, com os cacos no bolso",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🐈",
+          "label": "Foi o gato. Eles não têm gato",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-a8731e1bbaa79ab1.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Só tem o assento preferencial vazio no ônibus",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "Fico em pé. Vai que entra alguém",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "😴",
+          "label": "Sentei e “dormi”",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👀",
+          "label": "Sento, e levanto num pulo se alguém me olhar",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "😌",
+          "label": "Vou em pé, com cara de quem salvou o planeta",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        }
+      ],
+      "image": "question-8d19c305e04f6054.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Você ficou sabendo o final da série antes de todo mundo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🔐",
+          "label": "Não conto. Nem com reza",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "💀",
+          "label": "“Nem se apega muito nesse aí”",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👁️",
+          "label": "Não conto, mas fico olhando pra sua cara no episódio 6",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🙊",
+          "label": "Escapou metade. Juro que foi sem querer",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-77c1f00ea9d23280.webp"
+    },
+    {
+      "id": "q7",
+      "title": "Sua irmã usou a sua blusa sem pedir",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💖",
+          "label": "Ficou melhor nela",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👠",
+          "label": "Sumiu um sapato dela. Que coisa, né",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🙂",
+          "label": "“Não tem problema”, com uma voz que tem problema",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "📆",
+          "label": "Pode usar. Eu anoto o dia de devolver",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        }
+      ],
+      "image": "question-af639d83798773d1.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Você viu o ex da sua amiga com outra pessoa",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍫",
+          "label": "Conto com jeito e levo um chocolate",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🔍",
+          "label": "Dei zoom, e já sei o nome e onde trabalha",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📸",
+          "label": "Conto com jeito. E com foto",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "👋",
+          "label": "Dei um tchauzinho, pra ele saber que eu vi",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-57907405be258929.webp"
+    },
+    {
+      "id": "q9",
+      "title": "O que o anjinho do seu ombro tá fazendo agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "📖",
+          "label": "Me lembrando de ligar pra minha avó",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📄",
+          "label": "Pediu demissão em 2019",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🃏",
+          "label": "Jogando baralho com o diabinho",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "anjo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🎧",
+          "label": "Gritando. Eu tô de fone",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        }
+      ],
+      "image": "question-d163fed0ed222add.webp"
+    },
+    {
+      "id": "q10",
+      "title": "O que passa na sua cabeça na hora de dormir?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥺",
+          "label": "Se eu magoei alguém sem perceber",
+          "outcomeWeights": {
+            "anjo": 2
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🎤",
+          "label": "A resposta boa que eu devia ter dado",
+          "outcomeWeights": {
+            "demonio": 2,
+            "os_dois": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "😴",
+          "label": "Nada. Durmo que é uma beleza",
+          "outcomeWeights": {
+            "demonio": 2
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🔁",
+          "label": "As duas coisas, até as três da manhã",
+          "outcomeWeights": {
+            "os_dois": 2,
+            "demonio": 1
+          }
+        }
+      ],
+      "image": "question-6652650b3e2a412e.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "anjo",
+      "title": "Anjo, com firma reconhecida",
+      "description": "A palavra vem do grego e quer dizer “mensageiro”. Não fala de asa nem de auréola: anjo é quem leva o recado. E você leva, com cuidado e com um chocolate.\n\nVoltou do estacionamento por causa de dez reais. Achou que a blusa ficou melhor na sua irmã. Tem gente que não acredita que você existe, e tem gente que se aproveita, e você sabe muito bem quem é.\n\nBondade não é plantão 24 horas. Escolhe uma pessoa pra ouvir um “não” seu essa semana. Pode ser com carinho. A auréola continua no lugar.",
+      "image": "outcome-217f12ee77eb47ee.webp"
+    },
+    {
+      "key": "demonio",
+      "title": "Demônio, e dos simpáticos",
+      "description": "A origem até te ajuda: pros gregos, daimon era um espírito qualquer, nem bom nem mau, e o Sócrates dizia que tinha uma voz dessas no ouvido. A sua também fala. E é engraçada.\n\nVocê puxou a cadeira pra ouvir a fofoca, comeu o brigadeiro e pôs a culpa num gato que não existe. Só que ninguém ri tanto quanto quem tá do seu lado, e quando mexem com um amigo seu o inferno inteiro faz fila pra ajudar.\n\nUsa esse talento pra defender quem é tímido demais pra se defender. E devolve o sapato da sua irmã.",
+      "image": "outcome-9e39fb3a3a8122bf.webp"
+    },
+    {
+      "key": "os_dois",
+      "title": "Os dois, e eles jogam baralho",
+      "description": "O anjinho e o diabinho do seu ombro desistiram de brigar faz anos. Hoje dividem o aluguel.\n\nVocê faz a coisa certa e conta pra quatro pessoas. Defende batendo palma por dentro. Avisa do copo depois de vinte minutos escondendo os cacos. No Brasil a gente conhece bem o tipo: o Saci esconde o dedal, queima o feijão, e todo mundo gosta dele do mesmo jeito.\n\nIsso não é falsidade, é ser gente. Só tenta deixar o anjo dirigindo. O outro pode escolher a música.",
+      "image": "outcome-66f02d2a5334bace.webp"
+    }
+  ],
+  "art": {
+    "cover": "#7fd6ff+#ff1f4b pinscher | ANJO / OU / DEMÔNIO? | 😇 😈 🔥 | CONFESSA",
+    "q1": "green 💵 🛒 😇",
+    "q2": "brown 🍫 👀 😈",
+    "q3": "hot 🗣️ 👂 😬",
+    "q4": "cyan 🥛 💥 😱",
+    "q5": "blue 🚌 💺 🤔",
+    "q6": "purple 📺 🤐 😈",
+    "q7": "red 👚 😤 🚪",
+    "q8": "orange 👀 💔 📱",
+    "q9": "ice 😇 💭 ☁️",
+    "q10": "indigo 🌙 🛏️ 💭",
+    "anjo": "cyan 😇 ☁️",
+    "demonio": "red 😈 🔥",
+    "os_dois": "purple 😇 😈"
+  },
+  "cover": "cover-scdb763e9377b93d1.webp"
+}

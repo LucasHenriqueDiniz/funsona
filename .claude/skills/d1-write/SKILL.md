@@ -13,12 +13,12 @@ decision, 2026-12-12). Stop and ask only when the protection itself fails:
 
 - the export does not restore, or the dry run's counts are not the expected ones;
 - the only way back would be a Time Travel restore, which also drops what users wrote since;
-- the write would touch a control quiz, or a condition of the recovery experiment is not met.
+- a condition of the recovery experiment is not met. Its two groups are over since 2026-12-28, so no quiz is frozen, but the two weeks
+  that it reads are (2027-01-18 to 2027-01-31, or later if the read moves).
 
 ## Before the write
 
-- **The recovery experiment allows it.** `docs/pitches/recovery-after-10-03.md` limits which quizzes
-  may change, and when.
+- **The recovery experiment allows it.** `docs/pitches/recovery-after-10-03.md` limits when the quiz pages may change.
 - **An export that restores.** Keep the file outside the repo:
   `wrangler d1 export funsona-db --remote --table quizzes --output <dated file>`. Load it into a
   scratch sqlite with the `sqlite3` CLI and compare the row counts with production. An export nobody

@@ -23,7 +23,8 @@ numbers behind them, and the action the pitch's table assigns to that pair of ve
 
 - **Pokémon Unite closes on 2027-03-22**, and its quiz is in the treatment group. It was written again on 2026-12-27 and says the date.
 - **Only Q1 can be read.** On 2026-12-27 the owner had the 34 quizzes about brands written again, in both groups (pitch, D10): four
-  whole pairs are left, and Q2 asks for eight. The script still runs, and its Q2 says "inconclusive".
+  whole pairs were left, and Q2 asks for eight. On 2026-12-28 the other 32 followed (D12), so no pair is left. The script still runs. Ignore
+  what it says of Q2, whatever the numbers.
 
 ## Tests
 

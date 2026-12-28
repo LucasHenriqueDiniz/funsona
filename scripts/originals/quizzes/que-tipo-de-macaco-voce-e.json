@@ -1,0 +1,694 @@
+{
+  "slug": "que-tipo-de-macaco-voce-e",
+  "type": "PERSONALITY",
+  "title": "Que primata combina com você? Tem um que resolve briga com abraço",
+  "description": "Gorila, chimpanzé, bonobo, orangotango, macaco-prego, lêmure ou mico-leão-dourado? Dez perguntas e uma dúvida: quem ficou com a tesoura?",
+  "tags": [
+    "Personalidade",
+    "Humor",
+    "Animais"
+  ],
+  "settings": {},
+  "intro_content": {
+    "context": "Antes de mais nada: gente também é primata. O gorila e o chimpanzé são parentes mais próximos de você do que do mico. Então esse teste é tipo álbum de família, só que com mais árvore.\n\nJuntamos sete parentes, dos 600 gramas do mico-leão-dourado aos quase 200 quilos do gorila, e cada um resolve a vida de um jeito: um na conversa, um na pedra, um no abraço e um tomando sol.",
+    "what_youll_learn": "Com qual dos sete você mais se parece no jeito de comer, dormir, brigar e fazer as pazes. Cada resultado conta uma coisa que o bicho faz de verdade, inclusive o que tá na nota de vinte reais.",
+    "how_scoring_works": "Cada resposta soma 2 pontos pra um primata e 1 pra outro parecido. No fim aparece o que juntou mais. Manda pra família e vê quem saiu macaco-prego, porque é essa pessoa que tá com a sua tesoura."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Começou uma briga no grupo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧍",
+          "label": "Levanto. Só levantar já resolve",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🕵️",
+          "label": "Descubro quem começou e com quem anda falando",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🫂",
+          "label": "Abraço os dois ao mesmo tempo",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🌳",
+          "label": "Subo mais um galho e vejo de lá",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🍕",
+          "label": "Aproveito a confusão e pego a última fatia",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📢",
+          "label": "Grito mais alto que os dois",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        }
+      ],
+      "image": "question-005ed3da57c42b79.webp"
+    },
+    {
+      "id": "q2",
+      "title": "Hora do almoço",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥬",
+          "label": "Salada. Um balde",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👀",
+          "label": "Um olho no meu prato e outro no prato do lado",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤲",
+          "label": "Divido antes de provar",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Devagar, sem companhia e sem culpa",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "☀️",
+          "label": "Só se tiver sol batendo na mesa",
+          "outcomeWeights": {
+            "lemure": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🛠️",
+          "label": "Eu trouxe a ferramenta certa pra abrir o pote",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        }
+      ],
+      "image": "question-ebd2ee132a3c85e0.webp"
+    },
+    {
+      "id": "q3",
+      "title": "Como é a sua cama?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🍂",
+          "label": "Arrumo toda noite do zero, do meu jeito",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🐘",
+          "label": "Grande, e eu ocupo tudo",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "👨‍👩‍👧",
+          "label": "Cabe a família. Já coube",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🤗",
+          "label": "Tanto faz, contanto que tenha alguém do lado",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🪟",
+          "label": "Embaixo da janela, por causa do sol da manhã",
+          "outcomeWeights": {
+            "lemure": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔨",
+          "label": "Tem farelo e um martelo. O martelo eu não sei explicar",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-ab54ba6dd06c10b4.webp"
+    },
+    {
+      "id": "q4",
+      "title": "O vidro de palmito não abre",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "💪",
+          "label": "Dá aqui. Pronto",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🪨",
+          "label": "Uma pedra boa resolve",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥄",
+          "label": "Faca, colher, pano, água quente. Eu testo tudo",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☕",
+          "label": "Peço pro vizinho, e a gente fica de papo",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "⏳",
+          "label": "Fico olhando pro vidro. Uma hora ele cansa",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👪",
+          "label": "A família inteira puxa, cada um de um lado",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        }
+      ],
+      "image": "question-7ab62e7b6c8ace7c.webp"
+    },
+    {
+      "id": "q5",
+      "title": "Te deram um presente embrulhado",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👃",
+          "label": "Cheiro, sacudo e bato na mesa",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤨",
+          "label": "Quero saber quem deu e por quê",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥹",
+          "label": "Já tô abraçando quem trouxe",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "☔",
+          "label": "Abro sem rasgar. Esse papel serve pra chuva",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🎊",
+          "label": "Faço um escândalo de felicidade",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🗿",
+          "label": "Agradeço com a cabeça. Por dentro eu tô chorando",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-5e4ea8fa06d35a82.webp"
+    },
+    {
+      "id": "q6",
+      "title": "Primeiro dia num lugar novo",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "👑",
+          "label": "Em uma hora eu já sei quem manda",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌞",
+          "label": "Acho o cantinho com sol",
+          "outcomeWeights": {
+            "lemure": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🤝",
+          "label": "Cumprimento um por um, com abraço",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧱",
+          "label": "Fico na minha até alguém precisar de ajuda",
+          "outcomeWeights": {
+            "gorila": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🗄️",
+          "label": "Já abri três gavetas",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "👣",
+          "label": "Eu chego com os meus. A gente anda em bando",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "gorila": 1
+          }
+        }
+      ],
+      "image": "question-0fa2d0c800c7d36f.webp"
+    },
+    {
+      "id": "q7",
+      "title": "O que falam de você?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🧸",
+          "label": "“Parece que vai brigar e só queria um abraço”",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🤐",
+          "label": "“Eu nunca sei o que tá pensando”",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🌶️",
+          "label": "“É desse tamanhinho, mas cuidado”",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧠",
+          "label": "“Não dá ponto sem nó”",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "😇",
+          "label": "“É impossível ficar de mal com essa pessoa”",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔋",
+          "label": "“Só funciona depois do sol e do café”",
+          "outcomeWeights": {
+            "lemure": 2,
+            "mico_leao": 1
+          }
+        }
+      ],
+      "image": "question-b2209bc5ef8e0538.webp"
+    },
+    {
+      "id": "q8",
+      "title": "Bateu a raiva. E agora?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🥁",
+          "label": "Faço barulho, bato no peito e vou embora",
+          "outcomeWeights": {
+            "gorila": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "📆",
+          "label": "Espero a hora certa. Eu lembro",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "orangotango": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🥥",
+          "label": "Quebro um coco. Ou dois",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧘",
+          "label": "Sento, abro os braços e respiro",
+          "outcomeWeights": {
+            "lemure": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🌿",
+          "label": "Subo, e ninguém me acha por dois dias",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "📣",
+          "label": "Reclamo tão fino que o cachorro do vizinho responde",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        }
+      ],
+      "image": "question-9d23c3eead9c3fd5.webp"
+    },
+    {
+      "id": "q9",
+      "title": "Quem manda na sua casa?",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🤨",
+          "label": "Eu, só que ninguém precisa falar disso",
+          "outcomeWeights": {
+            "gorila": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "👭",
+          "label": "As mulheres. E ainda bem",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "📈",
+          "label": "Muda toda semana, e eu sei exatamente quando",
+          "outcomeWeights": {
+            "chimpanze": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🪴",
+          "label": "Eu moro com plantas",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "lemure": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "👶",
+          "label": "A criança. O resto só carrega",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "bonobo": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🔑",
+          "label": "Quem tem a chave da despensa. Eu tenho a chave",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        }
+      ],
+      "image": "question-fdf3d95c50a786d0.webp"
+    },
+    {
+      "id": "q10",
+      "title": "Seu dia perfeito",
+      "answers": [
+        {
+          "id": "a1",
+          "sticker": "🌞",
+          "label": "Sol na barriga até dar preguiça de sair",
+          "outcomeWeights": {
+            "lemure": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a2",
+          "sticker": "🌧️",
+          "label": "Chuva, rede e nenhuma notificação",
+          "outcomeWeights": {
+            "orangotango": 2,
+            "gorila": 1
+          }
+        },
+        {
+          "id": "a3",
+          "sticker": "🎒",
+          "label": "Passeio com a turma toda, sem ninguém ficar pra trás",
+          "outcomeWeights": {
+            "mico_leao": 2,
+            "macaco_prego": 1
+          }
+        },
+        {
+          "id": "a4",
+          "sticker": "🧩",
+          "label": "Um problema bem difícil e a tarde inteira pra resolver",
+          "outcomeWeights": {
+            "macaco_prego": 2,
+            "chimpanze": 1
+          }
+        },
+        {
+          "id": "a5",
+          "sticker": "🏡",
+          "label": "Visita desde o café da manhã",
+          "outcomeWeights": {
+            "bonobo": 2,
+            "mico_leao": 1
+          }
+        },
+        {
+          "id": "a6",
+          "sticker": "🍇",
+          "label": "Os meus por perto, comendo em silêncio",
+          "outcomeWeights": {
+            "gorila": 2,
+            "bonobo": 1
+          }
+        }
+      ],
+      "image": "question-92ec0db9cc452bcd.webp"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "gorila",
+      "title": "Gorila, manso desse tamanho",
+      "description": "Bater no peito é mais recado do que briga: dá pra ouvir de longe, e conta o tamanho de quem bate.\n\nÉ você. Faz cara fechada, ocupa a porta, e por dentro tá pensando se o pessoal já comeu. Quem te conhece há uma semana fica com receio. Quem te conhece há um ano te chama por apelido fofo.\n\nO maior primata do mundo passa boa parte do dia comendo folha e descansando. Fica a dica pra sua agenda.",
+      "image": "outcome-1835d7f437c1f414.webp"
+    },
+    {
+      "key": "chimpanze",
+      "title": "Chimpanzé, sempre com um plano",
+      "description": "O chimpanzé tira as folhas de um graveto, enfia no cupinzeiro e puxa: espetinho de cupim. Os filhotes ficam olhando e aprendem.\n\nVocê também sempre tem uma ferramenta e um aliado. Sabe quem tá de mal com quem, a hora boa de pedir as coisas e o melhor lugar da arquibancada. Aquilo no almoço de família não é fofoca, é levantamento de dados.\n\nSó que às vezes a outra pessoa não tá armando nada, viu? Ela esqueceu de responder mesmo.",
+      "image": "outcome-2435d50d7385ea29.webp"
+    },
+    {
+      "key": "bonobo",
+      "title": "Bonobo, resolve no abraço",
+      "description": "Ele é primo do chimpanzé, vive solto num país só, a República Democrática do Congo, e tem fama de baixar a tensão com carinho em vez de tapa. As fêmeas se juntam e, juntas, mandam.\n\nCom você por perto ninguém fica de mal muito tempo. Você divide a batata, senta no braço do sofá, pergunta da mãe e, quando vê, os dois que não se falavam estão rindo da mesma foto.\n\nSó não precisa ser a ponte de todo mundo. Tem briga que não é sua, e colo também tem hora de fechar.",
+      "image": "outcome-0a9beb211599204b.webp"
+    },
+    {
+      "key": "orangotango",
+      "title": "Orangotango, no galho de cima",
+      "description": "O nome vem do malaio e quer dizer “pessoa da floresta”. Ele vive nas árvores de Bornéu e Sumatra, quase sempre sem companhia, e arma uma cama nova de folhas praticamente toda noite.\n\nVocê também precisa do seu galho. Some do grupo dois dias e volta sem explicar nada, com uma ideia ótima. Não é mau humor, é que silêncio te carrega.\n\nAvisa antes de subir. Um “tô bem, só não quero falar” resolve, e ninguém chama os bombeiros.",
+      "image": "outcome-00cce48375d7bddc.webp"
+    },
+    {
+      "key": "macaco_prego",
+      "title": "Macaco-prego, com a pedra na mão",
+      "description": "É brasileiro, pesa uns três quilos e quebra coco com pedra: põe em cima de uma rocha, levanta outra e pá. No Piauí acharam pedras que ele já usava de ferramenta há uns três mil anos.\n\nVocê é gambiarra com diploma. Clipe vira chave, cabide vira antena, e a gaveta dos outros você abre “só pra ver”. Curiosidade assim dá trabalho pra mãe e resolve a vida de todo mundo depois.\n\nAgora devolve a tesoura. A gente sabe que tá com você.",
+      "image": "outcome-468a5e47b91ef0b7.webp"
+    },
+    {
+      "key": "lemure",
+      "title": "Lêmure, de braços abertos pro sol",
+      "description": "É de Madagascar, e de manhã faz uma coisa linda: senta, abre os braços e deixa o sol bater na barriga, com cara de terceiro dia de retiro.\n\nVocê funciona a luz. Antes da janela aberta nem adianta puxar assunto. Depois das dez vira outra pessoa: pula, conversa, topa tudo e ainda guarda um lugar no sol pra quem chegar.\n\nAh, e lêmure nem é macaco, é um primo mais antigo. Se tem alguém meio diferente na sua família, manda esse resultado com carinho.",
+      "image": "outcome-f6143b97ebe09e25.webp"
+    },
+    {
+      "key": "mico_leao",
+      "title": "Mico-leão-dourado, 600 gramas de coragem",
+      "description": "Ele só vive na Mata Atlântica do estado do Rio e quase sumiu: nos anos 1970 sobravam umas duas centenas. Muita gente insistiu, e hoje são alguns milhares. Tá até na nota de vinte.\n\nVocê também faz mais barulho do que o tamanho promete. Anda com os seus, avisa do perigo antes de todo mundo e, na sua casa, criança é responsabilidade de quem tiver colo livre. Na dele também: o pai carrega os gêmeos nas costas.\n\nQuando parecer que é você contra o mundo, lembra do mico. Era ele contra o mundo, e agora ele tá no dinheiro.",
+      "image": "outcome-92d460e2ae2f0a00.webp"
+    }
+  ],
+  "art": {
+    "cover": "lime tamarin | QUE PRIMATA / COMBINA / COM VOCÊ? | 🍌 🌴 🥥 | FAZ O TESTE",
+    "q1": "lime 💬 😡 🌴",
+    "q2": "orange 🍌 🥥 🍽️",
+    "q3": "indigo 🛏️ 🌙 🍃",
+    "q4": "green 🫙 💪 😤",
+    "q5": "hot 🎁 🎀 😮",
+    "q6": "cyan 🚪 👋 👀",
+    "q7": "purple 🗣️ 👂 💬",
+    "q8": "red 😠 🔥 🥁",
+    "q9": "yellow 🏠 👑 👀",
+    "q10": "teal ☀️ 🌴 😌",
+    "gorila": "green gorilla",
+    "chimpanze": "orange chimpanzee",
+    "bonobo": "pink bonobo",
+    "orangotango": "hot orangutan",
+    "macaco_prego": "yellow capuchin",
+    "lemure": "cyan lemur",
+    "mico_leao": "gold tamarin"
+  },
+  "cover": "cover-s09bb9e5d7c41c50b.webp"
+}
