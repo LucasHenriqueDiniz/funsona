@@ -244,6 +244,14 @@ One agent wrote all of them. Four others read them as American readers would, ev
 translated were written again. A fifth looked up 30 statements, most of them not in the Portuguese texts: 24 were right, and the other
 six were corrected. The risk is the one of the 89 of the day before: many pages in two days.
 
+The write was on 2026-12-28, after the deploy of #148: in and closed at 23:06 UTC, open at 23:07, with `publish.mjs`. The counts go from
+698 / 14 / 227 to 698 / 46 / 227 and then 698 / 14 / 259, as in the dry run. After it the 64 rows of the 32 pairs equal their files, no other
+row changed, the 64 pages answer 200 with the right language, texts and link to each other and no broken picture, the five about a
+relationship have no ads script and the other 27 have it, and no list in Portuguese has one of them. The sitemap goes from 263 addresses to
+295, with nothing lost, and Bing was told. To undo it: `UPDATE quizzes SET ads_eligible = 0` on the 32 slugs in English, and the two texts in
+Portuguese from the export, `2026-12-28-before-32-english-quizzes.sql` on the owner's machine, which had the same rows as production in its
+28 tables right before the write. The bookmark is `0000c7b4-00000000-0000514f-a7b39440aa2c1c2df7ae69d3ced71ee3`.
+
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
 a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
 address: 14 of the treatment group and 20 of the control. They are in `scripts/originals/quizzes/`, with scenes of the owners' official
