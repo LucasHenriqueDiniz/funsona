@@ -92,6 +92,7 @@ export function problemsOf(quiz) {
     if (length < 120 || length > most) problems.push(`intro_content.${key} has ${length} letters (120 to ${most})`);
   }
   if (/https?:\/\//.test(text)) problems.push("a link in the text");
+  if (JSON.stringify(quiz).includes("undefined")) problems.push("a name is missing: the page would say undefined");
   if (/—/.test(text)) problems.push("a long dash");
   if (FALSE_CLAIM.test(text)) problems.push(`a claim nobody can back: ${text.match(FALSE_CLAIM)[0]}`);
   const all = [text, credits?.notice, ...(credits?.works ?? []).map(({ title }) => title)].join(" ");
