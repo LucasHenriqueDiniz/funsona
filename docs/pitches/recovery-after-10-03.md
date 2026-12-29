@@ -266,6 +266,22 @@ and `compile.mjs` a GIF whose channel is not known.
 Each export restored with the same rows as production, and each dry run gave the same counts. After them only those rows had changed, each
 equals its file, and the 73 pages answer with no broken picture. To undo it, write the rows back from the export.
 
+**Google was asked for the pages on 2026-12-29**, by the owner's word. That matters to the read: from this day on Google knows of the whole
+site. It had last read the sitemap on 12-25, with 84 addresses. Sent again in Search Console at 11:28 UTC, it was read two seconds later, with 295.
+Then 11 pages were requested by hand, which is all that Google takes in a day: the five quizzes about the turn of the year, `/en` and `/en/explore`, which it
+still had as 404, the home, and three quizzes that people look for. By URL Inspection, of the 295 addresses:
+
+| | before | an hour later |
+|---|---|---|
+| indexed | 63 | 66 |
+| read and left out | 16 | 16 |
+| known and not read | 10 | 120 |
+| unknown | 201 | 88 |
+| 404 from August | 5 | 5 |
+
+Four of the 11 were read within minutes: the home again, and three quizzes for the first time, all three indexed. There is no manual
+action and no security problem. The January 2027 core update, from 12-16, had not ended.
+
 **34 of the 66 are written again on 2026-12-27, the ones about brands.** The owner, told that the 66 were frozen until the read: "os que
 a gente já tem, que são de marca, assim, tinha que ter" (the brand's own pictures). So text, pictures and cover change at the same
 address: 14 of the treatment group and 20 of the control. They are in `scripts/originals/quizzes/`, with scenes of the owners' official
