@@ -5,8 +5,8 @@ const CHOSEN_MB = 25;
 /** What the API takes. */
 const SENT_MB = 5;
 
-/** Draws the picture again with at most `longest` pixels a side, in WebP. Safari does not write WebP, and gets a JPEG: a PNG stays a
- *  PNG there, because it may have see-through parts. Drawing it again also leaves behind what a phone writes in a photo, such as
+/** Draws the picture again with at most `longest` pixels a side, in WebP. Safari does not write WebP, and gets a JPEG, or
+ *  a PNG when some part of the picture is see-through. Drawing it again also leaves behind what a phone writes in a photo, such as
  *  where it was taken. Throws, in the words that the person reads, when the picture cannot be sent. */
 export async function shrinkPicture(file: File, longest: number): Promise<File> {
   if (!PICTURE_TYPES.includes(file.type)) throw new Error(say("Formato não suportado. Use JPEG, PNG, WebP ou AVIF."));
@@ -33,6 +33,13 @@ async function redraw(file: File, longest: number): Promise<File | null> {
 
   const write = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.82));
   let blob = await write("image/webp");
-  if (blob?.type !== "image/webp") blob = await write(file.type === "image/jpeg" ? "image/jpeg" : "image/png");
+  if (blob?.type !== "image/webp") blob = await write(file.type === "image/jpeg" || isSolid(context) ? "image/jpeg" : "image/png");
   return blob && new File([blob], file.name, { type: blob.type });
+}
+
+/** Whether the drawing has no see-through part, which a JPEG would paint black. Under 250 of 255 the eye starts to see it. */
+function isSolid(context: CanvasRenderingContext2D): boolean {
+  const { data } = context.getImageData(0, 0, context.canvas.width, context.canvas.height);
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 250) return false;
+  return true;
 }
