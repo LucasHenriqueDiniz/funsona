@@ -4,10 +4,12 @@ export const PICTURE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/av
 const CHOSEN_MB = 25;
 /** What the API takes. */
 const SENT_MB = 5;
+/** Over this, a PNG is drawn again with fewer pixels: it has no quality to lower. */
+const PNG_KB = 600;
 
 /** Draws the picture again with at most `longest` pixels a side, in WebP. Safari does not write WebP, and gets a JPEG, or
- *  a PNG when some part of the picture is see-through. Drawing it again also leaves behind what a phone writes in a photo, such as
- *  where it was taken. Throws, in the words that the person reads, when the picture cannot be sent. */
+ *  a PNG when some part of the picture is see-through, with fewer pixels when it is heavy. Drawing it again also leaves behind what a
+ *  phone writes in a photo, such as where it was taken. Throws, in the words that the person reads, when the picture cannot be sent. */
 export async function shrinkPicture(file: File, longest: number): Promise<File> {
   if (!PICTURE_TYPES.includes(file.type)) throw new Error(say("Formato não suportado. Use JPEG, PNG, WebP ou AVIF."));
   if (file.size > CHOSEN_MB * 1024 * 1024) throw new Error(say("Arquivo muito grande. Máximo: {0} MB.", CHOSEN_MB));
@@ -34,6 +36,7 @@ async function redraw(file: File, longest: number): Promise<File | null> {
   const write = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.82));
   let blob = await write("image/webp");
   if (blob?.type !== "image/webp") blob = await write(file.type === "image/jpeg" || isSolid(context) ? "image/jpeg" : "image/png");
+  if (blob?.type === "image/png" && blob.size > PNG_KB * 1024) return redraw(file, Math.max(canvas.width, canvas.height) * 0.75);
   return blob && new File([blob], file.name, { type: blob.type });
 }
 
