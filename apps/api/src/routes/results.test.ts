@@ -34,6 +34,16 @@ const savedXp = async () =>
     .map((r) => r.xp_gained)
     .sort((a, b) => a - b);
 
+test("a quiz that does not exist or is not published takes no result and counts no play", async () => {
+  expect((await play("nao-existe", ana)).status).toBe(404);
+  for (const status of ["DRAFT", "ARCHIVED"]) {
+    await api.env.DB.prepare("UPDATE quizzes SET status = ? WHERE id = ?").bind(status, quiz.id).run();
+    for (const who of [ana, undefined]) expect((await play(quiz.id, who)).status).toBe(404);
+  }
+  expect(await counters()).toEqual({ attempts_count: 0, completions_count: 0 });
+  expect(await savedXp()).toEqual([]);
+});
+
 describe("XP of a play", () => {
   test("only the first play of a quiz earns it", async () => {
     expect(await xpOf(await play(quiz.id, ana, "2/5"))).toBe(30);

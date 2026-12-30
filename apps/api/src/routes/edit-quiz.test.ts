@@ -40,3 +40,25 @@ test("a picture that an edit leaves out goes from the public bucket, and the oth
   expect(await isStored(shared)).toBe(true);
   expect(await isStored(next)).toBe(true);
 });
+
+test("an author's edit takes the approval for ads away, and an admin's keeps it", async () => {
+  const [ana, admin] = [await api.createUser(), await api.createUser()];
+  await api.env.DB.prepare("UPDATE profiles SET is_admin = 1 WHERE id = ?").bind(admin.id).run();
+  const [{ id }, own] = [await api.createQuiz(ana), await api.createQuiz(admin)];
+  await api.env.DB.prepare("UPDATE quizzes SET ads_eligible = 1").run();
+  const approved = async (quiz: string) => (await api.env.DB.prepare("SELECT ads_eligible FROM quizzes WHERE id = ?").bind(quiz).first<{ ads_eligible: number }>())!.ads_eligible;
+
+  expect((await edit(id, { title: "Outro", ads_eligible: true }, ana)).status).toBe(200);
+  expect(await approved(id)).toBe(0);
+  expect((await edit(own.id, { title: "Outro" }, admin)).status).toBe(200);
+  expect(await approved(own.id)).toBe(1);
+});
+
+test("an edit with no field that an author can change is refused, and changes nothing", async () => {
+  const ana = await api.createUser();
+  const { id } = await api.createQuiz(ana);
+  const row = () => api.env.DB.prepare("SELECT * FROM quizzes WHERE id = ?").bind(id).first();
+  const before = await row();
+  for (const json of [{}, { ads_eligible: true }, { author_id: "outro" }]) expect((await edit(id, json, ana)).status).toBe(400);
+  expect(await row()).toEqual(before);
+});

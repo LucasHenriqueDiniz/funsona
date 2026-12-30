@@ -82,7 +82,14 @@ pnpm --filter @funsona/api exec wrangler d1 migrations apply funsona-db --local
   so no quiz is frozen. The two weeks that it reads are 2027-01-18 to 2027-01-31: do not change every quiz page at once in them.
 - **Cloudflare puts a BOM (U+FEFF) in front of the variables it injects.** It has broken Clerk and the
   ad slots. Read API secrets through `secret()` in `apps/api/src/lib/env.ts`; `astro.config.mjs` and
-  `middleware.ts` clean the web ones.
+  `middleware.ts` clean the web ones. Tests: `lib/env.test.ts` in the API, whose tests all get their secrets with a BOM, and
+  `astro-config.test.ts` and `middleware.test.ts` in the web app.
+- **A route that writes checks the owner, the role and the state first.** Twice one did not. An author's edit never brings back
+  a quiz that moderation archived and never keeps the approval for ads, and a quiz that is not published takes no result. Tests:
+  `edit-quiz`, `moderation`, `results` and `comments.test.ts` in `apps/api/src/routes/`. A new route needs its own.
+- **Clerk can ask for a robot check in the middle of a sign-in or a sign-up**, and a form with no place for it stops there. Every
+  form of ours goes through `apps/web/src/lib/robot-check.ts` (`robot-check.test.ts`), and the hosts of the check stay in the CSP
+  (`middleware.test.ts`). No test opens the forms: after changing one, sign up on the site.
 - **Server-side API calls go through the `API` service binding** (`apps/web/src/lib/api-transport.ts`).
   Over the internet, Bot Fight Mode challenged them and every quiz became a 404 for Googlebot.
 - **Pages reads the `wrangler.toml` at the repo root**, not `apps/web/wrangler.toml`.

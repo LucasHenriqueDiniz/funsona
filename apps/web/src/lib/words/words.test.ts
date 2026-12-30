@@ -9,7 +9,7 @@ import { PAGES } from "./en/pages";
 // A text without its English shows Portuguese in the middle of an English page, and nothing else would notice.
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const filesOf = (folder: string) => readdirSync(folder, { recursive: true, encoding: "utf8" }).filter((name) => /\.(astro|tsx?)$/.test(name) && !name.includes(".test."));
+const filesOf = (folder: string) => readdirSync(folder, { recursive: true, encoding: "utf8" }).map((name) => name.replaceAll("\\", "/")).filter((name) => /\.(astro|tsx?)$/.test(name) && !name.includes(".test."));
 const literals = (code: string, before: string) => [...code.matchAll(new RegExp(`${before}"((?:[^"\\\\]|\\\\.)*)"`, "g"))].map(([, text]) => JSON.parse(`"${text}"`) as string);
 
 const [pages, islands] = [new Set<string>(), new Set<string>()];

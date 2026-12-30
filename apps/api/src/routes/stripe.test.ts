@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { reportStripeKey } from "../lib/subscriptions.js";
-import { useTestApi, type TestUser } from "../test/api.js";
+import { SECRETS, useTestApi, type TestUser } from "../test/api.js";
 import { fakeStripe, stripeEvent } from "../test/stripe.js";
 
 const api = useTestApi();
@@ -25,7 +25,7 @@ function subscription(status: string, id = "sub_1") {
 }
 
 async function receive(type: string, object: Record<string, unknown>) {
-  return (await api.request("/api/stripe/webhook", { method: "POST", ...stripeEvent(api.env.STRIPE_WEBHOOK_SECRET, type, object) })).status;
+  return (await api.request("/api/stripe/webhook", { method: "POST", ...stripeEvent(SECRETS.STRIPE_WEBHOOK_SECRET, type, object) })).status;
 }
 
 const paid = (id = "sub_1", fields = {}) =>

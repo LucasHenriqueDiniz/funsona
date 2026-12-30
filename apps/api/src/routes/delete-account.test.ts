@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { Webhook } from "svix";
-import { useTestApi, type TestUser } from "../test/api.js";
+import { SECRETS, useTestApi, type TestUser } from "../test/api.js";
 import { fakeClerk } from "../test/clerk.js";
 import { fakeStripe } from "../test/stripe.js";
 import { SEED_AUTHOR_ID } from "@funsona/shared";
@@ -30,7 +30,7 @@ async function userDeleted(clerkId: string) {
   const headers = {
     "svix-id": id,
     "svix-timestamp": String(Math.floor(at.getTime() / 1000)),
-    "svix-signature": new Webhook(api.env.CLERK_WEBHOOK_SECRET).sign(id, at, body),
+    "svix-signature": new Webhook(SECRETS.CLERK_WEBHOOK_SECRET).sign(id, at, body),
   };
   return (await api.request("/api/webhooks/clerk", { method: "POST", body, headers })).status;
 }

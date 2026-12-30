@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
 import { Webhook } from "svix";
-import { useTestApi, type TestUser } from "../../test/api.js";
+import { SECRETS, useTestApi, type TestUser } from "../../test/api.js";
 import { fakeClerk } from "../../test/clerk.js";
 
 const api = useTestApi();
@@ -19,7 +19,7 @@ async function receive(type: string, id: string) {
   const headers = {
     "svix-id": messageId,
     "svix-timestamp": String(Math.floor(at.getTime() / 1000)),
-    "svix-signature": new Webhook(api.env.CLERK_WEBHOOK_SECRET).sign(messageId, at, body),
+    "svix-signature": new Webhook(SECRETS.CLERK_WEBHOOK_SECRET).sign(messageId, at, body),
   };
   return (await api.request("/api/webhooks/clerk", { method: "POST", body, headers })).status;
 }

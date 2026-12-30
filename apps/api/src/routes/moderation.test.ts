@@ -97,7 +97,7 @@ test("a reported quiz that its author took back can still be hidden, and does no
   await status("DRAFT");
   const { action_id } = await data<{ action_id: string }>(decide({ action: "hide", target_type: "quiz", target_id: quiz.id }, admin));
   expect(await queue()).toEqual([]);
-  expect((await status("PUBLISHED")).status).not.toBe(200);
+  expect((await status("PUBLISHED")).status).toBe(403);
   expect(await online()).toBe(false);
 
   await api.request(`/api/moderation/actions/${action_id}/undo`, { method: "POST", as: admin });
@@ -173,6 +173,20 @@ test("only an admin decides", async () => {
   expect((await decide(hide, author)).status).toBe(403);
   expect((await api.request("/api/moderation/keys", { method: "POST", as: author, json: { name: "x" } })).status).toBe(403);
   expect(await online()).toBe(true);
+});
+
+test("only an admin approves a quiz for ads or takes the approval away", async () => {
+  const send = (action: string, as?: TestUser, id = quiz.id) => api.request(`/api/quizzes/${id}/${action}-ads`, { method: "POST", as });
+  const approved = async () => (await api.env.DB.prepare("SELECT ads_eligible FROM quizzes WHERE id = ?").bind(quiz.id).first<{ ads_eligible: number | null }>())!.ads_eligible;
+  for (const [action, before, after] of [["approve", 0, 1], ["revoke", 1, 0]] as const) {
+    await api.env.DB.prepare("UPDATE quizzes SET ads_eligible = ? WHERE id = ?").bind(before, quiz.id).run();
+    expect((await send(action)).status).toBe(401);
+    expect((await send(action, author)).status).toBe(403);
+    expect(await approved()).toBe(before);
+    expect((await send(action, admin)).status).toBe(200);
+    expect(await approved()).toBe(after);
+    expect((await send(action, admin, "nao-existe")).status).toBe(404);
+  }
 });
 
 test("an agent reads the queue without names, hides and undoes, and its actions are its own", async () => {
