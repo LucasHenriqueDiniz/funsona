@@ -72,3 +72,8 @@ WHERE status = 'ARCHIVED' AND instr(COALESCE(cover_url, '') || content, '/media/
 | the bucket | 8,849 → 7,694 files, 3.33 → 1.05 GB, and none of the others missing or changed |
 | the 2,829 pictures that public quizzes and profiles show | all there |
 | 24 of the deleted addresses, 24 of the shown ones, on `api.funsona.com` | 404, 200 |
+
+**The same day, 140 more.** 12 quizzes of the core still had the PNG files from before their rewrite in the same kind of
+folder: 140 files, 281 MB. All 12 show new pictures from `editorial/`, and no row used the old ones. The owner had them deleted too, with no
+undo, so a version of these quizzes from before the rewrite would come back without pictures. The bucket is now 7,554 files,
+0.77 GB, and none of the others is missing or changed.
