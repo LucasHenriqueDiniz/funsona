@@ -51,3 +51,24 @@ extra quiz.
 **Behaviour to know.** The 13 quizzes archived earlier by the duplicate cleanup still 301 to their
 base quiz through `quiz_slug_redirects`. A base quiz that is now archived answers `/404` at the end
 of that redirect.
+
+## The pictures of 100 of them are gone (2026-12-30)
+
+100 archived quizzes of the catalogue account kept their pictures with us, in `funsona-quiz-images/<quiz id>/`:
+1,155 PNG files, 2.28 GB, two thirds of the bucket. Nobody could see them, and the owner had them deleted. R2 keeps
+no older version of a file and no copy was made, so there is no undo.
+
+The rows were not touched. They still carry the addresses, which now answer 404, as nine of them already did.
+**Whoever brings one of these quizzes back has to give it new pictures first.** This finds them:
+
+```sql
+SELECT slug FROM quizzes
+WHERE status = 'ARCHIVED' AND instr(COALESCE(cover_url, '') || content, '/media/quiz-images/' || id || '/') > 0;
+```
+
+| check | result |
+|---|---|
+| before: another quiz, a profile or the site's code that shows one of the 1,155 | none |
+| the bucket | 8,849 → 7,694 files, 3.33 → 1.05 GB, and none of the others missing or changed |
+| the 2,829 pictures that public quizzes and profiles show | all there |
+| 24 of the deleted addresses, 24 of the shown ones, on `api.funsona.com` | 404, 200 |
