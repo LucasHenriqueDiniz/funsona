@@ -21,13 +21,17 @@ type RequestOptions = {
   headers?: Record<string, string>;
 };
 
-const SECRETS = {
+/** The secrets as they were typed. `api.env` has them as Cloudflare hands them over: see lib/env.ts. */
+export const SECRETS = {
   CLERK_PUBLISHABLE_KEY: "pk_test_ZXhhbXBsZS5jbGVyay5hY2NvdW50cy5kZXYk",
   CLERK_SECRET_KEY: "sk_test_fake",
   CLERK_WEBHOOK_SECRET: "whsec_dGVzdA==",
   STRIPE_SECRET_KEY: "sk_test_fake",
   STRIPE_WEBHOOK_SECRET: "whsec_dGVzdA==",
 };
+
+/** With the invisible character that Cloudflare puts in front, so a route that reads one without `secret()` fails here too. */
+const asCloudflareHandsThem = Object.fromEntries(Object.entries(SECRETS).map(([key, value]) => [key, `\uFEFF${value}`])) as typeof SECRETS;
 
 /** A valid body for POST /api/quizzes. */
 export function quizBody({ type = "TRIVIA", questions = 5 }: { type?: "TRIVIA" | "PERSONALITY"; questions?: number } = {}) {
@@ -76,7 +80,7 @@ export function useTestApi() {
 
   beforeAll(async () => {
     proxy = await getPlatformProxy<Env["Bindings"]>({ persist: false });
-    env = { ...proxy.env, ...SECRETS, ENVIRONMENT: "test" };
+    env = { ...proxy.env, ...asCloudflareHandsThem, ENVIRONMENT: "test" };
     await env.DB.batch(inject("migrations").map((sql) => env.DB.prepare(sql)));
 
     const { results } = await env.DB.prepare(
