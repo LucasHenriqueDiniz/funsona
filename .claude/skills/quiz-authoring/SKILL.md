@@ -91,9 +91,7 @@ adding addresses before the read. They live in `scripts/originals/`, outside the
   `how_scoring_works`), `questions`, `outcomes`, `reviewed`. `gate` and `toContent` in `lib.mjs` define
   the shape. Drafts exist only on the machine that wrote them; elsewhere, start from the quiz's row
   in D1.
-- `apply.mjs`, `report.mjs` and `images.mjs` start `npx` without a shell, which fails on Windows
-  (`ENOENT`); PR #24 fixes it and merges with slice 04. `images.mjs` also needs the macOS Keychain, ImageMagick and a macOS font. `check.mjs` and
-  `render.mjs` run anywhere.
+- `images.mjs` needs the macOS Keychain, ImageMagick and a macOS font. `check.mjs` and `render.mjs` run anywhere.
 
 ## Screen first
 
