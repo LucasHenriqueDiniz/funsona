@@ -13,7 +13,7 @@ included, and most of that is its jokes.
 - Write the text once, for all the quizzes of the batch, in one file outside the repo.
 - Do not open what the scripts write (JSON, PNG, HTML) nor the scripts. The commands say what is wrong and where.
 - Look at pictures twice at most: one contact sheet of the covers, one of the questions. Fix the lines that need it and draw only those.
-- No agents to write or to review jokes. One agent for a whole batch, at most, to check facts on the web, and only for trivia and
+- In Portuguese, no agents to write or to review jokes (the English version has its own rule, below). One agent for a whole batch, at most, to check facts on the web, and only for trivia and
   for what a quiz says of somebody else's work.
 - Use the photos, shapes and emoji that exist. A new photo is for a cover that has no other way.
 
